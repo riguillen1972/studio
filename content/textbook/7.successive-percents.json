@@ -1,0 +1,644 @@
+{
+  "version": 2,
+  "skill_id": "7.successive-percents",
+  "title": "Two Percent Changes in a Row",
+  "hook": "A jacket is marked 20% off, and at the register you get an extra 10% off the sale price. Does that equal 30% off? What if a store raises a price by 10% and later drops it by 10%—does it land back where it started? Today you'll learn why two percent changes in a row don't add up, and how to find the exact final result.",
+  "goal": "I can apply two percent changes in a row, find the overall percent change, and compare successive changes to a single change.",
+  "vocabulary": [
+    {
+      "term": "successive percent changes",
+      "meaning": "two or more percent increases or decreases applied one after another, each based on the newest amount",
+      "example": "Taking 20% off, then 10% off the sale price is two successive markdowns."
+    },
+    {
+      "term": "multiplier",
+      "meaning": "the decimal factor you multiply by to apply a percent change in one step (1 + rate for an increase, 1 − rate for a decrease)",
+      "example": "A 20% discount uses multiplier 0.80; a 15% markup uses multiplier 1.15."
+    },
+    {
+      "term": "overall percent change",
+      "meaning": "the single percent increase or decrease that gives the same result from the original starting amount to the final amount",
+      "example": "20% off followed by 10% off multiplies by 0.80 × 0.90 = 0.72, which is 28% off overall."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A backpack regularly costs $45 and is marked down 20%. What is the sale price, in dollars?",
+      "kind": "numeric",
+      "answer": "36",
+      "hints": [
+        "Find 20% of $45 (0.20 × 45) and subtract it from $45, or multiply 45 × 0.80.",
+        "10% of $45 is $4.50, so 20% is $9."
+      ],
+      "solution": [
+        "Multiplier for 20% off: 1 − 0.20 = 0.80.",
+        "Sale price: $45 × 0.80 = $36."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "$9 is the discount amount saved. Subtract $9 from $45 to get the sale price."
+        },
+        {
+          "answer": "25",
+          "feedback": "Subtract 20% of $45 ($9), not $20."
+        }
+      ]
+    },
+    {
+      "question": "After a 25% markup, a skateboard sells for $75. What was the original wholesale cost before the markup, in dollars?",
+      "kind": "numeric",
+      "answer": "60",
+      "hints": [
+        "A 25% markup means the selling price is 125% (1.25) of the wholesale cost.",
+        "Divide $75 by 1.25."
+      ],
+      "solution": [
+        "1.25 × wholesale cost = $75.",
+        "Wholesale cost = 75 ÷ 1.25 = $60."
+      ],
+      "wrong": [
+        {
+          "answer": "56.25",
+          "feedback": "Taking 25% off $75 gives a different number because 25% of $75 is bigger than 25% of the smaller wholesale cost. Divide by 1.25 instead."
+        },
+        {
+          "answer": "50",
+          "feedback": "A 25% markup is 25% of the wholesale cost, not $25. Divide 75 by 1.25."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Two discounts in a row",
+      "read": [
+        "Suppose a **$100** jacket is **20% off**, and then you get an **extra 10% off** the sale price. Many people add `20% + 10%` and expect `30%` off (`$70`). Let's test it!",
+        "First, `20%` off `$100` takes off `$20`, leaving **`$80`**. Next, the extra `10%` comes off the **new `$80` price**, NOT the original `$100`. Since `10%` of `$80` is `$8`, the final price is `$80 − $8 = $72`.",
+        "You paid `$72` instead of `$70`, which is **`28%` off overall**, not `30%`. Because the second discount shrinks along with the price, two discounts in a row always save **less** than adding the percents together."
+      ],
+      "model": {
+        "caption": "Comparing two discounts in a row vs. one combined discount on a $100 jacket",
+        "rows": [
+          ["Deal", "Step 1", "Step 2", "Final price (total saved)"],
+          ["20% off, then 10% off", "$100 × 0.80 = $80", "$80 × 0.90 = $72", "$72 ($28 saved = 28% off)"],
+          ["Single 30% off", "$100 × 0.70 = $70", "No second step", "$70 ($30 saved = 30% off)"]
+        ]
+      },
+      "example": {
+        "problem": "A pair of headphones costs $80. It goes on sale for 25% off, and you have a coupon for an extra 20% off the sale price. What is the final price?",
+        "steps": [
+          {
+            "say": "Apply the first markdown (25% off): $80 × 0.75 = $60.",
+            "why": "Paying 25% less means paying 75% of the original price."
+          },
+          {
+            "say": "Apply the second markdown (20% off) to the new $60 price: $60 × 0.80 = $48.",
+            "why": "The extra coupon comes off the sale price ($60), not the original $80."
+          },
+          {
+            "say": "Notice the difference from 45% off: $80 × 0.55 = $44, whereas 25% then 20% leaves $48 (which is 40% off overall).",
+            "why": "Checking with a single discount confirms why adding percents gives too low a price."
+          }
+        ],
+        "answer": "$48"
+      },
+      "try_it": [
+        {
+          "question": "A winter coat costs $120. It is discounted by 20%, and then discounted an extra 10% at checkout. What is the final price, in dollars?",
+          "kind": "numeric",
+          "answer": "86.4",
+          "hints": [
+            "First find the price after 20% off: 120 × 0.80.",
+            "Take 10% off that new price by multiplying by 0.90."
+          ],
+          "solution": [
+            "After 20% off: $120 × 0.80 = $96.",
+            "After an extra 10% off: $96 × 0.90 = $86.40 (86.4)."
+          ],
+          "wrong": [
+            {
+              "answer": "84",
+              "feedback": "Wait—you added 20% + 10% = 30% off ($120 × 0.70). Apply 20% off first, then take 10% off the $96 sale price."
+            },
+            {
+              "answer": "90",
+              "feedback": "Percent discounts use percents of the current price, not flat dollar amounts ($20 and $10)."
+            }
+          ]
+        },
+        {
+          "question": "A store advertises 30% off all board games, plus an extra 10% off the sale price for club members. If a game originally costs $50, how much does a club member pay, in dollars?",
+          "kind": "numeric",
+          "answer": "31.5",
+          "hints": [
+            "Find the sale price after 30% off: 50 × 0.70.",
+            "Multiply that sale price by 0.90 for the extra 10% off."
+          ],
+          "solution": [
+            "After 30% off: $50 × 0.70 = $35.",
+            "After extra 10% off: $35 × 0.90 = $31.50 (31.5)."
+          ],
+          "wrong": [
+            {
+              "answer": "30",
+              "feedback": "30% off followed by 10% off is not 40% off. Apply the 10% discount to the $35 sale price."
+            },
+            {
+              "answer": "35",
+              "feedback": "$35 is the sale price before the member's extra 10% discount. Multiply $35 by 0.90."
+            }
+          ]
+        }
+      ],
+      "mentor": "The second percent always works on the NEW amount, never the starting price. That's the golden rule of successive percents!"
+    },
+    {
+      "heading": "Up then down, and multiplying multipliers",
+      "read": [
+        "What if a **$100** item goes **up 10%** and then goes **down 10%**? Up `10%` takes `$100` to **`$110`**. Next, `10%` down removes `10%` of **`$110`** (`$11`), landing at **`$99`**—not `$100`! Because `10%` of the larger `$110` price is more than `10%` of `$100`, an equal percent up and down always ends **lower** than where you started.",
+        "Here's a fast trick: **multiply the multipliers**! An increase of `10%` multiplies by **`1.10`**, and a decrease of `10%` multiplies by **`0.90`**. Together, **`1.10 × 0.90 = 0.99`**, which means `99%` of the start—a `1%` overall drop for ANY starting number!",
+        "Multiplying multipliers also works for two increases in a row (`+20%` then `+10%` is `1.20 × 1.10 = 1.32`, or `32%` up). And because `a × b = b × a`, switching the order of two percent changes gives the exact same final result."
+      ],
+      "model": {
+        "caption": "Combining two percent changes by multiplying their multipliers",
+        "rows": [
+          ["Two changes in a row", "Multiply multipliers", "Overall result"],
+          ["Up 10%, then down 10%", "1.10 × 0.90 = 0.99", "99% of start (1% overall decrease)"],
+          ["Down 20%, then up 25%", "0.80 × 1.25 = 1.00", "100% of start (back to original!)"],
+          ["Up 20%, then up 10%", "1.20 × 1.10 = 1.32", "132% of start (32% overall increase)"]
+        ]
+      },
+      "example": {
+        "problem": "A store raises the price of a $60 board game by 20% in October, then discounts it by 20% in January. What is the January price, and what is the overall percent change?",
+        "steps": [
+          {
+            "say": "Write each percent change as a multiplier: +20% is 1.20, and −20% is 0.80.",
+            "why": "Increases add to 1.00; decreases subtract from 1.00."
+          },
+          {
+            "say": "Multiply the multipliers: 1.20 × 0.80 = 0.96.",
+            "why": "One combined multiplier handles both changes at once."
+          },
+          {
+            "say": "Multiply the starting price by 0.96: $60 × 0.96 = $57.60.",
+            "why": "Check step by step: $60 × 1.20 = $72, then $72 × 0.80 = $57.60. ✓"
+          },
+          {
+            "say": "Compare 0.96 to 1.00: 1.00 − 0.96 = 0.04, which is a 4% overall decrease.",
+            "why": "Since 0.96 is below 1.00, the final price is 4% lower than $60."
+          }
+        ],
+        "answer": "$57.60 (a 4% overall decrease)"
+      },
+      "try_it": [
+        {
+          "question": "A streaming plan costs $20 per month. The price goes up 10% one year, and up another 20% the next year. What is the new monthly price, in dollars?",
+          "kind": "numeric",
+          "answer": "26.4",
+          "hints": [
+            "Write each increase as a multiplier: 1.10 and 1.20.",
+            "Compute 20 × 1.10 × 1.20."
+          ],
+          "solution": [
+            "Combined multiplier: 1.10 × 1.20 = 1.32.",
+            "New price: $20 × 1.32 = $26.40 (26.4)."
+          ],
+          "wrong": [
+            {
+              "answer": "26",
+              "feedback": "Two increases compound—10% up then 20% up gives 1.10 × 1.20 = 1.32 (32% up), not 30% up."
+            },
+            {
+              "answer": "22",
+              "feedback": "$22 is the price after only the first 10% increase. Now apply the 20% increase to $22."
+            }
+          ]
+        },
+        {
+          "question": "A stock starts at $50, drops 20% on Monday, and gains 20% on Tuesday. What is its price at the end of Tuesday, in dollars?",
+          "kind": "numeric",
+          "answer": "48",
+          "hints": [
+            "Find the multipliers for −20% (0.80) and +20% (1.20).",
+            "Multiply 50 × 0.80 × 1.20."
+          ],
+          "solution": [
+            "After Monday's 20% drop: $50 × 0.80 = $40.",
+            "After Tuesday's 20% gain: $40 × 1.20 = $48."
+          ],
+          "wrong": [
+            {
+              "answer": "50",
+              "feedback": "Dropping 20% and gaining 20% don't cancel out: 20% of $40 is $8, which isn't enough to recover the $10 drop."
+            },
+            {
+              "answer": "40",
+              "feedback": "$40 is the price after Monday's drop. Don't forget Tuesday's 20% gain!"
+            }
+          ]
+        }
+      ],
+      "mentor": "Multiplying the two multipliers turns a two-step problem into one clean factor—and proves right away why up 10% then down 10% never lands back at 100%."
+    },
+    {
+      "heading": "Finding the single equivalent percent change",
+      "read": [
+        "Stores often advertise stacked deals like \"20% off, then an extra 15% off!\" How do you compare that to a single coupon like \"35% off\" without even needing a starting price?",
+        "Multiply the two multipliers to get one **overall multiplier (`M`)**, then compare `M` to **`1.00`**:",
+        "If **`M < 1`**, the overall change is a **decrease** of **`1 − M`** (written as a percent). For example, `0.80 × 0.85 = 0.68`, and `1 − 0.68 = 0.32`, so it's **`32%` off overall**. If **`M > 1`**, it's an **increase** of **`M − 1`**."
+      ],
+      "model": {
+        "caption": "Turning a combined multiplier M into a single equivalent percent change",
+        "rows": [
+          ["Combined multiplier (M)", "Compare to 1.00", "Single equivalent change"],
+          ["M = 0.68", "1.00 − 0.68 = 0.32", "32% decrease"],
+          ["M = 1.00", "No difference from 1.00", "0% change (unchanged)"],
+          ["M = 1.26", "1.26 − 1.00 = 0.26", "26% increase"]
+        ]
+      },
+      "example": {
+        "problem": "Which deal gives a lower final price on a $90 tent: Deal A (20% off, then an extra 15% off) or Deal B (a single 35% off coupon)?",
+        "steps": [
+          {
+            "say": "Find Deal A's combined multiplier: 0.80 × 0.85 = 0.68.",
+            "why": "20% off leaves 0.80, and 15% off leaves 0.85."
+          },
+          {
+            "say": "Turn 0.68 into a single discount percent: 1.00 − 0.68 = 0.32, or 32% off overall.",
+            "why": "Paying 68% of the price means saving 32%."
+          },
+          {
+            "say": "Compare: Deal B saves 35%, while Deal A saves 32% ($90 × 0.65 = $58.50 vs. $90 × 0.68 = $61.20).",
+            "why": "Deal B gives the larger total discount and the lower price."
+          }
+        ],
+        "answer": "Deal B (35% off) is cheaper ($58.50 vs. $61.20)."
+      },
+      "try_it": [
+        {
+          "question": "An item is marked down 25%, and then marked down an extra 20% off the sale price. What single percent discount gives the exact same final price? (Enter a number without the % sign.)",
+          "kind": "numeric",
+          "answer": "40",
+          "hints": [
+            "Multiply the two multipliers: 0.75 × 0.80.",
+            "Subtract the combined multiplier from 1.00 and convert to a percent."
+          ],
+          "solution": [
+            "Combined multiplier: 0.75 × 0.80 = 0.60 (you pay 60% of the original price).",
+            "Single discount: 1.00 − 0.60 = 0.40 = 40%."
+          ],
+          "wrong": [
+            {
+              "answer": "45",
+              "feedback": "Don't add 25% + 20%. Multiply the multipliers (0.75 × 0.80 = 0.60) and subtract from 1.00."
+            },
+            {
+              "answer": "60",
+              "feedback": "60% is the percent you PAY after both discounts. Subtract 60% from 100% to get the percent SAVED."
+            }
+          ]
+        },
+        {
+          "question": "A store raises its prices by 25% before a holiday, then puts everything on sale for 20% off the new price. How does the final sale price compare to the original price before the increase?",
+          "kind": "multiple_choice",
+          "choices": [
+            "It is 5% higher than the original price",
+            "It is the exact same as the original price",
+            "It is 5% lower than the original price",
+            "It is 4% lower than the original price"
+          ],
+          "answer": "It is the exact same as the original price",
+          "hints": [
+            "Write +25% and −20% as multipliers: 1.25 and 0.80.",
+            "Multiply 1.25 × 0.80 (or test it on a $100 item)."
+          ],
+          "solution": [
+            "Combined multiplier: 1.25 × 0.80 = 1.00.",
+            "A multiplier of 1.00 means 100% of the original price—no net change at all!"
+          ],
+          "wrong": [
+            {
+              "answer": "It is 5% higher than the original price",
+              "feedback": "Don't subtract 25% − 20%. Because 20% comes off the LARGER raised price, multiply 1.25 × 0.80."
+            },
+            {
+              "answer": "It is 5% lower than the original price",
+              "feedback": "Test on $100: +25% reaches $125, and 20% off $125 subtracts $25—check where it lands!"
+            },
+            {
+              "answer": "It is 4% lower than the original price",
+              "feedback": "4% lower happens when both percents are the same (like +20% then −20%). Here it's +25% then −20%: compute 1.25 × 0.80."
+            }
+          ]
+        }
+      ],
+      "mentor": "Checking the combined multiplier lets you see right through flashy 'stacked' discounts!"
+    }
+  ],
+  "mistake": {
+    "problem": "Maya wanted to find the final price of a $60 pair of shoes after 20% off, then an extra 10% off.",
+    "work": [
+      "Total discount = 20% + 10% = 30%",
+      "30% of $60 = 0.30 × 60 = $18",
+      "Final price = $60 − $18 = $42"
+    ],
+    "what_went_wrong": "Maya added 20% and 10% together as if both discounts came off the original $60. Actually, the second 10% discount only comes off the reduced $48 sale price.",
+    "fix": "Apply each discount one after the other (or multiply multipliers): $60 × 0.80 = $48, then $48 × 0.90 = $43.20 (which is 28% off overall, not 30%)."
+  },
+  "summary": [
+    "Successive percent changes don't add or cancel out because each new percent applies to the newest amount, not the original.",
+    "To combine two percent changes fast, multiply their multipliers (for example, 20% off then 10% off is 0.80 × 0.90 = 0.72).",
+    "Compare the combined multiplier M to 1.00 to find the single equivalent percent increase (M − 1) or decrease (1 − M)."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A $50 sweater is on sale for 10% off, and then you use a coupon for an extra 20% off the sale price. What is the final price, in dollars?",
+      "kind": "numeric",
+      "answer": "36",
+      "hints": [
+        "Find the sale price after 10% off: 50 × 0.90.",
+        "Multiply that sale price by 0.80 for the extra 20% off."
+      ],
+      "solution": [
+        "After 10% off: $50 × 0.90 = $45.",
+        "After 20% off: $45 × 0.80 = $36."
+      ],
+      "wrong": [
+        {
+          "answer": "35",
+          "feedback": "10% off then 20% off is not 30% off ($35). Apply 10% off first to get $45, then take 20% off $45."
+        },
+        {
+          "answer": "45",
+          "feedback": "$45 is after the first 10% discount only. Apply the extra 20% discount to $45."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A concert ticket starts at $80. Its price rises by 15%, and later rises by another 10%. What is the final price, in dollars?",
+      "kind": "numeric",
+      "answer": "101.2",
+      "hints": [
+        "Write +15% and +10% as multipliers: 1.15 and 1.10.",
+        "Compute 80 × 1.15, then multiply that result by 1.10."
+      ],
+      "solution": [
+        "After 15% increase: $80 × 1.15 = $92.",
+        "After 10% increase: $92 × 1.10 = $101.20 (101.2)."
+      ],
+      "wrong": [
+        {
+          "answer": "100",
+          "feedback": "Two increases compound—15% up then 10% up multiplies 1.15 × 1.10 = 1.265 (26.5% up), not 25% up."
+        },
+        {
+          "answer": "92",
+          "feedback": "$92 is after only the first 15% increase. Now apply the 10% increase to $92."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A gym membership fee goes up 20% and then drops 20%. What single percent decrease is that overall? (Enter a positive number without the % sign.)",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Multiply the multipliers for +20% (1.20) and −20% (0.80).",
+        "Subtract the combined multiplier from 1.00 and convert to a percent."
+      ],
+      "solution": [
+        "Combined multiplier: 1.20 × 0.80 = 0.96.",
+        "1.00 − 0.96 = 0.04, which is a 4% overall decrease."
+      ],
+      "wrong": [
+        {
+          "answer": "0",
+          "feedback": "Up 20% and down 20% do not cancel out! Multiply 1.20 × 0.80 to see where the price lands."
+        },
+        {
+          "answer": "96",
+          "feedback": "96% is the fraction of the original price remaining. Subtract from 100% to find the percent decrease."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A store marks a camera down 40%, then takes an extra 25% off the clearance price. What single percent discount gives the same final price? (Enter a number without the % sign.)",
+      "kind": "numeric",
+      "answer": "55",
+      "hints": [
+        "Multiply the two multipliers: 0.60 × 0.75.",
+        "Subtract the product from 1.00 to find the overall discount percent."
+      ],
+      "solution": [
+        "Combined multiplier: 0.60 × 0.75 = 0.45.",
+        "Overall discount: 1.00 − 0.45 = 0.55 = 55%."
+      ],
+      "wrong": [
+        {
+          "answer": "65",
+          "feedback": "Don't add 40% + 25%. Multiply 0.60 × 0.75 first."
+        },
+        {
+          "answer": "45",
+          "feedback": "45% is the percent you PAY. Subtract 45% from 100% to find the percent discount."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "An art shop buys picture frames for $24, marks them up 50% to set the regular price, and then puts them on sale for 20% off the regular price. What is the sale price, in dollars?",
+      "kind": "numeric",
+      "answer": "28.8",
+      "hints": [
+        "First find the regular price after the 50% markup: 24 × 1.50.",
+        "Next take 20% off that regular price by multiplying by 0.80."
+      ],
+      "solution": [
+        "Regular price: $24 × 1.50 = $36.",
+        "Sale price: $36 × 0.80 = $28.80 (28.8)."
+      ],
+      "wrong": [
+        {
+          "answer": "31.2",
+          "feedback": "50% up then 20% off isn't 30% up—multiply 1.50 × 0.80 (which is 1.20), not 1.30."
+        },
+        {
+          "answer": "36",
+          "feedback": "$36 is the regular price after markup. Now apply the 20% sale discount."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A bike costs $200. Shop A offers 25% off followed by an extra 10% off the sale price. Shop B offers a single 33% discount. How many dollars do you save by choosing the cheaper shop?",
+      "kind": "numeric",
+      "answer": "1",
+      "hints": [
+        "Find the final price at Shop A (200 × 0.75 × 0.90) and at Shop B (200 × 0.67).",
+        "Subtract the two final prices to find how many dollars you save."
+      ],
+      "solution": [
+        "Shop A: $200 × 0.75 = $150, then $150 × 0.90 = $135.",
+        "Shop B: $200 × 0.67 = $134.",
+        "Shop B is cheaper by $135 − $134 = $1."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "Shop A's 25% + 10% off is 32.5% off overall, not 35% off. Check 200 × 0.75 × 0.90 = 135."
+        },
+        {
+          "answer": "134",
+          "feedback": "$134 is Shop B's price. The question asks how many dollars you save compared to Shop A."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "After a 20% discount and then an extra 10% discount on the sale price, a tablet costs $216. What was the original price before both discounts, in dollars?",
+      "kind": "numeric",
+      "answer": "300",
+      "hints": [
+        "Find the combined multiplier for 20% off followed by 10% off: 0.80 × 0.90.",
+        "Since Original × 0.72 = 216, divide 216 by 0.72."
+      ],
+      "solution": [
+        "Combined multiplier: 0.80 × 0.90 = 0.72.",
+        "Original × 0.72 = $216 → Original = 216 ÷ 0.72 = $300."
+      ],
+      "wrong": [
+        {
+          "answer": "280.8",
+          "feedback": "To undo a discount, divide by the combined multiplier (0.72) instead of adding 30%."
+        },
+        {
+          "answer": "308.57",
+          "feedback": "20% off then 10% off gives a multiplier of 0.80 × 0.90 = 0.72, not 0.70."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "An item's price increases by 10% on Monday and decreases by 10% on Tuesday. Which statement explains why the final price is less than the starting price?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Tuesday's 10% is taken from the larger Monday price, so it subtracts more than Monday added",
+        "Percent increases are always smaller than percent decreases",
+        "You have to subtract 10% twice whenever a price goes down",
+        "Multiplying 1.10 × 0.90 equals 1.01, which makes the price drop"
+      ],
+      "answer": "Tuesday's 10% is taken from the larger Monday price, so it subtracts more than Monday added",
+      "hints": [
+        "Test what happens to $100: Monday adds 10% of $100, and Tuesday subtracts 10% of $110.",
+        "Compare the dollar amount added on Monday to the dollar amount subtracted on Tuesday."
+      ],
+      "solution": [
+        "On $100, Monday adds 10% of $100 (+$10) to reach $110.",
+        "Tuesday subtracts 10% of $110 (−$11), which is more than $10, leaving $99."
+      ],
+      "wrong": [
+        {
+          "answer": "Percent increases are always smaller than percent decreases",
+          "feedback": "A big increase (like +50%) followed by a small decrease (like −10%) ends higher. What matters here is that Tuesday's 10% applies to a larger base."
+        },
+        {
+          "answer": "You have to subtract 10% twice whenever a price goes down",
+          "feedback": "Tuesday only subtracts 10% once, yet 10% of the raised price is more dollars than 10% of the starting price."
+        },
+        {
+          "answer": "Multiplying 1.10 × 0.90 equals 1.01, which makes the price drop",
+          "feedback": "Check 1.10 × 0.90 carefully: it equals 0.99, not 1.01."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Does taking 20% off first and then 30% off give the same final price as taking 30% off first and then 20% off?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Yes, because 0.80 × 0.70 equals 0.70 × 0.80 (both give 0.56)",
+        "No, taking 30% off first gives a lower final price",
+        "No, taking 20% off first gives a lower final price",
+        "Only if the starting price is $100"
+      ],
+      "answer": "Yes, because 0.80 × 0.70 equals 0.70 × 0.80 (both give 0.56)",
+      "hints": [
+        "Write both orders using multipliers (0.80 and 0.70).",
+        "Does multiplication order change a product?"
+      ],
+      "solution": [
+        "20% off then 30% off multiplies the price by 0.80 × 0.70 = 0.56.",
+        "30% off then 20% off multiplies the price by 0.70 × 0.80 = 0.56.",
+        "Because multiplication is commutative, both orders give the exact same final price for any starting amount."
+      ],
+      "wrong": [
+        {
+          "answer": "No, taking 30% off first gives a lower final price",
+          "feedback": "Try it on $100: 30% off gives $70, and 20% off $70 leaves $56. Going the other way, 20% off gives $80, and 30% off $80 leaves $56 too!"
+        },
+        {
+          "answer": "No, taking 20% off first gives a lower final price",
+          "feedback": "Multiplication order doesn't change the product: 0.80 × 0.70 = 0.70 × 0.80 = 0.56."
+        },
+        {
+          "answer": "Only if the starting price is $100",
+          "feedback": "Since any starting price P is multiplied by 0.80 × 0.70 or 0.70 × 0.80, it works for every starting price."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A diner bill is $38, and you leave a 20% tip. What is the total you pay, in dollars?",
+      "kind": "numeric",
+      "answer": "45.6",
+      "hints": [
+        "Find 20% of $38 (10% is $3.80, so 20% is $7.60).",
+        "Add the tip to $38 (or multiply 38 × 1.20)."
+      ],
+      "solution": [
+        "Multiplier for 20% tip: 1 + 0.20 = 1.20.",
+        "$38 × 1.20 = $45.60 (45.6)."
+      ],
+      "wrong": [
+        {
+          "answer": "7.6",
+          "feedback": "$7.60 is only the tip. Add it to the $38 bill."
+        },
+        {
+          "answer": "58",
+          "feedback": "20% of $38 is 0.20 × 38 ($7.60), not $20."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A bookstore marks up a notebook by p% from $20, and later marks it down by 20% to end at $20.80. What was the markup percent p? (Enter a number without the % sign.)",
+      "kind": "numeric",
+      "answer": "30",
+      "hints": [
+        "Work backward from $20.80: before the 20% markdown, what was the regular price? (Divide $20.80 by 0.80.)",
+        "Once you know the regular price, compare it to $20 to find the percent markup."
+      ],
+      "solution": [
+        "Before the 20% markdown: $20.80 ÷ 0.80 = $26.",
+        "Markup amount from $20 to $26: $26 − $20 = $6.",
+        "Percent markup: $6 ÷ $20 = 0.30 = 30%."
+      ],
+      "wrong": [
+        {
+          "answer": "24",
+          "feedback": "Don't multiply $20.80 by 1.20 to undo a 20% markdown—divide $20.80 by 0.80 first."
+        },
+        {
+          "answer": "4",
+          "feedback": "$20.80 is 4% higher than $20 overall, yet that happened AFTER the 20% markdown. Work backward to find the price before the markdown."
+        }
+      ]
+    }
+  ]
+}
