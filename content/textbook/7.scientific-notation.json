@@ -1,0 +1,512 @@
+{
+  "version": 2,
+  "skill_id": "7.scientific-notation",
+  "title": "Read and write scientific notation",
+  "hook": "An astronomy club reads that Mars orbits about 228,000,000 kilometers from the Sun, while a red blood cell is about 0.000008 meters wide. Long strings of zeros are tough to read and miscounting one zero changes a number by ten times. How do scientists write giant and tiny numbers cleanly using powers of 10?",
+  "goal": "I can convert between standard form and scientific notation for very large and very small numbers.",
+  "vocabulary": [
+    { "term": "scientific notation", "meaning": "a number written as a × 10^n, where 1 ≤ a < 10 (or 1 ≤ |a| < 10) and n is an integer", "example": "4,500,000 = 4.5 × 10^6 and 0.00032 = 3.2 × 10^-4." },
+    { "term": "standard form", "meaning": "the everyday way of writing a number with all of its digits and decimal point", "example": "The standard form of 4.5 × 10^6 is 4,500,000." },
+    { "term": "power of 10", "meaning": "10 raised to an integer exponent, such as 10^3 = 1,000 or 10^-2 = 0.01", "example": "Multiplying by 10^4 shifts the decimal point 4 places to the right." }
+  ],
+  "warm_up": [
+    {
+      "question": "What is 4.72 × 10^3?",
+      "kind": "numeric",
+      "answer": "4720",
+      "hints": [
+        "10^3 = 1,000, which has three zeros.",
+        "Move the decimal point in 4.72 three places to the right."
+      ],
+      "solution": [
+        "10^3 = 1,000.",
+        "Moving the decimal point 3 places right in 4.72 gives 4,720."
+      ],
+      "wrong": [
+        { "answer": "472", "feedback": "Moving 2 places right gives 472. With 10^3, move 3 places right." },
+        { "answer": "472000", "feedback": "Don't tack three zeros onto the end of 472—two of the three decimal shifts already moved past the 7 and 2." }
+      ]
+    },
+    {
+      "question": "What is 650 ÷ 100?",
+      "kind": "numeric",
+      "answer": "6.5",
+      "hints": [
+        "Dividing by 100 makes the number smaller.",
+        "Move the decimal point 2 places to the left from 650."
+      ],
+      "solution": [
+        "Start at 650.0 and move the decimal point 2 places left.",
+        "650 ÷ 100 = 6.5."
+      ],
+      "wrong": [
+        { "answer": "65", "feedback": "Moving 1 place left divides by 10. Move 2 places left to divide by 100." },
+        { "answer": "0.65", "feedback": "Moving 3 places left divides by 1,000. Dividing by 100 moves 2 places left." },
+        { "answer": "65000", "feedback": "Dividing by 100 makes a number smaller, not larger." }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Large numbers in scientific notation",
+      "read": [
+        "**Scientific notation** writes any number as two factors: **a × 10^n**. There is one strict rule for the first factor `a`: **1 ≤ a < 10** (at least 1 and less than 10, so it has one nonzero digit before the decimal point).",
+        "To write a large number like `4,500,000` in scientific notation, imagine the decimal point at the far right (`4,500,000.`) and count how many places you move it **left** until you land on a number between 1 and 10 (`4.5`).",
+        "Moving **6 places left** gives `4.5`, and because the original number was large (`10` or greater), the exponent on `10` is **positive**: `4.5 × 10^6`."
+      ],
+      "model": {
+        "caption": "Checking whether an expression is valid scientific notation",
+        "rows": [
+          ["Expression", "Is 1 ≤ a < 10 and base 10?", "Valid?"],
+          ["4.5 × 10^6", "4.5 is between 1 and 10; power of 10", "Yes"],
+          ["45 × 10^5", "45 is 10 or greater", "No (needs 4.5 × 10^6)"],
+          ["0.45 × 10^7", "0.45 is less than 1", "No (needs 4.5 × 10^6)"],
+          ["4.5 × 5^6", "Base is 5, not 10", "No (must be a power of 10)"]
+        ]
+      },
+      "example": {
+        "problem": "Write 228,000,000 (Mars's distance from the Sun in km) in scientific notation.",
+        "steps": [
+          { "say": "Place the decimal point after the first nonzero digit to get a number between 1 and 10: 2.28.", "why": "2.28 satisfies 1 ≤ a < 10, and we drop trailing zeros after the nonzero digits." },
+          { "say": "Count how many places the decimal point moved from the end of 228,000,000 to between the 2s: 8 places.", "why": "Each place left represents a factor of 10." },
+          { "say": "Because 228,000,000 is greater than 10, use a positive exponent: 2.28 × 10^8.", "why": "Check: 2.28 × 100,000,000 = 228,000,000." }
+        ],
+        "answer": "2.28 × 10^8"
+      },
+      "try_it": [
+        {
+          "question": "Which expression is written in valid scientific notation?",
+          "kind": "multiple_choice",
+          "choices": ["7.08 × 10^5", "70.8 × 10^4", "0.708 × 10^6", "7.08 × 100^5"],
+          "answer": "7.08 × 10^5",
+          "hints": [
+            "Check both rules: the first number must be at least 1 and less than 10, and the second factor must be a power of 10.",
+            "70.8 is too big and 0.708 is too small."
+          ],
+          "solution": [
+            "7.08 satisfies 1 ≤ 7.08 < 10, and 10^5 is a power of 10.",
+            "So 7.08 × 10^5 is valid scientific notation."
+          ],
+          "wrong": [
+            { "answer": "70.8 × 10^4", "feedback": "The first factor must be less than 10, and 70.8 is greater than 10." },
+            { "answer": "0.708 × 10^6", "feedback": "The first factor must be at least 1, and 0.708 is less than 1." },
+            { "answer": "7.08 × 100^5", "feedback": "Scientific notation always uses base 10, not 100." }
+          ]
+        },
+        {
+          "question": "Write 83,000,000 in scientific notation.",
+          "kind": "multiple_choice",
+          "choices": ["8.3 × 10^7", "83 × 10^6", "8.3 × 10^6", "8.3 × 10^8"],
+          "answer": "8.3 × 10^7",
+          "hints": [
+            "Place the decimal point to get 8.3 so that 1 ≤ a < 10.",
+            "Count every place from the right end of 83,000,000 to between the 8 and 3 (six zeros plus the 3!)."
+          ],
+          "solution": [
+            "8.3 is between 1 and 10.",
+            "The decimal point moves 7 places left from 83,000,000 to 8.3.",
+            "So 83,000,000 = 8.3 × 10^7."
+          ],
+          "wrong": [
+            { "answer": "83 × 10^6", "feedback": "83 is not less than 10. Move one more place left to 8.3 and raise the exponent." },
+            { "answer": "8.3 × 10^6", "feedback": "There are 6 zeros, PLUS the digit 3 that the decimal point crosses—that makes 7 places." },
+            { "answer": "8.3 × 10^8", "feedback": "Count the digits after the 8: there are 7 digits (3 and six zeros), not 8." }
+          ]
+        }
+      ],
+      "mentor": "A quick shortcut for large whole numbers: the exponent is the total number of digits AFTER the first digit—not the number of zeros!"
+    },
+    {
+      "heading": "Tiny numbers: negative exponents",
+      "read": [
+        "What about a number smaller than 1, like `0.00032`? To turn `0.00032` into a number between 1 and 10 (`3.2`), you move the decimal point to the **right**.",
+        "Because `0.00032` is a tiny number between `0` and `1`, you use a **negative exponent** on `10`. Remember: `10^-1 = 1/10 = 0.1`, `10^-2 = 1/100 = 0.01`, and `10^-4 = 1/10,000 = 0.0001`.",
+        "Count every place the decimal point moves right until it sits right after the first nonzero digit. For `0.00032`, that's **4 places right**, so `0.00032 = 3.2 × 10^-4`."
+      ],
+      "model": {
+        "caption": "Small numbers between 0 and 1 in scientific notation",
+        "rows": [
+          ["Standard form", "First factor (1 ≤ a < 10)", "Places moved right", "Scientific notation"],
+          ["0.00032", "3.2", "4 places", "3.2 × 10^-4"],
+          ["0.00509", "5.09", "3 places", "5.09 × 10^-3"],
+          ["0.000008", "8", "6 places", "8 × 10^-6"]
+        ]
+      },
+      "example": {
+        "problem": "Write 0.00032 in scientific notation.",
+        "steps": [
+          { "say": "Find the first nonzero digit (3) and place the decimal point after it to get 3.2.", "why": "3.2 satisfies 1 ≤ a < 10." },
+          { "say": "Count how many places the decimal point moved from 0.00032 to 3.2: 4 places right (across three 0s and the 3).", "why": "Counting every place—not counting zeros—prevents off-by-one slips." },
+          { "say": "Because the original number is between 0 and 1, use a negative exponent: 3.2 × 10^-4.", "why": "3.2 × 0.0001 = 0.00032." }
+        ],
+        "answer": "3.2 × 10^-4"
+      },
+      "try_it": [
+        {
+          "question": "Write 0.000064 in scientific notation.",
+          "kind": "multiple_choice",
+          "choices": ["6.4 × 10^-5", "6.4 × 10^5", "6.4 × 10^-4", "64 × 10^-6"],
+          "answer": "6.4 × 10^-5",
+          "hints": [
+            "Since 0.000064 is less than 1, the exponent must be negative.",
+            "Count how many places the decimal moves right from 0.000064 to 6.4 (four 0s after the decimal point plus the 6)."
+          ],
+          "solution": [
+            "The first factor between 1 and 10 is 6.4.",
+            "From 0.000064 to 6.4, the decimal point moves 5 places right.",
+            "Since 0.000064 < 1, the exponent is -5: 6.4 × 10^-5."
+          ],
+          "wrong": [
+            { "answer": "6.4 × 10^5", "feedback": "A positive exponent gives a huge number (640,000). Numbers between 0 and 1 need a negative exponent." },
+            { "answer": "6.4 × 10^-4", "feedback": "There are 4 zeros after the decimal point, plus the 6 that you cross—that makes 5 places." },
+            { "answer": "64 × 10^-6", "feedback": "64 is not less than 10. Keep the first factor between 1 and 10." }
+          ]
+        },
+        {
+          "question": "Write 0.00905 in scientific notation.",
+          "kind": "multiple_choice",
+          "choices": ["9.05 × 10^-3", "9.5 × 10^-3", "9.05 × 10^-4", "9.05 × 10^3"],
+          "answer": "9.05 × 10^-3",
+          "hints": [
+            "Keep any zero that sits BETWEEN nonzero digits (the 0 between 9 and 5 stays!).",
+            "Count how many places the decimal point moves right from 0.00905 to 9.05."
+          ],
+          "solution": [
+            "Keep the middle zero: 9.05.",
+            "Moving from 0.00905 to 9.05 shifts the decimal point 3 places right.",
+            "So 0.00905 = 9.05 × 10^-3."
+          ],
+          "wrong": [
+            { "answer": "9.5 × 10^-3", "feedback": "Don't drop zeros between nonzero digits—9.05 is very different from 9.5." },
+            { "answer": "9.05 × 10^-4", "feedback": "Count carefully from the decimal point to right after the 9: two 0s and the 9 make 3 places." },
+            { "answer": "9.05 × 10^3", "feedback": "0.00905 is smaller than 1, so the exponent must be negative." }
+          ]
+        }
+      ],
+      "mentor": "Never drop a zero trapped between two nonzero digits like in 9.05! Only the leading zeros in front or trailing zeros at the very end disappear."
+    },
+    {
+      "heading": "Converting back to standard form",
+      "read": [
+        "To change scientific notation back to **standard form**, look at the **exponent** on `10`. It tells you two things: **which direction** to move the decimal point and **how many places**.",
+        "A **positive exponent** makes a large number: move the decimal point **right** `n` places. Fill any empty loops with zeros.",
+        "A **negative exponent** makes a tiny number between 0 and 1: move the decimal point **left** `n` places, filling any empty loops with zeros."
+      ],
+      "model": {
+        "caption": "Moving the decimal point by the exponent",
+        "rows": [
+          ["Scientific notation", "Exponent tells you", "Move decimal", "Standard form"],
+          ["4.5 × 10^6", "+6 (large)", "6 places right (past 5, plus five 0s)", "4,500,000"],
+          ["3.2 × 10^-4", "-4 (tiny)", "4 places left (past 3, plus three 0s)", "0.00032"]
+        ]
+      },
+      "example": {
+        "problem": "Write 2.75 × 10^5 and 6.1 × 10^-3 in standard form.",
+        "steps": [
+          { "say": "For 2.75 × 10^5, the exponent is +5, so move the decimal point 5 places right.", "why": "Positive exponents make numbers larger." },
+          { "say": "The first 2 places move past 7 and 5, leaving 3 empty places to fill with zeros: 275,000.", "why": "Do not add five zeros onto 275—count total decimal places moved." },
+          { "say": "For 6.1 × 10^-3, the exponent is -3, so move the decimal point 3 places left.", "why": "Negative exponents make numbers smaller (between 0 and 1)." },
+          { "say": "The first place moves past 6, leaving 2 empty places to fill with zeros after the decimal point: 0.0061.", "why": "Check: moving 3 places right from 0.0061 returns to 6.1." }
+        ],
+        "answer": "275,000 and 0.0061"
+      },
+      "try_it": [
+        {
+          "question": "Write 5.04 × 10^4 in standard form.",
+          "kind": "numeric",
+          "answer": "50400",
+          "hints": [
+            "A positive exponent (+4) means move the decimal point 4 places to the right.",
+            "The first 2 places move past 0 and 4. How many zeros go at the end?"
+          ],
+          "solution": [
+            "Start at 5.04 and move the decimal point 4 places right.",
+            "Two places cross 0 and 4 (giving 504), and two more places add two zeros: 50,400."
+          ],
+          "wrong": [
+            { "answer": "5040000", "feedback": "Count total places moved, not zeros added: 2 of the 4 places already crossed the 0 and 4." },
+            { "answer": "5040", "feedback": "Moving past 0 and 4 uses 2 places, leaving 2 more places (two zeros), not one." },
+            { "answer": "0.000504", "feedback": "The exponent +4 is positive, so move the decimal point right to make a large number." }
+          ]
+        },
+        {
+          "question": "Write 3.8 × 10^-4 in standard form.",
+          "kind": "numeric",
+          "answer": "0.00038",
+          "hints": [
+            "A negative exponent (-4) means move the decimal point 4 places to the left.",
+            "The first place crosses the 3, leaving 3 empty spots after the decimal point."
+          ],
+          "solution": [
+            "Start at 3.8 and move the decimal point 4 places left.",
+            "One place crosses 3, and three more places put three zeros between the decimal point and 3: 0.00038."
+          ],
+          "wrong": [
+            { "answer": "0.000038", "feedback": "One of the 4 places already crossed the 3, so only 3 zeros go after the decimal point." },
+            { "answer": "0.0038", "feedback": "0.0038 is 3 places left (10^-3). Move 4 places left for 10^-4." },
+            { "answer": "38000", "feedback": "The exponent -4 is negative, so move left to get a number less than 1." }
+          ]
+        }
+      ],
+      "mentor": "Here's a sanity check: positive exponent means big (10 or more); negative exponent means small (less than 1). That one check catches direction errors immediately."
+    }
+  ],
+  "mistake": {
+    "problem": "Maya wrote 5.6 × 10^4 in standard form as 560,000.",
+    "work": [
+      "5.6 × 10^4",
+      "The exponent is 4, so tack 4 zeros onto 56.",
+      "Answer: 560,000"
+    ],
+    "what_went_wrong": "Maya tacked 4 zeros onto the digits instead of moving the decimal point 4 places to the right. Moving past the 6 already uses 1 of the 4 places.",
+    "fix": "Start at 5.6 and move the decimal point 4 places right: 1 place past 6 gives 56, and the remaining 3 places add three zeros, giving 56,000."
+  },
+  "summary": [
+    "In scientific notation a × 10^n, the first factor a must satisfy 1 ≤ a < 10 and n is an integer.",
+    "Large numbers (10 or greater) get positive exponents; small numbers (between 0 and 1) get negative exponents.",
+    "To convert between forms, count total decimal places moved—not the number of zeros."
+  ],
+  "faith": "Large and tiny measurements in science show remarkable order—Psalm 147:4 reminds us that God knows the number of the stars and calls each one by name.",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Write 620,000 in scientific notation.",
+      "kind": "multiple_choice",
+      "choices": ["6.2 × 10^5", "6.2 × 10^4", "62 × 10^4", "6.2 × 10^-5"],
+      "answer": "6.2 × 10^5",
+      "hints": [
+        "Place the decimal point after the 6 so the first factor is between 1 and 10.",
+        "Count how many places the decimal moves from the right end of 620,000 to 6.2."
+      ],
+      "solution": [
+        "6.2 satisfies 1 ≤ a < 10.",
+        "The decimal point moves 5 places left (across four zeros and the 2), so 620,000 = 6.2 × 10^5."
+      ],
+      "wrong": [
+        { "answer": "6.2 × 10^4", "feedback": "There are 4 zeros, plus the digit 2 that the decimal crosses—5 places in all." },
+        { "answer": "62 × 10^4", "feedback": "The first factor must be less than 10, and 62 is greater than 10." },
+        { "answer": "6.2 × 10^-5", "feedback": "620,000 is a large number, so the exponent on 10 is positive." }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Write 0.0000091 in scientific notation.",
+      "kind": "multiple_choice",
+      "choices": ["9.1 × 10^-6", "9.1 × 10^-5", "9.1 × 10^6", "91 × 10^-7"],
+      "answer": "9.1 × 10^-6",
+      "hints": [
+        "Since 0.0000091 is less than 1, the exponent is negative.",
+        "Count every place right from the decimal point to right after the 9."
+      ],
+      "solution": [
+        "The first factor between 1 and 10 is 9.1.",
+        "The decimal moves 6 places right (five zeros and the 9), giving 9.1 × 10^-6."
+      ],
+      "wrong": [
+        { "answer": "9.1 × 10^-5", "feedback": "Count the five zeros after the decimal point PLUS the 9 itself—that's 6 places." },
+        { "answer": "9.1 × 10^6", "feedback": "A positive exponent gives 9,100,000. Numbers between 0 and 1 need a negative exponent." },
+        { "answer": "91 × 10^-7", "feedback": "91 is not less than 10. Keep the first factor between 1 and 10." }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Write 7.35 × 10^5 in standard form.",
+      "kind": "numeric",
+      "answer": "735000",
+      "hints": [
+        "Move the decimal point 5 places to the right.",
+        "Two places cross 3 and 5. How many zeros fill the remaining places?"
+      ],
+      "solution": [
+        "Start at 7.35 and shift 5 places right.",
+        "Two shifts cross 3 and 5 (making 735), and three remaining shifts add three zeros: 735,000."
+      ],
+      "wrong": [
+        { "answer": "73500000", "feedback": "Two of the 5 shifts crossed 3 and 5, so add 3 zeros at the end, not 5." },
+        { "answer": "73500", "feedback": "That only shifted 4 places right. Shift 5 places for 10^5." }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Write 1.9 × 10^-3 in standard form.",
+      "kind": "numeric",
+      "answer": "0.0019",
+      "hints": [
+        "A negative exponent (-3) means move the decimal point 3 places to the left.",
+        "One place crosses the 1, leaving 2 places to fill with zeros."
+      ],
+      "solution": [
+        "Start at 1.9 and shift 3 places left.",
+        "One shift crosses 1, and two more add two zeros after the decimal point: 0.0019."
+      ],
+      "wrong": [
+        { "answer": "0.00019", "feedback": "That shifted 4 places left instead of 3. Only 2 zeros sit between the decimal point and 1." },
+        { "answer": "1900", "feedback": "The exponent -3 is negative, so move left to make a number smaller than 1." }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Light travels about 300,000 kilometers in one second. How is 300,000 written in scientific notation?",
+      "kind": "multiple_choice",
+      "choices": ["3 × 10^5", "3 × 10^6", "30 × 10^4", "3 × 10^-5"],
+      "answer": "3 × 10^5",
+      "hints": [
+        "The first factor between 1 and 10 is 3.",
+        "Count how many places the decimal point moves left from 300,000 to 3."
+      ],
+      "solution": [
+        "Moving from 300,000 to 3 shifts the decimal point 5 places left.",
+        "So 300,000 = 3 × 10^5."
+      ],
+      "wrong": [
+        { "answer": "3 × 10^6", "feedback": "Count the zeros after 3: there are 5 zeros, not 6." },
+        { "answer": "30 × 10^4", "feedback": "30 is not less than 10, so it isn't valid scientific notation." },
+        { "answer": "3 × 10^-5", "feedback": "300,000 is much larger than 1, so the exponent must be positive." }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A grain of pollen has a diameter of 2.5 × 10^-5 meters. Write this diameter in standard form.",
+      "kind": "numeric",
+      "answer": "0.000025",
+      "hints": [
+        "Move the decimal point 5 places to the left because the exponent is -5.",
+        "One place crosses the 2, leaving 4 zeros between the decimal point and 2."
+      ],
+      "solution": [
+        "Start at 2.5 and shift 5 places left.",
+        "One shift crosses 2, and four shifts add four zeros: 0.000025."
+      ],
+      "wrong": [
+        { "answer": "0.0000025", "feedback": "Crossing the 2 uses one of the 5 places, so put 4 zeros after the decimal point, not 5." },
+        { "answer": "0.00025", "feedback": "0.00025 is 4 places left (10^-4). Move 5 places left for 10^-5." }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A city's library system holds 1.4 × 10^6 books, and it adds 250,000 more books this year. How many books does the library have now, in standard form?",
+      "kind": "numeric",
+      "answer": "1650000",
+      "hints": [
+        "First convert 1.4 × 10^6 into standard form.",
+        "1.4 × 10^6 = 1,400,000. Now add 250,000."
+      ],
+      "solution": [
+        "1.4 × 10^6 = 1,400,000.",
+        "1,400,000 + 250,000 = 1,650,000."
+      ],
+      "wrong": [
+        { "answer": "1400000", "feedback": "Don't forget to add the 250,000 new books!" },
+        { "answer": "390000", "feedback": "Check 1.4 × 10^6: moving 6 places right gives 1,400,000, not 140,000." }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why is 42 × 10^5 NOT written in proper scientific notation, and what is the correct scientific notation for the same number?",
+      "kind": "multiple_choice",
+      "choices": [
+        "42 is not less than 10; the correct form is 4.2 × 10^6.",
+        "42 is not less than 10; the correct form is 4.2 × 10^4.",
+        "The exponent 5 is too large; the correct form is 42 × 10^2.",
+        "Scientific notation cannot use odd exponents like 5."
+      ],
+      "answer": "42 is not less than 10; the correct form is 4.2 × 10^6.",
+      "hints": [
+        "Check the rule 1 ≤ a < 10 for the first factor.",
+        "Rewrite 42 as 4.2 × 10^1, then multiply by 10^5 (or convert 42 × 10^5 = 4,200,000 first)."
+      ],
+      "solution": [
+        "In scientific notation, the first factor must be less than 10, and 42 ≥ 10.",
+        "42 × 10^5 = 4,200,000 = 4.2 × 10^6."
+      ],
+      "wrong": [
+        { "answer": "42 is not less than 10; the correct form is 4.2 × 10^4.", "feedback": "Making 42 ten times smaller (4.2) means 10^5 must become ten times larger (10^6) to keep the value equal." },
+        { "answer": "The exponent 5 is too large; the correct form is 42 × 10^2.", "feedback": "Any integer exponent is fine, and 42 still breaks the rule 1 ≤ a < 10." },
+        { "answer": "Scientific notation cannot use odd exponents like 5.", "feedback": "Any integer exponent—even, odd, positive, negative, or zero—is allowed." }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Noah converted 8.4 × 10^-3 to standard form and wrote 0.00084. What went wrong?",
+      "kind": "multiple_choice",
+      "choices": [
+        "He placed 3 zeros after the decimal point instead of moving the decimal point 3 places left; the standard form is 0.0084.",
+        "He moved the decimal point left instead of right; the standard form is 8,400.",
+        "He dropped the 4; the standard form is 0.008.",
+        "Nothing went wrong; 0.00084 is correct."
+      ],
+      "answer": "He placed 3 zeros after the decimal point instead of moving the decimal point 3 places left; the standard form is 0.0084.",
+      "hints": [
+        "Start at 8.4 and move the decimal point 3 places to the left.",
+        "Crossing the 8 takes 1 of the 3 places, leaving how many zeros after the decimal point?"
+      ],
+      "solution": [
+        "Moving 3 places left from 8.4 crosses the 8 (1 place) and adds 2 zeros (2 more places).",
+        "So 8.4 × 10^-3 = 0.0084, not 0.00084."
+      ],
+      "wrong": [
+        { "answer": "He moved the decimal point left instead of right; the standard form is 8,400.", "feedback": "A negative exponent makes the number smaller, so moving left is the right direction." },
+        { "answer": "He dropped the 4; the standard form is 0.008.", "feedback": "Both digits 8 and 4 stay in the number." },
+        { "answer": "Nothing went wrong; 0.00084 is correct.", "feedback": "Count the places from 0.00084 back to 8.4: that's 4 places, not 3." }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Evaluate 4^3 - 3 × 6.",
+      "kind": "numeric",
+      "answer": "46",
+      "hints": [
+        "Evaluate the exponent 4^3 first, then multiply 3 × 6, then subtract.",
+        "4^3 = 4 × 4 × 4 = 64."
+      ],
+      "solution": [
+        "4^3 = 64.",
+        "3 × 6 = 18.",
+        "64 - 18 = 46."
+      ],
+      "wrong": [
+        { "answer": "366", "feedback": "Multiply 3 × 6 before subtracting from 64—don't do (64 - 3) × 6." },
+        { "answer": "-6", "feedback": "Check 4^3: it means 4 × 4 × 4 = 64, not 4 × 3 = 12." }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "What is 0.36 × 10^4?",
+      "kind": "numeric",
+      "answer": "3600",
+      "hints": [
+        "10^4 = 10,000, so move the decimal point 4 places to the right.",
+        "Two places cross 3 and 6, and two more places add zeros."
+      ],
+      "solution": [
+        "Start at 0.36 and shift 4 places right.",
+        "Crossing 3 and 6 gives 36, and two remaining shifts add two zeros: 3,600."
+      ],
+      "wrong": [
+        { "answer": "360", "feedback": "That moved 3 places right (10^3). Move 4 places right for 10^4." },
+        { "answer": "360000", "feedback": "Two of the 4 places already crossed the 3 and 6, so add 2 zeros, not 4." }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A telescope receives 3.2 × 10^4 data packets every minute. How many packets does it receive in 1 hour (60 minutes)? Choose the answer in scientific notation.",
+      "kind": "multiple_choice",
+      "choices": ["1.92 × 10^6", "1.92 × 10^5", "19.2 × 10^5", "1.92 × 10^7"],
+      "answer": "1.92 × 10^6",
+      "hints": [
+        "Convert 3.2 × 10^4 to standard form first, then multiply by 60.",
+        "32,000 × 60 = 1,920,000. Now write 1,920,000 in scientific notation."
+      ],
+      "solution": [
+        "3.2 × 10^4 = 32,000 packets per minute.",
+        "In 60 minutes: 32,000 × 60 = 1,920,000 packets.",
+        "Move the decimal 6 places left: 1,920,000 = 1.92 × 10^6."
+      ],
+      "wrong": [
+        { "answer": "1.92 × 10^5", "feedback": "32,000 × 60 is over 1 million (1,920,000), not 192,000." },
+        { "answer": "19.2 × 10^5", "feedback": "19.2 is not less than 10, so shift one more place left to 1.92 and add 1 to the exponent." },
+        { "answer": "1.92 × 10^7", "feedback": "1.92 × 10^7 is 19,200,000, which is ten times too large." }
+      ]
+    }
+  ]
+}

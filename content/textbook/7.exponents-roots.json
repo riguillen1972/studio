@@ -1,0 +1,510 @@
+{
+  "version": 2,
+  "skill_id": "7.exponents-roots",
+  "title": "Powers and square roots",
+  "hook": "The school garden club is building a square raised bed with an area of 64 square feet, and a smaller square herb planter with an area of 40 square feet. How long is each side of the 64-square-foot bed—and how can you tell which two whole numbers the side length of the 40-square-foot planter lies between?",
+  "goal": "I can evaluate powers (including negative bases with and without parentheses), find square roots of perfect squares, and tell which two whole numbers a square root lies between.",
+  "vocabulary": [
+    { "term": "base", "meaning": "the number being multiplied repeatedly in a power", "example": "In (-3)^2, the base is -3. In -3^2, the base is 3." },
+    { "term": "exponent", "meaning": "the number after ^ that tells how many times to multiply the base by itself", "example": "In 4^3, the exponent is 3, so 4^3 = 4 × 4 × 4 = 64." },
+    { "term": "perfect square", "meaning": "a whole number made by squaring a whole number", "example": "49 is a perfect square because 7^2 = 49." },
+    { "term": "square root", "meaning": "a nonnegative number whose square equals the given number, written with √", "example": "√49 = 7 because 7 × 7 = 49." }
+  ],
+  "warm_up": [
+    {
+      "question": "Evaluate 3^4.",
+      "kind": "numeric",
+      "answer": "81",
+      "hints": [
+        "An exponent tells how many times to multiply the base 3 by itself.",
+        "Multiply 3 × 3 × 3 × 3 one step at a time: 3 × 3 = 9, then 9 × 3 = 27."
+      ],
+      "solution": [
+        "3^4 means four 3s multiplied together: 3 × 3 × 3 × 3.",
+        "3 × 3 = 9, 9 × 3 = 27, and 27 × 3 = 81."
+      ],
+      "wrong": [
+        { "answer": "12", "feedback": "An exponent means repeated multiplication, not 3 × 4. Multiply 3 by itself four times." },
+        { "answer": "27", "feedback": "27 is 3^3 (three 3s). Multiply by one more 3 for 3^4." },
+        { "answer": "64", "feedback": "It looks like you computed 4^3 instead of 3^4. Keep 3 as the base and 4 as the exponent." }
+      ]
+    },
+    {
+      "question": "Evaluate 2^3 + 5 × 4.",
+      "kind": "numeric",
+      "answer": "28",
+      "hints": [
+        "Use the order of operations: evaluate the exponent first, then multiply, then add.",
+        "2^3 = 2 × 2 × 2 = 8, and 5 × 4 = 20."
+      ],
+      "solution": [
+        "Evaluate the power first: 2^3 = 2 × 2 × 2 = 8.",
+        "Multiply next: 5 × 4 = 20.",
+        "Add last: 8 + 20 = 28."
+      ],
+      "wrong": [
+        { "answer": "52", "feedback": "Multiply 5 × 4 before adding 8 + 5." },
+        { "answer": "26", "feedback": "Check 2^3: it means 2 × 2 × 2 = 8, not 2 × 3 = 6." }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Powers and negative bases: (-3)^2 vs -3^2",
+      "read": [
+        "Parentheses around a negative number change everything. In **(-3)^2**, the parentheses glue the minus sign to the 3, so the base is `-3`. You multiply `(-3) × (-3) = 9`.",
+        "Without parentheses, **-3^2** means the opposite of `3^2`. By the order of operations, you square `3` first to get `9`, and then apply the minus sign in front to get `-9`.",
+        "When the base IS negative, watch whether the exponent is **even** or **odd**. An even number of negative factors pairs up into a **positive** answer, while an odd number of negative factors leaves one minus sign over, giving a **negative** answer."
+      ],
+      "model": {
+        "caption": "Comparing (-3)^n and -3^n",
+        "rows": [
+          ["Expression", "Base", "What it means", "Value"],
+          ["(-3)^2", "-3", "(-3) × (-3)", "9"],
+          ["-3^2", "3", "-(3 × 3)", "-9"],
+          ["(-3)^3", "-3", "(-3) × (-3) × (-3)", "-27"],
+          ["-3^3", "3", "-(3 × 3 × 3)", "-27"]
+        ]
+      },
+      "example": {
+        "problem": "Compare (-5)^2 and -5^2, then evaluate (-2)^3.",
+        "steps": [
+          { "say": "For (-5)^2, the base is -5: (-5) × (-5) = 25.", "why": "Two negative factors multiply to a positive number." },
+          { "say": "For -5^2, there are no parentheses, so the base is 5: -(5 × 5) = -25.", "why": "Exponents happen before taking the opposite." },
+          { "say": "For (-2)^3, multiply -2 three times: (-2) × (-2) = 4, and 4 × (-2) = -8.", "why": "Three negative factors (an odd count) give a negative result." }
+        ],
+        "answer": "(-5)^2 = 25, -5^2 = -25, and (-2)^3 = -8."
+      },
+      "try_it": [
+        {
+          "question": "Evaluate -6^2.",
+          "kind": "numeric",
+          "answer": "-36",
+          "hints": [
+            "Notice there are no parentheses around -6.",
+            "Evaluate 6^2 = 36 first, then put the negative sign in front."
+          ],
+          "solution": [
+            "Without parentheses, -6^2 means -(6^2).",
+            "6^2 = 36, so -(6^2) = -36."
+          ],
+          "wrong": [
+            { "answer": "36", "feedback": "36 is (-6)^2, where parentheses make -6 the base. Without parentheses, square 6 first and keep the negative sign." },
+            { "answer": "-12", "feedback": "6^2 means 6 × 6, not 6 × 2." }
+          ]
+        },
+        {
+          "question": "Evaluate (-3)^4 + (-2)^3.",
+          "kind": "numeric",
+          "answer": "73",
+          "hints": [
+            "Evaluate each power separately before adding.",
+            "(-3)^4 has an even exponent (4), so it is positive. (-2)^3 has an odd exponent (3), so it is negative."
+          ],
+          "solution": [
+            "(-3)^4 = (-3) × (-3) × (-3) × (-3) = 81.",
+            "(-2)^3 = (-2) × (-2) × (-2) = -8.",
+            "81 + (-8) = 73."
+          ],
+          "wrong": [
+            { "answer": "-89", "feedback": "Check (-3)^4: four negative factors multiply to positive 81, not -81." },
+            { "answer": "89", "feedback": "Check (-2)^3: three negative factors multiply to -8, not +8." },
+            { "answer": "-73", "feedback": "81 + (-8) keeps the sign of the number with the larger absolute value, which is +81." }
+          ]
+        }
+      ],
+      "mentor": "Always ask one quick question before multiplying: are there parentheses around the minus sign? That single check prevents half the sign slips in algebra."
+    },
+    {
+      "heading": "Square roots of perfect squares",
+      "read": [
+        "Squaring a number multiplies it by itself: `8^2 = 64`. A **square root** runs that process in reverse. The symbol `√` asks: *What nonnegative number multiplies by itself to make this number?*",
+        "So for the 64-square-foot garden bed, each side is `√64 = 8` feet because `8 × 8 = 64`. Numbers like `1, 4, 9, 16, …, 225` are called **perfect squares** because their square roots are whole numbers.",
+        "When you see `√` in an expression, find the square root first—like a grouping symbol—before adding or subtracting."
+      ],
+      "model": {
+        "caption": "Perfect squares from 1^2 to 15^2 and their square roots",
+        "rows": [
+          ["Square", "Root", "Square", "Root", "Square", "Root"],
+          ["1^2 = 1", "√1 = 1", "6^2 = 36", "√36 = 6", "11^2 = 121", "√121 = 11"],
+          ["2^2 = 4", "√4 = 2", "7^2 = 49", "√49 = 7", "12^2 = 144", "√144 = 12"],
+          ["3^2 = 9", "√9 = 3", "8^2 = 64", "√64 = 8", "13^2 = 169", "√169 = 13"],
+          ["4^2 = 16", "√16 = 4", "9^2 = 81", "√81 = 9", "14^2 = 196", "√196 = 14"],
+          ["5^2 = 25", "√25 = 5", "10^2 = 100", "√100 = 10", "15^2 = 225", "√225 = 15"]
+        ]
+      },
+      "example": {
+        "problem": "Evaluate √144 + √36.",
+        "steps": [
+          { "say": "Find √144 by asking what nonnegative number squared equals 144: 12 × 12 = 144, so √144 = 12.", "why": "The square root undoes squaring." },
+          { "say": "Find √36: 6 × 6 = 36, so √36 = 6.", "why": "Evaluate each square root before adding." },
+          { "say": "Add the two results: 12 + 6 = 18.", "why": "Now combine the evaluated terms." }
+        ],
+        "answer": "√144 + √36 = 18"
+      },
+      "try_it": [
+        {
+          "question": "What is √196?",
+          "kind": "numeric",
+          "answer": "14",
+          "hints": [
+            "Ask yourself: which whole number multiplied by itself equals 196?",
+            "10^2 = 100 and 15^2 = 225, so test whole numbers between 10 and 15 whose square ends in 6."
+          ],
+          "solution": [
+            "Test 14 × 14: 14 × 10 = 140 and 14 × 4 = 56, and 140 + 56 = 196.",
+            "So √196 = 14."
+          ],
+          "wrong": [
+            { "answer": "98", "feedback": "98 is 196 ÷ 2. A square root asks what number times ITSELF equals 196, not half of 196." },
+            { "answer": "16", "feedback": "Check 16 × 16 = 256, which is bigger than 196. Try a slightly smaller whole number." },
+            { "answer": "13", "feedback": "13 × 13 = 169, which is a bit less than 196. Go up by one." }
+          ]
+        },
+        {
+          "question": "Evaluate √225 - √64.",
+          "kind": "numeric",
+          "answer": "7",
+          "hints": [
+            "Find √225 and √64 separately first.",
+            "15 × 15 = 225 and 8 × 8 = 64. Now subtract."
+          ],
+          "solution": [
+            "√225 = 15 because 15^2 = 225.",
+            "√64 = 8 because 8^2 = 64.",
+            "15 - 8 = 7."
+          ],
+          "wrong": [
+            { "answer": "161", "feedback": "Subtract the square roots after evaluating them, rather than doing 225 - 64 inside the root." },
+            { "answer": "17", "feedback": "Check √64: 8 × 8 = 64, and subtract 8 from 15." }
+          ]
+        }
+      ],
+      "mentor": "Knowing the perfect squares up to 15^2 = 225 by heart turns square roots into fast lookups—and it makes estimating non-perfect squares much smoother next."
+    },
+    {
+      "heading": "Finding which two whole numbers a square root lies between",
+      "read": [
+        "Most numbers aren't perfect squares—like our 40-square-foot herb planter! Its side length is `√40`, which doesn't come out to a whole number.",
+        "To trap `√40` between two consecutive whole numbers, find the **closest perfect square below 40** and the **closest perfect square above 40**. Since `36 < 40 < 49`, we know `√36 < √40 < √49`.",
+        "Taking the square roots of the two perfect squares gives `6 < √40 < 7`. So `√40` lies between **6 and 7** (and because 40 is closer to 36 than to 49, `√40` is closer to 6)."
+      ],
+      "model": {
+        "caption": "Trapping square roots between two consecutive whole numbers",
+        "rows": [
+          ["Square root", "Nearest perfect squares", "Root bounds", "Lies between"],
+          ["√10", "9 < 10 < 16", "√9 < √10 < √16", "3 and 4"],
+          ["√40", "36 < 40 < 49", "√36 < √40 < √49", "6 and 7"],
+          ["√75", "64 < 75 < 81", "√64 < √75 < √81", "8 and 9"],
+          ["√130", "121 < 130 < 144", "√121 < √130 < √144", "11 and 12"]
+        ]
+      },
+      "example": {
+        "problem": "Find which two consecutive whole numbers √40 lies between, and tell which one it is closer to.",
+        "steps": [
+          { "say": "List perfect squares near 40: 6^2 = 36 and 7^2 = 49.", "why": "We want the closest perfect square below 40 and the closest one above 40." },
+          { "say": "Write the inequality: 36 < 40 < 49, so √36 < √40 < √49, which means 6 < √40 < 7.", "why": "If a number is between two values, its square root is between their square roots." },
+          { "say": "Compare distances: 40 - 36 = 4, while 49 - 40 = 9.", "why": "40 is closer to 36 than to 49, so √40 is closer to 6." }
+        ],
+        "answer": "√40 lies between 6 and 7, and is closer to 6."
+      },
+      "try_it": [
+        {
+          "question": "Which two consecutive whole numbers does √58 lie between?",
+          "kind": "multiple_choice",
+          "choices": ["6 and 7", "7 and 8", "8 and 9", "28 and 30"],
+          "answer": "7 and 8",
+          "hints": [
+            "Find the perfect square right below 58 and the perfect square right above 58.",
+            "7^2 = 49 and 8^2 = 64. Where does 58 sit?"
+          ],
+          "solution": [
+            "49 < 58 < 64.",
+            "Since √49 = 7 and √64 = 8, √58 lies between 7 and 8."
+          ],
+          "wrong": [
+            { "answer": "6 and 7", "feedback": "6^2 = 36 and 7^2 = 49, and 58 is larger than 49." },
+            { "answer": "8 and 9", "feedback": "8^2 = 64 and 9^2 = 81, and 58 is smaller than 64." },
+            { "answer": "28 and 30", "feedback": "You divided 58 by 2 instead of looking for perfect squares near 58." }
+          ]
+        },
+        {
+          "question": "Which whole number is closest to √78?",
+          "kind": "numeric",
+          "answer": "9",
+          "hints": [
+            "First find which two whole numbers √78 lies between: check 8^2 and the next square above it.",
+            "Compare how far 78 is from 8^2 = 64 versus how far 78 is from the next perfect square above 78."
+          ],
+          "solution": [
+            "64 < 78 < 81, so √78 is between 8 and 9.",
+            "78 is 14 away from 64, and 3 away from 81.",
+            "Because 78 is much closer to 81, √78 is closest to 9."
+          ],
+          "wrong": [
+            { "answer": "8", "feedback": "8^2 = 64 is 14 away from 78, while the next perfect square above 78 (81) is only 3 away." },
+            { "answer": "39", "feedback": "39 is half of 78. A square root asks what number squared is close to 78." }
+          ]
+        }
+      ],
+      "mentor": "Trapping a root between two consecutive perfect squares works for any number—no guessing needed."
+    }
+  ],
+  "mistake": {
+    "problem": "Devon evaluated -7^2 + √50 and wrote that -7^2 = 49 and √50 is between 24 and 26.",
+    "work": [
+      "-7^2 = (-7) × (-7) = 49",
+      "50 ÷ 2 = 25, so √50 is between 24 and 26"
+    ],
+    "what_went_wrong": "Devon made two classic slips: first, -7^2 has no parentheses, so the minus sign isn't squared—only the 7 is squared. Second, taking a square root is not dividing by 2.",
+    "fix": "Without parentheses, -7^2 = -(7 × 7) = -49. For √50, bracket 50 with perfect squares: 49 < 50 < 64, so √50 lies between √49 = 7 and √64 = 8."
+  },
+  "summary": [
+    "Parentheses control the base: (-a)^2 = (-a) × (-a) is positive, while -a^2 = -(a × a) is negative; negative bases with odd exponents stay negative.",
+    "The symbol √ asks for the nonnegative number that squares to give the value inside (for example, √169 = 13 because 13^2 = 169).",
+    "To find which two consecutive whole numbers a square root lies between, bracket the number with the nearest perfect squares below and above it."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Evaluate (-7)^2.",
+      "kind": "numeric",
+      "answer": "49",
+      "hints": [
+        "The parentheses include the negative sign in the base.",
+        "Multiply (-7) × (-7)."
+      ],
+      "solution": [
+        "(-7)^2 = (-7) × (-7) = 49."
+      ],
+      "wrong": [
+        { "answer": "-49", "feedback": "Because -7 is inside parentheses, you multiply (-7) × (-7), and two negatives multiply to a positive." },
+        { "answer": "-14", "feedback": "An exponent of 2 means multiply -7 by itself, not multiply -7 by 2." }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Evaluate -8^2.",
+      "kind": "numeric",
+      "answer": "-64",
+      "hints": [
+        "There are no parentheses around -8, so square 8 first.",
+        "Evaluate 8^2, then apply the negative sign in front."
+      ],
+      "solution": [
+        "-8^2 = -(8 × 8) = -64."
+      ],
+      "wrong": [
+        { "answer": "64", "feedback": "Without parentheses, only 8 is squared. The negative sign stays in front." },
+        { "answer": "-16", "feedback": "8^2 means 8 × 8, not 8 × 2." }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Evaluate √169.",
+      "kind": "numeric",
+      "answer": "13",
+      "hints": [
+        "Think of a whole number between 10 and 15 that squares to 169.",
+        "Notice 169 ends in 9, and 3 × 3 = 9."
+      ],
+      "solution": [
+        "13 × 13 = 169, so √169 = 13."
+      ],
+      "wrong": [
+        { "answer": "14", "feedback": "14 × 14 = 196, which is too large. Try one whole number smaller." },
+        { "answer": "12", "feedback": "12 × 12 = 144, which is too small. Try one whole number larger." }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which two consecutive whole numbers does √92 lie between?",
+      "kind": "multiple_choice",
+      "choices": ["8 and 9", "9 and 10", "10 and 11", "45 and 47"],
+      "answer": "9 and 10",
+      "hints": [
+        "Find the perfect squares right below and right above 92.",
+        "Compare 92 with 9^2 = 81 and 10^2 = 100."
+      ],
+      "solution": [
+        "81 < 92 < 100.",
+        "Taking square roots gives 9 < √92 < 10, so √92 lies between 9 and 10."
+      ],
+      "wrong": [
+        { "answer": "8 and 9", "feedback": "8^2 = 64 and 9^2 = 81, and 92 is greater than 81." },
+        { "answer": "10 and 11", "feedback": "10^2 = 100, and 92 is less than 100." },
+        { "answer": "45 and 47", "feedback": "Square roots do not divide by 2. Bracket 92 between two perfect squares." }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A square quilt has an area of 144 square inches, and a square pillow cover has an area of 81 square inches. How many inches longer is one side of the quilt than one side of the pillow cover?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Find the side length of each square using √144 and √81.",
+        "Subtract the smaller side length from the larger side length."
+      ],
+      "solution": [
+        "Side of quilt: √144 = 12 inches.",
+        "Side of pillow cover: √81 = 9 inches.",
+        "Difference: 12 - 9 = 3 inches."
+      ],
+      "wrong": [
+        { "answer": "63", "feedback": "63 is the difference in areas (144 - 81). Find each side length with square roots first, then subtract." },
+        { "answer": "21", "feedback": "The question asks how many inches LONGER one side is than the other, so subtract rather than adding." }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A science lab has a square tile tray with an area of 52 square centimeters. Between which two whole numbers of centimeters is the side length of the tray?",
+      "kind": "multiple_choice",
+      "choices": ["6 cm and 7 cm", "7 cm and 8 cm", "8 cm and 9 cm", "25 cm and 27 cm"],
+      "answer": "7 cm and 8 cm",
+      "hints": [
+        "The side length of the square tray is √52 cm.",
+        "Check which two perfect squares surround 52: 7^2 = 49 and 8^2 = 64."
+      ],
+      "solution": [
+        "Side length = √52 cm.",
+        "49 < 52 < 64, so 7 < √52 < 8.",
+        "The side length is between 7 cm and 8 cm."
+      ],
+      "wrong": [
+        { "answer": "6 cm and 7 cm", "feedback": "7^2 = 49, and the tray's area is 52, which is larger than 49." },
+        { "answer": "8 cm and 9 cm", "feedback": "8^2 = 64, and 52 is smaller than 64." },
+        { "answer": "25 cm and 27 cm", "feedback": "Dividing 52 by 2 doesn't give a square's side length—use square roots and perfect squares." }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "In a trivia board game, your score changes by (-3)^3 + 4^2 points on your turn. What is the change in your score?",
+      "kind": "numeric",
+      "answer": "-11",
+      "hints": [
+        "Evaluate (-3)^3 and 4^2 first.",
+        "(-3)^3 = -27 and 4^2 = 16. Now add them."
+      ],
+      "solution": [
+        "(-3)^3 = (-3) × (-3) × (-3) = -27.",
+        "4^2 = 16.",
+        "-27 + 16 = -11."
+      ],
+      "wrong": [
+        { "answer": "43", "feedback": "Check (-3)^3: three negative factors multiply to -27, not +27." },
+        { "answer": "11", "feedback": "When adding -27 + 16, the negative number has the larger absolute value, so the sum is negative." }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does (-6)^2 equal 36 while -6^2 equals -36?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Parentheses in (-6)^2 make -6 the base, while in -6^2 only 6 is squared before applying the negative sign.",
+        "In -6^2, the exponent 2 multiplies -6 by 2 instead of squaring it.",
+        "Any number with a negative sign in front must always stay negative, even inside parentheses.",
+        "(-6)^2 means 6 + 6 and -6^2 means -6 × 6."
+      ],
+      "answer": "Parentheses in (-6)^2 make -6 the base, while in -6^2 only 6 is squared before applying the negative sign.",
+      "hints": [
+        "Compare what the base is in (-6)^2 versus -6^2.",
+        "In the order of operations, exponents come before a negative sign out front unless parentheses group the sign with the number."
+      ],
+      "solution": [
+        "In (-6)^2, the base is -6, so (-6) × (-6) = 36.",
+        "In -6^2, the exponent applies only to 6, giving -(6 × 6) = -36."
+      ],
+      "wrong": [
+        { "answer": "In -6^2, the exponent 2 multiplies -6 by 2 instead of squaring it.", "feedback": "Exponents always mean repeated multiplication, never multiplying by the exponent." },
+        { "answer": "Any number with a negative sign in front must always stay negative, even inside parentheses.", "feedback": "Two negatives multiply to a positive, so (-6)^2 = (-6) × (-6) = 36." },
+        { "answer": "(-6)^2 means 6 + 6 and -6^2 means -6 × 6.", "feedback": "Powers are repeated multiplication, not addition." }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Ava says √70 is 35 because 70 ÷ 2 = 35. Which explanation corrects her mistake?",
+      "kind": "multiple_choice",
+      "choices": [
+        "A square root asks what number multiplied by itself gives 70, not half of 70; since 64 < 70 < 81, √70 lies between 8 and 9.",
+        "She should divide 70 by 4 instead of 2, giving 17.5.",
+        "√70 lies between 6 and 7 because 70 ends in 0.",
+        "She rounded down too far; 70 ÷ 2 is 35, so √70 must be 36."
+      ],
+      "answer": "A square root asks what number multiplied by itself gives 70, not half of 70; since 64 < 70 < 81, √70 lies between 8 and 9.",
+      "hints": [
+        "Check Ava's answer by squaring it: 35 × 35 = 1,225, nowhere near 70.",
+        "Which two perfect squares bracket 70?"
+      ],
+      "solution": [
+        "Square root means the reverse of squaring (n × n), not dividing by 2.",
+        "8^2 = 64 and 9^2 = 81, so 64 < 70 < 81 and √70 lies between 8 and 9."
+      ],
+      "wrong": [
+        { "answer": "She should divide 70 by 4 instead of 2, giving 17.5.", "feedback": "17.5 × 17.5 = 306.25, which is still far from 70. Square roots undo squaring, not division by 4." },
+        { "answer": "√70 lies between 6 and 7 because 70 ends in 0.", "feedback": "6^2 = 36 and 7^2 = 49; both are much smaller than 70." },
+        { "answer": "She rounded down too far; 70 ÷ 2 is 35, so √70 must be 36.", "feedback": "36 × 36 = 1,296, not 70. Use perfect squares near 70." }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "How is 5 × 5 × 5 × 5 written as a power using ^?",
+      "kind": "multiple_choice",
+      "choices": ["5^4", "4^5", "5^5", "20^1"],
+      "answer": "5^4",
+      "hints": [
+        "The base is the factor being repeated, and the exponent counts how many times it appears.",
+        "Count how many 5s are multiplied together."
+      ],
+      "solution": [
+        "The repeated factor is 5, and it appears 4 times.",
+        "So 5 × 5 × 5 × 5 = 5^4."
+      ],
+      "wrong": [
+        { "answer": "4^5", "feedback": "The base and exponent are switched: 5 is the factor being multiplied, and 4 is how many times it appears." },
+        { "answer": "5^5", "feedback": "Count the 5s carefully—there are four 5s, not five." },
+        { "answer": "20^1", "feedback": "Powers are repeated multiplication, not adding 5 + 5 + 5 + 5." }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Evaluate 3^3 - 2 × 5.",
+      "kind": "numeric",
+      "answer": "17",
+      "hints": [
+        "Follow the order of operations: exponent first, then multiplication, then subtraction.",
+        "3^3 = 27 and 2 × 5 = 10."
+      ],
+      "solution": [
+        "3^3 = 3 × 3 × 3 = 27.",
+        "2 × 5 = 10.",
+        "27 - 10 = 17."
+      ],
+      "wrong": [
+        { "answer": "125", "feedback": "Multiply 2 × 5 before subtracting from 27—don't do (27 - 2) × 5." },
+        { "answer": "-1", "feedback": "Check 3^3: it means 3 × 3 × 3 = 27, not 3 × 3 = 9." }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Evaluate (-2)^5 + √196 - (-3)^2.",
+      "kind": "numeric",
+      "answer": "-27",
+      "hints": [
+        "Evaluate each of the three pieces first: (-2)^5, √196, and (-3)^2.",
+        "(-2)^5 = -32, √196 = 14, and (-3)^2 = 9. Substitute those values carefully."
+      ],
+      "solution": [
+        "(-2)^5 = -32 (five negative factors give a negative).",
+        "√196 = 14 (since 14^2 = 196).",
+        "(-3)^2 = 9 (two negative factors give a positive).",
+        "-32 + 14 - 9 = -18 - 9 = -27."
+      ],
+      "wrong": [
+        { "answer": "-9", "feedback": "Watch the subtraction sign in front of (-3)^2: (-3)^2 = +9, and subtracting +9 from -18 moves further left on the number line rather than giving -18 + 9." },
+        { "answer": "37", "feedback": "Check (-2)^5: an odd exponent on a negative base gives -32, not +32." },
+        { "answer": "-24", "feedback": "Check 2^5: 2 × 2 × 2 × 2 × 2 = 32, and check √196 = 14." }
+      ]
+    }
+  ]
+}
