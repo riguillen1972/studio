@@ -1,0 +1,706 @@
+{
+  "version": 2,
+  "skill_id": "7.exponent-growth",
+  "title": "Repeated doubling and tripling",
+  "hook": "At noon, 1 student sends a funny mascot meme to 3 friends. One hour later, each of those 3 friends forwards it to 3 new friends, and that pattern repeats every hour! Meanwhile, in science class, a single bacterium doubles every 20 minutes. How can powers tell you the exact count after 5 rounds—and how do you find which round first passes 1,000?",
+  "goal": "I can model repeated doubling and tripling with powers, find the amount after n steps, and find which step first passes a target value.",
+  "vocabulary": [
+    {
+      "term": "growth factor",
+      "meaning": "the number you multiply by at each step of a pattern",
+      "example": "Doubling has a growth factor of 2; tripling has a growth factor of 3."
+    },
+    {
+      "term": "exponential growth",
+      "meaning": "a pattern where a quantity is multiplied by the same growth factor greater than 1 at every step",
+      "example": "1, 3, 9, 27, 81… is exponential growth with a growth factor of 3."
+    },
+    {
+      "term": "initial amount",
+      "meaning": "the starting value at step 0, before any doubling or tripling happens",
+      "example": "If you start with 5 bacteria and double each hour, the amount after n hours is 5 × 2^n."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "How is (3/4) × (3/4) × (3/4) × (3/4) written in exponential form?",
+      "kind": "multiple_choice",
+      "choices": ["(3/4)^4", "3^4/4", "(3/4)^3", "4^(3/4)"],
+      "answer": "(3/4)^4",
+      "hints": [
+        "Count how many times the fraction 3/4 is used as a factor.",
+        "Use parentheses around the fraction so the exponent applies to both numerator and denominator."
+      ],
+      "solution": [
+        "The factor 3/4 appears 4 times in the product.",
+        "With parentheses around the fraction base, it is (3/4)^4."
+      ],
+      "wrong": [
+        {
+          "answer": "3^4/4",
+          "feedback": "Without parentheses, the exponent 4 only applies to the top (3), not the denominator 4."
+        },
+        {
+          "answer": "(3/4)^3",
+          "feedback": "Count the factors of 3/4, not the three × signs between them—there are 4 factors."
+        },
+        {
+          "answer": "4^(3/4)",
+          "feedback": "The repeated factor (3/4) is the base, and the count (4) is the exponent."
+        }
+      ]
+    },
+    {
+      "question": "Evaluate (2/3)^3.",
+      "kind": "numeric",
+      "answer": "8/27",
+      "hints": [
+        "Write (2/3)^3 in expanded form: (2/3) × (2/3) × (2/3).",
+        "Multiply numerators (2 × 2 × 2) and denominators (3 × 3 × 3)."
+      ],
+      "solution": [
+        "(2/3)^3 = (2/3) × (2/3) × (2/3).",
+        "Top: 2 × 2 × 2 = 8. Bottom: 3 × 3 × 3 = 27. Answer: 8/27."
+      ],
+      "wrong": [
+        {
+          "answer": "6/9",
+          "feedback": "An exponent means repeated multiplication (2 × 2 × 2 and 3 × 3 × 3), not multiplying by 3."
+        },
+        {
+          "answer": "8/3",
+          "feedback": "The parentheses mean the denominator 3 is also cubed: 3 × 3 × 3 = 27."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Doubling and tripling from 1 with powers",
+      "read": [
+        "Suppose you start with `1` item at **step 0**, and at every step the amount **triples** (multiplies by `3`). Step 1 gives `3`, Step 2 gives `3 × 3 = 9`, Step 3 gives `3 × 3 × 3 = 27`, and Step `n` gives **`3^n`**.",
+        "Notice how **step 0** works: before any tripling happens, you have `1`. That matches `3^0 = 1`! And for **doubling** starting at `1` on step 0, Step `n` gives **`2^n`**.",
+        "Always check what happens at **Step 0** vs **Step 1**: if a problem starts with `1` at noon (`Step 0`) and triples each hour, then 5 hours later (`5:00 PM`) is `Step 5`, so `3^5 = 243`."
+      ],
+      "model": {
+        "caption": "Tripling from 1: how the step number matches the exponent",
+        "rows": [
+          ["Step (n)", "What happened", "Power", "Amount"],
+          ["0", "Start (before tripling)", "3^0", "1"],
+          ["1", "1 × 3", "3^1", "3"],
+          ["2", "3 × 3", "3^2", "9"],
+          ["3", "3 × 3 × 3", "3^3", "27"],
+          ["4", "3 × 3 × 3 × 3", "3^4", "81"]
+        ]
+      },
+      "example": {
+        "problem": "A chain message starts with 1 student at 1:00 PM (step 0). Each hour, every person who newly received it forwards it to 3 new friends. How many new friends receive the message at 6:00 PM?",
+        "steps": [
+          {
+            "say": "Count how many hours (steps) pass from 1:00 PM to 6:00 PM: 6 - 1 = 5 steps.",
+            "why": "Each hour is one tripling step."
+          },
+          {
+            "say": "Since it starts with 1 person and triples each step, the formula for step n is 3^n.",
+            "why": "Every person forwards to 3 new friends, multiplying the count by 3."
+          },
+          {
+            "say": "Evaluate 3^5: 3 × 3 × 3 × 3 × 3 = 243.",
+            "why": "Multiply five 3s together: 81 × 3 = 243."
+          }
+        ],
+        "answer": "243 new friends receive the message at 6:00 PM."
+      },
+      "try_it": [
+        {
+          "question": "A single cell splits into 2 cells every hour. Starting with 1 cell at hour 0, how many cells are there after 6 hours?",
+          "kind": "numeric",
+          "answer": "64",
+          "hints": [
+            "Doubling 6 times from 1 gives 2^6.",
+            "Multiply 2 × 2 × 2 × 2 × 2 × 2."
+          ],
+          "solution": [
+            "After 6 doublings starting from 1, the count is 2^6.",
+            "2^1 = 2, 2^2 = 4, 2^3 = 8, 2^4 = 16, 2^5 = 32, 2^6 = 64 cells."
+          ],
+          "wrong": [
+            {
+              "answer": "12",
+              "feedback": "Doubling 6 times means multiplying six 2s together (2^6), not 2 × 6."
+            },
+            {
+              "answer": "32",
+              "feedback": "32 is 2^5 (after 5 hours). Double one more time for 6 hours."
+            },
+            {
+              "answer": "128",
+              "feedback": "128 is 2^7 (7 hours). Count carefully from hour 0 (1) up to hour 6."
+            }
+          ]
+        },
+        {
+          "question": "A science video starts with 1 share at minute 0, and every 10 minutes the number of new shares triples. Which expression gives the number of new shares after 7 ten-minute rounds?",
+          "kind": "multiple_choice",
+          "choices": ["3^7", "7^3", "3 × 7", "2^7"],
+          "answer": "3^7",
+          "hints": [
+            "Which number is the growth factor (what you multiply by each round)?",
+            "Tripling 7 times multiplies 3 by itself 7 times."
+          ],
+          "solution": [
+            "Tripling means multiplying by 3 each round, so 3 is the base.",
+            "After 7 rounds, you multiply seven 3s: 3^7."
+          ],
+          "wrong": [
+            {
+              "answer": "7^3",
+              "feedback": "The base is the growth factor (3 for tripling), and the exponent is the number of rounds (7)."
+            },
+            {
+              "answer": "3 × 7",
+              "feedback": "3 × 7 adds 3 seven times, instead of multiplying by 3 seven times."
+            },
+            {
+              "answer": "2^7",
+              "feedback": "Base 2 is for doubling. Tripling uses base 3."
+            }
+          ]
+        }
+      ],
+      "mentor": "Remember: the growth factor (2 for doubling, 3 for tripling) is always the **base**, and the number of steps is the **exponent**!"
+    },
+    {
+      "heading": "Starting with more than 1: a × b^n",
+      "read": [
+        "Most real situations don't start at `1`—maybe a biology dish starts with `5` bacteria at hour 0 and doubles every hour. After 1 hour there are `5 × 2`, after 2 hours `5 × 2 × 2 = 5 × 2^2`, and after `n` hours **`5 × 2^n`**.",
+        "Here is the big order-of-operations trap: **`5 × 2^3` is NOT `10^3`!** The exponent `3` belongs only to the growth factor `2`, NOT to the starting amount `5`.",
+        "Always evaluate the **power first** (`2^3 = 8`), and then multiply by the **initial amount** (`5 × 8 = 40`)."
+      ],
+      "model": {
+        "caption": "Starting with 5 bacteria and doubling each hour: 5 × 2^n",
+        "rows": [
+          ["Hour (n)", "Expression", "Power first, then × 5", "Bacteria"],
+          ["0", "5 × 2^0", "5 × 1", "5"],
+          ["1", "5 × 2^1", "5 × 2", "10"],
+          ["2", "5 × 2^2", "5 × 4", "20"],
+          ["3", "5 × 2^3", "5 × 8", "40"],
+          ["4", "5 × 2^4", "5 × 16", "80"]
+        ]
+      },
+      "example": {
+        "problem": "A baker starts with 6 yeast colonies at hour 0, and the number triples every hour. How many colonies are there after 4 hours?",
+        "steps": [
+          {
+            "say": "Write the model with initial amount 6 and growth factor 3: 6 × 3^n.",
+            "why": "The starting count 6 gets multiplied by 3 four times."
+          },
+          {
+            "say": "Substitute n = 4: 6 × 3^4.",
+            "why": "4 hours means 4 tripling steps."
+          },
+          {
+            "say": "Evaluate the power first: 3^4 = 3 × 3 × 3 × 3 = 81.",
+            "why": "Exponents happen before multiplication—never multiply 6 × 3 first!"
+          },
+          {
+            "say": "Multiply by the starting amount: 6 × 81 = 486.",
+            "why": "There are 486 yeast colonies after 4 hours."
+          }
+        ],
+        "answer": "486 yeast colonies"
+      },
+      "try_it": [
+        {
+          "question": "An invasive pond plant starts with 10 leaves in Week 0 and doubles every week. How many leaves are there after 5 weeks?",
+          "kind": "numeric",
+          "answer": "320",
+          "hints": [
+            "Write the expression: 10 × 2^5.",
+            "Evaluate 2^5 first, then multiply by 10."
+          ],
+          "solution": [
+            "Model: 10 × 2^5.",
+            "2^5 = 32.",
+            "10 × 32 = 320 leaves."
+          ],
+          "wrong": [
+            {
+              "answer": "3200000",
+              "feedback": "Do not multiply 10 × 2 first to get 20^5! Evaluate 2^5 = 32 first, then multiply by 10."
+            },
+            {
+              "answer": "100",
+              "feedback": "Doubling 5 times multiplies by 2^5 = 32, not by 2 × 5 = 10."
+            },
+            {
+              "answer": "160",
+              "feedback": "160 is 10 × 2^4 (after 4 weeks). Double once more for Week 5."
+            }
+          ]
+        },
+        {
+          "question": "A coding club starts with 4 members in Month 0 and triples its membership every month. Which expression gives the number of members after n months?",
+          "kind": "multiple_choice",
+          "choices": ["4 × 3^n", "12^n", "3 × 4^n", "4 + 3^n"],
+          "answer": "4 × 3^n",
+          "hints": [
+            "Which number is the starting amount (multiplied once), and which is the growth factor (repeated n times)?",
+            "Test n = 1: tripling 4 members gives 12 members."
+          ],
+          "solution": [
+            "Start with 4, and multiply by 3 for each of the n months: 4 × 3^n.",
+            "Check n = 0: 4 × 1 = 4; n = 1: 4 × 3 = 12; n = 2: 4 × 9 = 36."
+          ],
+          "wrong": [
+            {
+              "answer": "12^n",
+              "feedback": "Testing n = 2 gives 12^2 = 144, but tripling 12 should give 36! Don't combine 4 × 3 inside the exponent."
+            },
+            {
+              "answer": "3 × 4^n",
+              "feedback": "That starts with 3 members and quadruples! Keep 4 as the start and 3 as the base."
+            },
+            {
+              "answer": "4 + 3^n",
+              "feedback": "Testing n = 0 gives 4 + 1 = 5 instead of 4. Multiply by the starting amount instead of adding."
+            }
+          ]
+        }
+      ],
+      "mentor": "A quick sanity check on any formula: plug in `n = 0` and `n = 1`! If `n = 0` doesn't give your starting amount, something is out of place."
+    },
+    {
+      "heading": "Finding which step first passes a target",
+      "read": [
+        "Sometimes you know the **target value** and want to find **which step first passes it**. Instead of guessing, build a quick step-by-step list multiplying by 2 (or 3) each row.",
+        "When your number lands above the target, check two rows: the row **right before** (still at or below the target) and the row that **passes** it.",
+        "Read the question wording carefully: **passes 500** (or **more than 500**) means strictly greater than 500, while **reaches at least 500** includes 500 itself."
+      ],
+      "model": {
+        "caption": "Finding when 3 × 2^n first passes 200",
+        "rows": [
+          ["Step n", "Value (3 × 2^n)", "Compare to 200"],
+          ["4", "3 × 16 = 48", "Under 200"],
+          ["5", "3 × 32 = 96", "Under 200"],
+          ["6", "3 × 64 = 192", "Still under 200"],
+          ["7", "3 × 128 = 384", "First step over 200!"]
+        ]
+      },
+      "example": {
+        "problem": "A charity starts with $5 in a matching jar on Day 0, and the total doubles every day (5 × 2^n). On which day does the jar first pass $500?",
+        "steps": [
+          {
+            "say": "List the values step by step: Day 0 = $5, Day 1 = $10, Day 2 = $20, Day 3 = $40, Day 4 = $80.",
+            "why": "Each day doubles the previous day's total."
+          },
+          {
+            "say": "Keep doubling: Day 5 = $160, Day 6 = $320, Day 7 = $640.",
+            "why": "Check each step until the total goes past $500."
+          },
+          {
+            "say": "Day 6 ($320) is still under $500, and Day 7 ($640) is over $500.",
+            "why": "Checking both neighbors confirms Day 7 is the very first day past $500."
+          }
+        ],
+        "answer": "Day 7"
+      },
+      "try_it": [
+        {
+          "question": "Starting with 1 bacterium at hour 0, the count triples every hour (3^n). After how many hours does the count first pass 500?",
+          "kind": "numeric",
+          "answer": "6",
+          "hints": [
+            "List powers of 3: 3^1 = 3, 3^2 = 9, 3^3 = 27, 3^4 = 81…",
+            "Keep multiplying by 3 until you reach the first power of 3 greater than 500."
+          ],
+          "solution": [
+            "3^4 = 81, 3^5 = 243 (still under 500).",
+            "3^6 = 243 × 3 = 729 (over 500).",
+            "It first passes 500 after 6 hours."
+          ],
+          "wrong": [
+            {
+              "answer": "5",
+              "feedback": "After 5 hours, 3^5 = 243, which has not passed 500 yet."
+            },
+            {
+              "answer": "7",
+              "feedback": "It already passed 500 one hour earlier! Check the power of 3 right before 3^7."
+            }
+          ]
+        },
+        {
+          "question": "A pond starts with 12 lily pads in Week 0, and the count doubles every week. After how many weeks does the pond first have more than 1,000 lily pads?",
+          "kind": "numeric",
+          "answer": "7",
+          "hints": [
+            "Start at 12 and double each week: 12, 24, 48, 96…",
+            "Keep doubling from Week 4 (192) until you reach the first count over 1,000."
+          ],
+          "solution": [
+            "Week 0: 12, Week 1: 24, Week 2: 48, Week 3: 96, Week 4: 192, Week 5: 384.",
+            "Week 6: 768 (still under 1,000).",
+            "Week 7: 1,536 (first week over 1,000)."
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "At Week 6, 12 × 2^6 = 768, which is still less than 1,000."
+            },
+            {
+              "answer": "8",
+              "feedback": "It passed 1,000 one week earlier! Check the week right before Week 8."
+            }
+          ]
+        }
+      ],
+      "mentor": "Making a quick numbered list (`0, 1, 2, 3…`) keeps you from miscounting which step passed the target!"
+    }
+  ],
+  "mistake": {
+    "problem": "Noah found the number of cells after 3 hours when starting with 4 cells and doubling each hour.",
+    "work": [
+      "Start with 4 and double each hour: 4 × 2^3",
+      "Multiply 4 × 2 = 8",
+      "Raise to the power: 8^3 = 512 cells"
+    ],
+    "what_went_wrong": "Noah multiplied 4 × 2 before applying the exponent 3. That turned the starting amount into 8 and cubed it, instead of doubling 4 three times.",
+    "fix": "Evaluate the power first: 2^3 = 8, then multiply by the starting amount: 4 × 8 = 32 cells. Check by doubling: 4 → 8 → 16 → 32."
+  },
+  "summary": [
+    "Repeated doubling from 1 gives 2^n after n steps, and repeated tripling from 1 gives 3^n after n steps (with step 0 equal to 1).",
+    "When starting with an initial amount a, the amount after n steps is a × b^n—always evaluate the power b^n first, then multiply by a.",
+    "To find when a doubling or tripling pattern first passes a target, list values step by step from step 0 and check both sides of the target."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Starting with 1 cell at step 0, a culture doubles every 30 minutes. How many cells are there after 7 half-hour steps?",
+      "kind": "numeric",
+      "answer": "128",
+      "hints": [
+        "Doubling 7 times from 1 gives 2^7.",
+        "Start from 2^5 = 32 and double twice more."
+      ],
+      "solution": [
+        "Amount after 7 steps = 2^7.",
+        "2^5 = 32, 2^6 = 64, 2^7 = 128 cells."
+      ],
+      "wrong": [
+        {
+          "answer": "64",
+          "feedback": "64 is 2^6 (after 6 steps). Double one more time for 7 steps."
+        },
+        {
+          "answer": "14",
+          "feedback": "Doubling 7 times means 2^7 (multiplying seven 2s), not 2 × 7."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "An algae sample starts with 7 cells on Day 0 and triples every day. How many cells are there after 4 days?",
+      "kind": "numeric",
+      "answer": "567",
+      "hints": [
+        "Write the expression: 7 × 3^4.",
+        "Evaluate 3^4 = 81 first, then multiply by 7."
+      ],
+      "solution": [
+        "3^4 = 3 × 3 × 3 × 3 = 81.",
+        "7 × 81 = 567 cells."
+      ],
+      "wrong": [
+        {
+          "answer": "194481",
+          "feedback": "Evaluate 3^4 first, then multiply by 7—do not raise (7 × 3) to the 4th power."
+        },
+        {
+          "answer": "84",
+          "feedback": "Tripling 4 times multiplies by 3^4 = 81, not by 3 × 4 = 12."
+        },
+        {
+          "answer": "189",
+          "feedback": "189 is 7 × 3^3 (after 3 days). Multiply by one more 3 for Day 4."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "An art account starts with 15 followers in Week 0 and doubles its followers every week. Which expression gives the number of followers after 6 weeks?",
+      "kind": "multiple_choice",
+      "choices": ["15 × 2^6", "30^6", "15 × 6^2", "15 + 2^6"],
+      "answer": "15 × 2^6",
+      "hints": [
+        "15 is the initial amount, and 2 is the growth factor.",
+        "After 6 weeks, 15 has been multiplied by 2 six times."
+      ],
+      "solution": [
+        "Start with 15 and multiply by 2 six times: 15 × 2^6."
+      ],
+      "wrong": [
+        {
+          "answer": "30^6",
+          "feedback": "Do not multiply 15 × 2 together inside the base—only 2 is raised to the 6th power."
+        },
+        {
+          "answer": "15 × 6^2",
+          "feedback": "The growth factor (2 for doubling) is the base, and the number of weeks (6) is the exponent."
+        },
+        {
+          "answer": "15 + 2^6",
+          "feedback": "Doubling multiplies the whole amount by 2 each week, so multiply by 15 rather than adding."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Starting with 1 at step 0, a number pattern triples at each step (3^n). At which step does it first pass 2,000?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "Multiply by 3 step by step: 3, 9, 27, 81, 243, 729…",
+        "Keep multiplying by 3 past 729 to see which step first passes 2,000."
+      ],
+      "solution": [
+        "3^6 = 729 (still under 2,000).",
+        "3^7 = 729 × 3 = 2,187 (over 2,000).",
+        "It first passes 2,000 at step 7."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "At step 6, 3^6 = 729, which is still under 2,000."
+        },
+        {
+          "answer": "8",
+          "feedback": "It already passed 2,000 one step earlier! Check the step right before step 8."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "To promote a school concert, 1 organizer shares the flyer with 3 friends in Round 1. In Round 2, each of those 3 friends shares it with 3 new people, and this tripling continues each round. How many new people receive the flyer in Round 5?",
+      "kind": "numeric",
+      "answer": "243",
+      "hints": [
+        "Round 1 = 3^1 = 3, Round 2 = 3^2 = 9, Round 3 = 3^3 = 27…",
+        "Evaluate 3^5."
+      ],
+      "solution": [
+        "Round 1: 3, Round 2: 9, Round 3: 27, Round 4: 81.",
+        "Round 5: 3^5 = 81 × 3 = 243 new people."
+      ],
+      "wrong": [
+        {
+          "answer": "81",
+          "feedback": "81 is Round 4 (3^4). Multiply by 3 once more for Round 5."
+        },
+        {
+          "answer": "15",
+          "feedback": "Each person passes it to 3 new people, so multiply by 3 five times (3^5), not 3 × 5."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A bakery starts with 2 jars of sourdough starter at 8:00 AM, and the number of jars doubles every 2 hours. How many jars of starter will the bakery have at 6:00 PM that same day?",
+      "kind": "numeric",
+      "answer": "64",
+      "hints": [
+        "First find how many 2-hour doubling steps happen between 8:00 AM and 6:00 PM.",
+        "10 hours ÷ 2 hours per step = 5 doublings. Compute 2 × 2^5."
+      ],
+      "solution": [
+        "From 8:00 AM to 6:00 PM is 10 hours.",
+        "10 ÷ 2 = 5 doubling steps.",
+        "2 × 2^5 = 2 × 32 = 64 jars."
+      ],
+      "wrong": [
+        {
+          "answer": "2048",
+          "feedback": "The jars double every 2 hours, not every 1 hour—so there are 5 doublings in 10 hours, not 10."
+        },
+        {
+          "answer": "32",
+          "feedback": "32 is 2^5 (if you started with 1 jar). Remember the bakery started with 2 jars!"
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A wildlife team releases 15 frogs into a restored marsh in Year 0, and the frog population doubles every year. After how many years will the population first pass 1,000 frogs?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "Start at 15 and double each year: 15, 30, 60, 120…",
+        "Keep doubling past 480 until you land on the first count over 1,000."
+      ],
+      "solution": [
+        "Year 0: 15, Year 1: 30, Year 2: 60, Year 3: 120, Year 4: 240, Year 5: 480.",
+        "Year 6: 960 (still under 1,000).",
+        "Year 7: 1,920 (first year past 1,000)."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "After 6 years, 15 × 2^6 = 960, which is still 40 frogs short of 1,000."
+        },
+        {
+          "answer": "8",
+          "feedback": "It already passed 1,000 one year earlier! Check the year right before Year 8."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does 3 × 2^4 equal 48 and NOT 6^4?",
+      "kind": "multiple_choice",
+      "choices": [
+        "By the order of operations, the exponent 4 applies only to 2 (2^4 = 16), and then you multiply by 3 (3 × 16 = 48).",
+        "Because 3 × 2 is 6, and 6^4 means 6 × 4 = 24, wait—48 is 6 × 8.",
+        "Because you add 3 + 2 = 5 first, then raise 5^4.",
+        "Because 2^4 means 2 × 4 = 8, and 3 × 8 = 24."
+      ],
+      "answer": "By the order of operations, the exponent 4 applies only to 2 (2^4 = 16), and then you multiply by 3 (3 × 16 = 48).",
+      "hints": [
+        "Which comes first in the order of operations: exponents or multiplication?",
+        "Write out 3 × 2^4 in expanded form: 3 × 2 × 2 × 2 × 2."
+      ],
+      "solution": [
+        "3 × 2^4 means 3 × (2 × 2 × 2 × 2) = 3 × 16 = 48.",
+        "6^4 would mean (3 × 2)^4 = 1,296, which multiplies 3 four times instead of once."
+      ],
+      "wrong": [
+        {
+          "answer": "Because 3 × 2 is 6, and 6^4 means 6 × 4 = 24, wait—48 is 6 × 8.",
+          "feedback": "You cannot multiply 3 × 2 before doing the exponent on 2, and 6^4 means 6 × 6 × 6 × 6."
+        },
+        {
+          "answer": "Because you add 3 + 2 = 5 first, then raise 5^4.",
+          "feedback": "3 × 2^4 is multiplication, not addition, and exponents always happen before multiplying."
+        },
+        {
+          "answer": "Because 2^4 means 2 × 4 = 8, and 3 × 8 = 24.",
+          "feedback": "2^4 means 2 × 2 × 2 × 2 = 16, not 2 × 4."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "At Week 0, Plan A starts with 100 stickers and adds 100 each week (100 + 100n). Plan B starts with 2 stickers and doubles each week (2 × 2^n). Which statement is true at Week 10?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Plan B is ahead (2,048 vs. 1,100) because repeated doubling eventually outgrows adding a constant amount.",
+        "Plan A is still ahead (1,100 vs. 1,024) because starting with 100 is too big a lead.",
+        "Plan A and Plan B are tied at 1,100 stickers.",
+        "Plan B is ahead because 2 × 2^10 equals 4^10."
+      ],
+      "answer": "Plan B is ahead (2,048 vs. 1,100) because repeated doubling eventually outgrows adding a constant amount.",
+      "hints": [
+        "Compute Plan A at n = 10: 100 + 100(10).",
+        "Compute Plan B at n = 10: 2 × 2^10 (remember 2^10 = 1,024)."
+      ],
+      "solution": [
+        "At Week 10, Plan A has 100 + 100 × 10 = 1,100 stickers.",
+        "Plan B has 2 × 2^10 = 2 × 1,024 = 2,048 stickers.",
+        "Even though Plan A started much higher, repeated doubling passes constant addition."
+      ],
+      "wrong": [
+        {
+          "answer": "Plan A is still ahead (1,100 vs. 1,024) because starting with 100 is too big a lead.",
+          "feedback": "1,024 is 2^10, and Plan B started with 2, so multiply 2 × 1,024 = 2,048."
+        },
+        {
+          "answer": "Plan A and Plan B are tied at 1,100 stickers.",
+          "feedback": "Compute Plan B at Week 10: 2 × 2^10 = 2,048, not 1,100."
+        },
+        {
+          "answer": "Plan B is ahead because 2 × 2^10 equals 4^10.",
+          "feedback": "2 × 2^10 = 2^11 = 2,048, whereas 4^10 is over a million! Don't multiply the bases."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Evaluate (-0.5)^3.",
+      "kind": "numeric",
+      "answer": "-0.125",
+      "hints": [
+        "Write in expanded form: (-0.5) × (-0.5) × (-0.5).",
+        "Three negative factors multiply to a negative product, and 5 × 5 × 5 = 125 with 3 decimal places."
+      ],
+      "solution": [
+        "(-0.5) × (-0.5) = +0.25.",
+        "0.25 × (-0.5) = -0.125."
+      ],
+      "wrong": [
+        {
+          "answer": "0.125",
+          "feedback": "Check the sign: an odd exponent (3) on a negative base gives a negative answer."
+        },
+        {
+          "answer": "-1.5",
+          "feedback": "An exponent means repeated multiplication (-0.5 × -0.5 × -0.5), not (-0.5) × 3."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "How is (-2/5) × (-2/5) × (-2/5) × (-2/5) written in exponential form?",
+      "kind": "multiple_choice",
+      "choices": ["(-2/5)^4", "-2/5^4", "(-2/5)^3", "(2/5)^4"],
+      "answer": "(-2/5)^4",
+      "hints": [
+        "Count how many factors of (-2/5) are multiplied.",
+        "Keep both the minus sign and the fraction inside parentheses."
+      ],
+      "solution": [
+        "The factor -2/5 appears 4 times, so wrap -2/5 in parentheses and use exponent 4: (-2/5)^4."
+      ],
+      "wrong": [
+        {
+          "answer": "-2/5^4",
+          "feedback": "Without parentheses, only 5 has the exponent 4 and the negative sign is left outside."
+        },
+        {
+          "answer": "(-2/5)^3",
+          "feedback": "Count the factors of -2/5, not the three multiplication signs—there are 4 factors."
+        },
+        {
+          "answer": "(2/5)^4",
+          "feedback": "Don't drop the negative sign from the base (-2/5)."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Lab Dish A starts with 4 bacteria at hour 0 and doubles every hour. Lab Dish B starts with 1 bacterium at hour 0 and triples every hour. After how many hours does Lab Dish B first have MORE bacteria than Lab Dish A?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Make a table comparing Dish A (4 × 2^n) and Dish B (3^n) for n = 0, 1, 2, 3, 4…",
+        "Compare the two dishes at hour 3 and hour 4."
+      ],
+      "solution": [
+        "Hour 0: Dish A = 4, Dish B = 1.",
+        "Hour 1: Dish A = 8, Dish B = 3.",
+        "Hour 2: Dish A = 16, Dish B = 9.",
+        "Hour 3: Dish A = 32, Dish B = 27 (A is still larger).",
+        "Hour 4: Dish A = 64, Dish B = 81 (Dish B is larger for the first time!)."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "At hour 3, Dish A has 4 × 8 = 32 bacteria and Dish B has 3^3 = 27, so Dish A is still ahead."
+        },
+        {
+          "answer": "5",
+          "feedback": "Check hour 4: Dish A has 64 and Dish B has 81, so Dish B already passed Dish A at hour 4."
+        }
+      ]
+    }
+  ]
+}

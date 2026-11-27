@@ -1,0 +1,768 @@
+{
+  "version": 2,
+  "skill_id": "7.compare-scientific",
+  "title": "Compare numbers in scientific notation",
+  "hook": "An indie game studio tracks downloads across three consoles: 9.4 × 10^5, 1.8 × 10^6, and 6.5 × 10^5. Meanwhile, a marine biologist compares a plankton cell (3.6 × 10^-5 m) to a water molecule (3 × 10^-10 m). How can you tell at a glance which number in scientific notation is bigger—and about how many times larger one is than another—without writing out long strings of zeros?",
+  "goal": "I can compare and order numbers written in scientific notation, and estimate how many times larger one number is than another using powers of 10.",
+  "vocabulary": [
+    {
+      "term": "scientific notation",
+      "meaning": "a number written as a × 10^n, where 1 ≤ a < 10 and n is an integer",
+      "example": "1,800,000 = 1.8 × 10^6 and 0.000036 = 3.6 × 10^-5."
+    },
+    {
+      "term": "exponent",
+      "meaning": "the power on 10 in scientific notation, which shows the place-value scale of the number",
+      "example": "In 6.5 × 10^5, the exponent 5 tells you the number is in the hundred thousands."
+    },
+    {
+      "term": "order of magnitude",
+      "meaning": "a comparison by powers of 10 showing roughly how many times larger one quantity is than another",
+      "example": "Because 10^7 ÷ 10^5 = 10^2, a number near 10^7 is about 100 times larger than one near 10^5."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Write 42,000,000 in scientific notation.",
+      "kind": "multiple_choice",
+      "choices": ["4.2 × 10^7", "42 × 10^6", "4.2 × 10^6", "4.2 × 10^8"],
+      "answer": "4.2 × 10^7",
+      "hints": [
+        "Place the decimal point after the 4 so the first factor is between 1 and 10.",
+        "Count all digits to the right of the 4 (the 2 plus six zeros)."
+      ],
+      "solution": [
+        "Move the decimal point 7 places left from the end of 42,000,000 to get 4.2.",
+        "Since 42,000,000 is large, use a positive exponent: 4.2 × 10^7."
+      ],
+      "wrong": [
+        {
+          "answer": "42 × 10^6",
+          "feedback": "In scientific notation, the first factor must be less than 10. Move one more place left so it starts with 4.2."
+        },
+        {
+          "answer": "4.2 × 10^6",
+          "feedback": "Count the 2 as well as the six zeros—there are 7 digits after the 4, not 6."
+        },
+        {
+          "answer": "4.2 × 10^8",
+          "feedback": "Count the places after the 4 carefully: one digit (2) plus six zeros."
+        }
+      ]
+    },
+    {
+      "question": "Write 5.6 × 10^-3 in standard form.",
+      "kind": "numeric",
+      "answer": "0.0056",
+      "hints": [
+        "A negative exponent on 10 makes the number smaller than 1.",
+        "Move the decimal point in 5.6 three places to the left."
+      ],
+      "solution": [
+        "10^-3 means divide by 1,000 (shift the decimal point 3 places left).",
+        "Moving 3 places left from 5.6 fills in two zeros after the decimal point: 0.0056."
+      ],
+      "wrong": [
+        {
+          "answer": "0.00056",
+          "feedback": "Moving past the 5 uses 1 of your 3 shifts left, so you only need two zeros after the decimal point."
+        },
+        {
+          "answer": "0.056",
+          "feedback": "0.056 moves only 2 places left (10^-2). Move 3 places left for 10^-3."
+        },
+        {
+          "answer": "5600",
+          "feedback": "A negative exponent means a small decimal less than 1, so move the decimal point left, not right."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Compare the exponent on 10 first",
+      "read": [
+        "When two positive numbers are written in valid scientific notation (`a × 10^n` with `1 ≤ a < 10`), **always look at the exponent on 10 first**. The exponent tells you the size group—like millions versus hundred thousands.",
+        "If the exponents are different, **the number with the greater exponent is always greater**, even if its front factor looks smaller! For example, `1.8 × 10^6` (`1,800,000`) beats `9.4 × 10^5` (`940,000`) because `6 > 5`.",
+        "Watch out for **negative exponents**: `-3` is greater than `-5` (`-3 > -5`). So `2.1 × 10^-3` (`0.0021`) is greater than `8.9 × 10^-5` (`0.000089`). Only if both numbers have the **same exponent** do you compare the front factors."
+      ],
+      "model": {
+        "caption": "Comparing numbers in scientific notation: exponent first, front factor second",
+        "rows": [
+          ["Pair to compare", "Compare exponents", "Which is greater?"],
+          ["9.4 × 10^5 and 1.8 × 10^6", "5 < 6 (different exponents)", "1.8 × 10^6"],
+          ["4.7 × 10^4 and 4.35 × 10^4", "4 = 4 (same exponent, compare 4.7 > 4.35)", "4.7 × 10^4"],
+          ["8.5 × 10^-5 and 2.1 × 10^-3", "-5 < -3 (different negative exponents)", "2.1 × 10^-3"]
+        ]
+      },
+      "example": {
+        "problem": "Compare 8.9 × 10^4 and 2.3 × 10^5, then compare 7.4 × 10^-6 and 3.1 × 10^-4.",
+        "steps": [
+          {
+            "say": "For 8.9 × 10^4 and 2.3 × 10^5, compare the exponents on 10: 4 and 5.",
+            "why": "Both numbers are in valid scientific notation, so the exponent decides the place-value scale."
+          },
+          {
+            "say": "Since 5 > 4, we know 2.3 × 10^5 > 8.9 × 10^4 without looking at 2.3 and 8.9.",
+            "why": "Check in standard form: 230,000 is larger than 89,000."
+          },
+          {
+            "say": "For 7.4 × 10^-6 and 3.1 × 10^-4, compare the negative exponents: -6 and -4.",
+            "why": "On a number line, -4 sits to the right of -6, so -4 > -6."
+          },
+          {
+            "say": "Since -4 > -6, we get 3.1 × 10^-4 > 7.4 × 10^-6.",
+            "why": "Check in standard form: 0.00031 is larger than 0.0000074."
+          }
+        ],
+        "answer": "2.3 × 10^5 > 8.9 × 10^4, and 3.1 × 10^-4 > 7.4 × 10^-6."
+      },
+      "try_it": [
+        {
+          "question": "Which of these numbers is the greatest?",
+          "kind": "multiple_choice",
+          "choices": ["9.6 × 10^5", "1.4 × 10^6", "8.9 × 10^5", "5.2 × 10^4"],
+          "answer": "1.4 × 10^6",
+          "hints": [
+            "Look at the exponent on 10 in each choice first.",
+            "Which choice has the highest exponent on 10?"
+          ],
+          "solution": [
+            "The exponents are 5, 6, 5, and 4.",
+            "The greatest exponent is 6, so 1.4 × 10^6 (1,400,000) is the greatest number."
+          ],
+          "wrong": [
+            {
+              "answer": "9.6 × 10^5",
+              "feedback": "9.6 is the largest front factor, but its exponent is 5. Compare the exponents on 10 first."
+            },
+            {
+              "answer": "8.9 × 10^5",
+              "feedback": "8.9 × 10^5 has exponent 5, which is smaller than exponent 6."
+            },
+            {
+              "answer": "5.2 × 10^4",
+              "feedback": "Exponent 4 is the smallest exponent in the list."
+            }
+          ]
+        },
+        {
+          "question": "Which of these tiny measurements is the smallest?",
+          "kind": "multiple_choice",
+          "choices": ["4.5 × 10^-4", "9.1 × 10^-6", "1.2 × 10^-5", "7.8 × 10^-4"],
+          "answer": "9.1 × 10^-6",
+          "hints": [
+            "Compare the negative exponents: -4, -6, and -5.",
+            "Which exponent is farthest left on the number line (most negative)?"
+          ],
+          "solution": [
+            "The exponents are -4, -6, -5, and -4.",
+            "Because -6 < -5 < -4, the number with exponent -6 is the smallest: 9.1 × 10^-6."
+          ],
+          "wrong": [
+            {
+              "answer": "4.5 × 10^-4",
+              "feedback": "An exponent of -4 is larger than -5 and -6 (0.00045 is much bigger than 0.0000091)."
+            },
+            {
+              "answer": "1.2 × 10^-5",
+              "feedback": "Compare -5 and -6: -6 is smaller than -5, so 10^-6 beats 10^-5 for being smaller."
+            },
+            {
+              "answer": "7.8 × 10^-4",
+              "feedback": "Exponent -4 makes this one of the largest choices in the list, not the smallest."
+            }
+          ]
+        }
+      ],
+      "mentor": "Think of the exponent as the team's league and the front number as the tiebreaker—only use the front number when two exponents tie!"
+    },
+    {
+      "heading": "Ordering mixed lists of numbers",
+      "read": [
+        "Sometimes a list mixes numbers in **standard form** (`3,200,000`), **invalid scientific notation** (`25 × 10^4`), and **valid scientific notation** (`1.9 × 10^5`). Never compare exponents until every number has `1 ≤ a < 10`!",
+        "Here's a clean routine: first **rewrite** every number into valid scientific notation (`25 × 10^4` becomes `2.5 × 10^5`, and `0.8 × 10^6` becomes `8 × 10^5`).",
+        "Next, **sort by exponent** from least to greatest. Finally, break any ties among numbers with the same exponent by comparing their front decimals digit by digit (`3.15 < 3.8`)."
+      ],
+      "model": {
+        "caption": "Rewriting numbers into valid scientific notation before ordering",
+        "rows": [
+          ["Original number", "Valid scientific notation", "Exponent"],
+          ["25 × 10^4", "2.5 × 10^5", "5"],
+          ["0.8 × 10^6", "8 × 10^5", "5"],
+          ["1.9 × 10^5", "1.9 × 10^5", "5"],
+          ["3,200,000", "3.2 × 10^6", "6"]
+        ]
+      },
+      "example": {
+        "problem": "Order these numbers from least to greatest: 6.4 × 10^5, 45 × 10^4, 1.2 × 10^6, 5.9 × 10^5.",
+        "steps": [
+          {
+            "say": "Check whether every number has 1 ≤ a < 10. All do except 45 × 10^4.",
+            "why": "You can't compare exponents fairly until all front factors are between 1 and 10."
+          },
+          {
+            "say": "Rewrite 45 × 10^4: move the decimal in 45 one place left to 4.5, and raise the exponent from 4 to 5, giving 4.5 × 10^5.",
+            "why": "Making 45 ten times smaller (4.5) and 10^4 ten times larger (10^5) keeps the value equal."
+          },
+          {
+            "say": "Group by exponent: exponent 5 has 4.5 × 10^5, 5.9 × 10^5, and 6.4 × 10^5; exponent 6 has 1.2 × 10^6.",
+            "why": "Exponent 5 is smaller than exponent 6."
+          },
+          {
+            "say": "Order the front factors for exponent 5: 4.5 < 5.9 < 6.4. Then place 1.2 × 10^6 last.",
+            "why": "Match back to the original forms when writing your final order."
+          }
+        ],
+        "answer": "45 × 10^4, 5.9 × 10^5, 6.4 × 10^5, 1.2 × 10^6"
+      },
+      "try_it": [
+        {
+          "question": "Which lists the numbers from least to greatest?",
+          "kind": "multiple_choice",
+          "choices": [
+            "9.2 × 10^6, 3.15 × 10^7, 3.8 × 10^7",
+            "3.15 × 10^7, 3.8 × 10^7, 9.2 × 10^6",
+            "9.2 × 10^6, 3.8 × 10^7, 3.15 × 10^7",
+            "3.8 × 10^7, 3.15 × 10^7, 9.2 × 10^6"
+          ],
+          "answer": "9.2 × 10^6, 3.15 × 10^7, 3.8 × 10^7",
+          "hints": [
+            "Look at the exponents first: 6 is smaller than 7.",
+            "To compare 3.15 × 10^7 and 3.8 × 10^7, compare 3.15 and 3.80."
+          ],
+          "solution": [
+            "9.2 × 10^6 has exponent 6, so it is smallest.",
+            "Both remaining numbers have exponent 7; comparing tenths shows 3.15 < 3.80.",
+            "Least to greatest: 9.2 × 10^6, 3.15 × 10^7, 3.8 × 10^7."
+          ],
+          "wrong": [
+            {
+              "answer": "3.15 × 10^7, 3.8 × 10^7, 9.2 × 10^6",
+              "feedback": "Compare the exponents first: 10^6 is ten times smaller than 10^7, so 9.2 × 10^6 goes first."
+            },
+            {
+              "answer": "9.2 × 10^6, 3.8 × 10^7, 3.15 × 10^7",
+              "feedback": "Compare 3.8 and 3.15 by place value: 3.80 is greater than 3.15 (not smaller because 8 < 15)."
+            },
+            {
+              "answer": "3.8 × 10^7, 3.15 × 10^7, 9.2 × 10^6",
+              "feedback": "That is from greatest to least, and 3.15 is less than 3.8."
+            }
+          ]
+        },
+        {
+          "question": "Which lists 2.4 × 10^-3, 5.1 × 10^-4, and 0.00089 from least to greatest?",
+          "kind": "multiple_choice",
+          "choices": [
+            "5.1 × 10^-4, 0.00089, 2.4 × 10^-3",
+            "0.00089, 5.1 × 10^-4, 2.4 × 10^-3",
+            "2.4 × 10^-3, 5.1 × 10^-4, 0.00089",
+            "5.1 × 10^-4, 2.4 × 10^-3, 0.00089"
+          ],
+          "answer": "5.1 × 10^-4, 0.00089, 2.4 × 10^-3",
+          "hints": [
+            "First write 0.00089 in scientific notation.",
+            "0.00089 = 8.9 × 10^-4. Now compare the two numbers with exponent -4, then the one with exponent -3."
+          ],
+          "solution": [
+            "Rewrite 0.00089 as 8.9 × 10^-4.",
+            "Exponent -4 is smaller than -3, and 5.1 < 8.9.",
+            "Least to greatest: 5.1 × 10^-4, 0.00089, 2.4 × 10^-3."
+          ],
+          "wrong": [
+            {
+              "answer": "0.00089, 5.1 × 10^-4, 2.4 × 10^-3",
+              "feedback": "Write 0.00089 as 8.9 × 10^-4. Since 5.1 < 8.9, 5.1 × 10^-4 comes before 0.00089."
+            },
+            {
+              "answer": "2.4 × 10^-3, 5.1 × 10^-4, 0.00089",
+              "feedback": "Remember -3 > -4, so 2.4 × 10^-3 (0.0024) is the greatest number here, not the least."
+            },
+            {
+              "answer": "5.1 × 10^-4, 2.4 × 10^-3, 0.00089",
+              "feedback": "0.00089 has exponent -4 (8.9 × 10^-4), so it is smaller than 2.4 × 10^-3."
+            }
+          ]
+        }
+      ],
+      "mentor": "Converting every number in the list into valid scientific notation first puts everything in the same language—after that, sorting goes smoothly."
+    },
+    {
+      "heading": "How many times larger? Divide and subtract exponents",
+      "read": [
+        "To find **how many times larger** Number A is than Number B, **divide A by B** in two quick pieces: divide the **front factors**, and subtract the **exponents on 10** (`10^m ÷ 10^n = 10^(m - n)`).",
+        "If the question says **about** how many times larger, round the front factors to friendly numbers before dividing! For example, with `8.2 × 10^7` and `2.1 × 10^5`, think `8 ÷ 2 = 4` and `10^(7 - 5) = 10^2`, giving about `4 × 10^2 = 400` times larger.",
+        "Take extra care when subtracting **negative exponents**: `10^-5 ÷ 10^-7 = 10^(-5 - (-7)) = 10^(-5 + 7) = 10^2 = 100`. Writing out the `- (-)` step keeps signs from flipping the wrong way."
+      ],
+      "model": {
+        "caption": "Finding how many times larger by splitting into front factors and powers of 10",
+        "rows": [
+          ["Larger number", "Smaller number", "Front ÷ Front", "Subtract exponents", "Result"],
+          ["8.4 × 10^6", "2.1 × 10^4", "8.4 ÷ 2.1 = 4", "6 - 4 = 2 → 10^2", "4 × 10^2 = 400 times"],
+          ["5.9 × 10^8", "6.1 × 10^5", "≈ 6 ÷ 6 = 1", "8 - 5 = 3 → 10^3", "≈ 1 × 10^3 = 1,000 times"],
+          ["7.5 × 10^-3", "2.5 × 10^-6", "7.5 ÷ 2.5 = 3", "-3 - (-6) = 3 → 10^3", "3 × 10^3 = 3,000 times"]
+        ]
+      },
+      "example": {
+        "problem": "A coastal town uses 6.3 × 10^7 gallons of water in a month, while a neighborhood park uses 2.1 × 10^4 gallons. How many times as much water does the town use as the park?",
+        "steps": [
+          {
+            "say": "Set up the division: (6.3 × 10^7) ÷ (2.1 × 10^4).",
+            "why": "Dividing the larger amount by the smaller amount tells how many times larger it is."
+          },
+          {
+            "say": "Divide the front factors: 6.3 ÷ 2.1 = 3.",
+            "why": "2.1 × 3 = 6.3, so the front quotient is 3."
+          },
+          {
+            "say": "Subtract the exponents on 10: 7 - 4 = 3, giving 10^3 = 1,000.",
+            "why": "10^7 has three more factors of 10 than 10^4."
+          },
+          {
+            "say": "Combine both parts: 3 × 10^3 = 3,000.",
+            "why": "The town uses 3,000 times as much water as the park."
+          }
+        ],
+        "answer": "3,000 times as much water"
+      },
+      "try_it": [
+        {
+          "question": "A championship livestream drew 8.4 × 10^6 views, and a school robotics match drew 4.2 × 10^3 views. How many times as many views did the championship livestream draw?",
+          "kind": "numeric",
+          "answer": "2000",
+          "hints": [
+            "Divide (8.4 × 10^6) by (4.2 × 10^3).",
+            "Compute 8.4 ÷ 4.2 first, then subtract the exponents 6 - 3."
+          ],
+          "solution": [
+            "Divide front factors: 8.4 ÷ 4.2 = 2.",
+            "Subtract exponents: 10^(6 - 3) = 10^3 = 1,000.",
+            "Multiply: 2 × 1,000 = 2,000."
+          ],
+          "wrong": [
+            {
+              "answer": "200",
+              "feedback": "Check the exponents: 6 - 3 = 3, and 10^3 is 1,000, not 100."
+            },
+            {
+              "answer": "2",
+              "feedback": "2 only compares the front factors (8.4 ÷ 4.2). Multiply by the power of 10 too!"
+            },
+            {
+              "answer": "20000",
+              "feedback": "Check 6 - 3 = 3, which gives three zeros (1,000), not four."
+            }
+          ]
+        },
+        {
+          "question": "A fine dust grain is 7.8 × 10^-5 meters wide, and a flu virus is 1.3 × 10^-7 meters wide. How many times as wide as the flu virus is the dust grain?",
+          "kind": "numeric",
+          "answer": "600",
+          "hints": [
+            "Divide (7.8 × 10^-5) by (1.3 × 10^-7).",
+            "7.8 ÷ 1.3 = 6. Then subtract exponents carefully: -5 - (-7) = -5 + 7."
+          ],
+          "solution": [
+            "Divide front factors: 7.8 ÷ 1.3 = 6.",
+            "Subtract exponents: -5 - (-7) = -5 + 7 = 2, giving 10^2 = 100.",
+            "6 × 100 = 600."
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "The exponents differ by 2, so don't forget the 10^2 factor."
+            },
+            {
+              "answer": "60",
+              "feedback": "Check -5 - (-7) = -5 + 7 = 2. That gives 10^2 = 100, not 10."
+            },
+            {
+              "answer": "0.06",
+              "feedback": "Because the dust grain is wider than the virus, the answer must be greater than 1. Subtract -5 - (-7), not -7 - (-5)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Write out `-5 - (-7)` as `-5 + 7` on scratch paper. That one second saves you from the #1 sign slip with negative exponents."
+    }
+  ],
+  "mistake": {
+    "problem": "Tyler compared 3.4 × 10^-5 and 7.2 × 10^-6 and wrote 7.2 × 10^-6 > 3.4 × 10^-5.",
+    "work": [
+      "Look at the numbers in the exponents: 6 is bigger than 5.",
+      "Look at the front numbers: 7.2 is bigger than 3.4.",
+      "So 7.2 × 10^-6 must be larger."
+    ],
+    "what_went_wrong": "Tyler ignored the negative signs on the exponents. On the number line, -5 is greater than -6, and 10^-6 has one more zero after the decimal point than 10^-5.",
+    "fix": "Compare the signed exponents first: -5 > -6. Even though 7.2 > 3.4, 3.4 × 10^-5 (0.000034) is greater than 7.2 × 10^-6 (0.0000072)."
+  },
+  "summary": [
+    "To compare positive numbers in valid scientific notation (1 ≤ a < 10), compare the exponents on 10 first; only compare the front decimals when the exponents tie.",
+    "With negative exponents, a less-negative exponent is greater (for example, -4 > -6). Rewrite any mixed or invalid forms to 1 ≤ a < 10 before sorting.",
+    "To find or estimate how many times larger one number is than another, divide the front factors and subtract the exponents on 10."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Which number is greater: 9.4 × 10^5 or 2.1 × 10^6?",
+      "kind": "multiple_choice",
+      "choices": ["2.1 × 10^6", "9.4 × 10^5", "They are equal", "Cannot tell without standard form"],
+      "answer": "2.1 × 10^6",
+      "hints": [
+        "Compare the exponents on 10 first.",
+        "6 is greater than 5."
+      ],
+      "solution": [
+        "Both numbers are in valid scientific notation.",
+        "Because exponent 6 > exponent 5, 2.1 × 10^6 (2,100,000) is greater than 9.4 × 10^5 (940,000)."
+      ],
+      "wrong": [
+        {
+          "answer": "9.4 × 10^5",
+          "feedback": "9.4 is larger than 2.1, yet the exponent 5 is smaller than 6—always check the exponent on 10 first."
+        },
+        {
+          "answer": "They are equal",
+          "feedback": "2,100,000 and 940,000 are not equal."
+        },
+        {
+          "answer": "Cannot tell without standard form",
+          "feedback": "Scientific notation lets us compare right away by checking the exponents on 10."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which number is greater: 5.8 × 10^-4 or 9.2 × 10^-5?",
+      "kind": "multiple_choice",
+      "choices": ["5.8 × 10^-4", "9.2 × 10^-5", "They are equal", "9.2 × 10^-4"],
+      "answer": "5.8 × 10^-4",
+      "hints": [
+        "Compare the exponents -4 and -5 on the number line.",
+        "-4 is to the right of -5, so -4 > -5."
+      ],
+      "solution": [
+        "Since -4 > -5, 5.8 × 10^-4 is greater than 9.2 × 10^-5.",
+        "In standard form, 0.00058 > 0.000092."
+      ],
+      "wrong": [
+        {
+          "answer": "9.2 × 10^-5",
+          "feedback": "Check the negative exponents: -4 is greater than -5, so 10^-4 represents a larger place value than 10^-5."
+        },
+        {
+          "answer": "They are equal",
+          "feedback": "0.00058 and 0.000092 are in different place values."
+        },
+        {
+          "answer": "9.2 × 10^-4",
+          "feedback": "9.2 × 10^-4 is not one of the two numbers being compared."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which lists 35 × 10^4, 4.1 × 10^5, 8.9 × 10^4, and 1.2 × 10^6 from least to greatest?",
+      "kind": "multiple_choice",
+      "choices": [
+        "8.9 × 10^4, 35 × 10^4, 4.1 × 10^5, 1.2 × 10^6",
+        "35 × 10^4, 8.9 × 10^4, 4.1 × 10^5, 1.2 × 10^6",
+        "1.2 × 10^6, 4.1 × 10^5, 35 × 10^4, 8.9 × 10^4",
+        "8.9 × 10^4, 4.1 × 10^5, 35 × 10^4, 1.2 × 10^6"
+      ],
+      "answer": "8.9 × 10^4, 35 × 10^4, 4.1 × 10^5, 1.2 × 10^6",
+      "hints": [
+        "Rewrite 35 × 10^4 in valid scientific notation first.",
+        "35 × 10^4 = 3.5 × 10^5. Now compare all four numbers by exponent, then front decimal."
+      ],
+      "solution": [
+        "35 × 10^4 = 3.5 × 10^5.",
+        "Exponent 4: 8.9 × 10^4 (smallest).",
+        "Exponent 5: 3.5 × 10^5 < 4.1 × 10^5.",
+        "Exponent 6: 1.2 × 10^6 (greatest)."
+      ],
+      "wrong": [
+        {
+          "answer": "35 × 10^4, 8.9 × 10^4, 4.1 × 10^5, 1.2 × 10^6",
+          "feedback": "Rewrite 35 × 10^4 as 3.5 × 10^5 first—its true exponent is 5, not 4."
+        },
+        {
+          "answer": "1.2 × 10^6, 4.1 × 10^5, 35 × 10^4, 8.9 × 10^4",
+          "feedback": "That order is from greatest to least, not least to greatest."
+        },
+        {
+          "answer": "8.9 × 10^4, 4.1 × 10^5, 35 × 10^4, 1.2 × 10^6",
+          "feedback": "Compare 3.5 × 10^5 and 4.1 × 10^5: 3.5 is less than 4.1."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "How many times as large as 3.2 × 10^5 is 9.6 × 10^8?",
+      "kind": "numeric",
+      "answer": "3000",
+      "hints": [
+        "Divide 9.6 ÷ 3.2, then subtract the exponents 8 - 5.",
+        "Combine your front quotient with 10^3."
+      ],
+      "solution": [
+        "9.6 ÷ 3.2 = 3.",
+        "10^8 ÷ 10^5 = 10^(8 - 5) = 10^3 = 1,000.",
+        "3 × 1,000 = 3,000."
+      ],
+      "wrong": [
+        {
+          "answer": "300",
+          "feedback": "Check the exponent subtraction: 8 - 5 = 3, and 10^3 = 1,000, not 100."
+        },
+        {
+          "answer": "30000",
+          "feedback": "8 - 5 = 3 gives three zeros (10^3), not four."
+        },
+        {
+          "answer": "3",
+          "feedback": "You divided 9.6 ÷ 3.2, so don't forget to divide the powers of 10 too."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A space probe logs the distances of four asteroids from its camera (in km): Alpha is 6.8 × 10^6, Beta is 2.4 × 10^7, Gamma is 9.5 × 10^6, and Delta is 1.9 × 10^7. Which asteroid is farthest from the probe?",
+      "kind": "multiple_choice",
+      "choices": ["Alpha (6.8 × 10^6 km)", "Beta (2.4 × 10^7 km)", "Gamma (9.5 × 10^6 km)", "Delta (1.9 × 10^7 km)"],
+      "answer": "Beta (2.4 × 10^7 km)",
+      "hints": [
+        "Compare the exponents on 10 first: 6 versus 7.",
+        "Among the asteroids with exponent 7, compare the front numbers."
+      ],
+      "solution": [
+        "Beta and Delta have exponent 7, which is greater than exponent 6.",
+        "Comparing their front factors: 2.4 > 1.9, so Beta (2.4 × 10^7 km) is farthest."
+      ],
+      "wrong": [
+        {
+          "answer": "Gamma (9.5 × 10^6 km)",
+          "feedback": "9.5 is the largest front number, yet its exponent is 6, which is smaller than 7."
+        },
+        {
+          "answer": "Delta (1.9 × 10^7 km)",
+          "feedback": "Both Beta and Delta have exponent 7, so compare their front numbers: 2.4 versus 1.9."
+        },
+        {
+          "answer": "Alpha (6.8 × 10^6 km)",
+          "feedback": "Exponent 6 is smaller than exponent 7."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "National Park A had 4.8 × 10^6 visitors last year, and State Park B had 6.0 × 10^4 visitors. National Park C had half as many visitors as Park A. How many times as many visitors did Park C have as Park B?",
+      "kind": "numeric",
+      "answer": "40",
+      "hints": [
+        "First find Park C's visitors: half of 4.8 × 10^6.",
+        "Park C had 2.4 × 10^6 visitors. Now divide (2.4 × 10^6) by (6.0 × 10^4)."
+      ],
+      "solution": [
+        "Park C visitors: (4.8 ÷ 2) × 10^6 = 2.4 × 10^6.",
+        "Divide Park C by Park B: (2.4 ÷ 6.0) × 10^(6 - 4) = 0.4 × 10^2 = 40."
+      ],
+      "wrong": [
+        {
+          "answer": "80",
+          "feedback": "80 compares Park A to Park B. Remember Park C had half as many visitors as Park A."
+        },
+        {
+          "answer": "4",
+          "feedback": "Check the powers of 10: 10^6 ÷ 10^4 = 10^2 = 100, and 0.4 × 100 is not 4."
+        },
+        {
+          "answer": "400",
+          "feedback": "Watch the decimal in 2.4 ÷ 6.0 = 0.4. Multiplying 0.4 × 100 gives one fewer zero than 4 × 100."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A museum meteorite has a mass of 7.9 × 10^3 kilograms, while a lab sample has a mass of 2.1 × 10^-1 kilograms. Using powers of 10 to estimate, about how many times as heavy as the lab sample is the meteorite?",
+      "kind": "multiple_choice",
+      "choices": ["4 × 10^4", "4 × 10^2", "4 × 10^3", "1.6 × 10^3"],
+      "answer": "4 × 10^4",
+      "hints": [
+        "Round the front factors to friendly whole numbers: 7.9 ≈ 8 and 2.1 ≈ 2.",
+        "Divide 8 ÷ 2 = 4, and subtract exponents carefully: 3 - (-1)."
+      ],
+      "solution": [
+        "Round: 7.9 × 10^3 ≈ 8 × 10^3, and 2.1 × 10^-1 ≈ 2 × 10^-1.",
+        "Divide front factors: 8 ÷ 2 = 4.",
+        "Subtract exponents: 3 - (-1) = 3 + 1 = 4, giving 4 × 10^4."
+      ],
+      "wrong": [
+        {
+          "answer": "4 × 10^2",
+          "feedback": "Watch the signs when subtracting exponents: 3 - (-1) adds 1 to 3 instead of subtracting 1."
+        },
+        {
+          "answer": "4 × 10^3",
+          "feedback": "Remember the lab sample has exponent -1, so subtracting -1 increases the exponent by 1."
+        },
+        {
+          "answer": "1.6 × 10^3",
+          "feedback": "Divide the front numbers (about 8 ÷ 2) rather than multiplying them."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why is 1.05 × 10^7 greater than 9.9 × 10^6 even though 1.05 is much less than 9.9?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because 10^7 is ten times as large as 10^6, so 1.05 ten-millions (10,500,000) is greater than 9.9 millions (9,900,000).",
+        "Because numbers with two decimal places are always larger than numbers with one decimal place.",
+        "Because 1.05 × 10^7 equals 105,000,000 while 9.9 × 10^6 equals 9,900,000.",
+        "Because any number with an odd exponent is always larger than any number with an even exponent."
+      ],
+      "answer": "Because 10^7 is ten times as large as 10^6, so 1.05 ten-millions (10,500,000) is greater than 9.9 millions (9,900,000).",
+      "hints": [
+        "Think about what 10^7 and 10^6 stand for in place value.",
+        "Compare 10,500,000 and 9,900,000."
+      ],
+      "solution": [
+        "10^7 = 10,000,000 (ten million) and 10^6 = 1,000,000 (one million).",
+        "1.05 × 10^7 = 10,500,000, which is greater than 9.9 × 10^6 = 9,900,000."
+      ],
+      "wrong": [
+        {
+          "answer": "Because numbers with two decimal places are always larger than numbers with one decimal place.",
+          "feedback": "The number of decimal places does not make a number larger—the power of 10 sets the scale."
+        },
+        {
+          "answer": "Because 1.05 × 10^7 equals 105,000,000 while 9.9 × 10^6 equals 9,900,000.",
+          "feedback": "Check the decimal shift for 1.05 × 10^7: moving 7 places right gives 10,500,000, not 105,000,000."
+        },
+        {
+          "answer": "Because any number with an odd exponent is always larger than any number with an even exponent.",
+          "feedback": "Compare 10^3 (odd exponent) and 10^6 (even exponent): 10^6 is larger! Size depends on which exponent is greater, not odd vs. even."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Priya estimated how many times larger 6 × 10^-2 is than 3 × 10^-5, and she wrote 2 × 10^-3. Which explains her mistake?",
+      "kind": "multiple_choice",
+      "choices": [
+        "She subtracted -2 - 5 instead of -2 - (-5); the exponent should be -2 + 5 = 3, giving 2 × 10^3.",
+        "She divided 6 ÷ 3 instead of multiplying 6 × 3.",
+        "She forgot that 3 × 10^-5 is larger than 6 × 10^-2.",
+        "She should have added the exponents: -2 + (-5) = -7."
+      ],
+      "answer": "She subtracted -2 - 5 instead of -2 - (-5); the exponent should be -2 + 5 = 3, giving 2 × 10^3.",
+      "hints": [
+        "Write out the exponent subtraction with parentheses: (-2) - (-5).",
+        "Subtracting a negative is the same as adding a positive."
+      ],
+      "solution": [
+        "To divide 10^-2 ÷ 10^-5, subtract (-2) - (-5) = -2 + 5 = 3.",
+        "6 × 10^-2 (0.06) is 2,000 times larger than 3 × 10^-5 (0.00003), not 0.002 times!"
+      ],
+      "wrong": [
+        {
+          "answer": "She divided 6 ÷ 3 instead of multiplying 6 × 3.",
+          "feedback": "Dividing 6 ÷ 3 = 2 is right for finding how many times larger; the error is in the exponent."
+        },
+        {
+          "answer": "She forgot that 3 × 10^-5 is larger than 6 × 10^-2.",
+          "feedback": "6 × 10^-2 = 0.06 is much larger than 3 × 10^-5 = 0.00003."
+        },
+        {
+          "answer": "She should have added the exponents: -2 + (-5) = -7.",
+          "feedback": "You add exponents when multiplying powers of 10, and subtract them when dividing."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Write 0.00074 in scientific notation.",
+      "kind": "multiple_choice",
+      "choices": ["7.4 × 10^-4", "7.4 × 10^-3", "74 × 10^-5", "7.4 × 10^4"],
+      "answer": "7.4 × 10^-4",
+      "hints": [
+        "Move the decimal point right until you get 7.4 (between 1 and 10).",
+        "Count every place the decimal point moves: three zeros plus the 7."
+      ],
+      "solution": [
+        "Moving the decimal point from 0.00074 to 7.4 shifts 4 places right.",
+        "Because 0.00074 is less than 1, the exponent is negative: 7.4 × 10^-4."
+      ],
+      "wrong": [
+        {
+          "answer": "7.4 × 10^-3",
+          "feedback": "Don't count only the 3 zeros after the decimal point—the shift also crosses the 7."
+        },
+        {
+          "answer": "74 × 10^-5",
+          "feedback": "74 is not less than 10. Place the decimal point between 7 and 4."
+        },
+        {
+          "answer": "7.4 × 10^4",
+          "feedback": "0.00074 is smaller than 1, so the exponent on 10 must be negative."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Write 3.05 × 10^5 in standard form.",
+      "kind": "numeric",
+      "answer": "305000",
+      "hints": [
+        "A positive exponent of 5 moves the decimal point 5 places to the right.",
+        "Moving past 0 and 5 uses 2 of the 5 places, leaving 3 zeros to add."
+      ],
+      "solution": [
+        "Start with 3.05 and move the decimal point 5 places right.",
+        "Two places pass 0 and 5 (305), and three more places add three zeros: 305,000."
+      ],
+      "wrong": [
+        {
+          "answer": "30500",
+          "feedback": "Moving 4 places right gives 30,500. Move 5 places right for 10^5."
+        },
+        {
+          "answer": "30500000",
+          "feedback": "Don't add 5 zeros after 305—the 0 and 5 already use 2 of the 5 decimal shifts."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Four data centers store these amounts of data (in bytes): 38 × 10^11, 0.46 × 10^13, 4.1 × 10^12, and 9.2 × 10^11. How many times as much data does the largest data center store as the smallest?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "First rewrite every number in valid scientific notation (1 ≤ a < 10) to find the largest and smallest.",
+        "38 × 10^11 = 3.8 × 10^12, and 0.46 × 10^13 = 4.6 × 10^12. Now divide the largest by the smallest!"
+      ],
+      "solution": [
+        "Rewrite in valid scientific notation: 3.8 × 10^12, 4.6 × 10^12, 4.1 × 10^12, and 9.2 × 10^11.",
+        "Largest = 4.6 × 10^12; smallest = 9.2 × 10^11.",
+        "Divide: (4.6 ÷ 9.2) × 10^(12 - 11) = 0.5 × 10^1 = 5."
+      ],
+      "wrong": [
+        {
+          "answer": "0.5",
+          "feedback": "Check the powers of 10: 10^12 ÷ 10^11 = 10^1 = 10, so multiply 0.5 by 10."
+        },
+        {
+          "answer": "50",
+          "feedback": "Check 4.6 ÷ 9.2 = 0.5, and remember 10^12 ÷ 10^11 = 10—so multiply 0.5 by 10, not 100."
+        },
+        {
+          "answer": "4",
+          "feedback": "Make sure you picked the true largest amount—0.46 × 10^13 rewrites to 4.6 × 10^12, which is larger than 38 × 10^11."
+        }
+      ]
+    }
+  ]
+}

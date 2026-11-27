@@ -1,0 +1,701 @@
+{
+  "version": 2,
+  "skill_id": "7.exponent-order-of-operations",
+  "title": "Order of operations with powers and roots",
+  "hook": "In a robotics contest, a scoring formula uses 2√49 - 3^2 + (-2)^3 to combine sensor bonuses and penalties. One teammate got 2, another got -3, and a third got 13. Only one score can count—how do powers, square roots, and negative signs fit into the order of operations so everyone lands on the exact same value?",
+  "goal": "I can evaluate numerical expressions that combine powers, square roots, grouping symbols, and negative numbers in the right order.",
+  "vocabulary": [
+    {
+      "term": "order of operations",
+      "meaning": "the agreed sequence for evaluating expressions: Grouping symbols first, then Powers and Roots, then Multiply and Divide (left to right), then Add and Subtract (left to right)",
+      "example": "In 2√49 - 3^2, evaluate √49 and 3^2 before multiplying by 2 or subtracting."
+    },
+    {
+      "term": "square root",
+      "meaning": "a nonnegative number whose square equals the given number, written with √",
+      "example": "√49 = 7 because 7 × 7 = 49."
+    },
+    {
+      "term": "grouping symbol",
+      "meaning": "parentheses ( ), brackets [ ], fraction bars, or a square root bar √ covering an expression that must be evaluated first",
+      "example": "In √(9 + 16), add 9 + 16 = 25 inside the root before taking √25 = 5."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Evaluate (-4)^2 + (-2)^3.",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "Evaluate each power separately before adding.",
+        "(-4)^2 has an even exponent (positive), while (-2)^3 has an odd exponent (negative)."
+      ],
+      "solution": [
+        "(-4)^2 = (-4) × (-4) = 16.",
+        "(-2)^3 = (-2) × (-2) × (-2) = -8.",
+        "16 + (-8) = 8."
+      ],
+      "wrong": [
+        {
+          "answer": "24",
+          "feedback": "Check (-2)^3: three negative factors multiply to a negative number, not a positive one."
+        },
+        {
+          "answer": "-24",
+          "feedback": "Check (-4)^2: parentheses include the minus sign, so (-4) × (-4) = +16."
+        },
+        {
+          "answer": "-8",
+          "feedback": "Remember (-4)^2 = +16, then add that to the value of (-2)^3."
+        }
+      ]
+    },
+    {
+      "question": "Evaluate -3 + 4 × (-2)^2 ÷ 8.",
+      "kind": "numeric",
+      "answer": "-1",
+      "hints": [
+        "Evaluate (-2)^2 first, then multiply and divide from left to right.",
+        "After (-2)^2 = 4, compute 4 × 4 ÷ 8 before adding to -3."
+      ],
+      "solution": [
+        "Exponent first: (-2)^2 = 4 → -3 + 4 × 4 ÷ 8.",
+        "Multiply and divide left to right: 4 × 4 = 16, then 16 ÷ 8 = 2.",
+        "Add last: -3 + 2 = -1."
+      ],
+      "wrong": [
+        {
+          "answer": "0.5",
+          "feedback": "Multiply 4 × (-2)^2 before adding -3 + 4."
+        },
+        {
+          "answer": "-5",
+          "feedback": "Check (-2)^2: two negative factors multiply to +4, not -4."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Powers and square roots share the same step",
+      "read": [
+        "Where does a **square root** like `√49` go in the order of operations? Right alongside **powers**, in **Step 2**! Because taking a square root undoes squaring, powers and roots have equal priority.",
+        "Watch how numbers sit next to a root sign: **`2√49` means `2 × √49`**. Evaluate the root first (`√49 = 7`), then multiply (`2 × 7 = 14`). Never multiply `2 × 49` inside the root!",
+        "So our four-step order is: **1. Grouping**, **2. Powers & Roots**, **3. Multiply & Divide** (left to right), **4. Add & Subtract** (left to right)."
+      ],
+      "model": {
+        "caption": "Order of operations with powers and square roots",
+        "rows": [
+          ["Step", "What to evaluate", "Example: 2√49 - 3^2"],
+          ["1. Grouping", "( ), [ ], fraction bar, or inside √(...)", "None here"],
+          ["2. Powers & Roots", "All exponents and square roots", "√49 = 7 and 3^2 = 9 → 2 × 7 - 9"],
+          ["3. Multiply & Divide", "From left to right", "2 × 7 = 14 → 14 - 9"],
+          ["4. Add & Subtract", "From left to right", "14 - 9 = 5"]
+        ]
+      },
+      "example": {
+        "problem": "Evaluate 2√49 - 3^2.",
+        "steps": [
+          {
+            "say": "Evaluate the square root and the power first: √49 = 7 and 3^2 = 9.",
+            "why": "Powers and square roots are on Step 2, ahead of multiplication and subtraction."
+          },
+          {
+            "say": "Rewrite 2√49 as multiplication: 2 × 7 - 9.",
+            "why": "A number written right in front of √ multiplies the root's value."
+          },
+          {
+            "say": "Multiply before subtracting: 2 × 7 = 14, giving 14 - 9.",
+            "why": "Multiplication comes before subtraction."
+          },
+          {
+            "say": "Subtract last: 14 - 9 = 5.",
+            "why": "Addition and subtraction are always the final step."
+          }
+        ],
+        "answer": "2√49 - 3^2 = 5"
+      },
+      "try_it": [
+        {
+          "question": "Evaluate 3√25 - 2^3.",
+          "kind": "numeric",
+          "answer": "7",
+          "hints": [
+            "Find √25 and 2^3 first.",
+            "Remember 3√25 means 3 × √25. Multiply before subtracting 2^3."
+          ],
+          "solution": [
+            "Powers and roots: √25 = 5 and 2^3 = 8.",
+            "Multiply: 3 × 5 = 15.",
+            "Subtract: 15 - 8 = 7."
+          ],
+          "wrong": [
+            {
+              "answer": "9",
+              "feedback": "Check 2^3: it means 2 × 2 × 2 = 8, not 2 × 3 = 6."
+            },
+            {
+              "answer": "1",
+              "feedback": "Evaluate 3 × √25 = 15, and subtract 8 from 15."
+            }
+          ]
+        },
+        {
+          "question": "Evaluate 4^2 + 5√9 - 6.",
+          "kind": "numeric",
+          "answer": "25",
+          "hints": [
+            "Start with 4^2 and √9.",
+            "Multiply 5 × 3 before adding and subtracting left to right."
+          ],
+          "solution": [
+            "Powers and roots: 4^2 = 16 and √9 = 3.",
+            "Multiply: 5 × 3 = 15 → 16 + 15 - 6.",
+            "Add and subtract left to right: 31 - 6 = 25."
+          ],
+          "wrong": [
+            {
+              "answer": "57",
+              "feedback": "Multiply 5 × 3 before adding 16 + 5."
+            },
+            {
+              "answer": "17",
+              "feedback": "Check 4^2: 4 × 4 = 16, not 4 × 2 = 8."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you see a number hugging a square root like `3√25`, picture a multiplication dot between them: `3 × √25`."
+    },
+    {
+      "heading": "Negative bases and negative signs with roots",
+      "read": [
+        "When an expression mixes **square roots** with **negative numbers**, keep a sharp eye on parentheses around powers. `(-3)^2` means `(-3) × (-3) = 9`, whereas `-3^2` (with no parentheses) means `-(3 × 3) = -9`.",
+        "Also watch odd powers like `(-2)^3 = -8`. And when a minus sign sits in front of a term like `-5√9`, treat it as subtracting `5 × √9` (or adding `-5 × 3 = -15`).",
+        "Take one calm line per step: **1.** compute every power and square root first, **2.** multiply and divide from left to right, **3.** add and subtract from left to right."
+      ],
+      "model": {
+        "caption": "Tracking signs in expressions with powers and roots",
+        "rows": [
+          ["Expression", "Step 2 (Powers & Roots)", "Step 3 & 4 (Multiply/Divide, Add/Subtract)", "Value"],
+          ["(-2)^3 + √16", "-8 + 4", "-8 + 4", "-4"],
+          ["-2^2 + √16", "-4 + 4", "-4 + 4", "0"],
+          ["(-2)^2 - 3√25", "4 - 3 × 5", "4 - 15", "-11"]
+        ]
+      },
+      "example": {
+        "problem": "Evaluate (-2)^3 + √16 × 3.",
+        "steps": [
+          {
+            "say": "Evaluate the power and square root first: (-2)^3 = -8 and √16 = 4.",
+            "why": "Three negative factors give -8, and 4 × 4 = 16."
+          },
+          {
+            "say": "Rewrite the expression: -8 + 4 × 3.",
+            "why": "Keep every operation sign in place."
+          },
+          {
+            "say": "Multiply before adding: 4 × 3 = 12, giving -8 + 12.",
+            "why": "Multiplication happens before addition."
+          },
+          {
+            "say": "Add last: -8 + 12 = 4.",
+            "why": "Moving 12 units right from -8 lands on +4."
+          }
+        ],
+        "answer": "(-2)^3 + √16 × 3 = 4"
+      },
+      "try_it": [
+        {
+          "question": "Evaluate (-3)^3 + 4√36.",
+          "kind": "numeric",
+          "answer": "-3",
+          "hints": [
+            "Find (-3)^3 and √36 first.",
+            "(-3)^3 is negative (-27), and 4√36 means 4 × 6."
+          ],
+          "solution": [
+            "(-3)^3 = (-3) × (-3) × (-3) = -27, and √36 = 6.",
+            "Multiply: 4 × 6 = 24.",
+            "Add: -27 + 24 = -3."
+          ],
+          "wrong": [
+            {
+              "answer": "51",
+              "feedback": "Check (-3)^3: an odd exponent on a negative base gives -27, not +27."
+            },
+            {
+              "answer": "3",
+              "feedback": "-27 + 24 keeps the negative sign because -27 is farther from 0 than +24."
+            }
+          ]
+        },
+        {
+          "question": "Evaluate -5^2 + (-4)^2 ÷ √4.",
+          "kind": "numeric",
+          "answer": "-17",
+          "hints": [
+            "Notice -5^2 has NO parentheses, while (-4)^2 DOES have parentheses.",
+            "Evaluate -5^2 = -25, (-4)^2 = 16, and √4 = 2. Then divide before adding."
+          ],
+          "solution": [
+            "Powers and roots: -5^2 = -25, (-4)^2 = 16, and √4 = 2.",
+            "Expression becomes -25 + 16 ÷ 2.",
+            "Divide first: 16 ÷ 2 = 8.",
+            "Add last: -25 + 8 = -17."
+          ],
+          "wrong": [
+            {
+              "answer": "33",
+              "feedback": "Check -5^2: without parentheses, square 5 first and keep the minus sign (-25)."
+            },
+            {
+              "answer": "-4.5",
+              "feedback": "Divide 16 ÷ 2 before adding -25 + 16."
+            },
+            {
+              "answer": "-33",
+              "feedback": "Check (-4)^2: parentheses glue the minus sign to -4, so (-4) × (-4) = +16."
+            }
+          ]
+        }
+      ],
+      "mentor": "Parentheses are the boss of negative signs: `(-5)^2` is `+25`, while `-5^2` is `-25`. Check for parentheses before doing any multiplying!"
+    },
+    {
+      "heading": "Expressions inside roots, parentheses, and fraction bars",
+      "read": [
+        "When an addition or subtraction sits **under a long square root bar** like `√(9 + 16)`, the root bar acts as a **grouping symbol**. Finish the math inside first (`9 + 16 = 25`), then take `√25 = 5`.",
+        "Why does that matter? Because `√(9 + 16) = 5`, while `√9 + √16 = 3 + 4 = 7`! You **cannot** split a square root across addition or subtraction.",
+        "A **fraction bar** also works like parentheses: evaluate the entire numerator and the entire denominator first, then divide top by bottom."
+      ],
+      "model": {
+        "caption": "Grouping symbols inside roots, parentheses, and fraction bars",
+        "rows": [
+          ["Expression", "What is grouped?", "Step-by-step evaluation"],
+          ["√(9 + 16)", "9 + 16 under the root", "√25 = 5 (NOT 3 + 4 = 7!)"],
+          ["(3 - 7)^2", "3 - 7 inside parentheses", "(-4)^2 = 16"],
+          ["(√81 - 3^2) / 2", "Numerator above the bar", "(9 - 9) / 2 = 0 / 2 = 0"]
+        ]
+      },
+      "example": {
+        "problem": "Evaluate 3√(5^2 - 9) + (-2)^3.",
+        "steps": [
+          {
+            "say": "Work inside the square root grouping first: 5^2 - 9 = 25 - 9 = 16.",
+            "why": "Inside the root, the exponent 5^2 comes before subtracting 9."
+          },
+          {
+            "say": "Now evaluate the square root and the outside power: √16 = 4 and (-2)^3 = -8.",
+            "why": "Both the root and the power belong to Step 2."
+          },
+          {
+            "say": "Multiply 3 × 4 = 12, leaving 12 + (-8).",
+            "why": "Multiply before adding."
+          },
+          {
+            "say": "Add last: 12 + (-8) = 4.",
+            "why": "Adding -8 lowers 12 by 8."
+          }
+        ],
+        "answer": "3√(5^2 - 9) + (-2)^3 = 4"
+      },
+      "try_it": [
+        {
+          "question": "Evaluate 2√(36 + 64) - 4^2.",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "Add 36 + 64 inside the square root first.",
+            "After finding √100 = 10 and 4^2 = 16, multiply 2 × 10 before subtracting."
+          ],
+          "solution": [
+            "Inside the root: 36 + 64 = 100.",
+            "Powers and roots: √100 = 10 and 4^2 = 16 → 2 × 10 - 16.",
+            "Multiply and subtract: 20 - 16 = 4."
+          ],
+          "wrong": [
+            {
+              "answer": "12",
+              "feedback": "Do not split √(36 + 64) into √36 + √64! Add 36 + 64 = 100 first, then take √100."
+            },
+            {
+              "answer": "20",
+              "feedback": "Check 4^2: 4 × 4 = 16, not 4 × 2 = 8."
+            }
+          ]
+        },
+        {
+          "question": "Evaluate (√144 - (-2)^3) ÷ (-5).",
+          "kind": "numeric",
+          "answer": "-4",
+          "hints": [
+            "Finish everything inside the big parentheses first.",
+            "Inside: √144 = 12 and (-2)^3 = -8. Watch the double minus: 12 - (-8)."
+          ],
+          "solution": [
+            "Inside parentheses: √144 = 12 and (-2)^3 = -8.",
+            "Subtracting a negative adds: 12 - (-8) = 12 + 8 = 20.",
+            "Divide last: 20 ÷ (-5) = -4."
+          ],
+          "wrong": [
+            {
+              "answer": "4",
+              "feedback": "20 ÷ (-5) divides numbers with different signs, so the quotient is negative."
+            },
+            {
+              "answer": "-0.8",
+              "feedback": "Check 12 - (-8): subtracting -8 adds 8 to 12, giving 20 instead of 4."
+            }
+          ]
+        }
+      ],
+      "mentor": "Remember the golden rule for `√(a + b)`: add under the roof BEFORE taking the root!"
+    }
+  ],
+  "mistake": {
+    "problem": "Elena evaluated 3√(36 + 64) - 5^2.",
+    "work": [
+      "Split the root: √36 + √64 = 6 + 8 = 14",
+      "Multiply: 3 × 14 = 42",
+      "Subtract: 42 - 25 = 17"
+    ],
+    "what_went_wrong": "Elena split √(36 + 64) into √36 + √64. A square root bar groups the addition underneath it, so you cannot take the root of each term separately.",
+    "fix": "Add inside the square root first: 36 + 64 = 100, and √100 = 10. Then 3 × 10 - 25 = 30 - 25 = 5."
+  },
+  "summary": [
+    "Powers and square roots belong together in Step 2 of the order of operations, right after grouping symbols and before multiplication or division.",
+    "A number next to a square root like 2√49 means 2 × √49, and parentheses decide whether a negative sign is part of a power's base: (-3)^2 = 9 while -3^2 = -9.",
+    "A long square root bar √(...) and a fraction bar both act as grouping symbols: finish the operations inside or on top/bottom first."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Evaluate 4√16 - 3^2.",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "Find √16 and 3^2 first.",
+        "Multiply 4 × 4 before subtracting 9."
+      ],
+      "solution": [
+        "√16 = 4 and 3^2 = 9.",
+        "4 × 4 - 9 = 16 - 9 = 7."
+      ],
+      "wrong": [
+        {
+          "answer": "10",
+          "feedback": "Check 3^2: it means 3 × 3 = 9, not 3 × 2 = 6."
+        },
+        {
+          "answer": "55",
+          "feedback": "4√16 means 4 × √16 (4 × 4 = 16), not 4 × 16 = 64."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Evaluate (-3)^2 - √64 ÷ 2.",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Evaluate (-3)^2 and √64 first.",
+        "Divide 8 ÷ 2 before subtracting from 9."
+      ],
+      "solution": [
+        "(-3)^2 = 9 and √64 = 8 → 9 - 8 ÷ 2.",
+        "Divide first: 8 ÷ 2 = 4.",
+        "Subtract: 9 - 4 = 5."
+      ],
+      "wrong": [
+        {
+          "answer": "-13",
+          "feedback": "Check (-3)^2: parentheses around -3 give (-3) × (-3) = +9, not -9."
+        },
+        {
+          "answer": "0.5",
+          "feedback": "Divide 8 ÷ 2 before subtracting from 9."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Evaluate -6^2 + 5√9.",
+      "kind": "numeric",
+      "answer": "-21",
+      "hints": [
+        "There are no parentheses around -6, so -6^2 = -(6^2).",
+        "Multiply 5 × √9 = 15, then add -36 + 15."
+      ],
+      "solution": [
+        "-6^2 = -(6 × 6) = -36, and √9 = 3.",
+        "Multiply: 5 × 3 = 15.",
+        "Add: -36 + 15 = -21."
+      ],
+      "wrong": [
+        {
+          "answer": "51",
+          "feedback": "Without parentheses, -6^2 is negative (-36), not +36."
+        },
+        {
+          "answer": "21",
+          "feedback": "Adding -36 + 15 keeps the negative sign because 36 is larger than 15."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Evaluate 3√(10^2 - 36) + (-1)^5.",
+      "kind": "numeric",
+      "answer": "23",
+      "hints": [
+        "Work inside the square root first: 10^2 - 36.",
+        "After finding √64 = 8, evaluate (-1)^5 (odd power of -1), multiply 3 × 8, then add."
+      ],
+      "solution": [
+        "Inside root: 10^2 - 36 = 100 - 36 = 64.",
+        "Roots and powers: √64 = 8 and (-1)^5 = -1.",
+        "Multiply and add: 3 × 8 + (-1) = 24 - 1 = 23."
+      ],
+      "wrong": [
+        {
+          "answer": "11",
+          "feedback": "Do not split √(10^2 - 36) into 10 - 6 = 4! Subtract 100 - 36 = 64 first, then take √64."
+        },
+        {
+          "answer": "25",
+          "feedback": "Check (-1)^5: five negative factors multiply to -1, not +1."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A stage has a square main floor with area 144 square feet (side length √144) and a square speaker platform with area 36 square feet (side length √36). The crew needs 2√144 - 3√36 + 5 feet of safety tape. How many feet of tape do they need?",
+      "kind": "numeric",
+      "answer": "11",
+      "hints": [
+        "Find √144 and √36 first.",
+        "Multiply 2 × 12 and 3 × 6 before subtracting and adding."
+      ],
+      "solution": [
+        "√144 = 12 and √36 = 6.",
+        "Multiply: 2 × 12 = 24 and 3 × 6 = 18.",
+        "Compute left to right: 24 - 18 + 5 = 6 + 5 = 11 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "1",
+          "feedback": "Add and subtract from left to right: do 24 - 18 = 6 first, then + 5."
+        },
+        {
+          "answer": "185",
+          "feedback": "Evaluate √144 = 12 and √36 = 6 before multiplying by 2 and 3."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "In a weather simulation, the temperature change (in °C) is given by (-2)^3 + √49 - 3^2 ÷ 3. What is the temperature change, in °C?",
+      "kind": "numeric",
+      "answer": "-4",
+      "hints": [
+        "Evaluate (-2)^3, √49, and 3^2 first.",
+        "Divide 9 ÷ 3 before adding and subtracting left to right."
+      ],
+      "solution": [
+        "Powers and roots: (-2)^3 = -8, √49 = 7, and 3^2 = 9.",
+        "Expression becomes -8 + 7 - 9 ÷ 3.",
+        "Divide first: 9 ÷ 3 = 3 → -8 + 7 - 3.",
+        "Left to right: -8 + 7 = -1, and -1 - 3 = -4."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "Check (-2)^3: three factors of -2 multiply to -8, not +8."
+        },
+        {
+          "answer": "-2",
+          "feedback": "Check 3^2: 3 × 3 = 9, so 9 ÷ 3 = 3. Compute -8 + 7 - 3."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A square banner has an area of 225 square inches (side length √225), and a square patch has an area of 49 square inches (side length √49). Maya cuts a ribbon whose length in inches is 4√225 - 3√49. How long is the ribbon, in inches?",
+      "kind": "numeric",
+      "answer": "39",
+      "hints": [
+        "Find √225 and √49 first (what whole numbers square to 225 and 49?).",
+        "Multiply 4 × 15 and 3 × 7 before subtracting."
+      ],
+      "solution": [
+        "√225 = 15 (15 × 15 = 225) and √49 = 7.",
+        "Multiply: 4 × 15 = 60 and 3 × 7 = 21.",
+        "Subtract: 60 - 21 = 39 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "399",
+          "feedback": "399 doesn't take the square roots! Evaluate √225 = 15 and √49 = 7 first."
+        },
+        {
+          "answer": "53",
+          "feedback": "Don't forget to multiply √49 by 3: 3 × 7 = 21."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which statement explains why √(9 + 16) is NOT equal to √9 + √16?",
+      "kind": "multiple_choice",
+      "choices": [
+        "A root bar groups 9 + 16 together, so √(9 + 16) = √25 = 5, while √9 + √16 = 3 + 4 = 7.",
+        "Because 9 and 16 are both odd numbers, their roots cannot be added.",
+        "Because √(9 + 16) equals √(9 × 16) = 12.",
+        "Because square roots must always be subtracted instead of added."
+      ],
+      "answer": "A root bar groups 9 + 16 together, so √(9 + 16) = √25 = 5, while √9 + √16 = 3 + 4 = 7.",
+      "hints": [
+        "Compute √(9 + 16) by adding inside first, then compute √9 + √16 separately.",
+        "Notice the root bar covers the plus sign, acting as a grouping symbol."
+      ],
+      "solution": [
+        "√(9 + 16) = √25 = 5.",
+        "√9 + √16 = 3 + 4 = 7.",
+        "Since 5 ≠ 7, a square root cannot be split across addition."
+      ],
+      "wrong": [
+        {
+          "answer": "Because 9 and 16 are both odd numbers, their roots cannot be added.",
+          "feedback": "16 is even, and individual square roots like √9 + √16 can be added—they do not equal √(9 + 16)."
+        },
+        {
+          "answer": "Because √(9 + 16) equals √(9 × 16) = 12.",
+          "feedback": "9 + 16 = 25, not 9 × 16."
+        },
+        {
+          "answer": "Because square roots must always be subtracted instead of added.",
+          "feedback": "Square roots can be added or subtracted; the rule is to finish the grouping inside √(...) before taking the root."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Leo evaluated 6 - 2√25 + (-3)^2 and got 29. Here is his work: Step 1: 6 - 2(5) + 9. Step 2: 4(5) + 9. Step 3: 20 + 9 = 29. What went wrong?",
+      "kind": "multiple_choice",
+      "choices": [
+        "In Step 2, he subtracted 6 - 2 before multiplying 2 × 5.",
+        "In Step 1, (-3)^2 should be -9 instead of +9.",
+        "In Step 1, √25 should be 12.5.",
+        "In Step 3, 20 + 9 should be 11."
+      ],
+      "answer": "In Step 2, he subtracted 6 - 2 before multiplying 2 × 5.",
+      "hints": [
+        "Check Step 1 first: are √25 = 5 and (-3)^2 = 9 both right?",
+        "Look at 6 - 2(5) + 9: should you subtract 6 - 2 or multiply 2 × 5 first?"
+      ],
+      "solution": [
+        "Step 1 is correct: 6 - 2(5) + 9.",
+        "In Step 2, multiplication comes before subtraction: 2 × 5 = 10, giving 6 - 10 + 9 = 5."
+      ],
+      "wrong": [
+        {
+          "answer": "In Step 1, (-3)^2 should be -9 instead of +9.",
+          "feedback": "(-3)^2 has parentheses around -3, so (-3) × (-3) = +9 is right."
+        },
+        {
+          "answer": "In Step 1, √25 should be 12.5.",
+          "feedback": "√25 asks what times itself equals 25 (5 × 5 = 25), not half of 25."
+        },
+        {
+          "answer": "In Step 3, 20 + 9 should be 11.",
+          "feedback": "20 + 9 = 29; the mistake happened earlier in Step 2."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Between which two consecutive whole numbers does √53 lie?",
+      "kind": "multiple_choice",
+      "choices": ["7 and 8", "6 and 7", "8 and 9", "26 and 27"],
+      "answer": "7 and 8",
+      "hints": [
+        "Find the perfect squares right below and right above 53.",
+        "7^2 = 49 and 8^2 = 64."
+      ],
+      "solution": [
+        "49 < 53 < 64.",
+        "Taking square roots: √49 < √53 < √64, so 7 < √53 < 8."
+      ],
+      "wrong": [
+        {
+          "answer": "6 and 7",
+          "feedback": "7^2 = 49, which is less than 53, so √53 is greater than 7."
+        },
+        {
+          "answer": "8 and 9",
+          "feedback": "8^2 = 64, which is greater than 53, so √53 is less than 8."
+        },
+        {
+          "answer": "26 and 27",
+          "feedback": "Square root does not mean dividing by 2—compare 53 with perfect squares like 49 and 64."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Evaluate -12 ÷ (-3) × 2 + (-5)^2.",
+      "kind": "numeric",
+      "answer": "33",
+      "hints": [
+        "Evaluate (-5)^2 first.",
+        "Then divide and multiply from left to right: (-12 ÷ -3) × 2."
+      ],
+      "solution": [
+        "Exponent: (-5)^2 = 25 → -12 ÷ (-3) × 2 + 25.",
+        "Divide and multiply left to right: -12 ÷ (-3) = 4, then 4 × 2 = 8.",
+        "Add: 8 + 25 = 33."
+      ],
+      "wrong": [
+        {
+          "answer": "27",
+          "feedback": "Divide and multiply left to right! Compute -12 ÷ (-3) = 4 first, then multiply by 2."
+        },
+        {
+          "answer": "-17",
+          "feedback": "Check (-5)^2: parentheses around -5 make it (-5) × (-5) = +25."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Evaluate (3√(13^2 - 12^2) - (-4)^2) × (-2) + √100.",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "Start inside the square root in the parentheses: 13^2 - 12^2 = 169 - 144.",
+        "Evaluate √25 = 5 and (-4)^2 = 16 inside the big parentheses, then multiply by -2 before adding √100."
+      ],
+      "solution": [
+        "Inside the root: 13^2 - 12^2 = 169 - 144 = 25, and √25 = 5.",
+        "Inside the big parentheses: 3 × 5 - (-4)^2 = 15 - 16 = -1.",
+        "Multiply and evaluate √100: (-1) × (-2) + 10 = 2 + 10 = 12."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "Check (-1) × (-2): two negatives multiply to +2, not -2."
+        },
+        {
+          "answer": "-12",
+          "feedback": "Inside parentheses: 3 × 5 - 16 = -1, and (-1) × (-2) = +2. Add +2 and √100 carefully."
+        },
+        {
+          "answer": "-44",
+          "feedback": "Check (-4)^2: parentheses make (-4) × (-4) = +16, so subtract 15 - 16 (not 15 - (-16))."
+        }
+      ]
+    }
+  ]
+}
