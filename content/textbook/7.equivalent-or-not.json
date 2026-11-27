@@ -1,0 +1,792 @@
+{
+  "version": 2,
+  "skill_id": "7.equivalent-or-not",
+  "title": "Are the Expressions Equivalent?",
+  "hook": "Maya and Leo each wrote a formula for bonus tokens in a puzzle game: Maya wrote 3(2x − 4) + x, and Leo wrote 7x − 12. They plug in x = 2 and both get 2—does one match guarantee their formulas agree for every score, or could another number break the tie?",
+  "goal": "I can decide whether two expressions are equivalent by simplifying them to standard form or by testing values, and pick all expressions equivalent to a given one.",
+  "vocabulary": [
+    {
+      "term": "equivalent expressions",
+      "meaning": "expressions that give the exact same value for every number you substitute for the variable",
+      "example": "2(x + 3) and 2x + 6 are equivalent expressions."
+    },
+    {
+      "term": "standard form",
+      "meaning": "a linear expression simplified as much as possible, with no parentheses and all like terms combined",
+      "example": "The standard form of 3(2x − 4) + x is 7x − 12."
+    },
+    {
+      "term": "counterexample",
+      "meaning": "a test value that gives two different results, proving two expressions are not equivalent",
+      "example": "For 3x and x + 4, testing x = 1 gives 3 and 5, so x = 1 is a counterexample."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Expand and simplify 4(2x − 3) + 5x.",
+      "kind": "multiple_choice",
+      "choices": ["13x − 12", "13x − 3", "3x − 12", "8x − 7"],
+      "answer": "13x − 12",
+      "hints": [
+        "First distribute 4 across (2x − 3).",
+        "You get 8x − 12 + 5x. Now combine the x-terms."
+      ],
+      "solution": [
+        "Distribute: 4(2x − 3) = 8x − 12.",
+        "Combine with +5x: 8x + 5x − 12 = 13x − 12."
+      ],
+      "wrong": [
+        {
+          "answer": "13x − 3",
+          "feedback": "Multiply -3 by 4 as well when distributing."
+        },
+        {
+          "answer": "3x − 12",
+          "feedback": "Check the sign in front of 5x: add 8x + 5x rather than subtracting."
+        },
+        {
+          "answer": "8x − 7",
+          "feedback": "5x has an x, so combine it with 8x, not with the constant -12."
+        }
+      ]
+    },
+    {
+      "question": "Which expression is equivalent to -2.5a + 6 − 1.5a − 10?",
+      "kind": "multiple_choice",
+      "choices": ["-4a − 4", "-a − 4", "-4a + 16", "-4a + 4"],
+      "answer": "-4a − 4",
+      "hints": [
+        "Group the a-terms (-2.5a − 1.5a) and the constants (+6 − 10).",
+        "-2.5 − 1.5 = -4 and 6 − 10 = -4."
+      ],
+      "solution": [
+        "Combine a-terms: -2.5a − 1.5a = -4a.",
+        "Combine constants: 6 − 10 = -4.",
+        "Simplified expression: -4a − 4."
+      ],
+      "wrong": [
+        {
+          "answer": "-a − 4",
+          "feedback": "Both 2.5 and 1.5 are negative, so add their sizes (2.5 + 1.5 = 4) and keep the minus sign."
+        },
+        {
+          "answer": "-4a + 16",
+          "feedback": "Check the constants: +6 − 10 = -4, not +16."
+        },
+        {
+          "answer": "-4a + 4",
+          "feedback": "6 − 10 is negative because 10 is larger than 6."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Testing values: spotting a counterexample",
+      "read": [
+        "Two expressions are **equivalent** if they give the exact same value for **every** number you plug in. That makes testing values a fast way to spot when two expressions do **not** match: if one number gives two different outputs, that number is a **counterexample**, and you know for sure they are NOT equivalent.",
+        "Watch out for the one-tie trap! Sometimes two completely different expressions happen to tie at one lucky value (often `0`, `1`, or `2`). A tie at one number **never proves** two expressions are equivalent—it means you need to test another value or simplify!"
+      ],
+      "model": {
+        "caption": "Why testing one value can fool you: comparing 3x and x + 4",
+        "rows": [
+          ["Test value", "3x", "x + 4", "What it tells you"],
+          ["x = 2", "3(2) = 6", "2 + 4 = 6", "A tie! Still not proven equivalent"],
+          ["x = 1", "3(1) = 3", "1 + 4 = 5", "Different! Counterexample proves NOT equivalent"]
+        ]
+      },
+      "example": {
+        "problem": "Are 4(x − 1) and 4x − 1 equivalent? Test a value to check.",
+        "steps": [
+          {
+            "say": "Pick a convenient number, such as x = 1, and plug it into 4(x − 1): 4(1 − 1) = 4(0) = 0.",
+            "why": "x = 1 makes evaluating fast."
+          },
+          {
+            "say": "Plug x = 1 into 4x − 1: 4(1) − 1 = 4 − 1 = 3.",
+            "why": "Compare the two outputs for the same input."
+          },
+          {
+            "say": "Since 0 ≠ 3, x = 1 is a counterexample.",
+            "why": "One counterexample proves the expressions are NOT equivalent."
+          }
+        ],
+        "answer": "Not equivalent (at x = 1, 0 ≠ 3)."
+      },
+      "try_it": [
+        {
+          "question": "Test x = 2 in 5(x − 1) and 5x − 1. Are the expressions equivalent?",
+          "kind": "multiple_choice",
+          "choices": [
+            "No, because x = 2 gives 5 and 9",
+            "Yes, because both contain 5x and 1",
+            "No, because x = 2 gives 9 and 9",
+            "Yes, because x = 2 gives 5 and 5"
+          ],
+          "answer": "No, because x = 2 gives 5 and 9",
+          "hints": [
+            "Evaluate 5(2 − 1) first (parentheses before multiplying).",
+            "Then evaluate 5(2) − 1 and compare the two numbers."
+          ],
+          "solution": [
+            "5(2 − 1) = 5(1) = 5.",
+            "5(2) − 1 = 10 − 1 = 9.",
+            "Since 5 ≠ 9, the expressions are not equivalent."
+          ],
+          "wrong": [
+            {
+              "answer": "Yes, because both contain 5x and 1",
+              "feedback": "Distributing 5 gives 5x − 5, not 5x − 1, and testing x = 2 gives 5 vs. 9."
+            },
+            {
+              "answer": "No, because x = 2 gives 9 and 9",
+              "feedback": "In 5(2 − 1), subtract inside parentheses first: 5 × 1 = 5."
+            },
+            {
+              "answer": "Yes, because x = 2 gives 5 and 5",
+              "feedback": "In 5(2) − 1, multiply 5 × 2 = 10 first, then subtract 1 to get 9."
+            }
+          ]
+        },
+        {
+          "question": "What value of x makes 4x and x + 6 tie (give the same value), even though the two expressions are NOT equivalent?",
+          "kind": "numeric",
+          "answer": "2",
+          "hints": [
+            "Try small whole numbers one by one in both 4x and x + 6.",
+            "Compare the two outputs for x = 1, then try the next whole number until both expressions give the same result."
+          ],
+          "solution": [
+            "At x = 1: 4(1) = 4 and 1 + 6 = 7 (not a tie).",
+            "At x = 2: 4(2) = 8 and 2 + 6 = 8 (a tie!).",
+            "So x = 2 makes them tie even though 4x and x + 6 are not equivalent."
+          ],
+          "wrong": [
+            {
+              "answer": "8",
+              "feedback": "8 is the output value when they tie. The question asks for the input value x."
+            },
+            {
+              "answer": "1",
+              "feedback": "At x = 1, 4(1) = 4 and 1 + 6 = 7, which do not match."
+            },
+            {
+              "answer": "3",
+              "feedback": "At x = 3, 4(3) = 12 and 3 + 6 = 9, which do not match."
+            }
+          ]
+        }
+      ],
+      "mentor": "Testing a number is awesome for catching mismatches fast. Remember: one mismatch proves 'not equivalent,' while one tie means 'keep checking!'"
+    },
+    {
+      "heading": "Simplifying to standard form to prove equivalence",
+      "read": [
+        "Since testing a single value can't prove two expressions match for **every** number, how do you know for sure? Simplify both expressions to **standard form**—expand all parentheses and combine all like terms.",
+        "If both expressions simplify to the **exact same standard form** (same variable coefficient and same constant with the same signs), they are guaranteed to be equivalent for every value of the variable. If their standard forms differ by even one sign, they are NOT equivalent."
+      ],
+      "model": {
+        "caption": "Comparing expressions by simplifying to standard form",
+        "rows": [
+          ["Expression 1", "Expression 2", "Standard forms", "Equivalent?"],
+          ["3(2x − 4) + x", "5x − 12 + 2x", "7x − 12 vs. 7x − 12", "Yes!"],
+          ["-2(x − 5)", "-2x − 10", "-2x + 10 vs. -2x − 10", "No (+10 ≠ -10)"]
+        ]
+      },
+      "example": {
+        "problem": "Decide whether 2(3x − 5) + 4x and 5(2x − 1) − 5 are equivalent.",
+        "steps": [
+          {
+            "say": "Simplify the first expression: 2(3x − 5) + 4x = 6x − 10 + 4x.",
+            "why": "Distribute 2 across (3x − 5) first."
+          },
+          {
+            "say": "Combine like terms: 6x + 4x − 10 = 10x − 10.",
+            "why": "Now the first expression is in standard form."
+          },
+          {
+            "say": "Simplify the second expression: 5(2x − 1) − 5 = 10x − 5 − 5 = 10x − 10.",
+            "why": "Distribute 5, then combine the constants -5 − 5."
+          },
+          {
+            "say": "Both equal 10x − 10, so yes—they are equivalent for all values of x.",
+            "why": "Identical standard forms prove equivalence."
+          }
+        ],
+        "answer": "Yes, both simplify to 10x − 10."
+      },
+      "try_it": [
+        {
+          "question": "Simplify both expressions to decide: are 3(2n + 4) − n and 5(n + 2) + 2 equivalent?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Yes, both simplify to 5n + 12",
+            "Yes, both simplify to 6n + 12",
+            "No, they simplify to 5n + 12 and 5n + 2",
+            "No, they simplify to 6n + 4 and 5n + 12"
+          ],
+          "answer": "Yes, both simplify to 5n + 12",
+          "hints": [
+            "Expand 3(2n + 4) − n and combine the n-terms.",
+            "Expand 5(n + 2) + 2 and combine the constants."
+          ],
+          "solution": [
+            "First expression: 6n + 12 − n = 5n + 12.",
+            "Second expression: 5n + 10 + 2 = 5n + 12.",
+            "Both simplify to 5n + 12, so they are equivalent."
+          ],
+          "wrong": [
+            {
+              "answer": "Yes, both simplify to 6n + 12",
+              "feedback": "Don't forget the -n at the end of 3(2n + 4) − n: 6n − n = 5n."
+            },
+            {
+              "answer": "No, they simplify to 5n + 12 and 5n + 2",
+              "feedback": "In 5(n + 2) + 2, distribute 5 to 2 first: 5 × 2 = 10, then add 2 to get 12."
+            },
+            {
+              "answer": "No, they simplify to 6n + 4 and 5n + 12",
+              "feedback": "Distribute 3 to +4 as well (3 × 4 = 12), and combine 6n − n = 5n."
+            }
+          ]
+        },
+        {
+          "question": "Are -(4x − 6) + x and -3x − 6 equivalent?",
+          "kind": "multiple_choice",
+          "choices": [
+            "No, the first simplifies to -3x + 6 while the second is -3x − 6",
+            "Yes, both simplify to -3x − 6",
+            "Yes, both simplify to -3x + 6",
+            "No, the first simplifies to -5x + 6"
+          ],
+          "answer": "No, the first simplifies to -3x + 6 while the second is -3x − 6",
+          "hints": [
+            "Distribute the -1 in -(4x − 6): -1(4x) = -4x and -1(-6) = +6.",
+            "Combine -4x + 6 + x and compare with -3x − 6."
+          ],
+          "solution": [
+            "-(4x − 6) + x = -4x + 6 + x = -3x + 6.",
+            "Compare -3x + 6 with -3x − 6: the constants have opposite signs (+6 vs. -6).",
+            "So they are not equivalent."
+          ],
+          "wrong": [
+            {
+              "answer": "Yes, both simplify to -3x − 6",
+              "feedback": "Watch the double negative when distributing: -(-6) = +6, not -6."
+            },
+            {
+              "answer": "Yes, both simplify to -3x + 6",
+              "feedback": "Look closely at the second expression: it ends with -6, not +6."
+            },
+            {
+              "answer": "No, the first simplifies to -5x + 6",
+              "feedback": "Combine -4x + x: since +x is +1x, -4 + 1 = -3."
+            }
+          ]
+        }
+      ],
+      "mentor": "Standard form is like putting two outfits on the same hanger—once parentheses are gone and like terms are combined, you can see immediately whether they match!"
+    },
+    {
+      "heading": "Sorting equivalent expressions in a list",
+      "read": [
+        "When you're asked which expressions from a set match a target expression, write the **target in standard form first**. Then simplify each choice to standard form and check whether it matches.",
+        "Remember that equivalent expressions can wear different disguises: **factored form** like `4(2x − 3)`, **uncombined terms** like `10x − 5 − 2x − 7`, or **reversed order** like `-12 + 8x` (which equals `8x − 12` because addition can swap order as long as each term keeps its sign!)."
+      ],
+      "model": {
+        "caption": "Three disguises for 8x − 12 (and one impostor)",
+        "rows": [
+          ["Expression", "Standard form", "Matches 8x − 12?"],
+          ["4(2x − 3)", "8x − 12", "Yes (factored form)"],
+          ["-12 + 8x", "8x − 12", "Yes (terms reordered with signs kept)"],
+          ["10x − 5 − 2x − 7", "8x − 12", "Yes (uncombined like terms)"],
+          ["4(2x − 12)", "8x − 48", "No (-48 ≠ -12)"]
+        ]
+      },
+      "example": {
+        "problem": "Which of these expressions are equivalent to 6x − 9: (A) 3(2x − 3), (B) 9x − 3x − 9, (C) -3(-2x − 3)?",
+        "steps": [
+          {
+            "say": "Target 6x − 9 is already in standard form.",
+            "why": "Every choice needs to simplify to 6x − 9 to match."
+          },
+          {
+            "say": "Check (A): 3(2x − 3) = 6x − 9.",
+            "why": "Matches 6x − 9!"
+          },
+          {
+            "say": "Check (B): 9x − 3x − 9 = 6x − 9.",
+            "why": "Matches 6x − 9!"
+          },
+          {
+            "say": "Check (C): -3(-2x − 3) = 6x + 9.",
+            "why": "-3 × (-3) = +9, which does not match -9."
+          }
+        ],
+        "answer": "(A) and (B) only."
+      },
+      "try_it": [
+        {
+          "question": "Which expression is NOT equivalent to 12y − 8?",
+          "kind": "multiple_choice",
+          "choices": ["4(3y − 8)", "4(3y − 2)", "-8 + 12y", "2(6y − 4)"],
+          "answer": "4(3y − 8)",
+          "hints": [
+            "Expand every expression that has parentheses.",
+            "Distribute the outside number to EVERY term inside—watch the constant term!"
+          ],
+          "solution": [
+            "4(3y − 8) = 12y − 32, which does not equal 12y − 8.",
+            "4(3y − 2) = 12y − 8, -8 + 12y = 12y − 8, and 2(6y − 4) = 12y − 8."
+          ],
+          "wrong": [
+            {
+              "answer": "4(3y − 2)",
+              "feedback": "Distribute 4: 4(3y) − 4(2) = 12y − 8, so this one IS equivalent."
+            },
+            {
+              "answer": "-8 + 12y",
+              "feedback": "Swapping the order while keeping each term's sign gives the same expression: -8 + 12y = 12y − 8."
+            },
+            {
+              "answer": "2(6y − 4)",
+              "feedback": "Distribute 2: 2(6y) − 2(4) = 12y − 8, so this one IS equivalent."
+            }
+          ]
+        },
+        {
+          "question": "Which pair of expressions is completely equivalent to -2(3x − 5)?",
+          "kind": "multiple_choice",
+          "choices": [
+            "10 − 6x and -2(3x) + 10",
+            "-6x − 10 and -(6x + 10)",
+            "10 − 6x and -6x − 10",
+            "-2(3x + 5) and 10 − 6x"
+          ],
+          "answer": "10 − 6x and -2(3x) + 10",
+          "hints": [
+            "First expand -2(3x − 5) to standard form.",
+            "-2(3x) = -6x and -2(-5) = +10, so the target is -6x + 10 (or 10 − 6x)."
+          ],
+          "solution": [
+            "-2(3x − 5) = -6x + 10.",
+            "10 − 6x is the same expression with terms reordered.",
+            "-2(3x) + 10 = -6x + 10, so both expressions in that choice match."
+          ],
+          "wrong": [
+            {
+              "answer": "-6x − 10 and -(6x + 10)",
+              "feedback": "Check -2 × (-5): two negatives multiply to +10, not -10."
+            },
+            {
+              "answer": "10 − 6x and -6x − 10",
+              "feedback": "10 − 6x and -6x − 10 have opposite signs on 10 (+10 vs. -10), so they cannot both match."
+            },
+            {
+              "answer": "-2(3x + 5) and 10 − 6x",
+              "feedback": "-2(3x + 5) expands to -6x − 10, not -6x + 10."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how -8 + 12y is the exact same as 12y − 8! Each term carries its sign with it whenever you reorder terms."
+    }
+  ],
+  "mistake": {
+    "problem": "Tessa wanted to check whether 5x and 3x + 4 are equivalent, so she tested x = 2.",
+    "work": [
+      "5(2) = 10",
+      "3(2) + 4 = 6 + 4 = 10",
+      "Both equal 10, so 5x and 3x + 4 are equivalent!"
+    ],
+    "what_went_wrong": "Two non-equivalent expressions can still tie at one single value. Tessa stopped after one tie instead of simplifying or testing another value.",
+    "fix": "Test x = 1: 5(1) = 5 while 3(1) + 4 = 7. Since 5 ≠ 7 (and 5x ≠ 3x + 4 in standard form), they are NOT equivalent."
+  },
+  "summary": [
+    "One counterexample (a test value giving different outputs) proves two expressions are NOT equivalent—yet one tie never proves they ARE equivalent.",
+    "To prove equivalence, simplify both expressions to standard form (expand parentheses and combine like terms) and check whether they match.",
+    "Equivalent expressions can appear in factored form, expanded form, or reordered terms as long as every term keeps its own sign."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Are 4(x + 2) − x and 3x + 8 equivalent?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Yes, both simplify to 3x + 8",
+        "No, the first simplifies to 3x + 2",
+        "No, the first simplifies to 4x + 2",
+        "Yes, both simplify to 5x + 8"
+      ],
+      "answer": "Yes, both simplify to 3x + 8",
+      "hints": [
+        "Expand 4(x + 2) − x by distributing 4 first.",
+        "Combine 4x − x and keep +8."
+      ],
+      "solution": [
+        "4(x + 2) − x = 4x + 8 − x.",
+        "Combine x-terms: 4x − x = 3x, giving 3x + 8.",
+        "Both expressions equal 3x + 8, so they are equivalent."
+      ],
+      "wrong": [
+        {
+          "answer": "No, the first simplifies to 3x + 2",
+          "feedback": "Multiply 4 × 2 = 8 when distributing 4."
+        },
+        {
+          "answer": "No, the first simplifies to 4x + 2",
+          "feedback": "Distribute 4 to 2 (giving 8) and subtract x from 4x (giving 3x)."
+        },
+        {
+          "answer": "Yes, both simplify to 5x + 8",
+          "feedback": "Check the minus sign before x: 4x − x = 3x, not 5x."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which expression is equivalent to (1/2)(8x − 6) + 3x?",
+      "kind": "multiple_choice",
+      "choices": ["7x − 3", "7x − 6", "x − 3", "11x − 3"],
+      "answer": "7x − 3",
+      "hints": [
+        "Distribute 1/2 across (8x − 6) first.",
+        "(1/2)(8x) = 4x and (1/2)(-6) = -3. Now add +3x."
+      ],
+      "solution": [
+        "(1/2)(8x − 6) = 4x − 3.",
+        "4x − 3 + 3x = 7x − 3."
+      ],
+      "wrong": [
+        {
+          "answer": "7x − 6",
+          "feedback": "Multiply -6 by 1/2 as well when distributing."
+        },
+        {
+          "answer": "x − 3",
+          "feedback": "Add 4x + 3x rather than subtracting 3x."
+        },
+        {
+          "answer": "11x − 3",
+          "feedback": "Take 1/2 of 8x first (4x) before adding 3x."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which expression is NOT equivalent to 15m − 10?",
+      "kind": "multiple_choice",
+      "choices": ["5(3m − 10)", "5(3m − 2)", "-10 + 15m", "18m − 3m − 10"],
+      "answer": "5(3m − 10)",
+      "hints": [
+        "Simplify each choice to standard form.",
+        "Multiply the outside number by the constant term inside each set of parentheses."
+      ],
+      "solution": [
+        "5(3m − 10) = 15m − 50, which does not equal 15m − 10.",
+        "All three other choices simplify to 15m − 10."
+      ],
+      "wrong": [
+        {
+          "answer": "5(3m − 2)",
+          "feedback": "5(3m − 2) expands to 15m − 10, so it IS equivalent."
+        },
+        {
+          "answer": "-10 + 15m",
+          "feedback": "-10 + 15m is the same terms in reverse order, so it IS equivalent."
+        },
+        {
+          "answer": "18m − 3m − 10",
+          "feedback": "18m − 3m = 15m, so 18m − 3m − 10 = 15m − 10."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which pair of expressions is equivalent?",
+      "kind": "multiple_choice",
+      "choices": [
+        "-3(2k − 4) and 12 − 6k",
+        "-3(2k − 4) and -6k − 12",
+        "2(k + 5) and 2k + 5",
+        "-(x − 7) and -x − 7"
+      ],
+      "answer": "-3(2k − 4) and 12 − 6k",
+      "hints": [
+        "Expand the parentheses in each pair and compare both standard forms.",
+        "Remember that -6k + 12 is the same as 12 − 6k."
+      ],
+      "solution": [
+        "-3(2k − 4) = -6k + 12, which equals 12 − 6k.",
+        "The other pairs have sign or distribution errors."
+      ],
+      "wrong": [
+        {
+          "answer": "-3(2k − 4) and -6k − 12",
+          "feedback": "-3 × (-4) = +12, not -12."
+        },
+        {
+          "answer": "2(k + 5) and 2k + 5",
+          "feedback": "2(k + 5) = 2k + 10, because 2 multiplies 5 too."
+        },
+        {
+          "answer": "-(x − 7) and -x − 7",
+          "feedback": "Distributing the negative sign flips -7 to +7: -x + 7."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two print shops quote prices for t custom T-shirts. Shop A charges 12(t + 1) − 2t dollars, and Shop B charges 10t + 12 dollars. Are the two price formulas equivalent?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Yes, both simplify to 10t + 12",
+        "No, Shop A simplifies to 10t + 1",
+        "No, Shop A simplifies to 14t + 12",
+        "Only when t = 1"
+      ],
+      "answer": "Yes, both simplify to 10t + 12",
+      "hints": [
+        "Expand Shop A's expression: 12(t + 1) − 2t.",
+        "12t + 12 − 2t simplifies to what standard form?"
+      ],
+      "solution": [
+        "Shop A: 12(t + 1) − 2t = 12t + 12 − 2t = 10t + 12.",
+        "Shop B is also 10t + 12, so both shops charge the exact same amount for any number of shirts."
+      ],
+      "wrong": [
+        {
+          "answer": "No, Shop A simplifies to 10t + 1",
+          "feedback": "Distribute 12 to +1 as well: 12 × 1 = 12."
+        },
+        {
+          "answer": "No, Shop A simplifies to 14t + 12",
+          "feedback": "Check the minus sign: subtract 2t from 12t instead of adding."
+        },
+        {
+          "answer": "Only when t = 1",
+          "feedback": "Since both simplify to 10t + 12, they match for every value of t, not only t = 1."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "One streaming bundle costs 4(p − 2) + 3 dollars, while a rival bundle costs 4p − 2 dollars. How many more dollars does the rival bundle cost for any value of p?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "First simplify the first bundle's expression: 4(p − 2) + 3.",
+        "Compare 4p − 5 and 4p − 2: how far apart are -5 and -2?"
+      ],
+      "solution": [
+        "First bundle: 4(p − 2) + 3 = 4p − 8 + 3 = 4p − 5.",
+        "Difference: (4p − 2) − (4p − 5) = 4p − 2 − 4p + 5 = 3.",
+        "The rival bundle always costs $3 more."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "Combine the constants in 4(p − 2) + 3: 4(-2) + 3 = -8 + 3 = -5, then compare -5 with -2."
+        },
+        {
+          "answer": "1",
+          "feedback": "Multiply -2 by 4 when distributing: 4(p − 2) + 3 = 4p − 8 + 3 = 4p − 5."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Coach Cruz sets up a rectangular drill zone with length 2x + 3 meters and width x − 1 meters. Jordan writes the perimeter as 2(2x + 3) + 2(x − 1), and Avery writes 6x + 4. Who is right?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Both Jordan and Avery are right; both expressions equal 6x + 4",
+        "Only Jordan is right; Avery forgot to double the width",
+        "Only Avery is right; Jordan multiplied instead of adding",
+        "Neither is right; the perimeter is 6x + 2"
+      ],
+      "answer": "Both Jordan and Avery are right; both expressions equal 6x + 4",
+      "hints": [
+        "Expand Jordan's expression: 2(2x + 3) + 2(x − 1).",
+        "4x + 6 + 2x − 2 simplifies to what expression?"
+      ],
+      "solution": [
+        "Jordan's expression: 2(2x + 3) + 2(x − 1) = 4x + 6 + 2x − 2 = 6x + 4.",
+        "That matches Avery's 6x + 4, so both are right!"
+      ],
+      "wrong": [
+        {
+          "answer": "Only Jordan is right; Avery forgot to double the width",
+          "feedback": "Expand Jordan's expression completely: 4x + 2x = 6x and 6 − 2 = 4."
+        },
+        {
+          "answer": "Only Avery is right; Jordan multiplied instead of adding",
+          "feedback": "2(length) + 2(width) is the perimeter formula for a rectangle, and it equals 6x + 4."
+        },
+        {
+          "answer": "Neither is right; the perimeter is 6x + 2",
+          "feedback": "Check the constants: 2(3) + 2(-1) = 6 − 2 = 4, not 2."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Liam tests x = 0 in 2(x + 5) and 5x + 10, gets 10 for both, and claims they are equivalent. Which explanation shows why Liam is wrong?",
+      "kind": "multiple_choice",
+      "choices": [
+        "One tie isn't enough: at x = 1, 2(1 + 5) = 12 while 5(1) + 10 = 15.",
+        "He evaluated 2(0 + 5) wrong; it should be 7.",
+        "Any two expressions with +10 are equivalent.",
+        "He should have plugged in x = 0 for only the first expression."
+      ],
+      "answer": "One tie isn't enough: at x = 1, 2(1 + 5) = 12 while 5(1) + 10 = 15.",
+      "hints": [
+        "Notice what happens when you expand 2(x + 5) to 2x + 10 and compare with 5x + 10.",
+        "Try another test value like x = 1."
+      ],
+      "solution": [
+        "2(x + 5) = 2x + 10, which has a different x-coefficient than 5x + 10.",
+        "They happen to tie at x = 0 (both 10), yet x = 1 gives 12 vs. 15, proving they are not equivalent."
+      ],
+      "wrong": [
+        {
+          "answer": "He evaluated 2(0 + 5) wrong; it should be 7.",
+          "feedback": "2(0 + 5) = 2 × 5 = 10, so his arithmetic at x = 0 was right—his conclusion was wrong."
+        },
+        {
+          "answer": "Any two expressions with +10 are equivalent.",
+          "feedback": "Both the constant and the variable term must match in standard form."
+        },
+        {
+          "answer": "He should have plugged in x = 0 for only the first expression.",
+          "feedback": "To compare two expressions, you must plug the same test value into both."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Without expanding everything, how can you tell right away that -4(x − 3) and -4x − 12 are NOT equivalent?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Check the constant product: -4 × (-3) = +12, not -12.",
+        "The coefficients of x are different.",
+        "Parentheses can never be removed when a negative is outside.",
+        "Because 12 is bigger than 3."
+      ],
+      "answer": "Check the constant product: -4 × (-3) = +12, not -12.",
+      "hints": [
+        "Focus on the constant term when -4 multiplies -3.",
+        "What sign do you get when multiplying two negatives?"
+      ],
+      "solution": [
+        "When -4 distributes to -3, (-4)(-3) = +12.",
+        "So -4(x − 3) = -4x + 12, which has +12 instead of -12."
+      ],
+      "wrong": [
+        {
+          "answer": "The coefficients of x are different.",
+          "feedback": "Both have -4x! It is the constant term (+12 vs. -12) that differs."
+        },
+        {
+          "answer": "Parentheses can never be removed when a negative is outside.",
+          "feedback": "You can remove parentheses by distributing the negative factor to every term inside."
+        },
+        {
+          "answer": "Because 12 is bigger than 3.",
+          "feedback": "4 × 3 = 12 is the right size; the issue is the sign (+12 vs. -12)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Expand and simplify -2(5y − 3) + 4(y + 2).",
+      "kind": "multiple_choice",
+      "choices": ["-6y + 14", "-6y + 2", "-6y − 2", "-14y + 14"],
+      "answer": "-6y + 14",
+      "hints": [
+        "Distribute -2 across (5y − 3) and +4 across (y + 2).",
+        "You get -10y + 6 + 4y + 8. Combine like terms."
+      ],
+      "solution": [
+        "-2(5y − 3) = -10y + 6.",
+        "4(y + 2) = 4y + 8.",
+        "Combine: (-10y + 4y) + (6 + 8) = -6y + 14."
+      ],
+      "wrong": [
+        {
+          "answer": "-6y + 2",
+          "feedback": "Watch the double negative: -2 × (-3) = +6, so add 6 + 8 = 14."
+        },
+        {
+          "answer": "-6y − 2",
+          "feedback": "Check both constants: (-2)(-3) = +6 and 4(2) = +8."
+        },
+        {
+          "answer": "-14y + 14",
+          "feedback": "Check -10y + 4y: different signs mean subtract 10 − 4 = 6 and keep the minus sign."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Simplify (3/4)x − (1/2)x + 5 − 9. What is the constant term (include its sign)?",
+      "kind": "numeric",
+      "answer": "-4",
+      "hints": [
+        "The constant terms are +5 and -9.",
+        "Compute 5 − 9."
+      ],
+      "solution": [
+        "x-terms: (3/4)x − (2/4)x = (1/4)x.",
+        "Constants: 5 − 9 = -4.",
+        "The constant term is -4."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "5 − 9 is negative because 9 is larger than 5."
+        },
+        {
+          "answer": "14",
+          "feedback": "Check the minus sign before 9: compute 5 − 9 instead of 5 + 9."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Which choice lists ONLY expressions equivalent to 0.5(8x − 12) − (x − 4)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "5x − 2(x + 1) and (1/2)(6x − 4)",
+        "3x − 10 and (1/2)(6x − 4)",
+        "5x − 2(x + 1) and 3(x − 2)",
+        "3x − 10 and 3(x − 2)"
+      ],
+      "answer": "5x − 2(x + 1) and (1/2)(6x − 4)",
+      "hints": [
+        "First simplify the target 0.5(8x − 12) − (x − 4) to standard form.",
+        "0.5(8x − 12) = 4x − 6 and -(x − 4) = -x + 4, giving 3x − 2. Now check which choices both equal 3x − 2."
+      ],
+      "solution": [
+        "Target: 4x − 6 − x + 4 = 3x − 2.",
+        "Check 5x − 2(x + 1) = 5x − 2x − 2 = 3x − 2. ✓",
+        "Check (1/2)(6x − 4) = 3x − 2. ✓",
+        "Meanwhile 3(x − 2) = 3x − 6 and 3x − 10 ≠ 3x − 2."
+      ],
+      "wrong": [
+        {
+          "answer": "3x − 10 and (1/2)(6x − 4)",
+          "feedback": "Watch -(x − 4) in the target: distributing the minus flips -4 to +4, giving -6 + 4 = -2, not -10."
+        },
+        {
+          "answer": "5x − 2(x + 1) and 3(x − 2)",
+          "feedback": "Check 3(x − 2): it expands to 3x − 6, not 3x − 2."
+        },
+        {
+          "answer": "3x − 10 and 3(x − 2)",
+          "feedback": "Neither 3x − 10 nor 3x − 6 equals the target standard form 3x − 2."
+        }
+      ]
+    }
+  ]
+}

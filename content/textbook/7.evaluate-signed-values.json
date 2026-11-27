@@ -1,0 +1,694 @@
+{
+  "version": 2,
+  "skill_id": "7.evaluate-signed-values",
+  "title": "Evaluate Expressions with Negative Values",
+  "hook": "A weather-balloon team models sensor drift with 3x^2 − 2y, where x can drop to -4 and y can be -3/2. Leave out one pair of parentheses when plugging in -4 and +48 flips to -48! How do you substitute negative integers and fractions cleanly and evaluate in the right order?",
+  "goal": "I can substitute negative integers, fractions, and decimals into algebraic expressions and evaluate them using the order of operations.",
+  "vocabulary": [
+    {
+      "term": "substitute",
+      "meaning": "to replace a variable with its given number value",
+      "example": "Substituting x = -4 into 2x + 5 gives 2(-4) + 5 = -3."
+    },
+    {
+      "term": "algebraic expression",
+      "meaning": "a math phrase made of numbers, variables, and operations with no equals sign",
+      "example": "3x^2 − 2y and (a − b)/c are algebraic expressions."
+    },
+    {
+      "term": "grouping symbol",
+      "meaning": "parentheses, brackets, or a fraction bar that holds an expression together to be evaluated first",
+      "example": "In (a − b)/c, the fraction bar groups a − b on top before you divide by c."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Evaluate 4m + 7 when m = 6.",
+      "kind": "numeric",
+      "answer": "31",
+      "hints": [
+        "Multiply 4 × 6 before adding 7.",
+        "4 × 6 = 24, then add 7."
+      ],
+      "solution": [
+        "Substitute m = 6: 4(6) + 7.",
+        "Multiply: 24 + 7 = 31."
+      ],
+      "wrong": [
+        {
+          "answer": "52",
+          "feedback": "Multiply 4 × 6 before adding 7 rather than computing 4 × (6 + 7)."
+        },
+        {
+          "answer": "17",
+          "feedback": "4m means 4 times m, not 4 plus m."
+        }
+      ]
+    },
+    {
+      "question": "Evaluate -3 + 4(-2)^2 ÷ 8.",
+      "kind": "numeric",
+      "answer": "-1",
+      "hints": [
+        "Start with the exponent: (-2)^2 = (-2) × (-2).",
+        "Next multiply 4 × 4, then divide by 8, and add -3 last."
+      ],
+      "solution": [
+        "Exponent: (-2)^2 = 4, giving -3 + 4(4) ÷ 8.",
+        "Multiply and divide left to right: 4 × 4 = 16, and 16 ÷ 8 = 2.",
+        "Add: -3 + 2 = -1."
+      ],
+      "wrong": [
+        {
+          "answer": "-5",
+          "feedback": "Check (-2)^2: two negative factors multiply to +4, not -4."
+        },
+        {
+          "answer": "13",
+          "feedback": "Don't forget to divide by 8 before adding -3."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Parentheses protect negative numbers",
+      "read": [
+        "Whenever you substitute a **negative number** into an expression, **wrap it in parentheses** right away. Those parentheses keep the minus sign attached to the number.",
+        "Why does that matter so much? Compare `(-3)^2` and `-3^2`. With parentheses, `(-3)^2` means `(-3) × (-3) = 9`. Without parentheses, `-3^2` means `-(3 × 3) = -9`!",
+        "Parentheses also keep double signs clear: subtracting `-5` looks like `- (-5)`, which turns into `+ 5`."
+      ],
+      "model": {
+        "caption": "Why parentheses matter when substituting x = -3",
+        "rows": [
+          ["Expression", "Substitute x = -3 with ( )", "Value"],
+          ["x^2", "(-3)^2 = (-3) × (-3)", "9"],
+          ["-x^2", "-(-3)^2 = -(9)", "-9"],
+          ["4 − x", "4 − (-3) = 4 + 3", "7"],
+          ["3x^2", "3(-3)^2 = 3 × 9", "27"]
+        ]
+      },
+      "example": {
+        "problem": "Evaluate 3x^2 − 2y when x = -4 and y = -5.",
+        "steps": [
+          {
+            "say": "Substitute with parentheses: 3(-4)^2 − 2(-5).",
+            "why": "Parentheses show that -4 is squared and -5 is multiplied by 2."
+          },
+          {
+            "say": "Evaluate the exponent first: (-4)^2 = (-4)(-4) = 16, giving 3(16) − 2(-5).",
+            "why": "Exponents come before multiplication."
+          },
+          {
+            "say": "Multiply: 3(16) = 48 and 2(-5) = -10, giving 48 − (-10).",
+            "why": "Multiply left to right before subtracting."
+          },
+          {
+            "say": "Subtracting -10 is adding +10: 48 + 10 = 58.",
+            "why": "Subtracting a negative is the same as adding the opposite."
+          }
+        ],
+        "answer": "58"
+      },
+      "try_it": [
+        {
+          "question": "Evaluate 2x^2 − 5y when x = -3 and y = -2.",
+          "kind": "numeric",
+          "answer": "28",
+          "hints": [
+            "Substitute with parentheses: 2(-3)^2 − 5(-2).",
+            "Compute (-3)^2 = 9 first, then multiply 2(9) and 5(-2)."
+          ],
+          "solution": [
+            "2(-3)^2 − 5(-2) = 2(9) − (-10).",
+            "18 − (-10) = 18 + 10 = 28."
+          ],
+          "wrong": [
+            {
+              "answer": "8",
+              "feedback": "Watch the double negative: -5 × (-2) = +10, so add 10 to 18."
+            },
+            {
+              "answer": "-8",
+              "feedback": "Check (-3)^2: squaring -3 gives +9, not -9."
+            },
+            {
+              "answer": "-28",
+              "feedback": "Check (-3)^2 = +9 and -5(-2) = +10; both pieces are positive."
+            }
+          ]
+        },
+        {
+          "question": "Evaluate -a^2 + 4b when a = -5 and b = 3.",
+          "kind": "numeric",
+          "answer": "-13",
+          "hints": [
+            "Write -(-5)^2 + 4(3). Notice the minus sign outside the parentheses stays outside!",
+            "First square (-5)^2 = 25, then apply the outside minus sign to get -25."
+          ],
+          "solution": [
+            "-(-5)^2 + 4(3) = -(25) + 12.",
+            "-25 + 12 = -13."
+          ],
+          "wrong": [
+            {
+              "answer": "37",
+              "feedback": "In -a^2, the minus sign sits outside the square: -(-5)^2 = -(25) = -25."
+            },
+            {
+              "answer": "22",
+              "feedback": "(-5)^2 means (-5) × (-5) = 25, not (-5) × 2."
+            }
+          ]
+        }
+      ],
+      "mentor": "Think of parentheses as seatbelts for negative numbers—buckle every negative value in before you touch exponents or subtraction!"
+    },
+    {
+      "heading": "Fraction bars and multiple variables",
+      "read": [
+        "A **fraction bar** works like invisible parentheses around the **entire numerator** and the **entire denominator**. In `(a − b)/c`, you must finish `a − b` on top before dividing by `c`.",
+        "Remember the division sign rules: dividing two numbers with the **same sign** gives a **positive** answer, and dividing two numbers with **different signs** gives a **negative** answer."
+      ],
+      "model": {
+        "caption": "Grouping with a fraction bar in (a − b)/c",
+        "rows": [
+          ["Step", "What to evaluate", "Example: a = -7, b = 5, c = -4"],
+          ["1. Substitute", "Wrap negatives and keep the bar", "(-7 − 5) / (-4)"],
+          ["2. Numerator", "Finish the top completely", "-7 − 5 = -12"],
+          ["3. Divide", "Top ÷ bottom with sign rules", "-12 / (-4) = 3"]
+        ]
+      },
+      "example": {
+        "problem": "Evaluate (a − b)/c when a = -7, b = 5, and c = -4.",
+        "steps": [
+          {
+            "say": "Substitute each value: (-7 − 5) / (-4).",
+            "why": "The fraction bar groups the numerator (-7 − 5)."
+          },
+          {
+            "say": "Evaluate the numerator: -7 − 5 = -12.",
+            "why": "Finish the top before dividing."
+          },
+          {
+            "say": "Divide by the denominator: -12 / (-4) = 3.",
+            "why": "Negative divided by negative gives a positive quotient."
+          }
+        ],
+        "answer": "3"
+      },
+      "try_it": [
+        {
+          "question": "Evaluate (p − q)/r when p = -9, q = 3, and r = -3.",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "Evaluate the numerator -9 − 3 first.",
+            "-9 − 3 = -12. Now divide -12 by -3."
+          ],
+          "solution": [
+            "Numerator: -9 − 3 = -12.",
+            "Divide: -12 / (-3) = 4."
+          ],
+          "wrong": [
+            {
+              "answer": "-4",
+              "feedback": "A negative divided by a negative gives a positive answer."
+            },
+            {
+              "answer": "2",
+              "feedback": "Check the numerator: -9 − 3 moves further left to -12, not -6."
+            }
+          ]
+        },
+        {
+          "question": "Evaluate (2x + y)/(x − y) when x = -4 and y = 2.",
+          "kind": "numeric",
+          "answer": "1",
+          "hints": [
+            "Evaluate the top 2(-4) + 2 and the bottom -4 − 2 separately first.",
+            "Top is -8 + 2 = -6, and bottom is -4 − 2 = -6."
+          ],
+          "solution": [
+            "Numerator: 2(-4) + 2 = -8 + 2 = -6.",
+            "Denominator: -4 − 2 = -6.",
+            "Divide: -6 / (-6) = 1."
+          ],
+          "wrong": [
+            {
+              "answer": "-1",
+              "feedback": "Both numerator and denominator are negative (-6), and -6 ÷ (-6) is positive."
+            },
+            {
+              "answer": "3",
+              "feedback": "Check the denominator: -4 − 2 = -6, not -2."
+            }
+          ]
+        }
+      ],
+      "mentor": "Never cancel pieces across a plus or minus sign on top of a fraction—finish the whole numerator and denominator first, then divide!"
+    },
+    {
+      "heading": "Substituting negative fractions and decimals",
+      "read": [
+        "When the value you plug in is a **negative fraction** or **negative decimal**, follow the same order of operations: substitute in parentheses, do exponents first, then multiply and divide, then add and subtract.",
+        "When squaring a negative fraction like `(-1/2)^2`, multiply the fraction by itself: `(-1/2) × (-1/2) = +1/4`. Notice how squaring a fraction makes it smaller in size (`1/4` is smaller than `1/2`) and positive!"
+      ],
+      "model": {
+        "caption": "Powers and products with negative rational values",
+        "rows": [
+          ["Value", "Square it", "Multiply by 8"],
+          ["x = -1/2", "(-1/2)^2 = 1/4", "8(-1/2) = -4"],
+          ["t = -0.5", "(-0.5)^2 = 0.25", "8(-0.5) = -4"]
+        ]
+      },
+      "example": {
+        "problem": "Evaluate 8x^2 − 6y when x = -1/2 and y = -2/3.",
+        "steps": [
+          {
+            "say": "Substitute with parentheses: 8(-1/2)^2 − 6(-2/3).",
+            "why": "Parentheses keep the negative signs inside the exponent and product."
+          },
+          {
+            "say": "Square first: (-1/2)^2 = 1/4, giving 8(1/4) − 6(-2/3).",
+            "why": "Exponents come before multiplication."
+          },
+          {
+            "say": "Multiply: 8(1/4) = 2 and 6(-2/3) = -4, giving 2 − (-4).",
+            "why": "Multiply top by whole number and divide by denominator."
+          },
+          {
+            "say": "Subtracting -4 means adding +4: 2 + 4 = 6.",
+            "why": "Two minus signs in a row turn into addition."
+          }
+        ],
+        "answer": "6"
+      },
+      "try_it": [
+        {
+          "question": "Evaluate 9x^2 + 4y when x = -1/3 and y = -3/2.",
+          "kind": "numeric",
+          "answer": "-5",
+          "hints": [
+            "Square -1/3 first: (-1/3)(-1/3) = 1/9.",
+            "Multiply 9(1/9) = 1 and 4(-3/2) = -6, then add."
+          ],
+          "solution": [
+            "(-1/3)^2 = 1/9, so 9(1/9) = 1.",
+            "4(-3/2) = -12/2 = -6.",
+            "Add: 1 + (-6) = -5."
+          ],
+          "wrong": [
+            {
+              "answer": "-7",
+              "feedback": "(-1/3)^2 is +1/9, so 9(-1/3)^2 is +1, not -1."
+            },
+            {
+              "answer": "7",
+              "feedback": "Watch the sign on y = -3/2: 4(-3/2) = -6, not +6."
+            },
+            {
+              "answer": "-9",
+              "feedback": "Square -1/3 first before multiplying by 9: (-1/3)^2 = 1/9."
+            }
+          ]
+        },
+        {
+          "question": "Evaluate 4t^2 − 3t when t = -0.5.",
+          "kind": "numeric",
+          "answer": "2.5",
+          "hints": [
+            "First find (-0.5)^2 = (-0.5) × (-0.5) = 0.25.",
+            "Then compute 4(0.25) − 3(-0.5)."
+          ],
+          "solution": [
+            "(-0.5)^2 = 0.25, so 4(0.25) = 1.",
+            "3(-0.5) = -1.5.",
+            "1 − (-1.5) = 1 + 1.5 = 2.5."
+          ],
+          "wrong": [
+            {
+              "answer": "-0.5",
+              "feedback": "Watch the double negative: -3(-0.5) = +1.5, so add 1.5 to 1."
+            },
+            {
+              "answer": "-2.5",
+              "feedback": "Check (-0.5)^2: squaring a negative gives +0.25, so 4(0.25) = +1."
+            },
+            {
+              "answer": "0.5",
+              "feedback": "4(-0.5)^2 = 4(0.25) = +1, not -1."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how (-1/2)^2 is 1/4, not 1/2! Multiplying numerator by numerator and denominator by denominator keeps fraction powers rock-solid."
+    }
+  ],
+  "mistake": {
+    "problem": "Marcus evaluated 2x^2 − 3x when x = -4.",
+    "work": [
+      "2 × -4^2 − 3 × -4",
+      "2 × (-16) − (-12)",
+      "-32 + 12 = -20"
+    ],
+    "what_went_wrong": "Marcus did not put parentheses around -4 when substituting. Without parentheses, he computed -4^2 = -16 instead of (-4)^2 = +16.",
+    "fix": "Wrap -4 in parentheses: 2(-4)^2 − 3(-4) = 2(16) − (-12) = 32 + 12 = 44."
+  },
+  "summary": [
+    "Always wrap negative numbers and fractions in parentheses when substituting, especially with exponents: (-4)^2 = 16, not -16.",
+    "Follow the order of operations: Grouping (including fraction bars top and bottom), Exponents, Multiply and Divide left to right, Add and Subtract left to right.",
+    "Watch double signs: subtracting a negative is adding the opposite, and multiplying or dividing two negatives gives a positive."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Evaluate 5x − 3y when x = -4 and y = -6.",
+      "kind": "numeric",
+      "answer": "-2",
+      "hints": [
+        "Substitute with parentheses: 5(-4) − 3(-6).",
+        "Multiply first: -20 − (-18)."
+      ],
+      "solution": [
+        "5(-4) = -20 and 3(-6) = -18.",
+        "-20 − (-18) = -20 + 18 = -2."
+      ],
+      "wrong": [
+        {
+          "answer": "-38",
+          "feedback": "Subtracting -18 is the same as adding +18, so compute -20 + 18."
+        },
+        {
+          "answer": "2",
+          "feedback": "5(-4) is -20, and -20 + 18 stays negative because 20 is farther from 0."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Evaluate 4n^2 + 7 when n = -3.",
+      "kind": "numeric",
+      "answer": "43",
+      "hints": [
+        "Substitute -3 in parentheses: 4(-3)^2 + 7.",
+        "Square -3 first: (-3)^2 = 9, then multiply by 4 and add 7."
+      ],
+      "solution": [
+        "(-3)^2 = 9.",
+        "4(9) + 7 = 36 + 7 = 43."
+      ],
+      "wrong": [
+        {
+          "answer": "-29",
+          "feedback": "Because -3 is inside parentheses, (-3)^2 = +9, not -9."
+        },
+        {
+          "answer": "-17",
+          "feedback": "(-3)^2 means (-3) × (-3) = 9, not (-3) × 2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Evaluate (m − n)/k when m = -11, n = -3, and k = 4.",
+      "kind": "numeric",
+      "answer": "-2",
+      "hints": [
+        "Evaluate the numerator -11 − (-3) first.",
+        "-11 − (-3) = -11 + 3 = -8. Now divide by 4."
+      ],
+      "solution": [
+        "Numerator: -11 − (-3) = -11 + 3 = -8.",
+        "Divide: -8 / 4 = -2."
+      ],
+      "wrong": [
+        {
+          "answer": "-3.5",
+          "feedback": "Watch the double negative on top: -11 − (-3) = -11 + 3 = -8, not -14."
+        },
+        {
+          "answer": "2",
+          "feedback": "Check the signs: -8 divided by +4 is negative."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Evaluate 12a^2 − 8b when a = -1/2 and b = 3/4.",
+      "kind": "numeric",
+      "answer": "-3",
+      "hints": [
+        "Square -1/2 first: (-1/2)^2 = 1/4.",
+        "Multiply 12(1/4) = 3 and 8(3/4) = 6, then subtract."
+      ],
+      "solution": [
+        "12(-1/2)^2 = 12(1/4) = 3.",
+        "8(3/4) = 24/4 = 6.",
+        "3 − 6 = -3."
+      ],
+      "wrong": [
+        {
+          "answer": "-9",
+          "feedback": "Squaring a negative gives a positive: (-1/2)^2 = +1/4, so 12(1/4) is positive (+3) before you subtract 8b."
+        },
+        {
+          "answer": "9",
+          "feedback": "The expression subtracts 8b, so compute 3 − 6 rather than 3 + 6."
+        },
+        {
+          "answer": "-12",
+          "feedback": "Square -1/2 before multiplying by 12."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A mountain weather station models wind-chill change with (5t − d) / 2, where t is air temperature in °C and d is the wind index. When t = -6 and d = 8, what is the value of the expression?",
+      "kind": "numeric",
+      "answer": "-19",
+      "hints": [
+        "Substitute t = -6 and d = 8 into the numerator first: 5(-6) − 8.",
+        "-30 − 8 = -38. Now divide by 2."
+      ],
+      "solution": [
+        "Numerator: 5(-6) − 8 = -30 − 8 = -38.",
+        "Divide by 2: -38 / 2 = -19."
+      ],
+      "wrong": [
+        {
+          "answer": "-11",
+          "feedback": "In the numerator, subtract 8 from -30 to get -38, not -22."
+        },
+        {
+          "answer": "-38",
+          "feedback": "Don't forget the last step: divide the numerator by 2."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "In a space-rover board game, a player's bonus score is 6r^2 − 4p, where r is the hazard multiplier and p is penalty tokens. Sam has r = -1.5 and p = -3. What is Sam's bonus score?",
+      "kind": "numeric",
+      "answer": "25.5",
+      "hints": [
+        "First find (-1.5)^2 = (-1.5) × (-1.5) = 2.25.",
+        "Compute 6(2.25) − 4(-3)."
+      ],
+      "solution": [
+        "(-1.5)^2 = 2.25, so 6(2.25) = 13.5.",
+        "4(-3) = -12, so 13.5 − (-12) = 13.5 + 12 = 25.5."
+      ],
+      "wrong": [
+        {
+          "answer": "1.5",
+          "feedback": "Watch the double negative: -4 × (-3) = +12, so add 12 to 13.5."
+        },
+        {
+          "answer": "-1.5",
+          "feedback": "Squaring -1.5 gives +2.25, so 6(-1.5)^2 = +13.5."
+        },
+        {
+          "answer": "-25.5",
+          "feedback": "Both terms end up positive: 6(2.25) = +13.5 and -4(-3) = +12."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A scuba dive computer tracks depth change using (-3/4)t + 2.5, where t is time in minutes relative to a checkpoint. What is the value when t = -8?",
+      "kind": "numeric",
+      "answer": "8.5",
+      "hints": [
+        "Multiply (-3/4) × (-8) first.",
+        "Negative times negative is positive: (-3/4)(-8) = +6. Now add 2.5."
+      ],
+      "solution": [
+        "(-3/4)(-8) = 24/4 = 6.",
+        "6 + 2.5 = 8.5."
+      ],
+      "wrong": [
+        {
+          "answer": "-3.5",
+          "feedback": "Two negatives multiply to a positive: (-3/4)(-8) = +6, not -6."
+        },
+        {
+          "answer": "3.5",
+          "feedback": "Add +2.5 to 6 rather than subtracting 2.5."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "When x = -2, why is (-2)^2 different from -2^2?",
+      "kind": "multiple_choice",
+      "choices": [
+        "In (-2)^2, the base is -2 so (-2)(-2) = 4; in -2^2, the base is 2 so -(2 × 2) = -4.",
+        "They are actually equal; both equal -4.",
+        "An exponent always makes the final answer negative.",
+        "In (-2)^2 you add -2 + (-2), while in -2^2 you multiply."
+      ],
+      "answer": "In (-2)^2, the base is -2 so (-2)(-2) = 4; in -2^2, the base is 2 so -(2 × 2) = -4.",
+      "hints": [
+        "Look at what the exponent 2 is attached to in each expression.",
+        "Parentheses around -2 make the minus sign part of the base."
+      ],
+      "solution": [
+        "In (-2)^2, the parentheses include the minus sign in the base: (-2) × (-2) = 4.",
+        "In -2^2, only 2 is squared first and the minus sign sits outside: -(2 × 2) = -4."
+      ],
+      "wrong": [
+        {
+          "answer": "They are actually equal; both equal -4.",
+          "feedback": "Parentheses change the base: (-2)(-2) = +4, while -(2 × 2) = -4."
+        },
+        {
+          "answer": "An exponent always makes the final answer negative.",
+          "feedback": "Squaring a negative number multiplies two negatives together, which is positive."
+        },
+        {
+          "answer": "In (-2)^2 you add -2 + (-2), while in -2^2 you multiply.",
+          "feedback": "Exponents mean repeated multiplication, not addition."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Priya evaluated (x − y)/z for x = -6, y = -2, and z = -2 and got 4. What mistake did Priya make?",
+      "kind": "multiple_choice",
+      "choices": [
+        "She wrote -6 − 2 = -8 in the numerator instead of -6 − (-2) = -4.",
+        "She divided by +2 instead of -2 at the end.",
+        "She forgot to square -6 first.",
+        "She divided x by z before subtracting y."
+      ],
+      "answer": "She wrote -6 − 2 = -8 in the numerator instead of -6 − (-2) = -4.",
+      "hints": [
+        "Evaluate (x − y)/z carefully with parentheses: (-6 − (-2)) / (-2).",
+        "Compare -4 / (-2) = 2 with Priya's numerator that gave 4."
+      ],
+      "solution": [
+        "The numerator is -6 − (-2) = -6 + 2 = -4.",
+        "Then -4 / (-2) = 2. To get 4, Priya treated the numerator as -8 (-6 − 2) instead of -4."
+      ],
+      "wrong": [
+        {
+          "answer": "She divided by +2 instead of -2 at the end.",
+          "feedback": "If the numerator were -4 and she divided by +2, she would have gotten -2, not 4."
+        },
+        {
+          "answer": "She forgot to square -6 first.",
+          "feedback": "There is no exponent in (x − y)/z."
+        },
+        {
+          "answer": "She divided x by z before subtracting y.",
+          "feedback": "(-6 ÷ -2) − (-2) = 3 + 2 = 5, not 4."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which algebraic expression means \"5 less than 3 times a number n\"?",
+      "kind": "multiple_choice",
+      "choices": ["3n − 5", "5 − 3n", "3(n − 5)", "3n + 5"],
+      "answer": "3n − 5",
+      "hints": [
+        "\"3 times a number n\" is 3n.",
+        "\"5 less than\" an amount means start with that amount and subtract 5."
+      ],
+      "solution": [
+        "\"3 times a number n\" is 3n.",
+        "\"5 less than 3n\" puts -5 after 3n: 3n − 5."
+      ],
+      "wrong": [
+        {
+          "answer": "5 − 3n",
+          "feedback": "\"5 less than 3n\" subtracts 5 FROM 3n, not 3n from 5."
+        },
+        {
+          "answer": "3(n − 5)",
+          "feedback": "3(n − 5) means 3 times (5 less than n), not 5 less than 3 times n."
+        },
+        {
+          "answer": "3n + 5",
+          "feedback": "\"Less than\" means subtract 5, not add 5."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Evaluate -2^2 + 3(-4) ÷ (-2).",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "In -2^2, there are no parentheses around -2, so -2^2 = -(2 × 2) = -4.",
+        "Next compute 3(-4) ÷ (-2) from left to right, then add -4."
+      ],
+      "solution": [
+        "Exponent: -2^2 = -4.",
+        "Multiply and divide left to right: 3(-4) = -12, and -12 ÷ (-2) = 6.",
+        "Add: -4 + 6 = 2."
+      ],
+      "wrong": [
+        {
+          "answer": "10",
+          "feedback": "Without parentheses, -2^2 means -(2 × 2) = -4, not +4."
+        },
+        {
+          "answer": "-10",
+          "feedback": "Check -12 ÷ (-2): negative divided by negative is +6, not -6."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Evaluate (3a^2 − 4b) / (a + b) when a = -2 and b = -1/2.",
+      "kind": "numeric",
+      "answer": "-5.6",
+      "hints": [
+        "Evaluate the numerator 3(-2)^2 − 4(-1/2) and denominator -2 + (-1/2) separately.",
+        "Top is 12 − (-2) = 14, and bottom is -5/2 (or -2.5). Divide 14 by -5/2."
+      ],
+      "solution": [
+        "Numerator: 3(-2)^2 − 4(-1/2) = 3(4) − (-2) = 12 + 2 = 14.",
+        "Denominator: -2 + (-1/2) = -5/2 = -2.5.",
+        "Divide: 14 ÷ (-5/2) = 14 × (-2/5) = -28/5 = -5.6."
+      ],
+      "wrong": [
+        {
+          "answer": "-4",
+          "feedback": "Check the double negative in the numerator: -4(-1/2) = +2, so 12 + 2 = 14, not 10."
+        },
+        {
+          "answer": "5.6",
+          "feedback": "14 is positive and -2.5 is negative, so the quotient is negative."
+        },
+        {
+          "answer": "4",
+          "feedback": "Check (-2)^2 = +4 (positive), and -4(-1/2) = +2."
+        }
+      ]
+    }
+  ]
+}
