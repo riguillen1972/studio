@@ -1,0 +1,735 @@
+{
+  "version": 2,
+  "skill_id": "7.calculator-notation",
+  "title": "Scientific notation on calculators",
+  "hook": "During a physics lab, Mateo types 60,000 × 35,000 into a calculator and expects a huge whole number—but the screen flashes 2.1E9 instead! Then he divides 9 ÷ 2,000 and sees 4.5E-3. What does that E mean on a calculator or spreadsheet, and how do you turn E-notation displays into scientific notation and standard form?",
+  "goal": "I can read calculator and computer displays like 2.1E8 and 4.5E-3 as scientific notation, convert them to standard form, and write scientific notation in E notation.",
+  "vocabulary": [
+    {
+      "term": "E notation",
+      "meaning": "a compact way calculators and computers display scientific notation, where E stands for \"× 10^\"",
+      "example": "2.1E8 means 2.1 × 10^8, and 4.5E-3 means 4.5 × 10^-3."
+    },
+    {
+      "term": "scientific notation",
+      "meaning": "a number written as a × 10^n where 1 ≤ a < 10 and n is an integer",
+      "example": "4.5 × 10^-3 is scientific notation for 0.0045."
+    },
+    {
+      "term": "standard form",
+      "meaning": "an everyday number written out with all its digits and decimal point",
+      "example": "The standard form of 2.1E8 is 210,000,000."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "How is 4,500,000 written in scientific notation?",
+      "kind": "multiple_choice",
+      "choices": ["4.5 × 10^6", "45 × 10^5", "4.5 × 10^5", "4.5 × 10^-6"],
+      "answer": "4.5 × 10^6",
+      "hints": [
+        "Place the decimal point after the first nonzero digit to get a number between 1 and 10.",
+        "Count how many places the decimal point moved left from the end of 4,500,000."
+      ],
+      "solution": [
+        "Move the decimal point 6 places left from 4,500,000. to land on 4.5.",
+        "Because 4,500,000 is large, the exponent is positive: 4.5 × 10^6."
+      ],
+      "wrong": [
+        {
+          "answer": "45 × 10^5",
+          "feedback": "In scientific notation, the front number must be less than 10, and 45 is too large."
+        },
+        {
+          "answer": "4.5 × 10^5",
+          "feedback": "Count the places from the right end to between 4 and 5: five zeros plus the 5 makes 6 places."
+        },
+        {
+          "answer": "4.5 × 10^-6",
+          "feedback": "Negative exponents give tiny decimals smaller than 1, not millions."
+        }
+      ]
+    },
+    {
+      "question": "Write 3.2 × 10^-4 in standard form.",
+      "kind": "numeric",
+      "answer": "0.00032",
+      "hints": [
+        "A negative exponent means a small decimal—shift the decimal point 4 places to the left.",
+        "Moving 1 place left passes the 3; fill the remaining 3 shifts with zeros."
+      ],
+      "solution": [
+        "Start at 3.2 and shift 4 places left:",
+        "3.2 → 0.32 → 0.032 → 0.0032 → 0.00032."
+      ],
+      "wrong": [
+        {
+          "answer": "0.000032",
+          "feedback": "Passing the 3 already uses 1 of the 4 left shifts, leaving only three zeros after the decimal point."
+        },
+        {
+          "answer": "0.0032",
+          "feedback": "Moving 3 places left gives 0.0032. Move 4 places left for 10^-4."
+        },
+        {
+          "answer": "32000",
+          "feedback": "A negative exponent shifts the decimal point left to make a tiny decimal, not right."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "What E means on a calculator screen",
+      "read": [
+        "Calculator and spreadsheet screens don't have much room for superscripts, so instead of printing `× 10^`, they print the letter **E** (or `e`), short for **exponent of 10**.",
+        "Read `E` out loud as **\"times 10 to the power of\"**. So `2.1E8` means `2.1 × 10^8`, and `4.5E-3` means `4.5 × 10^-3`. Note that `E` is NOT a variable and does NOT mean \"error\"!",
+        "Watch out for the biggest trap with `E` notation: `5E3` means **5 × 10^3 = 5,000**, NOT `5^3 = 125`. The number before `E` is the front factor, and the number after `E` is always the exponent on **10**."
+      ],
+      "model": {
+        "caption": "Translating calculator E notation to scientific notation",
+        "rows": [
+          ["Calculator display", "Read E as \"× 10^\"", "Scientific notation"],
+          ["2.1E8", "2.1 times 10 to the 8th", "2.1 × 10^8"],
+          ["4.5E-3", "4.5 times 10 to the -3rd", "4.5 × 10^-3"],
+          ["9.04E12", "9.04 times 10 to the 12th", "9.04 × 10^12"],
+          ["7e-6", "7 times 10 to the -6th", "7 × 10^-6"]
+        ]
+      },
+      "example": {
+        "problem": "A spreadsheet displays 6.38E-5 in a chemistry lab cell. Write this number in standard scientific notation.",
+        "steps": [
+          {
+            "say": "Keep the number before E as the first factor: 6.38.",
+            "why": "Check that 1 ≤ 6.38 < 10."
+          },
+          {
+            "say": "Replace E with × 10^.",
+            "why": "On calculators and computers, E stands for \"times 10 to the power of\"."
+          },
+          {
+            "say": "Keep the integer after E as the exponent on 10: -5, giving 6.38 × 10^-5.",
+            "why": "The negative sign belongs to the exponent on 10, not to 6.38."
+          }
+        ],
+        "answer": "6.38 × 10^-5"
+      },
+      "try_it": [
+        {
+          "question": "A calculator shows 8.4E11. How is this written in scientific notation?",
+          "kind": "multiple_choice",
+          "choices": ["8.4 × 10^11", "8.4^11", "11 × 10^8.4", "8.4 × 10^-11"],
+          "answer": "8.4 × 10^11",
+          "hints": [
+            "Read E as \"× 10^\".",
+            "8.4 is the front factor, and 11 is the exponent on 10."
+          ],
+          "solution": [
+            "Replace E with × 10^: 8.4E11 = 8.4 × 10^11."
+          ],
+          "wrong": [
+            {
+              "answer": "8.4^11",
+              "feedback": "E does NOT mean raise 8.4 to the 11th power—the exponent 11 goes on base 10."
+            },
+            {
+              "answer": "11 × 10^8.4",
+              "feedback": "The number before E is the front factor, and the number after E is the exponent on 10."
+            },
+            {
+              "answer": "8.4 × 10^-11",
+              "feedback": "There is no minus sign after E, so the exponent is positive 11."
+            }
+          ]
+        },
+        {
+          "question": "What does 3E4 equal as a whole number?",
+          "kind": "numeric",
+          "answer": "30000",
+          "hints": [
+            "First rewrite 3E4 as scientific notation: 3 × 10^4.",
+            "10^4 = 10,000. Now multiply 3 × 10,000."
+          ],
+          "solution": [
+            "3E4 = 3 × 10^4.",
+            "3 × 10,000 = 30,000."
+          ],
+          "wrong": [
+            {
+              "answer": "81",
+              "feedback": "81 is 3^4, but 3E4 means 3 × 10^4—the exponent 4 belongs on 10, not on 3."
+            },
+            {
+              "answer": "3000",
+              "feedback": "Check 10^4: it has 4 zeros (10,000), not 3 zeros."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you see E on a screen, translate it immediately in your head to `× 10^`—it's never the exponent on the first number!"
+    },
+    {
+      "heading": "Converting E notation to standard form",
+      "read": [
+        "Once you rewrite `E` notation as `a × 10^n`, converting to **standard form** works by shifting the decimal point.",
+        "If the exponent after `E` is **positive** (like `2.1E8`), shift the decimal point **right** that many places. Notice `2.1` already has `1` digit after the decimal point (`1`), so shifting `8` places right uses `1` shift to pass the `1` and adds **7 zeros**: `210,000,000`.",
+        "If the exponent after `E` is **negative** (like `4.5E-3`), shift the decimal point **left** that many places. Passing the `4` uses `1` shift, leaving **2 zeros** between the decimal point and `4`: `0.0045`."
+      ],
+      "model": {
+        "caption": "Counting decimal shifts from E notation to standard form",
+        "rows": [
+          ["Display", "Scientific notation", "Decimal shift", "Standard form"],
+          ["2.1E8", "2.1 × 10^8", "8 right (1 past 1, then 7 zeros)", "210,000,000"],
+          ["5.25E5", "5.25 × 10^5", "5 right (2 past 25, then 3 zeros)", "525,000"],
+          ["4.5E-3", "4.5 × 10^-3", "3 left (1 past 4, then 2 zeros)", "0.0045"],
+          ["9E-4", "9 × 10^-4", "4 left (1 past 9, then 3 zeros)", "0.0009"]
+        ]
+      },
+      "example": {
+        "problem": "Write 3.72E6 and 4.5E-3 in standard form.",
+        "steps": [
+          {
+            "say": "Rewrite 3.72E6 as 3.72 × 10^6.",
+            "why": "Positive exponent 6 means shift 6 places right."
+          },
+          {
+            "say": "In 3.72, passing 7 and 2 uses 2 shifts, leaving 6 − 2 = 4 zeros to add: 3,720,000.",
+            "why": "Don't tack on 6 zeros—digits after the decimal point already use up shifts."
+          },
+          {
+            "say": "Rewrite 4.5E-3 as 4.5 × 10^-3.",
+            "why": "Negative exponent -3 means shift 3 places left."
+          },
+          {
+            "say": "In 4.5, passing 4 uses 1 shift, leaving 3 − 1 = 2 zeros after the decimal point: 0.0045.",
+            "why": "Count back to check: 0.0045 shifts 3 places right to land on 4.5. ✓"
+          }
+        ],
+        "answer": "3.72E6 = 3,720,000 and 4.5E-3 = 0.0045"
+      },
+      "try_it": [
+        {
+          "question": "Write 6.4E5 in standard form.",
+          "kind": "numeric",
+          "answer": "640000",
+          "hints": [
+            "6.4E5 means 6.4 × 10^5, so shift the decimal point 5 places to the right.",
+            "Moving past the 4 uses 1 shift; how many zeros go after the 4?"
+          ],
+          "solution": [
+            "6.4E5 = 6.4 × 10^5.",
+            "1 shift moves past the 4 (to 64), and 4 more shifts add four zeros: 640,000."
+          ],
+          "wrong": [
+            {
+              "answer": "6400000",
+              "feedback": "Moving past the 4 already used 1 of the 5 shifts, so add four zeros, not five."
+            },
+            {
+              "answer": "64000",
+              "feedback": "Four shifts give 64,000. You need 5 shifts right for E5."
+            },
+            {
+              "answer": "0.000064",
+              "feedback": "E5 has a positive exponent, so the number is large, not a tiny decimal."
+            }
+          ]
+        },
+        {
+          "question": "Write 7.2E-4 in standard form.",
+          "kind": "numeric",
+          "answer": "0.00072",
+          "hints": [
+            "7.2E-4 means 7.2 × 10^-4, so shift the decimal point 4 places to the left.",
+            "Passing the 7 uses 1 shift, leaving 3 zeros between the decimal point and 7."
+          ],
+          "solution": [
+            "7.2E-4 = 7.2 × 10^-4.",
+            "Shift 4 places left: 7.2 → 0.72 → 0.072 → 0.0072 → 0.00072."
+          ],
+          "wrong": [
+            {
+              "answer": "0.000072",
+              "feedback": "Passing the 7 already uses 1 of the 4 left shifts, leaving three zeros after the decimal point."
+            },
+            {
+              "answer": "0.0072",
+              "feedback": "0.0072 is only 3 shifts left (7.2E-3). Shift 4 places left for E-4."
+            },
+            {
+              "answer": "72000",
+              "feedback": "E-4 has a negative exponent, so shift left to make a small decimal."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice the quick check: for `E5`, count how many places sit after the first digit `6` in `640,000`—five places (`4, 0, 0, 0, 0`). It always matches the exponent!"
+    },
+    {
+      "heading": "Writing numbers and calculator outputs in E notation",
+      "read": [
+        "Sometimes you need to type a huge or tiny number **into** a calculator or computer program using `E` notation, or interpret a calculation that overflows the screen.",
+        "To write any number in `E` notation: first write it in **scientific notation** (`a × 10^n` with `1 ≤ a < 10`), then replace `× 10^` with `E`. Remember: calculators sometimes print `E+8` with a plus sign—that means the exact same thing as `E8`.",
+        "You can also predict a calculator's `E`-notation output by multiplying or dividing the scientific-notation pieces yourself: `(4 × 10^5) × (2 × 10^4) = 8 × 10^9`, so the screen shows `8E9`."
+      ],
+      "model": {
+        "caption": "From standard form or calculation to calculator E notation",
+        "rows": [
+          ["Standard form / expression", "Scientific notation", "Calculator E notation"],
+          ["93,000,000", "9.3 × 10^7", "9.3E7"],
+          ["0.000018", "1.8 × 10^-5", "1.8E-5"],
+          ["500,000 × 60,000", "(5 × 10^5) × (6 × 10^4) = 30 × 10^9 = 3 × 10^10", "3E10"]
+        ]
+      },
+      "example": {
+        "problem": "A computer stores the file size 0.0000025 terabytes and computes 40,000 × 70,000. How does it show each value in E notation?",
+        "steps": [
+          {
+            "say": "For 0.0000025, shift the decimal point 6 places right to get 2.5 (1 ≤ 2.5 < 10).",
+            "why": "Since the original number is less than 1, the exponent is -6: 2.5 × 10^-6."
+          },
+          {
+            "say": "Replace × 10^ with E: 2.5E-6.",
+            "why": "That is standard calculator and computer E notation."
+          },
+          {
+            "say": "For 40,000 × 70,000, multiply (4 × 10^4) × (7 × 10^4) = 28 × 10^8.",
+            "why": "4 × 7 = 28, and adding exponents 4 + 4 gives 10^8."
+          },
+          {
+            "say": "Adjust 28 × 10^8 so the front number is between 1 and 10: 2.8 × 10^9 = 2.8E9.",
+            "why": "Calculators always keep the front number in 1 ≤ a < 10."
+          }
+        ],
+        "answer": "2.5E-6 and 2.8E9"
+      },
+      "try_it": [
+        {
+          "question": "How is 0.00083 written in calculator E notation?",
+          "kind": "multiple_choice",
+          "choices": ["8.3E-4", "8.3E-3", "8.3E4", "83E-5"],
+          "answer": "8.3E-4",
+          "hints": [
+            "First write 0.00083 in scientific notation (a × 10^n with 1 ≤ a < 10).",
+            "Count how many places right the decimal moves to land between 8 and 3."
+          ],
+          "solution": [
+            "0.00083 = 8.3 × 10^-4 (the decimal moves 4 places right past three zeros and the 8).",
+            "In calculator E notation, that is 8.3E-4."
+          ],
+          "wrong": [
+            {
+              "answer": "8.3E-3",
+              "feedback": "Count all four shifts past the decimal point: three zeros plus the 8."
+            },
+            {
+              "answer": "8.3E4",
+              "feedback": "0.00083 is smaller than 1, so the exponent after E must be negative."
+            },
+            {
+              "answer": "83E-5",
+              "feedback": "Standard calculator E notation keeps the front number between 1 and 10."
+            }
+          ]
+        },
+        {
+          "question": "When you multiply 500,000 × 40,000 on a scientific calculator, what E-notation result does the screen display?",
+          "kind": "multiple_choice",
+          "choices": ["2E10", "2E9", "20E9", "2E11"],
+          "answer": "2E10",
+          "hints": [
+            "Write each number in scientific notation: (5 × 10^5) × (4 × 10^4).",
+            "5 × 4 = 20 and 10^5 × 10^4 = 10^9, so you get 20 × 10^9. Now adjust 20 to 2."
+          ],
+          "solution": [
+            "500,000 × 40,000 = (5 × 10^5) × (4 × 10^4) = 20 × 10^9.",
+            "20 × 10^9 = 2 × 10^1 × 10^9 = 2 × 10^10.",
+            "In calculator E notation: 2E10."
+          ],
+          "wrong": [
+            {
+              "answer": "2E9",
+              "feedback": "5 × 4 = 20 adds one more factor of 10 to 10^9, raising the exponent from 9 to 10."
+            },
+            {
+              "answer": "20E9",
+              "feedback": "Calculators keep the front number less than 10, so 20 × 10^9 adjusts to 2 × 10^10."
+            },
+            {
+              "answer": "2E11",
+              "feedback": "Count the zeros: 5 zeros + 4 zeros = 9 zeros, plus 1 zero from 5 × 4 = 20 makes 10 zeros total."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how a calculator never prints `20E9`—when `5 × 4` makes `20`, it slides the decimal one place left and bumps the exponent after `E` up by 1."
+    }
+  ],
+  "mistake": {
+    "problem": "Caleb saw 5E4 on his graphing calculator and wrote it in standard form.",
+    "work": [
+      "5E4 means 5 raised to the 4th power.",
+      "5 × 5 × 5 × 5 = 625",
+      "Standard form: 625"
+    ],
+    "what_went_wrong": "Caleb treated E4 as the exponent on 5 (5^4). On a calculator, E always stands for \"× 10^\", never an exponent on the front number.",
+    "fix": "Rewrite 5E4 as 5 × 10^4 = 5 × 10,000 = 50,000."
+  },
+  "summary": [
+    "In calculator and computer E notation, E stands for \"× 10^\", so 2.1E8 = 2.1 × 10^8 and 4.5E-3 = 4.5 × 10^-3.",
+    "To write E notation in standard form, shift the decimal point right for positive exponents and left for negative exponents—counting digits you pass as shifts.",
+    "To write a number in E notation, convert it to scientific notation (1 ≤ a < 10) and replace × 10^ with E."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "How is 9.15E7 written in scientific notation?",
+      "kind": "multiple_choice",
+      "choices": ["9.15 × 10^7", "9.15^7", "9.15 × 10^-7", "91.5 × 10^6"],
+      "answer": "9.15 × 10^7",
+      "hints": [
+        "Replace E with \"× 10^\".",
+        "The front number 9.15 stays as it is."
+      ],
+      "solution": [
+        "E stands for × 10^, so 9.15E7 = 9.15 × 10^7."
+      ],
+      "wrong": [
+        {
+          "answer": "9.15^7",
+          "feedback": "7 is the exponent on base 10, not on 9.15."
+        },
+        {
+          "answer": "9.15 × 10^-7",
+          "feedback": "There is no minus sign after E, so the exponent is positive 7."
+        },
+        {
+          "answer": "91.5 × 10^6",
+          "feedback": "In scientific notation, the front factor must be less than 10."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Write 3.6E4 in standard form.",
+      "kind": "numeric",
+      "answer": "36000",
+      "hints": [
+        "3.6E4 = 3.6 × 10^4.",
+        "Shift the decimal point 4 places to the right."
+      ],
+      "solution": [
+        "3.6E4 = 3.6 × 10^4.",
+        "Passing the 6 uses 1 shift, and 3 more shifts add three zeros: 36,000."
+      ],
+      "wrong": [
+        {
+          "answer": "360000",
+          "feedback": "Passing the 6 already used 1 of the 4 shifts, so add three zeros, not four."
+        },
+        {
+          "answer": "3600",
+          "feedback": "3,600 is 3 shifts right (3.6E3). Shift 4 places right for E4."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Write 5.8E-3 in standard form.",
+      "kind": "numeric",
+      "answer": "0.0058",
+      "hints": [
+        "5.8E-3 = 5.8 × 10^-3.",
+        "Shift the decimal point 3 places to the left."
+      ],
+      "solution": [
+        "5.8E-3 = 5.8 × 10^-3.",
+        "Passing the 5 uses 1 shift, leaving 2 zeros after the decimal point: 0.0058."
+      ],
+      "wrong": [
+        {
+          "answer": "0.00058",
+          "feedback": "Passing the 5 already uses 1 of the 3 shifts, so only two zeros sit after the decimal point."
+        },
+        {
+          "answer": "0.058",
+          "feedback": "0.058 is only 2 shifts left (5.8E-2). Shift 3 places left."
+        },
+        {
+          "answer": "5800",
+          "feedback": "A negative exponent after E makes a small decimal, shifting left instead of right."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "How is 42,700,000 written in calculator E notation?",
+      "kind": "multiple_choice",
+      "choices": ["4.27E7", "4.27E6", "42.7E6", "4.27E-7"],
+      "answer": "4.27E7",
+      "hints": [
+        "First write 42,700,000 in scientific notation (4.27 × 10^?).",
+        "Count how many places left the decimal point moves from the end of 42,700,000 to after the 4."
+      ],
+      "solution": [
+        "42,700,000 = 4.27 × 10^7 (decimal moves 7 places left).",
+        "In calculator E notation: 4.27E7."
+      ],
+      "wrong": [
+        {
+          "answer": "4.27E6",
+          "feedback": "Count all places after the 4: 2, 7, and five zeros make 7 places, not 6."
+        },
+        {
+          "answer": "42.7E6",
+          "feedback": "Standard E notation keeps the front number between 1 and 10."
+        },
+        {
+          "answer": "4.27E-7",
+          "feedback": "42,700,000 is much larger than 1, so the exponent after E must be positive."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A space mission simulator displays the distance to an asteroid as 1.45E8 kilometers. How many kilometers is that in standard form?",
+      "kind": "numeric",
+      "answer": "145000000",
+      "hints": [
+        "1.45E8 means 1.45 × 10^8.",
+        "Moving past 4 and 5 uses 2 of the 8 right shifts. How many zeros follow 145?"
+      ],
+      "solution": [
+        "1.45E8 = 1.45 × 10^8.",
+        "2 shifts pass the 4 and 5, and 8 − 2 = 6 more shifts add six zeros: 145,000,000."
+      ],
+      "wrong": [
+        {
+          "answer": "14500000000",
+          "feedback": "Passing the 4 and 5 already used 2 of the 8 shifts, so add six zeros, not eight."
+        },
+        {
+          "answer": "14500000",
+          "feedback": "14,500,000 has only 7 places after the 1. You need 8 places for E8."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "In a chemistry spreadsheet, each drop of dye contains 2.5E-4 grams of pigment. How many grams of pigment are in 100 drops?",
+      "kind": "numeric",
+      "answer": "0.025",
+      "hints": [
+        "First convert 2.5E-4 to standard form (0.00025), or multiply 2.5 × 10^-4 by 10^2.",
+        "Multiplying by 100 shifts the decimal point 2 places to the right."
+      ],
+      "solution": [
+        "2.5E-4 = 2.5 × 10^-4 = 0.00025 grams per drop.",
+        "100 drops: 0.00025 × 100 = 0.025 grams."
+      ],
+      "wrong": [
+        {
+          "answer": "0.00025",
+          "feedback": "0.00025 grams is for ONE drop. Multiply by 100 drops!"
+        },
+        {
+          "answer": "0.0025",
+          "feedback": "Multiplying by 100 shifts the decimal point 2 places right, not 1 place."
+        },
+        {
+          "answer": "0.25",
+          "feedback": "Check the starting shifts: 2.5E-4 is 0.00025, then shift 2 places right to multiply by 100."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A coding class measures that a computer chip runs one instruction in 5E-9 seconds. If it runs 4,000 instructions in a row, what E-notation time does the spreadsheet show?",
+      "kind": "multiple_choice",
+      "choices": ["2E-5", "2E-6", "20E-6", "2E-12"],
+      "answer": "2E-5",
+      "hints": [
+        "Write 4,000 in scientific notation: 4 × 10^3.",
+        "Multiply (5 × 10^-9) × (4 × 10^3) = 20 × 10^-6, then rewrite 20 × 10^-6 so the front number is between 1 and 10."
+      ],
+      "solution": [
+        "5E-9 = 5 × 10^-9, and 4,000 = 4 × 10^3.",
+        "(5 × 10^-9) × (4 × 10^3) = 20 × 10^(-9 + 3) = 20 × 10^-6.",
+        "20 × 10^-6 = 2 × 10^1 × 10^-6 = 2 × 10^-5 = 2E-5."
+      ],
+      "wrong": [
+        {
+          "answer": "2E-6",
+          "feedback": "When 20 × 10^-6 adjusts to 2 × 10^?, multiplying by 10^1 increases -6 by 1 to -5."
+        },
+        {
+          "answer": "20E-6",
+          "feedback": "Calculators keep the front number less than 10, so adjust 20 to 2."
+        },
+        {
+          "answer": "2E-12",
+          "feedback": "Add exponents: -9 + 3 = -6 (before adjusting 20), not -9 − 3."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which number is greater: 9.2E-5 or 1.4E-4?",
+      "kind": "multiple_choice",
+      "choices": [
+        "1.4E-4, because 10^-4 is ten times as large as 10^-5 (0.00014 > 0.000092).",
+        "9.2E-5, because 9.2 is greater than 1.4.",
+        "9.2E-5, because -5 is less than -4 and negative exponents work backwards.",
+        "They are equal because both have two digits before E."
+      ],
+      "answer": "1.4E-4, because 10^-4 is ten times as large as 10^-5 (0.00014 > 0.000092).",
+      "hints": [
+        "Look at the powers of 10 first: compare 10^-4 and 10^-5.",
+        "Convert both to standard form to check: 0.00014 vs. 0.000092."
+      ],
+      "solution": [
+        "Compare exponents first: -4 > -5, so 10^-4 > 10^-5.",
+        "In standard form: 1.4E-4 = 0.00014 and 9.2E-5 = 0.000092.",
+        "0.00014 > 0.000092, so 1.4E-4 is greater."
+      ],
+      "wrong": [
+        {
+          "answer": "9.2E-5, because 9.2 is greater than 1.4.",
+          "feedback": "Always compare the exponents on 10 before comparing the front numbers!"
+        },
+        {
+          "answer": "9.2E-5, because -5 is less than -4 and negative exponents work backwards.",
+          "feedback": "A more negative exponent means a SMALLER number (more zeros after the decimal point)."
+        },
+        {
+          "answer": "They are equal because both have two digits before E.",
+          "feedback": "Write them in standard form—different exponents give different place values."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Maya typed 1.5E3 into her calculator and expects 1,500, while Liam says it means 1.5 × 1.5 × 1.5 = 3.375. Who is right and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Maya is right: E3 means × 10^3, so 1.5 × 1,000 = 1,500.",
+        "Liam is right: E always tells you how many times to multiply the front number by itself.",
+        "Neither is right: 1.5E3 means 1.5 + 10^3 = 1,001.5.",
+        "Neither is right: 1.5E3 means 15^3 = 3,375."
+      ],
+      "answer": "Maya is right: E3 means × 10^3, so 1.5 × 1,000 = 1,500.",
+      "hints": [
+        "Remember what E stands for on a calculator display.",
+        "Is the exponent 3 on 1.5 or on 10?"
+      ],
+      "solution": [
+        "On a calculator, E stands for \"× 10^\".",
+        "So 1.5E3 = 1.5 × 10^3 = 1.5 × 1,000 = 1,500. Maya is right."
+      ],
+      "wrong": [
+        {
+          "answer": "Liam is right: E always tells you how many times to multiply the front number by itself.",
+          "feedback": "The exponent after E is ALWAYS on base 10, never on the front number."
+        },
+        {
+          "answer": "Neither is right: 1.5E3 means 1.5 + 10^3 = 1,001.5.",
+          "feedback": "Scientific notation multiplies the front factor by the power of 10, never adds."
+        },
+        {
+          "answer": "Neither is right: 1.5E3 means 15^3 = 3,375.",
+          "feedback": "E does not drop the decimal point or put the exponent on 15."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Write 7.09 × 10^4 in standard form.",
+      "kind": "numeric",
+      "answer": "70900",
+      "hints": [
+        "Shift the decimal point 4 places to the right.",
+        "Passing 0 and 9 uses 2 shifts; add 2 more zeros."
+      ],
+      "solution": [
+        "7.09 × 10^4: shift 4 places right.",
+        "7.09 → 70.9 → 709 → 7,090 → 70,900."
+      ],
+      "wrong": [
+        {
+          "answer": "7090000",
+          "feedback": "Moving past 0 and 9 already used 2 of the 4 shifts, so add two zeros, not four."
+        },
+        {
+          "answer": "7090",
+          "feedback": "7,090 is 3 shifts right (10^3). Shift 4 places right."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "How is 0.000062 written in scientific notation?",
+      "kind": "multiple_choice",
+      "choices": ["6.2 × 10^-5", "6.2 × 10^-4", "62 × 10^-6", "6.2 × 10^5"],
+      "answer": "6.2 × 10^-5",
+      "hints": [
+        "Place the decimal point between 6 and 2 so 1 ≤ a < 10.",
+        "Count how many places right the decimal point shifts from 0.000062 to 6.2."
+      ],
+      "solution": [
+        "Move the decimal point 5 places right (four zeros plus the 6) to land on 6.2.",
+        "Because 0.000062 < 1, the exponent is -5: 6.2 × 10^-5."
+      ],
+      "wrong": [
+        {
+          "answer": "6.2 × 10^-4",
+          "feedback": "Count all places past the decimal point until after the 6: four zeros plus the 6 = 5 places."
+        },
+        {
+          "answer": "62 × 10^-6",
+          "feedback": "In scientific notation, the front number must be less than 10."
+        },
+        {
+          "answer": "6.2 × 10^5",
+          "feedback": "Numbers smaller than 1 have negative exponents, not positive."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "On a calculator, dividing 18,000 ÷ 4,000,000,000 displays an answer in E notation. Which display appears, and what is it in standard form?",
+      "kind": "multiple_choice",
+      "choices": [
+        "4.5E-6, which is 0.0000045",
+        "4.5E-5, which is 0.000045",
+        "4.5E6, which is 4,500,000",
+        "45E-7, which is 0.0000045"
+      ],
+      "answer": "4.5E-6, which is 0.0000045",
+      "hints": [
+        "Write both numbers in scientific notation: (1.8 × 10^4) ÷ (4 × 10^9) = 0.45 × 10^-5.",
+        "Adjust 0.45 × 10^-5 so the front number is between 1 and 10: 0.45 × 10^-5 = 4.5 × 10^-6."
+      ],
+      "solution": [
+        "18,000 = 1.8 × 10^4 and 4,000,000,000 = 4 × 10^9.",
+        "(1.8 ÷ 4) × 10^(4 − 9) = 0.45 × 10^-5.",
+        "Adjust 0.45 to 4.5: 0.45 × 10^-5 = 4.5 × 10^-6 = 4.5E-6.",
+        "In standard form, shift 6 places left from 4.5: 0.0000045."
+      ],
+      "wrong": [
+        {
+          "answer": "4.5E-5, which is 0.000045",
+          "feedback": "4 − 9 = -5 was for 0.45 × 10^-5. Moving the decimal right from 0.45 to 4.5 lowers the exponent by 1, to -6."
+        },
+        {
+          "answer": "4.5E6, which is 4,500,000",
+          "feedback": "Dividing 18,000 by 4 billion gives a tiny number smaller than 1, so the exponent must be negative."
+        },
+        {
+          "answer": "45E-7, which is 0.0000045",
+          "feedback": "Calculators keep the front number between 1 and 10, so it prints 4.5 rather than 45."
+        }
+      ]
+    }
+  ]
+}
