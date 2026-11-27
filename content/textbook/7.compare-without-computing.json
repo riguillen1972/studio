@@ -1,0 +1,748 @@
+{
+  "version": 2,
+  "skill_id": "7.compare-without-computing",
+  "title": "Compare signed expressions without computing",
+  "hook": "During a math relay tiebreaker, the screen flashes: \"Which is greater: -8 ÷ 0.5 or -8 × 0.5?\" One teammate reaches for scratch paper to calculate both, while the other answers in two seconds. How can you compare signed expressions without computing by reasoning about sign and size?",
+  "goal": "I can decide which of two signed expressions is greater without computing exact values by reasoning about sign, size, and scaling.",
+  "vocabulary": [
+    {
+      "term": "size (magnitude)",
+      "meaning": "a number's distance from 0 on the number line, regardless of its sign",
+      "example": "-16 has size 16, and -4 has size 4."
+    },
+    {
+      "term": "number line order",
+      "meaning": "on a horizontal number line, numbers farther to the right are always greater",
+      "example": "-4 > -16 because -4 sits to the right of -16 (closer to 0)."
+    },
+    {
+      "term": "scaling factor",
+      "meaning": "a number you multiply by that stretches (if > 1) or shrinks (if between 0 and 1) a quantity's size",
+      "example": "Multiplying by 0.9 shrinks size, while multiplying by 1.2 stretches size."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Without computing, is (-3.2) × (-5/8) × (-14) positive, negative, or zero?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Positive",
+        "Negative",
+        "Zero"
+      ],
+      "answer": "Negative",
+      "hints": [
+        "Count how many negative factors are being multiplied.",
+        "An odd number of negative factors gives a negative product."
+      ],
+      "solution": [
+        "There are 3 negative factors (and no 0 factors).",
+        "Since 3 is odd, the product is negative."
+      ],
+      "wrong": [
+        {
+          "answer": "Positive",
+          "feedback": "Count all three negative factors: 3 is odd, so the product is negative."
+        },
+        {
+          "answer": "Zero",
+          "feedback": "None of the factors is 0, so the product cannot be 0."
+        }
+      ]
+    },
+    {
+      "question": "Without computing the exact value, is -24.8 + 11.5 positive, negative, or zero?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Positive",
+        "Negative",
+        "Zero"
+      ],
+      "answer": "Negative",
+      "hints": [
+        "The two numbers have opposite signs.",
+        "Compare their sizes (24.8 vs. 11.5)."
+      ],
+      "solution": [
+        "-24.8 has size 24.8, which is larger than 11.5.",
+        "So the negative term wins and the sum is negative."
+      ],
+      "wrong": [
+        {
+          "answer": "Positive",
+          "feedback": "Compare sizes: 24.8 is farther from 0 than 11.5, so adding 11.5 keeps the sum negative."
+        },
+        {
+          "answer": "Zero",
+          "feedback": "Their sizes are not equal, so they do not cancel to 0."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Check signs first—and remember negatives flip size order",
+      "read": [
+        "To compare two expressions quickly, always **check their signs first**. On a number line, every positive number sits to the right of `0`, and `0` sits to the right of every negative number. So **any positive expression is automatically greater than any negative expression**.",
+        "What if BOTH expressions are negative? Now be careful! On a number line, `-4` is warmer (and closer to `0`) than `-16`, so `-4 > -16`.",
+        "With two negative numbers, **the smaller size (closer to `0`) is the GREATER value**, and the larger size (farther left from `0`) is the lesser value!"
+      ],
+      "model": {
+        "caption": "Comparing two expressions by sign and size",
+        "rows": [
+          ["Case", "Rule", "Example"],
+          ["Opposite signs", "Positive > 0 > Negative", "(-14.7) × (-3/8) > (-14.7) × 3/8"],
+          ["Both negative", "Smaller size (closer to 0) is GREATER", "-7 × 3 > -7 × 5 (size 21 < size 35)"]
+        ]
+      },
+      "example": {
+        "problem": "Without computing, which is greater: (-14.7) × (-3/8) or (-14.7) × 3/8?",
+        "steps": [
+          {
+            "say": "Find the sign of (-14.7) × (-3/8): two negatives multiply to a positive.",
+            "why": "Same signs give a positive product."
+          },
+          {
+            "say": "Find the sign of (-14.7) × 3/8: negative × positive gives a negative.",
+            "why": "Different signs give a negative product."
+          },
+          {
+            "say": "Any positive number is greater than any negative number, so (-14.7) × (-3/8) is greater.",
+            "why": "You do not need to multiply 14.7 by 3/8 at all!"
+          }
+        ],
+        "answer": "(-14.7) × (-3/8) is greater."
+      },
+      "try_it": [
+        {
+          "question": "Without computing, which is greater: (-6.4) × (-2.5) or (-6.4) + (-2.5)?",
+          "kind": "multiple_choice",
+          "choices": [
+            "(-6.4) × (-2.5)",
+            "(-6.4) + (-2.5)",
+            "They are equal"
+          ],
+          "answer": "(-6.4) × (-2.5)",
+          "hints": [
+            "Check the sign of each expression first.",
+            "Multiplying two negatives gives a positive, while adding two negatives stays negative."
+          ],
+          "solution": [
+            "(-6.4) × (-2.5) is positive (same signs multiply to positive).",
+            "(-6.4) + (-2.5) is negative (adding two negatives stays negative).",
+            "Every positive number is greater than every negative number, so (-6.4) × (-2.5) is greater."
+          ],
+          "wrong": [
+            {
+              "answer": "(-6.4) + (-2.5)",
+              "feedback": "Adding two negatives stays negative, whereas multiplying two negatives gives a positive!"
+            },
+            {
+              "answer": "They are equal",
+              "feedback": "One expression is positive and the other is negative, so they cannot be equal."
+            }
+          ]
+        },
+        {
+          "question": "Without computing, which is greater: -7 × 3 or -7 × 5?",
+          "kind": "multiple_choice",
+          "choices": [
+            "-7 × 3",
+            "-7 × 5",
+            "They are equal"
+          ],
+          "answer": "-7 × 3",
+          "hints": [
+            "Both products are negative.",
+            "Which product has the smaller size (closer to 0 on the number line)?"
+          ],
+          "solution": [
+            "Both -7 × 3 and -7 × 5 are negative.",
+            "-7 × 3 has size 7 × 3, which is smaller than 7 × 5, so -7 × 3 sits closer to 0 (further right).",
+            "Therefore -7 × 3 > -7 × 5 (-21 > -35)."
+          ],
+          "wrong": [
+            {
+              "answer": "-7 × 5",
+              "feedback": "Multiplying by 5 makes the negative size bigger, which pushes the value farther left (colder) on the number line."
+            },
+            {
+              "answer": "They are equal",
+              "feedback": "3 and 5 scale -7 to different distances from 0."
+            }
+          ]
+        }
+      ],
+      "mentor": "Step 1: Check signs. Step 2: If both are negative, remember that 'less debt' or 'closer to 0' wins!"
+    },
+    {
+      "heading": "Multiplying negatives by numbers smaller or larger than 1",
+      "read": [
+        "Look at `-3 × 0.9` versus `-3`. Which is greater?",
+        "Multiplying any number by a positive scaling factor **between `0` and `1`** (like `0.9` or `3/4`) **shrinks its size** toward `0`. For a positive number like `3`, shrinking makes it smaller (`3 × 0.9 < 3`). For a **negative** number like `-3`, shrinking its size pulls it **closer to `0`**, which makes it **GREATER** (`-3 × 0.9 > -3`, because `-2.7 > -3`)!",
+        "Multiplying by a factor **greater than `1`** (like `1.2` or `5/4`) **stretches size** away from `0`. For a negative number, stretching pushes it farther left, making it **LESS** (`-3 × 1.2 < -3`)."
+      ],
+      "model": {
+        "caption": "How positive scaling factors affect negative numbers",
+        "rows": [
+          ["Expression vs. original", "What happens to size", "Direction on number line", "Comparison"],
+          ["-3 × 0.9 vs. -3", "0.9 < 1 shrinks size", "Moves right (closer to 0)", "-3 × 0.9 > -3"],
+          ["-3 × 1.2 vs. -3", "1.2 > 1 stretches size", "Moves left (farther from 0)", "-3 × 1.2 < -3"]
+        ]
+      },
+      "example": {
+        "problem": "Without computing, which is greater: -12 × 0.75 or -12?",
+        "steps": [
+          {
+            "say": "Check the signs: both -12 × 0.75 and -12 are negative.",
+            "why": "Since both are negative, whichever sits closer to 0 is greater."
+          },
+          {
+            "say": "Look at the scaling factor 0.75: since 0 < 0.75 < 1, multiplying by 0.75 shrinks the size of -12.",
+            "why": "Taking 75% of a number makes its distance from 0 smaller than 12."
+          },
+          {
+            "say": "A smaller negative distance sits to the right of -12, so -12 × 0.75 is greater than -12.",
+            "why": "Check: -9 > -12. ✓"
+          }
+        ],
+        "answer": "-12 × 0.75 is greater."
+      },
+      "try_it": [
+        {
+          "question": "Without computing, which is greater: -9 × 0.8 or -9?",
+          "kind": "multiple_choice",
+          "choices": [
+            "-9 × 0.8",
+            "-9",
+            "They are equal"
+          ],
+          "answer": "-9 × 0.8",
+          "hints": [
+            "Is 0.8 less than 1 or greater than 1?",
+            "Shrinking a negative number pulls it closer to 0—does closer to 0 mean greater or less?"
+          ],
+          "solution": [
+            "Because 0.8 < 1, -9 × 0.8 has a smaller size than -9.",
+            "Since both are negative, smaller size means closer to 0, so -9 × 0.8 > -9."
+          ],
+          "wrong": [
+            {
+              "answer": "-9",
+              "feedback": "For positive 9, 9 × 0.8 < 9; for negative -9, shrinking toward 0 makes the value GREATER, not less."
+            },
+            {
+              "answer": "They are equal",
+              "feedback": "Multiplying by 0.8 changes the number unless the scaling factor is 1."
+            }
+          ]
+        },
+        {
+          "question": "Without computing, which is greater: -15 × 1.3 or -15?",
+          "kind": "multiple_choice",
+          "choices": [
+            "-15 × 1.3",
+            "-15",
+            "They are equal"
+          ],
+          "answer": "-15",
+          "hints": [
+            "Is 1.3 greater than 1 or less than 1?",
+            "Stretching a negative number pushes it farther left past -15."
+          ],
+          "solution": [
+            "Because 1.3 > 1, multiplying by 1.3 stretches the size of -15 away from 0.",
+            "That pushes -15 × 1.3 farther left on the number line, so -15 is greater."
+          ],
+          "wrong": [
+            {
+              "answer": "-15 × 1.3",
+              "feedback": "1.3 > 1 makes the negative size larger, which puts -15 × 1.3 farther left (less) than -15."
+            },
+            {
+              "answer": "They are equal",
+              "feedback": "Multiplying -15 by 1.3 stretches its size past 15."
+            }
+          ]
+        }
+      ],
+      "mentor": "Picture a rubber band pinned at 0: multiplying by 0.8 pulls a negative point closer to 0 (greater!), while multiplying by 1.3 stretches it farther left (less!)."
+    },
+    {
+      "heading": "Dividing negatives by numbers between 0 and 1",
+      "read": [
+        "Now let's solve the hook's tiebreaker: **`-8 ÷ 0.5` versus `-8 × 0.5`**!",
+        "Remember that dividing by a fraction or decimal is multiplying by its **reciprocal**. Since `0.5 = 1/2`, dividing by `0.5` is the exact same as **multiplying by `2`**! So `-8 ÷ 0.5` stretches `-8` twice as far from `0` (to `-16`).",
+        "Meanwhile, `-8 × 0.5` shrinks `-8` halfway toward `0` (to `-4`). Both are negative, and `-4` is much closer to `0` than `-16`—so **`-8 × 0.5 > -8 ÷ 0.5`**!"
+      ],
+      "model": {
+        "caption": "Comparing × 0.5 and ÷ 0.5",
+        "rows": [
+          ["Expression", "Rewrite using ×", "Effect on size", "Where it lands vs. start"],
+          ["-8 × 0.5", "-8 × (1/2)", "Shrinks to half size", "Closer to 0 (GREATER)"],
+          ["-8 ÷ 0.5", "-8 × 2", "Stretches to double size", "Farther left from 0 (LESS)"]
+        ]
+      },
+      "example": {
+        "problem": "Without computing, which is greater: -8 ÷ 0.5 or -8 × 0.5?",
+        "steps": [
+          {
+            "say": "Check signs: both expressions divide or multiply a negative by a positive, so both are negative.",
+            "why": "Since both are negative, the one closer to 0 is greater."
+          },
+          {
+            "say": "Rewrite division by 0.5 (1/2) as multiplication by 2: -8 ÷ 0.5 = -8 × 2.",
+            "why": "Dividing by a number between 0 and 1 makes the size larger."
+          },
+          {
+            "say": "Compare sizes: -8 × 0.5 shrinks the size below 8, while -8 × 2 stretches the size above 8. Closer to 0 wins, so -8 × 0.5 is greater.",
+            "why": "Check: -4 > -16. ✓"
+          }
+        ],
+        "answer": "-8 × 0.5 is greater."
+      },
+      "try_it": [
+        {
+          "question": "Without computing, which is greater: -10 ÷ 0.5 or -10 × 0.5?",
+          "kind": "multiple_choice",
+          "choices": [
+            "-10 ÷ 0.5",
+            "-10 × 0.5",
+            "They are equal"
+          ],
+          "answer": "-10 × 0.5",
+          "hints": [
+            "Dividing by 0.5 is the same as multiplying by 2.",
+            "Both results are negative—which one sits closer to 0?"
+          ],
+          "solution": [
+            "-10 ÷ 0.5 = -10 × 2 (size doubles, farther left from 0).",
+            "-10 × 0.5 shrinks the size by half (closer to 0).",
+            "Since both are negative, closer to 0 is greater: -10 × 0.5 > -10 ÷ 0.5."
+          ],
+          "wrong": [
+            {
+              "answer": "-10 ÷ 0.5",
+              "feedback": "For positive 10, 10 ÷ 0.5 is bigger. For negative -10, doubling the negative size pushes it farther left, making it LESS."
+            },
+            {
+              "answer": "They are equal",
+              "feedback": "Multiplying by 0.5 shrinks size, while dividing by 0.5 stretches size."
+            }
+          ]
+        },
+        {
+          "question": "Without computing, which is greater: -6 ÷ (1/3) or -6?",
+          "kind": "multiple_choice",
+          "choices": [
+            "-6 ÷ (1/3)",
+            "-6",
+            "They are equal"
+          ],
+          "answer": "-6",
+          "hints": [
+            "Rewrite -6 ÷ (1/3) by multiplying by the reciprocal of 1/3.",
+            "Does multiplying by 3 pull -6 closer to 0 or push it farther left?"
+          ],
+          "solution": [
+            "-6 ÷ (1/3) = -6 × 3, which stretches the negative size 3 times farther left from 0.",
+            "Because -6 sits closer to 0 on the number line, -6 is greater than -6 ÷ (1/3)."
+          ],
+          "wrong": [
+            {
+              "answer": "-6 ÷ (1/3)",
+              "feedback": "Dividing by 1/3 multiplies by 3, which pushes -6 farther into the negatives."
+            },
+            {
+              "answer": "They are equal",
+              "feedback": "Dividing by 1/3 changes -6 by a factor of 3."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you see ÷ 0.5 or ÷ (1/3), flip it in your head to × 2 or × 3! Once everything is multiplication, the size check is quick."
+    }
+  ],
+  "mistake": {
+    "problem": "Maya compared -4 × 0.8 and -4 without computing.",
+    "work": [
+      "Multiplying by 0.8 makes a number smaller.",
+      "So -4 × 0.8 < -4."
+    ],
+    "what_went_wrong": "Maya mixed up 'smaller size' with 'lesser value'! Multiplying by 0.8 shrinks a number's size (distance from 0), and for negative numbers, getting closer to 0 moves RIGHT on the number line.",
+    "fix": "-4 × 0.8 pulls -4 closer to 0 (-3.2), and -3.2 is to the right of -4. So -4 × 0.8 > -4."
+  },
+  "summary": [
+    "Always check signs first: positive > 0 > negative. When two expressions are both negative, the one with the smaller size (closer to 0) is greater.",
+    "Multiplying a negative number by a positive factor between 0 and 1 shrinks its size toward 0 (making it GREATER); multiplying by a factor greater than 1 stretches it away from 0 (making it LESS).",
+    "Dividing by a positive number between 0 and 1 (like 0.5 or 1/3) is multiplying by a number greater than 1, so it stretches a negative number farther left."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Without computing, which is greater: (-5.2) × (-0.4) or (-5.2) × 0.4?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(-5.2) × (-0.4)",
+        "(-5.2) × 0.4",
+        "They are equal"
+      ],
+      "answer": "(-5.2) × (-0.4)",
+      "hints": [
+        "Check the sign of each product.",
+        "Any positive number is greater than any negative number."
+      ],
+      "solution": [
+        "(-5.2) × (-0.4) is positive (same signs).",
+        "(-5.2) × 0.4 is negative (different signs).",
+        "So (-5.2) × (-0.4) is greater."
+      ],
+      "wrong": [
+        {
+          "answer": "(-5.2) × 0.4",
+          "feedback": "Check the signs: (-5.2) × 0.4 is negative, while (-5.2) × (-0.4) is positive."
+        },
+        {
+          "answer": "They are equal",
+          "feedback": "One product is positive and the other is negative, so they have opposite signs."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Without computing, which is greater: -20 × 0.6 or -20?",
+      "kind": "multiple_choice",
+      "choices": [
+        "-20 × 0.6",
+        "-20",
+        "They are equal"
+      ],
+      "answer": "-20 × 0.6",
+      "hints": [
+        "0.6 is between 0 and 1, so it shrinks the size of -20 toward 0.",
+        "For negative numbers, closer to 0 is greater."
+      ],
+      "solution": [
+        "Since 0 < 0.6 < 1, -20 × 0.6 is closer to 0 than -20.",
+        "Both are negative, so -20 × 0.6 > -20 (-12 > -20)."
+      ],
+      "wrong": [
+        {
+          "answer": "-20",
+          "feedback": "Shrinking a negative number pulls it right toward 0, making it greater than -20."
+        },
+        {
+          "answer": "They are equal",
+          "feedback": "Multiplying by 0.6 changes the size of -20."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Without computing, which is greater: -12 ÷ 0.25 or -12 × 0.25?",
+      "kind": "multiple_choice",
+      "choices": [
+        "-12 ÷ 0.25",
+        "-12 × 0.25",
+        "They are equal"
+      ],
+      "answer": "-12 × 0.25",
+      "hints": [
+        "0.25 = 1/4, so dividing by 0.25 is the same as multiplying by 4.",
+        "Both results are negative—pick the one closer to 0."
+      ],
+      "solution": [
+        "-12 ÷ 0.25 = -12 × 4, which stretches the negative size 4 times farther left (-48).",
+        "-12 × 0.25 shrinks the negative size to one-fourth (-3).",
+        "Closer to 0 wins, so -12 × 0.25 is greater."
+      ],
+      "wrong": [
+        {
+          "answer": "-12 ÷ 0.25",
+          "feedback": "Dividing by 0.25 multiplies the negative size by 4, pushing it much farther left from 0."
+        },
+        {
+          "answer": "They are equal",
+          "feedback": "Multiplying by 1/4 and dividing by 1/4 move in opposite directions."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Without computing, which is greater: (-7/8) × (5/4) or -7/8?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(-7/8) × (5/4)",
+        "-7/8",
+        "They are equal"
+      ],
+      "answer": "-7/8",
+      "hints": [
+        "Is 5/4 less than 1 or greater than 1?",
+        "Multiplying a negative number by a factor greater than 1 stretches it farther left."
+      ],
+      "solution": [
+        "5/4 > 1, so multiplying -7/8 by 5/4 stretches its negative size farther left from 0.",
+        "Since -7/8 sits closer to 0, -7/8 > (-7/8) × (5/4)."
+      ],
+      "wrong": [
+        {
+          "answer": "(-7/8) × (5/4)",
+          "feedback": "Because 5/4 is greater than 1, it stretches -7/8 farther left into the negatives."
+        },
+        {
+          "answer": "They are equal",
+          "feedback": "5/4 is not equal to 1, so multiplying by 5/4 changes the value."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two mountain weather stations start at -10°C. Station A changes to 1.4 times that temperature (-10 × 1.4), while Station B changes to 0.6 times that temperature (-10 × 0.6). Which station is warmer?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Station A (-10 × 1.4)",
+        "Station B (-10 × 0.6)",
+        "Both stations are the exact same temperature"
+      ],
+      "answer": "Station B (-10 × 0.6)",
+      "hints": [
+        "Warmer means greater (closer to 0°C).",
+        "0.6 < 1 shrinks the negative temperature toward 0°C, while 1.4 > 1 stretches it farther below zero."
+      ],
+      "solution": [
+        "Station A: 1.4 > 1 stretches -10°C farther below zero (-14°C).",
+        "Station B: 0.6 < 1 shrinks -10°C closer to zero (-6°C).",
+        "Station B is warmer."
+      ],
+      "wrong": [
+        {
+          "answer": "Station A (-10 × 1.4)",
+          "feedback": "Multiplying a negative temperature by 1.4 makes it colder (-14°C), not warmer."
+        },
+        {
+          "answer": "Both stations are the exact same temperature",
+          "feedback": "Scaling -10 by 1.4 and by 0.6 produces different temperatures."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Jayden's game-store credit balance is -$24. Option A sets his new balance to -24 ÷ 0.5, and Option B sets it to -24 × 0.5. Which option leaves Jayden better off (greater balance)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Option A (-24 ÷ 0.5)",
+        "Option B (-24 × 0.5)",
+        "Both options give the same balance"
+      ],
+      "answer": "Option B (-24 × 0.5)",
+      "hints": [
+        "Dividing by 0.5 doubles the debt (-24 × 2).",
+        "Multiplying by 0.5 cuts the debt in half, pulling the balance closer to $0."
+      ],
+      "solution": [
+        "Option A doubles the negative balance to -$48.",
+        "Option B halves the negative balance to -$12.",
+        "Closer to $0 means less debt, so Option B is better."
+      ],
+      "wrong": [
+        {
+          "answer": "Option A (-24 ÷ 0.5)",
+          "feedback": "Dividing by 0.5 doubles Jayden's debt instead of cutting it in half."
+        },
+        {
+          "answer": "Both options give the same balance",
+          "feedback": "Dividing by 0.5 and multiplying by 0.5 have opposite effects on debt."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A rover's score starts at -16. Event X turns it into (-16 × 0.75) + 2, while Event Y turns it into (-16 ÷ 0.5) - 2. Without computing exact scores, which event leaves the rover with a higher score?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Event X",
+        "Event Y",
+        "Both events give the same score"
+      ],
+      "answer": "Event X",
+      "hints": [
+        "First compare -16 × 0.75 and -16 ÷ 0.5.",
+        "Then notice that Event X adds 2 while Event Y subtracts 2!"
+      ],
+      "solution": [
+        "-16 × 0.75 shrinks the negative size closer to 0, whereas -16 ÷ 0.5 doubles it farther left.",
+        "On top of that, Event X adds +2 (moving right) while Event Y subtracts 2 (moving even farther left).",
+        "So Event X definitely leaves the higher score."
+      ],
+      "wrong": [
+        {
+          "answer": "Event Y",
+          "feedback": "Event Y both stretches the negative score farther left (÷ 0.5) AND subtracts 2 more."
+        },
+        {
+          "answer": "Both events give the same score",
+          "feedback": "Event X moves closer to 0 and adds 2, while Event Y moves farther left and subtracts 2."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why is -5 × 0.9 greater than -5, even though 5 × 0.9 is less than 5?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Multiplying by 0.9 brings a number closer to 0; for negatives, moving toward 0 moves right (greater).",
+        "Multiplying a negative by a decimal always gives a positive answer.",
+        "0.9 is actually greater than 1.",
+        "Negative numbers grow larger whenever you multiply them by any positive number."
+      ],
+      "answer": "Multiplying by 0.9 brings a number closer to 0; for negatives, moving toward 0 moves right (greater).",
+      "hints": [
+        "Picture 5 × 0.9 and -5 × 0.9 on a number line around 0.",
+        "Moving toward 0 from the positive side goes left, while moving toward 0 from the negative side goes right."
+      ],
+      "solution": [
+        "Multiplying by 0.9 shrinks any number's distance from 0.",
+        "From +5, moving toward 0 goes left (smaller); from -5, moving toward 0 goes right (greater)."
+      ],
+      "wrong": [
+        {
+          "answer": "Multiplying a negative by a decimal always gives a positive answer.",
+          "feedback": "Negative × positive is still negative (-4.5); the sign does not flip."
+        },
+        {
+          "answer": "Negative numbers grow larger whenever you multiply them by any positive number.",
+          "feedback": "Multiplying -5 by 2 gives -10, which is LESS than -5. Only positive factors between 0 and 1 pull a negative closer to 0."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Suppose n is any negative number (n < 0). Which expression MUST be the greatest?",
+      "kind": "multiple_choice",
+      "choices": [
+        "n × 2",
+        "n × 0.5",
+        "n ÷ 0.5",
+        "n × (-0.5)"
+      ],
+      "answer": "n × (-0.5)",
+      "hints": [
+        "Check the sign of each expression when n is negative!",
+        "Three of the expressions stay negative, while one flips to positive."
+      ],
+      "solution": [
+        "Since n < 0, the expressions n × 2, n × 0.5, and n ÷ 0.5 all multiply or divide a negative by a positive, so they are all negative.",
+        "Only n × (-0.5) multiplies two negatives, making it positive—and every positive number is greater than every negative number."
+      ],
+      "wrong": [
+        {
+          "answer": "n × 0.5",
+          "feedback": "n × 0.5 is the greatest among the NEGATIVE choices, yet one choice is actually POSITIVE!"
+        },
+        {
+          "answer": "n × 2",
+          "feedback": "Doubling a negative number pushes it farther left into the negatives."
+        },
+        {
+          "answer": "n ÷ 0.5",
+          "feedback": "n ÷ 0.5 is the same as n × 2, which is negative and twice as far from 0."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Without computing, is (-3)^5 × (-7)^2 × (-1/4) positive, negative, or zero?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Positive",
+        "Negative",
+        "Zero"
+      ],
+      "answer": "Positive",
+      "hints": [
+        "Count the negative factors in each power and fraction.",
+        "(-3)^5 has 5 negatives, (-7)^2 has 2 negatives, and (-1/4) has 1 negative."
+      ],
+      "solution": [
+        "Total negative factors: 5 + 2 + 1 = 8.",
+        "Because 8 is even (and no factor is 0), the product is positive."
+      ],
+      "wrong": [
+        {
+          "answer": "Negative",
+          "feedback": "Count carefully: (-7)^2 has 2 negatives (not 1), so 5 + 2 + 1 = 8 negative factors in all."
+        },
+        {
+          "answer": "Zero",
+          "feedback": "None of the factors is 0, so the product cannot be 0."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Without computing the exact value, is -42.3 - (-19.8) positive, negative, or zero?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Positive",
+        "Negative",
+        "Zero"
+      ],
+      "answer": "Negative",
+      "hints": [
+        "Rewrite - (-19.8) as + 19.8.",
+        "Compare the sizes of -42.3 and +19.8."
+      ],
+      "solution": [
+        "-42.3 - (-19.8) = -42.3 + 19.8.",
+        "Since 42.3 > 19.8, the negative number has the bigger size, so the result is negative."
+      ],
+      "wrong": [
+        {
+          "answer": "Positive",
+          "feedback": "Even after turning - (-19.8) into +19.8, 19.8 is smaller in size than 42.3."
+        },
+        {
+          "answer": "Zero",
+          "feedback": "The two numbers have different sizes, so they do not cancel to 0."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Suppose x is between -1 and 0 (for example, x = -0.5). Which lists x, x^2, and 1/x in order from LEAST to GREATEST?",
+      "kind": "multiple_choice",
+      "choices": [
+        "1/x, x, x^2",
+        "x, 1/x, x^2",
+        "x^2, x, 1/x",
+        "1/x, x^2, x"
+      ],
+      "answer": "1/x, x, x^2",
+      "hints": [
+        "Check the sign of x^2 first: squaring a negative number gives a positive number!",
+        "Next compare 1/x and x: since x is between -1 and 0, dividing 1 by x stretches the negative size past -1."
+      ],
+      "solution": [
+        "x^2 is positive (negative × negative = positive), so x^2 is the greatest.",
+        "Both x and 1/x are negative. Since x has size less than 1 (between -1 and 0), 1/x has size greater than 1 (less than -1), putting 1/x farther left than x.",
+        "Test with x = -0.5: 1/x = -2, x = -0.5, x^2 = 0.25. Order from least to greatest: 1/x, x, x^2."
+      ],
+      "wrong": [
+        {
+          "answer": "x, 1/x, x^2",
+          "feedback": "Test x = -0.5: 1/(-0.5) = -2, which sits farther left (less) than -0.5."
+        },
+        {
+          "answer": "x^2, x, 1/x",
+          "feedback": "That order goes from greatest to least instead of least to greatest—remember x^2 is positive!"
+        },
+        {
+          "answer": "1/x, x^2, x",
+          "feedback": "x^2 is positive while x is negative, so x^2 must be greater than x."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,723 @@
+{
+  "version": 2,
+  "skill_id": "7.sign-reasoning",
+  "title": "Predict the sign of a result",
+  "hook": "In a coding challenge, a boss puzzle flashes (-3.7) × (-1/8) × (-9.2) × (-4) × (-0.5) and asks for only one word: positive, negative, or zero. You do not have time to multiply all five numbers—so how can you predict the exact sign of a sum, product, or quotient in seconds?",
+  "goal": "I can decide whether a sum, product, or quotient is positive, negative, or zero without computing its exact value, including products with many negative factors.",
+  "vocabulary": [
+    {
+      "term": "factor",
+      "meaning": "one of the numbers being multiplied together in a product",
+      "example": "In (-2) × 5 × (-7), the factors are -2, 5, and -7."
+    },
+    {
+      "term": "sign",
+      "meaning": "whether a number is positive (+, greater than 0) or negative (-, less than 0); zero has neither sign",
+      "example": "The sign of -4.5 is negative."
+    },
+    {
+      "term": "size (absolute value)",
+      "meaning": "how far a number is from 0 on the number line, ignoring its sign",
+      "example": "The size of -18 is 18, and the size of 12 is 12."
+    },
+    {
+      "term": "zero product property",
+      "meaning": "if any factor in a product is 0, the entire product equals 0",
+      "example": "(-99) × 0 × (-4.2) = 0."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Find (-8) × 7.",
+      "kind": "numeric",
+      "answer": "-56",
+      "hints": [
+        "Multiply 8 × 7 first.",
+        "One factor is negative and one is positive (different signs), so check the sign."
+      ],
+      "solution": [
+        "8 × 7 = 56.",
+        "Different signs give a negative product: (-8) × 7 = -56."
+      ],
+      "wrong": [
+        {
+          "answer": "56",
+          "feedback": "Check the signs: multiplying a negative number by a positive number gives a negative product."
+        },
+        {
+          "answer": "-1",
+          "feedback": "Multiply (-8) and 7 instead of adding them."
+        }
+      ]
+    },
+    {
+      "question": "Find (-3/5) ÷ (-9/10).",
+      "kind": "numeric",
+      "answer": "2/3",
+      "hints": [
+        "Same signs (negative ÷ negative) give a positive quotient.",
+        "Multiply (-3/5) by the reciprocal (-10/9) and simplify."
+      ],
+      "solution": [
+        "Same signs give a positive result: +(3/5 × 10/9).",
+        "3/5 × 10/9 = 30/45 = 2/3."
+      ],
+      "wrong": [
+        {
+          "answer": "-2/3",
+          "feedback": "Dividing two negative fractions (same signs) gives a positive result."
+        },
+        {
+          "answer": "27/50",
+          "feedback": "Flip the second fraction to 10/9 before multiplying."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Predicting the sign of a product or quotient",
+      "read": [
+        "When you multiply or divide numbers, you can ignore the messy decimals and fractions and look at only two things: **zeros** and **negative signs**.",
+        "First check for **zero**: if any factor in a product is `0`, the entire product is **zero**! For a quotient `numerator ÷ denominator`, if the numerator is `0` (and the denominator is not `0`), the quotient is **zero**.",
+        "If no number is `0`, count the **negative signs** across all factors (and any divisor). Positive factors never change the sign! Pair up negative signs two at a time (`negative × negative = positive`): an **even** number of negatives gives a **positive** result, and an **odd** number of negatives gives a **negative** result."
+      ],
+      "model": {
+        "caption": "Sign shortcut for products and quotients",
+        "rows": [
+          ["What you see", "Result", "Example"],
+          ["Any factor is 0 (or 0 ÷ nonzero)", "Zero", "(-4.7) × 0 × (-9) = 0"],
+          ["Even count of negatives (0, 2, 4, 6…)", "Positive", "(-2) × (-5) × (-1) × (-3) → positive"],
+          ["Odd count of negatives (1, 3, 5, 7…)", "Negative", "(-2) × 5 × (-1) × (-3) → negative"]
+        ]
+      },
+      "example": {
+        "problem": "Without computing, decide whether (-3.7) × (-1/8) × 9.2 × (-4) × (-0.5) is positive, negative, or zero.",
+        "steps": [
+          {
+            "say": "Check for 0: none of the five factors is 0.",
+            "why": "So the product is not zero."
+          },
+          {
+            "say": "Count the negative factors: -3.7, -1/8, -4, and -0.5. Ignore 9.2 because it is positive.",
+            "why": "Multiplying by a positive factor never flips the sign."
+          },
+          {
+            "say": "There are 4 negative factors, and 4 is an even number, so the product is positive.",
+            "why": "The four negatives pair up into two positive pairs: (+)(+) = +."
+          }
+        ],
+        "answer": "Positive"
+      },
+      "try_it": [
+        {
+          "question": "Without computing, is (-4.5) × (-1/3) × 8 × (-2.1) × (-6) positive, negative, or zero?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Positive",
+            "Negative",
+            "Zero"
+          ],
+          "answer": "Positive",
+          "hints": [
+            "Are any of the factors 0?",
+            "Count how many of the factors are negative (ignore the positive 8)."
+          ],
+          "solution": [
+            "None of the factors is 0.",
+            "There are 4 negative factors (-4.5, -1/3, -2.1, -6).",
+            "Since 4 is even, the product is positive."
+          ],
+          "wrong": [
+            {
+              "answer": "Negative",
+              "feedback": "Count the negative factors carefully—4 is an even count, and pairs of negatives multiply to a positive."
+            },
+            {
+              "answer": "Zero",
+              "feedback": "A product is 0 only when at least one factor is 0."
+            }
+          ]
+        },
+        {
+          "question": "Without computing, is ((-7.2) × (-3/4) × 0) ÷ (-19) positive, negative, or zero?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Positive",
+            "Negative",
+            "Zero"
+          ],
+          "answer": "Zero",
+          "hints": [
+            "Look closely at every factor inside the parentheses before counting minus signs.",
+            "What happens when you multiply by 0, then divide 0 by -19?"
+          ],
+          "solution": [
+            "Inside the numerator, one of the factors is 0, so (-7.2) × (-3/4) × 0 = 0.",
+            "Then 0 ÷ (-19) = 0. The result is zero."
+          ],
+          "wrong": [
+            {
+              "answer": "Negative",
+              "feedback": "Watch out for the 0 factor in the numerator—it turns the entire numerator into 0 before you divide."
+            },
+            {
+              "answer": "Positive",
+              "feedback": "Do not ignore a 0 factor! Any product with 0 equals 0."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how fast that was? Check for zero first, ignore all positive numbers, and count whether the negatives are even or odd."
+    },
+    {
+      "heading": "Predicting the sign of a sum or difference",
+      "read": [
+        "Adding and subtracting follow a **completely different rule** from multiplying! Even/odd counting does NOT work for addition: adding four negative numbers (`-2 + -3 + -1 + -4`) moves left four times, which stays **negative**.",
+        "Instead, compare **signs and sizes** (distances from `0`). Adding two positives is always **positive**; adding two negatives is always **negative**. When the two numbers have **opposite signs**, the number with the **bigger size** wins the sign (and if their sizes match, they are opposites and sum to `0`).",
+        "For subtraction `a - b`, think on a number line or rewrite it as `a + (-b)`. For example, `-12.5 - (-18.2)` becomes `-12.5 + 18.2`. Since `18.2` has a bigger size than `12.5`, the result is **positive**!"
+      ],
+      "model": {
+        "caption": "Predicting the sign of a + b",
+        "rows": [
+          ["Signs of a and b", "How to decide", "Sign of a + b"],
+          ["Both positive", "Both move right from 0", "Positive"],
+          ["Both negative", "Both move left from 0", "Negative"],
+          ["Opposite signs, equal size", "Same distance in opposite directions", "Zero"],
+          ["Opposite signs, different sizes", "Compare sizes (distances from 0)", "Sign of the larger size"]
+        ]
+      },
+      "example": {
+        "problem": "Without finding the exact decimal, is -48.7 + 19.25 - (-11.4) positive, negative, or zero?",
+        "steps": [
+          {
+            "say": "Rewrite subtracting -11.4 as adding +11.4: -48.7 + 19.25 + 11.4.",
+            "why": "Seeing all terms as addition lets us group positives and negatives."
+          },
+          {
+            "say": "Estimate the positive total: 19.25 + 11.4 is about 19 + 11 = 30 (a little over 30).",
+            "why": "You do not need exact decimals to compare sizes."
+          },
+          {
+            "say": "Compare sizes: the negative term has size 48.7, which is much larger than ~30.65, so the negative side wins.",
+            "why": "When combining opposite signs, the larger size decides the final sign: negative."
+          }
+        ],
+        "answer": "Negative"
+      },
+      "try_it": [
+        {
+          "question": "Without computing the exact value, is -35.8 + 14.9 positive, negative, or zero?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Positive",
+            "Negative",
+            "Zero"
+          ],
+          "answer": "Negative",
+          "hints": [
+            "The two numbers have opposite signs.",
+            "Which number is farther from 0: -35.8 or +14.9?"
+          ],
+          "solution": [
+            "The size of -35.8 is 35.8, while the size of 14.9 is 14.9.",
+            "Since 35.8 > 14.9, the negative number has the bigger size, so the sum is negative."
+          ],
+          "wrong": [
+            {
+              "answer": "Positive",
+              "feedback": "Compare sizes: 35.8 is larger than 14.9, so adding +14.9 does not reach 0."
+            },
+            {
+              "answer": "Zero",
+              "feedback": "A sum is 0 only when the two opposite numbers have the exact same size."
+            }
+          ]
+        },
+        {
+          "question": "Without computing the exact value, is -12.5 - (-18.2) positive, negative, or zero?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Positive",
+            "Negative",
+            "Zero"
+          ],
+          "answer": "Positive",
+          "hints": [
+            "Subtracting a negative is the same as adding a positive: rewrite - (-18.2) as + 18.2.",
+            "Now compare the sizes of -12.5 and +18.2."
+          ],
+          "solution": [
+            "Rewrite as addition: -12.5 + 18.2.",
+            "18.2 has a bigger size than 12.5, so the result is positive."
+          ],
+          "wrong": [
+            {
+              "answer": "Negative",
+              "feedback": "Remember that subtracting -18.2 adds +18.2, which is larger in size than 12.5."
+            },
+            {
+              "answer": "Zero",
+              "feedback": "Their sizes (12.5 and 18.2) are different, so they do not cancel to 0."
+            }
+          ]
+        }
+      ],
+      "mentor": "Addition is a tug-of-war on the number line! Whichever team pulls with the bigger total size wins the sign."
+    },
+    {
+      "heading": "Powers and multi-step expressions",
+      "read": [
+        "What if an expression has **exponents** or mixes multiplication with addition?",
+        "For powers of a negative base like `(-3)^7`, the exponent tells you how many negative factors are multiplied together! So an **even exponent** like `(-3)^8` gives a **positive** power, and an **odd exponent** like `(-3)^7` gives a **negative** power. (Watch out for `-3^8` with no parentheses—that means `-(3^8)`, which is **negative**!)",
+        "For mixed expressions, find the sign of **each term** first, then combine them. If both terms are negative, adding them stays **negative**; if both are positive, adding them stays **positive**."
+      ],
+      "model": {
+        "caption": "Breaking a mixed expression into pieces",
+        "rows": [
+          ["Expression", "Sign of each piece", "Final sign"],
+          ["(-4)^5 × (-2)^6", "(-4)^5 is − (odd); (-2)^6 is + (even)", "− × + = Negative"],
+          ["((-3.4)^3 × 5.1) + (-8.7)", "First term is −; second term is −", "− + − = Negative"],
+          ["(-6)^4 + 2.5", "(-6)^4 is + (even); 2.5 is +", "+ + + = Positive"]
+        ]
+      },
+      "example": {
+        "problem": "Without computing, predict the sign of ((-3.4)^3 × 5.1) + (-8.7).",
+        "steps": [
+          {
+            "say": "Find the sign of (-3.4)^3: the exponent 3 is odd, so (-3.4)^3 is negative.",
+            "why": "Multiplying 3 negative numbers gives a negative product."
+          },
+          {
+            "say": "Find the sign of the first term (-3.4)^3 × 5.1: negative × positive = negative.",
+            "why": "Different signs multiply to a negative value."
+          },
+          {
+            "say": "Add the second term (-8.7): negative + negative = negative.",
+            "why": "Adding two negative numbers moves farther left on the number line, so the result must be negative."
+          }
+        ],
+        "answer": "Negative"
+      },
+      "try_it": [
+        {
+          "question": "Without computing, is ((-7)^4 × (-3)) + (-15) positive, negative, or zero?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Positive",
+            "Negative",
+            "Zero"
+          ],
+          "answer": "Negative",
+          "hints": [
+            "First find the sign of (-7)^4 × (-3). Remember (-7)^4 has an even exponent.",
+            "Once you know the sign of the first term, add (-15)."
+          ],
+          "solution": [
+            "(-7)^4 is positive (4 negative factors), so (-7)^4 × (-3) is positive × negative = negative.",
+            "Adding -15 to a negative number gives negative + negative = negative."
+          ],
+          "wrong": [
+            {
+              "answer": "Positive",
+              "feedback": "Look closely at (-3) inside the first term: (-7)^4 is positive, then multiplying by (-3) makes the first term negative, and adding -15 keeps it negative."
+            },
+            {
+              "answer": "Zero",
+              "feedback": "Adding two negative numbers can never equal 0."
+            }
+          ]
+        },
+        {
+          "question": "Without computing, is ((-2)^5 × (-9)^3) ÷ (-4) positive, negative, or zero?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Positive",
+            "Negative",
+            "Zero"
+          ],
+          "answer": "Negative",
+          "hints": [
+            "Count the total number of negative factors across the whole expression.",
+            "(-2)^5 has 5 negatives, (-9)^3 has 3 negatives, and ÷ (-4) has 1 negative."
+          ],
+          "solution": [
+            "Total negative factors: 5 + 3 + 1 = 9 negative factors.",
+            "Since 9 is odd, the result is negative. (Check piece by piece: (- × -) ÷ (-) = + ÷ (-) = negative.)"
+          ],
+          "wrong": [
+            {
+              "answer": "Positive",
+              "feedback": "Count all three parts: (-2)^5 is negative, (-9)^3 is negative, so their product is positive—then dividing by -4 flips it back."
+            },
+            {
+              "answer": "Zero",
+              "feedback": "None of the numbers is 0, so the quotient cannot be 0."
+            }
+          ]
+        }
+      ],
+      "mentor": "Breaking a giant expression into the sign of each term turns a scary calculation into a clean sign puzzle!"
+    }
+  ],
+  "mistake": {
+    "problem": "Devin predicted the sign of (-5) + (-7) + (-2) + (-1).",
+    "work": [
+      "Count the negative signs: 1, 2, 3, 4.",
+      "4 is an even number.",
+      "Even number of negatives means positive!"
+    ],
+    "what_went_wrong": "Devin used the multiplication/division sign rule on an addition problem. Even/odd counting only applies when you multiply or divide!",
+    "fix": "When you add negative numbers, you move farther left on the number line every time. Adding four negatives stays negative: (-5) + (-7) + (-2) + (-1) = -15."
+  },
+  "summary": [
+    "For products and quotients with no zeros, count the negative signs: an even number of negatives gives a positive result, and an odd number gives a negative result. Any zero factor (or 0 ÷ nonzero) makes the result 0.",
+    "For sums and differences, compare signs and sizes (distances from 0): adding same signs keeps that sign, while adding opposite signs takes the sign of the larger size.",
+    "For powers and mixed expressions, use the exponent (even vs. odd) to find the sign of each term first, then combine the terms."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Without computing, is (-2/3) × (-4.1) × (-7) × 5 × (-1.2) × (-9) positive, negative, or zero?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Positive",
+        "Negative",
+        "Zero"
+      ],
+      "answer": "Negative",
+      "hints": [
+        "Ignore the positive factor 5 and check if any factor is 0.",
+        "Count how many negative factors are in the product."
+      ],
+      "solution": [
+        "No factor is 0, and there are 5 negative factors (-2/3, -4.1, -7, -1.2, -9).",
+        "Since 5 is odd, the product is negative."
+      ],
+      "wrong": [
+        {
+          "answer": "Positive",
+          "feedback": "Recount the negative factors (skip 5, which is positive): an odd count gives a negative product."
+        },
+        {
+          "answer": "Zero",
+          "feedback": "None of the factors is 0, so the product cannot be 0."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Without computing, is ((-11.3) × (-4.8) × (-2/3)) ÷ (-9.1) positive, negative, or zero?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Positive",
+        "Negative",
+        "Zero"
+      ],
+      "answer": "Positive",
+      "hints": [
+        "Count the negative signs in both the numerator and the divisor.",
+        "There are 3 negatives in the numerator and 1 negative in the divisor."
+      ],
+      "solution": [
+        "In the numerator, 3 negatives multiply to a negative.",
+        "Dividing that negative by -9.1 (negative ÷ negative) gives a positive quotient. (4 negatives total → even → positive.)"
+      ],
+      "wrong": [
+        {
+          "answer": "Negative",
+          "feedback": "Do not stop at the 3 negatives in the numerator—dividing by -9.1 adds a 4th negative sign."
+        },
+        {
+          "answer": "Zero",
+          "feedback": "None of the numbers is 0, so the quotient is not 0."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Without computing the exact value, is -104.2 + 37.8 + 12.1 positive, negative, or zero?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Positive",
+        "Negative",
+        "Zero"
+      ],
+      "answer": "Negative",
+      "hints": [
+        "Estimate the sum of the two positive numbers: 37.8 + 12.1.",
+        "Compare that positive total with the size of -104.2."
+      ],
+      "solution": [
+        "37.8 + 12.1 is about 50 (49.9), which is much smaller than 104.2.",
+        "Because the negative number has the bigger size, the sum is negative."
+      ],
+      "wrong": [
+        {
+          "answer": "Positive",
+          "feedback": "Even though two numbers are positive, 37.8 + 12.1 is about 50—far less than 104.2."
+        },
+        {
+          "answer": "Zero",
+          "feedback": "The positive sum (~50) does not equal the size of -104.2 (104.2)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Without computing, is (-5)^7 × (-2)^4 × 0 positive, negative, or zero?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Positive",
+        "Negative",
+        "Zero"
+      ],
+      "answer": "Zero",
+      "hints": [
+        "Look at the last factor in the product.",
+        "What does multiplying any number by 0 produce?"
+      ],
+      "solution": [
+        "By the zero product property, any product that has 0 as a factor equals 0."
+      ],
+      "wrong": [
+        {
+          "answer": "Negative",
+          "feedback": "Even though (-5)^7 is negative and (-2)^4 is positive, multiplying by 0 makes the entire product 0."
+        },
+        {
+          "answer": "Positive",
+          "feedback": "Always check for a 0 factor before counting negative signs!"
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A deep-sea probe starts at sea level (0 meters), descends 4.2 meters per minute for 15 minutes, and then rises 18.5 meters. Without exact arithmetic, is its final elevation positive (above sea level), negative (below sea level), or zero?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Positive",
+        "Negative",
+        "Zero"
+      ],
+      "answer": "Negative",
+      "hints": [
+        "Estimate the descent: 15 minutes at about 4 meters per minute is about 60 meters down.",
+        "Compare that drop with rising 18.5 meters."
+      ],
+      "solution": [
+        "Descending 4.2 meters per minute for 15 minutes takes the probe more than 60 meters below sea level (-63 meters).",
+        "Rising 18.5 meters leaves it far below 0, so the final elevation is negative."
+      ],
+      "wrong": [
+        {
+          "answer": "Positive",
+          "feedback": "Compare sizes: dropping more than 60 meters and rising only 18.5 meters does not bring the probe back above sea level."
+        },
+        {
+          "answer": "Zero",
+          "feedback": "The climb of 18.5 meters is much smaller than the drop of over 60 meters."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "In a board game, Maya draws three penalty cards worth -8.5 points each and one bonus card worth +12 points, then doubles her total score by multiplying by 2. Without computing exact decimals, is her final score positive, negative, or zero?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Positive",
+        "Negative",
+        "Zero"
+      ],
+      "answer": "Negative",
+      "hints": [
+        "Estimate the three penalty cards: 3 × (-8.5) is deeper than -24 points.",
+        "Add +12 points, then think about what multiplying by +2 does to the sign."
+      ],
+      "solution": [
+        "Three cards of -8.5 total more than 24 penalty points (actually -25.5).",
+        "Adding +12 keeps the total negative, and multiplying a negative total by +2 keeps the final score negative."
+      ],
+      "wrong": [
+        {
+          "answer": "Positive",
+          "feedback": "Multiplying by +2 does not flip a negative score to positive; it only doubles the negative total."
+        },
+        {
+          "answer": "Zero",
+          "feedback": "The penalty total (around -25.5) is larger in size than the +12 bonus."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school garden club starts at $0, spends $18.75 three times on soil, and receives two $45 donations. Without computing exact cents, will the club's net balance be positive, negative, or zero?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Positive",
+        "Negative",
+        "Zero"
+      ],
+      "answer": "Positive",
+      "hints": [
+        "Estimate the spending: 3 × $18.75 is less than 3 × $20 = $60.",
+        "Compare that spending against two $45 donations ($90)."
+      ],
+      "solution": [
+        "Three purchases under $20 each spend less than $60 (negative total smaller than 60 in size).",
+        "Two $45 donations bring in $90 (positive total 90).",
+        "Since +90 has a larger size than under -60, the net balance is positive."
+      ],
+      "wrong": [
+        {
+          "answer": "Negative",
+          "feedback": "Check the sizes: three purchases under $20 cost less than $60, while two $45 donations add $90."
+        },
+        {
+          "answer": "Zero",
+          "feedback": "Donations of $90 are noticeably larger than spending under $60."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why is (-3) + (-5) + (-8) + (-2) negative even though there are 4 negative numbers?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Even/odd counting only works for multiplying and dividing; adding negatives always stays negative.",
+        "Because 4 is actually an odd number.",
+        "Because (-3) + (-5) is positive, then + (-8) makes it negative.",
+        "Because -8 has the largest size."
+      ],
+      "answer": "Even/odd counting only works for multiplying and dividing; adding negatives always stays negative.",
+      "hints": [
+        "Think about the operation here: are you multiplying or adding?",
+        "What happens on a number line when you add four negative numbers?"
+      ],
+      "solution": [
+        "The even/odd rule belongs to multiplication and division.",
+        "Adding negative numbers moves left on the number line every time, so the sum of negatives is always negative."
+      ],
+      "wrong": [
+        {
+          "answer": "Because (-3) + (-5) is positive, then + (-8) makes it negative.",
+          "feedback": "(-3) + (-5) is -8 (negative), not positive! Only (-3) × (-5) is positive."
+        },
+        {
+          "answer": "Because -8 has the largest size.",
+          "feedback": "Even if the numbers were all -1, adding negative numbers always stays negative."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "You multiply 99 nonzero numbers together, and 47 of them are negative. How do you know the sign of the product?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Negative, because 47 is an odd number of negative factors.",
+        "Negative, because 99 is an odd number of total factors.",
+        "Positive, because 99 - 47 = 52 is an even number of positive factors.",
+        "Cannot tell without knowing the size of each number."
+      ],
+      "answer": "Negative, because 47 is an odd number of negative factors.",
+      "hints": [
+        "Do positive factors change the sign of a product?",
+        "Focus only on the count of negative factors (47)."
+      ],
+      "solution": [
+        "The 52 positive factors multiply to a positive number and do not change the sign.",
+        "There are 47 negative factors, and since 47 is odd, the overall product is negative."
+      ],
+      "wrong": [
+        {
+          "answer": "Negative, because 99 is an odd number of total factors.",
+          "feedback": "The total number of factors does not decide the sign—only the number of NEGATIVE factors does."
+        },
+        {
+          "answer": "Positive, because 99 - 47 = 52 is an even number of positive factors.",
+          "feedback": "Positive factors are always positive whether there are 52 or 53 of them. Count the negative factors instead."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find (-3/8) × 16.",
+      "kind": "numeric",
+      "answer": "-6",
+      "hints": [
+        "Write 16 as 16/1 and multiply (-3/8) × (16/1).",
+        "Different signs give a negative product."
+      ],
+      "solution": [
+        "(-3/8) × 16 = -(3 × 16)/8 = -48/8 = -6."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "One factor is negative and one is positive, so the product is negative."
+        },
+        {
+          "answer": "-12",
+          "feedback": "Check 48 ÷ 8 (or simplify 16 ÷ 8 = 2 first, then multiply by -3)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find (-5.4) ÷ (-0.9).",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Same signs (negative ÷ negative) give a positive quotient.",
+        "Multiply both numbers by 10 so you are dividing 54 ÷ 9."
+      ],
+      "solution": [
+        "Same signs give a positive quotient.",
+        "(-5.4) ÷ (-0.9) = 54 ÷ 9 = 6."
+      ],
+      "wrong": [
+        {
+          "answer": "-6",
+          "feedback": "Dividing two negative numbers (same signs) gives a positive result."
+        },
+        {
+          "answer": "0.6",
+          "feedback": "Move the decimal point one place right in BOTH numbers: 5.4 ÷ 0.9 = 54 ÷ 9."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Suppose a < 0, b < 0, and c > 0. Without knowing their exact values, what is the sign of ((a × b)^3 × c) ÷ (a + b)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Positive",
+        "Negative",
+        "Zero",
+        "Could be either positive or negative"
+      ],
+      "answer": "Negative",
+      "hints": [
+        "Start inside the numerator: since a and b are both negative, what is the sign of a × b?",
+        "Find the sign of the numerator ((a × b)^3 × c), then the sign of the denominator (a + b)."
+      ],
+      "solution": [
+        "Since a < 0 and b < 0, a × b is positive (negative × negative).",
+        "So (a × b)^3 is positive, and multiplying by c > 0 keeps the numerator positive.",
+        "In the denominator, a + b is negative + negative = negative.",
+        "Dividing a positive numerator by a negative denominator gives a negative result."
+      ],
+      "wrong": [
+        {
+          "answer": "Positive",
+          "feedback": "Check the denominator a + b: adding two negatives stays negative, so you are dividing positive by negative."
+        },
+        {
+          "answer": "Could be either positive or negative",
+          "feedback": "Test each piece: a × b is always +, c is always +, and a + b is always −, so the final sign never changes!"
+        }
+      ]
+    }
+  ]
+}

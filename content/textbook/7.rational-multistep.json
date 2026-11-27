@@ -1,0 +1,652 @@
+{
+  "version": 2,
+  "skill_id": "7.rational-multistep",
+  "title": "Multi-step problems with signed numbers",
+  "hook": "Maya's lunch account starts at $64.50, and each week for 4 weeks she spends $18.25 on meals while adding $10 from chores. Meanwhile, a mountain weather station drops from 4.5°C to -8.0°C in 5 hours. How do we organize multi-step problems with signed fractions, decimals, and averages so every sign stays accurate?",
+  "goal": "I can solve multi-step real-world problems with positive and negative rational numbers, including multi-week balances and average rates of change.",
+  "vocabulary": [
+    {
+      "term": "mean (average)",
+      "meaning": "the sum of a set of signed values divided by how many values there are",
+      "example": "The mean of -4, 2, and -7 is (-4 + 2 + -7) ÷ 3 = -9 ÷ 3 = -3."
+    },
+    {
+      "term": "average rate of change",
+      "meaning": "the total change (End − Start) divided by the number of hours, days, or steps",
+      "example": "Dropping from 2°C to -10°C in 4 hours is (-10 - 2) ÷ 4 = -3°C per hour."
+    },
+    {
+      "term": "account balance",
+      "meaning": "the current total in an account after adding deposits (+) and subtracting withdrawals (−)",
+      "example": "Starting at $20 and spending $28 leaves a balance of -$8."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Evaluate -4 + 3 × (-2)^2.",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "Follow the order of operations: evaluate (-2)^2 first.",
+        "Multiply 3 × 4 before adding -4."
+      ],
+      "solution": [
+        "Exponent first: (-2)^2 = (-2) × (-2) = 4.",
+        "Multiply: 3 × 4 = 12.",
+        "Add: -4 + 12 = 8."
+      ],
+      "wrong": [
+        {
+          "answer": "-16",
+          "feedback": "Check (-2)^2: parentheses around -2 mean (-2) × (-2) = +4, not -4."
+        },
+        {
+          "answer": "-4",
+          "feedback": "Do not add -4 + 3 before multiplying by (-2)^2."
+        }
+      ]
+    },
+    {
+      "question": "At 7:00 a.m. the temperature is -3.5°C. It rises by 5.25°C by noon. What is the noon temperature, in °C?",
+      "kind": "numeric",
+      "answer": "1.75",
+      "hints": [
+        "Rising means adding: compute -3.5 + 5.25.",
+        "Since 5.25 > 3.5, subtract the sizes (5.25 - 3.50) and keep the positive sign."
+      ],
+      "solution": [
+        "-3.5 + 5.25 = 5.25 - 3.50 = 1.75°C."
+      ],
+      "wrong": [
+        {
+          "answer": "-1.75",
+          "feedback": "Since +5.25 is larger in size than -3.5, the temperature ends up above 0."
+        },
+        {
+          "answer": "-8.75",
+          "feedback": "Rising temperature adds +5.25 rather than subtracting 5.25."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Tracking a multi-week or multi-step balance",
+      "read": [
+        "When a real-world situation repeats over several days or weeks, organize the story before calculating: **1. Write the starting value**, **2. Group repeated changes by multiplying**, and **3. Combine everything in order**.",
+        "Use positive numbers for gains, deposits, and reloads, and negative numbers for costs, fees, and withdrawals. If each week has both an income and an expense, you can find the **net change for one week** first, then multiply by the number of weeks!",
+        "When you finish, do a quick reality check: if you spent more than you added each week, your final balance should be lower than where you started."
+      ],
+      "model": {
+        "caption": "Two ways to track Maya's lunch account over 4 weeks",
+        "rows": [
+          ["Strategy", "Expression", "Value"],
+          ["Total deposits and total spending separately", "64.50 + 4(10) - 4(18.25)", "64.50 + 40 - 73 = 31.50"],
+          ["Net weekly change first", "64.50 + 4(10 - 18.25)", "64.50 + 4(-8.25) = 31.50"]
+        ]
+      },
+      "example": {
+        "problem": "Maya's lunch account starts with $64.50. Each week for 4 weeks she spends $18.25 on meals and adds $10 from chores. What is her balance after 4 weeks?",
+        "steps": [
+          {
+            "say": "Find the net change for 1 week: +10 - 18.25 = -8.25.",
+            "why": "Finding one week's change first turns four weeks into a single multiplication."
+          },
+          {
+            "say": "Multiply by 4 weeks: 4 × (-8.25) = -33.",
+            "why": "Positive × negative = negative, so her balance drops by $33 over 4 weeks."
+          },
+          {
+            "say": "Add the total change to the starting balance: 64.50 + (-33) = 31.50.",
+            "why": "Check: $64.50 + $40 − $73 = $31.50. ✓"
+          }
+        ],
+        "answer": "$31.50"
+      },
+      "try_it": [
+        {
+          "question": "Leo's bus pass starts with $28.40. He takes 6 rides at $2.75 each and then reloads $15.00. What is his new balance, in dollars?",
+          "kind": "numeric",
+          "answer": "26.9",
+          "hints": [
+            "First find the total cost of 6 rides: 6 × 2.75.",
+            "Subtract the ride cost from $28.40, then add $15.00."
+          ],
+          "solution": [
+            "6 × (-2.75) = -16.50.",
+            "28.40 - 16.50 + 15.00 = 11.90 + 15.00 = 26.90 (or 26.9)."
+          ],
+          "wrong": [
+            {
+              "answer": "11.9",
+              "feedback": "11.90 is the balance before he reloaded $15.00. Remember to add the reload."
+            },
+            {
+              "answer": "59.9",
+              "feedback": "Bus rides subtract from the pass balance rather than adding to it."
+            }
+          ]
+        },
+        {
+          "question": "A robotics club account starts at -$18.50 (money owed). The club sells 5 keychains for $6.50 each and buys one pack of wires for $9.25. What is the new balance, in dollars?",
+          "kind": "numeric",
+          "answer": "4.75",
+          "hints": [
+            "Find the income from 5 keychains: 5 × 6.50.",
+            "Compute -18.50 + 32.50 - 9.25 carefully from left to right."
+          ],
+          "solution": [
+            "Keychain sales: 5 × 6.50 = 32.50.",
+            "After sales: -18.50 + 32.50 = 14.00.",
+            "After buying wires: 14.00 - 9.25 = 4.75."
+          ],
+          "wrong": [
+            {
+              "answer": "41.75",
+              "feedback": "Check the starting balance: -$18.50 is negative, so it lowers the balance instead of adding +18.50."
+            },
+            {
+              "answer": "14",
+              "feedback": "Don't forget to subtract the $9.25 spent on the pack of wires."
+            }
+          ]
+        }
+      ],
+      "mentor": "Finding one week's net change first (income minus spending) keeps multi-week problems neat and prevents missed steps!"
+    },
+    {
+      "heading": "Finding averages and average rates of change",
+      "read": [
+        "Signed numbers show up in **averages** all the time—like average golf scores relative to par, or average daily temperature changes.",
+        "There are two common average questions. To find the **mean** of a list of signed numbers, add all the values together (watching positive and negative signs) and divide by how many values you added.",
+        "To find an **average rate of change** between a start and an end value, compute **`(End − Start) ÷ time`**. Always put **End first**: if the temperature fell, `End − Start` is negative, so the average rate per hour is negative too!"
+      ],
+      "model": {
+        "caption": "Two kinds of signed averages",
+        "rows": [
+          ["Type of problem", "Steps", "Sign check"],
+          ["Mean of several changes", "Add all signed values, then ÷ count", "Negative sum → negative mean"],
+          ["Average rate from Start to End", "Compute (End − Start), then ÷ time", "Value went down → negative rate"]
+        ]
+      },
+      "example": {
+        "problem": "Over 4 days, a reservoir's water level changes by -1.8 cm, +0.6 cm, -2.4 cm, and -0.4 cm. What is the mean daily change?",
+        "steps": [
+          {
+            "say": "Group the negative changes and add: (-1.8) + (-2.4) + (-0.4) = -4.6.",
+            "why": "Adding all numbers with the same sign first keeps decimal addition tidy."
+          },
+          {
+            "say": "Combine with the positive change: -4.6 + 0.6 = -4.0.",
+            "why": "The total change over all 4 days is -4.0 cm."
+          },
+          {
+            "say": "Divide by 4 days: (-4.0) ÷ 4 = -1.",
+            "why": "Different signs give a negative mean: -1 cm per day."
+          }
+        ],
+        "answer": "-1 cm per day"
+      },
+      "try_it": [
+        {
+          "question": "In 5 hours, a mountain trail temperature drops from 4.5°C to -8.0°C. What is the average temperature change per hour, in °C?",
+          "kind": "numeric",
+          "answer": "-2.5",
+          "hints": [
+            "Find the total change using End − Start: -8.0 - 4.5.",
+            "Divide the total change by 5 hours."
+          ],
+          "solution": [
+            "Total change: End − Start = -8.0 - 4.5 = -12.5°C.",
+            "Average per hour: (-12.5) ÷ 5 = -2.5°C per hour."
+          ],
+          "wrong": [
+            {
+              "answer": "2.5",
+              "feedback": "The temperature dropped, so End − Start is negative and the average hourly change must be negative."
+            },
+            {
+              "answer": "-0.7",
+              "feedback": "Check -8.0 - 4.5: starting at 4.5°C and going down to -8.0°C is a drop of 12.5°C, not 3.5°C."
+            }
+          ]
+        },
+        {
+          "question": "Four golfers finish a round with scores of -3, +2, -5, and +2 relative to par. What is their mean score?",
+          "kind": "numeric",
+          "answer": "-1",
+          "hints": [
+            "Add all four signed scores together: (-3) + 2 + (-5) + 2.",
+            "Divide the sum by 4 golfers."
+          ],
+          "solution": [
+            "Sum: (-3) + (-5) + 2 + 2 = -8 + 4 = -4.",
+            "Mean: (-4) ÷ 4 = -1."
+          ],
+          "wrong": [
+            {
+              "answer": "-4",
+              "feedback": "-4 is the total sum of all four scores. Divide by 4 to get the mean."
+            },
+            {
+              "answer": "1",
+              "feedback": "Check the sum: -8 + 4 = -4, so dividing by 4 gives a negative mean."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you find a rate of change from Start to End, whisper 'End minus Start' so the direction stays right!"
+    },
+    {
+      "heading": "Mixing fractions, decimals, and order of operations",
+      "read": [
+        "Real problems often mix fractions (`1/2`, `-3/4`) and decimals (`4.75`, `-2.5`). Before computing, **rewrite the numbers in one shared form**.",
+        "If the fractions turn into clean terminating decimals (`1/4 = 0.25`, `1/2 = 0.5`, `3/4 = 0.75`, `1/5 = 0.2`), decimals are super handy. If a fraction repeats as a decimal (`1/3`, `2/3`, `1/6`), convert the decimals into **fractions** instead so you never have to round!",
+        "Once everything shares one form, follow the **order of operations**: Grouping, Exponents, Multiply and Divide (left to right), then Add and Subtract (left to right)."
+      ],
+      "model": {
+        "caption": "Choosing one form before computing",
+        "rows": [
+          ["Numbers in the problem", "Best shared form", "Example conversion"],
+          ["Halves, fourths, fifths + decimals", "Decimals", "-12 1/2 = -12.5; 3 1/4 = 3.25"],
+          ["Thirds or sixths + decimals", "Fractions", "1.5 = 3/2; -0.25 = -1/4"]
+        ]
+      },
+      "example": {
+        "problem": "A drone starts 12 1/2 meters above a canyon rim, descends 4.75 meters per minute for 3 minutes, and then rises 3 1/4 meters. What is its final height above the rim?",
+        "steps": [
+          {
+            "say": "Convert the mixed numbers to decimals: 12 1/2 = 12.5 and 3 1/4 = 3.25.",
+            "why": "Halves and fourths terminate cleanly as decimals, matching 4.75."
+          },
+          {
+            "say": "Write one expression and multiply first: 12.5 - 3 × 4.75 + 3.25. Multiply 3 × 4.75 = 14.25.",
+            "why": "Multiplication comes before addition and subtraction."
+          },
+          {
+            "say": "Add and subtract left to right: 12.5 - 14.25 = -1.75, then -1.75 + 3.25 = 1.5.",
+            "why": "Notice 12.5 + 3.25 = 15.75, and 15.75 - 14.25 = 1.5 meters. ✓"
+          }
+        ],
+        "answer": "1.5 meters"
+      },
+      "try_it": [
+        {
+          "question": "Evaluate (-3/4) × 8 + 2.5 × (-2).",
+          "kind": "numeric",
+          "answer": "-11",
+          "hints": [
+            "Follow order of operations: do both multiplications before adding.",
+            "(-3/4) × 8 = -6, and 2.5 × (-2) = -5."
+          ],
+          "solution": [
+            "(-3/4) × 8 = -24/4 = -6.",
+            "2.5 × (-2) = -5.",
+            "-6 + (-5) = -11."
+          ],
+          "wrong": [
+            {
+              "answer": "-1",
+              "feedback": "Check 2.5 × (-2): positive × negative is -5, and -6 + (-5) moves farther negative."
+            },
+            {
+              "answer": "1",
+              "feedback": "Both products are negative (-6 and -5), so their sum must be negative."
+            }
+          ]
+        },
+        {
+          "question": "A submarine starts at -15 1/4 meters, dives 3.5 meters per minute for 4 minutes, and then rises 6 3/4 meters. What is its new elevation, in meters?",
+          "kind": "numeric",
+          "answer": "-22.5",
+          "hints": [
+            "Convert -15 1/4 to -15.25 and 6 3/4 to 6.75.",
+            "Multiply the dive first (4 × -3.5 = -14), then combine all three numbers."
+          ],
+          "solution": [
+            "Start: -15.25.",
+            "Dive: 4 × (-3.5) = -14.",
+            "-15.25 - 14 + 6.75 = -29.25 + 6.75 = -22.5 meters."
+          ],
+          "wrong": [
+            {
+              "answer": "-9",
+              "feedback": "Check -15.25 - 14: diving lowers the elevation from -15.25 to -29.25 before rising."
+            },
+            {
+              "answer": "-36",
+              "feedback": "The submarine rises 6 3/4 meters at the end, so add +6.75 rather than subtracting it."
+            }
+          ]
+        }
+      ],
+      "mentor": "Converting fractions and decimals into the same format before you start keeps you from mixing apples and oranges mid-problem."
+    }
+  ],
+  "mistake": {
+    "problem": "Noah found the average hourly temperature change when the temperature went from -2°C at midnight to -14°C at 4:00 a.m.",
+    "work": [
+      "Total change = -2 - (-14) = -2 + 14 = 12°C",
+      "Divide by 4 hours: 12 ÷ 4 = 3°C per hour"
+    ],
+    "what_went_wrong": "Noah computed Start − End instead of End − Start! That flipped the sign from cooling (−) to warming (+), even though the temperature dropped from -2°C down to -14°C.",
+    "fix": "Always compute End − Start: (-14) - (-2) = -14 + 2 = -12°C. Then divide by 4 hours: (-12) ÷ 4 = -3°C per hour."
+  },
+  "summary": [
+    "For multi-week or multi-step balances, write the starting value, multiply repeated changes (or find one week's net change first), and combine in order.",
+    "To find a mean, add all signed values and divide by the count; to find an average rate of change, compute (End − Start) ÷ time.",
+    "When fractions and decimals appear together, convert them into one shared form (decimals for halves/fourths/fifths, or fractions when thirds/sixths appear) and follow the order of operations."
+  ],
+  "faith": "Tracking balances and planning multi-step spending takes careful thought. Proverbs 21:5 reminds us that careful planning leads to steady growth, while rushing leads to loss.",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Evaluate (-18.6 + 6.2) ÷ 4.",
+      "kind": "numeric",
+      "answer": "-3.1",
+      "hints": [
+        "Start inside the parentheses: -18.6 + 6.2.",
+        "Divide that negative result by 4."
+      ],
+      "solution": [
+        "-18.6 + 6.2 = -12.4.",
+        "(-12.4) ÷ 4 = -3.1."
+      ],
+      "wrong": [
+        {
+          "answer": "3.1",
+          "feedback": "Inside the parentheses, -18.6 + 6.2 is negative, so dividing by 4 gives a negative answer."
+        },
+        {
+          "answer": "-6.2",
+          "feedback": "Check -18.6 + 6.2: opposite signs subtract sizes (18.6 - 6.2 = 12.4), not add them."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Evaluate 3 1/2 - 2 × (-4.25).",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "Convert 3 1/2 to 3.5, and multiply 2 × (-4.25) first.",
+        "Subtracting a negative is the same as adding: 3.5 - (-8.5)."
+      ],
+      "solution": [
+        "3 1/2 = 3.5, and 2 × (-4.25) = -8.5.",
+        "3.5 - (-8.5) = 3.5 + 8.5 = 12."
+      ],
+      "wrong": [
+        {
+          "answer": "-5",
+          "feedback": "Watch the double minus sign: subtracting (-8.5) turns into +8.5."
+        },
+        {
+          "answer": "-6.375",
+          "feedback": "Follow order of operations: multiply 2 × (-4.25) before subtracting from 3.5."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Evaluate (-2/3) × 9 + (-1/2) × (-10).",
+      "kind": "numeric",
+      "answer": "-1",
+      "hints": [
+        "Do each multiplication first: (-2/3) × 9 and (-1/2) × (-10).",
+        "Watch the signs on the second product: negative × negative is positive!"
+      ],
+      "solution": [
+        "(-2/3) × 9 = -18/3 = -6.",
+        "(-1/2) × (-10) = +5.",
+        "-6 + 5 = -1."
+      ],
+      "wrong": [
+        {
+          "answer": "-11",
+          "feedback": "Check the second product: (-1/2) × (-10) has two negatives, so it equals +5, not -5."
+        },
+        {
+          "answer": "11",
+          "feedback": "The first product (-2/3) × 9 is -6 (negative), not +6."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the mean of -4.5, 2.25, -6.75, and 1.0.",
+      "kind": "numeric",
+      "answer": "-2",
+      "hints": [
+        "Add the negative numbers (-4.5 + -6.75) and the positive numbers (2.25 + 1.0) separately.",
+        "Combine the totals, then divide by 4."
+      ],
+      "solution": [
+        "Negatives: -4.5 + (-6.75) = -11.25. Positives: 2.25 + 1.0 = 3.25.",
+        "Total sum: -11.25 + 3.25 = -8.",
+        "Mean: (-8) ÷ 4 = -2."
+      ],
+      "wrong": [
+        {
+          "answer": "-8",
+          "feedback": "-8 is the sum of the four numbers. Divide by 4 to find the mean."
+        },
+        {
+          "answer": "2",
+          "feedback": "The total sum is negative (-8), so the mean must be negative too."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Priya's savings account starts at $125.00. For 3 weeks, she deposits $35.50 each week from dog-walking and spends $48.25 each week on art supplies. What is her balance after 3 weeks, in dollars?",
+      "kind": "numeric",
+      "answer": "86.75",
+      "hints": [
+        "Find her net change for 1 week: 35.50 - 48.25.",
+        "Multiply that weekly net change by 3 weeks, then add to $125.00."
+      ],
+      "solution": [
+        "Weekly net change: 35.50 - 48.25 = -12.75.",
+        "After 3 weeks: 3 × (-12.75) = -38.25.",
+        "Final balance: 125.00 - 38.25 = 86.75."
+      ],
+      "wrong": [
+        {
+          "answer": "112.25",
+          "feedback": "112.25 is her balance after only 1 week. Multiply the weekly change by 3 weeks."
+        },
+        {
+          "answer": "163.25",
+          "feedback": "She spent more ($48.25) than she deposited ($35.50) each week, so her balance must go down, not up."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "At 8:00 p.m. the desert temperature is 11.4°C. By 4:00 a.m. (8 hours later), it drops to -6.2°C. What was the average temperature change per hour, in °C?",
+      "kind": "numeric",
+      "answer": "-2.2",
+      "hints": [
+        "Find total change using End − Start: -6.2 - 11.4.",
+        "Divide the total change by 8 hours."
+      ],
+      "solution": [
+        "Total change: -6.2 - 11.4 = -17.6°C.",
+        "Average hourly change: (-17.6) ÷ 8 = -2.2°C per hour."
+      ],
+      "wrong": [
+        {
+          "answer": "2.2",
+          "feedback": "The temperature cooled from 11.4°C down to -6.2°C, so the rate of change is negative."
+        },
+        {
+          "answer": "-0.65",
+          "feedback": "Check total change: from +11.4°C down to -6.2°C is a drop of 17.6°C, not 5.2°C."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A science cooler starts at -12.5°C. During a power blink it warms 1 3/4°C per hour for 2 hours, and then cools 2.5°C per hour for 3 hours. What is the final temperature, in °C?",
+      "kind": "numeric",
+      "answer": "-16.5",
+      "hints": [
+        "Convert 1 3/4 to 1.75.",
+        "Compute the warming (+2 × 1.75) and the cooling (-3 × 2.5), then combine with -12.5."
+      ],
+      "solution": [
+        "Warming: 2 × 1.75 = +3.5°C.",
+        "Cooling: 3 × (-2.5) = -7.5°C.",
+        "Final temperature: -12.5 + 3.5 - 7.5 = -9.0 - 7.5 = -16.5°C."
+      ],
+      "wrong": [
+        {
+          "answer": "-9",
+          "feedback": "-9°C is the temperature after warming, before the 3 hours of cooling."
+        },
+        {
+          "answer": "-1.5",
+          "feedback": "Cooling lowers the temperature (-7.5°C), rather than adding +7.5°C."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why is converting 0.5 to 1/2 better than converting 1/3 to a decimal when evaluating (1/3) × (-6) + 0.5?",
+      "kind": "multiple_choice",
+      "choices": [
+        "1/3 is a repeating decimal (0.333…), so keeping fractions gives an exact answer without rounding.",
+        "Decimals cannot be negative, while fractions can.",
+        "0.5 cannot be added to negative numbers.",
+        "Converting 0.5 to 1/2 turns the multiplication into addition."
+      ],
+      "answer": "1/3 is a repeating decimal (0.333…), so keeping fractions gives an exact answer without rounding.",
+      "hints": [
+        "Try dividing 1 ÷ 3 as a decimal.",
+        "Compare computing 0.33 × (-6) with computing (1/3) × (-6)."
+      ],
+      "solution": [
+        "1/3 = 0.333… never ends, so rounding it to 0.33 gives an approximate answer.",
+        "Keeping fractions lets you compute (1/3) × (-6) = -2 exactly, then -2 + 1/2 = -1 1/2 (or -1.5)."
+      ],
+      "wrong": [
+        {
+          "answer": "Decimals cannot be negative, while fractions can.",
+          "feedback": "Decimals can definitely be negative, like -1.5."
+        },
+        {
+          "answer": "0.5 cannot be added to negative numbers.",
+          "feedback": "0.5 can be added to any negative number; the issue is 1/3 repeating as a decimal."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A cave diver's elevation changes from -24 feet to -6 feet in 3 minutes. Which expression gives the diver's average elevation change per minute?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(-6 - (-24)) ÷ 3",
+        "(-24 - (-6)) ÷ 3",
+        "(-6 + (-24)) ÷ 3",
+        "(-6 - 24) ÷ 3"
+      ],
+      "answer": "(-6 - (-24)) ÷ 3",
+      "hints": [
+        "Did the diver move up or down when going from -24 feet to -6 feet?",
+        "Use (End − Start) ÷ time."
+      ],
+      "solution": [
+        "Start = -24 and End = -6.",
+        "Average rate of change = (End − Start) ÷ 3 = (-6 - (-24)) ÷ 3 = 18 ÷ 3 = +6 feet per minute."
+      ],
+      "wrong": [
+        {
+          "answer": "(-24 - (-6)) ÷ 3",
+          "feedback": "That computes Start − End, which gives a negative rate even though the diver swam upward toward the surface."
+        },
+        {
+          "answer": "(-6 + (-24)) ÷ 3",
+          "feedback": "Adding Start and End does not find the change between them. Subtract Start from End."
+        },
+        {
+          "answer": "(-6 - 24) ÷ 3",
+          "feedback": "Start is -24, not +24, so keep the negative sign on -24 when subtracting."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Evaluate -5 + 6(-2)^3 ÷ 12.",
+      "kind": "numeric",
+      "answer": "-9",
+      "hints": [
+        "Evaluate the exponent (-2)^3 first.",
+        "Next multiply 6 × (-8) and divide by 12 before adding -5."
+      ],
+      "solution": [
+        "(-2)^3 = -8.",
+        "6 × (-8) = -48, and (-48) ÷ 12 = -4.",
+        "-5 + (-4) = -9."
+      ],
+      "wrong": [
+        {
+          "answer": "-1",
+          "feedback": "Check (-2)^3: three negatives multiply to -8, not +8."
+        },
+        {
+          "answer": "0.666",
+          "feedback": "Follow order of operations: multiply and divide 6(-2)^3 ÷ 12 before adding -5."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A sea turtle dives from -8.4 meters to -23.1 meters. What was its change in elevation (End − Start), in meters?",
+      "kind": "numeric",
+      "answer": "-14.7",
+      "hints": [
+        "End is -23.1 and Start is -8.4.",
+        "Rewrite -23.1 - (-8.4) as -23.1 + 8.4."
+      ],
+      "solution": [
+        "End − Start = -23.1 - (-8.4) = -23.1 + 8.4 = -14.7 meters."
+      ],
+      "wrong": [
+        {
+          "answer": "14.7",
+          "feedback": "The turtle swam deeper (from -8.4 down to -23.1), so the change is negative."
+        },
+        {
+          "answer": "-31.5",
+          "feedback": "Subtracting -8.4 is the same as adding +8.4, not subtracting 8.4."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Over 5 days, a town's noon temperatures were -3.4°C, 1.2°C, -5.6°C, 0.8°C, and an unknown Friday temperature. If the 5-day mean temperature was -2.0°C, what was Friday's temperature, in °C?",
+      "kind": "numeric",
+      "answer": "-3",
+      "hints": [
+        "First find the total sum of all 5 temperatures: 5 × (-2.0).",
+        "Add the first 4 temperatures together, then subtract that sum from the 5-day total."
+      ],
+      "solution": [
+        "5-day total sum: 5 × (-2.0) = -10.0°C.",
+        "Sum of the first 4 days: (-3.4 + -5.6) + (1.2 + 0.8) = -9.0 + 2.0 = -7.0°C.",
+        "Friday's temperature: -10.0 - (-7.0) = -10.0 + 7.0 = -3°C."
+      ],
+      "wrong": [
+        {
+          "answer": "-7",
+          "feedback": "-7°C is the sum of the first four days, not Friday's temperature."
+        },
+        {
+          "answer": "3",
+          "feedback": "The 5-day sum must reach -10.0°C from -7.0°C, so Friday needs to add another negative value."
+        }
+      ]
+    }
+  ]
+}
