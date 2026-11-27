@@ -1,0 +1,746 @@
+{
+  "version": 2,
+  "skill_id": "7.equation-steps",
+  "title": "Steps for Solving an Equation",
+  "hook": "Two friends tried to solve 4(x + 3) = 28 in different ways: one divided by 4 first, and the other distributed 4 first. Both got x = 4, while a third friend subtracted 3 first and got stuck with the wrong answer! Today you'll learn how to choose a valid first step and pinpoint the exact step where a worked solution goes wrong.",
+  "goal": "I can choose a valid first step for solving a two-step equation, recognize equivalent equations, and spot the step where a worked solution goes wrong.",
+  "vocabulary": [
+    {
+      "term": "equivalent equations",
+      "meaning": "equations that have the exact same solution",
+      "example": "2x + 6 = 14 and 2x = 8 are equivalent equations because both have x = 4."
+    },
+    {
+      "term": "order of inverse operations",
+      "meaning": "undoing operations in reverse of the order they were applied to the variable",
+      "example": "In 3x - 5 = 16, undo subtracting 5 before undoing multiplying by 3."
+    },
+    {
+      "term": "Distributive Property",
+      "meaning": "multiplying a number outside parentheses by every term inside",
+      "example": "4(x + 3) = 4x + 12."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Solve 4x + 5 = 29. What is x?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Subtract 5 from both sides first.",
+        "Divide 24 by 4."
+      ],
+      "solution": [
+        "Subtract 5 from both sides: 4x = 24.",
+        "Divide both sides by 4: x = 6."
+      ],
+      "wrong": [
+        {
+          "answer": "8.5",
+          "feedback": "Subtract 5 from 29 instead of adding 5."
+        },
+        {
+          "answer": "24",
+          "feedback": "24 equals 4x, not x. Divide by 4 to finish."
+        }
+      ]
+    },
+    {
+      "question": "Solve 2(x - 4) = 14. What is x?",
+      "kind": "numeric",
+      "answer": "11",
+      "hints": [
+        "Divide both sides by 2 first to remove the parentheses.",
+        "Once you have x - 4 = 7, add 4 to both sides."
+      ],
+      "solution": [
+        "Divide both sides by 2: x - 4 = 7.",
+        "Add 4 to both sides: x = 11."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "To undo subtracting 4, add 4 to 7 instead of subtracting 4."
+        },
+        {
+          "answer": "9",
+          "feedback": "If you distribute first, multiply 2 by -4 too: 2x - 8 = 14, not 2x - 4 = 14."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Choosing the first step for px + q = r",
+      "read": [
+        "An equation stays true only when every step keeps both sides **balanced**—whatever operation you apply to the left side must apply to the **entire** right side.",
+        "In `px + q = r`, `x` is multiplied by `p` first and then `q` is added or subtracted. So the cleanest first step is to undo `+ q` or `- q` on **both** sides. That keeps every number neat and leaves a one-step equation `px = ...`.",
+        "Could you divide by `p` first instead? Technically yes, if you divide **every single term** on both sides by `p`, including `q`—but that often creates messy fractions and makes it tempting to forget `q`."
+      ],
+      "model": {
+        "caption": "Comparing first steps on 5x - 8 = 22",
+        "rows": [
+          ["Proposed first step", "Result", "Valid?"],
+          ["Add 8 to both sides", "5x = 30", "Yes — clean and balanced"],
+          ["Subtract 8 from both sides", "5x - 16 = 14", "No — used the same operation instead of the inverse"],
+          ["Divide only 5x and 22 by 5", "x - 8 = 4.4", "No — forgot to divide -8 by 5"],
+          ["Add 8 only to the right side", "5x - 8 = 30", "No — changed only one side"]
+        ]
+      },
+      "example": {
+        "problem": "Which is the best first step to solve 6x - 9 = 27, and what equation does it give?",
+        "steps": [
+          {
+            "say": "Look at what happens to x: first multiply by 6, then subtract 9.",
+            "why": "Knowing how the expression was built tells you the reverse order to unwrap it."
+          },
+          {
+            "say": "Undo subtracting 9 by adding 9 to both sides.",
+            "why": "Adding 9 is the inverse of subtracting 9, and doing it to both sides preserves equality."
+          },
+          {
+            "say": "Simplify both sides: 6x - 9 + 9 = 27 + 9 becomes 6x = 36.",
+            "why": "-9 + 9 cancels to 0, leaving 6x alone on the left."
+          },
+          {
+            "say": "Verify it gives an equivalent equation: 6x = 36 has solution x = 6, and 6(6) - 9 = 27.",
+            "why": "A valid step always produces an equivalent equation with the same solution."
+          }
+        ],
+        "answer": "Add 9 to both sides to get 6x = 36."
+      },
+      "try_it": [
+        {
+          "question": "Which is a correct first step to solve 4x + 11 = 35?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Subtract 11 from both sides",
+            "Add 11 to both sides",
+            "Divide 35 by 4 to get x + 11 = 8.75",
+            "Subtract 4 from both sides"
+          ],
+          "answer": "Subtract 11 from both sides",
+          "hints": [
+            "Undo the + 11 before undoing the × 4.",
+            "What is the inverse operation of adding 11?"
+          ],
+          "solution": [
+            "Subtracting 11 is the inverse of adding 11.",
+            "Doing it to both sides gives 4x = 24."
+          ],
+          "wrong": [
+            {
+              "answer": "Add 11 to both sides",
+              "feedback": "Adding 11 turns 4x + 11 into 4x + 22 instead of canceling +11."
+            },
+            {
+              "answer": "Divide 35 by 4 to get x + 11 = 8.75",
+              "feedback": "If you divide the left side by 4, you must divide +11 by 4 too, not leave it as +11."
+            },
+            {
+              "answer": "Subtract 4 from both sides",
+              "feedback": "4 is multiplying x, not added to x—use division to undo multiplication."
+            }
+          ]
+        },
+        {
+          "question": "After one correct first step on x/5 - 3 = 4, what equation do you get?",
+          "kind": "multiple_choice",
+          "choices": ["x/5 = 7", "x/5 = 1", "x - 3 = 20", "x - 15 = 4"],
+          "answer": "x/5 = 7",
+          "hints": [
+            "Undo subtracting 3 first by adding 3 to both sides.",
+            "What is 4 + 3?"
+          ],
+          "solution": [
+            "Add 3 to both sides: x/5 - 3 + 3 = 4 + 3.",
+            "This gives x/5 = 7."
+          ],
+          "wrong": [
+            {
+              "answer": "x/5 = 1",
+              "feedback": "Add 3 to 4 rather than subtracting 3 from 4."
+            },
+            {
+              "answer": "x - 3 = 20",
+              "feedback": "Multiplying the left side by 5 multiplies -3 by 5 as well, giving x - 15 = 20, not x - 3 = 20."
+            },
+            {
+              "answer": "x - 15 = 4",
+              "feedback": "If you multiply the left side by 5, you must also multiply the right side (4) by 5."
+            }
+          ]
+        }
+      ],
+      "mentor": "Think about how the equation was built around x, then peel off the outside layer first—and check that both sides changed in the exact same way!"
+    },
+    {
+      "heading": "Two valid paths for p(x + q) = r",
+      "read": [
+        "When an equation has parentheses like `4(x + 3) = 28`, `x + 3` is locked inside, and `4` multiplies the whole group on the outside. Because `+ 3` is inside, subtracting `3` first is a trap (`4(x + 3) - 3` does not cancel `+ 3`).",
+        "Instead, you have **two valid first steps**:",
+        "1. **Divide both sides by `p`** (great when `r` divides evenly by `p`, like `28 ÷ 4 = 7`).\n2. **Distribute `p`** to **both** terms inside the parentheses (`4x + 12 = 28`), then solve like a regular two-step equation."
+      ],
+      "model": {
+        "caption": "Two valid paths vs. one common trap on 4(x + 3) = 28",
+        "rows": [
+          ["Choice", "First step", "Resulting equation", "Valid?"],
+          ["Path A: Divide first", "Divide both sides by 4", "x + 3 = 7", "Yes (leads to x = 4)"],
+          ["Path B: Distribute first", "Multiply 4 by x and by 3", "4x + 12 = 28", "Yes (leads to x = 4)"],
+          ["Trap: Subtract 3 first", "4(x + 3) - 3 = 28 - 3", "4x + 9 = 25", "No — 3 was multiplied by 4"]
+        ]
+      },
+      "example": {
+        "problem": "Show both valid first steps for 5(x - 6) = 35, and check that both give the same solution.",
+        "steps": [
+          {
+            "say": "Path A (divide first): divide both sides by 5 to get x - 6 = 7.",
+            "why": "Since 35 is divisible by 5, dividing first unlocks the parentheses cleanly."
+          },
+          {
+            "say": "Add 6 to both sides: x = 13.",
+            "why": "Adding 6 undoes subtracting 6."
+          },
+          {
+            "say": "Path B (distribute first): multiply 5 by both x and -6 to get 5x - 30 = 35.",
+            "why": "The Distributive Property multiplies the outside number by every term inside."
+          },
+          {
+            "say": "Add 30 to both sides (5x = 65), then divide by 5: x = 13.",
+            "why": "Both valid paths lead to the exact same solution, x = 13."
+          }
+        ],
+        "answer": "Both valid paths give x = 13."
+      },
+      "try_it": [
+        {
+          "question": "Which equation is NOT equivalent to 3(x + 5) = 24?",
+          "kind": "multiple_choice",
+          "choices": ["3x + 5 = 24", "3x + 15 = 24", "x + 5 = 8", "3x = 9"],
+          "answer": "3x + 5 = 24",
+          "hints": [
+            "Check each equation carefully: what happens when you distribute 3, or divide both sides by 3?",
+            "Look closely at the + 5 inside 3(x + 5): did 3 multiply BOTH terms?"
+          ],
+          "solution": [
+            "3x + 15 = 24 comes from distributing 3 properly (valid).",
+            "x + 5 = 8 comes from dividing both sides by 3 (valid).",
+            "3x = 9 comes from subtracting 15 from 3x + 15 = 24 (valid).",
+            "3x + 5 = 24 forgot to multiply 5 by 3, so it is NOT equivalent."
+          ],
+          "wrong": [
+            {
+              "answer": "3x + 15 = 24",
+              "feedback": "3(x) + 3(5) = 3x + 15, so 3x + 15 = 24 is equivalent to 3(x + 5) = 24."
+            },
+            {
+              "answer": "x + 5 = 8",
+              "feedback": "Dividing both sides of 3(x + 5) = 24 by 3 gives x + 5 = 8, which is equivalent."
+            },
+            {
+              "answer": "3x = 9",
+              "feedback": "Since 3x + 15 = 24, subtracting 15 from both sides gives 3x = 9 (also equivalent, x = 3)."
+            }
+          ]
+        },
+        {
+          "question": "A student wants to solve 7(x - 2) = 42 without distributing. What should the first step be?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Divide both sides by 7",
+            "Add 2 to both sides",
+            "Subtract 7 from both sides",
+            "Multiply 42 by 7"
+          ],
+          "answer": "Divide both sides by 7",
+          "hints": [
+            "The 7 is multiplying (x - 2).",
+            "Use the inverse of multiplying by 7."
+          ],
+          "solution": [
+            "Dividing both sides by 7 cancels the outside 7 and gives x - 2 = 6."
+          ],
+          "wrong": [
+            {
+              "answer": "Add 2 to both sides",
+              "feedback": "The -2 is locked inside the parentheses and multiplied by 7, so handle the 7 first."
+            },
+            {
+              "answer": "Subtract 7 from both sides",
+              "feedback": "7 is multiplying the parentheses, not added to them."
+            },
+            {
+              "answer": "Multiply 42 by 7",
+              "feedback": "To undo multiplying by 7, divide by 7 rather than multiplying."
+            }
+          ]
+        }
+      ],
+      "mentor": "Parentheses lock the inside together. Either unlock them by dividing out the front number, or distribute that number to every term inside!"
+    },
+    {
+      "heading": "Finding where a worked solution went wrong",
+      "read": [
+        "When you check someone else's work (or your own!), read one line at a time and compare each new line to the line right above it.",
+        "Ask three quick questions at each step: **1.** Did they use the right inverse operation? **2.** Did they apply it to **both** sides and **every** term? **3.** Are the signs and arithmetic right?",
+        "As soon as a line stops being equivalent to the line before it, you've found the exact step where the solution went wrong."
+      ],
+      "model": {
+        "caption": "Four common equation-step mistakes",
+        "rows": [
+          ["Mistake", "Example of the wrong step", "What actually happened"],
+          ["Wrong operation", "2x + 5 = 13 → 2x = 18", "Added 5 instead of subtracting 5"],
+          ["One-side or one-term only", "3x + 6 = 15 → x + 6 = 5", "Divided 3x and 15 by 3, skipped +6"],
+          ["Half distribution", "4(x - 3) = 20 → 4x - 3 = 20", "Multiplied 4 by x, forgot -3"],
+          ["Sign slip", "-2x = 8 → x = 4", "Divided by +2 instead of -2"]
+        ]
+      },
+      "example": {
+        "problem": "Find the step where Leo's solution to -2x + 9 = 17 went wrong:\nStep 1: -2x = 8\nStep 2: x = 4",
+        "steps": [
+          {
+            "say": "Check Step 1: Leo subtracted 9 from both sides. 17 - 9 = 8, leaving -2x = 8.",
+            "why": "Step 1 used the right inverse operation on both sides, so Step 1 is correct."
+          },
+          {
+            "say": "Check Step 2: To get x alone from -2x = 8, divide both sides by -2, not +2.",
+            "why": "The coefficient of x is -2, so dividing by +2 leaves -x = 4, not x = 4."
+          },
+          {
+            "say": "Fix Step 2: x = 8 ÷ (-2) = -4.",
+            "why": "A positive number divided by a negative number is negative."
+          },
+          {
+            "say": "Check: -2(-4) + 9 = 8 + 9 = 17.",
+            "why": "Substituting -4 confirms the corrected step."
+          }
+        ],
+        "answer": "Step 2 is wrong because Leo divided by 2 instead of -2; x = -4."
+      },
+      "try_it": [
+        {
+          "question": "Where did Priya's solution to 4(x - 3) = 20 go wrong?\nStep 1: 4x - 3 = 20\nStep 2: 4x = 23\nStep 3: x = 5.75",
+          "kind": "multiple_choice",
+          "choices": [
+            "Step 1: she forgot to multiply -3 by 4 when distributing",
+            "Step 2: she should have subtracted 3 from 20",
+            "Step 3: 23 ÷ 4 is not 5.75",
+            "Every step is correct"
+          ],
+          "answer": "Step 1: she forgot to multiply -3 by 4 when distributing",
+          "hints": [
+            "Compare the original equation 4(x - 3) = 20 with Step 1: 4x - 3 = 20.",
+            "What is 4 × (-3)?"
+          ],
+          "solution": [
+            "Distributing 4 gives 4(x) - 4(3) = 4x - 12, not 4x - 3.",
+            "From 4x - 12 = 20, you get 4x = 32 and x = 8."
+          ],
+          "wrong": [
+            {
+              "answer": "Step 2: she should have subtracted 3 from 20",
+              "feedback": "Going from 4x - 3 = 20 to 4x = 23 actually followed her Step 1 correctly—the error happened earlier."
+            },
+            {
+              "answer": "Step 3: 23 ÷ 4 is not 5.75",
+              "feedback": "23 ÷ 4 really is 5.75, so Step 3 matched her Step 2. Look at Step 1 instead."
+            },
+            {
+              "answer": "Every step is correct",
+              "feedback": "Check x = 5.75 in 4(x - 3) = 20: 4(5.75 - 3) = 4(2.75) = 11, not 20."
+            }
+          ]
+        },
+        {
+          "question": "Where did Marcus's solution to (x/4) + 6 = 10 go wrong?\nStep 1: x/4 = 16\nStep 2: x = 64",
+          "kind": "multiple_choice",
+          "choices": [
+            "Step 1: he added 6 to 10 instead of subtracting 6",
+            "Step 2: he should have divided 16 by 4",
+            "Step 1: he should have multiplied by 4 first to get x + 6 = 40",
+            "Every step is correct"
+          ],
+          "answer": "Step 1: he added 6 to 10 instead of subtracting 6",
+          "hints": [
+            "Compare (x/4) + 6 = 10 with Step 1: x/4 = 16.",
+            "How do you undo + 6?"
+          ],
+          "solution": [
+            "Subtracting 6 from both sides gives x/4 = 10 - 6 = 4, not 16.",
+            "Then multiplying by 4 gives x = 16."
+          ],
+          "wrong": [
+            {
+              "answer": "Step 2: he should have divided 16 by 4",
+              "feedback": "To undo dividing by 4, multiplying by 4 was the right operation—the mistake was in Step 1."
+            },
+            {
+              "answer": "Step 1: he should have multiplied by 4 first to get x + 6 = 40",
+              "feedback": "Multiplying the left side by 4 would turn +6 into +24 (x + 24 = 40), not +6."
+            },
+            {
+              "answer": "Every step is correct",
+              "feedback": "Test x = 64: 64/4 + 6 = 16 + 6 = 22, not 10."
+            }
+          ]
+        }
+      ],
+      "mentor": "Checking a worked solution step by step is like being a math detective—check one line at a time until a line stops matching the one above it."
+    }
+  ],
+  "mistake": {
+    "problem": "Tessa solved 3x + 10 = -5.",
+    "work": [
+      "Step 1: Divide both sides by 3 → x + 10 = -5/3",
+      "Step 2: Subtract 10 → x = -11 2/3",
+      "Answer: x = -11 2/3"
+    ],
+    "what_went_wrong": "In Step 1, Tessa divided 3x and -5 by 3, but forgot to divide the +10 by 3 as well. Dividing one side by 3 means every term on that side gets divided by 3.",
+    "fix": "Subtract 10 from both sides first: 3x = -15. Then divide both sides by 3: x = -5. Check: 3(-5) + 10 = -15 + 10 = -5."
+  },
+  "summary": [
+    "For px + q = r, undo addition or subtraction on both sides first, then undo multiplication or division.",
+    "For p(x + q) = r, either divide both sides by p first OR distribute p to every term inside the parentheses.",
+    "To spot an error in a worked solution, check each line against the one before it for wrong inverse operations, skipped terms, half-distribution, or sign errors."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Which is the best first step to solve 8x - 13 = 35?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Add 13 to both sides",
+        "Subtract 13 from both sides",
+        "Divide 35 by 8",
+        "Subtract 8 from both sides"
+      ],
+      "answer": "Add 13 to both sides",
+      "hints": [
+        "First undo the - 13 on the outside.",
+        "Use the inverse of subtracting 13 on both sides."
+      ],
+      "solution": [
+        "Adding 13 to both sides undoes - 13 and gives 8x = 48."
+      ],
+      "wrong": [
+        {
+          "answer": "Subtract 13 from both sides",
+          "feedback": "Subtracting 13 turns -13 into -26 instead of canceling it."
+        },
+        {
+          "answer": "Divide 35 by 8",
+          "feedback": "Dividing only 8x and 35 by 8 forgets the -13 term."
+        },
+        {
+          "answer": "Subtract 8 from both sides",
+          "feedback": "8 is multiplying x, not added to x."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which equation shows a valid first step for 5(x + 4) = 45?",
+      "kind": "multiple_choice",
+      "choices": ["x + 4 = 9", "5x + 4 = 45", "5x = 41", "x + 20 = 45"],
+      "answer": "x + 4 = 9",
+      "hints": [
+        "You can either divide both sides by 5, or distribute 5 to both terms inside.",
+        "What is 45 ÷ 5?"
+      ],
+      "solution": [
+        "Dividing both sides of 5(x + 4) = 45 by 5 gives x + 4 = 9."
+      ],
+      "wrong": [
+        {
+          "answer": "5x + 4 = 45",
+          "feedback": "When distributing 5, multiply 5 by 4 as well to get 5x + 20 = 45."
+        },
+        {
+          "answer": "5x = 41",
+          "feedback": "The +4 is multiplied by 5 inside the parentheses, so subtracting 4 from 45 does not work."
+        },
+        {
+          "answer": "x + 20 = 45",
+          "feedback": "Distributing 5 multiplies both x and 4 by 5, giving 5x + 20 = 45."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Devon solved 2(x + 7) = 18:\nStep 1: 2x + 14 = 18\nStep 2: 2x = 32\nStep 3: x = 16\nWhich step has the first mistake?",
+      "kind": "multiple_choice",
+      "choices": ["Step 2", "Step 1", "Step 3", "No mistake"],
+      "answer": "Step 2",
+      "hints": [
+        "Check Step 1: does 2(x + 7) equal 2x + 14?",
+        "Now look at Step 2: how did 2x + 14 = 18 turn into 2x = 32?"
+      ],
+      "solution": [
+        "Step 1 is correct: 2(x + 7) = 2x + 14.",
+        "In Step 2, Devon added 14 to 18 instead of subtracting 14 (it should be 2x = 4, so x = 2)."
+      ],
+      "wrong": [
+        {
+          "answer": "Step 1",
+          "feedback": "2 × x = 2x and 2 × 7 = 14, so Step 1 distributed properly."
+        },
+        {
+          "answer": "Step 3",
+          "feedback": "32 ÷ 2 really is 16, so Step 3 followed Step 2 accurately—the mistake happened earlier."
+        },
+        {
+          "answer": "No mistake",
+          "feedback": "Plug x = 16 back in: 2(16 + 7) = 2(23) = 46, not 18."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Amara solved (x/3) + 5 = 11:\nStep 1: x + 5 = 33\nStep 2: x = 28\nWhich statement is true?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Step 1 is wrong because 5 was not multiplied by 3",
+        "Step 1 is right, and Step 2 is wrong",
+        "Both steps are right",
+        "Step 1 is wrong because she should have added 5 to 11"
+      ],
+      "answer": "Step 1 is wrong because 5 was not multiplied by 3",
+      "hints": [
+        "If Amara multiplied both sides by 3 in Step 1, what happened to + 5?",
+        "Test x = 28 in the original equation: (28/3) + 5 is not 11."
+      ],
+      "solution": [
+        "Multiplying both sides by 3 requires multiplying every term by 3: x + 15 = 33, not x + 5 = 33.",
+        "Subtracting 5 first gives x/3 = 6, so x = 18."
+      ],
+      "wrong": [
+        {
+          "answer": "Step 1 is right, and Step 2 is wrong",
+          "feedback": "In Step 1, 5 stayed 5 even though the rest of the equation was multiplied by 3."
+        },
+        {
+          "answer": "Both steps are right",
+          "feedback": "Check x = 28: 28/3 + 5 = 9 1/3 + 5 = 14 1/3, not 11."
+        },
+        {
+          "answer": "Step 1 is wrong because she should have added 5 to 11",
+          "feedback": "To undo +5, you subtract 5 from 11, not add 5."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A bike shop charges $12 to rent a helmet plus $6 per hour for a bike. Maya spent $36 and wrote 6h + 12 = 36. Which step finds 6h?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Subtract 12 from both sides to get 6h = 24",
+        "Add 12 to both sides to get 6h = 48",
+        "Divide 36 by 6 to get h + 12 = 6",
+        "Multiply 12 by 6 to get 6h = 72"
+      ],
+      "answer": "Subtract 12 from both sides to get 6h = 24",
+      "hints": [
+        "The $12 helmet fee is added to the bike rental cost 6h.",
+        "Take the $12 fee away from the $36 total."
+      ],
+      "solution": [
+        "Subtracting 12 from both sides gives 6h = 36 - 12 = 24."
+      ],
+      "wrong": [
+        {
+          "answer": "Add 12 to both sides to get 6h = 48",
+          "feedback": "Maya spent $36 in total including the helmet, so subtract $12 rather than adding it."
+        },
+        {
+          "answer": "Divide 36 by 6 to get h + 12 = 6",
+          "feedback": "Dividing the left side by 6 also divides 12 by 6 (giving h + 2 = 6)."
+        },
+        {
+          "answer": "Multiply 12 by 6 to get 6h = 72",
+          "feedback": "Keep both sides balanced by subtracting 12 from 36."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Four friends split a pizza bill and each also leaves a $3 tip, paying $44 in total. The equation is 4(p + 3) = 44. Which two first steps BOTH keep the equation true?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Divide both sides by 4, OR distribute 4 to get 4p + 12 = 44",
+        "Subtract 3 from both sides, OR divide both sides by 4",
+        "Distribute 4 to get 4p + 3 = 44, OR subtract 3 from both sides",
+        "Divide 44 by 4 to get 4p + 3 = 11, OR add 3 to 44"
+      ],
+      "answer": "Divide both sides by 4, OR distribute 4 to get 4p + 12 = 44",
+      "hints": [
+        "4 multiplies the entire (p + 3) group.",
+        "You can either divide both sides by 4, or multiply 4 by both p and 3."
+      ],
+      "solution": [
+        "Dividing both sides by 4 gives p + 3 = 11.",
+        "Distributing 4 gives 4p + 12 = 44. Both are valid first steps."
+      ],
+      "wrong": [
+        {
+          "answer": "Subtract 3 from both sides, OR divide both sides by 4",
+          "feedback": "Each of the 4 friends left $3 (4 × 3 = $12 total), so subtracting 3 from 44 does not match."
+        },
+        {
+          "answer": "Distribute 4 to get 4p + 3 = 44, OR subtract 3 from both sides",
+          "feedback": "4p + 3 = 44 forgets to multiply 3 by 4."
+        },
+        {
+          "answer": "Divide 44 by 4 to get 4p + 3 = 11, OR add 3 to 44",
+          "feedback": "Dividing the left side by 4 removes the 4 in front of (p + 3), leaving p + 3 = 11."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A student solved 2(x + 6) = 22 by making one mistake: they wrote 2x + 6 = 22 and got the wrong number. What is the ACTUAL correct value of x?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Solve 2(x + 6) = 22 using a valid first step: divide both sides by 2.",
+        "Once you have x + 6 = 11, subtract 6."
+      ],
+      "solution": [
+        "Divide both sides by 2: x + 6 = 11.",
+        "Subtract 6 from both sides: x = 5.",
+        "Check: 2(5 + 6) = 2(11) = 22."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "8 comes from the broken equation 2x + 6 = 22. Multiply 6 by 2 too (2x + 12 = 22), or divide both sides by 2 first."
+        },
+        {
+          "answer": "17",
+          "feedback": "After getting x + 6 = 11, subtract 6 instead of adding 6."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why is dividing both sides by 2 a clean first step for 2(x - 9) = 16, even though it isn't the cleanest first step for 2x - 9 = 16?",
+      "kind": "multiple_choice",
+      "choices": [
+        "In 2(x - 9) = 16, 2 multiplies the entire left side; in 2x - 9 = 16, dividing every term by 2 gives x - 4.5.",
+        "Because you can never divide an equation with subtraction by 2.",
+        "Because 16 is divisible by 2 only when there are parentheses.",
+        "Because in 2x - 9 = 16, 2 is added to x."
+      ],
+      "answer": "In 2(x - 9) = 16, 2 multiplies the entire left side; in 2x - 9 = 16, dividing every term by 2 gives x - 4.5.",
+      "hints": [
+        "What does 2 multiply in each equation?",
+        "In 2x - 9 = 16, dividing the whole left side by 2 affects -9 too."
+      ],
+      "solution": [
+        "In 2(x - 9) = 16, 2 is a factor of the entire left side, so dividing by 2 gives x - 9 = 8.",
+        "In 2x - 9 = 16, -9 is outside any parentheses, so dividing by 2 gives x - 4.5 = 8 instead."
+      ],
+      "wrong": [
+        {
+          "answer": "Because you can never divide an equation with subtraction by 2.",
+          "feedback": "You can divide any equation by 2 as long as every term on both sides is divided by 2—it is the decimal 4.5 that makes it less convenient."
+        },
+        {
+          "answer": "Because 16 is divisible by 2 only when there are parentheses.",
+          "feedback": "16 ÷ 2 = 8 either way; the difference is on the left side."
+        },
+        {
+          "answer": "Because in 2x - 9 = 16, 2 is added to x.",
+          "feedback": "2x means 2 times x, not 2 plus x."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "If 5x - 7 = 23 is true, which equation MUST also be true?",
+      "kind": "multiple_choice",
+      "choices": ["5x = 30", "5x = 16", "x - 7 = 23", "5x + 7 = 23"],
+      "answer": "5x = 30",
+      "hints": [
+        "Apply one valid operation to both sides of 5x - 7 = 23.",
+        "What happens when you add 7 to both sides?"
+      ],
+      "solution": [
+        "Adding 7 to both sides of 5x - 7 = 23 keeps both sides equal and gives 5x = 30."
+      ],
+      "wrong": [
+        {
+          "answer": "5x = 16",
+          "feedback": "Subtracting 7 from the right side while adding 7 to the left side breaks the balance."
+        },
+        {
+          "answer": "x - 7 = 23",
+          "feedback": "5x was replaced with x without dividing -7 and 23 by 5."
+        },
+        {
+          "answer": "5x + 7 = 23",
+          "feedback": "Changing -7 to +7 without changing the right side changes the equation."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Solve 4x + 9 = 33. What is x?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Subtract 9 from both sides first.",
+        "Divide 24 by 4."
+      ],
+      "solution": [
+        "Subtract 9 from both sides: 4x = 24.",
+        "Divide both sides by 4: x = 6."
+      ],
+      "wrong": [
+        {
+          "answer": "10.5",
+          "feedback": "Subtract 9 from 33 rather than adding 9."
+        },
+        {
+          "answer": "24",
+          "feedback": "24 equals 4x, not x. Divide by 4 to finish."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Two students solved (2/3)(x - 6) = 8.\n\nCarlos:\nStep 1: x - 6 = 12\nStep 2: x = 18\n\nNadia:\nStep 1: (2/3)x - 4 = 8\nStep 2: (2/3)x = 12\nStep 3: x = 8\n\nWho solved it correctly, and where was any error?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Carlos is correct; Nadia made an error in Step 3 by multiplying 12 by 2/3 instead of 3/2.",
+        "Nadia is correct; Carlos forgot to distribute 2/3 to -6 in Step 1.",
+        "Both students are correct because both equations are equivalent.",
+        "Neither is correct; Carlos should have gotten x - 6 = 16/3 in Step 1."
+      ],
+      "answer": "Carlos is correct; Nadia made an error in Step 3 by multiplying 12 by 2/3 instead of 3/2.",
+      "hints": [
+        "Test both final answers in (2/3)(x - 6) = 8.",
+        "In Nadia's Step 3, how do you undo multiplying x by 2/3?"
+      ],
+      "solution": [
+        "Carlos multiplied both sides by 3/2: 8 × (3/2) = 12, so x - 6 = 12 and x = 18. Check: (2/3)(18 - 6) = (2/3)(12) = 8.",
+        "Nadia distributed correctly in Step 1 and added 4 correctly in Step 2, giving (2/3)x = 12.",
+        "In Step 3, Nadia multiplied 12 by 2/3 (= 8) instead of by the reciprocal 3/2 (= 18)."
+      ],
+      "wrong": [
+        {
+          "answer": "Nadia is correct; Carlos forgot to distribute 2/3 to -6 in Step 1.",
+          "feedback": "Check Nadia's answer x = 8: (2/3)(8 - 6) = 4/3, not 8. Carlos multiplied both sides by 3/2 instead of distributing."
+        },
+        {
+          "answer": "Both students are correct because both equations are equivalent.",
+          "feedback": "They got different answers (18 and 8), so both cannot be right."
+        },
+        {
+          "answer": "Neither is correct; Carlos should have gotten x - 6 = 16/3 in Step 1.",
+          "feedback": "To cancel 2/3 on the left, multiply both sides by the reciprocal 3/2 (giving 8 × 3/2 = 12), not by 2/3."
+        }
+      ]
+    }
+  ]
+}
