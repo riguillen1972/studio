@@ -1,0 +1,627 @@
+{
+  "version": 2,
+  "skill_id": "7.markup-markdown",
+  "title": "Markup, Markdown, and Tips",
+  "hook": "A neighborhood sneaker shop buys hoodies from a maker for $28 and marks them up 45% to pay rent and staff. Across the hall, an unsold jacket is marked down 30% on the clearance rack, and at lunch next door you leave an 18% tip. How do you find new prices forward—and how do you work backward to uncover the original price from a receipt?",
+  "goal": "I can find selling prices after a markup, sale prices after a markdown, totals with a tip, and original prices when working backward from a final price.",
+  "vocabulary": [
+    {
+      "term": "wholesale cost",
+      "meaning": "the price a store pays a maker or supplier for an item before selling it to customers",
+      "example": "A bike shop pays a wholesale cost of $18 for a water bottle."
+    },
+    {
+      "term": "markup",
+      "meaning": "an amount added to a store's wholesale cost to set the selling price, often a percent of the cost",
+      "example": "A 50% markup on an $18 bottle adds $9, making the selling price $27."
+    },
+    {
+      "term": "markdown",
+      "meaning": "an amount subtracted from the regular selling price to make a sale price, often a percent of the regular price",
+      "example": "A 25% markdown on a $40 backpack subtracts $10, leaving $30."
+    },
+    {
+      "term": "tip",
+      "meaning": "an extra percent added to a service bill (such as at a restaurant or salon)",
+      "example": "A 20% tip on a $35 meal adds $7, making the total $42."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A restaurant meal costs $42 before tax, and sales tax is 5%. What is the total bill including tax, in dollars?",
+      "kind": "numeric",
+      "answer": "44.1",
+      "hints": [
+        "Find 5% of $42 (0.05 × 42) and add it to $42, or multiply 42 × 1.05.",
+        "10% of $42 is $4.20, so 5% is half of that ($2.10)."
+      ],
+      "solution": [
+        "Tax = 0.05 × 42 = $2.10.",
+        "Total = 42 + 2.10 = $44.10 (44.1)."
+      ],
+      "wrong": [
+        {
+          "answer": "2.1",
+          "feedback": "$2.10 is only the tax. Add $2.10 to $42 for the total bill."
+        },
+        {
+          "answer": "47",
+          "feedback": "5% of $42 is $2.10, not $5."
+        }
+      ]
+    },
+    {
+      "question": "A town library's graphic novel collection grew from 800 books to 920 books. What was the percent increase? (Enter a number without the % sign.)",
+      "kind": "numeric",
+      "answer": "15",
+      "hints": [
+        "Find the increase (920 − 800) and divide by the ORIGINAL count (800).",
+        "Compute 120 ÷ 800, then multiply by 100."
+      ],
+      "solution": [
+        "Increase = 920 − 800 = 120 books.",
+        "120 ÷ 800 = 0.15 = 15%."
+      ],
+      "wrong": [
+        {
+          "answer": "120",
+          "feedback": "120 is the number of new books. Divide 120 by 800 and multiply by 100 to turn it into a percent."
+        },
+        {
+          "answer": "13",
+          "feedback": "Always divide by the ORIGINAL count (800), not the new count (920)."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Markups and tips: scaling up from 100%",
+      "read": [
+        "Both a **markup** and a **tip** add a percent onto a starting amount (`100%`).",
+        "You can add the extra percent in two steps (`Amount = rate × original`, then `original + Amount`), or use a **one-step multiplier**: adding `p%` means paying **`100% + p%`**, so multiply by **`1 + p/100`**.",
+        "For example, a **`65%` markup** uses multiplier `1 + 0.65 = 1.65`, and an **`18%` tip** uses multiplier `1 + 0.18 = 1.18`."
+      ],
+      "model": {
+        "caption": "Adding a markup or tip with a multiplier (1 + rate)",
+        "rows": [
+          ["Situation", "Starting price", "Multiplier (100% + p%)", "Final price"],
+          ["35% store markup", "$40 wholesale", "1.35", "$40 × 1.35 = $54.00"],
+          ["65% store markup", "$18 wholesale", "1.65", "$18 × 1.65 = $29.70"],
+          ["20% restaurant tip", "$45 meal", "1.20", "$45 × 1.20 = $54.00"]
+        ]
+      },
+      "example": {
+        "problem": "A sporting-goods store buys soccer balls for $18 each and marks them up by 65%. What is the selling price of one soccer ball?",
+        "steps": [
+          {
+            "say": "Add the markup percent to 100%: 100% + 65% = 165%, or 1.65 as a decimal.",
+            "why": "The selling price includes 100% of the wholesale cost plus 65% more."
+          },
+          {
+            "say": "Multiply the wholesale cost by 1.65: 18 × 1.65 = $29.70.",
+            "why": "Check by two steps: 0.65 × 18 = $11.70 markup, and $18 + $11.70 = $29.70. ✓"
+          }
+        ],
+        "answer": "$29.70"
+      },
+      "try_it": [
+        {
+          "question": "A craft shop buys sketchbooks for $12 each and applies a 40% markup. What is the selling price, in dollars?",
+          "kind": "numeric",
+          "answer": "16.8",
+          "hints": [
+            "A 40% markup gives a multiplier of 1 + 0.40 = 1.40.",
+            "Multiply 12 × 1.40 (or find 40% of 12 and add it to 12)."
+          ],
+          "solution": [
+            "Multiplier = 1 + 0.40 = 1.40.",
+            "12 × 1.40 = $16.80 (16.8)."
+          ],
+          "wrong": [
+            {
+              "answer": "4.8",
+              "feedback": "$4.80 is only the markup added. Add $4.80 to the $12 wholesale cost for the selling price."
+            },
+            {
+              "answer": "52",
+              "feedback": "Convert 40% to 0.40 before multiplying—do not add 40 dollars."
+            }
+          ]
+        },
+        {
+          "question": "Your family's dinner bill is $55 before tip, and you leave an 18% tip. What is the total cost including the tip, in dollars?",
+          "kind": "numeric",
+          "answer": "64.9",
+          "hints": [
+            "Multiply $55 by 1.18 (or find 0.18 × 55 and add it to 55).",
+            "0.18 × 55 = $9.90."
+          ],
+          "solution": [
+            "Tip = 0.18 × 55 = $9.90.",
+            "Total = 55 + 9.90 = $64.90 (64.9)."
+          ],
+          "wrong": [
+            {
+              "answer": "9.9",
+              "feedback": "$9.90 is only the tip amount. Add it to the $55 bill for the total."
+            },
+            {
+              "answer": "73",
+              "feedback": "18% of $55 is $9.90, not $18."
+            }
+          ]
+        }
+      ],
+      "mentor": "Turning \"add p%\" into \"multiply by 1 + p/100\" saves steps and shines when you have multiple percent changes in a row!"
+    },
+    {
+      "heading": "Markdowns and multi-step prices",
+      "read": [
+        "A **markdown** lowers the regular price by `d%`. That leaves **`100% − d%`** of the price, so the multiplier is **`1 − d/100`** (for example, `× 0.70` for a `30%` markdown).",
+        "When an item goes through **two steps**—such as a markup followed by a markdown, or a markdown followed by a tip—apply each step **in order** to the new price at that moment.",
+        "Here is a classic surprise: marking a `$50` item up `20%` and then marking it down `20%` does **not** return to `$50`! Going up `20%` reaches `$60`, and taking `20%` off `$60` subtracts `$12`, landing at `$48`."
+      ],
+      "model": {
+        "caption": "Why +20% then −20% does not cancel out on a $50 item",
+        "rows": [
+          ["Step", "Multiplier", "Price"],
+          ["Start", "—", "$50.00"],
+          ["1. 20% markup", "× 1.20", "$60.00"],
+          ["2. 20% markdown on $60", "× 0.80", "$48.00 (less than $50!)"]
+        ]
+      },
+      "example": {
+        "problem": "A music store buys a guitar pedal for $60, marks it up 50% for the display shelf, and later puts it on a 20% markdown sale. What is the sale price?",
+        "steps": [
+          {
+            "say": "Apply the 50% markup first: 60 × 1.50 = $90.",
+            "why": "50% of $60 is $30, so the display price is $90."
+          },
+          {
+            "say": "Apply the 20% markdown to the $90 shelf price: 90 × 0.80 = $72.",
+            "why": "Taking 20% off leaves 80% (0.80) of $90. Check: 20% of $90 is $18, and $90 − $18 = $72. ✓"
+          }
+        ],
+        "answer": "$72"
+      },
+      "try_it": [
+        {
+          "question": "A winter parka has a regular price of $120 and is marked down by 35%. What is the sale price, in dollars?",
+          "kind": "numeric",
+          "answer": "78",
+          "hints": [
+            "A 35% markdown leaves 100% − 35% = 65% (0.65) of the regular price.",
+            "Multiply 120 × 0.65."
+          ],
+          "solution": [
+            "Percent paid = 100% − 35% = 65% = 0.65.",
+            "Sale price = 120 × 0.65 = $78."
+          ],
+          "wrong": [
+            {
+              "answer": "42",
+              "feedback": "$42 is the dollar markdown taken off. Subtract $42 from $120 to get the sale price."
+            },
+            {
+              "answer": "85",
+              "feedback": "35% of $120 is $42, not $35."
+            }
+          ]
+        },
+        {
+          "question": "A haircut costs $40, and a coupon gives you a 15% markdown on the haircut. You then add a 20% tip on the discounted price. What is the total you pay, in dollars?",
+          "kind": "numeric",
+          "answer": "40.8",
+          "hints": [
+            "First find the discounted haircut price: 40 × 0.85.",
+            "Multiply that $34 discounted price by 1.20 for the 20% tip."
+          ],
+          "solution": [
+            "Discounted price = 40 × 0.85 = $34.",
+            "Total with 20% tip = 34 × 1.20 = $40.80 (40.8)."
+          ],
+          "wrong": [
+            {
+              "answer": "42",
+              "feedback": "Do not combine −15% and +20% into +5%; apply the 15% markdown first ($34), then add 20% of $34."
+            },
+            {
+              "answer": "34",
+              "feedback": "$34 is the discounted price before the tip. Now add a 20% tip onto $34."
+            }
+          ]
+        }
+      ],
+      "mentor": "Follow the story in order—each new percent applies to the CURRENT price, not back to the very first number!"
+    },
+    {
+      "heading": "Finding the original price from the final price",
+      "read": [
+        "Sometimes you know the **final price** and the percent markup, markdown, or tip, and you need the **original price**.",
+        "Since `Original × Multiplier = Final`, undoing the step means **dividing**: **`Original = Final ÷ Multiplier`**.",
+        "Watch out for the number one trap: if a jacket is `$60` after a **`25%` markdown**, do **not** add `25%` of `$60`! Instead, `$60` is `75%` (`0.75`) of the original price, so divide `60 ÷ 0.75 = $80`."
+      ],
+      "model": {
+        "caption": "Going forward vs. working backward (dividing by the multiplier)",
+        "rows": [
+          ["What happened", "Forward equation", "Backward equation (÷ multiplier)"],
+          ["25% markdown → $60 sale", "Original × 0.75 = 60", "Original = 60 ÷ 0.75 = $80"],
+          ["30% markup → $39 shelf", "Cost × 1.30 = 39", "Cost = 39 ÷ 1.30 = $30"],
+          ["20% tip → $14.40 total", "Meal × 1.20 = 14.40", "Meal = 14.40 ÷ 1.20 = $12"]
+        ]
+      },
+      "example": {
+        "problem": "After a 25% markdown, a pair of running shoes is on sale for $60. What was the original price before the markdown?",
+        "steps": [
+          {
+            "say": "Find the multiplier for a 25% markdown: 100% − 25% = 75% = 0.75.",
+            "why": "The sale price ($60) is 75% of the original price."
+          },
+          {
+            "say": "Write the equation: 0.75 × Original = 60.",
+            "why": "The 25% was taken off the unknown original price, not off $60."
+          },
+          {
+            "say": "Divide both sides by 0.75: Original = 60 ÷ 0.75 = $80.",
+            "why": "Check: 25% of $80 is $20, and $80 − $20 = $60. ✓"
+          }
+        ],
+        "answer": "$80"
+      },
+      "try_it": [
+        {
+          "question": "A bike shop sells a lock for $39 after a 30% markup on its wholesale cost. What was the wholesale cost, in dollars?",
+          "kind": "numeric",
+          "answer": "30",
+          "hints": [
+            "After a 30% markup, $39 is 130% (1.30) of the wholesale cost.",
+            "Solve 1.30 × Cost = 39 by dividing 39 by 1.30."
+          ],
+          "solution": [
+            "1.30 × Cost = 39.",
+            "Cost = 39 ÷ 1.30 = $30.",
+            "Check: 30% of $30 is $9, and $30 + $9 = $39. ✓"
+          ],
+          "wrong": [
+            {
+              "answer": "27.3",
+              "feedback": "Multiplying 39 × 0.70 takes 30% off the selling price instead of dividing by 1.30."
+            },
+            {
+              "answer": "50.7",
+              "feedback": "Wholesale cost must be LESS than the $39 selling price—divide 39 by 1.30 instead of multiplying."
+            }
+          ]
+        },
+        {
+          "question": "After a 15% markdown, a board game is on sale for $34. What was its original price, in dollars?",
+          "kind": "numeric",
+          "answer": "40",
+          "hints": [
+            "After 15% off, you pay 100% − 15% = 85% (0.85) of the original price.",
+            "Solve 0.85 × Original = 34 by dividing 34 by 0.85."
+          ],
+          "solution": [
+            "0.85 × Original = 34.",
+            "Original = 34 ÷ 0.85 = $40.",
+            "Check: 15% of $40 is $6, and $40 − $6 = $34. ✓"
+          ],
+          "wrong": [
+            {
+              "answer": "39.1",
+              "feedback": "Multiplying 34 × 1.15 adds 15% of the sale price ($34). Divide 34 by 0.85 instead."
+            },
+            {
+              "answer": "28.9",
+              "feedback": "Original price before a markdown must be HIGHER than $34—divide 34 by 0.85."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you work backward, write \"Multiplier × Original = Final\" first—that equation keeps you from multiplying by mistake!"
+    }
+  ],
+  "mistake": {
+    "problem": "Tasha saw a jacket on sale for $56 after a 30% markdown and tried to find the original price:",
+    "work": [
+      "30% of $56 = 0.30 × 56 = $16.80",
+      "Original price = $56 + $16.80 = $72.80"
+    ],
+    "what_went_wrong": "Tasha took 30% of the SALE price ($56) instead of the original price. Taking 30% off $72.80 would give $50.96, not $56.",
+    "fix": "After a 30% markdown, $56 is 70% (0.70) of the original price: 0.70 × Original = 56, so Original = 56 ÷ 0.70 = $80. Check: $80 × 0.70 = $56. ✓"
+  },
+  "summary": [
+    "Markups and tips add a percent onto 100% (multiply by 1 + rate); markdowns subtract a percent from 100% (multiply by 1 − rate).",
+    "For multi-step prices, apply each percent change in order to the current price—percent changes do not cancel by adding or subtracting rates.",
+    "To find an original price from a final price, write Multiplier × Original = Final and divide by the multiplier."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A boutique buys sunglasses for $25 each and marks them up by 60%. What is the selling price, in dollars?",
+      "kind": "numeric",
+      "answer": "40",
+      "hints": [
+        "Use multiplier 1 + 0.60 = 1.60.",
+        "Multiply 25 × 1.60."
+      ],
+      "solution": [
+        "Markup = 0.60 × 25 = $15.",
+        "Selling price = 25 + 15 = $40 (or 25 × 1.60 = 40)."
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "$15 is only the markup amount. Add it to the $25 wholesale cost."
+        },
+        {
+          "answer": "85",
+          "feedback": "60% of $25 is $15, not $60."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A jacket regularly priced at $85 is marked down by 40%. What is the sale price, in dollars?",
+      "kind": "numeric",
+      "answer": "51",
+      "hints": [
+        "Taking 40% off leaves 60% (0.60) of the price.",
+        "Multiply 85 × 0.60."
+      ],
+      "solution": [
+        "Sale price = 85 × 0.60 = $51 (check: 0.40 × 85 = $34, and 85 − 34 = 51)."
+      ],
+      "wrong": [
+        {
+          "answer": "34",
+          "feedback": "$34 is the markdown saved. Subtract $34 from $85 to get the sale price."
+        },
+        {
+          "answer": "45",
+          "feedback": "40% of $85 is $34, not $40."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A store sells a desk lamp for $63 after a 40% markup on its wholesale cost. What was the wholesale cost, in dollars?",
+      "kind": "numeric",
+      "answer": "45",
+      "hints": [
+        "After a 40% markup, $63 is 140% (1.40) of the wholesale cost.",
+        "Divide 63 by 1.40."
+      ],
+      "solution": [
+        "1.40 × Cost = 63.",
+        "Cost = 63 ÷ 1.40 = $45."
+      ],
+      "wrong": [
+        {
+          "answer": "37.8",
+          "feedback": "Do not multiply 63 × 0.60—since $63 is 140% of cost, divide 63 by 1.40."
+        },
+        {
+          "answer": "88.2",
+          "feedback": "Wholesale cost must be smaller than the $63 selling price; divide by 1.40."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "After a 35% markdown, a camping tent is on sale for $104. What was its original price, in dollars?",
+      "kind": "numeric",
+      "answer": "160",
+      "hints": [
+        "After 35% off, you pay 100% − 35% = 65% (0.65) of the original price.",
+        "Divide 104 by 0.65."
+      ],
+      "solution": [
+        "0.65 × Original = 104.",
+        "Original = 104 ÷ 0.65 = $160."
+      ],
+      "wrong": [
+        {
+          "answer": "140.4",
+          "feedback": "Multiplying 104 × 1.35 takes 35% of the sale price; divide 104 by 0.65 instead."
+        },
+        {
+          "answer": "67.6",
+          "feedback": "The original price before a markdown is higher than $104—divide 104 by 0.65."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Four friends split a restaurant bill of $72 before tip and leave a 15% tip on the total bill. Including the tip, how much does each friend pay, in dollars?",
+      "kind": "numeric",
+      "answer": "20.7",
+      "hints": [
+        "First find the total bill with the 15% tip: 72 × 1.15.",
+        "Divide the total ($82.80) by 4 friends."
+      ],
+      "solution": [
+        "Total with 15% tip = 72 × 1.15 = $82.80.",
+        "Per friend = 82.80 ÷ 4 = $20.70 (20.7)."
+      ],
+      "wrong": [
+        {
+          "answer": "82.8",
+          "feedback": "$82.80 is the total for all four friends. Divide by 4 to find each friend's share."
+        },
+        {
+          "answer": "18",
+          "feedback": "$18 is each person's share before the 15% tip. Include the tip too."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A pet store buys dog beds for $30 each, marks them up 50% for the regular shelf price, and later marks the shelf price down 20% for a weekend sale. How much profit (sale price minus wholesale cost) does the store make on one bed during the sale, in dollars?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "First find the shelf price (30 × 1.50), then find the 20% markdown sale price.",
+        "Subtract the $30 wholesale cost from the sale price."
+      ],
+      "solution": [
+        "Shelf price = 30 × 1.50 = $45.",
+        "Sale price = 45 × 0.80 = $36.",
+        "Profit = 36 − 30 = $6."
+      ],
+      "wrong": [
+        {
+          "answer": "36",
+          "feedback": "$36 is the sale price. Subtract the $30 wholesale cost to find the profit."
+        },
+        {
+          "answer": "9",
+          "feedback": "Do not combine +50% and −20% into +30%—apply 50% markup first ($45), then 20% markdown on $45."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "At a coffee shop, you pay $14.40 in total, which includes a 20% tip on your drink order. What was the price of the order before the tip, in dollars?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "With a 20% tip, $14.40 is 120% (1.20) of the drink order.",
+        "Divide 14.40 by 1.20."
+      ],
+      "solution": [
+        "1.20 × Order = 14.40.",
+        "Order = 14.40 ÷ 1.20 = $12."
+      ],
+      "wrong": [
+        {
+          "answer": "11.52",
+          "feedback": "Subtracting 20% of $14.40 takes 20% of the total instead of the original order. Divide 14.40 by 1.20."
+        },
+        {
+          "answer": "17.28",
+          "feedback": "The price before tip must be smaller than $14.40—divide by 1.20."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A store marks a $50 item up by 20% and then marks the new price down by 20%. How does the final price compare to $50?",
+      "kind": "multiple_choice",
+      "choices": [
+        "It is less than $50, because the 20% markdown is taken off the higher $60 price.",
+        "It equals $50, because +20% and −20% cancel out.",
+        "It is more than $50, because the markup comes first.",
+        "It equals $70, because 20% is added twice."
+      ],
+      "answer": "It is less than $50, because the 20% markdown is taken off the higher $60 price.",
+      "hints": [
+        "Compute both steps on $50: 50 × 1.20, then multiply that result by 0.80.",
+        "20% of $60 is $12, while the markup was only $10."
+      ],
+      "solution": [
+        "After 20% markup: $50 × 1.20 = $60 (+$10).",
+        "After 20% markdown on $60: $60 × 0.80 = $48 (−$12), which is less than $50."
+      ],
+      "wrong": [
+        {
+          "answer": "It equals $50, because +20% and −20% cancel out.",
+          "feedback": "The two percents apply to different bases ($50 vs. $60), so they do not cancel."
+        },
+        {
+          "answer": "It is more than $50, because the markup comes first.",
+          "feedback": "Computing 50 × 1.20 × 0.80 gives $48, which is below $50."
+        },
+        {
+          "answer": "It equals $70, because 20% is added twice.",
+          "feedback": "A markdown subtracts 20% rather than adding it."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "An online store lists a $72 backpack as already 20% off its original price. Which calculation finds the original price?",
+      "kind": "multiple_choice",
+      "choices": [
+        "72 ÷ 0.80",
+        "72 × 1.20",
+        "72 × 0.80",
+        "72 ÷ 0.20"
+      ],
+      "answer": "72 ÷ 0.80",
+      "hints": [
+        "After 20% off, $72 represents 80% (0.80) of the original price.",
+        "Solve 0.80 × Original = 72."
+      ],
+      "solution": [
+        "Since 20% off leaves 80% of the original price, 0.80 × Original = 72.",
+        "Divide both sides by 0.80: Original = 72 ÷ 0.80 = $90."
+      ],
+      "wrong": [
+        {
+          "answer": "72 × 1.20",
+          "feedback": "That adds 20% of the sale price ($72) instead of 20% of the original price."
+        },
+        {
+          "answer": "72 × 0.80",
+          "feedback": "Multiplying by 0.80 makes the price smaller, not back up to the original price."
+        },
+        {
+          "answer": "72 ÷ 0.20",
+          "feedback": "72 is the 80% you PAY, not the 20% you saved—divide by 0.80."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A $150 bicycle helmet is discounted by 10%, and sales tax of 8% is charged on the discounted price. What is the final total, in dollars?",
+      "kind": "numeric",
+      "answer": "145.8",
+      "hints": [
+        "First find the discounted price: 150 × 0.90.",
+        "Multiply the $135 discounted price by 1.08 to add 8% tax."
+      ],
+      "solution": [
+        "Discounted price = 150 × 0.90 = $135.",
+        "Final total with 8% tax = 135 × 1.08 = $145.80 (145.8)."
+      ],
+      "wrong": [
+        {
+          "answer": "135",
+          "feedback": "$135 is the discounted price before tax. Multiply $135 by 1.08 to add 8% tax."
+        },
+        {
+          "answer": "147",
+          "feedback": "Do not combine −10% and +8% into −2%; apply the 10% discount first ($135), then 8% tax on $135."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A comic shop buys a collector's box at wholesale, marks it up 60% to set the shelf price, and then marks the shelf price down 25% for a weekend sale. A customer buys it on sale for $96. What was the shop's wholesale cost, in dollars?",
+      "kind": "numeric",
+      "answer": "80",
+      "hints": [
+        "You can work backward step by step: first undo the 25% markdown ($96 ÷ 0.75) to find the shelf price.",
+        "Then undo the 60% markup by dividing the shelf price by 1.60."
+      ],
+      "solution": [
+        "Undo the 25% markdown: Shelf price = 96 ÷ 0.75 = $128.",
+        "Undo the 60% markup: Wholesale cost = 128 ÷ 1.60 = $80.",
+        "Check: $80 × 1.60 = $128, and $128 × 0.75 = $96. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "128",
+          "feedback": "$128 is the shelf price before the markdown. Divide $128 by 1.60 to undo the 60% markup."
+        },
+        {
+          "answer": "71.11",
+          "feedback": "Do not combine +60% and −25% into +35%—undo the 25% markdown (÷ 0.75) and the 60% markup (÷ 1.60) separately."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,630 @@
+{
+  "version": 2,
+  "skill_id": "7.percent-error",
+  "title": "Percent Error",
+  "hook": "Before a school talent show, Ava estimates that 200 tickets will be sold, and 250 people actually show up. Later in science lab, she measures a rock's mass as 48 grams when its true mass is 50 grams. One guess is off by 50 tickets and the other by 2 grams—so which one was actually closer? Percent error lets us compare how accurate an estimate or measurement really is.",
+  "goal": "I can find the percent error between an estimated or measured value and the actual value.",
+  "vocabulary": [
+    {
+      "term": "actual value",
+      "meaning": "the true, exact, or accepted value or measurement",
+      "example": "If 250 tickets really sell, the actual value is 250."
+    },
+    {
+      "term": "amount of error",
+      "meaning": "the positive difference between an estimated or measured value and the actual value: |Estimate − Actual|",
+      "example": "Estimating 200 when the actual count is 250 gives an error of |200 − 250| = 50."
+    },
+    {
+      "term": "percent error",
+      "meaning": "the amount of error written as a percent of the actual value: (|Estimate − Actual| ÷ Actual) × 100",
+      "example": "An error of 50 on an actual count of 250 is (50 ÷ 250) × 100 = 20% error."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A school band had 40 members last year and 50 members this year. What was the percent increase in membership? (Enter a number without the % sign.)",
+      "kind": "numeric",
+      "answer": "25",
+      "hints": [
+        "Find the increase (50 − 40) and divide by last year's ORIGINAL count (40).",
+        "Turn 10 ÷ 40 into a decimal, then multiply by 100."
+      ],
+      "solution": [
+        "Increase = 50 − 40 = 10 members.",
+        "10 ÷ 40 = 0.25 = 25%."
+      ],
+      "wrong": [
+        {
+          "answer": "20",
+          "feedback": "Always divide by the ORIGINAL value (40), not the new value (50)."
+        },
+        {
+          "answer": "10",
+          "feedback": "10 is the number of new members. Divide 10 by 40 and multiply by 100 to get the percent."
+        }
+      ]
+    },
+    {
+      "question": "A $60 jacket is on sale for 25% off. What is the sale price, in dollars?",
+      "kind": "numeric",
+      "answer": "45",
+      "hints": [
+        "Find 25% of $60 (or multiply $60 × 0.75).",
+        "25% of $60 is $15. Subtract $15 from $60."
+      ],
+      "solution": [
+        "Discount = 0.25 × 60 = $15.",
+        "Sale price = 60 − 15 = $45 (or 60 × 0.75 = 45)."
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "$15 is the amount saved. Subtract $15 from $60 to get the sale price."
+        },
+        {
+          "answer": "35",
+          "feedback": "25% off means 25% of $60 ($15), not subtracting $25."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Finding the amount of error",
+      "read": [
+        "Every measurement or guess has two numbers: the **estimated (or measured) value** and the **actual value**.",
+        "The **amount of error** is how far apart those two numbers are: **`|Estimate − Actual|`** (in words: subtract the smaller number from the larger number).",
+        "Because we use **absolute value**, the amount of error is **always zero or positive**, whether your guess was too high or too low."
+      ],
+      "model": {
+        "caption": "Amount of error is always positive (too low, too high, or exact)",
+        "rows": [
+          ["Guess / Measured", "Actual", "Difference |Estimate − Actual|", "Amount of error"],
+          ["135 marbles (too low)", "150 marbles", "|135 − 150| = |−15|", "15 marbles"],
+          ["162 marbles (too high)", "150 marbles", "|162 − 150| = |12|", "12 marbles"],
+          ["150 marbles (spot on)", "150 marbles", "|150 − 150| = 0", "0 marbles"]
+        ]
+      },
+      "example": {
+        "problem": "Liam guesses a jar holds 135 marbles. When the class counts them, there are 150 marbles. What is the amount of error?",
+        "steps": [
+          {
+            "say": "Identify the estimate (135) and the actual value (150).",
+            "why": "Labeling which number is the actual value helps in the next step too."
+          },
+          {
+            "say": "Subtract and take the absolute value: |135 − 150| = |−15| = 15.",
+            "why": "Error measures distance from the true count, so it is positive."
+          }
+        ],
+        "answer": "15 marbles"
+      },
+      "try_it": [
+        {
+          "question": "Nora measures a hallway as 28.4 meters, and the building plan shows the actual length is 25 meters. What is the amount of error, in meters?",
+          "kind": "numeric",
+          "answer": "3.4",
+          "hints": [
+            "Find the positive difference |28.4 − 25|.",
+            "Subtract 25 from 28.4."
+          ],
+          "solution": [
+            "|28.4 − 25| = 3.4 meters."
+          ],
+          "wrong": [
+            {
+              "answer": "53.4",
+              "feedback": "Error is the difference between the measurement and the actual value—subtract instead of adding."
+            }
+          ]
+        },
+        {
+          "question": "A weather app predicts 14 millimeters of rain, and 18.5 millimeters actually fall. What is the amount of error, in millimeters?",
+          "kind": "numeric",
+          "answer": "4.5",
+          "hints": [
+            "Take the positive difference |14 − 18.5|.",
+            "Subtract 18.5 − 14."
+          ],
+          "solution": [
+            "|14 − 18.5| = 4.5 millimeters."
+          ],
+          "wrong": [
+            {
+              "answer": "-4.5",
+              "feedback": "Because of absolute value, the amount of error is always positive (never negative)."
+            }
+          ]
+        }
+      ],
+      "mentor": "First find how far off the guess is—and remember, absolute value keeps the error positive whether you guessed high or low."
+    },
+    {
+      "heading": "Computing percent error",
+      "read": [
+        "Being off by `2` grams on a `4`-gram coin is huge (`50%` off!), while being off by `2` grams on a `2,000`-gram watermelon is tiny (`0.1%` off). To compare accuracy fairly, we divide the error by the **actual value**.",
+        "Here is the formula: **`Percent error = (|Estimate − Actual| ÷ Actual) × 100`**.",
+        "Watch the denominator: **ALWAYS divide by the ACTUAL value**, never by the estimate!"
+      ],
+      "model": {
+        "caption": "Same 2-gram error, very different percent errors",
+        "rows": [
+          ["Object", "Measured", "Actual", "Error", "Error ÷ Actual", "Percent error"],
+          ["Coin", "6 g", "4 g", "2 g", "2 ÷ 4 = 0.50", "50%"],
+          ["Watermelon", "2,002 g", "2,000 g", "2 g", "2 ÷ 2,000 = 0.001", "0.1%"]
+        ]
+      },
+      "example": {
+        "problem": "Ava estimates 200 tickets will sell for the talent show, and 250 tickets actually sell. What is her percent error?",
+        "steps": [
+          {
+            "say": "Find the amount of error: |200 − 250| = 50 tickets.",
+            "why": "The estimate was 50 tickets away from the actual count."
+          },
+          {
+            "say": "Divide the error by the ACTUAL count (250): 50 ÷ 250 = 1/5 = 0.20.",
+            "why": "Percent error always compares the error against the actual value, not the estimate."
+          },
+          {
+            "say": "Multiply by 100 to turn the decimal into a percent: 0.20 × 100 = 20%.",
+            "why": "Moving the decimal two places right gives the percent."
+          }
+        ],
+        "answer": "20%"
+      },
+      "try_it": [
+        {
+          "question": "In chemistry lab, Mateo measures a liquid's volume as 76 milliliters, while the true volume is 80 milliliters. What is his percent error? (Enter a number without the % sign.)",
+          "kind": "numeric",
+          "answer": "5",
+          "hints": [
+            "Find the error |76 − 80|, then divide by the ACTUAL volume (80).",
+            "Convert 4 ÷ 80 to a decimal and multiply by 100."
+          ],
+          "solution": [
+            "Error = |76 − 80| = 4 mL.",
+            "4 ÷ 80 = 0.05.",
+            "0.05 × 100 = 5%."
+          ],
+          "wrong": [
+            {
+              "answer": "4",
+              "feedback": "4 mL is the amount of error. Divide 4 by the actual volume (80) and multiply by 100."
+            },
+            {
+              "answer": "5.26",
+              "feedback": "Divide by the ACTUAL volume (80), not the measured volume (76)."
+            }
+          ]
+        },
+        {
+          "question": "A baker predicts 138 muffins will sell on Saturday, and 120 muffins actually sell. What is the percent error? (Enter a number without the % sign.)",
+          "kind": "numeric",
+          "answer": "15",
+          "hints": [
+            "Subtract to find the error: |138 − 120|.",
+            "Divide that error by the ACTUAL sales (120), then multiply by 100."
+          ],
+          "solution": [
+            "Error = |138 − 120| = 18 muffins.",
+            "18 ÷ 120 = 0.15.",
+            "0.15 × 100 = 15%."
+          ],
+          "wrong": [
+            {
+              "answer": "18",
+              "feedback": "18 is the error in muffins. Divide 18 by 120 and multiply by 100 to get the percent."
+            },
+            {
+              "answer": "13",
+              "feedback": "Check your denominator—divide by the actual count (120), not the prediction (138)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Lock in that denominator: always divide the error by the ACTUAL value. When in doubt, ask \"Which number is the true value?\""
+    },
+    {
+      "heading": "Rounding percent error and working with error limits",
+      "read": [
+        "Sometimes `Error ÷ Actual` gives a repeating or long decimal, such as `1 ÷ 15 = 0.0666… = 6.666…%`. Always read the rounding directions carefully—for example, rounding to the nearest tenth gives `6.7%`.",
+        "Make sure you **multiply by 100 BEFORE rounding** to the nearest tenth of a percent! Rounding `0.0666…` to `0.1` first would turn `6.7%` into `10%`, which is way off.",
+        "You can also work **backward** from a percent error limit: if a factory allows at most `4%` error on a `450`-gram bag, multiply `0.04 × 450 = 18` grams to find the allowed range (`450 − 18 = 432` g to `450 + 18 = 468` g)."
+      ],
+      "model": {
+        "caption": "Rounding to the nearest tenth of a percent, and finding an acceptable range",
+        "rows": [
+          ["Problem", "Calculation", "Result"],
+          ["Measured 14 lb, Actual 15 lb", "1 ÷ 15 = 0.0666… → 6.666…%", "6.7% (nearest tenth)"],
+          ["Target 450 g, max 4% error", "0.04 × 450 = 18 g allowed error", "432 g to 468 g acceptable"]
+        ]
+      },
+      "example": {
+        "problem": "A shipping scale measures a package as 14 pounds, while its true weight is 15 pounds. What is the percent error, rounded to the nearest tenth of a percent?",
+        "steps": [
+          {
+            "say": "Find the amount of error: |14 − 15| = 1 pound.",
+            "why": "Subtract and keep the difference positive."
+          },
+          {
+            "say": "Divide by the actual weight (15): 1 ÷ 15 = 0.0666…",
+            "why": "Keep extra digits until after converting to a percent."
+          },
+          {
+            "say": "Multiply by 100: 0.0666… × 100 = 6.666…%",
+            "why": "Convert to percent before rounding."
+          },
+          {
+            "say": "Round to the nearest tenth: 6.7%.",
+            "why": "The hundredths digit is 6 (5 or greater), so round the tenths digit up from 6 to 7."
+          }
+        ],
+        "answer": "6.7%"
+      },
+      "try_it": [
+        {
+          "question": "Sam estimates a bike trail is 11 miles long, and the actual length is 9 miles. What is Sam's percent error? Round to the nearest tenth (enter a number without the % sign).",
+          "kind": "numeric",
+          "answer": "22.2",
+          "hints": [
+            "Error is |11 − 9| = 2. Divide 2 by the actual length (9).",
+            "2 ÷ 9 = 0.2222… Multiply by 100 to get 22.222…%, then round to the nearest tenth."
+          ],
+          "solution": [
+            "Error = |11 − 9| = 2 miles.",
+            "2 ÷ 9 = 0.2222… = 22.222…%",
+            "Rounded to the nearest tenth: 22.2%."
+          ],
+          "wrong": [
+            {
+              "answer": "18.2",
+              "feedback": "Divide by the actual length (9), not Sam's estimate (11)."
+            },
+            {
+              "answer": "22",
+              "feedback": "The directions ask to round to the nearest tenth (one decimal place), not the nearest whole number."
+            },
+            {
+              "answer": "2",
+              "feedback": "2 miles is the amount of error. Divide 2 by 9 and multiply by 100."
+            }
+          ]
+        },
+        {
+          "question": "A cereal factory requires bag weights to have at most 4% error compared to the target weight of 450 grams. What is the lightest acceptable bag weight, in grams?",
+          "kind": "numeric",
+          "answer": "432",
+          "hints": [
+            "Find 4% of the target weight 450 grams: 0.04 × 450.",
+            "Subtract that allowed error from 450 to get the lightest acceptable bag."
+          ],
+          "solution": [
+            "Maximum allowed error = 0.04 × 450 = 18 grams.",
+            "Lightest acceptable weight = 450 − 18 = 432 grams."
+          ],
+          "wrong": [
+            {
+              "answer": "468",
+              "feedback": "468 grams is the HEAVIEST acceptable weight. The question asks for the lightest."
+            },
+            {
+              "answer": "446",
+              "feedback": "4% of 450 is 0.04 × 450 = 18 grams, not 4 grams."
+            },
+            {
+              "answer": "18",
+              "feedback": "18 grams is the maximum error allowed—subtract it from 450 to find the bag weight."
+            }
+          ]
+        }
+      ],
+      "mentor": "Remember the order when rounding: divide, multiply by 100 to get the percent, and THEN round to the place asked for!"
+    }
+  ],
+  "mistake": {
+    "problem": "Devon estimated 80 people would attend a robotics demo, and 100 people actually came. He calculated the percent error:",
+    "work": [
+      "Error = 100 − 80 = 20",
+      "20 ÷ 80 = 0.25",
+      "Percent error = 25%"
+    ],
+    "what_went_wrong": "Devon divided the error (20) by his ESTIMATE (80) instead of the ACTUAL attendance (100).",
+    "fix": "Divide by the actual value: 20 ÷ 100 = 0.20 = 20% percent error."
+  },
+  "summary": [
+    "Amount of error is the positive difference |Estimate − Actual|, whether the estimate is above or below the actual value.",
+    "Percent error compares the error to the ACTUAL value: (|Estimate − Actual| ÷ Actual) × 100.",
+    "When rounding a percent error, convert to a percent (× 100) before rounding to the requested decimal place."
+  ],
+  "faith": "Honest, careful measurement matters in everyday life—Proverbs 11:1 reminds us that God delights in accurate weights and fair measures.",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "An estimate is 36 and the actual value is 45. What is the percent error? (Enter a number without the % sign.)",
+      "kind": "numeric",
+      "answer": "20",
+      "hints": [
+        "Find |36 − 45| and divide by the actual value (45).",
+        "Compute 9 ÷ 45, then multiply by 100."
+      ],
+      "solution": [
+        "Error = |36 − 45| = 9.",
+        "9 ÷ 45 = 0.20 = 20%."
+      ],
+      "wrong": [
+        {
+          "answer": "25",
+          "feedback": "Divide by the ACTUAL value (45), not the estimate (36)."
+        },
+        {
+          "answer": "9",
+          "feedback": "9 is the amount of error. Divide 9 by 45 and multiply by 100."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A measured length is 54 centimeters and the actual length is 48 centimeters. What is the percent error? (Enter a number without the % sign.)",
+      "kind": "numeric",
+      "answer": "12.5",
+      "hints": [
+        "Error = |54 − 48| = 6. Divide by the actual length (48).",
+        "6 ÷ 48 = 1/8 = 0.125. Multiply by 100."
+      ],
+      "solution": [
+        "Error = |54 − 48| = 6 cm.",
+        "6 ÷ 48 = 1/8 = 0.125 = 12.5%."
+      ],
+      "wrong": [
+        {
+          "answer": "11.1",
+          "feedback": "Divide by the actual length (48), not the measured length (54)."
+        },
+        {
+          "answer": "6",
+          "feedback": "6 cm is the amount of error—divide by 48 and multiply by 100."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "The predicted attendance at a concert is 190 people, and 200 people actually attend. What is the percent error? (Enter a number without the % sign.)",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Find |190 − 200| and divide by 200.",
+        "10 ÷ 200 = 0.05. Multiply by 100."
+      ],
+      "solution": [
+        "Error = |190 − 200| = 10.",
+        "10 ÷ 200 = 0.05 = 5%."
+      ],
+      "wrong": [
+        {
+          "answer": "10",
+          "feedback": "10 is the raw error in people; divide 10 by 200 and multiply by 100."
+        },
+        {
+          "answer": "5.3",
+          "feedback": "Divide by the actual count (200), not the predicted count (190)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A lab measurement is 20 grams and the true mass is 24 grams. What is the percent error? Round to the nearest tenth (enter a number without the % sign).",
+      "kind": "numeric",
+      "answer": "16.7",
+      "hints": [
+        "Error = |20 − 24| = 4. Divide 4 by the true mass (24).",
+        "4 ÷ 24 = 1/6 = 0.1666… Multiply by 100 to get 16.666…%, then round to the nearest tenth."
+      ],
+      "solution": [
+        "Error = |20 − 24| = 4 g.",
+        "4 ÷ 24 = 0.1666… = 16.666…%",
+        "Rounded to the nearest tenth: 16.7%."
+      ],
+      "wrong": [
+        {
+          "answer": "20",
+          "feedback": "Divide by the true mass (24), not the measured value (20)."
+        },
+        {
+          "answer": "16.6",
+          "feedback": "Check the hundredths digit in 16.666…%: since it is 6 (5 or greater), round up to the next tenth."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A veterinarian estimates a Golden Retriever puppy weighs 18 pounds, and the scale shows 16 pounds. What is the percent error of the vet's estimate? (Enter a number without the % sign.)",
+      "kind": "numeric",
+      "answer": "12.5",
+      "hints": [
+        "Find the error |18 − 16| and divide by the actual scale weight (16).",
+        "2 ÷ 16 = 1/8 = 0.125. Multiply by 100."
+      ],
+      "solution": [
+        "Error = |18 − 16| = 2 pounds.",
+        "2 ÷ 16 = 0.125 = 12.5%."
+      ],
+      "wrong": [
+        {
+          "answer": "11.1",
+          "feedback": "Divide by the actual scale weight (16), not the estimate (18)."
+        },
+        {
+          "answer": "2",
+          "feedback": "2 pounds is the error; divide by 16 and multiply by 100."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school club estimates it will sell 160 T-shirts at $15 each. It actually sells 200 T-shirts at $15 each. What is the percent error in the total money raised? (Enter a number without the % sign.)",
+      "kind": "numeric",
+      "answer": "20",
+      "hints": [
+        "First find the estimated money (160 × $15) and the actual money (200 × $15).",
+        "Find the dollar error and divide by the ACTUAL money raised."
+      ],
+      "solution": [
+        "Estimated money: 160 × 15 = $2,400.",
+        "Actual money: 200 × 15 = $3,000.",
+        "Error = |2,400 − 3,000| = $600.",
+        "Percent error = (600 ÷ 3,000) × 100 = 0.20 × 100 = 20%."
+      ],
+      "wrong": [
+        {
+          "answer": "25",
+          "feedback": "Divide the $600 difference by the ACTUAL total ($3,000), not the estimated total ($2,400)."
+        },
+        {
+          "answer": "600",
+          "feedback": "$600 is the dollar error. Divide 600 by 3,000 and multiply by 100."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school orders 500 mugs, and the shipping count has an error margin of at most 6% (meaning the actual count could be up to 6% more or 6% less than 500). What is the greatest number of mugs that could arrive?",
+      "kind": "numeric",
+      "answer": "530",
+      "hints": [
+        "Find 6% of 500 mugs (0.06 × 500).",
+        "Add that error margin to 500."
+      ],
+      "solution": [
+        "6% of 500 = 0.06 × 500 = 30 mugs.",
+        "Greatest possible count = 500 + 30 = 530 mugs."
+      ],
+      "wrong": [
+        {
+          "answer": "470",
+          "feedback": "470 is the SMALLEST possible count (6% less); the question asks for the greatest number."
+        },
+        {
+          "answer": "506",
+          "feedback": "6% of 500 is 0.06 × 500 = 30, not 6."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Two students are each off by 5 units: Maya guesses 20 when the actual number is 25, and Noah guesses 45 when the actual number is 50. Whose percent error is smaller, and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Noah's, because dividing the same error of 5 by a larger actual value (50 vs. 25) gives a smaller percent.",
+        "Maya's, because her numbers are smaller overall.",
+        "They have the same percent error because both guesses are off by 5.",
+        "Maya's, because 20 ÷ 25 is smaller than 45 ÷ 50."
+      ],
+      "answer": "Noah's, because dividing the same error of 5 by a larger actual value (50 vs. 25) gives a smaller percent.",
+      "hints": [
+        "Compute Maya's percent error (5 ÷ 25) and Noah's percent error (5 ÷ 50).",
+        "Compare the two percents."
+      ],
+      "solution": [
+        "Maya's percent error = (5 ÷ 25) × 100 = 20%.",
+        "Noah's percent error = (5 ÷ 50) × 100 = 10%, which is smaller because 5 out of 50 is a smaller fraction than 5 out of 25."
+      ],
+      "wrong": [
+        {
+          "answer": "Maya's, because her numbers are smaller overall.",
+          "feedback": "A smaller actual denominator makes the error a LARGER share of the whole (5/25 = 20% vs. 5/50 = 10%)."
+        },
+        {
+          "answer": "They have the same percent error because both guesses are off by 5.",
+          "feedback": "Their raw errors are equal (5), but percent error compares 5 to each actual value (25 vs. 50)."
+        },
+        {
+          "answer": "Maya's, because 20 ÷ 25 is smaller than 45 ÷ 50.",
+          "feedback": "Percent error divides the ERROR (5) by the actual value, not the guess by the actual value."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does the percent error formula use absolute value |Estimate − Actual| in the numerator?",
+      "kind": "multiple_choice",
+      "choices": [
+        "So percent error is always zero or positive, whether the estimate was too high or too low.",
+        "To make every percent error a whole number.",
+        "Because the estimate is always bigger than the actual value.",
+        "To double the size of the error."
+      ],
+      "answer": "So percent error is always zero or positive, whether the estimate was too high or too low.",
+      "hints": [
+        "Think about what Estimate − Actual gives when the estimate is smaller than the actual value.",
+        "Absolute value turns negative differences positive."
+      ],
+      "solution": [
+        "Whether an estimate is above or below the actual value, |Estimate − Actual| gives a positive distance so percent error measures accuracy without a minus sign."
+      ],
+      "wrong": [
+        {
+          "answer": "To make every percent error a whole number.",
+          "feedback": "Absolute value removes negative signs, not decimals."
+        },
+        {
+          "answer": "Because the estimate is always bigger than the actual value.",
+          "feedback": "Estimates can be either above or below the actual value."
+        },
+        {
+          "answer": "To double the size of the error.",
+          "feedback": "Absolute value does not double a number; it returns its distance from zero."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A pair of soccer cleats regularly costs $85 and goes on sale for 20% off. With 6% sales tax added to the sale price, what is the final cost at the register, in dollars?",
+      "kind": "numeric",
+      "answer": "72.08",
+      "hints": [
+        "First find the sale price after 20% off: 85 × 0.80.",
+        "Then add 6% tax onto that sale price by multiplying by 1.06."
+      ],
+      "solution": [
+        "Sale price = 85 × 0.80 = $68.",
+        "Final cost with 6% tax = 68 × 1.06 = $72.08."
+      ],
+      "wrong": [
+        {
+          "answer": "68",
+          "feedback": "$68 is the sale price before sales tax. Multiply $68 by 1.06 to include the 6% tax."
+        },
+        {
+          "answer": "73.1",
+          "feedback": "Do not combine 20% off and 6% tax into 14% off—apply the discount first to get $68, then tax $68 at 6%."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A science student measured a metal block's density as 7.2 g/cm^3 and found her percent error was 10%. Her measurement was LOWER than the true density. What is the true density of the metal block, in g/cm^3?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "If her measurement is 10% below the true density A, then 7.2 is 90% (0.90) of A.",
+        "Solve 0.90 × A = 7.2 by dividing 7.2 by 0.90."
+      ],
+      "solution": [
+        "Since the measurement is 10% lower than the true density A, 7.2 = 0.90 × A.",
+        "Divide both sides by 0.90: A = 7.2 ÷ 0.90 = 8 g/cm^3.",
+        "Check: |7.2 − 8| ÷ 8 = 0.8 ÷ 8 = 0.10 = 10%. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "7.92",
+          "feedback": "Multiplying 7.2 × 1.10 adds 10% of the MEASUREMENT instead of 10% of the TRUE density. Since 7.2 is 90% of the true density, divide 7.2 by 0.90."
+        },
+        {
+          "answer": "6.48",
+          "feedback": "Her measurement (7.2) was LOWER than the true density, so the true density must be larger than 7.2."
+        }
+      ]
+    }
+  ]
+}
