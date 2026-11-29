@@ -1,0 +1,685 @@
+{
+  "version": 2,
+  "skill_id": "7.composite-area",
+  "title": "Area of composite figures",
+  "hook": "A neighborhood recreation center wants to resurface an L-shaped gym lobby and install curved trim around an arched stage made of a rectangle with a half circle on top. No single formula covers weird shapes like those! How can we break complex shapes into rectangles, triangles, trapezoids, and parts of circles—and find both their area and outside perimeter without missing or double-counting an edge?",
+  "goal": "I can find the area and perimeter of composite figures made of rectangles, triangles, trapezoids, half circles, and quarter circles.",
+  "vocabulary": [
+    {
+      "term": "composite figure",
+      "meaning": "a shape made by joining two or more basic shapes (like rectangles, triangles, trapezoids, or parts of circles), or by cutting one shape out of another",
+      "example": "A house-shaped banner made from a rectangle topped with a triangle."
+    },
+    {
+      "term": "semicircle",
+      "meaning": "exactly half of a full circle, with area (1/2) × π × r^2 and curved arc length (1/2) × π × d",
+      "example": "A semicircle with diameter 10 cm (r = 5 cm) has area 0.5 × 3.14 × 25 = 39.25 cm^2."
+    },
+    {
+      "term": "quarter circle",
+      "meaning": "exactly one-fourth of a full circle, with area (1/4) × π × r^2 and curved arc length (1/4) × 2 × π × r",
+      "example": "A quarter circle with radius 8 m has area 0.25 × 3.14 × 64 = 50.24 m^2."
+    },
+    {
+      "term": "interior seam",
+      "meaning": "a shared edge inside a composite figure where two shapes meet; it counts inside the shapes for area checks, never in the outside perimeter",
+      "example": "When a semicircle sits on top of a rectangle, the flat line between them is an interior seam."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A trapezoid has parallel bases of 9 cm and 15 cm, and a height of 6 cm. What is its area, in square centimeters?",
+      "kind": "numeric",
+      "answer": "72",
+      "hints": [
+        "Use the trapezoid area formula: ((base 1 + base 2) × height) ÷ 2.",
+        "Add 9 + 15 first, multiply by 6, and divide by 2."
+      ],
+      "solution": [
+        "Area = ((9 + 15) × 6) ÷ 2 = (24 × 6) ÷ 2 = 144 ÷ 2 = 72 square centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "144",
+          "feedback": "Don't forget to divide by 2 in the trapezoid area formula!"
+        },
+        {
+          "answer": "90",
+          "feedback": "Add BOTH parallel bases (9 + 15) before multiplying by the height and dividing by 2."
+        }
+      ]
+    },
+    {
+      "question": "A circular patio table has a diameter of 10 inches. What is its area, in square inches? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "78.5",
+      "hints": [
+        "10 inches is the diameter. Divide by 2 first to get the radius.",
+        "Use A = 3.14 × r^2 with r = 5."
+      ],
+      "solution": [
+        "Radius: r = 10 ÷ 2 = 5 inches.",
+        "Area: A = 3.14 × 5^2 = 3.14 × 25 = 78.5 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "314",
+          "feedback": "314 uses the diameter (10) instead of the radius (5). Divide the diameter by 2 before squaring."
+        },
+        {
+          "answer": "31.4",
+          "feedback": "31.4 is the circumference (3.14 × 10). Area uses π × r^2."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Splitting or subtracting rectangles, triangles, and trapezoids",
+      "read": [
+        "To find the area of a composite polygon, you have two reliable strategies: **split and add**, or **box and subtract**.",
+        "With **split and add**, slice the figure with an imaginary line into non-overlapping rectangles, triangles, parallelograms, or trapezoids, find each piece's area, and add them up. With **box and subtract**, find the area of a full outer rectangle and subtract any missing corner or cutout.",
+        "Always double-check **which measurement belongs to which piece**—for instance, if a triangle sits on top of a `12 cm` rectangle, the triangle shares that `12 cm` base!"
+      ],
+      "model": {
+        "caption": "Basic area formulas to keep handy",
+        "rows": [
+          ["Shape", "Area formula", "Watch out for…"],
+          ["Rectangle", "length × width", "Using full side lengths"],
+          ["Triangle", "(base × height) ÷ 2", "Dividing by 2 at the end"],
+          ["Parallelogram", "base × height", "Using the straight height, not a slanted side"],
+          ["Trapezoid", "((base 1 + base 2) × height) ÷ 2", "Adding both parallel bases first, then dividing by 2"]
+        ]
+      },
+      "example": {
+        "problem": "A house-shaped club banner is made of a rectangle 12 cm wide and 8 cm tall, topped by a triangle whose base sits along the entire 12 cm top edge of the rectangle and whose height is 5 cm. What is the total area of the banner?",
+        "steps": [
+          {
+            "say": "Find the rectangle's area: 12 × 8 = 96 cm^2.",
+            "why": "Splitting the banner along the top seam gives one clean rectangle and one triangle."
+          },
+          {
+            "say": "Find the triangle's area: (12 × 5) ÷ 2 = 60 ÷ 2 = 30 cm^2.",
+            "why": "The triangle shares the 12 cm width as its base, and we divide by 2 for a triangle."
+          },
+          {
+            "say": "Add the two areas together: 96 + 30 = 126 cm^2.",
+            "why": "The pieces do not overlap, so their areas add to the total area."
+          }
+        ],
+        "answer": "The total area of the banner is 126 cm^2."
+      },
+      "try_it": [
+        {
+          "question": "An L-shaped patio starts as a 10 m by 8 m rectangle with a 4 m by 3 m rectangular corner cut out. What is the area of the L-shaped patio, in square meters?",
+          "kind": "numeric",
+          "answer": "68",
+          "hints": [
+            "Try the box-and-subtract strategy: find the area of the full 10 m by 8 m rectangle.",
+            "Subtract the area of the 4 m by 3 m cutout."
+          ],
+          "solution": [
+            "Full rectangle: 10 × 8 = 80 m^2.",
+            "Cutout rectangle: 4 × 3 = 12 m^2.",
+            "Patio area: 80 − 12 = 68 m^2."
+          ],
+          "wrong": [
+            {
+              "answer": "92",
+              "feedback": "The 4 m by 3 m corner is CUT OUT, so subtract 12 instead of adding it."
+            },
+            {
+              "answer": "73",
+              "feedback": "Subtract the AREA of the cutout (4 × 3 = 12), not 4 + 3 = 7."
+            }
+          ]
+        },
+        {
+          "question": "A stage platform is shaped like a rectangle 14 feet wide and 6 feet deep, attached along its full 14-foot front edge to a trapezoid whose two parallel bases are 14 feet and 8 feet and whose height is 4 feet. What is the total area of the stage, in square feet?",
+          "kind": "numeric",
+          "answer": "128",
+          "hints": [
+            "Find the rectangle's area (14 × 6) and the trapezoid's area (((14 + 8) × 4) ÷ 2) separately.",
+            "Add both areas together."
+          ],
+          "solution": [
+            "Rectangle area: 14 × 6 = 84 sq ft.",
+            "Trapezoid area: ((14 + 8) × 4) ÷ 2 = (22 × 4) ÷ 2 = 44 sq ft.",
+            "Total area: 84 + 44 = 128 square feet."
+          ],
+          "wrong": [
+            {
+              "answer": "172",
+              "feedback": "Check the trapezoid piece: divide ((14 + 8) × 4) by 2 to get 44, not 88."
+            },
+            {
+              "answer": "84",
+              "feedback": "84 sq ft is only the rectangular back section—remember to add the trapezoid front section."
+            }
+          ]
+        }
+      ],
+      "mentor": "Pick whichever strategy fits cleaner: if a shape looks built out of blocks, split and add; if it looks like a rectangle with a bite taken out, box and subtract!"
+    },
+    {
+      "heading": "Composite figures with half circles and quarter circles",
+      "read": [
+        "Many designs—like basketball keys, arched windows, and rounded patios—combine straight shapes with **half circles (semicircles)** or **quarter circles**.",
+        "Since a semicircle is half a circle, its area is **`(1/2) × π × r^2`**. Since a quarter circle is one-fourth of a circle, its area is **`(1/4) × π × r^2`**.",
+        "Pay close attention to the given dimension! When a semicircle is attached along the edge of a rectangle, that shared edge is the **diameter (`d`)**, so cut it in half (`r = d ÷ 2`) before squaring! When a quarter circle has two straight edges of length `s`, `s` is already the **radius (`r`)**."
+      ],
+      "model": {
+        "caption": "Half circles and quarter circles (using π ≈ 3.14)",
+        "rows": [
+          ["Piece", "Area formula", "Curved arc length"],
+          ["Full circle", "π × r^2", "π × d  (or 2 × π × r)"],
+          ["Half circle (semicircle)", "(1/2) × π × r^2", "(1/2) × π × d  (or π × r)"],
+          ["Quarter circle", "(1/4) × π × r^2", "(1/4) × 2 × π × r  (or (1/2) × π × r)"]
+        ]
+      },
+      "example": {
+        "problem": "An arched doorway is made of a rectangle 6 feet wide and 8 feet tall, topped by a semicircle attached along the full 6-foot top edge. What is the total area of the doorway? Use 3.14 for π.",
+        "steps": [
+          {
+            "say": "Find the rectangle's area: 6 × 8 = 48 square feet.",
+            "why": "Split the doorway into the bottom rectangle and the top semicircle."
+          },
+          {
+            "say": "Find the semicircle's radius: the 6-foot top edge is the diameter, so r = 6 ÷ 2 = 3 feet.",
+            "why": "A semicircle spanning a 6-foot edge has diameter 6 ft, and area uses the radius."
+          },
+          {
+            "say": "Find the semicircle's area: (1/2) × 3.14 × 3^2 = 0.5 × 3.14 × 9 = 14.13 square feet.",
+            "why": "Multiply by 1/2 because it is half of a full circle."
+          },
+          {
+            "say": "Add both areas: 48 + 14.13 = 62.13 square feet.",
+            "why": "Combining the rectangle and semicircle gives the total area."
+          }
+        ],
+        "answer": "The total area of the doorway is about 62.13 square feet."
+      },
+      "try_it": [
+        {
+          "question": "A tile pattern is made of an 8 cm by 8 cm square with a quarter circle of radius 8 cm attached along one 8 cm side. What is the total area of the pattern, in square centimeters? Use 3.14 for π. Round to the nearest hundredth.",
+          "kind": "numeric",
+          "answer": "114.24",
+          "hints": [
+            "Find the square's area (8 × 8) and the quarter circle's area ((1/4) × 3.14 × 8^2).",
+            "Add both areas together."
+          ],
+          "solution": [
+            "Square area: 8 × 8 = 64 cm^2.",
+            "Quarter circle area: 0.25 × 3.14 × 8^2 = 0.25 × 3.14 × 64 = 50.24 cm^2.",
+            "Total area: 64 + 50.24 = 114.24 cm^2."
+          ],
+          "wrong": [
+            {
+              "answer": "264.96",
+              "feedback": "You added a FULL circle instead of a quarter circle! Multiply π × r^2 by 1/4 (0.25)."
+            },
+            {
+              "answer": "164.48",
+              "feedback": "164.48 adds a HALF circle (0.5 × π × r^2). A quarter circle is 1/4 of a full circle."
+            }
+          ]
+        },
+        {
+          "question": "A rectangular wooden board measures 16 m long by 10 m wide, and a semicircle with diameter 10 m is cut out from one 10 m end. What is the area of the remaining board, in square meters? Use 3.14 for π. Round to the nearest hundredth.",
+          "kind": "numeric",
+          "answer": "120.75",
+          "hints": [
+            "Find the full rectangle area (16 × 10) and the radius of the 10 m semicircle (r = 5 m).",
+            "Subtract the semicircle's area ((1/2) × 3.14 × 5^2) from the rectangle."
+          ],
+          "solution": [
+            "Rectangle area: 16 × 10 = 160 m^2.",
+            "Semicircle radius: r = 10 ÷ 2 = 5 m.",
+            "Semicircle area: 0.5 × 3.14 × 5^2 = 0.5 × 3.14 × 25 = 39.25 m^2.",
+            "Remaining area: 160 − 39.25 = 120.75 m^2."
+          ],
+          "wrong": [
+            {
+              "answer": "199.25",
+              "feedback": "The semicircle is CUT OUT of the board, so subtract its area instead of adding it."
+            },
+            {
+              "answer": "81.5",
+              "feedback": "81.5 subtracts a FULL circle! Remember to multiply π × r^2 by 1/2 for a semicircle."
+            }
+          ]
+        }
+      ],
+      "mentor": "Before you compute any circle piece, ask two quick questions: 'What fraction of a circle is it (1/2 or 1/4)?' and 'Is the number given the radius or the diameter?'"
+    },
+    {
+      "heading": "Perimeter of composite figures",
+      "read": [
+        "**Perimeter** is the distance around the **outside boundary only**. That means you NEVER add **interior seams**—the dashed lines inside the figure where two shapes touch!",
+        "The safest way to avoid missing or double-counting an edge is to **walk all the way around the outside**, listing every outer segment and curved arc in order until you arrive back where you started.",
+        "For curved boundaries, remember: a **semicircle arc** has length **`(1/2) × π × d`** (only the curved half, without its flat diameter!), and a **quarter-circle arc** has length **`(1/4) × 2 × π × r`**."
+      ],
+      "model": {
+        "caption": "Area vs. Perimeter on an arched doorway (6 ft wide, 8 ft tall rectangle + semicircle on top)",
+        "rows": [
+          ["What you measure", "Include the 6 ft seam inside?", "Calculation"],
+          ["Area (inside)", "Both shapes share it as a boundary", "48 + 14.13 = 62.13 sq ft"],
+          ["Perimeter (outside border)", "NO! It is inside the doorway", "Bottom (6) + left (8) + right (8) + curved top (0.5 × 3.14 × 6 = 9.42) = 31.42 ft"]
+        ]
+      },
+      "example": {
+        "problem": "A school running track encloses a composite figure made of a rectangle 100 m long and 40 m wide, with a semicircle attached at each of the two 40 m ends. What is the perimeter around the outside of the figure? Use 3.14 for π.",
+        "steps": [
+          {
+            "say": "Walk around the outside: there are two straight 100 m sidelines and two curved semicircle ends.",
+            "why": "The two 40 m widths of the rectangle are interior seams inside the track, so we skip them."
+          },
+          {
+            "say": "Add the two straight sides: 100 + 100 = 200 m.",
+            "why": "Both top and bottom straightaways are part of the outer edge."
+          },
+          {
+            "say": "Notice the two matching semicircles (each with diameter 40 m) combine into one full circle: 3.14 × 40 = 125.6 m.",
+            "why": "Two halves of the same circle have the exact same outer length as one full circumference."
+          },
+          {
+            "say": "Add the straight sides and curved ends: 200 + 125.6 = 325.6 m.",
+            "why": "That is the complete distance around the outside of the track."
+          }
+        ],
+        "answer": "The perimeter of the track is about 325.6 meters."
+      },
+      "try_it": [
+        {
+          "question": "A wooden shield is shaped like a rectangle 6 cm wide and 10 cm tall, with a triangle attached along the entire 6 cm top edge. The two outer slanted sides of the triangle each measure 5 cm. What is the perimeter of the wooden shield, in centimeters?",
+          "kind": "numeric",
+          "answer": "36",
+          "hints": [
+            "Walk around the outside only: bottom (6), left (10), right (10), and the two slanted sides (5 + 5).",
+            "Do NOT include the 6 cm interior seam between the rectangle and triangle."
+          ],
+          "solution": [
+            "Outer edges: bottom (6) + left (10) + right (10) + left slant (5) + right slant (5).",
+            "Perimeter = 6 + 10 + 10 + 5 + 5 = 36 cm."
+          ],
+          "wrong": [
+            {
+              "answer": "42",
+              "feedback": "42 includes the 6 cm interior seam between the rectangle and triangle! Only count the outside edges."
+            },
+            {
+              "answer": "31",
+              "feedback": "Count BOTH slanted outer sides of the triangle (5 cm + 5 cm), not only one."
+            }
+          ]
+        },
+        {
+          "question": "A garden bed is made of a rectangle 12 inches long and 8 inches wide, with one semicircle attached along one 8-inch end. What is the perimeter of the garden bed, in inches? Use 3.14 for π. Round to the nearest hundredth.",
+          "kind": "numeric",
+          "answer": "44.56",
+          "hints": [
+            "List the three outer straight sides: 12 + 12 + 8 (the other 8-inch end is an interior seam!).",
+            "Add the curved semicircle arc: (1/2) × 3.14 × 8."
+          ],
+          "solution": [
+            "Three outer straight sides: 12 + 12 + 8 = 32 inches.",
+            "Curved semicircle arc (d = 8): 0.5 × 3.14 × 8 = 12.56 inches.",
+            "Total perimeter: 32 + 12.56 = 44.56 inches."
+          ],
+          "wrong": [
+            {
+              "answer": "52.56",
+              "feedback": "52.56 counts the interior 8-inch seam where the semicircle joins the rectangle! Skip interior seams."
+            },
+            {
+              "answer": "57.12",
+              "feedback": "57.12 adds a FULL circle's circumference (3.14 × 8) instead of a half circle's arc."
+            }
+          ]
+        }
+      ],
+      "mentor": "Imagine tracing the figure with a highlighter around the outside only. Anything your highlighter doesn't touch is an interior seam—leave it out of perimeter!"
+    }
+  ],
+  "mistake": {
+    "problem": "Jordan needed the perimeter of an arched window made of a 6 ft wide by 8 ft tall rectangle with a semicircle attached along the 6 ft top edge (using 3.14 for π).",
+    "work": [
+      "Rectangle perimeter = 6 + 8 + 6 + 8 = 28 ft",
+      "Semicircle arc = 0.5 × 3.14 × 6 = 9.42 ft",
+      "Total perimeter = 28 + 9.42 = 37.42 ft"
+    ],
+    "what_went_wrong": "Jordan added all four sides of the rectangle, which accidentally counted the 6 ft horizontal seam hidden INSIDE the window between the rectangle and semicircle!",
+    "fix": "Only trace the outside edges: bottom (6) + left (8) + right (8) + curved top (9.42) = 31.42 ft."
+  },
+  "summary": [
+    "Find composite areas by splitting a figure into rectangles, triangles, trapezoids, and circle parts (add), or starting with a full rectangle and subtracting cutouts.",
+    "Use (1/2) × π × r^2 for semicircle area and (1/4) × π × r^2 for quarter-circle area—always check whether a given edge is the diameter (cut in half for r) or already the radius.",
+    "Find perimeter by walking only along the outside boundary, adding straight outer sides plus curved arc lengths and skipping every interior seam."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "An L-shaped metal plate starts as a 15 cm by 9 cm rectangle with a 6 cm by 4 cm rectangular notch cut out of one corner. What is the area of the metal plate, in square centimeters?",
+      "kind": "numeric",
+      "answer": "111",
+      "hints": [
+        "Find the area of the full 15 cm by 9 cm rectangle.",
+        "Subtract the area of the 6 cm by 4 cm corner notch."
+      ],
+      "solution": [
+        "Full rectangle: 15 × 9 = 135 cm^2.",
+        "Cutout notch: 6 × 4 = 24 cm^2.",
+        "Plate area: 135 − 24 = 111 cm^2."
+      ],
+      "wrong": [
+        {
+          "answer": "159",
+          "feedback": "The 6 cm by 4 cm notch is cut out, so subtract 24 instead of adding it."
+        },
+        {
+          "answer": "125",
+          "feedback": "Subtract the AREA of the notch (6 × 4 = 24), not 6 + 4 = 10."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A kite-shaped sign is made of a parallelogram with a base of 12 inches and a height of 5 inches, joined along its 12-inch top base to a triangle with base 12 inches and height 6 inches. What is the total area of the sign, in square inches?",
+      "kind": "numeric",
+      "answer": "96",
+      "hints": [
+        "Parallelogram area = base × height; triangle area = (base × height) ÷ 2.",
+        "Compute both pieces separately and add them."
+      ],
+      "solution": [
+        "Parallelogram area: 12 × 5 = 60 sq in.",
+        "Triangle area: (12 × 6) ÷ 2 = 36 sq in.",
+        "Total area: 60 + 36 = 96 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "132",
+          "feedback": "Remember to divide the triangle's base × height by 2."
+        },
+        {
+          "answer": "66",
+          "feedback": "Only triangles divide by 2—a parallelogram's area is base × height (12 × 5 = 60)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A window is shaped like a rectangle 14 feet tall and 10 feet wide, topped by a semicircle attached along the 10-foot top edge. What is the total area of the window, in square feet? Use 3.14 for π. Round to the nearest hundredth.",
+      "kind": "numeric",
+      "answer": "179.25",
+      "hints": [
+        "10 feet is the diameter of the semicircle, so its radius is 5 feet.",
+        "Add the rectangle's area (14 × 10) and the semicircle's area ((1/2) × 3.14 × 5^2)."
+      ],
+      "solution": [
+        "Rectangle area: 14 × 10 = 140 sq ft.",
+        "Semicircle radius: r = 10 ÷ 2 = 5 ft → area = 0.5 × 3.14 × 5^2 = 39.25 sq ft.",
+        "Total area: 140 + 39.25 = 179.25 square feet."
+      ],
+      "wrong": [
+        {
+          "answer": "218.5",
+          "feedback": "218.5 adds a FULL circle instead of a half circle. Multiply π × r^2 by 0.5."
+        },
+        {
+          "answer": "297",
+          "feedback": "10 feet is the diameter of the semicircle, not the radius! Divide 10 by 2 before squaring."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A patio design joins a 10-foot by 10-foot square with a quarter circle of radius 10 feet: one straight 10-foot radius shares the square's entire right edge, and the other straight 10-foot radius continues the square's bottom edge to form a 20-foot straight bottom border. What is the perimeter around the outside of this patio, in feet? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "55.7",
+      "hints": [
+        "Walk around the outside edges: left side (10), top side of square (10), bottom border (20), and the curved quarter-circle arc.",
+        "The curved quarter-circle arc is (1/4) × 2 × 3.14 × 10."
+      ],
+      "solution": [
+        "Straight outer sides: left (10) + top (10) + bottom (20) = 40 feet.",
+        "Quarter-circle curved arc: 0.25 × 2 × 3.14 × 10 = 15.7 feet.",
+        "Total perimeter: 40 + 15.7 = 55.7 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "65.7",
+          "feedback": "65.7 counts the 10-foot interior seam shared between the square and the quarter circle! Skip interior seams."
+        },
+        {
+          "answer": "71.4",
+          "feedback": "71.4 uses a semicircle arc instead of a quarter-circle arc. A quarter circle is 1/4 of 2 × π × r."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A backyard deck is a 20 ft by 12 ft rectangle with a semicircular hot-tub platform attached along one 12-foot side. How many square feet is the entire deck, including the semicircular platform? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "296.5",
+      "hints": [
+        "Since the semicircle sits along a 12-foot side, its diameter is 12 ft and its radius is 6 ft.",
+        "Add 20 × 12 and 0.5 × 3.14 × 6^2, then round to the nearest tenth."
+      ],
+      "solution": [
+        "Rectangle area: 20 × 12 = 240 sq ft.",
+        "Semicircle radius: 12 ÷ 2 = 6 ft → area = 0.5 × 3.14 × 36 = 56.52 sq ft.",
+        "Total area: 240 + 56.52 = 296.52, which rounds to 296.5 square feet."
+      ],
+      "wrong": [
+        {
+          "answer": "353",
+          "feedback": "353 adds a full circle instead of a semicircle. Multiply 3.14 × 6^2 by 0.5."
+        },
+        {
+          "answer": "466.1",
+          "feedback": "12 feet is the diameter, not the radius—cut 12 in half to get r = 6 before squaring."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A community theater paints a stage floor made of an 18-foot by 10-foot rectangle joined along its 18-foot front edge to a trapezoid with parallel bases of 18 feet and 10 feet and a height of 6 feet. If special stage paint costs $3.50 per square foot, how much will it cost to paint the entire stage, in dollars?",
+      "kind": "numeric",
+      "answer": "924",
+      "hints": [
+        "First find the total area: rectangle (18 × 10) plus trapezoid (((18 + 10) × 6) ÷ 2).",
+        "Multiply the total square feet by $3.50."
+      ],
+      "solution": [
+        "Rectangle area: 18 × 10 = 180 sq ft.",
+        "Trapezoid area: ((18 + 10) × 6) ÷ 2 = (28 × 6) ÷ 2 = 84 sq ft.",
+        "Total area: 180 + 84 = 264 sq ft.",
+        "Total cost: 264 × 3.50 = 924 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "264",
+          "feedback": "264 is the total area in square feet. Multiply by $3.50 per square foot to find the cost."
+        },
+        {
+          "answer": "1218",
+          "feedback": "Check the trapezoid area: divide (28 × 6) by 2 to get 84 sq ft, not 168."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "An indoor track has a shape made of an 80-meter by 50-meter rectangle with a semicircle attached at each 50-meter end. If Maya jogs 3 full laps around the outer boundary of the track, how many meters does she jog in all? Use 3.14 for π. Round to the nearest whole number.",
+      "kind": "numeric",
+      "answer": "951",
+      "hints": [
+        "Find the perimeter of 1 lap: two 80 m straightaways plus two 50 m-diameter semicircles (= one 50 m-diameter circle).",
+        "Multiply the 1-lap perimeter by 3 laps."
+      ],
+      "solution": [
+        "Two straight sides: 80 + 80 = 160 m.",
+        "Two semicircle ends (d = 50 m) equal one circle: 3.14 × 50 = 157 m.",
+        "One lap = 160 + 157 = 317 m.",
+        "Three laps = 3 × 317 = 951 meters."
+      ],
+      "wrong": [
+        {
+          "answer": "317",
+          "feedback": "317 meters is only 1 lap! Multiply by 3 laps."
+        },
+        {
+          "answer": "1251",
+          "feedback": "Do not include the two 50 m interior seams inside the track—only count the outside boundary."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "When finding the perimeter of a rectangle with a semicircle attached along its top width, why do we leave out the top width of the rectangle?",
+      "kind": "multiple_choice",
+      "choices": [
+        "It is an interior seam inside the combined figure, and perimeter only counts the outside boundary.",
+        "Because curved edges have no width.",
+        "Because the semicircle cancels out the bottom edge of the rectangle too.",
+        "You only leave it out when finding area, not when finding perimeter."
+      ],
+      "answer": "It is an interior seam inside the combined figure, and perimeter only counts the outside boundary.",
+      "hints": [
+        "Think about walking around the outside edge of the joined shape.",
+        "If you glue the semicircle onto the top of the rectangle, is the line where they meet on the outside or the inside?"
+      ],
+      "solution": [
+        "Where the two shapes touch becomes an interior seam inside the composite figure. Perimeter measures only the outer border."
+      ],
+      "wrong": [
+        {
+          "answer": "Because curved edges have no width.",
+          "feedback": "A semicircle arc does have length ((1/2) × π × d), which replaces the straight top edge along the outside."
+        },
+        {
+          "answer": "Because the semicircle cancels out the bottom edge of the rectangle too.",
+          "feedback": "The bottom edge is still on the outside of the figure, so it definitely counts in the perimeter!"
+        },
+        {
+          "answer": "You only leave it out when finding area, not when finding perimeter.",
+          "feedback": "It's the other way around: perimeter leaves out interior seams because perimeter only traces the outer edge."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A square metal sign has sides of 10 cm, and a semicircle with diameter 10 cm is cut out from one side. Which expression gives the area of the remaining sign, in square centimeters (using 3.14 for π)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "10 × 10 − 0.5 × 3.14 × 5^2",
+        "10 × 10 + 0.5 × 3.14 × 5^2",
+        "10 × 10 − 3.14 × 5^2",
+        "10 × 10 − 0.5 × 3.14 × 10^2"
+      ],
+      "answer": "10 × 10 − 0.5 × 3.14 × 5^2",
+      "hints": [
+        "Because the semicircle is CUT OUT, subtract its area from the square's area.",
+        "If the diameter is 10 cm, the radius is 5 cm—and a semicircle is 0.5 of a full circle."
+      ],
+      "solution": [
+        "Square area = 10 × 10.",
+        "Cutout semicircle has radius 10 ÷ 2 = 5 cm and area 0.5 × 3.14 × 5^2.",
+        "Subtracting the cutout gives 10 × 10 − 0.5 × 3.14 × 5^2."
+      ],
+      "wrong": [
+        {
+          "answer": "10 × 10 + 0.5 × 3.14 × 5^2",
+          "feedback": "The semicircle is cut out (removed), so subtract its area instead of adding."
+        },
+        {
+          "answer": "10 × 10 − 3.14 × 5^2",
+          "feedback": "3.14 × 5^2 subtracts a FULL circle. Multiply by 0.5 for a semicircle."
+        },
+        {
+          "answer": "10 × 10 − 0.5 × 3.14 × 10^2",
+          "feedback": "10 cm is the diameter, not the radius! Cut 10 in half to get r = 5 before squaring."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A parallelogram has a base of 14 cm and a height of 6.5 cm. What is its area, in square centimeters?",
+      "kind": "numeric",
+      "answer": "91",
+      "hints": [
+        "The area of a parallelogram is base × height.",
+        "Compute 14 × 6.5 (think 14 × 6 plus 14 × 0.5)."
+      ],
+      "solution": [
+        "14 × 6 = 84 and 14 × 0.5 = 7.",
+        "84 + 7 = 91 square centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "45.5",
+          "feedback": "A parallelogram's area is base × height—do not divide by 2 like a triangle."
+        },
+        {
+          "answer": "41",
+          "feedback": "41 is the perimeter if the sides were 14 and 6.5! Multiply base × height for area."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A round garden clock has a radius of 7.5 cm. What is its circumference, in centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "47.1",
+      "hints": [
+        "7.5 cm is the radius, so double it first to get the diameter (d = 2 × 7.5).",
+        "Multiply 3.14 × 15."
+      ],
+      "solution": [
+        "Diameter: d = 2 × 7.5 = 15 cm.",
+        "Circumference: C = 3.14 × 15 = 47.1 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "23.6",
+          "feedback": "7.5 cm is the radius, not the diameter! Double 7.5 before multiplying by 3.14."
+        },
+        {
+          "answer": "176.6",
+          "feedback": "176.6 is the area (3.14 × 7.5^2). Circumference uses 2 × π × r."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A stone courtyard is shaped like a trapezoid with parallel bases of 12 m and 20 m and a height of 8 m. A semicircle of diameter 12 m is attached along the outside of the 12 m base, and a 4 m by 3 m rectangular reflection pool sits inside the middle of the courtyard. What is the paved area of the courtyard (excluding the pool), in square meters? Use 3.14 for π. Round to the nearest hundredth.",
+      "kind": "numeric",
+      "answer": "172.52",
+      "hints": [
+        "Break the problem into three pieces: add the trapezoid area and the semicircle area (r = 12 ÷ 2 = 6 m), then subtract the rectangular pool.",
+        "Trapezoid = ((12 + 20) × 8) ÷ 2; semicircle = 0.5 × 3.14 × 6^2; pool = 4 × 3."
+      ],
+      "solution": [
+        "Trapezoid area: ((12 + 20) × 8) ÷ 2 = (32 × 8) ÷ 2 = 128 m^2.",
+        "Semicircle area (r = 6 m): 0.5 × 3.14 × 6^2 = 0.5 × 3.14 × 36 = 56.52 m^2.",
+        "Pool area to subtract: 4 × 3 = 12 m^2.",
+        "Paved courtyard area: 128 + 56.52 − 12 = 172.52 square meters."
+      ],
+      "wrong": [
+        {
+          "answer": "184.52",
+          "feedback": "184.52 includes the 4 m by 3 m pool inside the courtyard! Subtract the pool's 12 m^2 area."
+        },
+        {
+          "answer": "229.04",
+          "feedback": "You added a FULL circle instead of a semicircle. Multiply 3.14 × 6^2 by 0.5."
+        },
+        {
+          "answer": "196.52",
+          "feedback": "The pool is excluded from the paved area, so subtract 12 m^2 instead of adding 12 m^2."
+        }
+      ]
+    }
+  ]
+}

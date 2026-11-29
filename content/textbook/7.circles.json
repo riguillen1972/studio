@@ -1,0 +1,665 @@
+{
+  "version": 2,
+  "skill_id": "7.circles",
+  "title": "Circumference and area of circles",
+  "hook": "You and your friends order a 16-inch pizza instead of two 8-inch pizzas—wait, does one 16-inch pizza actually hold more crust and cheese than two 8-inch pizzas, or the same amount? And how far does a bicycle roll forward each time its wheel turns around once? Today you'll learn how one number—pi (π)—unlocks both the distance around a circle and the space inside it.",
+  "goal": "I can find the circumference and area of any circle from its radius or diameter, and solve backward and multi-step circle problems using 3.14 for π.",
+  "vocabulary": [
+    {
+      "term": "radius (r)",
+      "meaning": "the distance from the center of a circle to any point on its edge",
+      "example": "A clock face 10 inches across has a radius of 5 inches."
+    },
+    {
+      "term": "diameter (d)",
+      "meaning": "the distance straight across a circle through its center; always twice the radius (d = 2r)",
+      "example": "If a pie has a radius of 4.5 inches, its diameter is 2 × 4.5 = 9 inches."
+    },
+    {
+      "term": "circumference (C)",
+      "meaning": "the distance around the outside edge of a circle",
+      "example": "C = π × d or C = 2 × π × r."
+    },
+    {
+      "term": "pi (π)",
+      "meaning": "the constant ratio of any circle's circumference to its diameter, approximated as 3.14",
+      "example": "For a circle with diameter 10 cm, C ≈ 3.14 × 10 = 31.4 cm."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Toby buys 3 smoothie bowls that cost $4.35 each and pays with a $20 bill. How much change should Toby get back, in dollars?",
+      "kind": "numeric",
+      "answer": "6.95",
+      "hints": [
+        "First multiply 4.35 × 3 to find the total cost.",
+        "Subtract the total cost from 20.00."
+      ],
+      "solution": [
+        "Total cost: 3 × 4.35 = 13.05 dollars.",
+        "Change: 20.00 − 13.05 = 6.95 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "13.05",
+          "feedback": "13.05 is the cost of the 3 smoothie bowls! Subtract that from $20 to find the change."
+        },
+        {
+          "answer": "15.65",
+          "feedback": "15.65 subtracts only ONE smoothie bowl. Multiply $4.35 by 3 bowls first."
+        }
+      ]
+    },
+    {
+      "question": "Evaluate 2^3 + 5 × 3^2.",
+      "kind": "numeric",
+      "answer": "53",
+      "hints": [
+        "By the order of operations, evaluate the exponents first: 2^3 = 2 × 2 × 2 and 3^2 = 3 × 3.",
+        "Next multiply 5 × 9, then add 8."
+      ],
+      "solution": [
+        "Exponents first: 2^3 = 8 and 3^2 = 9.",
+        "Multiply: 5 × 9 = 45.",
+        "Add: 8 + 45 = 53."
+      ],
+      "wrong": [
+        {
+          "answer": "117",
+          "feedback": "Follow the order of operations: multiply 5 × 9 BEFORE adding 8."
+        },
+        {
+          "answer": "36",
+          "feedback": "Check the powers carefully: 2^3 means 2 × 2 × 2 = 8 (not 2 × 3), and 3^2 means 3 × 3 = 9 (not 3 × 2)."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Radius, diameter, and circumference",
+      "read": [
+        "Every point on a circle sits the same distance from its center. That distance from the center to the edge is the **radius (`r`)**, and the distance all the way across through the center is the **diameter (`d`)**. Remember: **`d = 2 × r`** and **`r = d ÷ 2`**.",
+        "Long ago, builders noticed a remarkable pattern: if you wrap a string around ANY circle and divide that **circumference (`C`)** by its diameter, you always get the exact same number—**`π` (pi)**, which we approximate as **`3.14`**.",
+        "That gives two matching circumference formulas: **`C = π × d`** when you know the diameter, or **`C = 2 × π × r`** when you know the radius."
+      ],
+      "model": {
+        "caption": "Finding circumference using π ≈ 3.14",
+        "rows": [
+          ["What you are given", "Diameter (d)", "Formula", "Circumference (C)"],
+          ["d = 10 cm", "10 cm", "3.14 × 10", "31.4 cm"],
+          ["r = 5 in", "2 × 5 = 10 in", "2 × 3.14 × 5", "31.4 in"],
+          ["r = 3.5 m", "2 × 3.5 = 7 m", "2 × 3.14 × 3.5", "21.98 m"]
+        ]
+      },
+      "example": {
+        "problem": "A circular backyard trampoline has a diameter of 12 feet. What is its circumference? Use 3.14 for π.",
+        "steps": [
+          {
+            "say": "Check what measurement is given: the diameter is d = 12 feet.",
+            "why": "Knowing whether you have r or d tells you which formula to pick."
+          },
+          {
+            "say": "Choose the diameter formula: C = π × d.",
+            "why": "Since d is already given, you don't need to double anything."
+          },
+          {
+            "say": "Substitute 3.14 for π and 12 for d: C = 3.14 × 12 = 37.68 feet.",
+            "why": "Multiply 314 × 12 = 3,768, then place 2 decimal places."
+          }
+        ],
+        "answer": "The circumference is about 37.68 feet."
+      },
+      "try_it": [
+        {
+          "question": "A circular dinner plate has a diameter of 15 cm. What is its circumference, in centimeters? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "47.1",
+          "hints": [
+            "You are given the diameter (d = 15), so use C = π × d.",
+            "Multiply 3.14 × 15."
+          ],
+          "solution": [
+            "C = π × d = 3.14 × 15 = 47.1 cm."
+          ],
+          "wrong": [
+            {
+              "answer": "94.2",
+              "feedback": "15 cm is already the diameter, not the radius—you don't need to multiply by 2."
+            },
+            {
+              "answer": "23.6",
+              "feedback": "Circumference uses the full diameter (C = π × d), not half the diameter."
+            }
+          ]
+        },
+        {
+          "question": "A circular garden fountain has a radius of 4.5 meters. What is its circumference, in meters? Use 3.14 for π. Round to the nearest hundredth.",
+          "kind": "numeric",
+          "answer": "28.26",
+          "hints": [
+            "You are given the radius (r = 4.5), so first double it to get the diameter (d = 2 × 4.5).",
+            "Multiply 3.14 × 9."
+          ],
+          "solution": [
+            "Diameter: d = 2 × 4.5 = 9 meters.",
+            "C = π × d = 3.14 × 9 = 28.26 meters."
+          ],
+          "wrong": [
+            {
+              "answer": "14.13",
+              "feedback": "4.5 meters is the radius, not the diameter! Double the radius first (C = 2 × π × r)."
+            },
+            {
+              "answer": "63.59",
+              "feedback": "63.59 comes from squaring 4.5 (area). Circumference uses 2 × π × r, not π × r^2."
+            }
+          ]
+        }
+      ],
+      "mentor": "First ask: did the problem hand me the RADIUS or the DIAMETER? If it gave the radius, double it right away to get d, then multiply by 3.14."
+    },
+    {
+      "heading": "Area of a circle",
+      "read": [
+        "**Circumference** measures the border around a circle (in `cm`, `in`, or `ft`). **Area (`A`)** measures the flat surface inside the circle (in square units like `cm^2`, `in^2`, or `ft^2`).",
+        "The area formula is **`A = π × r^2`**, which means **`π × r × r`**. Watch two things closely: first, **`r^2` means `r × r`**, NOT `2 × r`! Second, the formula always uses the **radius (`r`)**—so if a problem gives you the **diameter**, divide by `2` first to find `r`.",
+        "By the order of operations, evaluate the exponent **`r^2` first**, then multiply by `3.14`."
+      ],
+      "model": {
+        "caption": "Comparing circumference and area for a circle with radius r = 5 cm (d = 10 cm)",
+        "rows": [
+          ["Measurement", "Formula", "Calculation", "Result & units"],
+          ["Circumference (edge)", "C = 2 × π × r", "2 × 3.14 × 5", "31.4 cm"],
+          ["Area (inside space)", "A = π × r^2", "3.14 × 5^2 = 3.14 × 25", "78.5 cm^2"]
+        ]
+      },
+      "example": {
+        "problem": "A round pizza has a diameter of 16 inches. What is its area? Use 3.14 for π.",
+        "steps": [
+          {
+            "say": "Find the radius by dividing the diameter by 2: r = 16 ÷ 2 = 8 inches.",
+            "why": "The area formula A = π × r^2 requires the radius, not the diameter."
+          },
+          {
+            "say": "Square the radius first: r^2 = 8^2 = 8 × 8 = 64.",
+            "why": "Exponents come before multiplication in the order of operations."
+          },
+          {
+            "say": "Multiply by 3.14: A = 3.14 × 64 = 200.96 square inches.",
+            "why": "That tells us how many 1-inch-by-1-inch squares fit inside the pizza."
+          }
+        ],
+        "answer": "The area of the pizza is about 200.96 square inches."
+      },
+      "try_it": [
+        {
+          "question": "A circular coaster has a radius of 7 cm. What is its area, in square centimeters? Use 3.14 for π. Round to the nearest hundredth.",
+          "kind": "numeric",
+          "answer": "153.86",
+          "hints": [
+            "Square the radius first: 7^2 = 7 × 7.",
+            "Multiply 3.14 × 49."
+          ],
+          "solution": [
+            "A = π × r^2 = 3.14 × 7^2 = 3.14 × 49 = 153.86 square centimeters."
+          ],
+          "wrong": [
+            {
+              "answer": "43.96",
+              "feedback": "43.96 is 2 × 3.14 × 7 (the circumference!). For area, square the radius: 7 × 7 = 49, not 7 × 2."
+            },
+            {
+              "answer": "38.47",
+              "feedback": "7 cm is already the radius—you do not need to divide 7 by 2."
+            }
+          ]
+        },
+        {
+          "question": "A circular stage spotlight shines a circle of light with a diameter of 10 meters on the floor. What is the area of the lit circle, in square meters? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "78.5",
+          "hints": [
+            "10 meters is the diameter. Divide by 2 to find the radius first.",
+            "Square the radius (5^2 = 25), then multiply by 3.14."
+          ],
+          "solution": [
+            "Radius: r = 10 ÷ 2 = 5 meters.",
+            "Area: A = 3.14 × 5^2 = 3.14 × 25 = 78.5 square meters."
+          ],
+          "wrong": [
+            {
+              "answer": "314",
+              "feedback": "314 uses the diameter (10) as if it were the radius! Divide the diameter by 2 before squaring."
+            },
+            {
+              "answer": "31.4",
+              "feedback": "31.4 is the circumference (3.14 × 10). Area uses π × r^2."
+            }
+          ]
+        }
+      ],
+      "mentor": "Two classic traps live here: plugging in the diameter instead of dividing by 2, and doubling r instead of squaring r. Beat both by writing 'r = ___' and 'r^2 = ___' before touching 3.14!"
+    },
+    {
+      "heading": "Working backward and multi-step circle problems",
+      "read": [
+        "What if you measure the **circumference** around a tree trunk or a round pond and want to find its **diameter, radius, or area**? Work backward! Since `C = π × d`, dividing by `3.14` undoes the multiplication: **`d = C ÷ 3.14`**, and then **`r = d ÷ 2`**.",
+        "Once you have `r`, you can find the **area (`A = 3.14 × r^2`)** in one more step.",
+        "Circle problems also show up with **rolling wheels** (each full turn covers **one circumference** of distance, so `total distance = turns × C`) and **ring borders** around a pond or garden (`outer area − inner area`)."
+      ],
+      "model": {
+        "caption": "Going forward vs. working backward",
+        "rows": [
+          ["What you start with", "Step 1", "Step 2"],
+          ["Radius (r) → Area", "Square r (r × r)", "Multiply by 3.14"],
+          ["Circumference (C) → Radius", "Divide C by 3.14 to get d", "Divide d by 2 to get r"],
+          ["Circumference (C) → Area", "Find r (C ÷ 3.14 ÷ 2)", "Compute 3.14 × r^2"]
+        ]
+      },
+      "example": {
+        "problem": "A circular koi pond has a circumference of 62.8 meters. What is the area of the pond? Use 3.14 for π.",
+        "steps": [
+          {
+            "say": "Find the diameter by dividing the circumference by 3.14: d = 62.8 ÷ 3.14 = 20 meters.",
+            "why": "Dividing by π reverses C = π × d."
+          },
+          {
+            "say": "Divide the diameter by 2 to find the radius: r = 20 ÷ 2 = 10 meters.",
+            "why": "The area formula needs the radius."
+          },
+          {
+            "say": "Compute the area: A = 3.14 × 10^2 = 3.14 × 100 = 314 square meters.",
+            "why": "Square 10 first, then multiply by 3.14."
+          }
+        ],
+        "answer": "The area of the pond is about 314 square meters."
+      },
+      "try_it": [
+        {
+          "question": "A circular hoop has a circumference of 31.4 cm. What is its radius, in centimeters? Use 3.14 for π. Round to the nearest whole number.",
+          "kind": "numeric",
+          "answer": "5",
+          "hints": [
+            "Divide the circumference by 3.14 to find the diameter first.",
+            "Remember the question asks for the RADIUS, which is half the diameter."
+          ],
+          "solution": [
+            "Diameter: d = 31.4 ÷ 3.14 = 10 cm.",
+            "Radius: r = 10 ÷ 2 = 5 cm."
+          ],
+          "wrong": [
+            {
+              "answer": "10",
+              "feedback": "10 cm is the diameter! Divide the diameter by 2 to find the radius."
+            },
+            {
+              "answer": "98.6",
+              "feedback": "To work backward from circumference to diameter, DIVIDE by 3.14 instead of multiplying."
+            }
+          ]
+        },
+        {
+          "question": "A circular flower bed has a circumference of 37.68 feet. What is the area of the flower bed, in square feet? Use 3.14 for π. Round to the nearest hundredth.",
+          "kind": "numeric",
+          "answer": "113.04",
+          "hints": [
+            "First find the diameter: 37.68 ÷ 3.14 = 12 feet.",
+            "Cut the diameter in half to get r = 6, then find 3.14 × 6^2."
+          ],
+          "solution": [
+            "Diameter: d = 37.68 ÷ 3.14 = 12 feet.",
+            "Radius: r = 12 ÷ 2 = 6 feet.",
+            "Area: A = 3.14 × 6^2 = 3.14 × 36 = 113.04 square feet."
+          ],
+          "wrong": [
+            {
+              "answer": "452.16",
+              "feedback": "452.16 uses the diameter (12) instead of the radius (6) in A = π × r^2."
+            },
+            {
+              "answer": "37.68",
+              "feedback": "37.68 is the circumference; find the radius first, then compute π × r^2."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how radius is the master key: once you unlock r from a diameter or a circumference, you can find anything else about the circle."
+    }
+  ],
+  "mistake": {
+    "problem": "Maya needed to find the area of a round mirror with a diameter of 12 cm, using 3.14 for π.",
+    "work": [
+      "A = π × r^2",
+      "A = 3.14 × 12^2",
+      "A = 3.14 × 144 = 452.16 square cm"
+    ],
+    "what_went_wrong": "Maya plugged the diameter (12 cm) directly into the radius spot! Using 12 instead of 6 made her answer four times too big.",
+    "fix": "First divide the diameter by 2 to get the radius: r = 12 ÷ 2 = 6 cm. Then A = 3.14 × 6^2 = 3.14 × 36 = 113.04 square cm."
+  },
+  "summary": [
+    "Diameter is twice the radius (d = 2r, r = d ÷ 2); circumference is the distance around a circle: C = π × d = 2 × π × r.",
+    "Area measures the inside of a circle in square units: A = π × r^2. Always find r first and square r before multiplying by 3.14.",
+    "To work backward from circumference, divide C by 3.14 to get the diameter, then divide by 2 to get the radius."
+  ],
+  "faith": "From ripples on water to the orbits of planets, circles show quiet order and precision across creation (Psalm 19:1).",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A bicycle wheel has a radius of 9 inches. What is its circumference, in inches? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "56.5",
+      "hints": [
+        "9 inches is the radius, so use C = 2 × π × r.",
+        "Compute 2 × 3.14 × 9 = 56.52, then round to the nearest tenth."
+      ],
+      "solution": [
+        "C = 2 × 3.14 × 9 = 56.52 inches.",
+        "Rounded to the nearest tenth: 56.5 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "28.3",
+          "feedback": "9 inches is the radius, not the diameter! Double the radius (2 × 9 = 18) before multiplying by 3.14."
+        },
+        {
+          "answer": "254.3",
+          "feedback": "254.3 is the area (3.14 × 9^2). Circumference uses 2 × π × r."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A round stepping stone has a radius of 11 inches. What is its area, in square inches? Use 3.14 for π. Round to the nearest hundredth.",
+      "kind": "numeric",
+      "answer": "379.94",
+      "hints": [
+        "Square the radius first: 11^2 = 11 × 11.",
+        "Multiply 3.14 × 121."
+      ],
+      "solution": [
+        "11^2 = 121.",
+        "A = 3.14 × 121 = 379.94 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "69.08",
+          "feedback": "69.08 is the circumference (2 × 3.14 × 11). For area, square the radius: 11 × 11 = 121."
+        },
+        {
+          "answer": "34.54",
+          "feedback": "34.54 is 3.14 × 11. Remember the area formula squares the radius (11 × 11)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A circular garden pool has a diameter of 8.5 meters. What is its circumference, in meters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "26.7",
+      "hints": [
+        "8.5 meters is the diameter, so use C = π × d.",
+        "Multiply 3.14 × 8.5 = 26.69, then round to the nearest tenth."
+      ],
+      "solution": [
+        "C = 3.14 × 8.5 = 26.69 meters.",
+        "Rounded to the nearest tenth: 26.7 meters."
+      ],
+      "wrong": [
+        {
+          "answer": "53.4",
+          "feedback": "8.5 meters is already the diameter, so you do not multiply by 2."
+        },
+        {
+          "answer": "56.7",
+          "feedback": "56.7 is the area! For circumference, multiply 3.14 × 8.5."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A circular wading pool has a diameter of 18 feet. What is its area, in square feet? Use 3.14 for π. Round to the nearest hundredth.",
+      "kind": "numeric",
+      "answer": "254.34",
+      "hints": [
+        "18 feet is the diameter. Divide by 2 to find the radius first.",
+        "Square the radius (9^2 = 81), then multiply by 3.14."
+      ],
+      "solution": [
+        "Radius: r = 18 ÷ 2 = 9 feet.",
+        "Area: A = 3.14 × 9^2 = 3.14 × 81 = 254.34 square feet."
+      ],
+      "wrong": [
+        {
+          "answer": "1017.36",
+          "feedback": "1,017.36 uses the diameter (18) instead of the radius (9). Divide 18 by 2 before squaring."
+        },
+        {
+          "answer": "56.52",
+          "feedback": "56.52 is the circumference (3.14 × 18). Area uses π × r^2."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A unicycle wheel has a diameter of 24 inches. If the rider pedals forward so the wheel makes 15 full turns without slipping, how many inches does the unicycle travel? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "1130.4",
+      "hints": [
+        "One full turn of the wheel equals one circumference: C = π × d.",
+        "Multiply the circumference by 15 turns."
+      ],
+      "solution": [
+        "Circumference: C = 3.14 × 24 = 75.36 inches per turn.",
+        "Distance for 15 turns: 75.36 × 15 = 1,130.4 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "75.4",
+          "feedback": "75.36 inches is for 1 turn of the wheel. Multiply by 15 turns."
+        },
+        {
+          "answer": "2260.8",
+          "feedback": "24 inches is already the diameter, not the radius—don't double 24."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Workers paint a circular skating rink whose outer edge measures 188.4 feet around (its circumference). How many square feet of rink surface will they paint? Use 3.14 for π. Round to the nearest whole number.",
+      "kind": "numeric",
+      "answer": "2826",
+      "hints": [
+        "First work backward from circumference to diameter (188.4 ÷ 3.14), then divide by 2 for the radius.",
+        "Use A = 3.14 × r^2 with your radius."
+      ],
+      "solution": [
+        "Diameter: d = 188.4 ÷ 3.14 = 60 feet.",
+        "Radius: r = 60 ÷ 2 = 30 feet.",
+        "Area: A = 3.14 × 30^2 = 3.14 × 900 = 2,826 square feet."
+      ],
+      "wrong": [
+        {
+          "answer": "11304",
+          "feedback": "60 feet is the diameter! Divide 60 by 2 to get r = 30 before computing π × r^2."
+        },
+        {
+          "answer": "188.4",
+          "feedback": "188.4 feet is the circumference around the edge, not the area inside."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Remember the pizza question from the start? A pizzeria sells a 16-inch diameter pizza and a 12-inch diameter pizza. How many more square inches of pizza are in the 16-inch pizza than in the 12-inch pizza? Use 3.14 for π. Round to the nearest hundredth.",
+      "kind": "numeric",
+      "answer": "87.92",
+      "hints": [
+        "Find the radius of each pizza first (8 inches and 6 inches), then find both areas using 3.14 × r^2.",
+        "Subtract the smaller area from the larger area."
+      ],
+      "solution": [
+        "16-inch pizza: r = 8 in → A = 3.14 × 8^2 = 3.14 × 64 = 200.96 sq in.",
+        "12-inch pizza: r = 6 in → A = 3.14 × 6^2 = 3.14 × 36 = 113.04 sq in.",
+        "Difference: 200.96 − 113.04 = 87.92 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "351.68",
+          "feedback": "16 and 12 are diameters, not radii! Cut each diameter in half before squaring."
+        },
+        {
+          "answer": "12.56",
+          "feedback": "12.56 is the difference in circumference (or the area of a 4-inch diameter circle). Find each pizza's full area and subtract."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A designer doubles the radius of a circular logo from 5 cm to 10 cm. What happens to the area of the logo, and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The area becomes 4 times as large, because the radius is squared: (2r)^2 = 4 × r^2.",
+        "The area becomes 2 times as large, because the radius is multiplied by 2.",
+        "The area increases by 2 square centimeters.",
+        "The area stays the same because π does not change."
+      ],
+      "answer": "The area becomes 4 times as large, because the radius is squared: (2r)^2 = 4 × r^2.",
+      "hints": [
+        "Compare the area for r = 5 (3.14 × 25) and r = 10 (3.14 × 100).",
+        "How many times larger is 100 than 25?"
+      ],
+      "solution": [
+        "When r = 5, A = 3.14 × 25 = 78.5 sq cm. When r = 10, A = 3.14 × 100 = 314 sq cm.",
+        "314 ÷ 78.5 = 4, because squaring a doubled radius multiplies the area by 2^2 = 4."
+      ],
+      "wrong": [
+        {
+          "answer": "The area becomes 2 times as large, because the radius is multiplied by 2.",
+          "feedback": "Circumference doubles when the radius doubles, but area squares the radius!"
+        },
+        {
+          "answer": "The area increases by 2 square centimeters.",
+          "feedback": "Test with numbers: 3.14 × 100 is far more than 2 sq cm larger than 3.14 × 25."
+        },
+        {
+          "answer": "The area stays the same because π does not change.",
+          "feedback": "Area depends on r^2 as well as π, so changing r changes the area."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which expression gives the area, in square centimeters, of a circle with a diameter of 14 cm (using 3.14 for π)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "3.14 × 7^2",
+        "3.14 × 14^2",
+        "2 × 3.14 × 7",
+        "3.14 × 7 × 2"
+      ],
+      "answer": "3.14 × 7^2",
+      "hints": [
+        "The area formula is A = π × r^2.",
+        "If the diameter is 14 cm, what is the radius r?"
+      ],
+      "solution": [
+        "Radius: r = 14 ÷ 2 = 7 cm.",
+        "Area = π × r^2 = 3.14 × 7^2."
+      ],
+      "wrong": [
+        {
+          "answer": "3.14 × 14^2",
+          "feedback": "14 cm is the diameter, not the radius! Divide 14 by 2 first."
+        },
+        {
+          "answer": "2 × 3.14 × 7",
+          "feedback": "2 × π × r calculates the circumference, not the area."
+        },
+        {
+          "answer": "3.14 × 7 × 2",
+          "feedback": "r^2 means r × r (7 × 7), not 7 × 2."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Nine friends split a restaurant bill of $28.35 equally. How much does each friend pay, in dollars?",
+      "kind": "numeric",
+      "answer": "3.15",
+      "hints": [
+        "Divide 28.35 by 9, keeping the decimal point lined up.",
+        "9 goes into 28 three times (27) with 1 left over; bring down the 3 to make 13 tenths."
+      ],
+      "solution": [
+        "28 ÷ 9 = 3 (remainder 1). Bring down 3 → 13.",
+        "13 ÷ 9 = 1 (remainder 4). Bring down 5 → 45.",
+        "45 ÷ 9 = 5. Each friend pays $3.15."
+      ],
+      "wrong": [
+        {
+          "answer": "31.5",
+          "feedback": "Check the decimal point! Nine friends splitting $28.35 pay around $3 each, not $31."
+        },
+        {
+          "answer": "3.05",
+          "feedback": "Check the tenths step: 28 − 27 = 1, bring down 3 to get 13, and 13 ÷ 9 = 1 (not 0)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Evaluate 4^2 × 3 − 2^4.",
+      "kind": "numeric",
+      "answer": "32",
+      "hints": [
+        "Evaluate both powers first: 4^2 = 4 × 4 and 2^4 = 2 × 2 × 2 × 2.",
+        "Multiply 16 × 3 before subtracting 16."
+      ],
+      "solution": [
+        "Exponents: 4^2 = 16 and 2^4 = 16.",
+        "Multiply: 16 × 3 = 48.",
+        "Subtract: 48 − 16 = 32."
+      ],
+      "wrong": [
+        {
+          "answer": "16",
+          "feedback": "Check 2^4: it means 2 × 2 × 2 × 2 = 16, and check 4^2 × 3 = 48. Then 48 − 16."
+        },
+        {
+          "answer": "40",
+          "feedback": "Check 2^4 carefully: 2^4 = 2 × 2 × 2 × 2 = 16, not 2 × 4 = 8."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A circular fountain has a radius of 4 meters. A stone walkway 2 meters wide surrounds the fountain on all sides, forming a ring around it. What is the area of the stone walkway alone, in square meters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "62.8",
+      "hints": [
+        "The outer circle includes both the fountain and the 2-meter walkway, so its radius is 4 + 2 = 6 meters.",
+        "Find the outer circle's area and subtract the fountain's area."
+      ],
+      "solution": [
+        "Inner radius (fountain): r = 4 m → inner area = 3.14 × 4^2 = 3.14 × 16 = 50.24 sq m.",
+        "Outer radius (fountain + walkway): R = 4 + 2 = 6 m → outer area = 3.14 × 6^2 = 3.14 × 36 = 113.04 sq m.",
+        "Walkway area = 113.04 − 50.24 = 62.8 square meters."
+      ],
+      "wrong": [
+        {
+          "answer": "12.6",
+          "feedback": "12.56 is the area of a circle with radius 2! A ring's area equals (outer circle area) − (inner circle area), not π × 2^2."
+        },
+        {
+          "answer": "113",
+          "feedback": "113.04 sq m is the whole outer circle including the water. Subtract the fountain's area inside."
+        },
+        {
+          "answer": "50.2",
+          "feedback": "50.24 sq m is the fountain's area, not the walkway around it."
+        }
+      ]
+    }
+  ]
+}

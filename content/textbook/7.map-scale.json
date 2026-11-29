@@ -1,0 +1,714 @@
+{
+  "version": 2,
+  "skill_id": "7.map-scale",
+  "title": "Map scale problems",
+  "hook": "You and your family are planning a road trip across the state, and your paper highway map says 2 centimeters equals 15 kilometers. You measure two legs of the drive on the map, wonder how many minutes the trip will take, and want to sketch a smaller camp map at a brand-new scale. How can one map scale unlock real distances, travel times, and redrawn maps?",
+  "goal": "I can use a map scale to find real distances and travel times, and convert a drawing from one scale to another.",
+  "vocabulary": [
+    {
+      "term": "map scale",
+      "meaning": "a ratio comparing a distance on a map to the matching real-world distance, written with units",
+      "example": "2 cm : 15 km means every 2 centimeters on the map stands for 15 kilometers in real life."
+    },
+    {
+      "term": "unit scale",
+      "meaning": "an equivalent scale rewritten so the map side is 1 unit",
+      "example": "2 cm : 15 km becomes 1 cm : 7.5 km when you divide both sides by 2."
+    },
+    {
+      "term": "travel rate (speed)",
+      "meaning": "how much real distance is covered in 1 unit of time, linking distance and time with distance = speed × time",
+      "example": "At 60 km/h, a 90 km drive takes 90 ÷ 60 = 1.5 hours (90 minutes)."
+    },
+    {
+      "term": "rescaling",
+      "meaning": "converting a map or drawing from one scale to a different scale while keeping the real-world lengths unchanged",
+      "example": "A 60 km road drawn at 1 cm : 10 km (6 cm) becomes 60 ÷ 15 = 4 cm when redrawn at 1 cm : 15 km."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "On a city park map, a 15-meter footbridge measures 6 centimeters long. What is the map's simplified scale in lowest whole-number terms (drawing : actual)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "2 cm : 5 m",
+        "5 cm : 2 m",
+        "3 cm : 5 m",
+        "1 cm : 9 m"
+      ],
+      "answer": "2 cm : 5 m",
+      "hints": [
+        "Write the ratio in drawing : actual order with units first: 6 cm : 15 m.",
+        "Divide both numbers by their greatest common factor, which is 3."
+      ],
+      "solution": [
+        "Write the ratio as drawing : actual → 6 cm : 15 m.",
+        "Divide both sides by 3: (6 ÷ 3) cm : (15 ÷ 3) m = 2 cm : 5 m."
+      ],
+      "wrong": [
+        {
+          "answer": "5 cm : 2 m",
+          "feedback": "Always put the drawing length first and the actual length second."
+        },
+        {
+          "answer": "3 cm : 5 m",
+          "feedback": "Check 6 ÷ 3: dividing 6 by 3 gives 2, not 3."
+        },
+        {
+          "answer": "1 cm : 9 m",
+          "feedback": "Scales simplify by dividing both numbers by the same factor, not subtracting 5 from both sides."
+        }
+      ]
+    },
+    {
+      "question": "A school garden blueprint has a scale of 1 cm : 4 m. When rewritten with matching units as a unitless ratio of blueprint length to actual length (1 : k), what is k?",
+      "kind": "numeric",
+      "answer": "400",
+      "hints": [
+        "Rewrite both sides of 1 cm : 4 m using the same unit (centimeters).",
+        "Since 1 meter equals 100 centimeters, how many centimeters are in 4 meters?"
+      ],
+      "solution": [
+        "Convert 4 m to centimeters: 4 × 100 = 400 cm.",
+        "Now compare 1 cm : 400 cm. Dropping the matching units gives 1 : 400, so k = 400."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "1 cm and 4 m have different units! Convert meters into centimeters before dropping the units."
+        },
+        {
+          "answer": "40",
+          "feedback": "Check the metric conversion: 1 meter equals 100 centimeters, not 10."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Finding real distances from a map scale",
+      "read": [
+        "When a map gives a **unit scale** like `1 in : 12 mi`, finding an actual distance takes one multiplication: multiply the map measurement by `12`. When a map gives a **non-unit scale** like `2 cm : 15 km`, you have two helpful paths.",
+        "**Path 1 (Unit rate):** divide both numbers by the map side to find what `1` map unit represents (`2 cm : 15 km` becomes `1 cm : 7.5 km`), then multiply by your map measurement. **Path 2 (Proportion):** set up equal ratios (`2 / 15 = map / actual`) and scale up or cross-multiply.",
+        "For a **multi-leg route**, you can add the map measurements first and convert once at the end—that saves time and avoids extra rounding."
+      ],
+      "model": {
+        "caption": "Using the scale 2 cm : 15 km (unit scale 1 cm : 7.5 km)",
+        "rows": [
+          ["Map measurement", "Multiply by unit rate (7.5 km/cm)", "Actual distance"],
+          ["2 cm", "2 × 7.5", "15 km"],
+          ["5 cm", "5 × 7.5", "37.5 km"],
+          ["8 cm", "8 × 7.5", "60 km"]
+        ]
+      },
+      "example": {
+        "problem": "On a hiking map with a scale of 2 cm : 15 km, the trail from Pine Ridge to Cedar Lake measures 3.4 cm, and the trail from Cedar Lake to Bear Creek measures 4.6 cm. What is the total actual distance from Pine Ridge to Bear Creek?",
+        "steps": [
+          {
+            "say": "Add the two map segments first: 3.4 + 4.6 = 8 cm.",
+            "why": "Both segments use the same map scale, so combining them first keeps the arithmetic clean."
+          },
+          {
+            "say": "Find the unit scale by dividing 2 cm : 15 km by 2 → 1 cm : 7.5 km.",
+            "why": "Knowing what 1 centimeter represents lets us convert any map length by multiplying."
+          },
+          {
+            "say": "Multiply the total map length by 7.5: 8 × 7.5 = 60 km.",
+            "why": "Each centimeter stands for 7.5 kilometers in real life."
+          },
+          {
+            "say": "Check with a proportion: 2 cm to 8 cm is × 4, and 15 × 4 = 60 km. ✓",
+            "why": "Checking with a second method confirms the scale was applied in the right direction."
+          }
+        ],
+        "answer": "The total actual distance is 60 km."
+      },
+      "try_it": [
+        {
+          "question": "On a regional trail map with a scale of 2 cm : 9 km, a river path measures 7 cm long. How many kilometers long is the actual river path?",
+          "kind": "numeric",
+          "answer": "31.5",
+          "hints": [
+            "First find how many kilometers 1 cm represents by dividing 9 by 2.",
+            "1 cm represents 4.5 km. Now multiply 7 by 4.5."
+          ],
+          "solution": [
+            "Unit scale: 9 ÷ 2 = 4.5 km per 1 cm.",
+            "Actual distance: 7 × 4.5 = 31.5 km."
+          ],
+          "wrong": [
+            {
+              "answer": "63",
+              "feedback": "9 km matches 2 cm on the map, not 1 cm! Divide 9 by 2 before multiplying by 7."
+            },
+            {
+              "answer": "14",
+              "feedback": "Check how the map length compares to 2 cm: 7 is 3.5 times 2, so multiply 9 by 3.5."
+            }
+          ]
+        },
+        {
+          "question": "On a state highway map with a scale of 3 inches : 24 miles, Route A measures 2.5 inches and connects to Route B, which measures 4 inches. What is the total actual distance of both routes combined, in miles?",
+          "kind": "numeric",
+          "answer": "52",
+          "hints": [
+            "Add the two map lengths first: 2.5 + 4 inches.",
+            "Simplify 3 inches : 24 miles to 1 inch : 8 miles, then multiply by the total map inches."
+          ],
+          "solution": [
+            "Total map distance: 2.5 + 4 = 6.5 inches.",
+            "Unit scale: 24 ÷ 3 = 8 miles per inch.",
+            "Actual distance: 6.5 × 8 = 52 miles."
+          ],
+          "wrong": [
+            {
+              "answer": "32",
+              "feedback": "32 miles is only Route B (4 inches). Remember to add Route A's 2.5 inches too."
+            },
+            {
+              "answer": "156",
+              "feedback": "24 miles goes with 3 inches, not 1 inch! Divide 24 by 3 first to find miles per inch."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you see a scale like 2 cm : 15 km, pausing for five seconds to find what 1 cm equals saves you from almost every ratio mix-up."
+    },
+    {
+      "heading": "From map distances to travel times",
+      "read": [
+        "Maps don't print clocks, yet once you know the **actual distance**, you can calculate **travel time** using `time = distance ÷ speed`. Or you can work backward from a travel time and speed to find `distance = speed × time`, then convert back to map units!",
+        "Pay close attention to **time units**. Speeds like `25 km/h` give time in **hours**—so if a question asks for **minutes**, multiply hours by `60` (for example, `1.5 hours × 60 = 90 minutes`).",
+        "Let's trace the full chain carefully: `Map length → Actual distance → Travel time` when going forward, and `Travel time → Actual distance → Map length` when working backward."
+      ],
+      "model": {
+        "caption": "Two-way chain between a map and a clock",
+        "rows": [
+          ["Direction", "Step 1", "Step 2"],
+          ["Map → Time", "Actual distance = Map × (actual per 1 map unit)", "Time = Actual distance ÷ speed"],
+          ["Time → Map", "Actual distance = Speed × time", "Map = Actual distance ÷ (actual per 1 map unit)"]
+        ]
+      },
+      "example": {
+        "problem": "On a park map with a scale of 2 cm : 15 km, a bike loop measures 5 cm. If Maya rides at 25 km/h, how many minutes will the loop take her?",
+        "steps": [
+          {
+            "say": "Find the unit scale: 15 ÷ 2 = 7.5 km for every 1 cm.",
+            "why": "We convert the map measurement into real kilometers first."
+          },
+          {
+            "say": "Find the actual distance: 5 × 7.5 = 37.5 km.",
+            "why": "Speed is in kilometers per hour, so we need the real distance in kilometers."
+          },
+          {
+            "say": "Divide distance by speed to get hours: 37.5 ÷ 25 = 1.5 hours.",
+            "why": "Time equals distance divided by speed."
+          },
+          {
+            "say": "Convert hours to minutes: 1.5 × 60 = 90 minutes.",
+            "why": "The question asks for minutes, and 1 hour equals 60 minutes."
+          }
+        ],
+        "answer": "The bike loop will take 90 minutes."
+      },
+      "try_it": [
+        {
+          "question": "On a coastal trail map with a scale of 1 inch : 8 miles, a kayak route measures 4.5 inches. If Noah paddles at 12 miles per hour, how many minutes will the trip take?",
+          "kind": "numeric",
+          "answer": "180",
+          "hints": [
+            "First find the actual distance in miles: 4.5 × 8.",
+            "Divide the miles by 12 mph to get hours, then multiply by 60 to convert hours to minutes."
+          ],
+          "solution": [
+            "Actual distance: 4.5 × 8 = 36 miles.",
+            "Time in hours: 36 ÷ 12 = 3 hours.",
+            "Time in minutes: 3 × 60 = 180 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "3",
+              "feedback": "3 is the time in hours! Look at the unit asked for in the question and convert hours to minutes."
+            },
+            {
+              "answer": "36",
+              "feedback": "36 is the actual distance in miles. Next, divide by the speed (12 mph) and convert to minutes."
+            }
+          ]
+        },
+        {
+          "question": "A coach's bus drives at 60 miles per hour for 2.5 hours between two tournament cities. On a road map with a scale of 1 inch : 25 miles, how many inches apart are the two cities?",
+          "kind": "numeric",
+          "answer": "6",
+          "hints": [
+            "First find the real distance driven: speed × time = 60 × 2.5.",
+            "Divide the actual miles by 25 miles per inch."
+          ],
+          "solution": [
+            "Actual distance: 60 × 2.5 = 150 miles.",
+            "Map distance: 150 ÷ 25 = 6 inches."
+          ],
+          "wrong": [
+            {
+              "answer": "150",
+              "feedback": "150 is the actual distance in miles. Divide by 25 to turn real miles into map inches."
+            },
+            {
+              "answer": "2.4",
+              "feedback": "Check 60 × 2.5: 2.5 hours at 60 mph is 150 miles, not 60 miles."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how real-world distance sits right in the middle of both chains. Always check whether the question wants hours or minutes before you finish!"
+    },
+    {
+      "heading": "Converting a drawing from one scale to another",
+      "read": [
+        "Suppose a trail map uses `2 cm : 5 km`, and you want to redraw the exact same park on a brochure with a scale of `1 cm : 4 km`. Even though the paper size changes, the **actual real-world distance never changes**.",
+        "That gives us a reliable **actual-length bridge**: (1) use the old scale to turn the old map length into the **actual distance**, then (2) divide that actual distance by what `1` unit represents on the **new scale**.",
+        "Before computing, predict whether the drawing should grow or shrink! If `1 cm` on the new map represents **more** actual distance, you need **fewer** centimeters on paper (the drawing shrinks). If `1 cm` represents **less** actual distance, you need **more** centimeters on paper (the drawing grows)."
+      ],
+      "model": {
+        "caption": "Converting a 6 cm river from 2 cm : 5 km (actual = 15 km) to other scales",
+        "rows": [
+          ["New scale", "Actual km per 1 new cm", "New map length", "Did the drawing grow or shrink?"],
+          ["1 cm : 2 km", "2 km (smaller than 2.5 km)", "15 ÷ 2 = 7.5 cm", "Grew"],
+          ["1 cm : 4 km", "4 km (larger than 2.5 km)", "15 ÷ 4 = 3.75 cm", "Shrank"],
+          ["1 cm : 5 km", "5 km (twice 2.5 km)", "15 ÷ 5 = 3 cm", "Shrank to half"]
+        ]
+      },
+      "example": {
+        "problem": "On Map A (scale 2 cm : 5 km), a scenic river measures 6 cm long. How many centimeters long is the river on Map B, which uses a scale of 1 cm : 4 km?",
+        "steps": [
+          {
+            "say": "Find what 1 cm equals on Map A: 5 ÷ 2 = 2.5 km per cm.",
+            "why": "Rewriting Map A as a unit scale prepares us to cross the actual-length bridge."
+          },
+          {
+            "say": "Find the actual river length: 6 × 2.5 = 15 km.",
+            "why": "The real river stays 15 km long on every map."
+          },
+          {
+            "say": "Divide by Map B's rate (4 km per cm): 15 ÷ 4 = 3.75 cm.",
+            "why": "Converting from actual distance to a new map divides by what 1 new cm represents."
+          },
+          {
+            "say": "Sanity check: 1 cm on Map B covers MORE distance (4 km > 2.5 km), so Map B should be shorter—and 3.75 cm < 6 cm. ✓",
+            "why": "Comparing the unit scales confirms we divided instead of multiplying."
+          }
+        ],
+        "answer": "The river is 3.75 cm long on Map B."
+      },
+      "try_it": [
+        {
+          "question": "On an island map with a scale of 1 inch : 18 miles, a road measures 4 inches long. How many inches long is that same road on a poster map with a scale of 1 inch : 12 miles?",
+          "kind": "numeric",
+          "answer": "6",
+          "hints": [
+            "First find the actual length of the road in miles: 4 × 18.",
+            "Now divide the actual miles by the new scale rate (12 miles per inch)."
+          ],
+          "solution": [
+            "Actual length: 4 × 18 = 72 miles.",
+            "New map length: 72 ÷ 12 = 6 inches.",
+            "Check: 1 inch covers fewer miles on the poster (12 < 18), so the drawing grows from 4 in to 6 in. ✓"
+          ],
+          "wrong": [
+            {
+              "answer": "2.67",
+              "feedback": "On the poster, 1 inch covers fewer miles (12 instead of 18), so the drawing should get LONGER than 4 inches, not shorter."
+            },
+            {
+              "answer": "72",
+              "feedback": "72 is the actual distance in miles! Divide by 12 to convert back to inches on the poster map."
+            }
+          ]
+        },
+        {
+          "question": "On a botanical garden map with a scale of 2 cm : 9 m, a rose walkway measures 8 cm long. How many centimeters long is the walkway on a pocket brochure with a scale of 1 cm : 8 m?",
+          "kind": "numeric",
+          "answer": "4.5",
+          "hints": [
+            "Find what 1 cm equals on the first map (9 ÷ 2), then multiply by 8 cm to get the actual meters.",
+            "Divide the actual meters by 8 m per cm on the brochure."
+          ],
+          "solution": [
+            "First map unit scale: 9 ÷ 2 = 4.5 m per cm.",
+            "Actual walkway length: 8 × 4.5 = 36 m.",
+            "Brochure length: 36 ÷ 8 = 4.5 cm."
+          ],
+          "wrong": [
+            {
+              "answer": "9",
+              "feedback": "9 m goes with 2 cm on the first map, not 1 cm! Divide 9 by 2 before multiplying by 8."
+            },
+            {
+              "answer": "36",
+              "feedback": "36 is the actual length in meters. Divide by 8 to find centimeters on the pocket brochure."
+            }
+          ]
+        }
+      ],
+      "mentor": "Think of the real-world object as the anchor: first travel from Old Map to Real Life, then from Real Life to New Map, and check if growing or shrinking makes sense."
+    }
+  ],
+  "mistake": {
+    "problem": "On Map A (scale 1 in : 10 mi), a bike trail is 6 inches long. Jordan wanted to find its length on Map B (scale 1 in : 20 mi).",
+    "work": [
+      "1 inch changed from 10 miles to 20 miles, which is × 2.",
+      "So I'll multiply the map length by 2: 6 × 2 = 12 inches."
+    ],
+    "what_went_wrong": "Jordan noticed 20 is twice 10 and multiplied the drawing length by 2—going the wrong way! Because 1 inch on Map B now packs in TWICE as many miles, you need HALF as many inches to show the same 60-mile trail.",
+    "fix": "Cross the actual-length bridge: 6 in × 10 mi/in = 60 actual miles. Then 60 mi ÷ 20 mi/in = 3 inches on Map B."
+  },
+  "summary": [
+    "For non-unit scales like 2 cm : 15 km, divide to find the unit scale (1 cm : 7.5 km) first, and combine same-scale segments before converting.",
+    "Real distance links a map to travel time: go Map → Actual distance → Time (divide by speed), or Time → Actual distance → Map, watching hours vs. minutes.",
+    "To convert between two scales, cross the actual-length bridge: Old map → Actual length → New map, and check whether the drawing should grow or shrink."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "On a hiking map with a scale of 4 cm : 15 km, a canyon loop measures 6 cm. How many kilometers long is the actual canyon loop?",
+      "kind": "numeric",
+      "answer": "22.5",
+      "hints": [
+        "Find how many kilometers 1 cm represents by dividing 15 by 4.",
+        "1 cm equals 3.75 km. Multiply 6 by 3.75."
+      ],
+      "solution": [
+        "Unit scale: 15 ÷ 4 = 3.75 km per cm.",
+        "Actual distance: 6 × 3.75 = 22.5 km."
+      ],
+      "wrong": [
+        {
+          "answer": "90",
+          "feedback": "15 km corresponds to 4 cm, not 1 cm! Divide 15 by 4 first, then multiply by 6."
+        },
+        {
+          "answer": "10",
+          "feedback": "Check 6 ÷ 4: 6 is 1.5 times 4, so multiply 15 by 1.5."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "On a state bike map with a scale of 1 inch : 12 miles, a greenway measures 3.5 inches. If Devin bikes at 28 miles per hour, how many minutes does the ride take?",
+      "kind": "numeric",
+      "answer": "90",
+      "hints": [
+        "First find the real distance in miles: 3.5 × 12.",
+        "Divide the actual miles by 28 mph to find hours, then multiply by 60 for minutes."
+      ],
+      "solution": [
+        "Actual distance: 3.5 × 12 = 42 miles.",
+        "Time in hours: 42 ÷ 28 = 1.5 hours.",
+        "Time in minutes: 1.5 × 60 = 90 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "1.5",
+          "feedback": "1.5 is the ride time in hours! Convert hours to minutes by multiplying by 60."
+        },
+        {
+          "answer": "42",
+          "feedback": "42 is the distance in miles. Now divide by 28 mph and convert hours to minutes."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "On a mountain map with a scale of 1 cm : 20 km, a train line measures 5.2 cm. How many centimeters long is that same train line on a transit map with a scale of 1 cm : 8 km?",
+      "kind": "numeric",
+      "answer": "13",
+      "hints": [
+        "Find the actual length of the train line: 5.2 × 20.",
+        "Divide the actual kilometers by 8 km per cm."
+      ],
+      "solution": [
+        "Actual length: 5.2 × 20 = 104 km.",
+        "New map length: 104 ÷ 8 = 13 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "2.08",
+          "feedback": "On the new map, 1 cm covers fewer kilometers (8 < 20), so the drawing length must grow, not shrink."
+        },
+        {
+          "answer": "104",
+          "feedback": "104 is the actual distance in kilometers. Divide by 8 to get centimeters on the transit map."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "On Architect Plan A (scale 2 inches : 15 feet), a library hallway measures 5 inches long. How many inches long should the hallway be drawn on Plan B, which has a scale of 1 inch : 10 feet?",
+      "kind": "numeric",
+      "answer": "3.75",
+      "hints": [
+        "First find what 1 inch equals on Plan A (15 ÷ 2), then multiply by 5 inches.",
+        "Divide the actual length in feet by 10 feet per inch."
+      ],
+      "solution": [
+        "Plan A unit scale: 15 ÷ 2 = 7.5 feet per inch.",
+        "Actual hallway length: 5 × 7.5 = 37.5 feet.",
+        "Plan B length: 37.5 ÷ 10 = 3.75 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "7.5",
+          "feedback": "7.5 is feet per inch on Plan A, not the new drawing length on Plan B."
+        },
+        {
+          "answer": "37.5",
+          "feedback": "37.5 is the actual length in feet. Divide by 10 to find inches on Plan B."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "On a road map with a scale of 2 cm : 25 km, the highway from Maple Creek to Birch Lake measures 4.8 cm. A shuttle bus drives this highway at 50 km/h. How many minutes does the drive take?",
+      "kind": "numeric",
+      "answer": "72",
+      "hints": [
+        "Find the unit scale (25 ÷ 2 = 12.5 km per cm) and multiply by 4.8 cm.",
+        "Divide the actual kilometers by 50 km/h to get hours, then multiply by 60 for minutes."
+      ],
+      "solution": [
+        "Unit scale: 25 ÷ 2 = 12.5 km per cm.",
+        "Actual distance: 4.8 × 12.5 = 60 km.",
+        "Time in hours: 60 ÷ 50 = 1.2 hours.",
+        "Time in minutes: 1.2 × 60 = 72 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "1.2",
+          "feedback": "1.2 is the time in hours! Multiply by 60 to give the answer in minutes."
+        },
+        {
+          "answer": "144",
+          "feedback": "Remember 25 km corresponds to 2 cm, not 1 cm! Divide 25 by 2 before multiplying by 4.8."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "On a regional canal map with a scale of 1 inch : 15 miles, the West Channel measures 4.5 inches and the East Channel measures 6.5 inches. A barge cruises at 12 miles per hour. How many minutes longer does the East Channel take than the West Channel?",
+      "kind": "numeric",
+      "answer": "150",
+      "hints": [
+        "Find the difference in map length first (6.5 − 4.5 inches), then convert to actual miles.",
+        "Divide the extra miles by 12 mph to find extra hours, then convert hours to minutes."
+      ],
+      "solution": [
+        "Difference on map: 6.5 − 4.5 = 2 inches.",
+        "Extra actual distance: 2 × 15 = 30 miles.",
+        "Extra time: 30 ÷ 12 = 2.5 hours = 2.5 × 60 = 150 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "2.5",
+          "feedback": "2.5 is the extra time in hours. Multiply by 60 to convert hours to minutes."
+        },
+        {
+          "answer": "30",
+          "feedback": "30 is the extra distance in miles, not the extra travel time in minutes."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "On a campground map with a scale of 1 inch : 12 yards, a rectangular picnic field is drawn 6 inches long and 4 inches wide. If the ranger redraws the map at a new scale of 1 inch : 8 yards, what will the area of the picnic field be on the new drawing, in square inches?",
+      "kind": "numeric",
+      "answer": "54",
+      "hints": [
+        "First find the actual length and width in yards by multiplying 6 and 4 by 12.",
+        "Convert both actual dimensions to the new scale (divide by 8), then multiply length × width on the new map."
+      ],
+      "solution": [
+        "Actual length = 6 × 12 = 72 yards; actual width = 4 × 12 = 48 yards.",
+        "New map length = 72 ÷ 8 = 9 inches; new map width = 48 ÷ 8 = 6 inches.",
+        "New drawing area = 9 × 6 = 54 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "24",
+          "feedback": "24 square inches is the area on the OLD map! Convert both dimensions to the new scale first."
+        },
+        {
+          "answer": "36",
+          "feedback": "Area scales by the square of the length ratio, not linearly—convert both length and width to the new scale before multiplying."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Map 1 has a scale of 1 cm : 10 km, and Map 2 has a scale of 1 cm : 30 km. When a national park is redrawn from Map 1 to Map 2, what happens to every length on the map, and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Every length becomes 1/3 as long, because each centimeter on Map 2 now represents 3 times as much real distance.",
+        "Every length becomes 3 times as long, because 30 km is 3 times 10 km.",
+        "Every length stays the same, because the real national park did not change size.",
+        "Every length shrinks by 20 cm, because 30 − 10 = 20."
+      ],
+      "answer": "Every length becomes 1/3 as long, because each centimeter on Map 2 now represents 3 times as much real distance.",
+      "hints": [
+        "Test an example: suppose a trail is 30 actual kilometers long.",
+        "How many centimeters is 30 km on Map 1 compared to Map 2?"
+      ],
+      "solution": [
+        "Pick a 30 km trail: on Map 1 it is 30 ÷ 10 = 3 cm; on Map 2 it is 30 ÷ 30 = 1 cm.",
+        "Because 1 cm on Map 2 packs 3 times as many kilometers, you need 1/3 as many centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "Every length becomes 3 times as long, because 30 km is 3 times 10 km.",
+          "feedback": "When 1 cm covers MORE real kilometers, it takes FEWER centimeters on paper to cover the same real trail."
+        },
+        {
+          "answer": "Every length stays the same, because the real national park did not change size.",
+          "feedback": "The real park stays the same, which forces the paper length to change when the scale changes."
+        },
+        {
+          "answer": "Every length shrinks by 20 cm, because 30 − 10 = 20.",
+          "feedback": "Scales multiply and divide proportionally rather than subtracting."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "On a trail map with a scale of 2 cm : 5 km, a 7 cm trail takes a runner 1.75 hours. Which expression correctly finds the runner's speed in kilometers per hour?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(7 × 2.5) ÷ 1.75",
+        "(7 × 5) ÷ 1.75",
+        "(7 ÷ 2.5) × 1.75",
+        "(7 × 2.5) × 1.75"
+      ],
+      "answer": "(7 × 2.5) ÷ 1.75",
+      "hints": [
+        "First turn the 7 cm map length into actual kilometers using the unit scale (5 ÷ 2 = 2.5 km per cm).",
+        "Speed equals actual distance divided by time."
+      ],
+      "solution": [
+        "Unit scale: 5 ÷ 2 = 2.5 km per cm, so actual distance = 7 × 2.5 = 17.5 km.",
+        "Speed = distance ÷ time = (7 × 2.5) ÷ 1.75 = 10 km/h."
+      ],
+      "wrong": [
+        {
+          "answer": "(7 × 5) ÷ 1.75",
+          "feedback": "5 km matches 2 cm, not 1 cm! Divide 5 by 2 first to get 2.5 km per cm."
+        },
+        {
+          "answer": "(7 ÷ 2.5) × 1.75",
+          "feedback": "Check both operations: converting cm to km multiplies by 2.5, and finding speed divides by time."
+        },
+        {
+          "answer": "(7 × 2.5) × 1.75",
+          "feedback": "Speed is distance divided by time, not distance multiplied by time."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "On a museum floor plan, a 28-meter dinosaur hall measures 8 centimeters long. What is the floor plan's simplified scale in lowest whole-number terms (drawing : actual)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "2 cm : 7 m",
+        "4 cm : 7 m",
+        "7 cm : 2 m",
+        "1 cm : 20 m"
+      ],
+      "answer": "2 cm : 7 m",
+      "hints": [
+        "Write drawing : actual first → 8 cm : 28 m.",
+        "Divide both 8 and 28 by their greatest common factor, which is 4."
+      ],
+      "solution": [
+        "Start with 8 cm : 28 m.",
+        "Divide both sides by 4: (8 ÷ 4) cm : (28 ÷ 4) m = 2 cm : 7 m."
+      ],
+      "wrong": [
+        {
+          "answer": "4 cm : 7 m",
+          "feedback": "28 ÷ 4 = 7, so divide 8 by 4 too: 8 ÷ 4 = 2, not 4."
+        },
+        {
+          "answer": "7 cm : 2 m",
+          "feedback": "Keep drawing length first and actual length second."
+        },
+        {
+          "answer": "1 cm : 20 m",
+          "feedback": "Simplify a ratio by dividing both sides by the same factor, not subtracting."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "On a soccer field diagram, a 20-meter penalty area measures 4 centimeters long. Which unitless ratio compares the diagram length to the actual field length?",
+      "kind": "multiple_choice",
+      "choices": [
+        "1 : 500",
+        "1 : 50",
+        "1 : 5",
+        "500 : 1"
+      ],
+      "answer": "1 : 500",
+      "hints": [
+        "First simplify 4 cm : 20 m to 1 cm : ___ m.",
+        "Convert meters to centimeters (1 m = 100 cm) so both sides have the same unit before dropping the units."
+      ],
+      "solution": [
+        "Simplify 4 cm : 20 m by dividing by 4 → 1 cm : 5 m.",
+        "Convert 5 m to centimeters: 5 × 100 = 500 cm.",
+        "1 cm : 500 cm gives the unitless ratio 1 : 500 (diagram : actual)."
+      ],
+      "wrong": [
+        {
+          "answer": "1 : 50",
+          "feedback": "Check the metric conversion: 1 meter equals 100 centimeters, not 10."
+        },
+        {
+          "answer": "1 : 5",
+          "feedback": "1 cm and 5 m use different units! Convert 5 meters to centimeters before dropping the units."
+        },
+        {
+          "answer": "500 : 1",
+          "feedback": "Check the order: compare diagram length first to actual field length second."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "On Map 1 (scale 2 cm : 15 km), the straight road from Cedar Town to Oak City measures 4.8 cm. A cyclist leaves Cedar Town and rides toward Oak City at 18 km/h for 1 hour 20 minutes before stopping at a lookout. How many centimeters from Oak City is the lookout on Map 2, which uses a scale of 1 cm : 5 km?",
+      "kind": "numeric",
+      "answer": "2.4",
+      "hints": [
+        "First find the total actual distance from Cedar Town to Oak City using Map 1's unit scale (1 cm : 7.5 km).",
+        "Next find how far the cyclist rode in 1 hour 20 minutes (1 1/3 hours), subtract from the total distance to find the miles left to Oak City, and convert to Map 2."
+      ],
+      "solution": [
+        "Map 1 unit scale: 15 ÷ 2 = 7.5 km per cm. Total distance = 4.8 × 7.5 = 36 km.",
+        "Time biked: 1 hour 20 minutes = 1 1/3 hours (4/3 hours). Distance biked = 18 × (4/3) = 24 km.",
+        "Remaining actual distance to Oak City: 36 − 24 = 12 km.",
+        "On Map 2 (1 cm : 5 km): 12 ÷ 5 = 2.4 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "4.8",
+          "feedback": "4.8 cm would be the distance the cyclist already traveled if converted to Map 2, or the old Map 1 length—check how many kilometers are LEFT to Oak City."
+        },
+        {
+          "answer": "7.2",
+          "feedback": "7.2 cm is the entire 36 km road on Map 2. Subtract the 24 km already biked before converting to Map 2."
+        },
+        {
+          "answer": "12",
+          "feedback": "12 is the remaining actual distance in kilometers. Divide by 5 km per cm to find centimeters on Map 2."
+        }
+      ]
+    }
+  ]
+}
