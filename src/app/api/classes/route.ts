@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
+import { randomInt } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
+
+// No 0/O or 1/I/L, so codes are easy to read aloud and type
+const CODE_LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const makeJoinCode = () => Array.from({ length: 6 }, () => CODE_LETTERS[randomInt(CODE_LETTERS.length)]).join("");
 
 export async function POST(req: NextRequest) {
   try {
@@ -21,8 +26,12 @@ export async function POST(req: NextRequest) {
 
     const { name, subject } = await req.json();
 
-    if (!name) {
+    const className = typeof name === "string" ? name.trim() : "";
+    if (!className) {
       return NextResponse.json({ error: "Missing class name" }, { status: 400 });
+    }
+    if (className.length > 100) {
+      return NextResponse.json({ error: "Keep the class name under 100 characters" }, { status: 400 });
     }
 
     // Verify user has teacher role
@@ -45,24 +54,28 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "You already have a class. Delete it first to create a new one." }, { status: 409 });
     }
 
-    // Generate a random 6-character alphanumeric join code
-    const joinCode = Math.random().toString(36).substring(2, 8).toUpperCase();
+    // A 6-character join code; tried again if it happens to match another class's code
+    let newClass = null;
+    let insertError = null;
+    for (let attempt = 0; attempt < 5 && !newClass; attempt++) {
+      ({ data: newClass, error: insertError } = await supabase
+        .from("classes")
+        .insert({
+          teacher_id: user.id,
+          name: className,
+          subject: typeof subject === "string" ? subject.trim().slice(0, 100) || null : null,
+          join_code: makeJoinCode(),
+          // Research Mode can give direct answers, so a teacher turns it on deliberately
+          settings: { allow_research_mode: false },
+        })
+        .select("*")
+        .single());
+      if (insertError && insertError.code !== "23505") break;
+    }
 
-    const { data: newClass, error: insertError } = await supabase
-      .from("classes")
-      .insert({
-        teacher_id: user.id,
-        name,
-        subject,
-        join_code: joinCode,
-        // Research Mode can give direct answers, so a teacher turns it on deliberately
-        settings: { allow_research_mode: false },
-      })
-      .select("*")
-      .single();
-
-    if (insertError) {
-      return NextResponse.json({ error: "Failed to create class", details: insertError.message }, { status: 500 });
+    if (!newClass) {
+      console.error("Class insert failed:", insertError);
+      return NextResponse.json({ error: "Failed to create class" }, { status: 500 });
     }
 
     return NextResponse.json({ success: true, data: newClass });

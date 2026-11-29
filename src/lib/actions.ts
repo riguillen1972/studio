@@ -331,97 +331,95 @@ export async function runToolAction(input: RunToolInput) {
 // --- Web Tutor ---
 
 // SSRF protection: block internal/private IP ranges and dangerous URLs
-function isUrlSafe(urlString: string): boolean {
+/** True for loopback, private, link-local, carrier-grade NAT and other non-public addresses. */
+function isPrivateAddress(address: string): boolean {
+  const a = address.toLowerCase().replace(/^\[|\]$/g, '');
+  if (a.includes(':')) {
+    // IPv4-mapped IPv6 (::ffff:10.0.0.1) is checked as IPv4
+    const mapped = a.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
+    if (mapped) return isPrivateAddress(mapped[1]);
+    return a === '::' || a === '::1' || a.startsWith('fc') || a.startsWith('fd') || a.startsWith('fe80') || a.startsWith('fec0');
+  }
+  const p = a.split('.').map(Number);
+  if (p.length !== 4 || p.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) return true;
+  return p[0] === 0 || p[0] === 10 || p[0] === 127
+    || (p[0] === 100 && p[1] >= 64 && p[1] <= 127)
+    || (p[0] === 169 && p[1] === 254)
+    || (p[0] === 172 && p[1] >= 16 && p[1] <= 31)
+    || (p[0] === 192 && p[1] === 168)
+    || (p[0] === 198 && (p[1] === 18 || p[1] === 19))
+    || p[0] >= 224;
+}
+
+/**
+ * Only public http(s) sites: the host name is looked up and every address it points to must be
+ * public, so a name that resolves to a private or cloud-metadata address is refused too.
+ */
+async function isUrlSafe(urlString: string): Promise<boolean> {
   try {
     const parsed = new URL(urlString);
-    
-    // Only allow http and https schemes
-    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-      return false;
-    }
-
-    const hostname = parsed.hostname.toLowerCase();
-    
-    // Block localhost and loopback
-    if (hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '::1' || hostname === '0.0.0.0') {
-      return false;
-    }
-
-    // Block private IP ranges
-    const ipParts = hostname.split('.').map(Number);
-    if (ipParts.length === 4 && ipParts.every(p => !isNaN(p))) {
-      // 10.x.x.x
-      if (ipParts[0] === 10) return false;
-      // 172.16-31.x.x
-      if (ipParts[0] === 172 && ipParts[1] >= 16 && ipParts[1] <= 31) return false;
-      // 192.168.x.x
-      if (ipParts[0] === 192 && ipParts[1] === 168) return false;
-      // 169.254.x.x (link-local / cloud metadata)
-      if (ipParts[0] === 169 && ipParts[1] === 254) return false;
-      // 0.x.x.x
-      if (ipParts[0] === 0) return false;
-    }
-
-    // Block common cloud metadata endpoints
-    if (hostname === 'metadata.google.internal' || hostname === 'metadata.google.com') {
-      return false;
-    }
-
-    return true;
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
+    const hostname = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, '');
+    if (hostname === 'localhost' || hostname.endsWith('.localhost') || hostname.endsWith('.internal') || hostname.endsWith('.local')) return false;
+    if (/^[\d.]+$/.test(hostname) || hostname.includes(':')) return !isPrivateAddress(hostname);
+    const { lookup } = await import('node:dns/promises');
+    const addresses = await lookup(hostname, { all: true });
+    return addresses.length > 0 && addresses.every((x) => !isPrivateAddress(x.address));
   } catch {
     return false;
   }
 }
 
+const MAX_REDIRECTS = 3;
+
 async function fetchPageContent(url: string): Promise<string> {
-  if (!isUrlSafe(url)) {
-    throw new Error("This URL is not allowed. Please use a public website URL.");
+  let current = url;
+  let response: Response | null = null;
+  // Redirects are followed by hand so every hop is checked (http -> https, wiki -> mobile, ...)
+  for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+    if (!(await isUrlSafe(current))) {
+      throw new Error(hop === 0 ? "This URL is not allowed. Please use a public website URL." : "Redirect target is not allowed.");
+    }
+    try {
+      response = await fetch(current, {
+        headers: { 'User-Agent': 'StudyBuddyAI/1.0 (Educational Bot)' },
+        signal: AbortSignal.timeout(10000),
+        redirect: 'manual',
+      });
+    } catch {
+      throw new Error(`Could not fetch the webpage. Make sure the URL is correct and the site is publicly accessible.`);
+    }
+    const location = response.status >= 300 && response.status < 400 ? response.headers.get('location') : null;
+    if (!location) break;
+    current = new URL(location, current).toString();
+    response = null;
   }
 
-  try {
-    const response = await fetch(url, {
-      headers: { 'User-Agent': 'StudyBuddyAI/1.0 (Educational Bot)' },
-      signal: AbortSignal.timeout(10000),
-      redirect: 'manual', // Don't follow redirects to internal IPs
-    });
-
-    // If redirected, validate the redirect target too
-    if (response.status >= 300 && response.status < 400) {
-      const redirectUrl = response.headers.get('location');
-      if (redirectUrl && !isUrlSafe(redirectUrl)) {
-        throw new Error("Redirect target is not allowed.");
-      }
-    }
-
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const html = await response.text();
-    // Strip HTML tags, scripts, styles and extract text
-    const text = html
-      .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
-      .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
-      .replace(/<nav[^>]*>[\s\S]*?<\/nav>/gi, '')
-      .replace(/<footer[^>]*>[\s\S]*?<\/footer>/gi, '')
-      .replace(/<[^>]+>/g, ' ')
-      .replace(/&nbsp;/gi, ' ')
-      .replace(/&amp;/gi, '&')
-      .replace(/&lt;/gi, '<')
-      .replace(/&gt;/gi, '>')
-      .replace(/\s+/g, ' ')
-      .trim();
-    // Limit content length to prevent excessive token usage
-    return text.slice(0, 50000);
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('not allowed')) {
-      throw error;
-    }
+  if (!response || !response.ok) {
     throw new Error(`Could not fetch the webpage. Make sure the URL is correct and the site is publicly accessible.`);
   }
+  const html = await response.text();
+  // Strip HTML tags, scripts, styles and extract text
+  const text = html
+    .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
+    .replace(/<nav[^>]*>[\s\S]*?<\/nav>/gi, '')
+    .replace(/<footer[^>]*>[\s\S]*?<\/footer>/gi, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+  // Limit content length to prevent excessive token usage
+  return text.slice(0, 50000);
 }
 
 const WebTutorActionInputSchema = z.object({
-  url: z.string().url(),
-  question: z.string(),
-  conversationHistory: z.array(z.object({ role: z.enum(['user', 'ai']), content: z.string() })).optional(),
+  url: z.string().url().max(2000),
+  question: z.string().min(1).max(2000),
+  conversationHistory: z.array(z.object({ role: z.enum(['user', 'ai']), content: z.string().max(8000) })).max(50).optional(),
   model: modelSchema,
 });
 export async function webTutorAction(input: { url: string; question: string; conversationHistory?: { role: 'user' | 'ai'; content: string }[]; model?: SupportedModel }) {

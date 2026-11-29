@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { parseContextPack } from "@/ai/flows/parse-context-pack";
 
+/** The AI parser reads the whole text, so very long pastes are refused (about 25 pages). */
+const MAX_CONTENT_CHARS = 60_000;
+
 export async function POST(req: NextRequest) {
   try {
     const authHeader = req.headers.get("Authorization");
@@ -24,6 +27,9 @@ export async function POST(req: NextRequest) {
 
     if (!class_id || !title || !type || !content_raw) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
+    }
+    if (typeof content_raw !== "string" || content_raw.length > MAX_CONTENT_CHARS) {
+      return NextResponse.json({ error: `Keep material under ${MAX_CONTENT_CHARS.toLocaleString()} characters` }, { status: 400 });
     }
     if (!["lesson", "homework", "quiz", "rubric"].includes(type)) {
       return NextResponse.json({ error: "Invalid material type" }, { status: 400 });

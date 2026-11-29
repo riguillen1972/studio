@@ -28,6 +28,11 @@ export async function POST(request: NextRequest) {
       .eq('id', user.id)
       .single();
 
+    // Teachers have no Pro plan: their only paid plan is Teacher Max
+    if (plan === 'pro' && profile?.role === 'teacher') {
+      return NextResponse.json({ error: 'Teachers can choose Free or Teacher Max.' }, { status: 400 });
+    }
+
     // Teachers pay the teacher Max price (includes the AI Teacher Avatar)
     const planConfig = plan === 'max' && profile?.role === 'teacher'
       ? STRIPE_PLANS.maxTeacher

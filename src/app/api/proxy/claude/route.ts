@@ -41,10 +41,9 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const requestedModel = body.model || "";
 
-    // Enforce tier limitations for Claude
-    // Only Max tier can use Claude models
-    if (tier !== "max") {
-      return NextResponse.json({ error: "Claude models are only available on the Max tier." }, { status: 403 });
+    // Claude is on the paid plans (Pro and Max); checkUsage below enforces each plan's allowance
+    if (tier === "free") {
+      return NextResponse.json({ error: "Claude models are available on the Pro and Max plans." }, { status: 403 });
     }
 
     // Max tier uses Claude Haiku 5.5. Older Haiku IDs (e.g. from older mobile builds) are upgraded to it.
@@ -71,9 +70,7 @@ export async function POST(req: NextRequest) {
       model: MAX_TIER_MODEL,
       messages: Array.isArray(body.messages) ? body.messages.slice(0, 50) : [], // cap conversation length
       max_tokens: Math.min(Number(body.max_tokens) || 4096, MAX_TOKENS_CAP),
-      ...(typeof body.temperature === 'number' && body.temperature >= 0 && body.temperature <= 2
-        ? { temperature: body.temperature }
-        : {}),
+      // temperature isn't forwarded: Claude Haiku 5.5 rejects any non-default value with a 400
     };
 
     const anthropicResponse = await fetch("https://api.anthropic.com/v1/messages", {

@@ -84,13 +84,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "We couldn't find a class with that code. Check it with your teacher." }, { status: 404 });
     }
 
-    // Leave any other class first, and tell those teachers
     const previous = (await currentClasses(supabase, user.id)).filter((c) => c.id !== target.id);
-    if (previous.length) {
-      await supabase.from("enrollments").delete().eq("student_id", user.id).neq("class_id", target.id);
-      await Promise.all(previous.map((c) => notifyTeacher(supabase, c, user.id, "student_switched")));
-    }
 
+    // Join the new class first, so a failure never leaves the student in no class
     const { error: enrollError } = await supabase
       .from("enrollments")
       .insert({ class_id: target.id, student_id: user.id });
@@ -98,6 +94,12 @@ export async function POST(req: NextRequest) {
     if (enrollError && enrollError.code !== "23505") {
       console.error("Enrollment failed:", enrollError);
       return NextResponse.json({ error: "Couldn't join the class. Please try again." }, { status: 500 });
+    }
+
+    // Then leave any other class, and tell those teachers
+    if (previous.length) {
+      await supabase.from("enrollments").delete().eq("student_id", user.id).neq("class_id", target.id);
+      await Promise.all(previous.map((c) => notifyTeacher(supabase, c, user.id, "student_switched")));
     }
 
     await supabase.from("profiles").update({ class_code: target.join_code }).eq("id", user.id);

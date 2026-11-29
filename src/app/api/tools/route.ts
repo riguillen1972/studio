@@ -94,11 +94,23 @@ export async function POST(req: NextRequest) {
     if (contextPackId) {
       const { data: contextPack, error: cpError } = await supabase
         .from("context_packs")
-        .select("content_parsed, rubric")
+        .select("class_id, teacher_id, content_parsed, rubric")
         .eq("id", contextPackId)
         .single();
-        
-      if (!cpError && contextPack) {
+
+      // Only the pack's teacher or a student enrolled in its class may use it
+      let canUse = !cpError && !!contextPack && contextPack.teacher_id === user.id;
+      if (!cpError && contextPack && !canUse) {
+        const { data: enrollment } = await supabase
+          .from("enrollments")
+          .select("class_id")
+          .eq("class_id", contextPack.class_id)
+          .eq("student_id", user.id)
+          .maybeSingle();
+        canUse = !!enrollment;
+      }
+
+      if (canUse && contextPack) {
         // Build grounding context string
         let groundingData = `[Context Pack Data]:\n${contextPack.content_parsed || ""}\n`;
         if (contextPack.rubric) {

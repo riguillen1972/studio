@@ -115,6 +115,13 @@ export async function POST(request: NextRequest) {
               .update({ tier: newTier, billing_plan: billingPlanForPriceId(priceId), stripe_subscription_id: subscription.id })
               .eq('id', profile.id);
             console.log(`✅ User ${profile.id} subscription updated to ${newTier}`);
+          } else if (['canceled', 'unpaid', 'incomplete_expired'].includes(subscription.status)) {
+            // Payment failed for good (or the subscription ended without a delete event): back to free
+            await supabaseAdmin
+              .from('profiles')
+              .update({ tier: 'free', billing_plan: null })
+              .eq('id', profile.id);
+            console.log(`✅ User ${profile.id} downgraded to free (subscription ${subscription.status})`);
           }
         }
         break;
