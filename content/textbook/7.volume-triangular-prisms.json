@@ -1,0 +1,617 @@
+{
+  "version": 2,
+  "skill_id": "7.volume-triangular-prisms",
+  "title": "Volume of triangular prisms",
+  "hook": "A camping gear company designs an A-frame tent shaped like a triangular prism—flat triangular doors at the front and back, joined by long slanted walls. You already know length × width × height for boxes, yet that formula doesn't fit a triangular tent! How does one volume rule (V = B × h) measure triangular prisms, trapezoid prisms, and every right prism?",
+  "goal": "I can find the volume of triangular, parallelogram, and trapezoidal right prisms using V = B × h, and find a missing measurement when the volume is given.",
+  "vocabulary": [
+    {
+      "term": "right prism",
+      "meaning": "a 3D solid with two identical, parallel polygon bases connected by flat rectangular sides that meet the bases at right angles",
+      "example": "A wedge of cheese or an A-frame tent with two parallel triangle ends is a right triangular prism."
+    },
+    {
+      "term": "base (of a prism)",
+      "meaning": "either of the two identical, parallel faces that give the prism its shape—even when the prism rests on a rectangular side",
+      "example": "If a triangular prism lies on a table on its rectangular face, the two triangles at the ends are still its bases."
+    },
+    {
+      "term": "base area (B)",
+      "meaning": "the area of one base of a prism (capital B stands for an area in square units, not a side length)",
+      "example": "A triangular base with base 6 cm and height 4 cm has base area B = (1/2) × 6 × 4 = 12 cm^2."
+    },
+    {
+      "term": "prism height (h)",
+      "meaning": "the perpendicular distance between the two parallel bases (sometimes called the length of the prism)",
+      "example": "If two triangular ends sit 10 inches apart, the prism height is h = 10 inches."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A rectangular wooden crate is 4.5 feet long, 2 feet wide, and 1.5 feet tall. What is its volume, in cubic feet?",
+      "kind": "numeric",
+      "answer": "13.5",
+      "hints": [
+        "Multiply length × width × height.",
+        "4.5 × 2 = 9. Now multiply 9 × 1.5."
+      ],
+      "solution": [
+        "V = 4.5 × 2 × 1.5 = 9 × 1.5 = 13.5 cubic feet."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "Volume comes from multiplying all three dimensions, not adding 4.5 + 2 + 1.5."
+        },
+        {
+          "answer": "9",
+          "feedback": "9 square feet is only the bottom area (4.5 × 2). Multiply by the 1.5-foot height too."
+        }
+      ]
+    },
+    {
+      "question": "A triangle has a base of 12 cm and a height of 7 cm. What is its area, in square centimeters?",
+      "kind": "numeric",
+      "answer": "42",
+      "hints": [
+        "A triangle is half of a rectangle with the same base and height.",
+        "Use Area = (1/2) × base × height."
+      ],
+      "solution": [
+        "Area = (1/2) × 12 × 7 = 6 × 7 = 42 square centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "84",
+          "feedback": "84 would be a full rectangle (12 × 7). Don't forget the 1/2 in the triangle area formula."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Why V = B × h works (and spotting the real base)",
+      "read": [
+        "Think of a prism as a stack of identical flat slices, like a deck of cards or a loaf of sliced bread. One slice has area **`B`** (capital `B` for **base area**). Stack those slices to a height **`h`**, and the total space inside is **`V = B × h`**.",
+        "For a **triangular prism**, each slice is a triangle, so first find **`B = (1/2) × b × h_triangle`**, then multiply by the **prism height `h`** (the distance connecting the two triangles).",
+        "Watch out for one classic trick: prisms don't always stand upright on their bases! Even if a triangular prism lies flat on a rectangular side, the **two parallel triangles** are still the bases, and the distance between them is `h`."
+      ],
+      "model": {
+        "caption": "Every right prism uses V = B × h",
+        "rows": [
+          ["Prism type", "Base shape", "How to find B", "Volume"],
+          ["Rectangular prism", "Rectangle", "l × w", "B × h"],
+          ["Triangular prism", "Triangle", "(1/2) × b × h_tri", "B × h"],
+          ["Trapezoidal prism", "Trapezoid", "(1/2) × (b1 + b2) × h_trap", "B × h"]
+        ]
+      },
+      "example": {
+        "problem": "Find the volume of a right triangular prism whose triangular base has a base of 8 cm and a height of 5 cm, and whose distance between the two triangles is 11 cm.",
+        "steps": [
+          {
+            "say": "Find the area of one triangular base: B = (1/2) × 8 × 5 = 20 cm^2.",
+            "why": "Capital B in V = B × h always stands for the area of the base polygon."
+          },
+          {
+            "say": "Identify the prism height: h = 11 cm.",
+            "why": "Prism height is the distance between the two parallel triangular bases."
+          },
+          {
+            "say": "Multiply base area by prism height: V = 20 × 11 = 220 cm^3.",
+            "why": "Volume stacks the 20 cm^2 base across 11 cm of length."
+          }
+        ],
+        "answer": "The volume is 220 cubic centimeters."
+      },
+      "try_it": [
+        {
+          "question": "A right triangular prism has a triangular base with base 10 inches and height 6 inches. The two triangular bases are 9 inches apart. What is the volume, in cubic inches?",
+          "kind": "numeric",
+          "answer": "270",
+          "hints": [
+            "First find the area of the triangle: B = (1/2) × 10 × 6.",
+            "Then multiply B by the prism height (9 inches)."
+          ],
+          "solution": [
+            "B = (1/2) × 10 × 6 = 30 square inches.",
+            "V = B × h = 30 × 9 = 270 cubic inches."
+          ],
+          "wrong": [
+            {
+              "answer": "540",
+              "feedback": "It looks like you multiplied 10 × 6 × 9 without taking 1/2 for the triangular base."
+            },
+            {
+              "answer": "30",
+              "feedback": "30 square inches is only the area of one triangular base. Multiply by the 9-inch distance between bases."
+            }
+          ]
+        },
+        {
+          "question": "A skateboard ramp is a right triangular prism resting on a rectangular side. Each triangular end has a base of 14 feet and a height of 3.5 feet, and the ramp is 4 feet wide between the two triangles. What is its volume, in cubic feet?",
+          "kind": "numeric",
+          "answer": "98",
+          "hints": [
+            "The two triangles are the bases! Find B = (1/2) × 14 × 3.5.",
+            "Multiply that base area by the 4-foot width between the triangles."
+          ],
+          "solution": [
+            "B = (1/2) × 14 × 3.5 = 7 × 3.5 = 24.5 square feet.",
+            "V = 24.5 × 4 = 98 cubic feet."
+          ],
+          "wrong": [
+            {
+              "answer": "196",
+              "feedback": "196 is the volume of a full rectangular box (14 × 3.5 × 4). Remember the 1/2 in the triangle area."
+            },
+            {
+              "answer": "24.5",
+              "feedback": "24.5 is the area of one triangular face. Multiply by 4 feet to get the 3D volume."
+            }
+          ]
+        }
+      ],
+      "mentor": "Two different heights show up in triangular prisms: the triangle's height (inside B) and the prism's height (distance between the two triangles). Label each one before multiplying!"
+    },
+    {
+      "heading": "Other right prisms and fractional edges",
+      "read": [
+        "Because `V = B × h` works for *any* right prism, you can swap in whatever base shape you have—parallelograms, trapezoids, or even irregular polygons—using the exact same idea.",
+        "For a **parallelogram base**, `B = b × h_base`. For a **trapezoid base**, average the two parallel sides first: `B = (1/2) × (b1 + b2) × h_base`.",
+        "Fractions and decimals follow the exact same rules: calculate `B` carefully with your fraction or decimal steps, then multiply by the prism's height `h`."
+      ],
+      "model": {
+        "caption": "Sample trapezoidal planter trough",
+        "rows": [
+          ["Step", "Calculation", "Result"],
+          ["1. Find base area B", "(1/2) × (6 + 10) × 4", "32 in^2"],
+          ["2. Multiply by prism length h = 15 in", "32 × 15", "480 in^3"]
+        ]
+      },
+      "example": {
+        "problem": "A concrete drainage block is a right prism with a trapezoid base. The trapezoid's parallel sides are 5.5 meters and 8.5 meters, its trapezoid height is 3 meters, and the block is 4.2 meters long between its trapezoid ends. What is its volume?",
+        "steps": [
+          {
+            "say": "Add the two parallel sides of the trapezoid: 5.5 + 8.5 = 14 meters.",
+            "why": "The trapezoid area formula starts by summing the two parallel bases."
+          },
+          {
+            "say": "Find the trapezoid base area: B = (1/2) × 14 × 3 = 7 × 3 = 21 m^2.",
+            "why": "Multiply half the sum of the bases by the trapezoid's height."
+          },
+          {
+            "say": "Multiply by the prism length (4.2 m): V = 21 × 4.2 = 88.2 m^3.",
+            "why": "21 × 4 = 84 and 21 × 0.2 = 4.2, giving 88.2 cubic meters."
+          }
+        ],
+        "answer": "The volume is 88.2 cubic meters."
+      },
+      "try_it": [
+        {
+          "question": "A right prism has a parallelogram base with base 7.5 cm and height 4 cm. The two parallelogram bases are 12 cm apart. What is its volume, in cubic centimeters?",
+          "kind": "numeric",
+          "answer": "360",
+          "hints": [
+            "The area of a parallelogram is base × height (no 1/2!).",
+            "Find B = 7.5 × 4, then multiply by 12."
+          ],
+          "solution": [
+            "B = 7.5 × 4 = 30 square centimeters.",
+            "V = 30 × 12 = 360 cubic centimeters."
+          ],
+          "wrong": [
+            {
+              "answer": "180",
+              "feedback": "You used 1/2 as if the base were a triangle! A parallelogram's area is base × height without dividing by 2."
+            }
+          ]
+        },
+        {
+          "question": "A storage bin is a right trapezoidal prism. The trapezoid base has parallel sides of 3/4 foot and 1 1/4 feet, and a trapezoid height of 2/3 foot. The bin is 3 feet long between its trapezoid ends. What is its volume, in cubic feet?",
+          "kind": "numeric",
+          "answer": "2",
+          "hints": [
+            "Start inside the parentheses of the trapezoid area: 3/4 + 1 1/4.",
+            "3/4 + 1 1/4 = 2. Now find B = (1/2) × 2 × (2/3), then multiply by 3."
+          ],
+          "solution": [
+            "Sum of parallel sides: 3/4 + 1 1/4 = 2 feet.",
+            "B = (1/2) × 2 × (2/3) = 2/3 square foot.",
+            "V = (2/3) × 3 = 2 cubic feet."
+          ],
+          "wrong": [
+            {
+              "answer": "4",
+              "feedback": "Don't forget the 1/2 in the trapezoid base area formula!"
+            },
+            {
+              "answer": "2/3",
+              "feedback": "2/3 square foot is the base area B. Multiply by the 3-foot prism length."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how friendly 3/4 + 1 1/4 turned out to be! Always add the two trapezoid bases together first before touching the 1/2."
+    },
+    {
+      "heading": "Working backward from a given volume",
+      "read": [
+        "Sometimes you already know a prism's **volume (`V`)** and need to find a **missing measurement**—like the prism's height `h`, its base area `B`, or an edge inside the triangle base.",
+        "Start with `V = B × h` and undo multiplication by dividing: **`h = V ÷ B`** and **`B = V ÷ h`**.",
+        "If you need a missing **triangle base or triangle height**, find `B` first (`B = V ÷ h`). Then plug into `B = (1/2) × b × h_tri`—and remember to **multiply `B` by `2`** before dividing by the known triangle measurement!"
+      ],
+      "model": {
+        "caption": "Solving backward from V = B × h",
+        "rows": [
+          ["What is missing", "How to find it"],
+          ["Prism height (h)", "h = V ÷ B"],
+          ["Base area (B)", "B = V ÷ h"],
+          ["Triangle base or height", "1. Find B = V ÷ h   2. Double B, then divide by the known triangle side"]
+        ]
+      },
+      "example": {
+        "problem": "A triangular prism display case has a volume of 432 cubic inches. Its triangular base has a base of 9 inches and a height of 8 inches. How tall is the prism?",
+        "steps": [
+          {
+            "say": "Find the triangular base area first: B = (1/2) × 9 × 8 = 36 in^2.",
+            "why": "Once you know B, you can divide V by B to find h."
+          },
+          {
+            "say": "Divide volume by base area: h = 432 ÷ 36 = 12 inches.",
+            "why": "Since V = B × h, dividing V ÷ B isolates h."
+          },
+          {
+            "say": "Check: 36 × 12 = 432 in^3. ✓",
+            "why": "Multiplying back confirms the prism height."
+          }
+        ],
+        "answer": "The prism is 12 inches tall."
+      },
+      "try_it": [
+        {
+          "question": "A triangular prism has a volume of 315 cubic centimeters and a prism height of 15 centimeters between its two bases. What is the area of one triangular base, in square centimeters?",
+          "kind": "numeric",
+          "answer": "21",
+          "hints": [
+            "Use V = B × h with V = 315 and h = 15.",
+            "Divide 315 by 15."
+          ],
+          "solution": [
+            "B = V ÷ h = 315 ÷ 15 = 21 square centimeters."
+          ],
+          "wrong": [
+            {
+              "answer": "42",
+              "feedback": "The question asks for the area of the base (B), not a triangle edge—divide volume by prism height and stop there without doubling."
+            }
+          ]
+        },
+        {
+          "question": "A right triangular prism has a volume of 240 cubic feet and a prism length of 12 feet between its two triangles. If the base of the triangle is 8 feet, what is the height of the triangle, in feet?",
+          "kind": "numeric",
+          "answer": "5",
+          "hints": [
+            "First find the triangle's area: B = 240 ÷ 12.",
+            "B = 20 ft^2. Now solve 20 = (1/2) × 8 × h_tri."
+          ],
+          "solution": [
+            "Step 1: B = 240 ÷ 12 = 20 square feet.",
+            "Step 2: 20 = (1/2) × 8 × h_tri = 4 × h_tri.",
+            "Step 3: h_tri = 20 ÷ 4 = 5 feet."
+          ],
+          "wrong": [
+            {
+              "answer": "2.5",
+              "feedback": "It looks like you forgot the 1/2 in the triangle area formula and divided 20 by 8 instead of 4."
+            },
+            {
+              "answer": "20",
+              "feedback": "20 square feet is the area of the triangle. Use the 8-foot base to find the triangle's height."
+            }
+          ]
+        }
+      ],
+      "mentor": "Working backward is a two-step habit: first find B, then unpack B. Take it one step at a time and check by multiplying forward!"
+    }
+  ],
+  "mistake": {
+    "problem": "Devon found the volume of a triangular prism whose triangle base is 6 cm, triangle height is 4 cm, and prism length is 10 cm.",
+    "work": [
+      "V = 6 × 4 × 10",
+      "V = 240 cm^3"
+    ],
+    "what_went_wrong": "Devon multiplied all three numbers together as if the prism were a rectangular box, forgetting the 1/2 in the triangle's base area.",
+    "fix": "Find the triangular base area first: B = (1/2) × 6 × 4 = 12 cm^2. Then multiply by the prism length: V = 12 × 10 = 120 cm^3."
+  },
+  "summary": [
+    "For any right prism, Volume = Base area × prism height (V = B × h), where capital B is the area of one polygon base.",
+    "Always find the two parallel bases first—even if the prism is resting on a rectangular side—and pick the matching area formula for B.",
+    "To solve backward from volume, divide V by B or h; when finding a missing triangle edge, double B before dividing by the known edge."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A right triangular prism has a triangular base with base 11 cm and height 8 cm. The prism is 13 cm long between its two triangles. What is its volume, in cubic centimeters?",
+      "kind": "numeric",
+      "answer": "572",
+      "hints": [
+        "Find the triangle base area first: B = (1/2) × 11 × 8.",
+        "Multiply B = 44 by 13."
+      ],
+      "solution": [
+        "B = (1/2) × 11 × 8 = 44 cm^2.",
+        "V = 44 × 13 = 572 cm^3."
+      ],
+      "wrong": [
+        {
+          "answer": "1144",
+          "feedback": "Don't forget the 1/2 when finding the area of the triangular base."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A right triangular prism has a triangular base with base 6.4 inches and height 4.5 inches, and a prism height of 5 inches. What is its volume, in cubic inches?",
+      "kind": "numeric",
+      "answer": "72",
+      "hints": [
+        "Calculate B = (1/2) × 6.4 × 4.5 (hint: (1/2) × 6.4 = 3.2).",
+        "Multiply 3.2 × 4.5 = 14.4, then multiply by 5."
+      ],
+      "solution": [
+        "B = (1/2) × 6.4 × 4.5 = 3.2 × 4.5 = 14.4 in^2.",
+        "V = 14.4 × 5 = 72 in^3."
+      ],
+      "wrong": [
+        {
+          "answer": "144",
+          "feedback": "You computed the rectangular volume 6.4 × 4.5 × 5 without taking 1/2 for the triangle."
+        },
+        {
+          "answer": "14.4",
+          "feedback": "14.4 is only the triangle's area. Multiply by the 5-inch prism height."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A right trapezoidal prism has a trapezoid base with parallel sides of 7 meters and 11 meters and a trapezoid height of 4 meters. The prism is 9 meters long between its trapezoid bases. What is its volume, in cubic meters?",
+      "kind": "numeric",
+      "answer": "324",
+      "hints": [
+        "Find the trapezoid base area: B = (1/2) × (7 + 11) × 4.",
+        "Multiply B = 36 by the 9-meter length."
+      ],
+      "solution": [
+        "B = (1/2) × (7 + 11) × 4 = (1/2) × 18 × 4 = 36 m^2.",
+        "V = 36 × 9 = 324 m^3."
+      ],
+      "wrong": [
+        {
+          "answer": "648",
+          "feedback": "Check the trapezoid area formula: remember to multiply by 1/2 after adding the two bases."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A right triangular prism has a volume of 198 cubic centimeters and a prism height of 11 centimeters. If the base of the triangle is 6 centimeters, what is the height of the triangle, in centimeters?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "First divide volume by prism height to find the triangle's area B: 198 ÷ 11.",
+        "B = 18 cm^2. Solve 18 = (1/2) × 6 × h_tri."
+      ],
+      "solution": [
+        "B = 198 ÷ 11 = 18 cm^2.",
+        "18 = (1/2) × 6 × h_tri = 3 × h_tri.",
+        "h_tri = 18 ÷ 3 = 6 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "Remember the 1/2 in the triangle area formula: (1/2) × 6 = 3, so divide 18 by 3 rather than 6."
+        },
+        {
+          "answer": "18",
+          "feedback": "18 is the triangle's area, not its height. Use the 6 cm base to find the height."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A backyard greenhouse is shaped like a right triangular prism that is 18 feet long. Its triangular front wall is 12 feet wide and 7.5 feet tall. How many cubic feet of air are inside the greenhouse?",
+      "kind": "numeric",
+      "answer": "810",
+      "hints": [
+        "Find the area of the triangular front wall: B = (1/2) × 12 × 7.5.",
+        "Multiply that base area by the 18-foot length of the greenhouse."
+      ],
+      "solution": [
+        "B = (1/2) × 12 × 7.5 = 6 × 7.5 = 45 ft^2.",
+        "V = 45 × 18 = 810 ft^3."
+      ],
+      "wrong": [
+        {
+          "answer": "1620",
+          "feedback": "Remember the 1/2 for the triangular front face!"
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A solid steel wedge is a right triangular prism whose triangular end has a base of 10 cm and a height of 6 cm, and whose width between the triangles is 8 cm. If each cubic centimeter of steel has a mass of 7.8 grams, what is the mass of the wedge, in grams?",
+      "kind": "numeric",
+      "answer": "1872",
+      "hints": [
+        "First find the volume of the wedge in cubic centimeters.",
+        "B = 30 cm^2 and V = 30 × 8 = 240 cm^3. Now multiply by 7.8 grams per cm^3."
+      ],
+      "solution": [
+        "B = (1/2) × 10 × 6 = 30 cm^2.",
+        "V = 30 × 8 = 240 cm^3.",
+        "Mass = 240 × 7.8 = 1,872 grams."
+      ],
+      "wrong": [
+        {
+          "answer": "240",
+          "feedback": "240 cm^3 is the volume. Multiply by 7.8 grams per cubic centimeter to find the mass."
+        },
+        {
+          "answer": "3744",
+          "feedback": "Check the volume first—did you remember the 1/2 in the triangle's base area?"
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "An aquarium is a right trapezoidal prism standing upright on its trapezoid base. The trapezoid base has parallel sides of 14 inches and 22 inches and a height of 10 inches. The tank is 25 inches tall, and it is filled 4/5 of the way to the top with water. How many cubic inches of water are in the tank?",
+      "kind": "numeric",
+      "answer": "3600",
+      "hints": [
+        "Find the trapezoid base area B = (1/2) × (14 + 22) × 10.",
+        "Multiply B by the filled water depth (4/5 of 25 inches = 20 inches), or find full volume and take 4/5 of it."
+      ],
+      "solution": [
+        "B = (1/2) × (14 + 22) × 10 = (1/2) × 36 × 10 = 180 in^2.",
+        "Full volume = 180 × 25 = 4,500 in^3.",
+        "Water volume = (4/5) × 4,500 = 3,600 in^3."
+      ],
+      "wrong": [
+        {
+          "answer": "4500",
+          "feedback": "4,500 in^3 is a completely full tank. The tank is only 4/5 full."
+        },
+        {
+          "answer": "7200",
+          "feedback": "Check the trapezoid base area: remember to multiply by 1/2 after adding 14 + 22."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does the prism volume formula V = B × h write B as a capital letter instead of lowercase b?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Capital B stands for the entire area of the base polygon, while lowercase b stands for a single side length.",
+        "Capital B stands for the longest edge of the prism.",
+        "Capital B means you only use it for rectangular boxes.",
+        "Capital B means you multiply the base length by 2."
+      ],
+      "answer": "Capital B stands for the entire area of the base polygon, while lowercase b stands for a single side length.",
+      "hints": [
+        "Look at the units: volume is cubic units, and h is a linear unit.",
+        "What kind of measurement times a length gives cubic units?"
+      ],
+      "solution": [
+        "Area (square units) × height (linear units) = volume (cubic units).",
+        "So capital B represents the 2D area of one whole base face, not a 1D edge length."
+      ],
+      "wrong": [
+        {
+          "answer": "Capital B stands for the longest edge of the prism.",
+          "feedback": "An edge × a height would give square units (area), not cubic units (volume)."
+        },
+        {
+          "answer": "Capital B means you only use it for rectangular boxes.",
+          "feedback": "V = B × h works for every right prism—triangular, trapezoidal, and rectangular!"
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A triangular prism rests flat on a table on one of its rectangular sides (12 cm long by 7 cm wide). Its triangular ends have a base of 7 cm and a height of 4 cm. Which expression gives the prism's volume?",
+      "kind": "multiple_choice",
+      "choices": [
+        "((1/2) × 7 × 4) × 12",
+        "(12 × 7) × 4",
+        "((1/2) × 12 × 7) × 4",
+        "7 × 4 × 12"
+      ],
+      "answer": "((1/2) × 7 × 4) × 12",
+      "hints": [
+        "Even when resting on a rectangle, the two parallel triangles are still the bases.",
+        "Find the area of one triangle first, then multiply by the distance between the two triangles."
+      ],
+      "solution": [
+        "The bases are the two parallel triangles: B = (1/2) × 7 × 4 = 14 cm^2.",
+        "The two triangles are 12 cm apart, so V = ((1/2) × 7 × 4) × 12 = 168 cm^3."
+      ],
+      "wrong": [
+        {
+          "answer": "(12 × 7) × 4",
+          "feedback": "12 × 7 is the rectangular side sitting on the table, not a prism base—the top edge doesn't match that rectangle."
+        },
+        {
+          "answer": "7 × 4 × 12",
+          "feedback": "This forgets the 1/2 in the area of the triangular base."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A rectangular aquarium holds 75 cubic feet of water when filled to a height of 2.5 feet. Its length is 6 feet. What is its width, in feet?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Use V = l × w × h with V = 75, l = 6, and h = 2.5.",
+        "Multiply 6 × 2.5 = 15, then divide 75 by 15."
+      ],
+      "solution": [
+        "75 = 6 × w × 2.5 = 15 × w.",
+        "w = 75 ÷ 15 = 5 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "12.5",
+          "feedback": "12.5 only divides by 6. Don't forget to also divide by the 2.5-foot height."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A kite-shaped floor tile is made by joining two identical triangles along a shared 10 cm base. Each triangle has a height of 6.5 cm. What is the total area of the tile, in square centimeters?",
+      "kind": "numeric",
+      "answer": "65",
+      "hints": [
+        "Find the area of one triangle: (1/2) × 10 × 6.5.",
+        "Since there are 2 identical triangles, double one triangle's area."
+      ],
+      "solution": [
+        "One triangle: (1/2) × 10 × 6.5 = 32.5 cm^2.",
+        "Two identical triangles: 2 × 32.5 = 65 cm^2."
+      ],
+      "wrong": [
+        {
+          "answer": "32.5",
+          "feedback": "32.5 cm^2 is the area of only one of the two triangles."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A wooden block is a right prism with an L-shaped base made of two non-overlapping rectangles: one is 8 cm by 3 cm, and the other is 4 cm by 3 cm. If the prism is 12.5 cm long between its two L-shaped ends, what is its volume, in cubic centimeters?",
+      "kind": "numeric",
+      "answer": "450",
+      "hints": [
+        "First find the total area B of the L-shaped base by adding the areas of its two rectangles.",
+        "B = 24 + 12 = 36 cm^2. Now multiply B by the 12.5 cm prism length."
+      ],
+      "solution": [
+        "Base area B = (8 × 3) + (4 × 3) = 24 + 12 = 36 cm^2.",
+        "V = B × h = 36 × 12.5 = 450 cm^3. (36 × 12 = 432 and 36 × 0.5 = 18; 432 + 18 = 450.)"
+      ],
+      "wrong": [
+        {
+          "answer": "300",
+          "feedback": "300 only counts the larger 8 × 3 rectangle. Include the 4 × 3 part of the L-shape too."
+        },
+        {
+          "answer": "36",
+          "feedback": "36 cm^2 is the area of the L-shaped base. Multiply by 12.5 cm to get the 3D volume."
+        }
+      ]
+    }
+  ]
+}

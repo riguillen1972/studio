@@ -1,0 +1,646 @@
+{
+  "version": 2,
+  "skill_id": "7.circle-parts",
+  "title": "Radius, diameter and pi",
+  "hook": "A marching band director wants to chalk a giant circle in the middle of the practice field—18 yards from the center pole out to the edge. How wide is the circle straight across from one side to the other, and how many yards of chalk line will it take to trace the entire outer loop? Today you'll see how one special constant, pi (π), connects every circle's center, width, and outer edge.",
+  "goal": "I can convert between radius and diameter, explain what pi (π) means, and use C ÷ d = π to find circumference or missing circle measurements.",
+  "vocabulary": [
+    {
+      "term": "radius (r)",
+      "meaning": "the distance from the center of a circle to any point on its outer edge",
+      "example": "A circular dartboard that measures 18 inches straight across has a radius of 9 inches."
+    },
+    {
+      "term": "diameter (d)",
+      "meaning": "the distance straight across a circle through its center, equal to twice the radius (d = 2 × r)",
+      "example": "A round dog bowl with a radius of 3.5 inches has a diameter of 2 × 3.5 = 7 inches."
+    },
+    {
+      "term": "circumference (C)",
+      "meaning": "the total distance all the way around the outside edge of a circle",
+      "example": "A circular table with a diameter of 4 feet has a circumference of about 3.14 × 4 = 12.56 feet."
+    },
+    {
+      "term": "pi (π)",
+      "meaning": "the constant ratio of a circle's circumference to its diameter (C ÷ d), approximated as 3.14 or 22/7",
+      "example": "For any circle, dividing its circumference by its diameter always gives about 3.14."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "What is 3.14 × 16?",
+      "kind": "numeric",
+      "answer": "50.24",
+      "hints": [
+        "Multiply 314 × 16 as whole numbers first, then place the decimal point.",
+        "314 × 10 = 3,140 and 314 × 6 = 1,884. Add them, then count 2 decimal places from the right."
+      ],
+      "solution": [
+        "314 × 10 = 3,140 and 314 × 6 = 1,884.",
+        "3,140 + 1,884 = 5,024.",
+        "Place 2 decimal places from the right: 50.24."
+      ],
+      "wrong": [
+        {
+          "answer": "502.4",
+          "feedback": "Check the decimal point! 3.14 has 2 digits after the decimal point, so your answer needs 2 decimal places too."
+        },
+        {
+          "answer": "49.24",
+          "feedback": "Recheck the addition when multiplying 314 × 16: 3,140 + 1,884 carries a 1 into the thousands place."
+        }
+      ]
+    },
+    {
+      "question": "Nora buys 3 bags of potting soil that cost $6.45 each and pays with a $25 bill. How much change should she get back, in dollars?",
+      "kind": "numeric",
+      "answer": "5.65",
+      "hints": [
+        "First find the total cost of 3 bags by multiplying 6.45 × 3.",
+        "Subtract that total cost from 25.00."
+      ],
+      "solution": [
+        "Total cost: 3 × 6.45 = 19.35 dollars.",
+        "Change: 25.00 − 19.35 = 5.65 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "19.35",
+          "feedback": "19.35 is what the 3 bags cost. Subtract that total from $25 to find the change."
+        },
+        {
+          "answer": "18.55",
+          "feedback": "It looks like you subtracted only 1 bag of soil. Multiply $6.45 by 3 bags first."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Radius and diameter: half and double",
+      "read": [
+        "Every point on a circle sits the same distance from its center. That center-to-edge distance is the **radius (`r`)**.",
+        "When you draw two radii in opposite directions through the center, they form one straight line all the way across the circle—the **diameter (`d`)**. So the diameter is always twice the radius (**`d = 2 × r`**), and the radius is always half the diameter (**`r = d ÷ 2`**).",
+        "Be careful: a line segment connecting two edges of a circle that does *not* pass through the center is shorter than the diameter. A true diameter always goes right through the middle."
+      ],
+      "model": {
+        "caption": "Radius and diameter of everyday circles",
+        "rows": [
+          ["Object", "Radius (r)", "Diameter (d)", "Rule used"],
+          ["Drink coaster", "2.2 in", "4.4 in", "d = 2 × 2.2"],
+          ["Frying pan", "5.5 in", "11 in", "r = 11 ÷ 2"],
+          ["Sewer lid", "0.35 m", "0.7 m", "d = 2 × 0.35"],
+          ["Park fountain", "7.8 ft", "15.6 ft", "r = 15.6 ÷ 2"]
+        ]
+      },
+      "example": {
+        "problem": "A circular splash pad has a diameter of 14.5 meters, with a water spout at the exact center. How far is the spout from the edge, and what would the new diameter be if builders extended the radius by 1.25 meters?",
+        "steps": [
+          {
+            "say": "Identify the starting measurement: d = 14.5 meters.",
+            "why": "The distance straight across through the center is the diameter."
+          },
+          {
+            "say": "Divide by 2 to find the radius: r = 14.5 ÷ 2 = 7.25 meters.",
+            "why": "The center-to-edge distance is always half the diameter."
+          },
+          {
+            "say": "Add the 1.25-meter extension to the radius: new r = 7.25 + 1.25 = 8.5 meters.",
+            "why": "Extending the radius pushes the edge 1.25 meters farther from the center in every direction."
+          },
+          {
+            "say": "Double the new radius to find the new diameter: new d = 2 × 8.5 = 17 meters.",
+            "why": "A diameter is always twice the radius (adding 1.25 m on both sides adds 2.5 m total to 14.5 m)."
+          }
+        ],
+        "answer": "The spout is 7.25 meters from the edge, and the new diameter is 17 meters."
+      },
+      "try_it": [
+        {
+          "question": "A round trampoline mat has a radius of 6.75 feet. What is its diameter, in feet?",
+          "kind": "numeric",
+          "answer": "13.5",
+          "hints": [
+            "The diameter stretches across two radii through the center.",
+            "Multiply 6.75 by 2."
+          ],
+          "solution": [
+            "d = 2 × r = 2 × 6.75 = 13.5 feet."
+          ],
+          "wrong": [
+            {
+              "answer": "3.375",
+              "feedback": "You divided by 2, which would go from diameter to radius. Here you already have the radius, so double it."
+            },
+            {
+              "answer": "12.5",
+              "feedback": "Check the tenths: 2 × 0.75 = 1.5, so 12 + 1.5 gives more than 12.5."
+            }
+          ]
+        },
+        {
+          "question": "A circular wall mirror has a diameter of 23.4 inches. What is its radius, in inches?",
+          "kind": "numeric",
+          "answer": "11.7",
+          "hints": [
+            "The radius goes from the center to the edge—halfway across.",
+            "Divide 23.4 by 2."
+          ],
+          "solution": [
+            "r = d ÷ 2 = 23.4 ÷ 2 = 11.7 inches."
+          ],
+          "wrong": [
+            {
+              "answer": "46.8",
+              "feedback": "You doubled the diameter! A radius is shorter than the diameter, so divide by 2."
+            },
+            {
+              "answer": "11.2",
+              "feedback": "Remember 23 ÷ 2 = 11 with 1 left over, so you are dividing 1.4 by 2 for the tenths place."
+            }
+          ]
+        }
+      ],
+      "mentor": "Radius is the short word (center to edge), and diameter is the longer word (all the way across). Keep that pair straight and half your circle work is already done!"
+    },
+    {
+      "heading": "Discovering pi: circumference divided by diameter",
+      "read": [
+        "Imagine wrapping a piece of string snugly around a soup can, then laying that string out flat. That distance around the circle is its **circumference (`C`)**.",
+        "If you divide **any** circle's circumference by its diameter (**`C ÷ d`**), something amazing happens: whether the circle is a coin or a basketball court, the quotient is always the exact same constant! We call that constant **pi (`π`)**.",
+        "Because `π` is a decimal that goes on forever without repeating (`3.14159…`), we usually round it to **`3.14`** or use the fraction **`22/7`** (which is handy whenever `d` or `r` is a multiple of `7`). Flipping `π = C ÷ d` around gives **`C = π × d`** and **`C = 2 × π × r`**."
+      ],
+      "model": {
+        "caption": "Checking C ÷ d on real circles",
+        "rows": [
+          ["Object", "Circumference (C)", "Diameter (d)", "C ÷ d"],
+          ["Soup can", "23.55 cm", "7.5 cm", "3.14"],
+          ["Basketball rim", "56.52 in", "18 in", "3.14"],
+          ["Patio ring", "21.98 m", "7 m", "3.14"],
+          ["Barrel lid", "44 in", "14 in", "22/7 (≈ 3.14)"]
+        ]
+      },
+      "example": {
+        "problem": "A baker measures a round cake pan: its circumference is 28.26 inches and its diameter is 9 inches. Check the ratio C ÷ d, then estimate the circumference of a larger pan with a 14-inch diameter using 22/7 for π.",
+        "steps": [
+          {
+            "say": "Divide the measured circumference by the diameter: 28.26 ÷ 9 = 3.14.",
+            "why": "Every circle's circumference ÷ diameter equals π (about 3.14)."
+          },
+          {
+            "say": "Choose 22/7 for π on the 14-inch pan because 14 is a multiple of 7.",
+            "why": "When the diameter divides evenly by 7, multiplying by 22/7 cancels the 7 cleanly."
+          },
+          {
+            "say": "Multiply C = π × d = (22/7) × 14 = 22 × 2 = 44 inches.",
+            "why": "14 ÷ 7 = 2, and 22 × 2 = 44."
+          }
+        ],
+        "answer": "C ÷ d = 3.14, and the 14-inch pan's circumference is about 44 inches."
+      },
+      "try_it": [
+        {
+          "question": "A science student wraps a tape measure around a bucket lid and finds a circumference of 37.68 cm and a diameter of 12 cm. What value does the student get for circumference ÷ diameter?",
+          "kind": "numeric",
+          "answer": "3.14",
+          "hints": [
+            "Divide the circumference (37.68) by the diameter (12).",
+            "12 × 3 = 36, leaving 1.68. Divide 1.68 by 12."
+          ],
+          "solution": [
+            "C ÷ d = 37.68 ÷ 12 = 3.14."
+          ],
+          "wrong": [
+            {
+              "answer": "452.16",
+              "feedback": "You multiplied instead of dividing! To check pi, divide circumference by diameter."
+            },
+            {
+              "answer": "3.16",
+              "feedback": "Check 1.68 ÷ 12: 12 × 14 = 168, so 1.68 ÷ 12 = 0.14."
+            }
+          ]
+        },
+        {
+          "question": "A circular koi pond has a diameter of 21 feet. Using 22/7 for π, what is its circumference, in feet?",
+          "kind": "numeric",
+          "answer": "66",
+          "hints": [
+            "Use C = π × d with π = 22/7 and d = 21.",
+            "First divide 21 by 7, then multiply by 22."
+          ],
+          "solution": [
+            "C = (22/7) × 21 = 22 × (21 ÷ 7) = 22 × 3 = 66 feet."
+          ],
+          "wrong": [
+            {
+              "answer": "132",
+              "feedback": "21 is already the diameter, not the radius, so you don't need to double it."
+            },
+            {
+              "answer": "33",
+              "feedback": "Don't divide by 2—circumference uses the full diameter, C = π × d."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how 22/7 turns ugly decimal multiplication into quick mental math whenever a diameter or radius is a multiple of 7!"
+    },
+    {
+      "heading": "Moving between radius, diameter, and circumference",
+      "read": [
+        "Once you know `C = π × d` and `d = 2 × r`, you can travel in either direction around a circle. Always pause first to check **what measurement you were given** and **which measurement the question asks for**.",
+        "Going **forward** from `r` to `C`: double `r` first to get `d`, then multiply by `π` (`C = 2 × π × r`). Going **backward** from `C` to `d`: divide by `π` (`d = C ÷ π`).",
+        "Need `r` when you are given `C`? Divide `C` by `π` to get `d`, then divide `d` by `2` to get `r`."
+      ],
+      "model": {
+        "caption": "Circle conversion map",
+        "rows": [
+          ["You know", "You want", "What to do"],
+          ["r", "C", "Double r to get d, then multiply by π"],
+          ["d", "C", "Multiply d by π"],
+          ["C", "d", "Divide C by π"],
+          ["C", "r", "Divide C by π to get d, then divide by 2"]
+        ]
+      },
+      "example": {
+        "problem": "A dog agility ring is a circle with a circumference of 43.96 meters. Using 3.14 for π, what is the radius of the ring, in meters?",
+        "steps": [
+          {
+            "say": "You know C = 43.96 meters and want the radius r.",
+            "why": "Check the starting and ending measurements so you don't stop halfway at diameter."
+          },
+          {
+            "say": "Find the diameter first by dividing C by π: d = 43.96 ÷ 3.14 = 14 meters.",
+            "why": "Dividing by π undoes C = π × d. (Notice 4,396 ÷ 314 = 14.)"
+          },
+          {
+            "say": "Divide the diameter by 2 to get the radius: r = 14 ÷ 2 = 7 meters.",
+            "why": "Radius is half the diameter."
+          },
+          {
+            "say": "Check forward: 2 × 3.14 × 7 = 43.96 meters. ✓",
+            "why": "Plugging your radius back into C = 2 × π × r confirms the arithmetic."
+          }
+        ],
+        "answer": "The radius of the ring is 7 meters."
+      },
+      "try_it": [
+        {
+          "question": "A circular patio has a radius of 4.5 meters. Using 3.14 for π, what is its circumference, in meters? Round to the nearest hundredth if needed.",
+          "kind": "numeric",
+          "answer": "28.26",
+          "hints": [
+            "You are given the radius (r = 4.5), so first double it to get the diameter.",
+            "d = 2 × 4.5 = 9 meters. Now multiply 3.14 × 9."
+          ],
+          "solution": [
+            "Diameter: d = 2 × 4.5 = 9 meters.",
+            "Circumference: C = 3.14 × 9 = 28.26 meters."
+          ],
+          "wrong": [
+            {
+              "answer": "14.13",
+              "feedback": "It looks like you multiplied 3.14 × 4.5 without doubling the radius to get the diameter first."
+            },
+            {
+              "answer": "56.52",
+              "feedback": "Check how many times you doubled: C = 2 × π × r, so multiply 3.14 × 9, not 3.14 × 18."
+            }
+          ]
+        },
+        {
+          "question": "A circular archery target has a circumference of 88 inches. Using 22/7 for π, what is its radius, in inches?",
+          "kind": "numeric",
+          "answer": "14",
+          "hints": [
+            "First find the diameter by dividing 88 by 22/7 (which is 88 × 7/22).",
+            "Once you have the diameter, divide by 2 to get the radius."
+          ],
+          "solution": [
+            "d = C ÷ π = 88 ÷ (22/7) = 88 × (7/22) = 4 × 7 = 28 inches.",
+            "r = d ÷ 2 = 28 ÷ 2 = 14 inches."
+          ],
+          "wrong": [
+            {
+              "answer": "28",
+              "feedback": "28 inches is the diameter! The question asks for the radius, so take half of 28."
+            },
+            {
+              "answer": "44",
+              "feedback": "44 is half of the circumference, not the radius. Divide by π (22/7) to get the diameter first."
+            }
+          ]
+        }
+      ],
+      "mentor": "When working backward from circumference, students often stop at the diameter. Always re-read the final sentence: did it ask for d or r?"
+    }
+  ],
+  "mistake": {
+    "problem": "Leo was asked to find the circumference of a circle with radius 6 cm using 3.14 for π.",
+    "work": [
+      "C = π × 6",
+      "C = 3.14 × 6 = 18.84 cm"
+    ],
+    "what_went_wrong": "Leo plugged the radius (6 cm) into the diameter formula C = π × d without doubling it first.",
+    "fix": "Double the radius to get the diameter (d = 2 × 6 = 12 cm), then multiply by π: C = 3.14 × 12 = 37.68 cm."
+  },
+  "summary": [
+    "Diameter is twice the radius (d = 2 × r) and radius is half the diameter (r = d ÷ 2).",
+    "For every circle, circumference ÷ diameter equals the constant pi (π), approximated as 3.14 or 22/7.",
+    "Use C = π × d (or 2 × π × r) to find circumference, and divide C by π to work backward to diameter (and by 2 again for radius)."
+  ],
+  "faith": "No matter how tiny or enormous a circle is, its circumference divided by its diameter never changes—a quiet reminder of steady order in creation (Psalm 19:1).",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A circular tambourine has a diameter of 17.5 centimeters. What is its radius, in centimeters?",
+      "kind": "numeric",
+      "answer": "8.75",
+      "hints": [
+        "The radius is half the diameter.",
+        "Divide 17.5 by 2."
+      ],
+      "solution": [
+        "r = 17.5 ÷ 2 = 8.75 centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "35",
+          "feedback": "You doubled the diameter instead of taking half. Radius is shorter than diameter."
+        },
+        {
+          "answer": "8.25",
+          "feedback": "Check 1.5 ÷ 2: 17 ÷ 2 = 8 with 1 left over, so divide 1.5 by 2 to get 0.75."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A circular lid has a radius of 8.4 inches. What is its diameter, in inches?",
+      "kind": "numeric",
+      "answer": "16.8",
+      "hints": [
+        "Diameter stretches straight across two radii.",
+        "Multiply 8.4 by 2."
+      ],
+      "solution": [
+        "d = 2 × 8.4 = 16.8 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "4.2",
+          "feedback": "4.2 divides by 2, which goes from diameter to radius. Here you want the diameter, so multiply by 2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A circle has a radius of 14 centimeters. Using 22/7 for π, what is its circumference, in centimeters?",
+      "kind": "numeric",
+      "answer": "88",
+      "hints": [
+        "Double the radius first to find the diameter.",
+        "d = 28 cm. Now multiply (22/7) × 28."
+      ],
+      "solution": [
+        "d = 2 × 14 = 28 cm.",
+        "C = (22/7) × 28 = 22 × 4 = 88 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "44",
+          "feedback": "You multiplied (22/7) × 14 without doubling the radius to get the diameter first."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A circle has a circumference of 50.24 meters. Using 3.14 for π, what is its radius, in meters?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "Divide 50.24 by 3.14 to find the diameter first.",
+        "Once you find the diameter (16 meters), divide by 2 for the radius."
+      ],
+      "solution": [
+        "d = 50.24 ÷ 3.14 = 16 meters.",
+        "r = 16 ÷ 2 = 8 meters."
+      ],
+      "wrong": [
+        {
+          "answer": "16",
+          "feedback": "16 meters is the diameter! Divide by 2 to get the radius."
+        },
+        {
+          "answer": "25.12",
+          "feedback": "25.12 only divides by 2. You must divide by π (3.14) to find the diameter first."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A park merry-go-round has a diameter of 10.5 feet. A metal safety rail runs all the way around its outside edge. Using 22/7 for π, how many feet long is the safety rail?",
+      "kind": "numeric",
+      "answer": "33",
+      "hints": [
+        "The rail follows the outside edge, which is the circumference.",
+        "Use C = (22/7) × 10.5. Notice 10.5 ÷ 7 = 1.5."
+      ],
+      "solution": [
+        "C = π × d = (22/7) × 10.5.",
+        "10.5 ÷ 7 = 1.5, and 22 × 1.5 = 33 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "16.5",
+          "feedback": "10.5 is already the diameter, so don't divide it in half."
+        },
+        {
+          "answer": "66",
+          "feedback": "You doubled 10.5 as if it were the radius, but 10.5 feet is the diameter."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Maya wraps a measuring tape around a circular oak tree trunk and gets 75.36 inches. Using 3.14 for π, what is the radius of the tree trunk, in inches?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "The tape around the trunk measures the circumference (75.36 in). First divide by 3.14 to find the diameter.",
+        "Once you find d = 24 inches, divide by 2 to get the radius."
+      ],
+      "solution": [
+        "d = 75.36 ÷ 3.14 = 24 inches.",
+        "r = 24 ÷ 2 = 12 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "24",
+          "feedback": "24 inches is the distance straight through the trunk (the diameter). Take half for the radius."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A track coach sets up cones around a circular warm-up ring that has a radius of 15 meters. She places 1 cone every 3.14 meters along the edge. Using 3.14 for π, how many cones does she place around the ring?",
+      "kind": "numeric",
+      "answer": "30",
+      "hints": [
+        "First find the circumference of the warm-up ring: C = 2 × 3.14 × 15.",
+        "Then divide the circumference by 3.14 meters per cone. (Hint: look for a shortcut before multiplying!)"
+      ],
+      "solution": [
+        "Diameter = 2 × 15 = 30 meters.",
+        "Circumference = 3.14 × 30 = 94.2 meters.",
+        "Number of cones = 94.2 ÷ 3.14 = 30 cones."
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "15 is the radius! You need the full circumference (using diameter = 2 × 15) before dividing by 3.14."
+        },
+        {
+          "answer": "94.2",
+          "feedback": "94.2 meters is the circumference of the ring. Now divide by 3.14 meters to count the cones."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Circle A has a radius of 3 cm, and Circle B has a radius of 9 cm. How does the ratio (circumference ÷ diameter) of Circle B compare to that of Circle A?",
+      "kind": "multiple_choice",
+      "choices": [
+        "They are equal, because C ÷ d equals π for every circle.",
+        "Circle B's ratio is 3 times larger, because its radius is 3 times larger.",
+        "Circle B's ratio is 9 times larger.",
+        "Circle A's ratio is larger, because smaller circles bend tighter."
+      ],
+      "answer": "They are equal, because C ÷ d equals π for every circle.",
+      "hints": [
+        "Remember what π means: it is the ratio C ÷ d.",
+        "When a circle's diameter triples, its circumference also triples—so what happens when you divide them?"
+      ],
+      "solution": [
+        "When the radius and diameter triple, the circumference also triples.",
+        "So (3C) ÷ (3d) = C ÷ d = π. The ratio stays the exact same for every circle."
+      ],
+      "wrong": [
+        {
+          "answer": "Circle B's ratio is 3 times larger, because its radius is 3 times larger.",
+          "feedback": "Circle B's circumference IS 3 times larger, yet its diameter is ALSO 3 times larger, so their ratio doesn't change."
+        },
+        {
+          "answer": "Circle B's ratio is 9 times larger.",
+          "feedback": "That describes area scaling (3^2 = 9), not the ratio C ÷ d."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A student draws a straight line segment across a circle connecting two points on the edge, and measures it as 10 cm. The segment does NOT pass through the center. What must be true about the circle's diameter?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The diameter is greater than 10 cm.",
+        "The diameter equals 10 cm.",
+        "The diameter is 5 cm.",
+        "The diameter is less than 10 cm."
+      ],
+      "answer": "The diameter is greater than 10 cm.",
+      "hints": [
+        "Think about the widest possible straight line inside a circle.",
+        "A chord that misses the center is always shorter than a chord through the center."
+      ],
+      "solution": [
+        "The diameter goes straight through the center, making it the longest distance across the circle.",
+        "Since a 10 cm segment misses the center, the true diameter must be longer than 10 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "The diameter equals 10 cm.",
+          "feedback": "A segment is only a diameter if it passes through the center of the circle."
+        },
+        {
+          "answer": "The diameter is 5 cm.",
+          "feedback": "5 cm would be half of 10 cm, which can't be the widest distance across a circle that already fits a 10 cm line."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find 18.72 ÷ 2.4.",
+      "kind": "numeric",
+      "answer": "7.8",
+      "hints": [
+        "Multiply both numbers by 10 so the divisor becomes a whole number: 187.2 ÷ 24.",
+        "24 × 7 = 168. Subtract from 187, then bring down the 2."
+      ],
+      "solution": [
+        "Shift both decimal points right 1 place: 187.2 ÷ 24.",
+        "24 × 7 = 168, and 187 − 168 = 19. Bring down 2 → 19.2 (192 tenths).",
+        "192 ÷ 24 = 8, so the quotient is 7.8."
+      ],
+      "wrong": [
+        {
+          "answer": "0.78",
+          "feedback": "Estimate first: 18 ÷ 2 = 9, so the answer must be close to 8, not 0.78."
+        },
+        {
+          "answer": "78",
+          "feedback": "Estimate first: 18 ÷ 2 = 9. Remember to keep the decimal point in 187.2 when dividing by 24."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "At a school fundraiser, Marcus buys 3.5 pounds of trail mix at $4.20 per pound and one bottle of juice for $1.85. What is his total cost, in dollars?",
+      "kind": "numeric",
+      "answer": "16.55",
+      "hints": [
+        "First find the cost of the trail mix: 3.5 × 4.20.",
+        "Add $1.85 to the trail mix cost."
+      ],
+      "solution": [
+        "Trail mix: 3 × 4.20 = 12.60 and 0.5 × 4.20 = 2.10, so 12.60 + 2.10 = 14.70 dollars.",
+        "Total: 14.70 + 1.85 = 16.55 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "14.7",
+          "feedback": "14.70 is only the trail mix. Remember to add the $1.85 bottle of juice."
+        },
+        {
+          "answer": "9.55",
+          "feedback": "Check how you handled 3.5 × 4.20: 3 pounds alone cost $12.60."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A circular courtyard has a circumference of 131.88 meters. A circular flower bed in its center has a radius equal to 1/3 of the courtyard's radius. Using 3.14 for π, what is the diameter of the flower bed, in meters?",
+      "kind": "numeric",
+      "answer": "14",
+      "hints": [
+        "Start by finding the courtyard's diameter: 131.88 ÷ 3.14.",
+        "Find the courtyard's radius, take 1/3 of it for the flower bed's radius, then double that to get the flower bed's diameter!"
+      ],
+      "solution": [
+        "Courtyard diameter: 131.88 ÷ 3.14 = 42 meters.",
+        "Courtyard radius: 42 ÷ 2 = 21 meters.",
+        "Flower bed radius: (1/3) × 21 = 7 meters.",
+        "Flower bed diameter: 2 × 7 = 14 meters. (Notice: 1/3 of the radius also means 1/3 of the diameter, and 42 ÷ 3 = 14!)"
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "7 meters is the flower bed's radius. The question asks for its diameter, so double 7."
+        },
+        {
+          "answer": "42",
+          "feedback": "42 meters is the diameter of the whole courtyard. Take 1/3 of it for the flower bed."
+        }
+      ]
+    }
+  ]
+}

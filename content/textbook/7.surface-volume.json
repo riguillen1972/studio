@@ -1,0 +1,659 @@
+{
+  "version": 2,
+  "skill_id": "7.surface-volume",
+  "title": "Surface area and volume of prisms",
+  "hook": "A neighborhood volunteer crew is building raised garden troughs and waterproof supply tents for a community park. For the troughs, they need to know both how much soil fits inside and how much cedar wood covers the outside—and an open top changes one of those numbers without touching the other! How do you decide whether a real-world problem needs surface area or volume, and compute both for rectangular, triangular, and trapezoidal prisms and pyramids?",
+  "goal": "I can solve real-world problems using the surface area and volume of rectangular, triangular, and trapezoidal right prisms, as well as the surface area of pyramids.",
+  "vocabulary": [
+    {
+      "term": "surface area (SA)",
+      "meaning": "the total area of all outside faces of a 3D figure, measured in square units (like ft^2 or cm^2)",
+      "example": "Paint, wood siding, fabric, and wrapping paper measure surface area."
+    },
+    {
+      "term": "volume (V)",
+      "meaning": "the amount of 3D space inside a solid, measured in cubic units (like ft^3 or cm^3)",
+      "example": "Soil, water, sand, and concrete measure volume."
+    },
+    {
+      "term": "trapezoidal prism",
+      "meaning": "a right prism whose two parallel bases are trapezoids, connected by 4 rectangular lateral faces",
+      "example": "A feeding trough with a narrow flat bottom and wider open top is shaped like a trapezoidal prism."
+    },
+    {
+      "term": "open-top prism",
+      "meaning": "a prism missing its top face (such as an uncovered planter or pool); its surface area leaves out that face while its volume stays the same",
+      "example": "An open-top rectangular box has 5 faces to paint instead of 6."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A rectangular storage tote is 2.5 feet long, 1.5 feet wide, and 1.2 feet tall. What is its volume, in cubic feet?",
+      "kind": "numeric",
+      "answer": "4.5",
+      "hints": [
+        "Multiply length × width × height.",
+        "2.5 × 1.5 = 3.75 (or 2.5 × 1.2 = 3, then multiply by 1.5)."
+      ],
+      "solution": [
+        "V = 2.5 × 1.5 × 1.2 = (2.5 × 1.2) × 1.5 = 3 × 1.5 = 4.5 cubic feet."
+      ],
+      "wrong": [
+        {
+          "answer": "5.2",
+          "feedback": "Volume multiplies the three dimensions rather than adding 2.5 + 1.5 + 1.2."
+        },
+        {
+          "answer": "3.75",
+          "feedback": "3.75 is only the bottom area (2.5 × 1.5). Multiply by the 1.2-foot height too."
+        }
+      ]
+    },
+    {
+      "question": "A square pyramid display stand has a base edge of 5 inches and a slant height of 9 inches. What is its total surface area, in square inches?",
+      "kind": "numeric",
+      "answer": "115",
+      "hints": [
+        "Find the square base (5 × 5) plus the 4 lateral triangles (4 × (1/2) × 5 × 9).",
+        "25 + 90 = ?"
+      ],
+      "solution": [
+        "Square base: 5 × 5 = 25 in^2.",
+        "4 triangles: 4 × ((1/2) × 5 × 9) = 4 × 22.5 = 90 in^2.",
+        "Total SA = 25 + 90 = 115 in^2."
+      ],
+      "wrong": [
+        {
+          "answer": "90",
+          "feedback": "90 in^2 is only the 4 side triangles. Add the 5 × 5 square base."
+        },
+        {
+          "answer": "205",
+          "feedback": "Don't forget the 1/2 in each triangle's area!"
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Surface area vs. volume (and open-top shapes)",
+      "read": [
+        "Before touching a single number in a 3D word problem, ask: **Am I covering the outside or filling the inside?**",
+        "Covering, painting, lining, wrapping, or building walls uses **surface area** (square units). Filling with water, soil, air, grain, or concrete uses **volume** (cubic units).",
+        "Watch closely for **open-top** or **no-lid** objects like planter boxes, aquariums, and pools. Leaving off the top lid removes one face from the **surface area**, while the **volume** inside does not change at all!"
+      ],
+      "model": {
+        "caption": "Choosing the right measurement",
+        "rows": [
+          ["Real-world clues", "Measurement", "Units", "Watch out for"],
+          ["Paint, wood, fabric, glass, wrap", "Surface area", "Square (ft^2, cm^2)", "Any open or missing faces"],
+          ["Water, soil, sand, air, capacity", "Volume", "Cubic (ft^3, cm^3)", "Whether it is filled all the way or partway"]
+        ]
+      },
+      "example": {
+        "problem": "An open-top rectangular cedar planter box is 4 feet long, 2 feet wide, and 1.5 feet tall. How many cubic feet of soil fill it, and how many square feet of wood are needed for its bottom and 4 sides (no lid)?",
+        "steps": [
+          {
+            "say": "Find the soil volume: V = 4 × 2 × 1.5 = 12 ft^3.",
+            "why": "Soil fills the inside space, and having no lid does not change the volume."
+          },
+          {
+            "say": "Find the bottom wood panel: 4 × 2 = 8 ft^2 (only 1 of these, because there is no lid).",
+            "why": "Skipping the second 4 × 2 face accounts for the open top."
+          },
+          {
+            "say": "Find the 4 side panels: 2 × (4 × 1.5) + 2 × (2 × 1.5) = 12 + 6 = 18 ft^2.",
+            "why": "The front/back and left/right walls each come in matching pairs."
+          },
+          {
+            "say": "Add bottom and 4 sides: 8 + 18 = 26 ft^2 of wood.",
+            "why": "All 5 wooden faces together give the open-top surface area."
+          }
+        ],
+        "answer": "It holds 12 cubic feet of soil and uses 26 square feet of wood."
+      },
+      "try_it": [
+        {
+          "question": "An open-top glass fish tank is 24 inches long, 12 inches wide, and 16 inches tall. How many square inches of glass are used to make the bottom and 4 sides (with no top lid)?",
+          "kind": "numeric",
+          "answer": "1440",
+          "hints": [
+            "There is only 1 bottom (24 × 12) and no top.",
+            "Add the bottom (288), two front/back sides (2 × 24 × 16), and two end sides (2 × 12 × 16)."
+          ],
+          "solution": [
+            "Bottom only: 24 × 12 = 288 in^2.",
+            "Front and back: 2 × (24 × 16) = 768 in^2.",
+            "Left and right: 2 × (12 × 16) = 384 in^2.",
+            "Total glass = 288 + 768 + 384 = 1,440 in^2."
+          ],
+          "wrong": [
+            {
+              "answer": "1728",
+              "feedback": "1,728 in^2 includes a top glass lid! Subtract one 24 × 12 face for the open top."
+            },
+            {
+              "answer": "4608",
+              "feedback": "4,608 in^3 is the tank's volume, not the glass surface area."
+            }
+          ]
+        },
+        {
+          "question": "That same fish tank (24 inches long, 12 inches wide, 16 inches tall) is filled with water to a depth of 13.5 inches. How many cubic inches of water are in the tank?",
+          "kind": "numeric",
+          "answer": "3888",
+          "hints": [
+            "Water takes the shape of a prism up to the water depth (13.5 in), not the full 16-inch glass wall.",
+            "Multiply 24 × 12 × 13.5."
+          ],
+          "solution": [
+            "Base area = 24 × 12 = 288 in^2.",
+            "Water volume = 288 × 13.5 = 3,888 in^3."
+          ],
+          "wrong": [
+            {
+              "answer": "4608",
+              "feedback": "4,608 in^3 is the volume if filled to the full 16-inch rim. Use the 13.5-inch water depth."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how the same tank had two different numbers: 1,440 in^2 of glass on the outside, and 3,888 in^3 of water inside. Always match the units to the question!"
+    },
+    {
+      "heading": "Triangular and trapezoidal prisms: volume and surface area",
+      "read": [
+        "For **any** right prism—rectangular, triangular, or trapezoidal—two formulas handle everything once you spot the two parallel bases:",
+        "**Volume**: **`V = B × h`**, where `B` is the area of one base polygon and `h` is the distance between the two bases. For a trapezoid, `B = (1/2) × (b1 + b2) × h_trap`.",
+        "**Surface area**: **`SA = 2B + P × h`**, where `P` is the **perimeter of the base**. Why does `P × h` work? Because unrolling all the rectangular sides of a prism forms one big rectangle with width `P` and length `h`!"
+      ],
+      "model": {
+        "caption": "Right prism formulas (base area B, base perimeter P, prism length h)",
+        "rows": [
+          ["Base shape", "Base area (B)", "Volume", "Total surface area"],
+          ["Triangle", "(1/2) × b × h_tri", "B × h", "2B + (s1 + s2 + s3) × h"],
+          ["Trapezoid", "(1/2) × (b1 + b2) × h_trap", "B × h", "2B + (b1 + b2 + s1 + s2) × h"]
+        ]
+      },
+      "example": {
+        "problem": "A sealed shipping container is a right trapezoidal prism. Its trapezoid ends have parallel bases of 6 dm and 10 dm, a trapezoid height of 4 dm, and two slanted sides of 4.5 dm each. The container is 12 dm long. Find its volume and total surface area.",
+        "steps": [
+          {
+            "say": "Find the trapezoid base area: B = (1/2) × (6 + 10) × 4 = 8 × 4 = 32 dm^2.",
+            "why": "Use the trapezoid's parallel bases (6 and 10) and height (4), not the slanted sides."
+          },
+          {
+            "say": "Find the volume: V = B × h = 32 × 12 = 384 dm^3.",
+            "why": "Multiply the base area by the 12 dm length between the two trapezoids."
+          },
+          {
+            "say": "Find the trapezoid perimeter: P = 6 + 10 + 4.5 + 4.5 = 25 dm.",
+            "why": "Add the 4 outer edges of the trapezoid (skip the inside height 4 dm!)."
+          },
+          {
+            "say": "Find total surface area: SA = 2(32) + 25 × 12 = 64 + 300 = 364 dm^2.",
+            "why": "Add the 2 trapezoid ends (64) and the 4 rectangular sides (300)."
+          }
+        ],
+        "answer": "The volume is 384 cubic decimeters and the total surface area is 364 square decimeters."
+      },
+      "try_it": [
+        {
+          "question": "A concrete curb block is a right trapezoidal prism. Its trapezoid ends have parallel sides of 4 inches and 8 inches, a trapezoid height of 5 inches, and slanted sides of 5.4 inches each. The block is 20 inches long. What is its volume, in cubic inches?",
+          "kind": "numeric",
+          "answer": "600",
+          "hints": [
+            "Volume needs the trapezoid base area B = (1/2) × (4 + 8) × 5 (you don't need the 5.4-inch slanted sides for volume).",
+            "Multiply B by the 20-inch length."
+          ],
+          "solution": [
+            "B = (1/2) × (4 + 8) × 5 = 6 × 5 = 30 in^2.",
+            "V = 30 × 20 = 600 in^3."
+          ],
+          "wrong": [
+            {
+              "answer": "1200",
+              "feedback": "Don't forget the 1/2 in the trapezoid area formula!"
+            },
+            {
+              "answer": "648",
+              "feedback": "Use the perpendicular trapezoid height (5 in), not the 5.4-inch slanted side, to find the trapezoid area."
+            }
+          ]
+        },
+        {
+          "question": "Using the same trapezoidal curb block (parallel sides 4 in and 8 in, trapezoid height 5 in, slanted sides 5.4 in each, block length 20 in), what is its total surface area, in square inches?",
+          "kind": "numeric",
+          "answer": "516",
+          "hints": [
+            "You already have 2 trapezoid ends: 2 × 30 = 60 in^2.",
+            "Find the trapezoid perimeter (4 + 8 + 5.4 + 5.4 = 22.8 in), multiply by 20 in, and add 60."
+          ],
+          "solution": [
+            "2 trapezoid bases: 2 × 30 = 60 in^2.",
+            "Base perimeter: 4 + 8 + 5.4 + 5.4 = 22.8 in.",
+            "4 rectangular sides: 22.8 × 20 = 456 in^2.",
+            "Total SA = 60 + 456 = 516 in^2."
+          ],
+          "wrong": [
+            {
+              "answer": "456",
+              "feedback": "456 in^2 is only the 4 rectangular sides. Add the 2 trapezoid ends (60 in^2)."
+            },
+            {
+              "answer": "486",
+              "feedback": "A prism has 2 identical trapezoid ends, not 1—add 60 in^2 instead of 30 in^2."
+            }
+          ]
+        }
+      ],
+      "mentor": "Trapezoid prisms give both height and slanted sides! Remember: perpendicular height goes with area and volume; slanted outer edges go with perimeter and surface area."
+    },
+    {
+      "heading": "Pyramids and multi-step real-world problems",
+      "read": [
+        "Real-world geometry problems often combine **surface area of pyramids or prisms** with a second step—like finding **total cost**, **number of paint cans**, or **filling time**.",
+        "For **pyramid surface area**, add the base area (if the bottom is included) plus all triangular lateral faces. For a square pyramid, that's **`s × s + 4 × (1/2) × s × l`**.",
+        "Once you have your surface area or volume, re-read the final question to apply any **price per square unit**, **coverage per can**, or **fill rate**."
+      ],
+      "model": {
+        "caption": "Four-step real-world routine",
+        "rows": [
+          ["Step", "Question to ask"],
+          ["1. Shape & faces", "What is the base shape, and are any faces open or missing?"],
+          ["2. SA or V", "Am I covering the outside (SA) or filling the inside (V)?"],
+          ["3. Compute", "Keep track of 1/2 for triangles and trapezoids"],
+          ["4. Finish the story", "Multiply by cost, divide by coverage, or compare"]
+        ]
+      },
+      "example": {
+        "problem": "A scout troop waterproofs the 4 triangular canvas sides (not the floor) of a square-pyramid tent with a base edge of 8 feet and a slant height of 7.5 feet. One can of spray covers 40 square feet. How many cans do they need?",
+        "steps": [
+          {
+            "say": "Skip the square floor and find the area of one triangular side: (1/2) × 8 × 7.5 = 30 ft^2.",
+            "why": "Only the 4 triangular walls are sprayed."
+          },
+          {
+            "say": "Multiply by 4 for all four walls: 4 × 30 = 120 ft^2.",
+            "why": "All 4 triangular sides of a square pyramid are identical."
+          },
+          {
+            "say": "Divide by 40 square feet per can: 120 ÷ 40 = 3 cans.",
+            "why": "Finish the real-world step to find the number of cans."
+          }
+        ],
+        "answer": "They need 3 cans of waterproofing spray."
+      },
+      "try_it": [
+        {
+          "question": "A stone monument cap is a square pyramid with a base edge of 6 feet and a slant height of 5 feet. Only the 4 triangular faces are polished (not the bottom). What is the polished area, in square feet?",
+          "kind": "numeric",
+          "answer": "60",
+          "hints": [
+            "Since the bottom is not polished, find only the 4 triangles.",
+            "Compute 4 × (1/2) × 6 × 5."
+          ],
+          "solution": [
+            "One triangle: (1/2) × 6 × 5 = 15 ft^2.",
+            "4 triangles: 4 × 15 = 60 ft^2."
+          ],
+          "wrong": [
+            {
+              "answer": "96",
+              "feedback": "96 ft^2 includes the 6 × 6 bottom square, which is not polished."
+            },
+            {
+              "answer": "120",
+              "feedback": "Don't forget the 1/2 in the area of each triangular face!"
+            }
+          ]
+        },
+        {
+          "question": "A toy maker builds a solid wooden right triangular prism whose right-triangle bases have legs 6 cm and 8 cm and hypotenuse 10 cm, and whose length is 15 cm. If paint costs $0.05 per square centimeter, how much does it cost to paint all 5 faces, in dollars?",
+          "kind": "numeric",
+          "answer": "20.4",
+          "hints": [
+            "Find total SA: 2 triangles (2 × (1/2) × 6 × 8) plus 3 rectangles ((6 + 8 + 10) × 15).",
+            "Multiply the total surface area (408 cm^2) by $0.05."
+          ],
+          "solution": [
+            "2 triangles: 2 × ((1/2) × 6 × 8) = 48 cm^2.",
+            "3 rectangles: (6 + 8 + 10) × 15 = 24 × 15 = 360 cm^2.",
+            "Total SA = 48 + 360 = 408 cm^2.",
+            "Cost = 408 × 0.05 = 20.40 dollars."
+          ],
+          "wrong": [
+            {
+              "answer": "408",
+              "feedback": "408 cm^2 is the surface area. Multiply by $0.05 per square centimeter to get the cost."
+            },
+            {
+              "answer": "18",
+              "feedback": "18 dollars only pays for the 3 rectangular faces—include the 2 triangular ends too."
+            }
+          ]
+        }
+      ],
+      "mentor": "Two-step word problems become manageable when you write down the unit at the end of Step 1—like '408 cm^2'—so you remember to convert cm^2 into dollars in Step 2."
+    }
+  ],
+  "mistake": {
+    "problem": "Kira calculated the wood needed for an open-top rectangular planter box (no lid) measuring 4 ft long, 2 ft wide, and 1.5 ft tall.",
+    "work": [
+      "Top & bottom: 2 × (4 × 2) = 16 ft^2",
+      "Front & back: 2 × (4 × 1.5) = 12 ft^2",
+      "Left & right: 2 × (2 × 1.5) = 6 ft^2",
+      "Total wood = 16 + 12 + 6 = 34 ft^2"
+    ],
+    "what_went_wrong": "Kira used the closed-box surface area formula with 2 × (4 × 2), counting a top lid that the planter does not have.",
+    "fix": "Count only 1 bottom face (4 × 2 = 8 ft^2), or subtract 8 ft^2 from 34 ft^2, giving 26 ft^2 of wood."
+  },
+  "summary": [
+    "Identify whether a problem asks for surface area (covering outside faces, in square units) or volume (filling inside space, in cubic units), and check for any open or missing faces.",
+    "For any right prism (rectangular, triangular, or trapezoidal), Volume = B × h and Total SA = 2B + P × h, where B is base area and P is base perimeter.",
+    "For pyramid surface area, add the base (if included) to the lateral triangles, then complete any cost, paint-can, or rate step."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A right triangular prism has right-triangle bases with legs 7 cm and 24 cm and hypotenuse 25 cm. The prism is 10 cm long. What is its total surface area, in square centimeters?",
+      "kind": "numeric",
+      "answer": "728",
+      "hints": [
+        "Find the 2 triangular bases using the legs 7 and 24: 2 × (1/2) × 7 × 24.",
+        "Find the 3 rectangular sides using the triangle's perimeter: (7 + 24 + 25) × 10."
+      ],
+      "solution": [
+        "2 triangles: 2 × ((1/2) × 7 × 24) = 168 cm^2.",
+        "3 rectangles: (7 + 24 + 25) × 10 = 56 × 10 = 560 cm^2.",
+        "Total SA = 168 + 560 = 728 cm^2."
+      ],
+      "wrong": [
+        {
+          "answer": "560",
+          "feedback": "560 cm^2 covers only the 3 rectangular sides. Add the 2 triangular bases."
+        },
+        {
+          "answer": "644",
+          "feedback": "You added only 1 triangular base instead of 2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A right trapezoidal prism has a trapezoid base with parallel sides of 8.5 meters and 11.5 meters and a trapezoid height of 6 meters. The prism is 9 meters long between its trapezoid bases. What is its volume, in cubic meters?",
+      "kind": "numeric",
+      "answer": "540",
+      "hints": [
+        "First find the trapezoid base area: B = (1/2) × (8.5 + 11.5) × 6.",
+        "Multiply B by the 9-meter length."
+      ],
+      "solution": [
+        "B = (1/2) × (8.5 + 11.5) × 6 = (1/2) × 20 × 6 = 60 m^2.",
+        "V = 60 × 9 = 540 m^3."
+      ],
+      "wrong": [
+        {
+          "answer": "1080",
+          "feedback": "Don't forget the 1/2 in the trapezoid base area formula!"
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A right trapezoidal prism has trapezoid bases with parallel sides of 5 inches and 9 inches, a trapezoid height of 4 inches, and two slanted sides of 4.5 inches each. The prism is 10 inches long. What is its total surface area, in square inches?",
+      "kind": "numeric",
+      "answer": "286",
+      "hints": [
+        "Find 2 trapezoid bases: 2 × (1/2) × (5 + 9) × 4.",
+        "Find the 4 rectangular lateral faces using the trapezoid's perimeter: (5 + 9 + 4.5 + 4.5) × 10."
+      ],
+      "solution": [
+        "One trapezoid base: (1/2) × (5 + 9) × 4 = 28 in^2, so 2 bases = 56 in^2.",
+        "Base perimeter: 5 + 9 + 4.5 + 4.5 = 23 in.",
+        "4 rectangular sides: 23 × 10 = 230 in^2.",
+        "Total SA = 56 + 230 = 286 in^2."
+      ],
+      "wrong": [
+        {
+          "answer": "230",
+          "feedback": "230 in^2 is only the 4 rectangular sides. Add the 2 trapezoid ends."
+        },
+        {
+          "answer": "258",
+          "feedback": "You added only 1 trapezoid base instead of 2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A square pyramid has a base edge of 14 cm and a slant height of 12.5 cm. What is its total surface area, in square centimeters?",
+      "kind": "numeric",
+      "answer": "546",
+      "hints": [
+        "Square base: 14 × 14 = 196 cm^2.",
+        "4 lateral triangles: 4 × (1/2) × 14 × 12.5."
+      ],
+      "solution": [
+        "Square base: 14 × 14 = 196 cm^2.",
+        "One triangle: (1/2) × 14 × 12.5 = 7 × 12.5 = 87.5 cm^2.",
+        "4 triangles: 4 × 87.5 = 350 cm^2.",
+        "Total SA = 196 + 350 = 546 cm^2."
+      ],
+      "wrong": [
+        {
+          "answer": "350",
+          "feedback": "350 cm^2 is only the 4 triangles. Add the 14 × 14 square base."
+        },
+        {
+          "answer": "896",
+          "feedback": "Remember the 1/2 in the area of each triangular face!"
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A backyard sandbox (with no lid) is 6 feet long, 4.5 feet wide, and 1.2 feet deep. How many cubic feet of sand fill the sandbox completely?",
+      "kind": "numeric",
+      "answer": "32.4",
+      "hints": [
+        "Having no lid changes surface area, not volume.",
+        "Multiply 6 × 4.5 × 1.2."
+      ],
+      "solution": [
+        "6 × 4.5 = 27 ft^2.",
+        "V = 27 × 1.2 = 32.4 cubic feet."
+      ],
+      "wrong": [
+        {
+          "answer": "52.2",
+          "feedback": "52.2 ft^2 is the open-top surface area of wood! The question asks for cubic feet of sand (volume)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A carpenter builds an open-top rectangular planter box (no lid) that is 5 feet long, 2 feet wide, and 1.5 feet tall. Wood stain covers the outside bottom and 4 sides and costs $0.60 per square foot. What is the cost of the stain, in dollars?",
+      "kind": "numeric",
+      "answer": "18.6",
+      "hints": [
+        "First find the open-top surface area: 1 bottom (5 × 2) plus 4 sides (2 × 5 × 1.5 + 2 × 2 × 1.5).",
+        "Multiply that area (31 ft^2) by $0.60."
+      ],
+      "solution": [
+        "Bottom: 5 × 2 = 10 ft^2.",
+        "4 sides: 2 × (5 × 1.5) + 2 × (2 × 1.5) = 15 + 6 = 21 ft^2.",
+        "Open-top SA = 10 + 21 = 31 ft^2.",
+        "Cost = 31 × 0.60 = 18.60 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "24.6",
+          "feedback": "24.60 dollars pays to stain a top lid too, yet the planter box has no lid!"
+        },
+        {
+          "answer": "31",
+          "feedback": "31 ft^2 is the area to stain. Multiply by $0.60 per square foot to get the cost."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A camping company sews a wedge-shaped nylon tent (including the floor) as a right triangular prism. Its triangular ends have base 6 feet, equal slanted sides of 5 feet, and triangle height 4 feet, and the tent is 7.5 feet long. Nylon fabric costs $2.40 per square foot. How much does the fabric for one tent cost, in dollars?",
+      "kind": "numeric",
+      "answer": "345.6",
+      "hints": [
+        "Find total surface area: 2 triangular ends (2 × (1/2) × 6 × 4) plus 3 rectangles ((6 + 5 + 5) × 7.5).",
+        "Multiply the total surface area (144 ft^2) by $2.40."
+      ],
+      "solution": [
+        "2 triangular ends: 2 × ((1/2) × 6 × 4) = 24 ft^2.",
+        "Floor and 2 slanted walls: (6 + 5 + 5) × 7.5 = 16 × 7.5 = 120 ft^2.",
+        "Total SA = 24 + 120 = 144 ft^2.",
+        "Cost = 144 × 2.40 = 345.60 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "288",
+          "feedback": "288 dollars pays only for the floor and slanted walls—don't forget the 2 triangular ends!"
+        },
+        {
+          "answer": "144",
+          "feedback": "144 ft^2 is the area of fabric. Multiply by $2.40 per square foot to find the cost."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A worker needs to paint the outside of an open-top metal bin and then fill it with gravel. Which pair matches the two measurements she needs?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Surface area (excluding the open top) for paint; volume for gravel",
+        "Volume for paint; surface area for gravel",
+        "Closed-box surface area for paint; base area for gravel",
+        "Perimeter for paint; surface area for gravel"
+      ],
+      "answer": "Surface area (excluding the open top) for paint; volume for gravel",
+      "hints": [
+        "Paint coats the outside faces; gravel fills the 3D space inside.",
+        "Does an open-top bin have a top face to paint?"
+      ],
+      "solution": [
+        "Painting covers the outside faces, skipping the missing top (open-top surface area).",
+        "Gravel fills the 3D interior space (volume)."
+      ],
+      "wrong": [
+        {
+          "answer": "Volume for paint; surface area for gravel",
+          "feedback": "These are swapped: surface area covers the outside (paint), and volume fills the inside (gravel)."
+        },
+        {
+          "answer": "Closed-box surface area for paint; base area for gravel",
+          "feedback": "An open-top bin has no lid to paint, and gravel fills 3D space (volume), not a flat base."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which change does NOT affect the volume of a rectangular fish tank, even though it changes the surface area?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Removing the top glass lid",
+        "Doubling the tank's height",
+        "Cutting the tank's length in half",
+        "Making the tank 4 inches wider"
+      ],
+      "answer": "Removing the top glass lid",
+      "hints": [
+        "Volume depends only on length, width, and height.",
+        "Which change keeps length, width, and height identical while removing one face?"
+      ],
+      "solution": [
+        "Removing the lid keeps length, width, and height unchanged, so volume (l × w × h) stays the same.",
+        "However, the glass surface area decreases by the area of the removed top face."
+      ],
+      "wrong": [
+        {
+          "answer": "Doubling the tank's height",
+          "feedback": "Doubling the height doubles the volume too!"
+        },
+        {
+          "answer": "Cutting the tank's length in half",
+          "feedback": "Halving the length cuts the volume in half."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A rectangular shipping crate has a volume of 54 cubic feet. It is 4.5 feet long and 3 feet wide. How tall is the crate, in feet?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Use V = l × w × h with V = 54, l = 4.5, and w = 3.",
+        "Multiply 4.5 × 3 = 13.5, then divide 54 by 13.5."
+      ],
+      "solution": [
+        "Base area: 4.5 × 3 = 13.5 ft^2.",
+        "Height: 54 ÷ 13.5 = 4 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 only divides 54 by 4.5. Don't forget to divide by the 3-foot width too."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A gift box is a triangular prism with equilateral triangle bases of side 4 inches and triangle height 3.5 inches. The box is 11 inches long. What is its total surface area, in square inches?",
+      "kind": "numeric",
+      "answer": "146",
+      "hints": [
+        "Find the 2 triangles: 2 × (1/2) × 4 × 3.5.",
+        "Find the 3 equal rectangles: 3 × (4 × 11)."
+      ],
+      "solution": [
+        "2 triangles: 2 × ((1/2) × 4 × 3.5) = 14 in^2.",
+        "3 rectangles: 3 × (4 × 11) = 132 in^2.",
+        "Total SA = 14 + 132 = 146 in^2."
+      ],
+      "wrong": [
+        {
+          "answer": "132",
+          "feedback": "132 in^2 skips the 2 triangular ends."
+        },
+        {
+          "answer": "139",
+          "feedback": "You included only 1 triangular end instead of 2."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A swimming pool is a right prism 5 meters wide whose side wall is a trapezoid: the pool slopes smoothly from a 1.2-meter shallow end to a 2.8-meter deep end across a 12-meter length. A hose pumps water in at 2.5 cubic meters per minute. How many minutes will it take to fill 3/4 of the pool's total volume?",
+      "kind": "numeric",
+      "answer": "36",
+      "hints": [
+        "First find the trapezoid side-wall area: B = (1/2) × (1.2 + 2.8) × 12, then multiply by the 5-meter width to get the full pool volume.",
+        "Take 3/4 of the full volume (120 m^3), then divide by 2.5 cubic meters per minute."
+      ],
+      "solution": [
+        "Trapezoid side area B = (1/2) × (1.2 + 2.8) × 12 = (1/2) × 4 × 12 = 24 m^2.",
+        "Full pool volume = 24 × 5 = 120 m^3.",
+        "3/4 of the pool = (3/4) × 120 = 90 m^3.",
+        "Time = 90 ÷ 2.5 = 36 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "48",
+          "feedback": "48 minutes fills the entire pool! The question asks for 3/4 of the pool's volume."
+        },
+        {
+          "answer": "90",
+          "feedback": "90 m^3 is the amount of water needed. Divide by 2.5 m^3 per minute to find the time."
+        }
+      ]
+    }
+  ]
+}
