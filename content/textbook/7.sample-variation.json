@@ -1,0 +1,766 @@
+{
+  "version": 2,
+  "skill_id": "7.sample-variation",
+  "title": "Variation Between Samples",
+  "hook": "Five students each draw a random sample of 40 songs from a 1,000-song streaming library to estimate the average song length. Their sample means come back as 205, 214, 198, 211, and 202 seconds—none of them identical! Why do fair random samples disagree, how can you combine several samples into one stronger estimate, and why do larger samples vary less?",
+  "goal": "I can combine results from several random samples to estimate a population value, measure how much estimates vary, and explain why larger samples vary less.",
+  "vocabulary": [
+    {
+      "term": "sample-to-sample variation",
+      "meaning": "the natural spread among estimates when you draw different random samples of the same size from one population",
+      "example": "Five random samples of 40 songs gave means from 198 to 214 seconds."
+    },
+    {
+      "term": "pooled estimate",
+      "meaning": "combining several random samples—by averaging equal-sized sample estimates or adding all sample counts together—for one steadier estimate",
+      "example": "Averaging 205, 214, 198, 211, and 202 seconds gives a pooled estimate of 206 seconds."
+    },
+    {
+      "term": "range of estimates",
+      "meaning": "the difference between the greatest and least sample estimates (max − min)",
+      "example": "From 198 s to 214 s, the range is 214 − 198 = 16 seconds."
+    },
+    {
+      "term": "MAD of estimates",
+      "meaning": "the mean absolute deviation—the average distance of the sample estimates from their own mean",
+      "example": "If sample estimates are close to their mean, the MAD is small."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A middle school with 800 students wants to predict how many students speak more than one language at home. Which sample is random and representative for making that prediction?",
+      "kind": "multiple_choice",
+      "choices": [
+        "80 students picked with a random number generator from the full 800-student roster",
+        "80 students attending an after-school world languages club meeting",
+        "80 students who answer an optional link on the school homepage",
+        "80 students sitting together at four seventh-grade lunch tables"
+      ],
+      "answer": "80 students picked with a random number generator from the full 800-student roster",
+      "hints": [
+        "Every student in the 800-student school needs an equal chance of being selected.",
+        "Avoid samples taken inside a language club, from optional links, or from one grade."
+      ],
+      "solution": [
+        "Picking 80 students randomly from the full 800-student roster gives every student across all grades and backgrounds an equal chance."
+      ],
+      "wrong": [
+        {
+          "answer": "80 students attending an after-school world languages club meeting",
+          "feedback": "Students in a world languages club are much more likely to speak multiple languages, creating severe bias."
+        },
+        {
+          "answer": "80 students who answer an optional link on the school homepage",
+          "feedback": "An optional link produces a voluntary response sample that misses students who ignore the poll."
+        },
+        {
+          "answer": "80 students sitting together at four seventh-grade lunch tables",
+          "feedback": "Sampling four seventh-grade tables leaves out sixth and eighth graders and clusters friends together."
+        }
+      ]
+    },
+    {
+      "question": "In a random sample of 50 students out of 800 at Ridgewood Middle, 15 bring a packed lunch from home. Based on this sample, about how many of all 800 students bring a packed lunch?",
+      "kind": "numeric",
+      "answer": "240",
+      "hints": [
+        "Find what you multiply 50 by to reach 800: 800 ÷ 50.",
+        "800 ÷ 50 = 16, so multiply 15 × 16."
+      ],
+      "solution": [
+        "Scale factor from sample to population: 800 ÷ 50 = 16.",
+        "Predicted packed lunches: 15 × 16 = 240 students. (Or 15/50 = 30%, and 0.30 × 800 = 240.)"
+      ],
+      "wrong": [
+        {
+          "answer": "30",
+          "feedback": "30% is the percent in the sample (15/50). Multiply 0.30 × 800 to predict the count for all 800 students."
+        },
+        {
+          "answer": "560",
+          "feedback": "560 is the prediction for students who do NOT pack lunch (35 out of 50). Use 15 out of 50."
+        },
+        {
+          "answer": "15",
+          "feedback": "15 is the count out of 50 sampled students, not out of all 800 students."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Why random samples vary, and combining multiple samples",
+      "read": [
+        "Even when you draw completely fair random samples from the exact same population, two samples almost never give the exact same number. That natural wiggle is called **sample-to-sample variation**.",
+        "Suppose you have **several random samples of the same size**, such as five samples of `40` songs each. Individual samples bounce slightly above and below the true population value—some high, some low.",
+        "To get a much stronger **pooled estimate**, combine them! When the samples are **equal in size**, take the **mean** of their estimates (or add up all the counts and divide by the total sampled across all groups). Averaging five samples of `40` acts like one large random sample of `200`!"
+      ],
+      "model": {
+        "caption": "Five random samples of 40 songs from a 1,000-song library",
+        "rows": [
+          ["Sample", "Sample mean (seconds)", "Difference from pooled mean (206 s)"],
+          ["Sample 1", "205", "−1"],
+          ["Sample 2", "214", "+8"],
+          ["Sample 3", "198", "−8"],
+          ["Sample 4", "211", "+5"],
+          ["Sample 5", "202", "−4"]
+        ]
+      },
+      "example": {
+        "problem": "Four students each draw a random sample of 50 student backpacks at Brookside Middle (600 students) and record the mean weight in pounds: 8.4, 9.2, 8.8, and 9.6. Find the combined estimate for the mean backpack weight of all 600 students.",
+        "steps": [
+          {
+            "say": "Check that all four samples are random and the same size (50 backpacks each).",
+            "why": "Because each sample has 50 backpacks, every sample carries equal weight."
+          },
+          {
+            "say": "Add the four sample means: 8.4 + 9.2 + 8.8 + 9.6 = 36.0.",
+            "why": "Finding the sum prepares you to take the mean of the estimates."
+          },
+          {
+            "say": "Divide by 4 (the number of samples): 36.0 ÷ 4 = 9.0 pounds.",
+            "why": "Combining all 4 samples gives one estimate based on 200 random backpacks."
+          }
+        ],
+        "answer": "9.0 pounds."
+      },
+      "try_it": [
+        {
+          "question": "Five orchard workers each pick a random sample of 30 apples from a 1,500-apple harvest and find these mean weights (in grams): 168, 174, 165, 177, and 171. Combining all five samples, what is the best estimate for the mean weight of all 1,500 apples, in grams?",
+          "kind": "numeric",
+          "answer": "171",
+          "hints": [
+            "All five random samples have the same size (30 apples), so find the mean of the five estimates.",
+            "Add 168 + 174 + 165 + 177 + 171, then divide by 5."
+          ],
+          "solution": [
+            "Sum of the five sample means: 168 + 174 + 165 + 177 + 171 = 855.",
+            "Divide by 5: 855 ÷ 5 = 171 grams."
+          ],
+          "wrong": [
+            {
+              "answer": "165",
+              "feedback": "165 is only the lowest of the five sample means. Average all five estimates together."
+            },
+            {
+              "answer": "177",
+              "feedback": "177 is the highest individual sample mean. Combine all five samples by finding their mean."
+            },
+            {
+              "answer": "855",
+              "feedback": "855 is the sum of the five sample means—divide by 5 to find the mean."
+            }
+          ]
+        },
+        {
+          "question": "Four teachers each survey a different random sample of 40 students out of 800 at Lakeview Middle about joining an art club. The numbers saying Yes in the four samples are 11, 14, 9, and 14. Using all four samples together, how many of all 800 students do you predict want to join the art club?",
+          "kind": "numeric",
+          "answer": "240",
+          "hints": [
+            "Pool all four samples: add the Yes counts (11 + 14 + 9 + 14) and add the sample sizes (4 × 40).",
+            "48 Yes out of 160 sampled simplifies to 3/10 (30%). Now scale up to all 800 students."
+          ],
+          "solution": [
+            "Total Yes across all four samples: 11 + 14 + 9 + 14 = 48.",
+            "Total students sampled: 4 × 40 = 160.",
+            "Combined sample fraction: 48/160 = 3/10 = 0.30 (30%).",
+            "Prediction for 800 students: 0.30 × 800 = 240 students."
+          ],
+          "wrong": [
+            {
+              "answer": "280",
+              "feedback": "280 comes from using only the highest sample (14/40 × 800). Pool all four samples first."
+            },
+            {
+              "answer": "180",
+              "feedback": "180 comes from using only the lowest sample (9/40 × 800). Combine all four samples together."
+            },
+            {
+              "answer": "48",
+              "feedback": "48 is the total Yes count inside the 160 sampled students. Scale 48/160 up to all 800 students."
+            }
+          ]
+        }
+      ],
+      "mentor": "No single random sample hits the exact truth every time. Pooling several random samples lets high picks and low picks cancel each other out!"
+    },
+    {
+      "heading": "Measuring how much estimates vary (range and MAD)",
+      "read": [
+        "Averaging several samples gives the **center** of your estimates—now measure their **spread** to see how jumpy or steady those estimates are.",
+        "You have two tools from earlier data units. First, the **range** (`greatest estimate − least estimate`) shows the full width from the lowest sample to the highest sample. Second, the **mean absolute deviation (MAD)** tells the average distance of each sample estimate from the pooled mean.",
+        "When the **range** and **MAD** are small, individual samples cluster tightly around the true population value. When they are wide, a single sample can land quite far off."
+      ],
+      "model": {
+        "caption": "Comparing spread in two sets of 5 random samples (true population mean = 20)",
+        "rows": [
+          ["Sample set", "5 sample means", "Pooled mean", "Range (max − min)", "MAD"],
+          ["Set A (n = 10)", "14, 24, 17, 26, 19", "20", "26 − 14 = 12", "(6+4+3+6+1) ÷ 5 = 4.0"],
+          ["Set B (n = 60)", "19, 21, 20, 22, 18", "20", "22 − 18 = 4", "(1+1+0+2+2) ÷ 5 = 1.2"]
+        ]
+      },
+      "example": {
+        "problem": "Four random samples of 25 commuters give these mean commute times (in minutes): 22, 30, 24, and 28. Find the mean of the estimates, the range, and the MAD.",
+        "steps": [
+          {
+            "say": "Find the mean of the four estimates: (22 + 30 + 24 + 28) ÷ 4 = 104 ÷ 4 = 26 minutes.",
+            "why": "26 minutes is both the pooled estimate and the reference point for MAD."
+          },
+          {
+            "say": "Find the range: greatest − least = 30 − 22 = 8 minutes.",
+            "why": "The four sample estimates span an 8-minute interval."
+          },
+          {
+            "say": "Find each distance from the mean (26): |22 − 26| = 4, |30 − 26| = 4, |24 − 26| = 2, |28 − 26| = 2.",
+            "why": "Absolute deviations measure how far each estimate sits from 26 without positive/negative signs canceling."
+          },
+          {
+            "say": "Average those distances: MAD = (4 + 4 + 2 + 2) ÷ 4 = 12 ÷ 4 = 3 minutes.",
+            "why": "On average, a random sample of 25 commuters lands about 3 minutes from the pooled mean."
+          }
+        ],
+        "answer": "Mean = 26 min, range = 8 min, MAD = 3 min."
+      },
+      "try_it": [
+        {
+          "question": "Five random samples of 40 library books gave these estimates for the percent of books checked out: 35%, 45%, 30%, 40%, and 50%. What is the **range** of these sample estimates, in percentage points?",
+          "kind": "numeric",
+          "answer": "20",
+          "hints": [
+            "Find the highest estimate and the lowest estimate in the list.",
+            "Subtract: highest − lowest."
+          ],
+          "solution": [
+            "Highest estimate = 50%, lowest estimate = 30%.",
+            "Range = 50 − 30 = 20 percentage points."
+          ],
+          "wrong": [
+            {
+              "answer": "40",
+              "feedback": "40% is the mean of the five estimates. The range is greatest minus least."
+            },
+            {
+              "answer": "15",
+              "feedback": "Check the first and last numbers carefully: 30% is the lowest and 50% is the highest (50 − 30)."
+            },
+            {
+              "answer": "6",
+              "feedback": "6 percentage points is the MAD. The range is the full span from lowest to highest."
+            }
+          ]
+        },
+        {
+          "question": "Four random samples of 50 sixth graders gave these mean daily reading times (in minutes): 21, 29, 23, and 27. What is the **mean absolute deviation (MAD)** of these four sample estimates, in minutes?",
+          "kind": "numeric",
+          "answer": "3",
+          "hints": [
+            "First find the mean of 21, 29, 23, and 27.",
+            "The mean is 25. Next find each estimate's distance from 25, add those distances, and divide by 4."
+          ],
+          "solution": [
+            "Mean = (21 + 29 + 23 + 27) ÷ 4 = 100 ÷ 4 = 25 minutes.",
+            "Distances from 25: |21 − 25| = 4, |29 − 25| = 4, |23 − 25| = 2, |27 − 25| = 2.",
+            "MAD = (4 + 4 + 2 + 2) ÷ 4 = 12 ÷ 4 = 3 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "25",
+              "feedback": "25 is the mean of the four estimates. Find the average distance of each estimate from 25."
+            },
+            {
+              "answer": "8",
+              "feedback": "8 is the range (29 − 21). For MAD, average the four distances from the mean."
+            },
+            {
+              "answer": "12",
+              "feedback": "12 is the sum of the four distances from 25. Divide by 4 to get the mean distance."
+            }
+          ]
+        }
+      ],
+      "mentor": "Center tells you where the estimates point; range and MAD tell you how tightly or loosely those estimates cluster around that center."
+    },
+    {
+      "heading": "Why larger samples vary less—and testing claims",
+      "read": [
+        "Look back at Set A (`n = 10`) and Set B (`n = 60`) in Part 2. Both came from the **same** population with mean `20`. Yet Set A's estimates jumped from `14` to `26` (range `12`, MAD `4.0`), while Set B's stayed inside `18` to `22` (range `4`, MAD `1.2`).",
+        "Why do **larger random samples vary less from sample to sample**? In a tiny sample of `10`, pulling two unusually high or low values drags the whole sample mean far away. In a sample of `100` or `150`, each individual counts for much less, and high and low picks balance out **inside** every single sample—so repeated samples stay close together!",
+        "You can also use sample variation to **test a claim**. If six large random samples all give estimates between `44%` and `50%`, a claim that the true population percent is `65%` sits way outside that tight cluster and is very unlikely to be true."
+      ],
+      "model": {
+        "caption": "Five random samples each from a 2,000-bead jar (true green = 50%)",
+        "rows": [
+          ["Sample size", "5 random sample percents", "Range", "Why they behave this way"],
+          ["n = 15", "33%, 60%, 40%, 67%, 47%", "34 percentage points", "1 bead changes the sample by ~6.7 points"],
+          ["n = 150", "48%, 52%, 49%, 53%, 51%", "5 percentage points", "1 bead changes the sample by ~0.7 points"]
+        ]
+      },
+      "example": {
+        "problem": "Two classes each draw 5 random samples from a jar of 2,000 beads to estimate the percent of green beads. Class A gets: 35%, 55%, 40%, 60%, 45%. Class B gets: 46%, 49%, 44%, 50%, 46%. One class used sample size 20 and the other used sample size 100. Which class used size 100, and could the true percent of green beads reasonably be 65%?",
+        "steps": [
+          {
+            "say": "Compare the variation in each class: Class A ranges from 35% to 60% (25 percentage points). Class B ranges from 44% to 50% (6 percentage points).",
+            "why": "Class B's estimates cluster more than four times as tightly."
+          },
+          {
+            "say": "Match sample size to spread: Class B used sample size 100, and Class A used sample size 20.",
+            "why": "Larger random samples have much smaller sample-to-sample variation."
+          },
+          {
+            "say": "Test the claim of 65%: Class B's five large samples average 47% and never go above 50%.",
+            "why": "65% sits 15 percentage points above Class B's highest sample, so 65% is not a reasonable value for the true percent."
+          }
+        ],
+        "answer": "Class B used sample size 100 (smaller variation: 44%–50%). No, 65% is far outside the tight cluster around 47%."
+      },
+      "try_it": [
+        {
+          "question": "A marine biologist ran two random-sampling simulations on the same lake of 5,000 fish (true mean length = 18 cm). In Simulation 1, five random samples gave means of 17.8, 18.2, 17.9, 18.1, and 18.0 cm. In Simulation 2, five random samples gave means of 15.4, 20.1, 16.8, 19.5, and 17.2 cm. Which simulation used the **larger sample size**, and why?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Simulation 1, because its five sample means vary by only 0.4 cm, showing larger samples balance out extreme fish better.",
+            "Simulation 2, because 20.1 cm is the highest number.",
+            "Simulation 2, because wider variation proves the fish were chosen more randomly.",
+            "Both simulations must have used the same sample size because they sampled the same lake."
+          ],
+          "answer": "Simulation 1, because its five sample means vary by only 0.4 cm, showing larger samples balance out extreme fish better.",
+          "hints": [
+            "Compare the range of Simulation 1 (18.2 − 17.8) with Simulation 2 (20.1 − 15.4).",
+            "Do larger random samples have MORE variation between samples, or LESS?"
+          ],
+          "solution": [
+            "Simulation 1's sample means span only 0.4 cm (17.8 to 18.2 cm), while Simulation 2's span 4.7 cm (15.4 to 20.1 cm). Larger random samples produce less sample-to-sample variation."
+          ],
+          "wrong": [
+            {
+              "answer": "Simulation 2, because 20.1 cm is the highest number.",
+              "feedback": "A higher extreme value means MORE scatter, which is what happens with smaller samples."
+            },
+            {
+              "answer": "Simulation 2, because wider variation proves the fish were chosen more randomly.",
+              "feedback": "Both simulations were random—wider variation comes from using a smaller sample size."
+            },
+            {
+              "answer": "Both simulations must have used the same sample size because they sampled the same lake.",
+              "feedback": "Sampling the same population with different sample sizes (like 200 vs. 15) creates very different amounts of variation."
+            }
+          ]
+        },
+        {
+          "question": "Six random samples of 100 voters each in a town gave support for building a skatepark of 58%, 62%, 55%, 60%, 57%, and 61%. A blogger claims only 42% of the town's voters support the skatepark. What do these six samples tell you about the claim?",
+          "kind": "multiple_choice",
+          "choices": [
+            "The claim of 42% is very unlikely, because all six large random samples cluster tightly between 55% and 62% (around 58.8%).",
+            "The claim of 42% is likely right, because 55% is close to 42%.",
+            "The six samples prove the true support is 62% with zero error.",
+            "The samples cannot tell us anything because they did not all give the exact same percent."
+          ],
+          "answer": "The claim of 42% is very unlikely, because all six large random samples cluster tightly between 55% and 62% (around 58.8%).",
+          "hints": [
+            "Look at the interval where all six samples of 100 voters landed: 55% to 62%.",
+            "How far away is 42% from that 55%–62% cluster?"
+          ],
+          "solution": [
+            "All six random samples of size 100 landed between 55% and 62%, with a mean near 58.8%. Because large random samples stay close to the true value, 42% is far too low to fit the evidence."
+          ],
+          "wrong": [
+            {
+              "answer": "The claim of 42% is likely right, because 55% is close to 42%.",
+              "feedback": "13 percentage points below the lowest of six samples of size 100 is not close—42% falls well outside the cluster."
+            },
+            {
+              "answer": "The six samples prove the true support is 62% with zero error.",
+              "feedback": "62% is the highest of the six samples, not an exact zero-error value; the true support is likely near the center (around 59%)."
+            },
+            {
+              "answer": "The samples cannot tell us anything because they did not all give the exact same percent.",
+              "feedback": "Random samples always vary a little—here a narrow 7-point range across six 100-person samples gives very strong evidence."
+            }
+          ]
+        }
+      ],
+      "mentor": "Larger samples don't give you one lucky shot—they squeeze ALL repeated sample estimates into a tight band so you can even spot claims that don't fit!"
+    }
+  ],
+  "mistake": {
+    "problem": "Priya drew 4 random samples of 25 students from her school to estimate the percent who walk to school, getting 16%, 24%, 20%, and 28%.",
+    "work": [
+      "Sample 1: 16%   Sample 2: 24%   Sample 3: 20%   Sample 4: 28%",
+      "Priya says: \"My four samples gave four different percents, so our random sampling method must be broken and biased!\""
+    ],
+    "what_went_wrong": "Priya expected random samples to match identically! With small samples of 25 students, 1 student changes the result by 4 percentage points, so seeing 16% to 28% is normal sample-to-sample variation—not bias.",
+    "fix": "Combine the four equal-sized samples by averaging them—(16 + 24 + 20 + 28) ÷ 4 = 22%—or use a larger sample size (such as 100 random students) so estimates vary much less."
+  },
+  "summary": [
+    "Unbiased random samples naturally bounce around the true value (**sample-to-sample variation**); pooling several random samples gives a steadier population estimate.",
+    "Measure how much sample estimates vary with the **range** (`max − min`) or **MAD** (average distance from their mean).",
+    "**Larger random samples vary less** from sample to sample because extreme picks balance out inside each larger sample."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Five random samples of 30 runners from a city running club gave these mean 5K times (in minutes): 26, 29, 24, 31, and 25. Combining all five samples together, what is the best estimate for the mean 5K time of the whole club, in minutes?",
+      "kind": "numeric",
+      "answer": "27",
+      "hints": [
+        "All five random samples have the same size (30 runners), so average the five sample means.",
+        "Add 26 + 29 + 24 + 31 + 25, then divide by 5."
+      ],
+      "solution": [
+        "Sum of the five estimates: 26 + 29 + 24 + 31 + 25 = 135.",
+        "Mean: 135 ÷ 5 = 27 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "7 minutes is the range (31 − 24). To estimate the club's mean time, average the five numbers."
+        },
+        {
+          "answer": "135",
+          "feedback": "135 is the sum of the five sample means—divide by 5 to find the average."
+        },
+        {
+          "answer": "26",
+          "feedback": "26 is only the first sample mean (or check the sum again: 135 ÷ 5)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Six random samples of 40 households gave these percents of households owning a dog: 35%, 42.5%, 30%, 45%, 37.5%, and 40%. What is the **range** of these six estimates, in percentage points?",
+      "kind": "numeric",
+      "answer": "15",
+      "hints": [
+        "Find the greatest percent and the least percent among the six samples.",
+        "Subtract 45 − 30."
+      ],
+      "solution": [
+        "Greatest estimate = 45%, least estimate = 30%.",
+        "Range = 45 − 30 = 15 percentage points."
+      ],
+      "wrong": [
+        {
+          "answer": "38.3",
+          "feedback": "That is close to the mean of the estimates. Range is greatest minus least."
+        },
+        {
+          "answer": "5",
+          "feedback": "5 is the difference between the first and last listed numbers (40 − 35). Use the highest and lowest across ALL six."
+        },
+        {
+          "answer": "12.5",
+          "feedback": "Check the lowest number in the list: 30% is lower than 35% (45 − 30)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Four random samples of 50 bags of pretzels gave these mean weights (in grams): 280, 286, 282, and 288. What is the **mean absolute deviation (MAD)** of these four sample estimates, in grams?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "First find the mean of 280, 286, 282, and 288.",
+        "The mean is 284. Find how far each sample weight is from 284, add those four distances, and divide by 4."
+      ],
+      "solution": [
+        "Mean = (280 + 286 + 282 + 288) ÷ 4 = 1,136 ÷ 4 = 284 grams.",
+        "Absolute deviations from 284: |280 − 284| = 4, |286 − 284| = 2, |282 − 284| = 2, |288 − 284| = 4.",
+        "MAD = (4 + 2 + 2 + 4) ÷ 4 = 12 ÷ 4 = 3 grams."
+      ],
+      "wrong": [
+        {
+          "answer": "284",
+          "feedback": "284 is the mean of the four estimates. MAD measures the average distance FROM 284."
+        },
+        {
+          "answer": "8",
+          "feedback": "8 is the range (288 − 280). For MAD, find each estimate's distance from 284 and average those distances."
+        },
+        {
+          "answer": "12",
+          "feedback": "12 is the sum of the four distances from 284—divide by 4 to get the mean distance."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A town's true share of households with solar panels is 25%. Four students each run a simulation drawing 5 random samples from the town. Which list of 5 sample percents most likely came from samples of **200 households** rather than 20 households?",
+      "kind": "multiple_choice",
+      "choices": [
+        "24%, 26%, 23%, 27%, 25%",
+        "10%, 35%, 20%, 40%, 15%",
+        "0%, 45%, 15%, 50%, 25%",
+        "5%, 30%, 45%, 10%, 35%"
+      ],
+      "answer": "24%, 26%, 23%, 27%, 25%",
+      "hints": [
+        "Larger random samples vary MUCH less from sample to sample.",
+        "Look for the list whose five percents stay tightly clustered near 25%."
+      ],
+      "solution": [
+        "With 200 random households per sample, estimates stay close to the true 25% (range of only 4 percentage points: 23% to 27%). The other lists jump by 30 to 50 points, typical of small samples of 20."
+      ],
+      "wrong": [
+        {
+          "answer": "10%, 35%, 20%, 40%, 15%",
+          "feedback": "A 30-point spread (10% to 40%) is wide variation typical of small samples like 20, not 200."
+        },
+        {
+          "answer": "0%, 45%, 15%, 50%, 25%",
+          "feedback": "Jumping from 0% to 50% shows huge sample-to-sample variation from a very small sample."
+        },
+        {
+          "answer": "5%, 30%, 45%, 10%, 35%",
+          "feedback": "A 40-point range (5% to 45%) comes from small samples where a few households swing the percent sharply."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A middle school has 900 students. Three students each survey a different random sample of 30 students about joining a new chess club. The numbers saying Yes in the three samples are 8, 11, and 11. Using all three samples together, how many of all 900 students do you predict want to join the chess club?",
+      "kind": "numeric",
+      "answer": "300",
+      "hints": [
+        "Pool all three samples: add the Yes counts (8 + 11 + 11) and add the total sampled (3 × 30).",
+        "30 Yes out of 90 sampled equals 1/3. Multiply 1/3 × 900."
+      ],
+      "solution": [
+        "Total Yes across all three samples: 8 + 11 + 11 = 30.",
+        "Total students sampled: 3 × 30 = 90.",
+        "Combined fraction: 30/90 = 1/3.",
+        "Prediction for 900 students: (1/3) × 900 = 300 students."
+      ],
+      "wrong": [
+        {
+          "answer": "240",
+          "feedback": "240 comes from using only the first sample (8/30 × 900). Pool all three samples together first."
+        },
+        {
+          "answer": "330",
+          "feedback": "330 comes from using only one 11-student sample (11/30 × 900). Include the 8/30 sample too."
+        },
+        {
+          "answer": "30",
+          "feedback": "30 is the total Yes count inside the 90 sampled students. Scale 30/90 up to all 900 students."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A traffic team records five random samples of 40 cars passing a school crosswalk and counts how many are hybrid or electric: 6, 9, 7, 10, and 8. Out of 2,500 cars that pass the crosswalk during a week, how many cars do all five samples together predict are hybrid or electric?",
+      "kind": "numeric",
+      "answer": "500",
+      "hints": [
+        "Add the hybrid/electric counts (6 + 9 + 7 + 10 + 8) and divide by total cars sampled (5 × 40 = 200).",
+        "40 out of 200 equals 1/5 (20%). Multiply 0.20 × 2,500."
+      ],
+      "solution": [
+        "Total hybrid/electric cars in the five samples: 6 + 9 + 7 + 10 + 8 = 40.",
+        "Total cars sampled: 5 × 40 = 200.",
+        "Combined proportion: 40/200 = 1/5 = 0.20 (20%).",
+        "Prediction for 2,500 cars: 0.20 × 2,500 = 500 cars."
+      ],
+      "wrong": [
+        {
+          "answer": "40",
+          "feedback": "40 is the combined count inside the 200 sampled cars. Scale 40/200 up to 2,500 cars."
+        },
+        {
+          "answer": "625",
+          "feedback": "625 comes from using only the highest sample (10/40 × 2,500). Pool all five samples together."
+        },
+        {
+          "answer": "375",
+          "feedback": "375 comes from using only the lowest sample (6/40 × 2,500). Pool all five samples first."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Four random samples of 80 trout in Silver Lake had mean lengths of 34.2 cm, 35.1 cm, 34.6 cm, and 34.9 cm. A fishing guidebook claims the average trout in Silver Lake is 41.0 cm long. What do the four samples suggest about the guidebook's claim?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The claim of 41.0 cm is likely too high, because all four large random samples cluster tightly around 34.7 cm (between 34.2 cm and 35.1 cm).",
+        "The claim of 41.0 cm is likely accurate because 41.0 cm is close to 35.1 cm.",
+        "The samples cannot be combined because they use decimals.",
+        "The true mean length of trout must be less than 34.2 cm."
+      ],
+      "answer": "The claim of 41.0 cm is likely too high, because all four large random samples cluster tightly around 34.7 cm (between 34.2 cm and 35.1 cm).",
+      "hints": [
+        "Look at the center and narrow spread of the four random samples (34.2 cm to 35.1 cm).",
+        "Compare 41.0 cm with that tight 0.9 cm band."
+      ],
+      "solution": [
+        "The four random samples of 80 trout average (34.2 + 35.1 + 34.6 + 34.9) ÷ 4 = 34.7 cm, with a range of only 0.9 cm. Because 41.0 cm is more than 6 cm above the entire cluster, the guidebook's claim is almost certainly too high."
+      ],
+      "wrong": [
+        {
+          "answer": "The claim of 41.0 cm is likely accurate because 41.0 cm is close to 35.1 cm.",
+          "feedback": "Compared with a 0.9 cm sample range (34.2 to 35.1 cm), being almost 6 cm higher at 41.0 cm is a huge gap."
+        },
+        {
+          "answer": "The samples cannot be combined because they use decimals.",
+          "feedback": "Decimals average cleanly: (34.2 + 35.1 + 34.6 + 34.9) ÷ 4 = 34.7 cm."
+        },
+        {
+          "answer": "The true mean length of trout must be less than 34.2 cm.",
+          "feedback": "The four samples point to a true mean near their center (34.7 cm), right inside 34.2 to 35.1 cm."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why do repeated random samples of size 120 vary less from each other than repeated random samples of size 15 from the same population?",
+      "kind": "multiple_choice",
+      "choices": [
+        "In a sample of 120, unusual high and low values occur together and balance each other out inside each sample, keeping every sample mean close to the true mean.",
+        "Samples of size 120 always pick the exact same 120 individuals every time.",
+        "Samples of size 15 are always convenience samples.",
+        "When you divide by 120, the numerator becomes zero."
+      ],
+      "answer": "In a sample of 120, unusual high and low values occur together and balance each other out inside each sample, keeping every sample mean close to the true mean.",
+      "hints": [
+        "Compare what happens if one sample accidentally catches two extreme values out of 15 vs. out of 120.",
+        "Why does each individual member matter less in a group of 120?"
+      ],
+      "solution": [
+        "In a sample of 15, one or two extreme members pull the estimate sharply, causing wide variation between samples. In a sample of 120, extreme values are diluted and balanced by many typical members, so different samples stay close together."
+      ],
+      "wrong": [
+        {
+          "answer": "Samples of size 120 always pick the exact same 120 individuals every time.",
+          "feedback": "Each new random sample of 120 picks a different set of 120 individuals—they agree closely because larger samples balance extremes, not because they repeat the exact same people."
+        },
+        {
+          "answer": "Samples of size 15 are always convenience samples.",
+          "feedback": "Size 15 can be purely random; small sample size—not bias—causes its wider variation."
+        },
+        {
+          "answer": "When you divide by 120, the numerator becomes zero.",
+          "feedback": "Dividing by 120 makes each individual's impact smaller (1/120 vs. 1/15), not zero."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A coach wants to combine two random samples from the same 1,000-student school to estimate the percent who swim regularly:\n• Sample 1 (size 20): 12 swim regularly (60%)\n• Sample 2 (size 180): 72 swim regularly (40%)\nMarcus averages the two percents—(60% + 40%) ÷ 2 = 50%—and predicts 500 students. Why is Marcus's method flawed?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Sample 2 has 9 times as many students as Sample 1 (180 vs. 20), so averaging 60% and 40% equally gives the tiny sample too much weight; pooling gives (12 + 72) ÷ 200 = 42%.",
+        "He should have added 60% + 40% = 100% instead of dividing by 2.",
+        "You can never combine two random samples from the same school.",
+        "Sample 1 has a higher percent, so Sample 1 alone (60%) must be right."
+      ],
+      "answer": "Sample 2 has 9 times as many students as Sample 1 (180 vs. 20), so averaging 60% and 40% equally gives the tiny sample too much weight; pooling gives (12 + 72) ÷ 200 = 42%.",
+      "hints": [
+        "Notice the two sample sizes are NOT equal (20 vs. 180)!",
+        "Add the raw counts together—12 + 72 out of 20 + 180—to see the true pooled percent."
+      ],
+      "solution": [
+        "You can average sample percents directly ONLY when the samples have the same size. With unequal sizes (20 vs. 180), pool the counts: (12 + 72) ÷ (20 + 180) = 84 ÷ 200 = 42% (420 students, not 500)."
+      ],
+      "wrong": [
+        {
+          "answer": "He should have added 60% + 40% = 100% instead of dividing by 2.",
+          "feedback": "Adding percents from two samples of the same population would give a nonsensical total."
+        },
+        {
+          "answer": "You can never combine two random samples from the same school.",
+          "feedback": "You CAN combine two random samples from the same population—pool the raw counts and divide by the combined sample size."
+        },
+        {
+          "answer": "Sample 1 has a higher percent, so Sample 1 alone (60%) must be right.",
+          "feedback": "Sample 1 has only 20 students, making it far less reliable than Sample 2's 180 students."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "In a random sample of 40 students out of 520 at Cedar Creek Middle, 15 walk to school. Based on this sample, about how many of all 520 students walk to school?",
+      "kind": "numeric",
+      "answer": "195",
+      "hints": [
+        "Find what you multiply 40 by to get 520: 520 ÷ 40.",
+        "520 ÷ 40 = 13, so multiply 15 × 13."
+      ],
+      "solution": [
+        "Scale factor: 520 ÷ 40 = 13.",
+        "Multiply 15 × 13 = 195 students."
+      ],
+      "wrong": [
+        {
+          "answer": "325",
+          "feedback": "325 is the prediction for students who do NOT walk to school (25 out of 40). Use 15 out of 40."
+        },
+        {
+          "answer": "37.5",
+          "feedback": "37.5% is the percent in the sample (15 ÷ 40). Multiply 0.375 × 520 to predict for the whole school."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A town of 3,200 households wants to predict how many households own a backyard compost bin. Which sample is random and representative enough to make that prediction?",
+      "kind": "multiple_choice",
+      "choices": [
+        "100 households chosen using a random number generator from the full 3,200-household address list",
+        "100 shoppers buying garden soil at a nursery on Saturday morning",
+        "100 residents who mail back an optional flyer tucked inside a gardening magazine",
+        "100 households on the two longest streets in town"
+      ],
+      "answer": "100 households chosen using a random number generator from the full 3,200-household address list",
+      "hints": [
+        "Every household in town—composters and non-composters—needs an equal chance.",
+        "Avoid nursery shoppers, optional magazine flyers, and two-street convenience samples."
+      ],
+      "solution": [
+        "Randomly selecting 100 households from the complete 3,200-household address list gives every household an equal chance, making it random and representative."
+      ],
+      "wrong": [
+        {
+          "answer": "100 shoppers buying garden soil at a nursery on Saturday morning",
+          "feedback": "People buying garden soil are far more likely to compost than average households (convenience bias)."
+        },
+        {
+          "answer": "100 residents who mail back an optional flyer tucked inside a gardening magazine",
+          "feedback": "A gardening-magazine flyer combines undercoverage of non-readers with voluntary response bias."
+        },
+        {
+          "answer": "100 households on the two longest streets in town",
+          "feedback": "Sampling only two streets leaves out households in every other neighborhood."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Two science teams sample the same jar of 4,000 beads to estimate the total number of red beads:\n• Team A draws 4 random samples of 25 beads each and gets red counts of 9, 13, 10, and 12.\n• Team B draws 4 random samples of 100 beads each and gets red counts of 43, 47, 45, and 45.\nBy pooling ALL 8 random samples together (total red beads out of total sampled beads), what is the best estimate for the total number of red beads in the jar of 4,000?",
+      "kind": "numeric",
+      "answer": "1792",
+      "hints": [
+        "Do not average Team A's percents and Team B's percents equally—Team B sampled 400 beads while Team A sampled 100 beads!",
+        "Add all 8 red counts together (9+13+10+12 + 43+47+45+45 = 224) out of all 500 sampled beads, then scale 224/500 up to 4,000."
+      ],
+      "solution": [
+        "Team A red beads: 9 + 13 + 10 + 12 = 44 out of 4 × 25 = 100 beads.",
+        "Team B red beads: 43 + 47 + 45 + 45 = 180 out of 4 × 100 = 400 beads.",
+        "Pooled across all 8 samples: 44 + 180 = 224 red beads out of 100 + 400 = 500 sampled beads.",
+        "Scale to 4,000 beads: 4,000 ÷ 500 = 8, so 224 × 8 = 1,792 red beads."
+      ],
+      "wrong": [
+        {
+          "answer": "1780",
+          "feedback": "1,780 comes from averaging Team A (44%) and Team B (45%) equally to get 44.5%. Because Team B sampled 400 beads and Team A sampled 100, pool the raw counts out of 500."
+        },
+        {
+          "answer": "1800",
+          "feedback": "1,800 uses only Team B's 45% (180/400). Include Team A's 44/100 as well to pool all 500 sampled beads."
+        },
+        {
+          "answer": "1760",
+          "feedback": "1,760 uses only Team A's 44% (44/100). Pool all 8 samples together out of 500 beads."
+        }
+      ]
+    }
+  ]
+}
