@@ -1,0 +1,788 @@
+{
+  "version": 2,
+  "skill_id": "7.between-inequalities",
+  "title": "Values between two limits",
+  "hook": "A school greenhouse grows basil seedlings that stay healthy only when the temperature is above 65°F and at most 78°F. Instead of writing two separate rules, how can we pack both limits into one math statement—and find every whole number that fits inside?",
+  "goal": "I can write and interpret 'between' inequalities like 3 < x ≤ 8, solve two-step compound inequalities, and find all whole numbers that meet two conditions at once.",
+  "vocabulary": [
+    {
+      "term": "compound inequality",
+      "meaning": "two inequalities joined together to show a value that lies between a lower limit and an upper limit",
+      "example": "65 < t ≤ 78 means t is greater than 65 and at most 78."
+    },
+    {
+      "term": "inclusive limit (≤ or ≥)",
+      "meaning": "a boundary number that counts as part of the solution",
+      "example": "In x ≤ 8, the number 8 itself makes the inequality true."
+    },
+    {
+      "term": "strict limit (< or >)",
+      "meaning": "a boundary number that is left out of the solution",
+      "example": "In 3 < x, the number 3 itself is excluded because 3 is not less than 3."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A skate park rents helmets for a $4 fee plus $3 per hour. Maya has at most $22 to spend. What is the greatest whole number of hours she can rent a helmet?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Write an inequality with the $4 fee plus $3 per hour at most $22.",
+        "Subtract 4 from 22 to get 3h ≤ 18, then divide by 3."
+      ],
+      "solution": [
+        "Set up the inequality: 4 + 3h ≤ 22.",
+        "Subtract 4 from both sides: 3h ≤ 18.",
+        "Divide by 3: h ≤ 6, so the greatest whole number of hours is 6."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "Check 1 more hour: 'at most $22' allows spending up to and including $22."
+        },
+        {
+          "answer": "7",
+          "feedback": "Check the $4 one-time fee: 7 hours costs 4 + 3(7) = $25, which is over the $22 limit."
+        },
+        {
+          "answer": "8",
+          "feedback": "Undo adding 4 by subtracting 4 from 22, rather than adding 4 to 22."
+        }
+      ]
+    },
+    {
+      "question": "A school garden club needs to raise at least $180 for new tools. They already have $45 in donations and sell seed packets for $5 each. Which inequality shows the number of packets p they need to sell?",
+      "kind": "multiple_choice",
+      "choices": [
+        "45 + 5p ≥ 180",
+        "45 + 5p ≤ 180",
+        "45 + 5p > 180",
+        "45p + 5 ≥ 180"
+      ],
+      "answer": "45 + 5p ≥ 180",
+      "hints": [
+        "'At least $180' means $180 or more.",
+        "Multiply the $5 rate by the number of packets p, and add the $45 they already have."
+      ],
+      "solution": [
+        "Starting donations ($45) plus $5 per packet (5p) gives 45 + 5p.",
+        "'At least 180' means greater than or equal to 180: 45 + 5p ≥ 180."
+      ],
+      "wrong": [
+        {
+          "answer": "45 + 5p ≤ 180",
+          "feedback": "'At least' sets a minimum target ($180 or more), so the total should be ≥ 180, not ≤ 180."
+        },
+        {
+          "answer": "45 + 5p > 180",
+          "feedback": "Raising exactly $180 still meets the goal of 'at least $180', so include the equal bar."
+        },
+        {
+          "answer": "45p + 5 ≥ 180",
+          "feedback": "Each packet sells for $5, not $45, so 5 goes with p and 45 is the starting amount."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Reading and writing 'between' inequalities",
+      "read": [
+        "Suppose a number x has to satisfy two limits at once: it must be greater than 3 (`x > 3`) **and** at most 8 (`x ≤ 8`).",
+        "Instead of writing two separate inequalities, we line them up from least to greatest as one **compound inequality**: `3 < x ≤ 8`. Notice that `x > 3` turns around to `3 < x` so both signs point the same way toward the right.",
+        "Always read a 'between' inequality from the variable outward: `3 < x ≤ 8` says **x is greater than 3 and less than or equal to 8**. Check each sign to see whether the endpoint is **strict** (`<`, left out) or **inclusive** (`≤`, included)."
+      ],
+      "model": {
+        "caption": "Turning two conditions into one 'between' inequality",
+        "rows": [
+          ["Situation", "Two separate conditions", "Combined inequality", "Are endpoints included?"],
+          ["More than 3 and at most 8", "x > 3 and x ≤ 8", "3 < x ≤ 8", "3 is out, 8 is in"],
+          ["At least 5 and less than 12", "x ≥ 5 and x < 12", "5 ≤ x < 12", "5 is in, 12 is out"],
+          ["Between 10 and 20, inclusive", "x ≥ 10 and x ≤ 20", "10 ≤ x ≤ 20", "Both 10 and 20 are in"],
+          ["Above -2 and below 4", "x > -2 and x < 4", "-2 < x < 4", "Neither -2 nor 4 is in"]
+        ]
+      },
+      "example": {
+        "problem": "A drone club requires battery flight time t (in minutes) to be more than 12 minutes and at most 25 minutes. Write one compound inequality for t, and decide whether 12 minutes and 25 minutes are allowed.",
+        "steps": [
+          {
+            "say": "Write the lower limit first: 'more than 12' means t > 12, which flips to 12 < t.",
+            "why": "Putting the smaller limit on the left lets us chain both signs in the same direction."
+          },
+          {
+            "say": "Attach the upper limit: 'at most 25' means t ≤ 25.",
+            "why": "'At most' sets a maximum that includes the boundary."
+          },
+          {
+            "say": "Combine them: 12 < t ≤ 25.",
+            "why": "Read from the middle: t is greater than 12 and less than or equal to 25."
+          },
+          {
+            "say": "Check the endpoints: 12 is NOT allowed (12 < 12 is false), while 25 IS allowed (25 ≤ 25 is true).",
+            "why": "< is a strict limit, and ≤ is an inclusive limit."
+          }
+        ],
+        "answer": "12 < t ≤ 25; 12 is not allowed, and 25 is allowed."
+      },
+      "try_it": [
+        {
+          "question": "An art contest accepts posters whose width w (in inches) is at least 14 inches and less than 24 inches. Which compound inequality represents w?",
+          "kind": "multiple_choice",
+          "choices": [
+            "14 ≤ w < 24",
+            "14 < w ≤ 24",
+            "14 ≤ w ≤ 24",
+            "14 < w < 24"
+          ],
+          "answer": "14 ≤ w < 24",
+          "hints": [
+            "Check each phrase separately: does 'at least 14' include 14? Does 'less than 24' include 24?",
+            "'At least' uses ≤ on the left (14 ≤ w), and 'less than' uses < on the right."
+          ],
+          "solution": [
+            "'At least 14' means w ≥ 14, which is 14 ≤ w.",
+            "'Less than 24' means w < 24 (24 itself is not included).",
+            "Together: 14 ≤ w < 24."
+          ],
+          "wrong": [
+            {
+              "answer": "14 < w ≤ 24",
+              "feedback": "Look closely at which boundary is included: 'at least 14' includes 14, while 'less than 24' leaves 24 out."
+            },
+            {
+              "answer": "14 ≤ w ≤ 24",
+              "feedback": "'Less than 24' does not include 24 itself, so use < on the right."
+            },
+            {
+              "answer": "14 < w < 24",
+              "feedback": "'At least 14' allows a width of exactly 14 inches, so the left sign needs the equal bar."
+            }
+          ]
+        },
+        {
+          "question": "Which description matches the compound inequality 4 < d ≤ 11?",
+          "kind": "multiple_choice",
+          "choices": [
+            "d is greater than 4 and at most 11.",
+            "d is at least 4 and less than 11.",
+            "d is greater than 4 and less than 11.",
+            "d is at most 4 and at least 11."
+          ],
+          "answer": "d is greater than 4 and at most 11.",
+          "hints": [
+            "Read from d outward: d is to the right of 4 (<) and to the left of 11 (≤).",
+            "Does 4 < d include 4? Does d ≤ 11 include 11?"
+          ],
+          "solution": [
+            "4 < d means d is greater than 4 (4 is excluded).",
+            "d ≤ 11 means d is less than or equal to 11, or at most 11 (11 is included)."
+          ],
+          "wrong": [
+            {
+              "answer": "d is at least 4 and less than 11.",
+              "feedback": "The equal bar is on the 11 side, not the 4 side."
+            },
+            {
+              "answer": "d is greater than 4 and less than 11.",
+              "feedback": "Notice the equal bar under ≤ 11: that means 11 is included ('at most 11')."
+            },
+            {
+              "answer": "d is at most 4 and at least 11.",
+              "feedback": "4 < d means d is bigger than 4, not smaller than 4."
+            }
+          ]
+        }
+      ],
+      "mentor": "When you write a 'between' inequality, put the smaller number on the left and the bigger number on the right so both arrows point the same way."
+    },
+    {
+      "heading": "Whole numbers that meet both conditions",
+      "read": [
+        "When a problem asks for **whole-number values** inside a range like `3 < x ≤ 8`, you are hunting for every whole number that satisfies **both** conditions at the same time.",
+        "The safest habit is to write the numbers near both ends and test each endpoint. Does `3` make `3 < 3` true? No—skip `3` and start at `4`. Does `8` make `8 ≤ 8` true? Yes—stop at `8`.",
+        "If two conditions are given separately, like `x ≥ 2` and `x < 7`, put them in order as `2 ≤ x < 7` first. Then list the whole numbers between those boundaries: `2, 3, 4, 5, 6`."
+      ],
+      "model": {
+        "caption": "How endpoint signs change the whole-number list from 3 to 8",
+        "rows": [
+          ["Inequality", "Whole-number solutions", "How many values?"],
+          ["3 < x < 8", "4, 5, 6, 7", "4"],
+          ["3 ≤ x < 8", "3, 4, 5, 6, 7", "5"],
+          ["3 < x ≤ 8", "4, 5, 6, 7, 8", "5"],
+          ["3 ≤ x ≤ 8", "3, 4, 5, 6, 7, 8", "6"]
+        ]
+      },
+      "example": {
+        "problem": "How many whole-number values of x satisfy both x > 4 and x ≤ 10?",
+        "steps": [
+          {
+            "say": "Combine both conditions into one 'between' inequality: 4 < x ≤ 10.",
+            "why": "x must be bigger than 4 and at most 10 at the same time."
+          },
+          {
+            "say": "Check the left boundary: 4 < 4 is false, so the smallest whole number is 5.",
+            "why": "The strict sign < leaves out 4."
+          },
+          {
+            "say": "Check the right boundary: 10 ≤ 10 is true, so the largest whole number is 10.",
+            "why": "The inclusive sign ≤ keeps 10."
+          },
+          {
+            "say": "List and count them: 5, 6, 7, 8, 9, 10 — that is 6 whole numbers.",
+            "why": "Listing every value guarantees we don't miss an endpoint by 1."
+          }
+        ],
+        "answer": "6 whole-number values (5, 6, 7, 8, 9, 10)."
+      },
+      "try_it": [
+        {
+          "question": "How many whole-number values of n make 5 ≤ n < 11 true?",
+          "kind": "numeric",
+          "answer": "6",
+          "hints": [
+            "Check each endpoint: is 5 included? Is 11 included?",
+            "List every whole number from the smallest allowed value up to the largest allowed value, then count them."
+          ],
+          "solution": [
+            "5 ≤ n includes 5, while n < 11 leaves out 11.",
+            "The whole numbers are 5, 6, 7, 8, 9, and 10.",
+            "Counting them gives 6 whole-number values."
+          ],
+          "wrong": [
+            {
+              "answer": "5",
+              "feedback": "Notice 5 ≤ n has an equal bar, so 5 itself counts. List all the values and count them."
+            },
+            {
+              "answer": "7",
+              "feedback": "Look at the right sign (< 11): 11 is not less than 11, so leave 11 out of your list."
+            },
+            {
+              "answer": "4",
+              "feedback": "Don't leave out 5—the ≤ sign includes the left endpoint."
+            }
+          ]
+        },
+        {
+          "question": "A trivia team needs more than 2 players and at most 7 players. What is the sum of all possible whole-number team sizes?",
+          "kind": "numeric",
+          "answer": "25",
+          "hints": [
+            "Write the compound inequality first: 2 < p ≤ 7.",
+            "List every whole number that works (is 2 included? is 7 included?), then add those numbers together."
+          ],
+          "solution": [
+            "The inequality is 2 < p ≤ 7.",
+            "2 is excluded and 7 is included, so the valid team sizes are 3, 4, 5, 6, and 7.",
+            "Add them: 3 + 4 + 5 + 6 + 7 = 25."
+          ],
+          "wrong": [
+            {
+              "answer": "27",
+              "feedback": "'More than 2' excludes 2 itself (2 > 2 is false), so leave 2 out of the sum."
+            },
+            {
+              "answer": "18",
+              "feedback": "'At most 7' includes 7 itself, so make sure 7 is in your sum."
+            },
+            {
+              "answer": "5",
+              "feedback": "5 is how many team sizes work, but the question asks for the sum of all possible team sizes."
+            }
+          ]
+        }
+      ],
+      "mentor": "Endpoint errors are the number-one trap on 'between' problems. Always test both boundary numbers out loud before you count!"
+    },
+    {
+      "heading": "Solving two-step 'between' inequalities",
+      "read": [
+        "Many real problems put an expression in the middle, like `9 ≤ 2x + 1 < 17`. Now there are **three parts**: the left limit, the middle expression, and the right limit.",
+        "To isolate `x` in the middle, undo operations in reverse order—subtract or add first, then divide or multiply—and apply every step to **all three parts** so everything stays balanced.",
+        "Once `x` is alone in the middle, check both endpoints the same way as before to find the whole numbers that work."
+      ],
+      "model": {
+        "caption": "Solving 9 ≤ 2x + 1 < 17 across all three parts",
+        "rows": [
+          ["Step", "Left limit", "Middle", "Right limit"],
+          ["Start", "9 ≤", "2x + 1", "< 17"],
+          ["Subtract 1 from all three parts", "8 ≤", "2x", "< 16"],
+          ["Divide all three parts by 2", "4 ≤", "x", "< 8"],
+          ["Whole-number solutions", "4, 5, 6, 7", "", ""]
+        ]
+      },
+      "example": {
+        "problem": "A craft booth charges $6 for a wooden frame plus $4 per photo print. Leo wants to spend more than $18 and at most $34. What whole numbers of photo prints p can he buy?",
+        "steps": [
+          {
+            "say": "Write the total cost expression: 6 + 4p, placed between 18 (<) and 34 (≤): 18 < 6 + 4p ≤ 34.",
+            "why": "'More than $18' uses <, and 'at most $34' uses ≤."
+          },
+          {
+            "say": "Subtract 6 from all three parts: 18 − 6 < 4p ≤ 34 − 6, which gives 12 < 4p ≤ 28.",
+            "why": "Subtracting 6 from all three parts undoes the + 6 in the middle."
+          },
+          {
+            "say": "Divide all three parts by 4: 12 ÷ 4 < p ≤ 28 ÷ 4, which gives 3 < p ≤ 7.",
+            "why": "Dividing by positive 4 isolates p and keeps both signs pointing the same way."
+          },
+          {
+            "say": "List the whole numbers in 3 < p ≤ 7: 4, 5, 6, or 7 prints.",
+            "why": "3 is left out (<) and 7 is included (≤)."
+          }
+        ],
+        "answer": "4, 5, 6, or 7 photo prints."
+      },
+      "try_it": [
+        {
+          "question": "Which compound inequality is the solution to 5 < 3x − 1 ≤ 14?",
+          "kind": "multiple_choice",
+          "choices": [
+            "2 < x ≤ 5",
+            "4/3 < x ≤ 13/3",
+            "2 ≤ x < 5",
+            "6 < x ≤ 15"
+          ],
+          "answer": "2 < x ≤ 5",
+          "hints": [
+            "Undo subtracting 1 by adding 1 to all three parts first.",
+            "Now divide all three parts of 6 < 3x ≤ 15 by 3."
+          ],
+          "solution": [
+            "Add 1 to all three parts: 5 + 1 < 3x ≤ 14 + 1 → 6 < 3x ≤ 15.",
+            "Divide all three parts by 3: 2 < x ≤ 5."
+          ],
+          "wrong": [
+            {
+              "answer": "4/3 < x ≤ 13/3",
+              "feedback": "To undo − 1 in the middle, add 1 to all three parts instead of subtracting 1."
+            },
+            {
+              "answer": "2 ≤ x < 5",
+              "feedback": "Keep the original inequality signs in their places: < stays on the left and ≤ stays on the right."
+            },
+            {
+              "answer": "6 < x ≤ 15",
+              "feedback": "You added 1 cleanly—now finish by dividing all three parts by 3."
+            }
+          ]
+        },
+        {
+          "question": "A bike shop rents gear for a $5 setup fee plus $6 per hour. Priya wants to spend at least $17 and less than $35. What is the greatest whole number of hours she can rent?",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "Write the compound inequality: 17 ≤ 5 + 6h < 35.",
+            "Subtract 5 from all three parts, divide by 6, and remember that < leaves out the upper boundary!"
+          ],
+          "solution": [
+            "Inequality: 17 ≤ 5 + 6h < 35.",
+            "Subtract 5 from all three parts: 12 ≤ 6h < 30.",
+            "Divide all three parts by 6: 2 ≤ h < 5.",
+            "Since h < 5 excludes 5, the whole-number hours are 2, 3, and 4. The greatest is 4."
+          ],
+          "wrong": [
+            {
+              "answer": "5",
+              "feedback": "Check 5 hours: 5 + 6(5) = $35, which is not less than $35."
+            },
+            {
+              "answer": "6",
+              "feedback": "Don't forget to subtract the $5 setup fee from 35 before dividing by 6."
+            },
+            {
+              "answer": "2",
+              "feedback": "2 is the least whole number of hours; the question asks for the greatest."
+            }
+          ]
+        }
+      ],
+      "mentor": "Think of a three-part inequality like a three-pan balance scale: whatever you add, subtract, multiply, or divide in the middle, do to the left and right ends too."
+    }
+  ],
+  "mistake": {
+    "problem": "Devon solved 5 ≤ 2x + 3 < 15 to find the whole-number values of x.",
+    "work": [
+      "Subtract 3 from the middle and right: 5 ≤ 2x < 12",
+      "Divide by 2: 2.5 ≤ x < 6",
+      "Whole numbers: 3, 4, 5"
+    ],
+    "what_went_wrong": "Devon subtracted 3 from the middle and the right limit (15 − 3 = 12), but forgot to subtract 3 from the left limit (5) too. That left 2.5 on the left instead of 1, cutting off x = 1 and x = 2.",
+    "fix": "Subtract 3 from ALL THREE parts: 5 − 3 ≤ 2x + 3 − 3 < 15 − 3 gives 2 ≤ 2x < 12. Then divide all three parts by 2 to get 1 ≤ x < 6, which gives the whole numbers 1, 2, 3, 4, and 5."
+  },
+  "summary": [
+    "A compound inequality like a < x ≤ b combines two conditions in order from least to greatest; < and > exclude the boundary, while ≤ and ≥ include it.",
+    "To find whole numbers that meet two limits at once, write both conditions in order and test each boundary carefully before listing or counting.",
+    "To solve a two-step compound inequality, apply each inverse operation to all three parts—left limit, middle, and right limit."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Which compound inequality represents 'k is greater than -4 and at most 9'?",
+      "kind": "multiple_choice",
+      "choices": [
+        "-4 < k ≤ 9",
+        "-4 ≤ k < 9",
+        "-4 < k < 9",
+        "9 ≤ k < -4"
+      ],
+      "answer": "-4 < k ≤ 9",
+      "hints": [
+        "Put the smaller number (-4) on the left and the larger number (9) on the right.",
+        "'Greater than -4' excludes -4 (<), and 'at most 9' includes 9 (≤)."
+      ],
+      "solution": [
+        "k > -4 becomes -4 < k.",
+        "'At most 9' is k ≤ 9.",
+        "Combined: -4 < k ≤ 9."
+      ],
+      "wrong": [
+        {
+          "answer": "-4 ≤ k < 9",
+          "feedback": "Swap the signs: 'greater than -4' does not include -4, while 'at most 9' includes 9."
+        },
+        {
+          "answer": "-4 < k < 9",
+          "feedback": "'At most 9' includes 9, so use ≤ on the right side."
+        },
+        {
+          "answer": "9 ≤ k < -4",
+          "feedback": "A compound inequality goes from least on the left (-4) to greatest on the right (9)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "How many whole-number values of m satisfy 6 < m ≤ 13?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "Check whether 6 and 13 are included.",
+        "Start at the smallest whole number greater than 6, list every whole number up to and including 13, and count how many numbers are in your list."
+      ],
+      "solution": [
+        "6 < m excludes 6, so start at 7.",
+        "m ≤ 13 includes 13, so stop at 13.",
+        "The values are 7, 8, 9, 10, 11, 12, and 13 — that is 7 whole numbers."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "13 is included because of ≤ 13. Make sure you include the upper boundary when counting."
+        },
+        {
+          "answer": "8",
+          "feedback": "6 < 6 is false, so leave 6 out of your count."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Solve 7 ≤ 2x + 3 < 15. Which compound inequality shows the solution?",
+      "kind": "multiple_choice",
+      "choices": [
+        "2 ≤ x < 6",
+        "5 ≤ x < 9",
+        "2 < x ≤ 6",
+        "4 ≤ x < 12"
+      ],
+      "answer": "2 ≤ x < 6",
+      "hints": [
+        "Subtract 3 from all three parts first.",
+        "Divide all three parts of 4 ≤ 2x < 12 by 2."
+      ],
+      "solution": [
+        "Subtract 3 from all three parts: 4 ≤ 2x < 12.",
+        "Divide all three parts by 2: 2 ≤ x < 6."
+      ],
+      "wrong": [
+        {
+          "answer": "5 ≤ x < 9",
+          "feedback": "Undo + 3 by subtracting 3 from 7 and 15 rather than adding 3."
+        },
+        {
+          "answer": "2 < x ≤ 6",
+          "feedback": "Keep the original signs on each side: ≤ stays on the left and < stays on the right."
+        },
+        {
+          "answer": "4 ≤ x < 12",
+          "feedback": "You subtracted 3 from all three parts—now divide all three parts by 2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "How many whole-number values of x satisfy 10 < 4x + 2 ≤ 26?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Subtract 2 from all three parts, then divide all three parts by 4.",
+        "Once you have the bounds for x, check whether the left boundary is included."
+      ],
+      "solution": [
+        "Subtract 2 from all three parts: 8 < 4x ≤ 24.",
+        "Divide all three parts by 4: 2 < x ≤ 6.",
+        "Whole numbers greater than 2 and at most 6: 3, 4, 5, 6 — that is 4 values."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "Check x = 2: 4(2) + 2 = 10, which is not strictly greater than 10."
+        },
+        {
+          "answer": "3",
+          "feedback": "Check x = 6: 4(6) + 2 = 26, which satisfies ≤ 26."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A music app charges an $8 membership fee plus $3 for each album downloaded. Sam wants his total spending to be at least $17 and no more than $29. How many different whole-number amounts of albums can Sam buy?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Write the compound inequality: 17 ≤ 8 + 3a ≤ 29.",
+        "Subtract 8 from all three parts, divide by 3, then list every whole number from the lower limit through the upper limit."
+      ],
+      "solution": [
+        "Inequality: 17 ≤ 8 + 3a ≤ 29.",
+        "Subtract 8 from all three parts: 9 ≤ 3a ≤ 21.",
+        "Divide by 3: 3 ≤ a ≤ 7.",
+        "Possible album counts: 3, 4, 5, 6, 7 — that is 5 different amounts."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "Both limits say 'at least' and 'no more than', so both endpoints are included. Count carefully from the lowest to highest."
+        },
+        {
+          "answer": "7",
+          "feedback": "7 is the greatest number of albums Sam can buy, not how many different amounts work."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A kayak tour runs only when river depth d (in feet) is at least 4.5 feet and less than 9 feet. Which inequality describes the safe river depths?",
+      "kind": "multiple_choice",
+      "choices": [
+        "4.5 ≤ d < 9",
+        "4.5 < d ≤ 9",
+        "4.5 < d < 9",
+        "4.5 ≤ d ≤ 9"
+      ],
+      "answer": "4.5 ≤ d < 9",
+      "hints": [
+        "Check whether 4.5 feet is safe ('at least 4.5').",
+        "Check whether 9 feet is safe ('less than 9')."
+      ],
+      "solution": [
+        "'At least 4.5' includes 4.5: 4.5 ≤ d.",
+        "'Less than 9' excludes 9: d < 9.",
+        "Combined: 4.5 ≤ d < 9."
+      ],
+      "wrong": [
+        {
+          "answer": "4.5 < d ≤ 9",
+          "feedback": "Look at which boundary is included: 'at least 4.5' allows 4.5, while 'less than 9' does not allow 9."
+        },
+        {
+          "answer": "4.5 < d < 9",
+          "feedback": "'At least 4.5' includes 4.5, so the left sign needs ≤."
+        },
+        {
+          "answer": "4.5 ≤ d ≤ 9",
+          "feedback": "'Less than 9' leaves 9 out, so the right sign should be <."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A marching band wants more than 12 players and at most 20 players in the drumline. Seven players are already signed up, and each new squad adds 3 players. What is the greatest whole number of new squads that can join?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Write the total players as 7 + 3s, between 12 (<) and 20 (≤).",
+        "Subtract 7 from all three parts, divide by 3, and pick the greatest whole number within the upper limit."
+      ],
+      "solution": [
+        "Inequality: 12 < 7 + 3s ≤ 20.",
+        "Subtract 7 from all three parts: 5 < 3s ≤ 13.",
+        "Divide by 3: 5/3 < s ≤ 13/3 (or 1 2/3 < s ≤ 4 1/3).",
+        "Whole-number squads that work: 2, 3, and 4. The greatest is 4 (7 + 12 = 19 players)."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "Test 5 squads: 7 + 3(5) = 22 players, which goes over the 20-player limit."
+        },
+        {
+          "answer": "6",
+          "feedback": "Don't forget to subtract the 7 players already signed up before dividing by 3."
+        },
+        {
+          "answer": "2",
+          "feedback": "2 is the smallest whole number of squads that puts the group over 12; the question asks for the greatest."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does the compound inequality 9 < x ≤ 4 have NO solutions?",
+      "kind": "multiple_choice",
+      "choices": [
+        "No number can be greater than 9 and at most 4 at the same time.",
+        "Compound inequalities cannot mix < and ≤ signs.",
+        "You are only allowed to use negative numbers with > and <.",
+        "9 and 4 are not whole-number multiples of each other."
+      ],
+      "answer": "No number can be greater than 9 and at most 4 at the same time.",
+      "hints": [
+        "Split 9 < x ≤ 4 into two separate conditions: x > 9 AND x ≤ 4.",
+        "Try to think of any number that is bigger than 9 while also being 4 or smaller."
+      ],
+      "solution": [
+        "9 < x ≤ 4 requires both x > 9 and x ≤ 4 to be true.",
+        "Since every number greater than 9 is already greater than 4, no number can satisfy both."
+      ],
+      "wrong": [
+        {
+          "answer": "Compound inequalities cannot mix < and ≤ signs.",
+          "feedback": "Mixing < and ≤ is completely valid, as in 4 < x ≤ 9—the issue here is that the lower limit (9) is bigger than the upper limit (4)."
+        },
+        {
+          "answer": "You are only allowed to use negative numbers with > and <.",
+          "feedback": "Inequalities work with positive numbers, negative numbers, decimals, and fractions."
+        },
+        {
+          "answer": "9 and 4 are not whole-number multiples of each other.",
+          "feedback": "The limits do not need to be multiples; the lower limit only needs to be smaller than the upper limit."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Tessa says the whole-number solutions to 2 < x < 6 are 2, 3, 4, 5, and 6. Which statement explains what Tessa got wrong?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Both signs are strict (<), so 2 and 6 are excluded; only 3, 4, and 5 work.",
+        "She should have included 1 and 7 as well.",
+        "Only 2 is excluded; 6 should still be included.",
+        "There are no whole numbers between 2 and 6."
+      ],
+      "answer": "Both signs are strict (<), so 2 and 6 are excluded; only 3, 4, and 5 work.",
+      "hints": [
+        "Plug 2 and 6 into 2 < x < 6 to test them.",
+        "Is 2 < 2 true? Is 6 < 6 true?"
+      ],
+      "solution": [
+        "2 < 2 is false and 6 < 6 is false, so neither endpoint is part of the solution.",
+        "Only 3, 4, and 5 are strictly greater than 2 and strictly less than 6."
+      ],
+      "wrong": [
+        {
+          "answer": "She should have included 1 and 7 as well.",
+          "feedback": "1 is less than 2 and 7 is greater than 6, so neither lies between 2 and 6."
+        },
+        {
+          "answer": "Only 2 is excluded; 6 should still be included.",
+          "feedback": "Look at the right sign: it is <, not ≤, so 6 is also excluded."
+        },
+        {
+          "answer": "There are no whole numbers between 2 and 6.",
+          "feedback": "3, 4, and 5 are all whole numbers strictly between 2 and 6."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A delivery van can carry at most 900 pounds. The driver weighs 180 pounds and loads crates weighing 45 pounds each. What is the greatest whole number of crates the van can carry?",
+      "kind": "numeric",
+      "answer": "16",
+      "hints": [
+        "Write an inequality: 180 + 45c ≤ 900.",
+        "Subtract 180 from 900 first, then divide by 45."
+      ],
+      "solution": [
+        "180 + 45c ≤ 900",
+        "Subtract 180: 45c ≤ 720.",
+        "Divide by 45: c ≤ 16, so at most 16 crates."
+      ],
+      "wrong": [
+        {
+          "answer": "20",
+          "feedback": "Don't forget the driver's 180 pounds! Subtract 180 from 900 before dividing by 45."
+        },
+        {
+          "answer": "15",
+          "feedback": "Check 1 more crate: 'at most 900' allows the total weight to equal 900 pounds."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A drama club pays $60 to rent a spotlight plus $8 per printed ticket. They want the total cost to be no more than $220. Which inequality represents the number of tickets t they can print?",
+      "kind": "multiple_choice",
+      "choices": [
+        "60 + 8t ≤ 220",
+        "60 + 8t ≥ 220",
+        "60 + 8t < 220",
+        "60t + 8 ≤ 220"
+      ],
+      "answer": "60 + 8t ≤ 220",
+      "hints": [
+        "'No more than $220' means $220 or less.",
+        "Multiply the $8 cost per ticket by t and add the $60 rental fee."
+      ],
+      "solution": [
+        "Total cost = 60 + 8t.",
+        "'No more than 220' means ≤ 220: 60 + 8t ≤ 220."
+      ],
+      "wrong": [
+        {
+          "answer": "60 + 8t ≥ 220",
+          "feedback": "'No more than $220' sets a maximum budget, so the total must be ≤ 220."
+        },
+        {
+          "answer": "60 + 8t < 220",
+          "feedback": "Spending exactly $220 is still 'no more than $220', so keep the equal bar."
+        },
+        {
+          "answer": "60t + 8 ≤ 220",
+          "feedback": "The $60 spotlight rental is paid once, while $8 is multiplied by each ticket t."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "What is the sum of all whole-number values of x that make BOTH 3x − 4 ≥ 11 and 2x + 5 < 23 true?",
+      "kind": "numeric",
+      "answer": "26",
+      "hints": [
+        "Solve each inequality separately to find the lower limit and the upper limit for x.",
+        "Put both limits together as one compound inequality, check both endpoints carefully, and add the whole numbers that work."
+      ],
+      "solution": [
+        "Solve 3x − 4 ≥ 11: add 4 to get 3x ≥ 15, then divide by 3 to get x ≥ 5.",
+        "Solve 2x + 5 < 23: subtract 5 to get 2x < 18, then divide by 2 to get x < 9.",
+        "Together: 5 ≤ x < 9, so the whole-number solutions are 5, 6, 7, and 8.",
+        "Sum: 5 + 6 + 7 + 8 = 26."
+      ],
+      "wrong": [
+        {
+          "answer": "35",
+          "feedback": "Check x = 9 in the second inequality: 2(9) + 5 = 23, which is not strictly less than 23."
+        },
+        {
+          "answer": "21",
+          "feedback": "Check x = 5 in the first inequality: 3(5) − 4 = 11, which satisfies ≥ 11, so include 5."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 is the count of whole numbers that work, but the question asks for their sum."
+        }
+      ]
+    }
+  ]
+}
