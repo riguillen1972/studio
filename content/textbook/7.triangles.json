@@ -1,0 +1,759 @@
+{
+  "version": 2,
+  "skill_id": "7.triangles",
+  "title": "Construct and classify triangles",
+  "hook": "Suppose you are building a wooden kite frame out of three dowel sticks: 4 inches, 5 inches, and 10 inches. You lay the 10-inch stick flat, attach the shorter sticks at each end, and try to swing their tips together—they fall short and cannot even meet! Why do some sets of three side lengths snap into a triangle while others fail, and how can you classify any triangle once it closes?",
+  "goal": "I can decide whether three side lengths can form a triangle, and classify any triangle by its sides and its angles.",
+  "vocabulary": [
+    {
+      "term": "triangle inequality",
+      "meaning": "the rule that the sum of the two shortest side lengths of a triangle must be greater than the longest side length",
+      "example": "Lengths 3 cm, 4 cm, and 6 cm form a triangle because 3 + 4 = 7, and 7 > 6."
+    },
+    {
+      "term": "scalene, isosceles, and equilateral",
+      "meaning": "triangle names based on side lengths: no equal sides (scalene), at least two equal sides (isosceles), or all three sides equal (equilateral)",
+      "example": "Sides of 5 cm, 5 cm, and 8 cm form an isosceles triangle."
+    },
+    {
+      "term": "acute, right, and obtuse triangle",
+      "meaning": "triangle names based on angles: all three angles under 90° (acute), one 90° angle (right), or one angle over 90° (obtuse)",
+      "example": "Angles of 35°, 55°, and 90° form a right triangle."
+    },
+    {
+      "term": "interior angle sum",
+      "meaning": "the total of the three inside angles of any triangle, which is always 180°",
+      "example": "If two angles are 40° and 65°, the third angle is 180 − (40 + 65) = 75°."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "An angle measures 132 degrees. How is this angle classified?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Acute angle",
+        "Right angle",
+        "Obtuse angle",
+        "Straight angle"
+      ],
+      "answer": "Obtuse angle",
+      "hints": [
+        "Compare 132 degrees to a 90-degree right angle and a 180-degree straight angle.",
+        "An angle between 90° and 180° has a specific name."
+      ],
+      "solution": [
+        "Acute angles are less than 90°, right angles are 90°, obtuse angles are between 90° and 180°, and straight angles are 180°.",
+        "Since 132° is between 90° and 180°, it is an obtuse angle."
+      ],
+      "wrong": [
+        {
+          "answer": "Acute angle",
+          "feedback": "Acute angles measure less than 90°. Since 132° is wider than a square corner, check the category for angles between 90° and 180°."
+        },
+        {
+          "answer": "Right angle",
+          "feedback": "A right angle measures exactly 90°. An angle of 132° opens wider than 90°."
+        },
+        {
+          "answer": "Straight angle",
+          "feedback": "A straight angle measures exactly 180° (a flat line). An angle of 132° is smaller than 180°."
+        }
+      ]
+    },
+    {
+      "question": "Two angles meet along a straight line, so their measures add up to 180 degrees. One angle measures 68 degrees. What is the measure of the other angle, in degrees?",
+      "kind": "numeric",
+      "answer": "112",
+      "hints": [
+        "The two angles together equal 180°.",
+        "Subtract 68 from 180."
+      ],
+      "solution": [
+        "Total along a straight line: 180°.",
+        "180 − 68 = 112 degrees."
+      ],
+      "wrong": [
+        {
+          "answer": "22",
+          "feedback": "22° would be right if the angles added to 90° (a right angle). Along a straight line, the total is 180°."
+        },
+        {
+          "answer": "122",
+          "feedback": "Check your subtraction when borrowing from 180: 180 − 60 = 120, then subtract 8 more."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Can three side lengths form a triangle?",
+      "read": [
+        "To connect three straight sides into a closed triangle, the two shorter sides must be long enough to reach across the longest side and still lift up into a corner.",
+        "That gives us the **triangle inequality**: add the **two shortest** side lengths together. Their sum must be **strictly greater than** the longest side (`a + b > c`).",
+        "Watch out for the tie! If the two shortest sides add up to **exactly** the longest side (`a + b = c`), they lie completely flat on top of the longest side—making a flat line segment, not a triangle."
+      ],
+      "model": {
+        "caption": "Testing sets of three side lengths with the triangle inequality",
+        "rows": [
+          ["Side lengths", "Two shortest sum", "Compare to longest", "Makes a triangle?"],
+          ["4 cm, 5 cm, 10 cm", "4 + 5 = 9", "9 < 10", "No (falls short)"],
+          ["4 cm, 6 cm, 10 cm", "4 + 6 = 10", "10 = 10", "No (lies flat)"],
+          ["5 cm, 6 cm, 10 cm", "5 + 6 = 11", "11 > 10", "Yes (closes with height)"]
+        ]
+      },
+      "example": {
+        "problem": "Can side lengths of 6 cm, 14 cm, and 9 cm form a triangle?",
+        "steps": [
+          {
+            "say": "Order the side lengths from shortest to longest: 6 cm, 9 cm, 14 cm.",
+            "why": "Ordering first guarantees you pick the two shortest sides and the longest side."
+          },
+          {
+            "say": "Add the two shortest sides: 6 + 9 = 15 cm.",
+            "why": "The triangle inequality tests whether the two shorter pieces reach past the longest piece."
+          },
+          {
+            "say": "Compare the sum to the longest side: 15 > 14.",
+            "why": "Since 15 is strictly greater than 14, the ends meet above the base instead of lying flat."
+          },
+          {
+            "say": "Conclusion: Yes, 6 cm, 14 cm, and 9 cm can form a triangle.",
+            "why": "You only need to check the two shortest sides against the longest one; the other sums are automatically larger."
+          }
+        ],
+        "answer": "Yes, they form a triangle."
+      },
+      "try_it": [
+        {
+          "question": "Which set of three side lengths CAN form a triangle?",
+          "kind": "multiple_choice",
+          "choices": [
+            "3 cm, 5 cm, 9 cm",
+            "4 cm, 6 cm, 10 cm",
+            "5 cm, 7 cm, 11 cm",
+            "2 cm, 8 cm, 12 cm"
+          ],
+          "answer": "5 cm, 7 cm, 11 cm",
+          "hints": [
+            "In each choice, add the two shortest lengths together.",
+            "Look for the choice where that sum is strictly greater than the longest side."
+          ],
+          "solution": [
+            "3 + 5 = 8 < 9 (no).",
+            "4 + 6 = 10 = 10 (lies flat, no).",
+            "5 + 7 = 12 > 11 (yes!).",
+            "2 + 8 = 10 < 12 (no)."
+          ],
+          "wrong": [
+            {
+              "answer": "3 cm, 5 cm, 9 cm",
+              "feedback": "Add the two shortest sides: 3 + 5 = 8, which is shorter than 9, so the sides cannot meet."
+            },
+            {
+              "answer": "4 cm, 6 cm, 10 cm",
+              "feedback": "4 + 6 = 10 equals the longest side, so the pieces lie flat instead of forming a triangle."
+            },
+            {
+              "answer": "2 cm, 8 cm, 12 cm",
+              "feedback": "2 + 8 = 10 is less than 12, leaving a gap in the middle."
+            }
+          ]
+        },
+        {
+          "question": "Two sides of a triangular garden bed are 7 feet and 11 feet long. If the third side must be a whole number of feet, what is the largest possible length for the third side, in feet?",
+          "kind": "numeric",
+          "answer": "17",
+          "hints": [
+            "If the third side is the longest side, then 7 + 11 must be strictly greater than that third side.",
+            "7 + 11 = 18, so the third side must be less than 18 feet."
+          ],
+          "solution": [
+            "For the longest side x, we need 7 + 11 > x, so 18 > x.",
+            "The largest whole number strictly less than 18 is 17 feet."
+          ],
+          "wrong": [
+            {
+              "answer": "18",
+              "feedback": "If the third side were 18 feet, then 7 + 11 = 18 would lie completely flat. The sum must be strictly greater than the third side."
+            },
+            {
+              "answer": "19",
+              "feedback": "With 19 feet, 7 + 11 = 18 is less than 19, so the 7-foot and 11-foot sides could never reach each other."
+            }
+          ]
+        }
+      ],
+      "mentor": "Putting the three sides in order from shortest to longest takes two seconds and makes sure you always add the right pair!"
+    },
+    {
+      "heading": "Classifying triangles by their sides",
+      "read": [
+        "Once you know three sides form a triangle, you can name the triangle by counting how many sides have **equal lengths**.",
+        "An **equilateral** triangle has **all 3 sides equal** (and all 3 angles equal to `60°`). An **isosceles** triangle has **at least 2 equal sides** (and the two angles across from those equal sides match too). A **scalene** triangle has **no equal sides** (all three lengths are different).",
+        "Always check the triangle inequality first! A list like `2 cm, 2 cm, 7 cm` has two equal numbers, yet it cannot make a triangle at all because `2 + 2 < 7`."
+      ],
+      "model": {
+        "caption": "Classifying triangles by their side lengths",
+        "rows": [
+          ["Triangle type", "Equal sides", "Built-in angle clue", "Example"],
+          ["Equilateral", "All 3 sides equal", "All 3 angles are 60°", "6 cm, 6 cm, 6 cm"],
+          ["Isosceles", "At least 2 sides equal", "2 angles opposite the equal sides match", "10 in, 10 in, 13 in"],
+          ["Scalene", "0 equal sides", "All 3 angles are different", "5 m, 8 m, 11 m"]
+        ]
+      },
+      "example": {
+        "problem": "A school banner has side lengths of 10 inches, 13 inches, and 10 inches. Does it form a triangle, and how is it classified by its sides?",
+        "steps": [
+          {
+            "say": "Order the sides: 10 in, 10 in, 13 in.",
+            "why": "Check the triangle inequality before classifying."
+          },
+          {
+            "say": "Add the two shortest sides: 10 + 10 = 20 in, and 20 > 13.",
+            "why": "Since 20 > 13, these three lengths definitely close into a triangle."
+          },
+          {
+            "say": "Count equal sides: two sides measure 10 inches and the third measures 13 inches.",
+            "why": "Two sides are equal, and the third side is different."
+          },
+          {
+            "say": "Name the triangle: isosceles triangle.",
+            "why": "A triangle with two equal sides is isosceles."
+          }
+        ],
+        "answer": "Yes, it forms an isosceles triangle."
+      },
+      "try_it": [
+        {
+          "question": "A triangle has side lengths of 8 cm, 11 cm, and 15 cm. How is it classified by its sides?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Scalene triangle",
+            "Isosceles triangle",
+            "Equilateral triangle",
+            "Cannot form a triangle"
+          ],
+          "answer": "Scalene triangle",
+          "hints": [
+            "First check if 8 + 11 > 15 to be sure it forms a triangle.",
+            "Then count how many of the three side lengths are equal."
+          ],
+          "solution": [
+            "8 + 11 = 19 > 15, so it forms a triangle.",
+            "All three sides (8 cm, 11 cm, 15 cm) have different lengths, so it is a scalene triangle."
+          ],
+          "wrong": [
+            {
+              "answer": "Isosceles triangle",
+              "feedback": "An isosceles triangle needs at least two sides of the exact same length. Here 8, 11, and 15 are all different."
+            },
+            {
+              "answer": "Equilateral triangle",
+              "feedback": "An equilateral triangle has all three sides equal in length."
+            },
+            {
+              "answer": "Cannot form a triangle",
+              "feedback": "Check the two shortest sides: 8 + 11 = 19, which is greater than 15, so they do close into a triangle."
+            }
+          ]
+        },
+        {
+          "question": "An isosceles triangle has a perimeter of 34 centimeters. Each of its two equal sides is 11 centimeters long. What is the length of the third side, in centimeters?",
+          "kind": "numeric",
+          "answer": "12",
+          "hints": [
+            "Perimeter is the sum of all three sides.",
+            "Add the two 11-centimeter sides together, then subtract from 34."
+          ],
+          "solution": [
+            "Two equal sides together: 11 + 11 = 22 cm.",
+            "Third side: 34 − 22 = 12 cm.",
+            "Check triangle inequality: 11 + 11 = 22 > 12. ✓"
+          ],
+          "wrong": [
+            {
+              "answer": "23",
+              "feedback": "23 comes from subtracting 11 only once (34 − 11). Remember that TWO sides of an isosceles triangle are 11 cm each."
+            },
+            {
+              "answer": "11",
+              "feedback": "If the third side were also 11 cm, the perimeter would be 11 + 11 + 11 = 33 cm instead of 34 cm."
+            }
+          ]
+        }
+      ],
+      "mentor": "Careful with traps like 2, 2, 7—seeing two matching numbers might tempt you to say 'isosceles,' so always run the triangle inequality check first!"
+    },
+    {
+      "heading": "Classifying triangles by their angles",
+      "read": [
+        "Every triangle—tall, skinny, or wide—has **three interior angles that always add up to 180°**. If you know two angles, subtract their sum from `180°` to find the third.",
+        "We name a triangle by its **largest angle**. An **acute triangle** has all three angles less than `90°`. A **right triangle** has one `90°` angle. An **obtuse triangle** has one angle greater than `90°`.",
+        "Always find the **missing third angle** before classifying! If two angles are `35°` and `45°`, both look acute—until you find the third angle (`180 − 80 = 100°`) and discover it is actually an **obtuse** triangle."
+      ],
+      "model": {
+        "caption": "Classifying triangles by their angles",
+        "rows": [
+          ["Triangle type", "Largest angle", "Other two angles", "Example"],
+          ["Acute triangle", "Less than 90°", "Both less than 90°", "50°, 60°, 70°"],
+          ["Right triangle", "Exactly 90°", "Both acute (add up to 90°)", "38°, 52°, 90°"],
+          ["Obtuse triangle", "Greater than 90°", "Both acute (add up to less than 90°)", "35°, 45°, 100°"]
+        ]
+      },
+      "example": {
+        "problem": "Two angles of a triangle measure 38° and 52°. Find the third angle and classify the triangle by its angles.",
+        "steps": [
+          {
+            "say": "Add the two known angles: 38 + 52 = 90°.",
+            "why": "We need their total before subtracting from 180°."
+          },
+          {
+            "say": "Subtract from 180°: 180 − 90 = 90°.",
+            "why": "The three interior angles of every triangle sum to 180°."
+          },
+          {
+            "say": "Look at the largest angle among 38°, 52°, and 90°: the largest angle is 90°.",
+            "why": "A triangle is named by its single largest angle."
+          },
+          {
+            "say": "Classify the triangle: right triangle.",
+            "why": "Any triangle with one 90° angle is a right triangle."
+          }
+        ],
+        "answer": "The third angle is 90°, so it is a right triangle."
+      },
+      "try_it": [
+        {
+          "question": "Two angles of a triangle measure 47° and 65°. What is the measure of the third angle, in degrees?",
+          "kind": "numeric",
+          "answer": "68",
+          "hints": [
+            "Add the two known angles: 47 + 65.",
+            "Subtract that sum from 180°."
+          ],
+          "solution": [
+            "47 + 65 = 112°.",
+            "180 − 112 = 68°."
+          ],
+          "wrong": [
+            {
+              "answer": "112",
+              "feedback": "112° is the sum of the two known angles. Subtract 112° from 180° to find the third angle."
+            },
+            {
+              "answer": "78",
+              "feedback": "Check your subtraction: 180 − 112 borrows 1 ten from the 8 tens, leaving 7 tens minus 1 ten."
+            }
+          ]
+        },
+        {
+          "question": "Two angles of a triangle measure 29° and 54°. How is this triangle classified by its angles?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Acute triangle",
+            "Right triangle",
+            "Obtuse triangle",
+            "Equilateral triangle"
+          ],
+          "answer": "Obtuse triangle",
+          "hints": [
+            "Find the third angle first by subtracting 29 + 54 from 180.",
+            "Once you have all three angles, look at the largest one."
+          ],
+          "solution": [
+            "Sum of known angles: 29 + 54 = 83°.",
+            "Third angle: 180 − 83 = 97°.",
+            "Since 97° is greater than 90°, it is an obtuse triangle."
+          ],
+          "wrong": [
+            {
+              "answer": "Acute triangle",
+              "feedback": "29° and 54° are both acute, yet you have to find the third angle (180 − 83) before classifying!"
+            },
+            {
+              "answer": "Right triangle",
+              "feedback": "A right triangle needs a 90° angle. Here 29 + 54 = 83, so the third angle is not 90°."
+            },
+            {
+              "answer": "Equilateral triangle",
+              "feedback": "Equilateral describes side lengths (with three 60° angles), and here the given angles are 29° and 54°."
+            }
+          ]
+        }
+      ],
+      "mentor": "Seeing two small angles can trick you into guessing 'acute' right away—always subtract from 180° to uncover the third angle first!"
+    }
+  ],
+  "mistake": {
+    "problem": "Liam tested whether lengths of 5 cm, 7 cm, and 12 cm can form a triangle.",
+    "work": [
+      "The two shortest sides are 5 cm and 7 cm.",
+      "5 + 7 = 12.",
+      "Since 12 reaches 12, yes—they form a triangle."
+    ],
+    "what_went_wrong": "Liam accepted a tie (`5 + 7 = 12`). When the two shorter sides add up to the exact length of the longest side, they lie flat directly on top of it with zero height inside.",
+    "fix": "The sum of the two shortest sides must be strictly greater than the longest side (`a + b > c`). Since `12` is not greater than `12`, lengths of 5 cm, 7 cm, and 12 cm cannot form a triangle."
+  },
+  "summary": [
+    "Three side lengths form a triangle only when the sum of the two shortest sides is strictly greater than the longest side (a + b > c).",
+    "By sides, triangles are equilateral (3 equal), isosceles (at least 2 equal), or scalene (0 equal).",
+    "A triangle's three angles always add to 180°; find any missing angle first, then classify by the largest angle: acute (< 90°), right (= 90°), or obtuse (> 90°)."
+  ],
+  "faith": "Notice how the rules of geometry stay steady everywhere—every triangle on paper or in a steel bridge truss totals 180 degrees. Colossians 1:17 reminds us that all creation holds together in order.",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Two angles of a triangle measure 58° and 74°. What is the measure of the third angle, in degrees?",
+      "kind": "numeric",
+      "answer": "48",
+      "hints": [
+        "Add 58 + 74 first.",
+        "Subtract that sum from 180°."
+      ],
+      "solution": [
+        "58 + 74 = 132°.",
+        "180 − 132 = 48°."
+      ],
+      "wrong": [
+        {
+          "answer": "132",
+          "feedback": "132° is the sum of the two given angles. Subtract from 180° for the third angle."
+        },
+        {
+          "answer": "58",
+          "feedback": "Check 180 − 132 carefully: 180 − 130 = 50, then subtract 2 more."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which set of three side lengths CANNOT form a triangle?",
+      "kind": "multiple_choice",
+      "choices": [
+        "6 in, 8 in, 11 in",
+        "5 in, 5 in, 9 in",
+        "7 in, 9 in, 16 in",
+        "4 in, 7 in, 10 in"
+      ],
+      "answer": "7 in, 9 in, 16 in",
+      "hints": [
+        "Add the two shortest lengths in each choice.",
+        "Find the choice where the sum is NOT strictly greater than the longest side."
+      ],
+      "solution": [
+        "6 + 8 = 14 > 11 (works).",
+        "5 + 5 = 10 > 9 (works).",
+        "7 + 9 = 16, which equals 16 (lies flat, cannot form a triangle).",
+        "4 + 7 = 11 > 10 (works)."
+      ],
+      "wrong": [
+        {
+          "answer": "6 in, 8 in, 11 in",
+          "feedback": "6 + 8 = 14 is greater than 11, so those lengths do form a triangle."
+        },
+        {
+          "answer": "5 in, 5 in, 9 in",
+          "feedback": "5 + 5 = 10 is greater than 9, so those lengths form an isosceles triangle."
+        },
+        {
+          "answer": "4 in, 7 in, 10 in",
+          "feedback": "4 + 7 = 11 is greater than 10, so those lengths do form a triangle."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A triangle has angles of 90°, 45°, and 45°, and two of its sides have equal lengths. How is it classified by both angles and sides?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Right isosceles triangle",
+        "Acute isosceles triangle",
+        "Right scalene triangle",
+        "Obtuse isosceles triangle"
+      ],
+      "answer": "Right isosceles triangle",
+      "hints": [
+        "Name the angle type from its largest angle (90°).",
+        "Name the side type from having two equal sides."
+      ],
+      "solution": [
+        "One 90° angle makes it a right triangle.",
+        "Two equal sides make it an isosceles triangle.",
+        "Together, it is a right isosceles triangle."
+      ],
+      "wrong": [
+        {
+          "answer": "Acute isosceles triangle",
+          "feedback": "Because one angle is 90°, it is a right triangle rather than acute."
+        },
+        {
+          "answer": "Right scalene triangle",
+          "feedback": "Scalene means no equal sides, whereas this triangle has two equal sides."
+        },
+        {
+          "answer": "Obtuse isosceles triangle",
+          "feedback": "An obtuse triangle needs an angle greater than 90°, not equal to 90°."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "An isosceles triangle has a base of 14 centimeters and a perimeter of 40 centimeters. What is the length of each of the two equal sides, in centimeters?",
+      "kind": "numeric",
+      "answer": "13",
+      "hints": [
+        "Subtract the 14-centimeter base from the 40-centimeter perimeter first.",
+        "Split the remaining length equally between the two matching sides."
+      ],
+      "solution": [
+        "Remaining length for the two equal sides: 40 − 14 = 26 cm.",
+        "Each equal side: 26 ÷ 2 = 13 cm.",
+        "Check triangle inequality: 13 + 13 = 26 > 14. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "26",
+          "feedback": "26 cm is the combined length of BOTH equal sides. Divide by 2 for one side."
+        },
+        {
+          "answer": "12",
+          "feedback": "If each equal side were 12 cm, the perimeter would be 12 + 12 + 14 = 38 cm."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Maya has two wooden craft sticks measuring 6 inches and 10 inches. She wants to grab the shortest whole-number stick from a bin that can still form a triangle with them. What length stick should she pick, in inches?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "10 inches will be the longest side, so the two shorter sticks (6 and x) must add up to more than 10.",
+        "Solve 6 + x > 10 for the smallest whole number x."
+      ],
+      "solution": [
+        "With 10 inches as the longest side, we need 6 + x > 10, so x > 4.",
+        "The smallest whole number strictly greater than 4 is 5 inches.",
+        "Check: 5 + 6 = 11 > 10. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "If she picks 4 inches, then 4 + 6 = 10 lies completely flat. The sum must be strictly greater than 10."
+        },
+        {
+          "answer": "17",
+          "feedback": "17 inches is the longest possible whole-number stick (since 6 + 10 = 16 < 17 wouldn't even work!). The question asks for the shortest stick."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A triangular road sign is isosceles. Its top angle measures 40°, and its two bottom angles are equal. What is the measure of one bottom angle, in degrees?",
+      "kind": "numeric",
+      "answer": "70",
+      "hints": [
+        "All three angles in the sign add up to 180°.",
+        "Subtract 40° from 180°, then divide equally by 2."
+      ],
+      "solution": [
+        "Remaining degrees for the two bottom angles: 180 − 40 = 140°.",
+        "Since the two bottom angles are equal: 140 ÷ 2 = 70°."
+      ],
+      "wrong": [
+        {
+          "answer": "140",
+          "feedback": "140° is the sum of BOTH bottom angles together. Divide by 2 to find one bottom angle."
+        },
+        {
+          "answer": "40",
+          "feedback": "Two 40° angles and a 40° top angle would only add up to 120°, not 180°."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A landscaper plans a triangular stone patio with sides of 9 meters, 12 meters, and 21 meters. Can this patio be built with these exact side lengths, and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "No, because 9 + 12 equals 21 instead of being strictly greater than 21.",
+        "Yes, because 9 + 12 = 21 reaches the full 21-meter side.",
+        "Yes, because all three numbers are multiples of 3.",
+        "No, because a triangle cannot have one side longer than 20 meters."
+      ],
+      "answer": "No, because 9 + 12 equals 21 instead of being strictly greater than 21.",
+      "hints": [
+        "Add the two shortest lengths (9 m and 12 m) and compare to 21 m.",
+        "Remember what happens when the sum equals the longest side."
+      ],
+      "solution": [
+        "9 + 12 = 21.",
+        "Because 21 is not strictly greater than 21, the 9 m and 12 m sides lie flat along the 21 m side and cannot form a triangle."
+      ],
+      "wrong": [
+        {
+          "answer": "Yes, because 9 + 12 = 21 reaches the full 21-meter side.",
+          "feedback": "Reaching the ends flat on the ground leaves zero area inside! The sum must be strictly greater than the longest side."
+        },
+        {
+          "answer": "Yes, because all three numbers are multiples of 3.",
+          "feedback": "Being multiples of 3 does not make a triangle—the two shorter sides still have to add to more than the longest side."
+        },
+        {
+          "answer": "No, because a triangle cannot have one side longer than 20 meters.",
+          "feedback": "Triangles can be any size! What blocks this one is how the two shorter sides compare to the longest side."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why can a triangle NEVER have two obtuse angles?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Two angles greater than 90° already add up to more than 180°, leaving nothing for a third angle.",
+        "Obtuse angles can only appear inside quadrilaterals, not triangles.",
+        "Every triangle must have at least one 90° right angle.",
+        "Having two obtuse angles makes all three sides unequal."
+      ],
+      "answer": "Two angles greater than 90° already add up to more than 180°, leaving nothing for a third angle.",
+      "hints": [
+        "What does an obtuse angle measure compared to 90°?",
+        "Add two numbers larger than 90 together and compare to the 180° interior angle sum."
+      ],
+      "solution": [
+        "Every obtuse angle is greater than 90°.",
+        "Adding two angles greater than 90° gives more than 180°, which already breaks the 180° total for all three angles in a triangle."
+      ],
+      "wrong": [
+        {
+          "answer": "Obtuse angles can only appear inside quadrilaterals, not triangles.",
+          "feedback": "Obtuse triangles are real—a triangle can have ONE obtuse angle, such as 110°, 40°, 30°."
+        },
+        {
+          "answer": "Every triangle must have at least one 90° right angle.",
+          "feedback": "Only right triangles have a 90° angle; acute and obtuse triangles do not."
+        },
+        {
+          "answer": "Having two obtuse angles makes all three sides unequal.",
+          "feedback": "Scalene triangles (with three unequal sides) exist all the time! The problem with two obtuse angles is the 180° angle sum."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Noah sees two angles of a triangle measuring 35° and 45° and says, \"Both angles are acute, so this is an acute triangle.\" Which statement explains Noah's mistake?",
+      "kind": "multiple_choice",
+      "choices": [
+        "He did not find the third angle first: 180 − 35 − 45 = 100°, which makes it an obtuse triangle.",
+        "He forgot that 35° and 45° add up to 90°, which makes it a right triangle.",
+        "Any triangle with angles under 50° is automatically scalene instead of acute.",
+        "The three angles of a triangle add up to 360°, not 180°."
+      ],
+      "answer": "He did not find the third angle first: 180 − 35 − 45 = 100°, which makes it an obtuse triangle.",
+      "hints": [
+        "Calculate the missing third angle: 180 − (35 + 45).",
+        "Check whether that third angle is acute, right, or obtuse."
+      ],
+      "solution": [
+        "35 + 45 = 80°, so the third angle is 180 − 80 = 100°.",
+        "Because 100° > 90°, the triangle's largest angle is obtuse, making it an obtuse triangle."
+      ],
+      "wrong": [
+        {
+          "answer": "He forgot that 35° and 45° add up to 90°, which makes it a right triangle.",
+          "feedback": "Check the sum: 35 + 45 = 80, not 90."
+        },
+        {
+          "answer": "Any triangle with angles under 50° is automatically scalene instead of acute.",
+          "feedback": "Scalene classifies sides, whereas acute classifies angles—and the third angle here is 100°."
+        },
+        {
+          "answer": "The three angles of a triangle add up to 360°, not 180°.",
+          "feedback": "Quadrilaterals sum to 360°; triangles always sum to 180°."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Three angles meet at a point on a straight line, so their measures add up to 180°. Two of the angles measure 48° and 67°. What is the measure of the third angle, in degrees?",
+      "kind": "numeric",
+      "answer": "65",
+      "hints": [
+        "Add the two known angles: 48 + 67.",
+        "Subtract that total from 180°."
+      ],
+      "solution": [
+        "48 + 67 = 115°.",
+        "180 − 115 = 65°."
+      ],
+      "wrong": [
+        {
+          "answer": "115",
+          "feedback": "115° is the sum of the two known angles. Subtract 115° from 180° to get the missing angle."
+        },
+        {
+          "answer": "75",
+          "feedback": "Check 180 − 115: 180 − 110 = 70, then subtract 5 more."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which description matches a straight angle?",
+      "kind": "multiple_choice",
+      "choices": [
+        "An angle that measures less than 90°",
+        "An angle that measures exactly 90°",
+        "An angle that measures between 90° and 180°",
+        "An angle that measures exactly 180°"
+      ],
+      "answer": "An angle that measures exactly 180°",
+      "hints": [
+        "Picture two rays pointing in opposite directions to form a straight line.",
+        "Half of a full 360° turn is how many degrees?"
+      ],
+      "solution": [
+        "A straight angle opens flat into a straight line and measures exactly 180°."
+      ],
+      "wrong": [
+        {
+          "answer": "An angle that measures less than 90°",
+          "feedback": "An angle less than 90° is an acute angle."
+        },
+        {
+          "answer": "An angle that measures exactly 90°",
+          "feedback": "An angle of 90° is a right angle (a square corner)."
+        },
+        {
+          "answer": "An angle that measures between 90° and 180°",
+          "feedback": "An angle between 90° and 180° is an obtuse angle."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A triangle has two sides measuring 9 centimeters and 14 centimeters, and all three side lengths are whole numbers. How many different whole-number lengths are possible for the third side?",
+      "kind": "numeric",
+      "answer": "17",
+      "hints": [
+        "Find BOTH the smallest and largest possible lengths for the third side x: x + 9 > 14 (when 14 is longest) and 9 + 14 > x (when x is longest).",
+        "x must be strictly between 5 and 23, so list whole numbers from 6 up to 22 and count them."
+      ],
+      "solution": [
+        "If 14 is the longest side: 9 + x > 14, so x > 5.",
+        "If x is the longest side: 9 + 14 > x, so x < 23.",
+        "Whole numbers strictly between 5 and 23 run from 6 through 22.",
+        "Count: 22 − 6 + 1 = 17 possible whole-number lengths."
+      ],
+      "wrong": [
+        {
+          "answer": "19",
+          "feedback": "19 counts 5 and 23 as well, yet 5 + 9 = 14 and 9 + 14 = 23 both lie flat! Exclude 5 and 23."
+        },
+        {
+          "answer": "18",
+          "feedback": "Check whether you accidentally included either 5 or 23, or miscounted from 6 to 22 (inclusive)."
+        }
+      ]
+    }
+  ]
+}

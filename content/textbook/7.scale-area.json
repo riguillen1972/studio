@@ -1,0 +1,667 @@
+{
+  "version": 2,
+  "skill_id": "7.scale-area",
+  "title": "Area from a scale drawing",
+  "hook": "Suppose you enlarge a 2-inch by 3-inch photo sticker on a copier so every side becomes 3 times as long—now it is 6 inches by 9 inches. You might expect it to cover 3 times as much paper, yet 2 × 3 = 6 square inches grew to 6 × 9 = 54 square inches, which is 9 times as much! Why do areas grow by the square of the scale factor, and how does that pattern help us calculate real-world areas from any scale drawing?",
+  "goal": "I can find actual areas from a scale drawing and use the square of the scale factor (k^2) to connect drawing area and actual area.",
+  "vocabulary": [
+    {
+      "term": "length scale multiplier (k)",
+      "meaning": "the number each drawing length is multiplied by to find the actual length in target units",
+      "example": "With scale 1 cm = 5 m, each drawing length in cm is multiplied by k = 5 to get meters."
+    },
+    {
+      "term": "area scale factor (k^2)",
+      "meaning": "the number the drawing area is multiplied by to get the actual area—equal to the square of the length multiplier",
+      "example": "When lengths multiply by k = 5, area multiplies by 5^2 = 25."
+    },
+    {
+      "term": "composite figure",
+      "meaning": "a 2D shape built by joining or cutting apart basic polygons such as rectangles, triangles, parallelograms, and trapezoids",
+      "example": "An L-shaped patio split into two rectangles is a composite figure."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A hiking trail measures 5.5 inches on a map with the scale 1 inch = 14 miles. How many miles long is the actual trail?",
+      "kind": "numeric",
+      "answer": "77",
+      "hints": [
+        "Each inch represents 14 actual miles, so multiply 5.5 × 14.",
+        "Compute 5 × 14 and 0.5 × 14, then add them."
+      ],
+      "solution": [
+        "5 × 14 = 70 miles and 0.5 × 14 = 7 miles.",
+        "70 + 7 = 77 miles."
+      ],
+      "wrong": [
+        {
+          "answer": "70",
+          "feedback": "70 miles is for 5 inches—don't forget the extra 0.5 inch (7 miles)."
+        },
+        {
+          "answer": "19.5",
+          "feedback": "Multiply by the scale rate (14) rather than adding 5.5 + 14."
+        }
+      ]
+    },
+    {
+      "question": "A parallelogram has a base of 15 meters and a height of 8 meters. What is its area, in square meters?",
+      "kind": "numeric",
+      "answer": "120",
+      "hints": [
+        "The area of a parallelogram is base × height.",
+        "Multiply 15 × 8."
+      ],
+      "solution": [
+        "Area = 15 × 8 = 120 square meters."
+      ],
+      "wrong": [
+        {
+          "answer": "60",
+          "feedback": "Dividing by 2 gives a triangle's area. For a parallelogram, use base × height without dividing by 2."
+        },
+        {
+          "answer": "46",
+          "feedback": "46 is the sum around four sides if the slant side were 8, not the area. Area multiplies base × height."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Why area scales by k^2",
+      "read": [
+        "Imagine a `1 inch` by `1 inch` square (`1 in^2`) on a map whose scale is `1 inch = 4 feet`. In real life, **both** the width and the length multiply by `4`, turning that tiny square into a `4 ft` by `4 ft` square—covering `4 × 4 = 16 square feet`!",
+        "That gives you **two reliable ways** to find actual area from a scale drawing. **Method 1:** multiply every drawing dimension (length and width) by the length multiplier `k` first, then calculate the area. **Method 2:** find the drawing area first, then multiply by **`k^2`** (the square of the length multiplier).",
+        "Notice how handy Method 2 is when a problem gives you **only the drawing area** without telling you the individual side lengths!"
+      ],
+      "model": {
+        "caption": "How area multiplies by k^2 as lengths multiply by k",
+        "rows": [
+          ["Drawing rectangle", "Scale (length multiplier k)", "Actual dimensions", "Drawing area → Actual area", "Area multiplier"],
+          ["2 cm × 3 cm (6 cm^2)", "1 cm = 2 m (k = 2)", "4 m × 6 m", "6 cm^2 → 24 m^2", "× 4 (2^2)"],
+          ["2 cm × 3 cm (6 cm^2)", "1 cm = 3 m (k = 3)", "6 m × 9 m", "6 cm^2 → 54 m^2", "× 9 (3^2)"],
+          ["2 cm × 3 cm (6 cm^2)", "1 cm = 5 m (k = 5)", "10 m × 15 m", "6 cm^2 → 150 m^2", "× 25 (5^2)"]
+        ]
+      },
+      "example": {
+        "problem": "On a house blueprint with scale 1 inch = 6 feet, a rectangular living room measures 2.5 inches by 4 inches. Find the actual area in square feet using both methods.",
+        "steps": [
+          {
+            "say": "Method 1 — convert each dimension by k = 6 first: 2.5 × 6 = 15 ft and 4 × 6 = 24 ft.",
+            "why": "Every 1D length scales by 6."
+          },
+          {
+            "say": "Multiply actual width by actual length: 15 × 24 = 360 square feet.",
+            "why": "Using converted dimensions gives actual area directly."
+          },
+          {
+            "say": "Method 2 — find the drawing area first: 2.5 × 4 = 10 in^2.",
+            "why": "Let's verify that the k^2 rule produces the exact same result."
+          },
+          {
+            "say": "Multiply drawing area by k^2 = 6^2 = 36: 10 × 36 = 360 square feet. ✓",
+            "why": "Because width and length each scaled by 6, area scales by 6 × 6 = 36."
+          }
+        ],
+        "answer": "360 square feet"
+      },
+      "try_it": [
+        {
+          "question": "On a park map with scale 1 cm = 7 m, a rectangular dog park measures 3 cm by 5 cm. What is the actual area of the dog park, in square meters?",
+          "kind": "numeric",
+          "answer": "735",
+          "hints": [
+            "Either convert 3 cm and 5 cm by multiplying each by 7 first, OR find the drawing area (15 cm^2) and multiply by 7^2 = 49.",
+            "With converted dimensions: 21 m × 35 m."
+          ],
+          "solution": [
+            "Method 1: actual width = 3 × 7 = 21 m; actual length = 5 × 7 = 35 m. Area = 21 × 35 = 735 m^2.",
+            "Method 2: drawing area = 3 × 5 = 15 cm^2. Multiply by 7^2 = 49: 15 × 49 = 735 m^2."
+          ],
+          "wrong": [
+            {
+              "answer": "105",
+              "feedback": "105 comes from multiplying the drawing area (15 cm^2) by 7 only once! Scale BOTH dimensions by 7 (multiply by 7^2 = 49)."
+            },
+            {
+              "answer": "15",
+              "feedback": "15 square centimeters is the area on the map, not the actual dog park in square meters."
+            }
+          ]
+        },
+        {
+          "question": "A rectangular logo sticker has an area of 12 square inches. A print shop enlarges the sticker by multiplying both its length and width by a scale factor of 4. What is the area of the enlarged sticker, in square inches?",
+          "kind": "numeric",
+          "answer": "192",
+          "hints": [
+            "When every length multiplies by k = 4, the area multiplies by k^2 = 4^2.",
+            "Multiply the original area (12) by 16."
+          ],
+          "solution": [
+            "Length multiplier k = 4, so the area scale factor is 4^2 = 16.",
+            "Enlarged area = 12 × 16 = 192 square inches."
+          ],
+          "wrong": [
+            {
+              "answer": "48",
+              "feedback": "48 comes from multiplying 12 × 4 once. Because BOTH length and width are 4 times as long, multiply by 4^2 = 16."
+            },
+            {
+              "answer": "96",
+              "feedback": "Check 4^2: it means 4 × 4 = 16, not 4 × 2 = 8."
+            }
+          ]
+        }
+      ],
+      "mentor": "Think of a checkerboard square: when each side grows by 4, you fit a 4-by-4 grid of 16 old squares inside!"
+    },
+    {
+      "heading": "Triangles, parallelograms, and trapezoids",
+      "read": [
+        "Does the `k^2` rule work only on rectangles? **No—it works on every 2D shape**, including triangles, parallelograms, and trapezoids! Why? Every area formula multiplies two lengths together (like `base × height`, `(b × h) ÷ 2`, or `((b1 + b2) × h) ÷ 2`), so scaling every length by `k` multiplies the area by `k × k = k^2`.",
+        "If the scale starts with a number other than `1`—such as `2 cm = 10 m`—find the unit multiplier for `1` drawing unit first (`k = 10 ÷ 2 = 5 m per cm`).",
+        "Then choose your favorite path: convert every base and height by `k` before plugging into the area formula, OR compute the drawing area first and multiply by `k^2`."
+      ],
+      "model": {
+        "caption": "Scaling area formulas by k",
+        "rows": [
+          ["Shape", "Area formula", "Why scaling lengths by k scales area by k^2"],
+          ["Triangle", "(b × h) ÷ 2", "((k·b) × (k·h)) ÷ 2 = k^2 × ((b × h) ÷ 2)"],
+          ["Parallelogram", "b × h", "(k·b) × (k·h) = k^2 × (b × h)"],
+          ["Trapezoid", "((b1 + b2) × h) ÷ 2", "((k·b1 + k·b2) × (k·h)) ÷ 2 = k^2 × (((b1 + b2) × h) ÷ 2)"]
+        ]
+      },
+      "example": {
+        "problem": "On a campus plan with scale 2 cm = 10 m, a trapezoid courtyard has parallel bases of 4 cm and 6 cm and a height of 3 cm. What is the actual area of the courtyard, in square meters?",
+        "steps": [
+          {
+            "say": "Find what 1 cm represents: 10 ÷ 2 = 5 meters per centimeter (k = 5).",
+            "why": "Finding the unit multiplier lets us scale lengths cleanly."
+          },
+          {
+            "say": "Convert all three dimensions to actual meters: bases are 4 × 5 = 20 m and 6 × 5 = 30 m; height is 3 × 5 = 15 m.",
+            "why": "Both parallel bases and the height scale by 5."
+          },
+          {
+            "say": "Use the trapezoid area formula: ((20 + 30) × 15) ÷ 2 = (50 × 15) ÷ 2 = 750 ÷ 2 = 375 square meters.",
+            "why": "Check with Method 2: drawing area = ((4 + 6) × 3) ÷ 2 = 15 cm^2, and 15 × 5^2 = 15 × 25 = 375 m^2. ✓"
+          }
+        ],
+        "answer": "375 square meters"
+      },
+      "try_it": [
+        {
+          "question": "On a science museum floor plan with scale 1 inch = 12 feet, a triangular exhibit space has a base of 4 inches and a height of 2.5 inches. What is the actual area of the exhibit space, in square feet?",
+          "kind": "numeric",
+          "answer": "720",
+          "hints": [
+            "Convert base (4 × 12) and height (2.5 × 12) into feet first, OR find the drawing area ((4 × 2.5) ÷ 2 = 5 in^2) and multiply by 12^2.",
+            "Don't forget to divide by 2 in the triangle area formula."
+          ],
+          "solution": [
+            "Method 1: actual base = 4 × 12 = 48 ft; actual height = 2.5 × 12 = 30 ft.",
+            "Area = (48 × 30) ÷ 2 = 1,440 ÷ 2 = 720 square feet.",
+            "Check with Method 2: drawing area = (4 × 2.5) ÷ 2 = 5 in^2, and 5 × 12^2 = 5 × 144 = 720 ft^2. ✓"
+          ],
+          "wrong": [
+            {
+              "answer": "1440",
+              "feedback": "1,440 is base × height without dividing by 2. A triangle's area is half of base × height."
+            },
+            {
+              "answer": "60",
+              "feedback": "60 comes from multiplying the drawing area (5 in^2) by 12 only once! Multiply by 12^2 = 144."
+            }
+          ]
+        },
+        {
+          "question": "On a park blueprint with scale 3 cm = 12 m, a parallelogram picnic lawn has a base of 5 cm and a height of 4 cm. What is the actual area of the picnic lawn, in square meters?",
+          "kind": "numeric",
+          "answer": "320",
+          "hints": [
+            "First find how many meters 1 cm represents: 12 ÷ 3.",
+            "Convert the base and height to meters (using k = 4), then multiply base × height."
+          ],
+          "solution": [
+            "Unit scale: 12 ÷ 3 = 4 meters per centimeter (k = 4).",
+            "Actual base = 5 × 4 = 20 m; actual height = 4 × 4 = 16 m.",
+            "Actual area = 20 × 16 = 320 square meters. (Check: 20 cm^2 × 4^2 = 20 × 16 = 320.)"
+          ],
+          "wrong": [
+            {
+              "answer": "80",
+              "feedback": "80 multiplies the drawing area (20 cm^2) by 4 only once. Scale both base and height by 4 (multiply area by 4^2 = 16)."
+            },
+            {
+              "answer": "2880",
+              "feedback": "12 meters matches 3 cm on the blueprint, not 1 cm—divide 12 by 3 to get 4 meters per cm before scaling."
+            }
+          ]
+        }
+      ],
+      "mentor": "Solving one way and checking with the other takes seconds—if converting dimensions and multiplying by k^2 agree, your answer is rock solid!"
+    },
+    {
+      "heading": "Composite figures and working backward",
+      "read": [
+        "What if a floor plan shows a **composite figure**, like a rectangle attached to a triangle? Break it into familiar polygons, add (or subtract) their areas on the drawing, and multiply the total drawing area by **`k^2`**—or convert all dimensions to actual units first and combine them.",
+        "You can also **work backward** with `k^2`. If you know the **actual area** and the length multiplier `k`, **divide actual area by `k^2`** to get the **drawing area**.",
+        "And if you know both the **drawing area** and the **actual area**, divide `actual area ÷ drawing area` to find **`k^2`**, then ask: *What positive number times itself gives `k^2`?* That gives you the length multiplier `k`!"
+      ],
+      "model": {
+        "caption": "Working forward and backward with area and k^2",
+        "rows": [
+          ["What you know", "What you want", "How to use k^2"],
+          ["Drawing area and k", "Actual area", "Actual area = Drawing area × k^2"],
+          ["Actual area and k", "Drawing area", "Drawing area = Actual area ÷ k^2"],
+          ["Drawing area and actual area", "Length multiplier k", "Find k^2 = Actual area ÷ Drawing area, then find k where k × k = k^2"]
+        ]
+      },
+      "example": {
+        "problem": "On a blueprint, a playground has a drawing area of 8 square inches, while the actual playground covers 288 square feet. The scale is 1 inch = ___ feet. What number fills in the blank?",
+        "steps": [
+          {
+            "say": "Divide actual area by drawing area to find k^2: 288 ÷ 8 = 36.",
+            "why": "Every 1 square inch on the blueprint represents 36 square feet in real life."
+          },
+          {
+            "say": "Find what positive number k satisfies k × k = 36: since 6 × 6 = 36, k = 6.",
+            "why": "Area scales by k^2, so the 1D length multiplier k is 6."
+          },
+          {
+            "say": "Write the scale: 1 inch = 6 feet.",
+            "why": "Check: a 2 in × 4 in playground (area 8 in^2) becomes 12 ft × 24 ft = 288 ft^2. ✓"
+          }
+        ],
+        "answer": "6"
+      },
+      "try_it": [
+        {
+          "question": "On a blueprint with scale 1 inch = 5 feet, a studio apartment is shaped like a 4-inch by 6-inch rectangle joined to a triangle with a 4-inch base and a 3-inch height. What is the actual total area of the apartment, in square feet?",
+          "kind": "numeric",
+          "answer": "750",
+          "hints": [
+            "Find the drawing area of the rectangle (4 × 6) and the triangle ((4 × 3) ÷ 2), then add them.",
+            "Multiply the total drawing area by 5^2 = 25."
+          ],
+          "solution": [
+            "Drawing rectangle area: 4 × 6 = 24 in^2.",
+            "Drawing triangle area: (4 × 3) ÷ 2 = 6 in^2.",
+            "Total drawing area: 24 + 6 = 30 in^2.",
+            "Actual area: 30 × 5^2 = 30 × 25 = 750 square feet."
+          ],
+          "wrong": [
+            {
+              "answer": "150",
+              "feedback": "150 comes from multiplying the total drawing area (30 in^2) by 5 once! Multiply by 5^2 = 25."
+            },
+            {
+              "answer": "900",
+              "feedback": "Remember to divide by 2 when finding the triangle part: (4 × 3) ÷ 2 = 6 in^2, not 12 in^2."
+            }
+          ]
+        },
+        {
+          "question": "A rectangular rug has an actual area of 180 square feet. On a floor plan with scale 1 inch = 3 feet, what is the area of the rug on the floor plan, in square inches?",
+          "kind": "numeric",
+          "answer": "20",
+          "hints": [
+            "Since k = 3 feet per inch, each 1 square inch on paper holds 3^2 = 9 square feet.",
+            "Divide the actual area (180) by 9."
+          ],
+          "solution": [
+            "Area scale factor: k^2 = 3^2 = 9 square feet per square inch.",
+            "Drawing area = 180 ÷ 9 = 20 square inches."
+          ],
+          "wrong": [
+            {
+              "answer": "60",
+              "feedback": "60 divides 180 by 3 only once! Because area uses two dimensions, divide by 3^2 = 9."
+            },
+            {
+              "answer": "1620",
+              "feedback": "The drawing area on paper is smaller in number than the actual square feet—divide 180 by 9 instead of multiplying."
+            }
+          ]
+        }
+      ],
+      "mentor": "Working backward from areas? Divide actual area by drawing area to get k^2, then ask what number times itself gives k^2!"
+    }
+  ],
+  "mistake": {
+    "problem": "Devon knew a triangular garden on a blueprint had an area of 18 square inches, and the blueprint used the scale 1 inch = 5 feet. He tried to find the actual area.",
+    "work": [
+      "Drawing area = 18 in^2.",
+      "Scale is 1 inch = 5 feet.",
+      "Actual area = 18 × 5 = 90 square feet."
+    ],
+    "what_went_wrong": "Devon multiplied the drawing area by 5 only once. That scales only one dimension (like base alone), forgetting that the triangle's height ALSO multiplies by 5.",
+    "fix": "Multiply the drawing area by the square of the scale multiplier (`5^2 = 25`): `18 × 25 = 450 square feet`."
+  },
+  "summary": [
+    "When every length in a drawing scales by k, the area scales by k^2 (k × k)—for rectangles, triangles, parallelograms, trapezoids, and composite shapes alike.",
+    "To find actual area from a scale drawing, either convert every length by k first and use the area formula, OR multiply the drawing area by k^2.",
+    "To work backward, divide actual area by k^2 to get drawing area, or divide actual area by drawing area to find k^2 and then k."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "On a backyard plan with scale 1 cm = 9 m, a rectangular stone patio measures 4 cm by 6 cm. What is the actual area of the patio, in square meters?",
+      "kind": "numeric",
+      "answer": "1944",
+      "hints": [
+        "Convert both 4 cm and 6 cm to meters by multiplying by 9, OR multiply drawing area (24 cm^2) by 9^2 = 81.",
+        "Actual sides are 36 m and 54 m."
+      ],
+      "solution": [
+        "Actual width: 4 × 9 = 36 m. Actual length: 6 × 9 = 54 m.",
+        "Actual area: 36 × 54 = 1,944 square meters. (Check: 24 × 81 = 1,944.)"
+      ],
+      "wrong": [
+        {
+          "answer": "216",
+          "feedback": "216 multiplies the drawing area (24 cm^2) by 9 only once. Multiply by 9^2 = 81."
+        },
+        {
+          "answer": "24",
+          "feedback": "24 square centimeters is the patio's area on the plan—scale it to actual square meters."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A hexagonal plaza has an area of 14 square centimeters on a map with scale 1 cm = 3 m. What is the actual area of the plaza, in square meters?",
+      "kind": "numeric",
+      "answer": "126",
+      "hints": [
+        "The area scale factor is k^2 = 3^2.",
+        "Multiply 14 by 9."
+      ],
+      "solution": [
+        "Length multiplier k = 3, so k^2 = 3^2 = 9.",
+        "Actual area = 14 × 9 = 126 square meters."
+      ],
+      "wrong": [
+        {
+          "answer": "42",
+          "feedback": "42 multiplies 14 × 3 once! Area multiplies by 3^2 = 9."
+        },
+        {
+          "answer": "84",
+          "feedback": "Check 3^2: it equals 3 × 3 = 9, not 3 × 2 = 6."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "On a landscape plan with scale 1 inch = 8 feet, a triangular flowerbed has a base of 3.5 inches and a height of 4 inches. What is the actual area of the flowerbed, in square feet?",
+      "kind": "numeric",
+      "answer": "448",
+      "hints": [
+        "Convert base (3.5 × 8) and height (4 × 8) to feet first, then compute (base × height) ÷ 2.",
+        "Actual base is 28 ft and actual height is 32 ft."
+      ],
+      "solution": [
+        "Actual base: 3.5 × 8 = 28 ft; actual height: 4 × 8 = 32 ft.",
+        "Actual area: (28 × 32) ÷ 2 = 896 ÷ 2 = 448 square feet.",
+        "(Check: drawing area = (3.5 × 4) ÷ 2 = 7 in^2, and 7 × 8^2 = 7 × 64 = 448 ft^2.)"
+      ],
+      "wrong": [
+        {
+          "answer": "896",
+          "feedback": "896 is base × height without dividing by 2 for a triangle."
+        },
+        {
+          "answer": "56",
+          "feedback": "56 multiplies the drawing area (7 in^2) by 8 once! Multiply by 8^2 = 64."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "On a town map with scale 2 cm = 14 m, a trapezoid-shaped skate park has parallel bases of 3 cm and 5 cm and a height of 4 cm. What is the actual area of the skate park, in square meters?",
+      "kind": "numeric",
+      "answer": "784",
+      "hints": [
+        "Find what 1 cm equals first: 14 ÷ 2 = 7 meters per cm.",
+        "Convert both bases and height by multiplying by 7, then use ((b1 + b2) × h) ÷ 2."
+      ],
+      "solution": [
+        "Unit multiplier: k = 14 ÷ 2 = 7 meters per cm.",
+        "Actual bases: 3 × 7 = 21 m and 5 × 7 = 35 m; actual height: 4 × 7 = 28 m.",
+        "Actual area: ((21 + 35) × 28) ÷ 2 = (56 × 28) ÷ 2 = 56 × 14 = 784 square meters.",
+        "(Check: drawing area = ((3 + 5) × 4) ÷ 2 = 16 cm^2, and 16 × 7^2 = 16 × 49 = 784 m^2.)"
+      ],
+      "wrong": [
+        {
+          "answer": "112",
+          "feedback": "112 multiplies the drawing area (16 cm^2) by 7 only once. Multiply by 7^2 = 49."
+        },
+        {
+          "answer": "3136",
+          "feedback": "14 meters matches 2 cm on the map, not 1 cm—divide 14 by 2 first to get 7 m per cm."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A homeowner draws her backyard on grid paper with scale 1 inch = 10 feet. On the drawing, the lawn is a 4-inch by 5-inch rectangle with a triangular flowerbed (base 2 inches, height 3 inches) removed from one corner. How many square feet of grass are in the actual lawn?",
+      "kind": "numeric",
+      "answer": "1700",
+      "hints": [
+        "Find the drawing area of the grass: rectangle area minus triangle area.",
+        "Multiply that drawing grass area (17 in^2) by 10^2 = 100."
+      ],
+      "solution": [
+        "Drawing rectangle area: 4 × 5 = 20 in^2.",
+        "Drawing flowerbed area: (2 × 3) ÷ 2 = 3 in^2.",
+        "Drawing grass area: 20 − 3 = 17 in^2.",
+        "Actual grass area: 17 × 10^2 = 17 × 100 = 1,700 square feet."
+      ],
+      "wrong": [
+        {
+          "answer": "2000",
+          "feedback": "2,000 square feet is the whole rectangle before subtracting the triangular flowerbed."
+        },
+        {
+          "answer": "170",
+          "feedback": "170 multiplies the drawing area (17 in^2) by 10 once! Multiply by 10^2 = 100."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A community wall mural has an actual area of 240 square feet. An artist paints a small practice sketch first using a scale of 1 inch = 4 feet. One small bottle of paint covers 5 square inches on the sketch. How many bottles of paint does the artist need for the sketch?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Work backward from actual area to sketch area: divide 240 square feet by 4^2 = 16.",
+        "Once you know the sketch area in square inches, divide by 5 square inches per bottle."
+      ],
+      "solution": [
+        "Since 1 in = 4 ft, each 1 in^2 represents 4^2 = 16 ft^2.",
+        "Sketch area: 240 ÷ 16 = 15 square inches.",
+        "Paint bottles needed: 15 ÷ 5 = 3 bottles."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 bottles comes from dividing 240 by 4 instead of 4^2 = 16 when finding the sketch area."
+        },
+        {
+          "answer": "15",
+          "feedback": "15 square inches is the area of the sketch—divide by 5 square inches per bottle."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "An architect draws a rectangular plaza with an area of 24 square centimeters on a plan. The real plaza has an area of 600 square meters. The plan's scale is 1 cm = ___ m. What number fills in the blank?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Divide actual area by drawing area (600 ÷ 24) to find k^2.",
+        "Find the positive number k such that k × k = 25."
+      ],
+      "solution": [
+        "k^2 = 600 ÷ 24 = 25.",
+        "Since 5 × 5 = 25, k = 5.",
+        "The scale is 1 cm = 5 m."
+      ],
+      "wrong": [
+        {
+          "answer": "25",
+          "feedback": "25 is k^2 (how many square meters match 1 square centimeter). Ask what number times itself equals 25 to find the length scale!"
+        },
+        {
+          "answer": "10",
+          "feedback": "If 1 cm = 10 m, then 24 cm^2 would represent 24 × 100 = 2,400 square meters."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "If you triple every side length of a pentagon (scale factor 3), what happens to its area?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Its area becomes 9 times as large.",
+        "Its area becomes 3 times as large.",
+        "Its area becomes 6 times as large.",
+        "Its area stays the same."
+      ],
+      "answer": "Its area becomes 9 times as large.",
+      "hints": [
+        "When every 1D length multiplies by k = 3, what happens to a 2D area?",
+        "Compute k^2 for k = 3."
+      ],
+      "solution": [
+        "Scaling every length by k = 3 scales any 2D area by 3^2 = 9, so the pentagon's area becomes 9 times as large."
+      ],
+      "wrong": [
+        {
+          "answer": "Its area becomes 3 times as large.",
+          "feedback": "Perimeter (a 1D length) becomes 3 times as large, whereas 2D area scales in two directions: 3 × 3 = 9."
+        },
+        {
+          "answer": "Its area becomes 6 times as large.",
+          "feedback": "Square the scale factor (3 × 3) rather than doubling it (3 × 2)."
+        },
+        {
+          "answer": "Its area stays the same.",
+          "feedback": "Enlarging a figure changes both its perimeter and its area."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A student wants the actual area, in square feet, of a room measuring 3 inches by 5 inches on a blueprint with scale 1 inch = 4 feet. Which expression gives the WRONG answer?",
+      "kind": "multiple_choice",
+      "choices": [
+        "15 × 4",
+        "15 × 4^2",
+        "(3 × 4) × (5 × 4)",
+        "15 × 16"
+      ],
+      "answer": "15 × 4",
+      "hints": [
+        "Compute the actual room area first: (3 × 4) × (5 × 4) = 12 × 20 = 240.",
+        "Spot the expression that multiplies the drawing area (15) by 4 only once."
+      ],
+      "solution": [
+        "The true actual area is (3 × 4) × (5 × 4) = 12 × 20 = 240 ft^2.",
+        "Both 15 × 4^2 and 15 × 16 equal 240, whereas 15 × 4 = 60 scales only one dimension and is wrong."
+      ],
+      "wrong": [
+        {
+          "answer": "15 × 4^2",
+          "feedback": "15 × 4^2 multiplies the drawing area (15) by k^2 = 16, giving the correct actual area of 240."
+        },
+        {
+          "answer": "(3 × 4) × (5 × 4)",
+          "feedback": "(3 × 4) × (5 × 4) converts both width and length to feet first, giving 12 × 20 = 240—that works!"
+        },
+        {
+          "answer": "15 × 16",
+          "feedback": "Since 4^2 = 16, 15 × 16 = 240 gives the correct actual area."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "An actual school library is 72 feet long. On a blueprint with scale 1 inch = 9 feet, how many inches long is the library?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "Going from actual feet to drawing inches divides by 9.",
+        "Compute 72 ÷ 9."
+      ],
+      "solution": [
+        "72 ÷ 9 = 8 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "648",
+          "feedback": "The paper drawing should be smaller than the real library—divide 72 by 9 instead of multiplying."
+        },
+        {
+          "answer": "63",
+          "feedback": "Scale drawings divide or multiply by 9 rather than subtracting 72 − 9."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A composite figure is made of a 10 cm by 6 cm rectangle with a triangle on top that has a base of 10 cm and a height of 4 cm. What is the total area of the figure, in square centimeters?",
+      "kind": "numeric",
+      "answer": "80",
+      "hints": [
+        "Find the rectangle area (10 × 6) and the triangle area ((10 × 4) ÷ 2).",
+        "Add the two areas together."
+      ],
+      "solution": [
+        "Rectangle area: 10 × 6 = 60 cm^2.",
+        "Triangle area: (10 × 4) ÷ 2 = 20 cm^2.",
+        "Total area: 60 + 20 = 80 square centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "100",
+          "feedback": "Remember to divide by 2 for the triangle part: (10 × 4) ÷ 2 = 20, not 40."
+        },
+        {
+          "answer": "60",
+          "feedback": "60 cm^2 is only the rectangle—add the triangle on top as well."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A rectangular gymnasium is drawn on Plan A with scale 1 inch = 12 feet, and its drawing area on Plan A is 35 square inches. An architect redraws the same gymnasium on Plan B using the scale 1 inch = 6 feet. What is the drawing area of the gymnasium on Plan B, in square inches?",
+      "kind": "numeric",
+      "answer": "140",
+      "hints": [
+        "First find the actual area of the gymnasium from Plan A: 35 × 12^2.",
+        "Then divide that actual area by 6^2 = 36 to find the drawing area on Plan B."
+      ],
+      "solution": [
+        "Actual area from Plan A: 35 × 12^2 = 35 × 144 = 5,040 square feet.",
+        "On Plan B (1 inch = 6 feet), each 1 square inch represents 6^2 = 36 square feet.",
+        "Drawing area on Plan B: 5,040 ÷ 36 = 140 square inches.",
+        "(Shortcut check: since 6 ft is half of 12 ft, each side on Plan B is 2 times as long, so Plan B's area is 2^2 = 4 times Plan A's area: 35 × 4 = 140 in^2. ✓)"
+      ],
+      "wrong": [
+        {
+          "answer": "70",
+          "feedback": "70 doubles Plan A's area (35 × 2) instead of quadrupling it! When every length doubles, area multiplies by 2^2 = 4."
+        },
+        {
+          "answer": "5040",
+          "feedback": "5,040 square feet is the actual area of the gymnasium—now divide by 6^2 = 36 to get the drawing area on Plan B."
+        }
+      ]
+    }
+  ]
+}
