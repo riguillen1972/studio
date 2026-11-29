@@ -1,0 +1,668 @@
+{
+  "version": 2,
+  "skill_id": "7.area-from-circumference",
+  "title": "Area from circumference",
+  "hook": "You wrap a tape measure around a round dining table and read 94.2 inches—now you want to buy a circular glass tabletop cover, which is sold by its square-inch area. Or suppose you know a circular splash pad covers 314 square feet, and you need to buy safety edging for its circumference. Neither formula mentions the other—so what's the bridge that takes you from circumference to area and back again?",
+  "goal": "I can find the area of a circle when given its circumference, and find the circumference when given its area, using the radius as the bridge.",
+  "vocabulary": [
+    {
+      "term": "radius (r)",
+      "meaning": "the distance from the center of a circle to its edge—the shared bridge connecting circumference and area",
+      "example": "Once you find r = 5 inches, you can compute both C = 31.4 inches and A = 78.5 sq in."
+    },
+    {
+      "term": "circumference (C)",
+      "meaning": "the distance around the outside of a circle (C = 2 × π × r or C = π × d)",
+      "example": "Measured in linear units like cm, in, ft, or m."
+    },
+    {
+      "term": "area (A)",
+      "meaning": "the space inside a circle (A = π × r^2)",
+      "example": "Measured in square units like sq cm, sq in, sq ft, or sq m."
+    },
+    {
+      "term": "square root",
+      "meaning": "the positive number that multiplies by itself to make a given number",
+      "example": "Since 9 × 9 = 81, the square root of 81 is 9."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A circular drink coaster has a radius of 3 inches. What is its area, in square inches? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "28.3",
+      "hints": [
+        "Use A = π × r^2 with r = 3.",
+        "Compute 3.14 × 9 and round to the nearest tenth."
+      ],
+      "solution": [
+        "Square the radius: 3^2 = 9.",
+        "Multiply by π: A = 3.14 × 9 = 28.26 square inches.",
+        "Rounded to the nearest tenth, the area is 28.3 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "18.8",
+          "feedback": "18.8 is the circumference (2 × 3.14 × 3). Area uses π × r^2."
+        },
+        {
+          "answer": "9.4",
+          "feedback": "Check 3^2: it means 3 × 3 = 9, not 3."
+        }
+      ]
+    },
+    {
+      "question": "A circular serving tray has a diameter of 18 inches. What is its circumference, in inches? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "56.5",
+      "hints": [
+        "You are given the diameter (d = 18), so use C = π × d.",
+        "Multiply 3.14 × 18 and round to the nearest tenth."
+      ],
+      "solution": [
+        "C = 3.14 × 18 = 56.52 inches.",
+        "Rounded to the nearest tenth, the circumference is 56.5 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "254.3",
+          "feedback": "254.3 is the area (3.14 × 9^2). Circumference uses 3.14 × 18."
+        },
+        {
+          "answer": "113",
+          "feedback": "18 is already the diameter, not the radius, so do not multiply by 2."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "The radius bridge: From circumference to area",
+      "read": [
+        "Circumference (`C`) and area (`A`) don't have a single one-step shortcut between them—instead, the **radius (`r`)** acts as a two-step bridge between both formulas.",
+        "To go from **circumference to area**, cross the bridge in two steps: **Step 1**, find the radius from `C` (divide `C` by `3.14` to get the diameter `d`, then divide by `2` to get `r`). **Step 2**, plug `r` into the area formula **`A = 3.14 × r^2`**.",
+        "Watch out for the classic slip: after dividing `C ÷ 3.14`, you have the **diameter**, NOT the radius! Cut it in half before squaring."
+      ],
+      "model": {
+        "caption": "Crossing the radius bridge from C to A (using 3.14 for π)",
+        "rows": [
+          ["Given C", "Step 1a: d = C ÷ 3.14", "Step 1b: r = d ÷ 2", "Step 2: A = 3.14 × r^2"],
+          ["C = 31.4 cm", "d = 10 cm", "r = 5 cm", "3.14 × 25 = 78.5 sq cm"],
+          ["C = 50.24 m", "d = 16 m", "r = 8 m", "3.14 × 64 = 200.96 sq m"]
+        ]
+      },
+      "example": {
+        "problem": "A round trampoline has a circumference of 37.68 feet. What is its area? Use 3.14 for π.",
+        "steps": [
+          {
+            "say": "Find the diameter first: d = 37.68 ÷ 3.14 = 12 feet.",
+            "why": "Divide circumference by π to undo C = π × d."
+          },
+          {
+            "say": "Cut the diameter in half to get the radius: r = 12 ÷ 2 = 6 feet.",
+            "why": "The area formula requires the radius r, not the diameter d."
+          },
+          {
+            "say": "Use A = 3.14 × r^2: A = 3.14 × 6^2 = 3.14 × 36 = 113.04 square feet.",
+            "why": "Square the radius (6 × 6 = 36), then multiply by 3.14."
+          }
+        ],
+        "answer": "The area of the trampoline is about 113.04 square feet."
+      },
+      "try_it": [
+        {
+          "question": "A circular wall clock has a circumference of 62.8 centimeters. What is its area, in square centimeters? Use 3.14 for π. Round to the nearest whole number.",
+          "kind": "numeric",
+          "answer": "314",
+          "hints": [
+            "First find the diameter (62.8 ÷ 3.14), then divide by 2 to get the radius.",
+            "Plug your radius into A = 3.14 × r^2."
+          ],
+          "solution": [
+            "Diameter: d = 62.8 ÷ 3.14 = 20 cm.",
+            "Radius: r = 20 ÷ 2 = 10 cm.",
+            "Area: A = 3.14 × 10^2 = 3.14 × 100 = 314 sq cm."
+          ],
+          "wrong": [
+            {
+              "answer": "1256",
+              "feedback": "20 cm is the diameter, not the radius! Cut 20 in half to get r = 10 before squaring."
+            },
+            {
+              "answer": "10",
+              "feedback": "10 cm is the radius—you crossed half the bridge! Now plug r = 10 into A = 3.14 × r^2."
+            }
+          ]
+        },
+        {
+          "question": "A circular flower bed has a circumference of 43.96 feet. What is its area, in square feet? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "153.9",
+          "hints": [
+            "Divide 43.96 by 3.14 to find the diameter, then divide by 2 for the radius.",
+            "Square that radius and multiply by 3.14, then round to the nearest tenth."
+          ],
+          "solution": [
+            "Diameter: d = 43.96 ÷ 3.14 = 14 feet.",
+            "Radius: r = 14 ÷ 2 = 7 feet.",
+            "Area: A = 3.14 × 7^2 = 3.14 × 49 = 153.86 sq ft, which rounds to 153.9 sq ft."
+          ],
+          "wrong": [
+            {
+              "answer": "615.4",
+              "feedback": "14 feet is the diameter! Cut it in half to get r = 7 before squaring."
+            },
+            {
+              "answer": "44",
+              "feedback": "Check 7^2: it means 7 × 7 = 49, not 7 × 2 = 14."
+            }
+          ]
+        }
+      ],
+      "mentor": "Think of radius as your passport between circumference and area. First get `r` from `C`, then take `r` into the area formula!"
+    },
+    {
+      "heading": "Going the other way: From area to circumference",
+      "read": [
+        "Now let's cross the bridge in reverse: suppose you know the **area (`A`)** and need the **circumference (`C`)**.",
+        "**Step 1:** Divide `A` by `3.14`. Careful—because `A = 3.14 × r^2`, dividing by `3.14` gives **`r^2`**, NOT `r`! **Step 2:** Find `r` by asking, *\"What positive number times itself equals `r^2`?\"* (that's the **square root** of `r^2`).",
+        "**Step 3:** Now that you have `r`, plug it into **`C = 2 × 3.14 × r`** to get the circumference!"
+      ],
+      "model": {
+        "caption": "Crossing the bridge in reverse from A to C (using 3.14 for π)",
+        "rows": [
+          ["Given A", "Step 1: r^2 = A ÷ 3.14", "Step 2: r = square root", "Step 3: C = 2 × 3.14 × r"],
+          ["A = 78.5 sq cm", "78.5 ÷ 3.14 = 25", "5 × 5 = 25 → r = 5 cm", "2 × 3.14 × 5 = 31.4 cm"],
+          ["A = 200.96 sq m", "200.96 ÷ 3.14 = 64", "8 × 8 = 64 → r = 8 m", "2 × 3.14 × 8 = 50.24 m"]
+        ]
+      },
+      "example": {
+        "problem": "A circular rug has an area of 254.34 square inches. What is its circumference? Use 3.14 for π.",
+        "steps": [
+          {
+            "say": "Divide the area by 3.14 to find r^2: r^2 = 254.34 ÷ 3.14 = 81.",
+            "why": "Undoing A = 3.14 × r^2 starts by dividing by 3.14."
+          },
+          {
+            "say": "Find the square root of 81: since 9 × 9 = 81, r = 9 inches.",
+            "why": "You need r itself, not r^2, before finding circumference."
+          },
+          {
+            "say": "Plug r = 9 into C = 2 × 3.14 × r: C = 2 × 3.14 × 9 = 56.52 inches.",
+            "why": "Multiply 2 × 3.14 × 9 to find the distance around the rug."
+          }
+        ],
+        "answer": "The circumference of the rug is about 56.52 inches."
+      },
+      "try_it": [
+        {
+          "question": "A circular skating pond has an area of 452.16 square meters. What is its circumference, in meters? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "75.4",
+          "hints": [
+            "Divide 452.16 by 3.14 to find r^2.",
+            "Ask what number times itself equals 144, then use C = 2 × 3.14 × r."
+          ],
+          "solution": [
+            "Divide by 3.14: r^2 = 452.16 ÷ 3.14 = 144.",
+            "Since 12 × 12 = 144, r = 12 meters.",
+            "Circumference: C = 2 × 3.14 × 12 = 75.36 meters, which rounds to 75.4 meters."
+          ],
+          "wrong": [
+            {
+              "answer": "904.3",
+              "feedback": "144 is r^2, not r! Take the square root of 144 (12 × 12 = 144) before plugging into C = 2 × 3.14 × r."
+            },
+            {
+              "answer": "37.7",
+              "feedback": "12 meters is the radius, not the diameter. Multiply by 2 in C = 2 × 3.14 × 12."
+            }
+          ]
+        },
+        {
+          "question": "A circular tortilla has an area of 113.04 square inches. What is its circumference, in inches? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "37.7",
+          "hints": [
+            "First compute 113.04 ÷ 3.14 to get r^2.",
+            "Take the square root to get r, then compute 2 × 3.14 × r."
+          ],
+          "solution": [
+            "r^2 = 113.04 ÷ 3.14 = 36.",
+            "Since 6 × 6 = 36, r = 6 inches.",
+            "Circumference: C = 2 × 3.14 × 6 = 37.68 inches, which rounds to 37.7 inches."
+          ],
+          "wrong": [
+            {
+              "answer": "226.1",
+              "feedback": "36 is r^2, not r! What number multiplied by itself equals 36?"
+            },
+            {
+              "answer": "18.8",
+              "feedback": "6 inches is the radius, so remember the 2 in C = 2 × 3.14 × r."
+            }
+          ]
+        }
+      ],
+      "mentor": "Any time you divide area by 3.14, pause and remind yourself: 'This number is `r^2`, NOT `r`!' Finding that square root is the key step."
+    },
+    {
+      "heading": "Multi-step problems and estimation checks",
+      "read": [
+        "In real word problems, look closely at the **units** to tell which direction you are going. Linear units (`feet`, `inches`, `meters`, `trim`, `fencing`) point to **circumference**, while square units (`square feet`, `paint`, `tile`, `turf`) point to **area**.",
+        "Once you find `r` from the given measurement and convert to the target measurement, a problem may add one final step—like multiplying by a **price per foot** or **price per square foot**.",
+        "Finish with a quick mental check using **`π ≈ 3`**: if `r = 15`, then `C` should be near `2 × 3 × 15 = 90`, and `A` should be near `3 × 225 = 675`. If your answer is ten times off, that 3-second check catches it right away!"
+      ],
+      "model": {
+        "caption": "Reading the clues in circle problems",
+        "rows": [
+          ["Clue in problem", "What it measures", "Bridge path"],
+          ["Length of rope, trim, fencing, or edging", "Circumference (C)", "C → d → r → A (if area is needed)"],
+          ["Amount of glass, turf, paint, or carpet", "Area (A)", "A → r^2 → r → C (if boundary is needed)"]
+        ]
+      },
+      "example": {
+        "problem": "A park's circular splash pad covers 706.5 square feet. Safety railing around its outside border costs $8 per foot. What is the total cost of the railing? Use 3.14 for π.",
+        "steps": [
+          {
+            "say": "706.5 square feet is the area, so divide by 3.14 to find r^2: r^2 = 706.5 ÷ 3.14 = 225.",
+            "why": "Square feet measures area, and we need the radius before we can find the border length."
+          },
+          {
+            "say": "Find the square root of 225: 15 × 15 = 225, so r = 15 feet.",
+            "why": "Always take the square root of r^2 to get the radius."
+          },
+          {
+            "say": "Find the circumference (border length): C = 2 × 3.14 × 15 = 94.2 feet.",
+            "why": "Railing goes around the outside edge, which is the circumference."
+          },
+          {
+            "say": "Multiply by the price per foot: 94.2 × 8 = $753.60.",
+            "why": "Each foot of railing costs $8."
+          }
+        ],
+        "answer": "The safety railing costs $753.60."
+      },
+      "try_it": [
+        {
+          "question": "A round wooden table has a circumference of 18.84 feet. Protective varnish costs $3 per square foot. How much will it cost to varnish the whole tabletop, in dollars? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "84.8",
+          "hints": [
+            "First cross the bridge from C = 18.84 feet to radius r, then find the area A.",
+            "Multiply the tabletop area (in square feet) by $3 per square foot."
+          ],
+          "solution": [
+            "Diameter: d = 18.84 ÷ 3.14 = 6 feet, so radius r = 3 feet.",
+            "Area: A = 3.14 × 3^2 = 3.14 × 9 = 28.26 square feet.",
+            "Cost: 28.26 × 3 = 84.78 dollars, which rounds to 84.8 dollars."
+          ],
+          "wrong": [
+            {
+              "answer": "56.5",
+              "feedback": "56.52 comes from multiplying the circumference (18.84) by $3. Varnish covers the AREA, not the edge."
+            },
+            {
+              "answer": "339.1",
+              "feedback": "6 feet is the diameter! Cut it in half to get r = 3 before squaring for area."
+            }
+          ]
+        },
+        {
+          "question": "A round dog pen covers an area of 530.66 square feet. How many feet of fencing are needed to go all the way around it? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "81.6",
+          "hints": [
+            "Divide 530.66 by 3.14 to find r^2, then find the number that squares to that value.",
+            "Plug r into C = 2 × 3.14 × r."
+          ],
+          "solution": [
+            "r^2 = 530.66 ÷ 3.14 = 169.",
+            "Since 13 × 13 = 169, r = 13 feet.",
+            "Circumference: C = 2 × 3.14 × 13 = 81.64 feet, which rounds to 81.6 feet."
+          ],
+          "wrong": [
+            {
+              "answer": "1061.3",
+              "feedback": "169 is r^2, not r! Find the square root of 169 (13 × 13 = 169) first."
+            },
+            {
+              "answer": "40.8",
+              "feedback": "13 feet is the radius, so multiply by 2 in C = 2 × 3.14 × 13."
+            }
+          ]
+        }
+      ],
+      "mentor": "Units tell the story: linear feet mean circumference, square feet mean area. Spot the units first, and you'll always walk the bridge in the right direction!"
+    }
+  ],
+  "mistake": {
+    "problem": "Jada knew a circle had an area of 50.24 square centimeters and wanted to find its circumference (using 3.14 for π).",
+    "work": [
+      "50.24 ÷ 3.14 = 16",
+      "r = 16 cm",
+      "C = 2 × 3.14 × 16 = 100.48 cm"
+    ],
+    "what_went_wrong": "Jada forgot that dividing area by 3.14 gives r^2, not r! So 16 is r^2, not the radius.",
+    "fix": "Take the square root of 16: since 4 × 4 = 16, r = 4 cm. Then C = 2 × 3.14 × 4 = 25.12 cm."
+  },
+  "summary": [
+    "Radius (r) is the bridge between circumference and area: never jump directly without finding r first.",
+    "From circumference to area: find d = C ÷ 3.14, cut in half to get r = d ÷ 2, then compute A = 3.14 × r^2.",
+    "From area to circumference: divide A ÷ 3.14 to get r^2, take the square root to get r, then compute C = 2 × 3.14 × r."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A circle has a circumference of 25.12 centimeters. What is its area, in square centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "50.2",
+      "hints": [
+        "Find d = 25.12 ÷ 3.14, then cut d in half to get r.",
+        "Use A = 3.14 × r^2 and round to the nearest tenth."
+      ],
+      "solution": [
+        "Diameter: d = 25.12 ÷ 3.14 = 8 cm.",
+        "Radius: r = 8 ÷ 2 = 4 cm.",
+        "Area: A = 3.14 × 4^2 = 3.14 × 16 = 50.24 sq cm, which rounds to 50.2 sq cm."
+      ],
+      "wrong": [
+        {
+          "answer": "201",
+          "feedback": "8 cm is the diameter! Divide 8 by 2 to get r = 4 before squaring."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 cm is the radius. Finish crossing the bridge by plugging r = 4 into A = 3.14 × r^2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A circle has an area of 615.44 square meters. What is its circumference, in meters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "87.9",
+      "hints": [
+        "Divide 615.44 by 3.14 to find r^2 = 196.",
+        "Find the number that multiplies by itself to make 196 (try 14 × 14), then compute C = 2 × 3.14 × r."
+      ],
+      "solution": [
+        "r^2 = 615.44 ÷ 3.14 = 196.",
+        "Since 14 × 14 = 196, r = 14 meters.",
+        "Circumference: C = 2 × 3.14 × 14 = 87.92 meters, which rounds to 87.9 meters."
+      ],
+      "wrong": [
+        {
+          "answer": "1230.9",
+          "feedback": "196 is r^2, not r! Take the square root of 196 (14 × 14 = 196) first."
+        },
+        {
+          "answer": "44",
+          "feedback": "14 m is the radius, not the diameter—multiply by 2 in C = 2 × 3.14 × 14."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A circle has a circumference of 56.52 inches. What is its area, in square inches? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "254.3",
+      "hints": [
+        "Divide 56.52 by 3.14 to get the diameter, then halve it for the radius.",
+        "Plug r into A = 3.14 × r^2."
+      ],
+      "solution": [
+        "Diameter: d = 56.52 ÷ 3.14 = 18 inches.",
+        "Radius: r = 18 ÷ 2 = 9 inches.",
+        "Area: A = 3.14 × 9^2 = 3.14 × 81 = 254.34 sq in, which rounds to 254.3 sq in."
+      ],
+      "wrong": [
+        {
+          "answer": "1017.4",
+          "feedback": "18 inches is the diameter! Divide by 2 to get r = 9 before squaring."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A circle has an area of 379.94 square feet. What is its circumference, in feet? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "69.1",
+      "hints": [
+        "Divide 379.94 by 3.14 to find r^2.",
+        "Find the square root of r^2, then use C = 2 × 3.14 × r."
+      ],
+      "solution": [
+        "r^2 = 379.94 ÷ 3.14 = 121.",
+        "Since 11 × 11 = 121, r = 11 feet.",
+        "Circumference: C = 2 × 3.14 × 11 = 69.08 feet, which rounds to 69.1 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "759.9",
+          "feedback": "121 is r^2, not r. Take the square root of 121 first."
+        },
+        {
+          "answer": "34.5",
+          "feedback": "11 ft is the radius, so multiply by 2 in C = 2 × 3.14 × 11."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A baker wraps a 31.4-inch ribbon exactly once around the outside edge of a round cake. What is the area of the top of the cake, in square inches? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "78.5",
+      "hints": [
+        "The ribbon around the cake gives the circumference (C = 31.4 inches). Find the diameter and radius first.",
+        "Use A = 3.14 × r^2 to find the top area."
+      ],
+      "solution": [
+        "Diameter: d = 31.4 ÷ 3.14 = 10 inches.",
+        "Radius: r = 10 ÷ 2 = 5 inches.",
+        "Area: A = 3.14 × 5^2 = 3.14 × 25 = 78.5 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "314",
+          "feedback": "10 inches is the diameter! Cut it in half to get r = 5 before squaring."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A circular lawn covers 1,256 square feet. A gardener installs edging all the way around its border that costs $2.50 per foot. What is the total cost of the edging, in dollars? Use 3.14 for π. Round to the nearest whole dollar.",
+      "kind": "numeric",
+      "answer": "314",
+      "hints": [
+        "First find the radius from A = 1,256 sq ft (compute 1,256 ÷ 3.14, then take its square root).",
+        "Find the circumference C = 2 × 3.14 × r, then multiply by $2.50 per foot."
+      ],
+      "solution": [
+        "r^2 = 1,256 ÷ 3.14 = 400.",
+        "Since 20 × 20 = 400, r = 20 feet.",
+        "Circumference: C = 2 × 3.14 × 20 = 125.6 feet.",
+        "Cost: 125.6 × 2.50 = 314 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "125.6",
+          "feedback": "125.6 feet is the length of edging needed. Multiply by $2.50 per foot to get the total cost."
+        },
+        {
+          "answer": "3140",
+          "feedback": "It looks like you multiplied the area (1,256) by $2.50! Edging goes around the circumference, not across the area."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A round concert stage has a safety rope around its outside edge that measures 75.36 feet. Stage flooring costs $2 per square foot. How much does flooring for the whole stage cost, in dollars? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "904.3",
+      "hints": [
+        "The rope around the edge gives the circumference (C = 75.36 feet). Find r first, then find the stage's area.",
+        "Multiply the area in square feet by $2 per square foot."
+      ],
+      "solution": [
+        "Diameter: d = 75.36 ÷ 3.14 = 24 feet, so r = 12 feet.",
+        "Area: A = 3.14 × 12^2 = 3.14 × 144 = 452.16 square feet.",
+        "Cost: 452.16 × 2 = 904.32 dollars, which rounds to 904.3 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "452.2",
+          "feedback": "452.16 is the stage's area in square feet! Multiply by $2 per square foot to find the cost."
+        },
+        {
+          "answer": "150.7",
+          "feedback": "150.72 comes from multiplying circumference by $2. Flooring covers the area of the stage."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why must you find the radius r as an intermediate step when converting between circumference and area?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because both C = 2 × π × r and A = π × r^2 are built from r, so r connects the two formulas.",
+        "Because circumference and area always equal the same number when r is known.",
+        "Because π changes value unless you divide by r.",
+        "Because diameter cannot be used in any circle formula."
+      ],
+      "answer": "Because both C = 2 × π × r and A = π × r^2 are built from r, so r connects the two formulas.",
+      "hints": [
+        "Look at the letters inside both formulas: C = 2 × π × r and A = π × r^2.",
+        "What variable appears in both formulas?"
+      ],
+      "solution": [
+        "Both formulas share the radius r: circumference depends on r, and area depends on r^2.",
+        "Solving for r from the measurement you have lets you plug r into the other formula."
+      ],
+      "wrong": [
+        {
+          "answer": "Because circumference and area always equal the same number when r is known.",
+          "feedback": "Circumference and area are usually very different numbers (and different units)!"
+        },
+        {
+          "answer": "Because π changes value unless you divide by r.",
+          "feedback": "π is always the same constant (about 3.14)."
+        },
+        {
+          "answer": "Because diameter cannot be used in any circle formula.",
+          "feedback": "Diameter IS used in C = π × d, though cutting d in half gives r for the area formula."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Noah tried to find the area of a circle whose circumference is 62.8 cm. He wrote: 62.8 ÷ 3.14 = 20, then 3.14 × 20^2 = 1,256 sq cm. What mistake did Noah make?",
+      "kind": "multiple_choice",
+      "choices": [
+        "He squared the diameter (20) instead of cutting it in half to get the radius (10).",
+        "He should have multiplied 62.8 by 3.14 instead of dividing.",
+        "He forgot to multiply 20^2 by 2.",
+        "He used the circumference formula instead of the area formula."
+      ],
+      "answer": "He squared the diameter (20) instead of cutting it in half to get the radius (10).",
+      "hints": [
+        "Check what 62.8 ÷ 3.14 equals: since C = π × d, dividing C by 3.14 gives d!",
+        "Did Noah use d or r in A = 3.14 × r^2?"
+      ],
+      "solution": [
+        "Dividing C = 62.8 by 3.14 gives the diameter d = 20 cm, not the radius.",
+        "Noah needed r = 20 ÷ 2 = 10 cm, giving A = 3.14 × 10^2 = 314 sq cm."
+      ],
+      "wrong": [
+        {
+          "answer": "He should have multiplied 62.8 by 3.14 instead of dividing.",
+          "feedback": "Dividing 62.8 by 3.14 is the right way to get the diameter. Check what he did with 20 next."
+        },
+        {
+          "answer": "He forgot to multiply 20^2 by 2.",
+          "feedback": "Area does not multiply by 2—Noah used the diameter instead of halving it to get the radius."
+        },
+        {
+          "answer": "He used the circumference formula instead of the area formula.",
+          "feedback": "3.14 × r^2 IS the area formula! The slip happened when Noah plugged in d = 20 for r."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A circular bike reflector has a radius of 7.5 centimeters. What is its circumference, in centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "47.1",
+      "hints": [
+        "Use C = 2 × π × r with r = 7.5.",
+        "Notice 2 × 7.5 = 15, so multiply 3.14 × 15."
+      ],
+      "solution": [
+        "C = 2 × 3.14 × 7.5 = 3.14 × 15 = 47.1 centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "23.6",
+          "feedback": "7.5 cm is the radius, not the diameter—multiply by 2 in C = 2 × 3.14 × 7.5."
+        },
+        {
+          "answer": "176.6",
+          "feedback": "176.6 is the area (3.14 × 7.5^2). Circumference uses 2 × 3.14 × 7.5."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A circular dartboard has a diameter of 24 inches. What is its area, in square inches? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "452.2",
+      "hints": [
+        "First cut the diameter in half to find the radius: r = 24 ÷ 2.",
+        "Then use A = 3.14 × r^2."
+      ],
+      "solution": [
+        "Radius: r = 24 ÷ 2 = 12 inches.",
+        "Area: A = 3.14 × 12^2 = 3.14 × 144 = 452.16 sq in.",
+        "Rounded to the nearest tenth, the area is 452.2 sq in."
+      ],
+      "wrong": [
+        {
+          "answer": "1808.6",
+          "feedback": "24 is the diameter, not the radius. Cut 24 in half to get r = 12 before squaring."
+        },
+        {
+          "answer": "75.4",
+          "feedback": "75.4 is the circumference (3.14 × 24). Area uses π × r^2."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Circle A has a circumference of 31.4 centimeters. Circle B has 9 times the area of Circle A. What is the circumference of Circle B, in centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "94.2",
+      "hints": [
+        "First find Circle A's radius and area from its circumference (31.4 cm).",
+        "Multiply Circle A's area by 9 to get Circle B's area, then cross the bridge from Circle B's area to Circle B's circumference!"
+      ],
+      "solution": [
+        "Circle A: d = 31.4 ÷ 3.14 = 10 cm → r = 5 cm.",
+        "Area of Circle A: 3.14 × 5^2 = 3.14 × 25 = 78.5 sq cm.",
+        "Area of Circle B: 9 × 78.5 = 706.5 sq cm.",
+        "Circle B radius: r^2 = 706.5 ÷ 3.14 = 225 → r = 15 cm (since 15 × 15 = 225).",
+        "Circumference of Circle B: 2 × 3.14 × 15 = 94.2 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "282.6",
+          "feedback": "Multiplying the area by 9 multiplies the radius by 3 (since 3^2 = 9), not by 9! Find Circle B's area first, then solve for its radius."
+        },
+        {
+          "answer": "706.5",
+          "feedback": "706.5 sq cm is Circle B's AREA. Now cross the bridge from area to circumference."
+        }
+      ]
+    }
+  ]
+}
