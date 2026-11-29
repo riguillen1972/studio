@@ -1,0 +1,788 @@
+{
+  "version": 2,
+  "skill_id": "7.equation-models",
+  "title": "Match an Equation to a Situation",
+  "hook": "Your robotics team orders 5 identical sensor kits, and each kit comes with an extra $4 protective case, bringing the total to $145. Does that story match 5x + 4 = 145 or 5(x + 4) = 145? Picking the right structure before you solve keeps you from multiplying the wrong number.",
+  "goal": "I can match a real-world situation to an equation of the form px + q = r or p(x + q) = r by spotting what repeats, what happens once, and what forms equal groups.",
+  "vocabulary": [
+    {
+      "term": "rate",
+      "meaning": "a steady amount per item, hour, or unit that multiplies the variable",
+      "example": "A charge of $12 per hour for h hours is written as 12h."
+    },
+    {
+      "term": "constant fee",
+      "meaning": "a one-time amount added or subtracted once rather than multiplied by the variable",
+      "example": "A one-time $18 launch fee added to $12 per hour gives 12h + 18."
+    },
+    {
+      "term": "equal groups",
+      "meaning": "identical bundles that each include the same variable part and extra amount, modeled with parentheses",
+      "example": "5 kits that each cost (x + 4) dollars give 5(x + 4)."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Solve 4x − 8 = 24. What is x?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "Undo subtracting 8 by adding 8 to both sides first.",
+        "Now solve 4x = 32 by dividing both sides by 4."
+      ],
+      "solution": [
+        "Add 8 to both sides: 4x = 32.",
+        "Divide both sides by 4: x = 8."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "To undo − 8, add 8 to 24 instead of subtracting 8."
+        },
+        {
+          "answer": "32",
+          "feedback": "32 is the value of 4x. Finish by dividing both sides by 4."
+        }
+      ]
+    },
+    {
+      "question": "Solve 3(n + 5) = 39. What is n?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "39 divides cleanly by 3, so divide both sides by 3 first.",
+        "Once you have n + 5 = 13, subtract 5 from both sides."
+      ],
+      "solution": [
+        "Divide both sides by 3: n + 5 = 13.",
+        "Subtract 5 from both sides: n = 8."
+      ],
+      "wrong": [
+        {
+          "answer": "13",
+          "feedback": "13 equals n + 5. Subtract 5 from both sides to get n alone."
+        },
+        {
+          "answer": "18",
+          "feedback": "Undo + 5 by subtracting 5 from 13 instead of adding 5."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Fee plus a rate: px + q = r",
+      "read": [
+        "When you match a story to an equation, start by separating **what repeats** from **what happens once**.",
+        "Words like **per hour**, **each ticket**, or **every minute** signal a **rate** that multiplies the variable (`px`). A one-time shipping fee, starting amount, or single coupon happens only once, so it stands alone as `+ q` or `− q`.",
+        "Watch the direction of change too! If a quantity **starts at `q` and drops by `p` each step**, write `q − px = r` rather than `px − q = r`."
+      ],
+      "model": {
+        "caption": "Separating repeating rates from one-time amounts",
+        "rows": [
+          ["Story clue", "What repeats (px)", "What happens once (q)", "Equation pattern"],
+          ["$4 shoe rental + $5.50 per game = $26", "5.5g", "+ 4", "5.5g + 4 = 26"],
+          ["3 hoodies − one $7 coupon = $68", "3h", "− 7", "3h − 7 = 68"],
+          ["85 gal tank − 6 gal per minute = 37 gal", "− 6m", "85 (start)", "85 − 6m = 37"]
+        ]
+      },
+      "example": {
+        "problem": "A bowling alley charges $4 for shoe rental plus $5.50 per game. Jordan spends $26 in all. Which equation models how many games g Jordan bowled?",
+        "steps": [
+          {
+            "say": "Let g stand for the number of games Jordan bowled.",
+            "why": "The unknown is the count of games, which repeats at $5.50 each."
+          },
+          {
+            "say": "Write the repeating cost as 5.5g.",
+            "why": "Each game costs $5.50, so g games cost 5.5 times g."
+          },
+          {
+            "say": "Add the one-time $4 shoe rental: 5.5g + 4 = 26.",
+            "why": "You rent shoes once, not once per game, so 4 is not multiplied by g."
+          }
+        ],
+        "answer": "5.5g + 4 = 26"
+      },
+      "try_it": [
+        {
+          "question": "A kayak shop charges a $18 launch fee plus $12 per hour. Tessa pays $66 in total. Which equation models the number of hours h?",
+          "kind": "multiple_choice",
+          "choices": [
+            "12h + 18 = 66",
+            "18h + 12 = 66",
+            "12(h + 18) = 66",
+            "66h + 18 = 12"
+          ],
+          "answer": "12h + 18 = 66",
+          "hints": [
+            "Which dollar amount repeats every hour, and which amount is paid once?",
+            "Multiply 12 by h, then add the one-time 18."
+          ],
+          "solution": [
+            "The hourly rate is $12 per hour, which gives 12h.",
+            "The $18 launch fee is paid once, giving 12h + 18 = 66."
+          ],
+          "wrong": [
+            {
+              "answer": "18h + 12 = 66",
+              "feedback": "18 is the one-time launch fee and 12 is the hourly rate—attach h to the per-hour rate."
+            },
+            {
+              "answer": "12(h + 18) = 66",
+              "feedback": "Parentheses would multiply 18 by 12 too, charging $216 for the launch fee instead of $18 once."
+            },
+            {
+              "answer": "66h + 18 = 12",
+              "feedback": "66 is the total paid, so it belongs on the right side of the equals sign."
+            }
+          ]
+        },
+        {
+          "question": "A water tank holds 85 gallons and drains at 6 gallons per minute until 37 gallons remain. Which equation models the number of minutes m?",
+          "kind": "multiple_choice",
+          "choices": [
+            "85 − 6m = 37",
+            "6m − 85 = 37",
+            "85 + 6m = 37",
+            "6(85 − m) = 37"
+          ],
+          "answer": "85 − 6m = 37",
+          "hints": [
+            "The tank starts at 85 gallons and loses 6 gallons each minute.",
+            "Subtract 6m from the starting 85 gallons to get 37."
+          ],
+          "solution": [
+            "Start with 85 gallons.",
+            "Draining 6 gallons per minute subtracts 6m, leaving 85 − 6m = 37."
+          ],
+          "wrong": [
+            {
+              "answer": "6m − 85 = 37",
+              "feedback": "This starts with 6m and subtracts 85. Since the tank starts at 85 and goes down, subtract 6m from 85."
+            },
+            {
+              "answer": "85 + 6m = 37",
+              "feedback": "Draining removes water, so subtract 6m instead of adding."
+            },
+            {
+              "answer": "6(85 − m) = 37",
+              "feedback": "The 85-gallon tank is not multiplied by 6; only the 6 gallons per minute repeats for m minutes."
+            }
+          ]
+        }
+      ],
+      "mentor": "Ask yourself two quick questions: what happens every time, and what happens only once? That splits px from q right away."
+    },
+    {
+      "heading": "Equal groups with extra inside: p(x + q) = r",
+      "read": [
+        "Now look closely at what changes when you add parentheses. In `5x + 4 = 145`, the `$4` happens **once** for the whole order. In `5(x + 4) = 145`, **every one of the 5 kits** gets its own `$4` case!",
+        "When a story describes **`p` equal groups**, and **each group** has both an unknown `x` and an extra amount `+ q` or discount `− q`, use parentheses: `p(x + q) = r` or `p(x − q) = r`.",
+        "Clue words for parentheses include **each kit has**, **every friend also buys**, or **each item is discounted by**."
+      ],
+      "model": {
+        "caption": "Comparing one-time extra (px + q = r) with per-group extra (p(x + q) = r)",
+        "rows": [
+          ["Story", "How many times does the $4 apply?", "Equation"],
+          ["Buy 5 sensor kits plus ONE $4 shipping fee for the box", "Once → + 4", "5x + 4 = 145"],
+          ["Buy 5 sensor kits, and EACH kit has a $4 protective case", "5 times → 5(x + 4)", "5(x + 4) = 145"],
+          ["Buy 5 sensor kits, and EACH kit has a $4 off coupon", "5 times → 5(x − 4)", "5(x − 4) = 145"]
+        ]
+      },
+      "example": {
+        "problem": "Six friends visit a science museum. Each friend buys an admission ticket for t dollars and a $3 planetarium pass. Together they spend $90. Which equation models the situation?",
+        "steps": [
+          {
+            "say": "Write what ONE friend spends: t + 3.",
+            "why": "One admission ticket plus one $3 planetarium pass costs t + 3 dollars."
+          },
+          {
+            "say": "Multiply that entire group by 6 friends: 6(t + 3).",
+            "why": "All 6 friends buy the exact same combination, so 6 multiplies both t and 3."
+          },
+          {
+            "say": "Set the expression equal to the $90 total: 6(t + 3) = 90.",
+            "why": "Writing 6t + 3 = 90 would leave out five of the six planetarium passes."
+          }
+        ],
+        "answer": "6(t + 3) = 90"
+      },
+      "try_it": [
+        {
+          "question": "Four soccer players each buy a water bottle for b dollars and a $2.50 cooling towel. Together they pay $58. Which equation models this?",
+          "kind": "multiple_choice",
+          "choices": [
+            "4(b + 2.5) = 58",
+            "4b + 2.5 = 58",
+            "2.5(b + 4) = 58",
+            "4b − 2.5 = 58"
+          ],
+          "answer": "4(b + 2.5) = 58",
+          "hints": [
+            "How much does ONE soccer player spend?",
+            "Since all 4 players buy that same pair of items, wrap (b + 2.5) in parentheses and multiply by 4."
+          ],
+          "solution": [
+            "One player spends (b + 2.5) dollars.",
+            "Four players spend 4(b + 2.5) = 58."
+          ],
+          "wrong": [
+            {
+              "answer": "4b + 2.5 = 58",
+              "feedback": "Each of the 4 players buys a cooling towel, not one towel for the whole team. Use parentheses around b + 2.5."
+            },
+            {
+              "answer": "2.5(b + 4) = 58",
+              "feedback": "There are 4 players, so 4 belongs outside the parentheses and 2.50 goes inside with b."
+            },
+            {
+              "answer": "4b − 2.5 = 58",
+              "feedback": "The towel adds to each player's cost rather than subtracting from the total."
+            }
+          ]
+        },
+        {
+          "question": "A comic shop sells 5 identical graphic novels, each marked down by $2 from its regular price p. The total cost is $45. Which equation models this?",
+          "kind": "multiple_choice",
+          "choices": [
+            "5(p − 2) = 45",
+            "5p − 2 = 45",
+            "5(p + 2) = 45",
+            "2(p − 5) = 45"
+          ],
+          "answer": "5(p − 2) = 45",
+          "hints": [
+            "What is the sale price of ONE graphic novel?",
+            "Multiply the sale price (p − 2) by all 5 books."
+          ],
+          "solution": [
+            "Each graphic novel costs (p − 2) dollars.",
+            "Five books at that price give 5(p − 2) = 45."
+          ],
+          "wrong": [
+            {
+              "answer": "5p − 2 = 45",
+              "feedback": "Every single one of the 5 books gets $2 off, not $2 off the whole order once."
+            },
+            {
+              "answer": "5(p + 2) = 45",
+              "feedback": "Marked down means the price is lower, so subtract 2 inside the parentheses."
+            },
+            {
+              "answer": "2(p − 5) = 45",
+              "feedback": "There are 5 books and a $2 discount each, so 5 goes outside and 2 goes inside."
+            }
+          ]
+        }
+      ],
+      "mentor": "Think of parentheses like a gift bag: whatever is inside the bag happens for EVERY single group outside!"
+    },
+    {
+      "heading": "Matching equations back to stories and testing values",
+      "read": [
+        "Sometimes a problem hands you the **equation first** and asks which story fits it. Read the equation out loud in plain words from the inside out.",
+        "For example, `3x − 7 = 32` says: *take 3 groups of `x`, subtract `7` one time, and get `32`*. By contrast, `3(x − 7) = 32` says: *take 3 groups where each group had `7` subtracted*.",
+        "A fast way to be 100% sure is to **test a sample number** like `x = 10` in both the equation and the story. If they don't give the same result, that story isn't a match!"
+      ],
+      "model": {
+        "caption": "Reading equations back into real stories",
+        "rows": [
+          ["Equation", "Plain-English translation", "Matching story clue"],
+          ["3x − 7 = 32", "3 of x, minus 7 once, equals 32", "3 identical hoodies with one $7 off coupon for the order"],
+          ["3(x − 7) = 32", "3 times (x minus 7) equals 32", "3 hoodies that are each on sale for $7 off"],
+          ["3/4 c + 5 = 29", "Three-fourths of c, plus 5 once, equals 29", "3/4 of a class c plus 5 chaperones equals 29 people"]
+        ]
+      },
+      "example": {
+        "problem": "Which story matches the equation 4(p − 3) = 52?",
+        "steps": [
+          {
+            "say": "Read the left side: 4 groups of (p − 3).",
+            "why": "Every one of the 4 items has 3 subtracted from p."
+          },
+          {
+            "say": "Test a sample number, say p = 16: 4(16 − 3) = 4(13) = 52.",
+            "why": "Each item costs $13 after a $3 discount, and 4 of them total $52."
+          },
+          {
+            "say": "Match the story: 4 backpacks, each discounted by $3 from regular price p, cost $52 in all.",
+            "why": "If there were only one $3 coupon on the order, the equation would be 4p − 3 = 52 (which gives 61 when p = 16)."
+          }
+        ],
+        "answer": "4 backpacks, each discounted by $3 from regular price p, cost $52 in all."
+      },
+      "try_it": [
+        {
+          "question": "Which situation is modeled by 3x + 8 = 53?",
+          "kind": "multiple_choice",
+          "choices": [
+            "3 identical board games of price x plus one $8 shipping fee cost $53.",
+            "3 identical board games, each with an $8 expansion pack, cost $53.",
+            "8 identical board games plus a $3 shipping fee cost $53.",
+            "3 identical board games with one $8 coupon off the order cost $53."
+          ],
+          "answer": "3 identical board games of price x plus one $8 shipping fee cost $53.",
+          "hints": [
+            "Notice there are no parentheses around x + 8, so the + 8 happens only once.",
+            "Test x = 15: 3(15) + 8 = 53. Which story gives $53 when one game costs $15?"
+          ],
+          "solution": [
+            "3x means 3 games at price x.",
+            "+ 8 without parentheses means a single $8 charge added once, matching one $8 shipping fee."
+          ],
+          "wrong": [
+            {
+              "answer": "3 identical board games, each with an $8 expansion pack, cost $53.",
+              "feedback": "Each game having an $8 expansion pack adds 8 three times: 3(x + 8) = 53."
+            },
+            {
+              "answer": "8 identical board games plus a $3 shipping fee cost $53.",
+              "feedback": "That switches the 3 and the 8, which would be 8x + 3 = 53."
+            },
+            {
+              "answer": "3 identical board games with one $8 coupon off the order cost $53.",
+              "feedback": "A coupon lowers the total, which would be 3x − 8 = 53."
+            }
+          ]
+        },
+        {
+          "question": "Three-fourths of the students in band class c, plus 5 adult chaperones, ride on a bus that holds 29 people. Which equation models this?",
+          "kind": "multiple_choice",
+          "choices": [
+            "3/4 c + 5 = 29",
+            "3/4 (c + 5) = 29",
+            "5c + 3/4 = 29",
+            "3/4 c − 5 = 29"
+          ],
+          "answer": "3/4 c + 5 = 29",
+          "hints": [
+            "Only the band students c are multiplied by 3/4, not the 5 chaperones.",
+            "Add the 5 chaperones once to 3/4 c to equal 29."
+          ],
+          "solution": [
+            "Three-fourths of the students is 3/4 c.",
+            "Adding 5 adult chaperones gives 3/4 c + 5 = 29."
+          ],
+          "wrong": [
+            {
+              "answer": "3/4 (c + 5) = 29",
+              "feedback": "Parentheses would take 3/4 of the chaperones too, but all 5 chaperones ride on the bus."
+            },
+            {
+              "answer": "5c + 3/4 = 29",
+              "feedback": "5 is the number of chaperones, not the coefficient of c."
+            },
+            {
+              "answer": "3/4 c − 5 = 29",
+              "feedback": "The chaperones are added to the group on the bus, not subtracted."
+            }
+          ]
+        }
+      ],
+      "mentor": "Plugging in a test number takes five seconds and catches almost every sneaky parentheses trap!"
+    }
+  ],
+  "mistake": {
+    "problem": "Noah matched this story to an equation: Four campers each rent a kayak for x dollars and a life vest for $5. Their total is $68.",
+    "work": [
+      "4 kayaks = 4x",
+      "Life vest = + 5",
+      "Equation: 4x + 5 = 68"
+    ],
+    "what_went_wrong": "Noah added $5 only once, as if all 4 campers shared a single $5 life vest. Because EACH camper rents a life vest, the $5 fee applies 4 times.",
+    "fix": "Put (x + 5) in parentheses to show one camper's cost, then multiply by 4: 4(x + 5) = 68."
+  },
+  "summary": [
+    "In px + q = r, the rate p multiplies the unknown x because it repeats, while the constant q happens only once (or q − px = r when starting at q and dropping by p each step).",
+    "In p(x + q) = r or p(x − q) = r, p equal groups each include both x and the extra or discount q.",
+    "To verify an equation match, read it inside-out and test a sample number in both the story and the equation."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A dog groomer charges a $25 check-in fee plus $15 per hour. A visit costs $70. Which equation models the hours h?",
+      "kind": "multiple_choice",
+      "choices": [
+        "15h + 25 = 70",
+        "25h + 15 = 70",
+        "15(h + 25) = 70",
+        "25 − 15h = 70"
+      ],
+      "answer": "15h + 25 = 70",
+      "hints": [
+        "Which amount repeats every hour?",
+        "Multiply 15 by h, then add the one-time $25 fee."
+      ],
+      "solution": [
+        "$15 per hour gives 15h, and the single $25 fee adds 25, so 15h + 25 = 70."
+      ],
+      "wrong": [
+        {
+          "answer": "25h + 15 = 70",
+          "feedback": "25 is the one-time fee and 15 is the hourly rate—attach h to 15."
+        },
+        {
+          "answer": "15(h + 25) = 70",
+          "feedback": "The $25 check-in fee is paid once, not every hour, so don't put it inside parentheses with h."
+        },
+        {
+          "answer": "25 − 15h = 70",
+          "feedback": "The hourly charge adds to the bill rather than subtracting from 25."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Three siblings each order a taco plate for t dollars and a $2.25 drink. Their combined bill is $36.75. Which equation models this?",
+      "kind": "multiple_choice",
+      "choices": [
+        "3(t + 2.25) = 36.75",
+        "3t + 2.25 = 36.75",
+        "2.25(t + 3) = 36.75",
+        "3(t − 2.25) = 36.75"
+      ],
+      "answer": "3(t + 2.25) = 36.75",
+      "hints": [
+        "Write one sibling's meal cost first: taco plate plus drink.",
+        "Multiply that one-person meal by 3 siblings."
+      ],
+      "solution": [
+        "Each sibling spends (t + 2.25) dollars, so 3 siblings spend 3(t + 2.25) = 36.75."
+      ],
+      "wrong": [
+        {
+          "answer": "3t + 2.25 = 36.75",
+          "feedback": "All 3 siblings ordered drinks, so 2.25 gets multiplied by 3 too."
+        },
+        {
+          "answer": "2.25(t + 3) = 36.75",
+          "feedback": "There are 3 siblings, so 3 goes outside the parentheses."
+        },
+        {
+          "answer": "3(t − 2.25) = 36.75",
+          "feedback": "The drink adds to the meal cost, so use + 2.25 inside parentheses."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A hot air balloon starts at 450 feet and descends 18 feet per second until it reaches 198 feet. Which equation models the time s in seconds?",
+      "kind": "multiple_choice",
+      "choices": [
+        "450 − 18s = 198",
+        "18s − 450 = 198",
+        "450 + 18s = 198",
+        "18(450 − s) = 198"
+      ],
+      "answer": "450 − 18s = 198",
+      "hints": [
+        "Start at 450 feet. Does descending add or subtract height?",
+        "Subtract 18s from 450 to reach 198."
+      ],
+      "solution": [
+        "Starting at 450 feet and dropping 18 feet per second gives 450 − 18s = 198."
+      ],
+      "wrong": [
+        {
+          "answer": "18s − 450 = 198",
+          "feedback": "Subtract the drop 18s from the starting height 450, not the other way around."
+        },
+        {
+          "answer": "450 + 18s = 198",
+          "feedback": "Descending means height decreases, so subtract 18s."
+        },
+        {
+          "answer": "18(450 − s) = 198",
+          "feedback": "Only the 18 feet per second repeats each second; 450 happens once at the start."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which story matches the equation 5(m − 4) = 85?",
+      "kind": "multiple_choice",
+      "choices": [
+        "5 concert hoodies, each $4 off the regular price m, cost $85 in all.",
+        "5 concert hoodies at price m, with one $4 coupon off the total order, cost $85.",
+        "4 concert hoodies, each $5 off the regular price m, cost $85 in all.",
+        "5 concert hoodies at price m plus a $4 shipping fee cost $85."
+      ],
+      "answer": "5 concert hoodies, each $4 off the regular price m, cost $85 in all.",
+      "hints": [
+        "Look at what is inside parentheses: (m − 4) happens 5 times.",
+        "Check m = 21: 5(21 − 4) = 85."
+      ],
+      "solution": [
+        "(m − 4) represents one hoodie discounted by $4, and multiplying by 5 gives 5 discounted hoodies totaling $85."
+      ],
+      "wrong": [
+        {
+          "answer": "5 concert hoodies at price m, with one $4 coupon off the total order, cost $85.",
+          "feedback": "One $4 coupon off the total order has no parentheses: 5m − 4 = 85."
+        },
+        {
+          "answer": "4 concert hoodies, each $5 off the regular price m, cost $85 in all.",
+          "feedback": "That switches the 4 and the 5, which would be 4(m − 5) = 85."
+        },
+        {
+          "answer": "5 concert hoodies at price m plus a $4 shipping fee cost $85.",
+          "feedback": "A shipping fee adds 4 once: 5m + 4 = 85."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A rectangular vegetable bed has width w feet, and its length is 5 feet longer than its width. The fence around all four sides uses 46 feet of edging. Which equation models the perimeter?",
+      "kind": "multiple_choice",
+      "choices": [
+        "2(w + w + 5) = 46",
+        "2w + 5 = 46",
+        "w + (w + 5) = 46",
+        "4w + 5 = 46"
+      ],
+      "answer": "2(w + w + 5) = 46",
+      "hints": [
+        "A rectangle's perimeter is 2(length + width), with length = w + 5.",
+        "Make sure both lengths and both widths are counted around all four sides."
+      ],
+      "solution": [
+        "Width is w and length is w + 5.",
+        "Perimeter is 2(length + width) = 2(w + 5 + w) = 2(w + w + 5) = 46."
+      ],
+      "wrong": [
+        {
+          "answer": "2w + 5 = 46",
+          "feedback": "That only adds two widths and one 5, leaving out the second length."
+        },
+        {
+          "answer": "w + (w + 5) = 46",
+          "feedback": "That covers only half the rectangle (one width plus one length). Multiply by 2 for all four sides."
+        },
+        {
+          "answer": "4w + 5 = 46",
+          "feedback": "When you double (w + 5), you get 2w + 10, so all four sides add up to 4w + 10, not 4w + 5."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A youth orchestra sells 2/5 of its raffle tickets on Monday and 36 more tickets on Tuesday, reaching 116 tickets sold. Which equation models the total number of raffle tickets t?",
+      "kind": "multiple_choice",
+      "choices": [
+        "2/5 t + 36 = 116",
+        "2/5 (t + 36) = 116",
+        "36t + 2/5 = 116",
+        "2/5 t − 36 = 116"
+      ],
+      "answer": "2/5 t + 36 = 116",
+      "hints": [
+        "Only Monday's sales are 2/5 of t; Tuesday adds a flat 36 tickets.",
+        "Add Monday's 2/5 t and Tuesday's 36 to get 116."
+      ],
+      "solution": [
+        "Monday's tickets: 2/5 t.",
+        "Adding Tuesday's 36 tickets gives 2/5 t + 36 = 116."
+      ],
+      "wrong": [
+        {
+          "answer": "2/5 (t + 36) = 116",
+          "feedback": "Tuesday's 36 tickets are a flat count added after taking 2/5 of t, not multiplied by 2/5."
+        },
+        {
+          "answer": "36t + 2/5 = 116",
+          "feedback": "36 is a flat number of tickets on Tuesday, while 2/5 is the fraction of t sold on Monday."
+        },
+        {
+          "answer": "2/5 t − 36 = 116",
+          "feedback": "Tuesday sold 36 MORE tickets, so add 36 instead of subtracting."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Six table groups at a science fair each build a display using b battery packs and 3 solar cells, plus the teacher keeps 4 extra solar cells at the front table. If 70 power parts are used in total, which equation models this?",
+      "kind": "multiple_choice",
+      "choices": [
+        "6(b + 3) + 4 = 70",
+        "6b + 3 + 4 = 70",
+        "6(b + 3 + 4) = 70",
+        "4(b + 3) + 6 = 70"
+      ],
+      "answer": "6(b + 3) + 4 = 70",
+      "hints": [
+        "First write what ONE table group uses: (b + 3).",
+        "Multiply one group by 6, then add the teacher's 4 extra cells once."
+      ],
+      "solution": [
+        "Six groups each use (b + 3) parts, giving 6(b + 3).",
+        "The 4 extra parts at the front table are added once: 6(b + 3) + 4 = 70."
+      ],
+      "wrong": [
+        {
+          "answer": "6b + 3 + 4 = 70",
+          "feedback": "All 6 groups use 3 solar cells each, so put (b + 3) inside parentheses multiplied by 6."
+        },
+        {
+          "answer": "6(b + 3 + 4) = 70",
+          "feedback": "The 4 extra cells are only at the front table once, not in every group."
+        },
+        {
+          "answer": "4(b + 3) + 6 = 70",
+          "feedback": "There are 6 table groups and 4 extra cells, so 6 multiplies the group."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Elena says 3(x + 4) = 42 and 3x + 4 = 42 model the same situation because both have 3, x, 4, and 42. Why is Elena wrong?",
+      "kind": "multiple_choice",
+      "choices": [
+        "In 3(x + 4) = 42, the + 4 happens in all 3 groups (adding 12), whereas in 3x + 4 = 42 it happens only once.",
+        "In 3(x + 4) = 42, you subtract 4 instead of adding 4.",
+        "In 3x + 4 = 42, 3x means 3 + x instead of 3 times x.",
+        "Both equations actually give the exact same value of x."
+      ],
+      "answer": "In 3(x + 4) = 42, the + 4 happens in all 3 groups (adding 12), whereas in 3x + 4 = 42 it happens only once.",
+      "hints": [
+        "Distribute 3(x + 4) to see what total constant is added.",
+        "Compare 3x + 12 = 42 with 3x + 4 = 42."
+      ],
+      "solution": [
+        "3(x + 4) = 3x + 12, which includes three 4s (one for each group).",
+        "3x + 4 includes only one 4."
+      ],
+      "wrong": [
+        {
+          "answer": "In 3(x + 4) = 42, you subtract 4 instead of adding 4.",
+          "feedback": "The sign inside (x + 4) is still addition; the difference is how many times 4 is added."
+        },
+        {
+          "answer": "In 3x + 4 = 42, 3x means 3 + x instead of 3 times x.",
+          "feedback": "3x means 3 times x in both equations."
+        },
+        {
+          "answer": "Both equations actually give the exact same value of x.",
+          "feedback": "3(x + 4) = 42 gives x = 10, while 3x + 4 = 42 gives x = 38/3, so they are different."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A movie theater sells 4 buckets of popcorn for p dollars each, and a family uses ONE $5 rewards voucher on their order, paying $27. Marcus writes 4(p − 5) = 27. What is Marcus's error?",
+      "kind": "multiple_choice",
+      "choices": [
+        "He applied the $5 voucher to all 4 buckets instead of subtracting $5 once: it should be 4p − 5 = 27.",
+        "He should have added 5 instead of subtracting 5.",
+        "He should have multiplied 27 by 4.",
+        "He forgot to put p outside the parentheses."
+      ],
+      "answer": "He applied the $5 voucher to all 4 buckets instead of subtracting $5 once: it should be 4p − 5 = 27.",
+      "hints": [
+        "How many vouchers did the family use?",
+        "Notice what 4(p − 5) does to the 5 when you distribute 4."
+      ],
+      "solution": [
+        "4(p − 5) takes $5 off each of the 4 buckets ($20 off total).",
+        "Because the family used ONE $5 voucher on the whole order, the equation is 4p − 5 = 27."
+      ],
+      "wrong": [
+        {
+          "answer": "He should have added 5 instead of subtracting 5.",
+          "feedback": "A voucher lowers the price, so subtracting 5 is right—the issue is the parentheses."
+        },
+        {
+          "answer": "He should have multiplied 27 by 4.",
+          "feedback": "$27 is already the total paid for all 4 buckets after the voucher."
+        },
+        {
+          "answer": "He forgot to put p outside the parentheses.",
+          "feedback": "p is the price of one bucket and 4 is the number of buckets; the fix is removing the parentheses around (p − 5)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Solve -5x + 12 = -23. What is x?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "Subtract 12 from both sides first.",
+        "Now divide -35 by -5, watching the negative signs."
+      ],
+      "solution": [
+        "Subtract 12 from both sides: -5x = -35.",
+        "Divide both sides by -5: x = 7."
+      ],
+      "wrong": [
+        {
+          "answer": "-7",
+          "feedback": "A negative divided by a negative (-35 ÷ -5) is positive, not negative."
+        },
+        {
+          "answer": "2.2",
+          "feedback": "To undo + 12, subtract 12 from -23 (-23 − 12 = -35) instead of adding 12."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Solve 2/3 (x − 6) = 10. What is x?",
+      "kind": "numeric",
+      "answer": "21",
+      "hints": [
+        "Multiply both sides by the reciprocal 3/2 to clear 2/3.",
+        "10 × 3/2 = 15, so solve x − 6 = 15."
+      ],
+      "solution": [
+        "Multiply both sides by 3/2: x − 6 = 15.",
+        "Add 6 to both sides: x = 21."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "Undo − 6 by adding 6 to 15 rather than subtracting 6."
+        },
+        {
+          "answer": "12.67",
+          "feedback": "Multiply 10 by the reciprocal 3/2 instead of multiplying by 2/3."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Two art classes each receive 4 boxes of x colored pencils plus 6 extra loose pencils. Together, both classes receive 100 pencils in all. Which equation models this situation?",
+      "kind": "multiple_choice",
+      "choices": [
+        "2(4x + 6) = 100",
+        "4x + 6 = 100",
+        "2(4x) + 6 = 100",
+        "4(2x + 6) = 100"
+      ],
+      "answer": "2(4x + 6) = 100",
+      "hints": [
+        "Write an expression for what ONE art class receives: 4 boxes of x pencils plus 6 loose pencils.",
+        "Since TWO art classes each receive that same amount, double the whole expression."
+      ],
+      "solution": [
+        "One class receives 4x + 6 pencils.",
+        "Two classes receive 2(4x + 6) = 100 pencils."
+      ],
+      "wrong": [
+        {
+          "answer": "4x + 6 = 100",
+          "feedback": "4x + 6 is only for ONE class, and 100 is the total for BOTH classes."
+        },
+        {
+          "answer": "2(4x) + 6 = 100",
+          "feedback": "Each class gets 6 loose pencils, so both classes get 2 × 6 = 12 loose pencils."
+        },
+        {
+          "answer": "4(2x + 6) = 100",
+          "feedback": "There are 2 classes receiving 4 boxes each, not 4 classes receiving 2 boxes each."
+        }
+      ]
+    }
+  ]
+}

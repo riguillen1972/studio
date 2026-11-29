@@ -1,0 +1,688 @@
+{
+  "version": 2,
+  "skill_id": "7.consecutive-numbers",
+  "title": "Consecutive Number Problems",
+  "hook": "Three consecutive house numbers on Oak Street add up to 78. Can you write one short equation to pinpoint all three house numbers on your first try? Today you will turn consecutive whole, even, and odd number puzzles into clean two-step equations.",
+  "goal": "I can represent consecutive integers, consecutive even numbers, and consecutive odd numbers with algebraic expressions, then write and solve an equation to find them.",
+  "vocabulary": [
+    {
+      "term": "consecutive integers",
+      "meaning": "integers that follow right after one another in order, increasing by 1 each step",
+      "example": "25, 26, and 27 are three consecutive integers (written n, n + 1, n + 2)."
+    },
+    {
+      "term": "consecutive even numbers",
+      "meaning": "even integers in order without skipping, increasing by 2 each step",
+      "example": "14, 16, and 18 are three consecutive even numbers (written n, n + 2, n + 4)."
+    },
+    {
+      "term": "consecutive odd numbers",
+      "meaning": "odd integers in order without skipping, also increasing by 2 each step",
+      "example": "21, 23, and 25 are three consecutive odd numbers (written n, n + 2, n + 4)."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A streaming game pass charges a $12 sign-up fee plus $7 per month. Sam has spent $61 so far. How many months has Sam had the pass?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "Write an equation: 7m + 12 = 61.",
+        "Subtract 12 from 61, then divide by 7."
+      ],
+      "solution": [
+        "Equation: 7m + 12 = 61.",
+        "Subtract 12: 7m = 49.",
+        "Divide by 7: m = 7 months."
+      ],
+      "wrong": [
+        {
+          "answer": "49",
+          "feedback": "49 is the dollar amount spent on monthly fees. Divide by $7 per month."
+        },
+        {
+          "answer": "10.43",
+          "feedback": "Subtract the $12 fee from $61 rather than adding 12."
+        }
+      ]
+    },
+    {
+      "question": "A rectangular herb garden has a perimeter of 42 feet. Its length is 3 feet longer than its width. What is the width, in feet?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "Let w be the width, so length is w + 3. Add all four sides: 4w + 6 = 42.",
+        "Subtract 6 from 42, then divide by 4."
+      ],
+      "solution": [
+        "Perimeter: 2w + 2(w + 3) = 42 → 4w + 6 = 42.",
+        "Subtract 6: 4w = 36.",
+        "Divide by 4: w = 9 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "That is the length. The question asks for the width, which is 3 feet shorter."
+        },
+        {
+          "answer": "18",
+          "feedback": "A rectangle has 4 sides, so 4w + 6 = 42 rather than 2w + 6 = 42."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Consecutive whole numbers: n, n + 1, n + 2",
+      "read": [
+        "Consecutive integers step up by **1** each time. If the smallest integer is `n`, then the next ones are `n + 1`, `n + 2`, `n + 3`, and so on.",
+        "When you add three consecutive integers together, group the `n` terms and the numbers: `n + (n + 1) + (n + 2)` becomes `3n + 3`.",
+        "Set that simplified expression equal to the given sum and solve the two-step equation! Once you find `n`, list all the numbers and add them up to double-check."
+      ],
+      "model": {
+        "caption": "Building expressions for consecutive integers",
+        "rows": [
+          ["Count of numbers", "Expressions", "Simplified sum"],
+          ["2 consecutive", "n, n + 1", "2n + 1"],
+          ["3 consecutive", "n, n + 1, n + 2", "3n + 3"],
+          ["4 consecutive", "n, n + 1, n + 2, n + 3", "4n + 6"]
+        ]
+      },
+      "example": {
+        "problem": "Three consecutive house numbers on Oak Street add up to 78. Find all three house numbers.",
+        "steps": [
+          {
+            "say": "Let n be the smallest house number. Then the next two are n + 1 and n + 2.",
+            "why": "Consecutive whole numbers go up by 1 each time."
+          },
+          {
+            "say": "Add them to equal 78: n + (n + 1) + (n + 2) = 78.",
+            "why": "The problem says their sum is 78."
+          },
+          {
+            "say": "Combine like terms: 3n + 3 = 78.",
+            "why": "There are three n's, and 1 + 2 = 3."
+          },
+          {
+            "say": "Subtract 3 (3n = 75), then divide by 3 (n = 25). So the house numbers are 25, 26, and 27.",
+            "why": "Check: 25 + 26 + 27 = 78. ✓"
+          }
+        ],
+        "answer": "25, 26, and 27"
+      },
+      "try_it": [
+        {
+          "question": "The sum of three consecutive whole numbers is 96. What is the smallest of the three numbers?",
+          "kind": "numeric",
+          "answer": "31",
+          "hints": [
+            "Write n + (n + 1) + (n + 2) = 96, which simplifies to 3n + 3 = 96.",
+            "Subtract 3 from 96, then divide by 3."
+          ],
+          "solution": [
+            "Equation: 3n + 3 = 96.",
+            "Subtract 3: 3n = 93.",
+            "Divide by 3: n = 31. (The three numbers are 31, 32, 33; check: 31 + 32 + 33 = 96.)"
+          ],
+          "wrong": [
+            {
+              "answer": "32",
+              "feedback": "32 is the middle number. The question asks for the smallest number."
+            },
+            {
+              "answer": "33",
+              "feedback": "33 is the largest of the three numbers, not the smallest."
+            }
+          ]
+        },
+        {
+          "question": "Four consecutive whole numbers have a sum of 58. What is the largest of the four numbers?",
+          "kind": "numeric",
+          "answer": "16",
+          "hints": [
+            "Write n + (n + 1) + (n + 2) + (n + 3) = 58, which simplifies to 4n + 6 = 58.",
+            "Solve for the smallest number n = 13, then add 3 to get the largest."
+          ],
+          "solution": [
+            "Equation: 4n + 6 = 58.",
+            "Subtract 6: 4n = 52, so n = 13.",
+            "The four numbers are 13, 14, 15, 16, so the largest is 16. (Check: 13 + 14 + 15 + 16 = 58.)"
+          ],
+          "wrong": [
+            {
+              "answer": "13",
+              "feedback": "13 is the smallest number (n). The question asks for the largest of the four."
+            },
+            {
+              "answer": "14",
+              "feedback": "For four consecutive numbers, the constants add to 1 + 2 + 3 = 6, so 4n + 6 = 58."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how combining like terms turns any consecutive-number sum into a friendly px + q = r equation!"
+    },
+    {
+      "heading": "Consecutive even and odd numbers: +2 each step",
+      "read": [
+        "Wait—how do we write **consecutive even** numbers like `14, 16, 18`, and **consecutive odd** numbers like `21, 23, 25`?",
+        "Look at the spacing between them: `14 → 16 → 18` adds **2** each time, and `21 → 23 → 25` ALSO adds **2** each time! Adding `2` keeps an even number even and keeps an odd number odd.",
+        "That surprises many people at first: **both** consecutive even and consecutive odd numbers use the exact same expressions: `n`, `n + 2`, `n + 4` (sum `3n + 6`). When you solve for `n`, the sum tells you whether `n` comes out even or odd!"
+      ],
+      "model": {
+        "caption": "Why even and odd consecutive numbers both step by +2",
+        "rows": [
+          ["Type", "First 3 numbers", "Algebraic expressions", "Simplified sum"],
+          ["Consecutive even", "14, 16, 18", "n, n + 2, n + 4", "3n + 6"],
+          ["Consecutive odd", "21, 23, 25", "n, n + 2, n + 4", "3n + 6"],
+          ["4 consecutive even or odd", "e.g., 17, 19, 21, 23", "n, n + 2, n + 4, n + 6", "4n + 12"]
+        ]
+      },
+      "example": {
+        "problem": "Three consecutive odd integers have a sum of 69. Find the three integers.",
+        "steps": [
+          {
+            "say": "Let n be the smallest odd integer. Then the next two are n + 2 and n + 4.",
+            "why": "Every odd integer is 2 greater than the odd integer before it."
+          },
+          {
+            "say": "Add them to equal 69: n + (n + 2) + (n + 4) = 69, which simplifies to 3n + 6 = 69.",
+            "why": "Combine three n's and add 2 + 4 = 6."
+          },
+          {
+            "say": "Subtract 6 from both sides: 3n = 63.",
+            "why": "Undo + 6 first."
+          },
+          {
+            "say": "Divide by 3: n = 21. The three odd integers are 21, 23, and 25.",
+            "why": "Check: all three are odd, and 21 + 23 + 25 = 69. ✓"
+          }
+        ],
+        "answer": "21, 23, and 25"
+      },
+      "try_it": [
+        {
+          "question": "Three consecutive even numbers add up to 108. What is the smallest of the three numbers?",
+          "kind": "numeric",
+          "answer": "34",
+          "hints": [
+            "Use n, n + 2, and n + 4: 3n + 6 = 108.",
+            "Subtract 6 from 108, then divide by 3."
+          ],
+          "solution": [
+            "Equation: 3n + 6 = 108.",
+            "Subtract 6: 3n = 102.",
+            "Divide by 3: n = 34. (The numbers are 34, 36, 38; check: 34 + 36 + 38 = 108.)"
+          ],
+          "wrong": [
+            {
+              "answer": "35",
+              "feedback": "35 is odd and comes from using +1 steps (n, n + 1, n + 2). Even numbers increase by 2 each step."
+            },
+            {
+              "answer": "36",
+              "feedback": "36 is the middle even number. The question asks for the smallest."
+            }
+          ]
+        },
+        {
+          "question": "Three consecutive odd numbers have a sum of 147. What is the largest of the three numbers?",
+          "kind": "numeric",
+          "answer": "51",
+          "hints": [
+            "Write 3n + 6 = 147 and solve for the smallest odd number n.",
+            "Once you find n = 47, add 4 to get the largest number (n + 4)."
+          ],
+          "solution": [
+            "Equation: 3n + 6 = 147.",
+            "Subtract 6: 3n = 141, so n = 47.",
+            "The three odd numbers are 47, 49, 51, so the largest is 51."
+          ],
+          "wrong": [
+            {
+              "answer": "47",
+              "feedback": "47 is the smallest number. Add 4 to find the largest of the three."
+            },
+            {
+              "answer": "49",
+              "feedback": "49 is the middle number. Keep going one step higher for the largest."
+            },
+            {
+              "answer": "46",
+              "feedback": "Consecutive odd numbers go up by 2 each time (n, n + 2, n + 4), not by 3."
+            }
+          ]
+        }
+      ],
+      "mentor": "Even AND odd consecutive numbers both jump by +2. Don't let the word \"odd\" trick you into using +1 or +3!"
+    },
+    {
+      "heading": "Negative integers, longer lists, and checking what is asked",
+      "read": [
+        "Consecutive integer problems work with **negative integers** too! Adding `1` (or `2`) moves right on the number line even when you start below zero: `-6, -4, -2, 0` are four consecutive even integers.",
+        "Always check **two things** before submitting your answer: first, make sure your numbers really are consecutive (and even or odd if required); second, check whether the question wants the **smallest**, **middle**, **second**, or **largest** number.",
+        "If `n` comes out as a fraction or decimal, stop and re-check your equation—consecutive integers must always be whole integers!"
+      ],
+      "model": {
+        "caption": "Sums for 2 to 5 consecutive numbers (step +1 vs. step +2)",
+        "rows": [
+          ["How many numbers", "Consecutive integers (+1)", "Consecutive even or odd (+2)"],
+          ["2 numbers", "2n + 1", "2n + 2"],
+          ["3 numbers", "3n + 3", "3n + 6"],
+          ["4 numbers", "4n + 6", "4n + 12"],
+          ["5 numbers", "5n + 10", "5n + 20"]
+        ]
+      },
+      "example": {
+        "problem": "Four consecutive even integers have a sum of -12. Find the four integers.",
+        "steps": [
+          {
+            "say": "Let the four consecutive even integers be n, n + 2, n + 4, and n + 6.",
+            "why": "Each even integer is 2 greater than the previous one, even for negatives."
+          },
+          {
+            "say": "Add them up: 4n + 12 = -12.",
+            "why": "Four n's give 4n, and 2 + 4 + 6 = 12."
+          },
+          {
+            "say": "Subtract 12 from both sides: 4n = -12 − 12 = -24.",
+            "why": "Subtracting 12 from -12 moves further negative to -24."
+          },
+          {
+            "say": "Divide by 4: n = -6. The four integers are -6, -4, -2, and 0.",
+            "why": "Check: -6 + (-4) + (-2) + 0 = -12, and all four are even. ✓"
+          }
+        ],
+        "answer": "-6, -4, -2, and 0"
+      },
+      "try_it": [
+        {
+          "question": "Three consecutive integers have a sum of -39. What is the smallest integer?",
+          "kind": "numeric",
+          "answer": "-14",
+          "hints": [
+            "Write 3n + 3 = -39.",
+            "Subtract 3 from -39 to get -42, then divide by 3."
+          ],
+          "solution": [
+            "Equation: 3n + 3 = -39.",
+            "Subtract 3: 3n = -42.",
+            "Divide by 3: n = -14. (The integers are -14, -13, -12; check: -14 + (-13) + (-12) = -39.)"
+          ],
+          "wrong": [
+            {
+              "answer": "-12",
+              "feedback": "-12 is the largest of the three integers (or comes from adding 3 instead of subtracting 3 from -39)."
+            },
+            {
+              "answer": "-13",
+              "feedback": "-13 is the middle integer. The smallest integer sits one step farther left on the number line!"
+            }
+          ]
+        },
+        {
+          "question": "Four consecutive odd numbers sum to 80. What is the second number in the list (from least to greatest)?",
+          "kind": "numeric",
+          "answer": "19",
+          "hints": [
+            "Use n, n + 2, n + 4, n + 6, so 4n + 12 = 80.",
+            "Solve for n = 17, then find n + 2 (the second number)."
+          ],
+          "solution": [
+            "Equation: 4n + 12 = 80.",
+            "Subtract 12: 4n = 68, so n = 17.",
+            "The four odd numbers are 17, 19, 21, 23. The second number is 19."
+          ],
+          "wrong": [
+            {
+              "answer": "17",
+              "feedback": "17 is the first (smallest) number. Add 2 to find the second number."
+            },
+            {
+              "answer": "21",
+              "feedback": "21 is the third number in the list. The question asks for the second number."
+            }
+          ]
+        }
+      ],
+      "mentor": "With negative numbers, remember that -14 is smaller than -12 because it sits farther left on the number line!"
+    }
+  ],
+  "mistake": {
+    "problem": "Chloe tried to find three consecutive odd numbers whose sum is 57.",
+    "work": [
+      "Let the numbers be n, n + 1, n + 3",
+      "n + (n + 1) + (n + 3) = 57",
+      "3n + 4 = 57 → 3n = 53"
+    ],
+    "what_went_wrong": "Chloe used +1 and +3 as the steps, which isn't how consecutive odd numbers work (and gave 53 ÷ 3, which isn't even an integer!).",
+    "fix": "Consecutive odd numbers go up by 2 each step: n, n + 2, n + 4. Then 3n + 6 = 57 → 3n = 51 → n = 17, giving 17, 19, and 21."
+  },
+  "summary": [
+    "Represent consecutive integers as n, n + 1, n + 2, … (increasing by 1 each step).",
+    "Represent both consecutive even and consecutive odd integers as n, n + 2, n + 4, … (increasing by 2 each step).",
+    "After solving for n, list the numbers, check their sum, and make sure you report the exact number asked for."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "The sum of three consecutive whole numbers is 72. What is the smallest of the three numbers?",
+      "kind": "numeric",
+      "answer": "23",
+      "hints": [
+        "Write 3n + 3 = 72.",
+        "Subtract 3 from 72, then divide by 3."
+      ],
+      "solution": [
+        "Equation: 3n + 3 = 72.",
+        "Subtract 3: 3n = 69.",
+        "Divide by 3: n = 23. (Check: 23 + 24 + 25 = 72.)"
+      ],
+      "wrong": [
+        {
+          "answer": "24",
+          "feedback": "24 is the middle number. The question asks for the smallest."
+        },
+        {
+          "answer": "25",
+          "feedback": "25 is the largest number, not the smallest."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Three consecutive even numbers have a sum of 84. What is the largest of the three numbers?",
+      "kind": "numeric",
+      "answer": "30",
+      "hints": [
+        "Use n, n + 2, and n + 4, giving 3n + 6 = 84.",
+        "After finding n = 26, add 4 to get the largest number."
+      ],
+      "solution": [
+        "Equation: 3n + 6 = 84.",
+        "Subtract 6: 3n = 78, so n = 26.",
+        "The numbers are 26, 28, 30, so the largest is 30."
+      ],
+      "wrong": [
+        {
+          "answer": "26",
+          "feedback": "26 is the smallest number. Add 4 to find the largest."
+        },
+        {
+          "answer": "28",
+          "feedback": "28 is the middle number. Step up one more even number for the largest."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Three consecutive odd numbers add up to 111. What is the middle number?",
+      "kind": "numeric",
+      "answer": "37",
+      "hints": [
+        "Write 3n + 6 = 111 and solve for n.",
+        "Once you have n = 35, find n + 2."
+      ],
+      "solution": [
+        "Equation: 3n + 6 = 111.",
+        "Subtract 6: 3n = 105, so n = 35.",
+        "The odd numbers are 35, 37, 39. The middle number is 37."
+      ],
+      "wrong": [
+        {
+          "answer": "35",
+          "feedback": "35 is the smallest number. Add 2 to get the middle number."
+        },
+        {
+          "answer": "39",
+          "feedback": "39 is the largest number, not the middle one."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Four consecutive integers have a sum of 102. What is the smallest integer?",
+      "kind": "numeric",
+      "answer": "24",
+      "hints": [
+        "Add n + (n + 1) + (n + 2) + (n + 3) = 102 → 4n + 6 = 102.",
+        "Subtract 6 from 102, then divide by 4."
+      ],
+      "solution": [
+        "Equation: 4n + 6 = 102.",
+        "Subtract 6: 4n = 96.",
+        "Divide by 4: n = 24. (Check: 24 + 25 + 26 + 27 = 102.)"
+      ],
+      "wrong": [
+        {
+          "answer": "27",
+          "feedback": "27 is the largest of the four integers. The question asks for the smallest."
+        },
+        {
+          "answer": "25",
+          "feedback": "Check the constant sum: 1 + 2 + 3 = 6, so solve 4n + 6 = 102."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Three consecutive locker numbers in a school hallway add up to 219. What is the middle locker number?",
+      "kind": "numeric",
+      "answer": "73",
+      "hints": [
+        "Write 3n + 3 = 219.",
+        "Solve for n = 72, then add 1 for the middle locker."
+      ],
+      "solution": [
+        "Equation: 3n + 3 = 219.",
+        "Subtract 3: 3n = 216, so n = 72.",
+        "The locker numbers are 72, 73, 74, so the middle locker is 73."
+      ],
+      "wrong": [
+        {
+          "answer": "72",
+          "feedback": "72 is the first locker number. The question asks for the middle locker."
+        },
+        {
+          "answer": "74",
+          "feedback": "74 is the last locker number, not the middle one."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two consecutive odd page numbers in a science workbook add up to 136. What is the larger page number?",
+      "kind": "numeric",
+      "answer": "69",
+      "hints": [
+        "Write n + (n + 2) = 136 → 2n + 2 = 136.",
+        "Solve for n = 67, then add 2 for the larger page number."
+      ],
+      "solution": [
+        "Equation: 2n + 2 = 136.",
+        "Subtract 2: 2n = 134, so n = 67.",
+        "The two odd pages are 67 and 69, so the larger is 69."
+      ],
+      "wrong": [
+        {
+          "answer": "67",
+          "feedback": "67 is the smaller page number. Add 2 to find the larger one."
+        },
+        {
+          "answer": "68",
+          "feedback": "68 is even, not odd! Solve 2n + 2 = 136 to find the two consecutive odd page numbers."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Five cousins have ages that are consecutive whole numbers (each 1 year apart). The sum of all five ages is 65. How old is the oldest cousin?",
+      "kind": "numeric",
+      "answer": "15",
+      "hints": [
+        "Use n, n + 1, n + 2, n + 3, n + 4, which sums to 5n + 10 = 65.",
+        "Find the youngest age n = 11, then add 4 years for the oldest."
+      ],
+      "solution": [
+        "Equation: 5n + 10 = 65.",
+        "Subtract 10: 5n = 55, so n = 11.",
+        "The ages are 11, 12, 13, 14, 15, so the oldest cousin is 15."
+      ],
+      "wrong": [
+        {
+          "answer": "11",
+          "feedback": "11 is the youngest cousin's age. Add 4 to find the oldest cousin."
+        },
+        {
+          "answer": "13",
+          "feedback": "13 is the middle cousin's age, not the oldest."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why do we write n, n + 2, n + 4 for three consecutive ODD numbers even though 2 and 4 are even?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Adding 2 jumps from one odd number to the very next odd number because odd numbers are 2 apart.",
+        "Because adding 1 or 3 would turn an odd number into a fraction.",
+        "Because odd numbers are actually multiples of 2.",
+        "Because n + 2 is only used when the sum is even."
+      ],
+      "answer": "Adding 2 jumps from one odd number to the very next odd number because odd numbers are 2 apart.",
+      "hints": [
+        "Test starting at an odd number like 15 and adding 2 each time.",
+        "What happens if you add 1 or 3 to an odd number instead?"
+      ],
+      "solution": [
+        "On a number line, every odd number is followed by an even number and then the next odd number (for example, 15 → 16 → 17).",
+        "So the distance from one odd number to the next odd number is always 2."
+      ],
+      "wrong": [
+        {
+          "answer": "Because adding 1 or 3 would turn an odd number into a fraction.",
+          "feedback": "Adding 1 or 3 to an odd integer gives an even integer, not a fraction."
+        },
+        {
+          "answer": "Because odd numbers are actually multiples of 2.",
+          "feedback": "Even numbers are multiples of 2; odd numbers sit 1 unit away from multiples of 2, so two odd numbers are 2 apart."
+        },
+        {
+          "answer": "Because n + 2 is only used when the sum is even.",
+          "feedback": "The step size +2 works for consecutive odd integers regardless of whether the sum is odd or even."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Leo wants three consecutive even numbers summing to 90. He writes n + (n + 1) + (n + 2) = 90 and gets 29, 30, 31. Why didn't his equation work?",
+      "kind": "multiple_choice",
+      "choices": [
+        "His expressions step by 1 instead of 2, so they force consecutive integers rather than consecutive even integers.",
+        "He combined like terms incorrectly when solving 3n + 3 = 90.",
+        "90 cannot be the sum of three consecutive even numbers.",
+        "He should have subtracted 3 from 90 and divided by 2."
+      ],
+      "answer": "His expressions step by 1 instead of 2, so they force consecutive integers rather than consecutive even integers.",
+      "hints": [
+        "Look at Leo's numbers 29, 30, 31—are they all even?",
+        "What step size separates consecutive even numbers?"
+      ],
+      "solution": [
+        "29 + 30 + 31 = 90, so Leo solved 3n + 3 = 90 accurately, but +1 steps give consecutive integers, not all even.",
+        "Using n, n + 2, n + 4 gives 3n + 6 = 90 → n = 28 (28, 30, 32)."
+      ],
+      "wrong": [
+        {
+          "answer": "He combined like terms incorrectly when solving 3n + 3 = 90.",
+          "feedback": "29 + 30 + 31 = 90 is right for 3n + 3 = 90; the mistake was setting up +1 steps."
+        },
+        {
+          "answer": "90 cannot be the sum of three consecutive even numbers.",
+          "feedback": "28 + 30 + 32 = 90, so three consecutive even numbers definitely exist!"
+        },
+        {
+          "answer": "He should have subtracted 3 from 90 and divided by 2.",
+          "feedback": "There are three numbers, so dividing by 3 (after subtracting 6 for 3n + 6 = 90) is right."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A rectangular bike trail loop has a perimeter of 36 km, and its length is 4 km more than its width. What is the width, in km?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "Write 2w + 2(w + 4) = 36, which simplifies to 4w + 8 = 36.",
+        "Subtract 8 from 36, then divide by 4."
+      ],
+      "solution": [
+        "Equation: 4w + 8 = 36.",
+        "Subtract 8: 4w = 28.",
+        "Divide by 4: w = 7 km."
+      ],
+      "wrong": [
+        {
+          "answer": "11",
+          "feedback": "That is the length. The question asks for the width, which is 4 km shorter."
+        },
+        {
+          "answer": "16",
+          "feedback": "Count all four sides of the rectangle: 4w + 8 = 36 rather than 2w + 4 = 36."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Four teammates each buy a fruit smoothie for s dollars plus a $1.50 protein boost. Together they pay $34. What is s?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "Write 4(s + 1.5) = 34.",
+        "Divide 34 by 4 to find what one teammate spent, then subtract 1.50."
+      ],
+      "solution": [
+        "Equation: 4(s + 1.5) = 34.",
+        "Divide by 4: s + 1.5 = 8.5.",
+        "Subtract 1.5: s = 7 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "8.5",
+          "feedback": "8.50 is what one teammate paid with the protein boost. Subtract 1.50."
+        },
+        {
+          "answer": "8.125",
+          "feedback": "All 4 teammates bought the $1.50 boost, so multiply 4 × 1.50 = 6 if distributing first."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Twice the smallest of three consecutive odd integers, plus the largest of the three, equals 115. What is the smallest integer?",
+      "kind": "numeric",
+      "answer": "37",
+      "hints": [
+        "Write the three consecutive odd integers as n, n + 2, and n + 4.",
+        "Translate the sentence: 2n + (n + 4) = 115, which simplifies to 3n + 4 = 115."
+      ],
+      "solution": [
+        "Smallest = n, largest = n + 4.",
+        "Equation: 2n + (n + 4) = 115 → 3n + 4 = 115.",
+        "Subtract 4: 3n = 111.",
+        "Divide by 3: n = 37. (The integers are 37, 39, 41; check: 2(37) + 41 = 74 + 41 = 115.)"
+      ],
+      "wrong": [
+        {
+          "answer": "41",
+          "feedback": "41 is the largest of the three integers. The question asks for the smallest."
+        },
+        {
+          "answer": "36",
+          "feedback": "Check the equation: 2n + (n + 4) = 3n + 4, so subtract 4 from 115 before dividing by 3."
+        }
+      ]
+    }
+  ]
+}

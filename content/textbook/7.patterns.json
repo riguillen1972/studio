@@ -1,0 +1,691 @@
+{
+  "version": 2,
+  "skill_id": "7.patterns",
+  "title": "Patterns and Rules",
+  "hook": "A video game rewards you with 5 coins on level 1, 9 coins on level 2, 13 coins on level 3, and 17 coins on level 4. How many coins will you earn on level 20 without writing out all twenty levels? Once you find the rule behind a pattern, you can jump straight to any term you want.",
+  "goal": "I can find the next terms and the rule of an arithmetic or geometric pattern, and use a position rule to calculate a far-off term like the 20th.",
+  "vocabulary": [
+    {
+      "term": "term",
+      "meaning": "each individual number in an ordered pattern",
+      "example": "In 5, 9, 13, 17, the 3rd term is 13."
+    },
+    {
+      "term": "arithmetic pattern",
+      "meaning": "a number pattern where you add or subtract the same constant from one term to the next",
+      "example": "5, 9, 13, 17, … is arithmetic because you add 4 each step."
+    },
+    {
+      "term": "geometric pattern",
+      "meaning": "a number pattern where you multiply or divide by the same constant from one term to the next",
+      "example": "3, 6, 12, 24, … is geometric because you multiply by 2 each step."
+    },
+    {
+      "term": "term position (n)",
+      "meaning": "the step number of a term (1st, 2nd, 3rd, …), acting as the independent variable",
+      "example": "For 5, 9, 13, 17, at position n = 4, the term is 17."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A train travels at a steady speed using the equation d = 65t, where d is distance in miles and t is time in hours. How many miles does the train travel in 4 hours?",
+      "kind": "numeric",
+      "answer": "260",
+      "hints": [
+        "Substitute t = 4 into d = 65t.",
+        "Multiply 65 × 4."
+      ],
+      "solution": [
+        "d = 65 × 4 = 260 miles."
+      ],
+      "wrong": [
+        {
+          "answer": "69",
+          "feedback": "65t means 65 times t, so multiply 65 × 4 instead of adding 65 + 4."
+        },
+        {
+          "answer": "240",
+          "feedback": "Don't forget the 5 in 65: 60 × 4 = 240 and 5 × 4 = 20, so add them."
+        }
+      ]
+    },
+    {
+      "question": "What is (-4) × (-1.5)?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Check the sign rule: negative times negative is positive.",
+        "Multiply 4 × 1.5."
+      ],
+      "solution": [
+        "Same signs (negative × negative) give a positive product.",
+        "4 × 1.5 = 6."
+      ],
+      "wrong": [
+        {
+          "answer": "-6",
+          "feedback": "A negative times a negative gives a positive product, not a negative one."
+        },
+        {
+          "answer": "-5.5",
+          "feedback": "Multiply (-4) by (-1.5) instead of adding them."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Arithmetic patterns: add or subtract the same amount",
+      "read": [
+        "To test whether a pattern is **arithmetic**, check the change from each term to the next (`next − previous`). If that change is the exact same number every single time, you have found the rule!",
+        "Arithmetic patterns can **grow** (by adding a positive number like `+2.5`) or **shrink** (by subtracting, like `−6`, which can even carry a pattern below zero into negative numbers).",
+        "Always check at least two consecutive gaps to make sure the change truly stays constant before predicting the next term."
+      ],
+      "model": {
+        "caption": "Checking the step-to-step change in arithmetic patterns",
+        "rows": [
+          ["Pattern", "Gaps (next − previous)", "Rule", "Next term"],
+          ["7, 12, 17, 22, …", "+5, +5, +5", "Add 5", "27"],
+          ["4.5, 7, 9.5, 12, …", "+2.5, +2.5, +2.5", "Add 2.5", "14.5"],
+          ["42, 35, 28, 21, …", "−7, −7, −7", "Subtract 7", "14"]
+        ]
+      },
+      "example": {
+        "problem": "Find the rule and the next two terms in 42, 35, 28, 21, …",
+        "steps": [
+          {
+            "say": "Check the first gap: 35 − 42 = -7 (subtract 7).",
+            "why": "Subtracting the earlier term from the later term shows both size and direction."
+          },
+          {
+            "say": "Check the next gaps: 28 − 35 = -7 and 21 − 28 = -7.",
+            "why": "Every step subtracts 7, confirming it is an arithmetic pattern."
+          },
+          {
+            "say": "Apply the rule twice: 21 − 7 = 14, and 14 − 7 = 7.",
+            "why": "Subtracting 7 from the 4th term gives the 5th and 6th terms."
+          }
+        ],
+        "answer": "Rule: subtract 7; next two terms: 14, 7"
+      },
+      "try_it": [
+        {
+          "question": "What is the next term in the arithmetic pattern 4.5, 7, 9.5, 12, …?",
+          "kind": "numeric",
+          "answer": "14.5",
+          "hints": [
+            "Find the difference between 7 and 4.5.",
+            "Add 2.5 to 12."
+          ],
+          "solution": [
+            "Each step adds 2.5 (4.5 + 2.5 = 7, 7 + 2.5 = 9.5, 9.5 + 2.5 = 12).",
+            "Next term: 12 + 2.5 = 14.5."
+          ],
+          "wrong": [
+            {
+              "answer": "14",
+              "feedback": "Check the gap between 7 and 9.5: it is 2.5, not 2."
+            },
+            {
+              "answer": "15",
+              "feedback": "Check 12 + 2.5 carefully—keep the .5 tenths place when adding to a whole number."
+            }
+          ]
+        },
+        {
+          "question": "What is the next term in the arithmetic pattern 15, 9, 3, -3, …?",
+          "kind": "numeric",
+          "answer": "-9",
+          "hints": [
+            "How much does each step subtract? Check 15 → 9 → 3.",
+            "Subtract 6 from -3 (move 6 units left from -3 on the number line)."
+          ],
+          "solution": [
+            "Each term decreases by 6 (15 − 6 = 9, 9 − 6 = 3, 3 − 6 = -3).",
+            "Next term: -3 − 6 = -9."
+          ],
+          "wrong": [
+            {
+              "answer": "3",
+              "feedback": "The pattern keeps going down by 6; it doesn't bounce back up."
+            },
+            {
+              "answer": "-6",
+              "feedback": "-6 is the step change, not the next term. Subtract 6 starting from -3."
+            }
+          ]
+        }
+      ],
+      "mentor": "Subtracting term-by-term shows right away whether you're adding or subtracting—even when decimals or negatives appear."
+    },
+    {
+      "heading": "Geometric patterns: multiply or divide by the same factor",
+      "read": [
+        "When the gaps between terms keep changing, test **multiplication or division**! Divide each term by the one before it (`next ÷ previous`). If that ratio stays constant, the pattern is **geometric**.",
+        "Geometric patterns can multiply by a whole number (like `× 3`), multiply by a **fraction** (like `× 1/2`, which is the same as dividing by `2`), or even multiply by a **negative number** (like `× (-2)`).",
+        "When a geometric rule multiplies by a negative number, the terms **alternate signs** (`+`, `−`, `+`, `−`), because a positive times a negative is negative, and a negative times a negative is positive!"
+      ],
+      "model": {
+        "caption": "Finding the constant multiplier in geometric patterns",
+        "rows": [
+          ["Pattern", "Ratio (next ÷ previous)", "Rule", "Next term"],
+          ["2, 6, 18, 54, …", "6/2 = 3, 18/6 = 3", "Multiply by 3", "162"],
+          ["80, 40, 20, 10, …", "40/80 = 1/2", "Multiply by 1/2 (÷ 2)", "5"],
+          ["3, -6, 12, -24, …", "-6/3 = -2, 12/-6 = -2", "Multiply by -2", "48"]
+        ]
+      },
+      "example": {
+        "problem": "Find the rule and the 5th term of 4, -12, 36, -108, …",
+        "steps": [
+          {
+            "say": "Divide the 2nd term by the 1st term: -12 ÷ 4 = -3.",
+            "why": "Check if a constant multiplier connects the terms."
+          },
+          {
+            "say": "Verify the ratio on the next pairs: 36 ÷ (-12) = -3 and -108 ÷ 36 = -3.",
+            "why": "The multiplier is -3 every time, so this is a geometric pattern."
+          },
+          {
+            "say": "Multiply the 4th term by -3: (-108) × (-3) = 324.",
+            "why": "Negative times negative gives a positive 5th term."
+          }
+        ],
+        "answer": "Rule: multiply by -3; 5th term: 324"
+      },
+      "try_it": [
+        {
+          "question": "What is the next term in the geometric pattern 5, 15, 45, 135, …?",
+          "kind": "numeric",
+          "answer": "405",
+          "hints": [
+            "Divide 15 by 5 to find the constant multiplier.",
+            "Multiply 135 × 3."
+          ],
+          "solution": [
+            "Each term is multiplied by 3 (5 × 3 = 15, 15 × 3 = 45, 45 × 3 = 135).",
+            "Next term: 135 × 3 = 405."
+          ],
+          "wrong": [
+            {
+              "answer": "225",
+              "feedback": "Notice the gaps (+10, +30, +90) are growing—multiply 135 by 3 instead of adding 90."
+            },
+            {
+              "answer": "180",
+              "feedback": "This pattern multiplies by 3 rather than adding 45."
+            }
+          ]
+        },
+        {
+          "question": "What is the next term in 64, -32, 16, -8, …?",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "Look at both the sizes (64 → 32 → 16 → 8) and the alternating signs.",
+            "Each step divides by -2 (same as multiplying by -1/2). What is (-8) ÷ (-2)?"
+          ],
+          "solution": [
+            "Each term is multiplied by -1/2 (or divided by -2).",
+            "(-8) ÷ (-2) = +4."
+          ],
+          "wrong": [
+            {
+              "answer": "-4",
+              "feedback": "Check the sign: (-8) divided by (-2) is positive because both numbers are negative."
+            },
+            {
+              "answer": "2",
+              "feedback": "Divide 8 by 2 once (not twice) to get the 5th term."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever signs flip back and forth (+, −, +, −), think right away: \"Aha, we're multiplying or dividing by a negative!\""
+    },
+    {
+      "heading": "Jumping ahead to the 20th term using a rule",
+      "read": [
+        "Listing 20 or 50 terms one by one takes forever. Instead, connect the **term position `n`** (the independent variable) to the **term value** (the dependent variable) with a rule!",
+        "Look back at our video game coins: `5, 9, 13, 17, …`. Level `1` starts at `5`, and each level adds `4`. To reach Level `n`, you take **`(n − 1)` jumps** of `+4` from the 1st term: `5 + 4(n − 1)`, which simplifies to `4n + 1`!",
+        "Why `(n − 1)` jumps instead of `n` jumps? Because at `n = 1` (the 1st term), you haven't taken any jumps yet (`0` jumps)! For Level `20`, take `19` jumps: `5 + 4(19) = 81`, or plug `n = 20` directly into `4(20) + 1 = 81`."
+      ],
+      "model": {
+        "caption": "Connecting position n to term value for 5, 9, 13, 17, …",
+        "rows": [
+          ["Position (n)", "Jumps from 1st term (n − 1)", "Calculation: 5 + 4(n − 1)", "Simplified rule: 4n + 1"],
+          ["1", "0 jumps", "5 + 4(0) = 5", "4(1) + 1 = 5"],
+          ["2", "1 jump", "5 + 4(1) = 9", "4(2) + 1 = 9"],
+          ["4", "3 jumps", "5 + 4(3) = 17", "4(4) + 1 = 17"],
+          ["20", "19 jumps", "5 + 4(19) = 81", "4(20) + 1 = 81"]
+        ]
+      },
+      "example": {
+        "problem": "Find a rule for the nth term of 11, 17, 23, 29, … and use it to find the 25th term.",
+        "steps": [
+          {
+            "say": "Find the constant difference: 17 − 11 = 6, so each step adds 6.",
+            "why": "The coefficient of n in the simplified rule is always the step size."
+          },
+          {
+            "say": "Write the position formula: 11 + 6(n − 1) = 11 + 6n − 6 = 6n + 5.",
+            "why": "Check with n = 1: 6(1) + 5 = 11, and n = 2: 6(2) + 5 = 17. ✓"
+          },
+          {
+            "say": "Plug in n = 25: 6(25) + 5 = 150 + 5 = 155.",
+            "why": "Equivalently, 24 jumps of 6 from 11 gives 11 + 144 = 155."
+          }
+        ],
+        "answer": "Rule: 6n + 5; 25th term: 155"
+      },
+      "try_it": [
+        {
+          "question": "What is the 20th term of the arithmetic pattern 8, 13, 18, 23, …?",
+          "kind": "numeric",
+          "answer": "103",
+          "hints": [
+            "Each step adds 5. How many jumps of +5 take you from the 1st term to the 20th term?",
+            "Compute 8 + 5(19) (or use the rule 5n + 3 with n = 20)."
+          ],
+          "solution": [
+            "Step size is +5, starting at 8.",
+            "Rule: 8 + 5(n − 1) = 5n + 3.",
+            "At n = 20: 5(20) + 3 = 100 + 3 = 103. (Check: 8 + 5 × 19 = 8 + 95 = 103.)"
+          ],
+          "wrong": [
+            {
+              "answer": "108",
+              "feedback": "From the 1st term to the 20th term is 19 jumps (n − 1), not 20 jumps."
+            },
+            {
+              "answer": "98",
+              "feedback": "Count the jumps carefully: 20 − 1 = 19 jumps of +5 from 8 gives 8 + 95."
+            }
+          ]
+        },
+        {
+          "question": "Which rule gives the nth term of the pattern 7, 10, 13, 16, …?",
+          "kind": "multiple_choice",
+          "choices": [
+            "3n + 4",
+            "4n + 3",
+            "3n + 7",
+            "7n + 3"
+          ],
+          "answer": "3n + 4",
+          "hints": [
+            "Each step adds 3, so the rule starts with 3n.",
+            "Test n = 1 in each choice to see which one gives the 1st term (7)."
+          ],
+          "solution": [
+            "The step size is +3, giving 7 + 3(n − 1) = 3n + 4.",
+            "Check: n = 1 → 3(1) + 4 = 7; n = 4 → 3(4) + 4 = 16."
+          ],
+          "wrong": [
+            {
+              "answer": "4n + 3",
+              "feedback": "That adds 4 each step (giving 7, 11, 15, …) instead of adding 3."
+            },
+            {
+              "answer": "3n + 7",
+              "feedback": "Check n = 1: 3(1) + 7 = 10, which skips the 1st term 7."
+            },
+            {
+              "answer": "7n + 3",
+              "feedback": "Check n = 1: 7(1) + 3 = 10, and it jumps by 7 instead of 3."
+            }
+          ]
+        }
+      ],
+      "mentor": "Checking n = 1 and n = 2 in your rule is the fastest test in math—if both match the pattern, your rule is locked in!"
+    }
+  ],
+  "mistake": {
+    "problem": "Devon tried to find the 20th term of 6, 10, 14, 18, …",
+    "work": [
+      "Start = 6, rule = add 4",
+      "6 + 4 × 20 = 6 + 80 = 86"
+    ],
+    "what_went_wrong": "Devon added 20 jumps of 4 starting from the 1st term. That actually lands on the 21st term, because you are already at the 1st term before taking any jumps.",
+    "fix": "Use (n − 1) jumps: 20 − 1 = 19 jumps from 6, giving 6 + 4 × 19 = 6 + 76 = 82 (or simplify 6 + 4(n − 1) = 4n + 2, then 4(20) + 2 = 82)."
+  },
+  "summary": [
+    "Arithmetic patterns change by adding or subtracting the same constant each step; geometric patterns change by multiplying or dividing by the same constant.",
+    "Watch for negative differences, fractions, and alternating signs (which come from multiplying or dividing by a negative).",
+    "To jump to the nth term of an arithmetic pattern, take (n − 1) steps from the 1st term: first + step(n − 1)."
+  ],
+  "faith": "The world is full of steady, predictable patterns—from seasons to musical notes—that reflect a God of order (1 Corinthians 14:33).",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "What is the next term in the arithmetic pattern 2.4, 5.1, 7.8, 10.5, …?",
+      "kind": "numeric",
+      "answer": "13.2",
+      "hints": [
+        "Find the constant change: 5.1 − 2.4.",
+        "Add 2.7 to 10.5."
+      ],
+      "solution": [
+        "Each step adds 2.7 (5.1 − 2.4 = 2.7).",
+        "Next term: 10.5 + 2.7 = 13.2."
+      ],
+      "wrong": [
+        {
+          "answer": "13.1",
+          "feedback": "Check the tenths digit: 0.5 + 0.7 = 1.2, so 10.5 + 2.7 ends in .2."
+        },
+        {
+          "answer": "12.2",
+          "feedback": "Don't forget to carry the 1 from 0.5 + 0.7 = 1.2 when adding 10.5 + 2.7."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "What is the next term in the geometric pattern -2, 8, -32, 128, …?",
+      "kind": "numeric",
+      "answer": "-512",
+      "hints": [
+        "Divide 8 by -2 to find the constant multiplier.",
+        "Multiply 128 × (-4), watching the sign."
+      ],
+      "solution": [
+        "Each term is multiplied by -4 (-2 × -4 = 8, 8 × -4 = -32, -32 × -4 = 128).",
+        "Next term: 128 × (-4) = -512."
+      ],
+      "wrong": [
+        {
+          "answer": "512",
+          "feedback": "The signs alternate (−, +, −, +), so the 5th term must be negative."
+        },
+        {
+          "answer": "-256",
+          "feedback": "Multiply 128 by -4 rather than -2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which rule gives the nth term of the pattern 10, 14, 18, 22, …?",
+      "kind": "multiple_choice",
+      "choices": [
+        "4n + 6",
+        "4n + 10",
+        "6n + 4",
+        "10n + 4"
+      ],
+      "answer": "4n + 6",
+      "hints": [
+        "Find the step size first (+4), then write 10 + 4(n − 1).",
+        "Test n = 1 in each choice to see which equals 10."
+      ],
+      "solution": [
+        "The step size is +4, and 10 + 4(n − 1) = 4n + 6.",
+        "Check: n = 1 → 4(1) + 6 = 10; n = 4 → 4(4) + 6 = 22."
+      ],
+      "wrong": [
+        {
+          "answer": "4n + 10",
+          "feedback": "At n = 1, 4(1) + 10 = 14, which is the 2nd term instead of the 1st term."
+        },
+        {
+          "answer": "6n + 4",
+          "feedback": "That increases by 6 each step (10, 16, 22, …) instead of by 4."
+        },
+        {
+          "answer": "10n + 4",
+          "feedback": "At n = 1, 10(1) + 4 = 14, and it increases by 10 each step."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "What is the 20th term of the arithmetic pattern 50, 47, 44, 41, …?",
+      "kind": "numeric",
+      "answer": "-7",
+      "hints": [
+        "Each step subtracts 3. How many jumps of −3 take you from the 1st term to the 20th term?",
+        "Compute 50 − 3(19)."
+      ],
+      "solution": [
+        "From the 1st term to the 20th term is 19 steps of −3.",
+        "50 − 3 × 19 = 50 − 57 = -7."
+      ],
+      "wrong": [
+        {
+          "answer": "-10",
+          "feedback": "Use 19 steps (n − 1) from the 1st term, not 20 steps."
+        },
+        {
+          "answer": "7",
+          "feedback": "50 − 57 goes below zero, so the 20th term is negative."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school auditorium has 16 seats in Row 1, 20 seats in Row 2, 24 seats in Row 3, and continues adding 4 seats in each new row. How many seats are in Row 15?",
+      "kind": "numeric",
+      "answer": "72",
+      "hints": [
+        "How many jumps of +4 seats are between Row 1 and Row 15?",
+        "Compute 16 + 4(14)."
+      ],
+      "solution": [
+        "Rule: 16 + 4(n − 1) = 4n + 12.",
+        "For Row 15: 16 + 4 × 14 = 16 + 56 = 72 seats."
+      ],
+      "wrong": [
+        {
+          "answer": "76",
+          "feedback": "From Row 1 to Row 15 is 14 steps of +4, not 15 steps."
+        },
+        {
+          "answer": "60",
+          "feedback": "Don't forget the 16 seats in Row 1 (or the +12 in 4n + 12)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A biology lab tracks a yeast culture that has 5 cells in Hour 1 and triples every hour (5, 15, 45, …). How many cells are there in Hour 6?",
+      "kind": "numeric",
+      "answer": "1215",
+      "hints": [
+        "Multiply by 3 each hour: Hour 1 = 5, Hour 2 = 15, Hour 3 = 45, Hour 4 = 135…",
+        "Continue multiplying by 3 for Hour 5 and Hour 6 (5 × 3^5)."
+      ],
+      "solution": [
+        "Hour 1: 5",
+        "Hour 2: 15",
+        "Hour 3: 45",
+        "Hour 4: 135",
+        "Hour 5: 405",
+        "Hour 6: 405 × 3 = 1,215 cells."
+      ],
+      "wrong": [
+        {
+          "answer": "405",
+          "feedback": "405 is the count in Hour 5. Multiply by 3 one more time for Hour 6."
+        },
+        {
+          "answer": "3645",
+          "feedback": "3,645 is Hour 7! From Hour 1 to Hour 6, multiply by 3 five times, not six times."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A mountain trail starts at 1,200 feet at Checkpoint 1 and drops 125 feet at each checkpoint (1,200, 1,075, 950, …). What is the elevation at Checkpoint 9, in feet?",
+      "kind": "numeric",
+      "answer": "200",
+      "hints": [
+        "From Checkpoint 1 to Checkpoint 9 is 8 drops of 125 feet.",
+        "Compute 1,200 − 125 × 8."
+      ],
+      "solution": [
+        "8 steps from Checkpoint 1 to Checkpoint 9: 8 × 125 = 1,000 feet dropped.",
+        "1,200 − 1,000 = 200 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "75",
+          "feedback": "From Checkpoint 1 to Checkpoint 9 is 8 drops, not 9 drops."
+        },
+        {
+          "answer": "325",
+          "feedback": "325 feet is Checkpoint 8. Subtract 125 one more time for Checkpoint 9."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Is the pattern 2, 5, 10, 17, 26, … arithmetic, geometric, or neither?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Neither, because the differences (+3, +5, +7, +9) change and the ratios (5/2, 10/5) are not constant.",
+        "Arithmetic, because every gap is an odd number.",
+        "Geometric, because 10 ÷ 5 = 2.",
+        "Arithmetic, because the numbers keep increasing."
+      ],
+      "answer": "Neither, because the differences (+3, +5, +7, +9) change and the ratios (5/2, 10/5) are not constant.",
+      "hints": [
+        "Check the gaps between terms: 5 − 2, 10 − 5, 17 − 10.",
+        "Check the ratios too: 5 ÷ 2 versus 10 ÷ 5."
+      ],
+      "solution": [
+        "Differences are 3, 5, 7, 9 (not constant, so not arithmetic).",
+        "Ratios are 2.5 and 2 (not constant, so not geometric). Therefore it is neither."
+      ],
+      "wrong": [
+        {
+          "answer": "Arithmetic, because every gap is an odd number.",
+          "feedback": "An arithmetic pattern must add the EXACT SAME number each step, not changing odd numbers."
+        },
+        {
+          "answer": "Geometric, because 10 ÷ 5 = 2.",
+          "feedback": "For a geometric pattern, EVERY ratio must match—and 5 ÷ 2 = 2.5 is not 2."
+        },
+        {
+          "answer": "Arithmetic, because the numbers keep increasing.",
+          "feedback": "Increasing alone doesn't make a pattern arithmetic; the amount added must stay constant."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "To find the 30th term of 9, 14, 19, 24, …, Maya computes 9 + 5 × 30 = 159. What mistake did Maya make?",
+      "kind": "multiple_choice",
+      "choices": [
+        "From the 1st term to the 30th term is 29 jumps of +5, not 30 jumps.",
+        "The step size of the pattern is 4, not 5.",
+        "She should have multiplied 9 by 30 instead of 5 by 30.",
+        "She should have subtracted 5 instead of adding 5."
+      ],
+      "answer": "From the 1st term to the 30th term is 29 jumps of +5, not 30 jumps.",
+      "hints": [
+        "How many jumps of +5 get you from the 1st term (9) to the 2nd term (14)?",
+        "Extend that pattern to the 30th term: n − 1 jumps."
+      ],
+      "solution": [
+        "Position 1 starts at 9 (0 jumps), Position 2 uses 1 jump, so Position 30 uses 29 jumps.",
+        "9 + 5(29) = 9 + 145 = 154."
+      ],
+      "wrong": [
+        {
+          "answer": "The step size of the pattern is 4, not 5.",
+          "feedback": "14 − 9 = 5 and 19 − 14 = 5, so +5 is the right step size."
+        },
+        {
+          "answer": "She should have multiplied 9 by 30 instead of 5 by 30.",
+          "feedback": "9 is only the starting 1st term, while 5 is the repeating step."
+        },
+        {
+          "answer": "She should have subtracted 5 instead of adding 5.",
+          "feedback": "The numbers go up from 9 to 14 to 19, so adding 5 is right."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A music plan costs $10 per month (m), giving total cost c = 10m. Which statement correctly identifies the independent variable?",
+      "kind": "multiple_choice",
+      "choices": [
+        "m (months), because you choose the number of months and the total cost c depends on it.",
+        "c (total cost), because cost is on the left side of the equals sign.",
+        "10, because it never changes.",
+        "m (months), because months depend on dollars."
+      ],
+      "answer": "m (months), because you choose the number of months and the total cost c depends on it.",
+      "hints": [
+        "Which variable do you input or choose first, and which variable changes as a result?",
+        "Does total cost depend on months, or do months depend on total cost?"
+      ],
+      "solution": [
+        "You pick the number of months m, and c = 10m calculates the resulting cost.",
+        "So m is the independent variable and c is the dependent variable."
+      ],
+      "wrong": [
+        {
+          "answer": "c (total cost), because cost is on the left side of the equals sign.",
+          "feedback": "The variable alone on the left of c = 10m is the dependent variable (output), not the independent one."
+        },
+        {
+          "answer": "10, because it never changes.",
+          "feedback": "10 is a constant rate, not a variable."
+        },
+        {
+          "answer": "m (months), because months depend on dollars.",
+          "feedback": "m is indeed the independent variable, but because cost depends on months, not the reverse."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "What is (-18) ÷ (3/4)?",
+      "kind": "numeric",
+      "answer": "-24",
+      "hints": [
+        "Keep -18, change ÷ to ×, and flip 3/4 to its reciprocal 4/3.",
+        "Watch the sign: negative times positive is negative."
+      ],
+      "solution": [
+        "(-18) × (4/3) = -72/3 = -24."
+      ],
+      "wrong": [
+        {
+          "answer": "24",
+          "feedback": "Negative divided by positive has different signs, so the quotient is negative."
+        },
+        {
+          "answer": "-13.5",
+          "feedback": "To divide by 3/4, multiply by the reciprocal 4/3 instead of multiplying by 3/4."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "In an arithmetic pattern, the 1st term is -8 and the 5th term is 20. What is the 18th term?",
+      "kind": "numeric",
+      "answer": "111",
+      "hints": [
+        "From the 1st term to the 5th term is 4 equal steps, covering 20 − (-8) = 28. Divide by 4 to find the step size.",
+        "Once you find the step is +7, take 17 steps of +7 from -8 (or use 7n − 15 at n = 18)."
+      ],
+      "solution": [
+        "Total change from 1st to 5th term: 20 − (-8) = 28 across 4 steps.",
+        "Step size = 28 ÷ 4 = 7. (Terms: -8, -1, 6, 13, 20.)",
+        "18th term = -8 + 7 × 17 = -8 + 119 = 111."
+      ],
+      "wrong": [
+        {
+          "answer": "118",
+          "feedback": "From the 1st term to the 18th term is 17 steps of +7, not 18 steps."
+        },
+        {
+          "answer": "92",
+          "feedback": "Check the step size between -8 and 20: 20 − (-8) = 28 across 4 steps gives +7, not +5.6."
+        }
+      ]
+    }
+  ]
+}
