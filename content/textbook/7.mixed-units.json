@@ -1,0 +1,728 @@
+{
+  "version": 2,
+  "skill_id": "7.mixed-units",
+  "title": "Mixed units",
+  "hook": "A carpenter joins two wooden planks measuring 5 ft 8 in and 2 ft 7 in, while a baker measures 3 lb 12 oz of dough and uses 1 lb 15 oz for dinner rolls. Unlike decimals, feet don't trade at 10 inches and pounds don't trade at 10 ounces. How do you add, subtract, and convert mixed-unit measurements without borrowing the wrong amount?",
+  "goal": "I can convert between single units and mixed units, and add or subtract mixed-unit measurements by regrouping with the true unit conversion.",
+  "vocabulary": [
+    {
+      "term": "mixed unit",
+      "meaning": "a single measurement written with two units of different sizes, such as feet and inches or pounds and ounces",
+      "example": "5 ft 8 in means 5 feet plus 8 inches."
+    },
+    {
+      "term": "regrouping (carrying)",
+      "meaning": "trading a full group of smaller units for 1 larger unit after adding",
+      "example": "In 7 ft 15 in, 15 in = 1 ft 3 in, so it regroups to 8 ft 3 in."
+    },
+    {
+      "term": "borrowing (regrouping down)",
+      "meaning": "trading 1 larger unit for its equivalent smaller units when the top smaller unit isn't big enough to subtract",
+      "example": "Borrow 1 lb (= 16 oz) from 3 lb 12 oz to rewrite it as 2 lb 28 oz."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Convert 9 feet to inches. (1 foot = 12 inches)",
+      "kind": "numeric",
+      "answer": "108",
+      "hints": [
+        "Feet are larger than inches, so multiply 9 by 12.",
+        "9 × 10 = 90 and 9 × 2 = 18."
+      ],
+      "solution": [
+        "9 × 12 = 108 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "90",
+          "feedback": "1 foot is 12 inches, not 10, so multiply 9 by 12."
+        },
+        {
+          "answer": "21",
+          "feedback": "Multiply the number of feet by 12 rather than adding 9 + 12."
+        }
+      ]
+    },
+    {
+      "question": "Convert 64 ounces to pounds. (1 pound = 16 ounces)",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Ounces are smaller than pounds, so divide 64 by 16.",
+        "Count by 16s: 16, 32, 48, …"
+      ],
+      "solution": [
+        "64 ÷ 16 = 4 pounds. (Check: 4 × 16 = 64.)"
+      ],
+      "wrong": [
+        {
+          "answer": "6.4",
+          "feedback": "There are 16 ounces in a pound, not 10, so divide 64 by 16."
+        },
+        {
+          "answer": "8",
+          "feedback": "8 × 16 = 128 ounces. Try dividing 64 by 16 again."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Converting between single units and mixed units",
+      "read": [
+        "Measurements like `5 ft 8 in` or `3 lb 12 oz` are **mixed units**. You can convert any mixed unit into a **single smaller unit**, or go the other way.",
+        "To go from **mixed → single smaller unit**, multiply the larger unit by its conversion number, then add the leftover smaller units (`5 ft 8 in = 5 × 12 + 8 = 68 in`).",
+        "To go from **single smaller unit → mixed unit**, divide by the conversion number. The **quotient** becomes the larger unit, and the **remainder** stays in the smaller unit."
+      ],
+      "model": {
+        "caption": "Handy conversion numbers for mixed units",
+        "rows": [
+          ["Units", "Conversion rule", "Example"],
+          ["Feet & inches", "1 ft = 12 in", "50 in ÷ 12 = 4 R 2 → 4 ft 2 in"],
+          ["Yards & feet", "1 yd = 3 ft", "4 yd 2 ft = 4 × 3 + 2 = 14 ft"],
+          ["Pounds & ounces", "1 lb = 16 oz", "3 lb 5 oz = 3 × 16 + 5 = 53 oz"],
+          ["Gallons & quarts", "1 gal = 4 qt", "15 qt ÷ 4 = 3 R 3 → 3 gal 3 qt"],
+          ["Hours & minutes", "1 h = 60 min", "2 h 15 min = 2 × 60 + 15 = 135 min"]
+        ]
+      },
+      "example": {
+        "problem": "A newborn sea lion pup at an aquarium weighs 58 ounces. Write its weight in pounds and ounces.",
+        "steps": [
+          {
+            "say": "Recall the conversion: 1 pound = 16 ounces.",
+            "why": "Divide the total ounces by 16 to group them into whole pounds."
+          },
+          {
+            "say": "Divide 58 by 16: 16 × 3 = 48 fits into 58.",
+            "why": "16 × 4 = 64 is too big, so there are 3 whole pounds."
+          },
+          {
+            "say": "Find the remainder: 58 − 48 = 10 ounces.",
+            "why": "Those 10 ounces stay in ounces because 10 is less than 16."
+          },
+          {
+            "say": "Write the mixed unit: 3 lb 10 oz. Check: 3 × 16 + 10 = 48 + 10 = 58 oz. ✓",
+            "why": "Multiplying back confirms both parts."
+          }
+        ],
+        "answer": "3 lb 10 oz"
+      },
+      "try_it": [
+        {
+          "question": "A snowboard is 5 feet 7 inches long. How many inches long is it in all?",
+          "kind": "numeric",
+          "answer": "67",
+          "hints": [
+            "Convert 5 feet to inches first (1 foot = 12 inches).",
+            "Multiply 5 × 12, then add the extra 7 inches."
+          ],
+          "solution": [
+            "5 feet = 5 × 12 = 60 inches.",
+            "60 + 7 = 67 inches."
+          ],
+          "wrong": [
+            {
+              "answer": "57",
+              "feedback": "1 foot is 12 inches, not 10, so multiply 5 by 12 before adding 7."
+            },
+            {
+              "answer": "60",
+              "feedback": "60 inches is only the 5 feet—remember to add the extra 7 inches."
+            }
+          ]
+        },
+        {
+          "question": "A documentary film lasts 145 minutes. How is 145 minutes written in hours and minutes?",
+          "kind": "multiple_choice",
+          "choices": [
+            "2 h 25 min",
+            "1 h 45 min",
+            "2 h 15 min",
+            "2 h 45 min"
+          ],
+          "answer": "2 h 25 min",
+          "hints": [
+            "1 hour = 60 minutes, so divide 145 by 60.",
+            "60 × 2 = 120 minutes. How many minutes remain out of 145?"
+          ],
+          "solution": [
+            "145 ÷ 60 = 2 with a remainder.",
+            "2 × 60 = 120 minutes, and 145 − 120 = 25 minutes.",
+            "So 145 minutes = 2 h 25 min."
+          ],
+          "wrong": [
+            {
+              "answer": "1 h 45 min",
+              "feedback": "1 hour is 60 minutes, not 100! 1 h 45 min is only 105 minutes."
+            },
+            {
+              "answer": "2 h 15 min",
+              "feedback": "Check the remainder: 145 − 120 = 25 minutes, not 15."
+            },
+            {
+              "answer": "2 h 45 min",
+              "feedback": "2 × 60 = 120, and 120 + 45 = 165 minutes, which is too long."
+            }
+          ]
+        }
+      ],
+      "mentor": "Converting single units to mixed units is division with a remainder: the quotient is the big unit, and the remainder is the small unit!"
+    },
+    {
+      "heading": "Adding mixed units and regrouping",
+      "read": [
+        "When adding mixed units, **line up matching units**—feet with feet and inches with inches, or pounds with pounds and ounces with ounces.",
+        "Add each column separately. Then check the smaller unit: if it equals or passes one full group (such as `12 in`, `16 oz`, `4 qt`, or `60 min`), **regroup** by trading that full group for `1` of the larger unit.",
+        "For example, `5 ft 8 in + 2 ft 7 in = 7 ft 15 in`. Since `15 in = 1 ft 3 in`, add `1` to `7 ft` and keep `3 in` to get `8 ft 3 in`."
+      ],
+      "model": {
+        "caption": "Adding 5 ft 8 in + 2 ft 7 in with regrouping",
+        "rows": [
+          ["Step", "Feet", "Inches", "Why"],
+          ["Add columns", "5 + 2 = 7 ft", "8 + 7 = 15 in", "Add matching units separately"],
+          ["Check smaller unit", "7 ft", "15 in = 12 in + 3 in", "15 in is at least 12 in (1 ft)"],
+          ["Regroup", "7 + 1 = 8 ft", "3 in left", "Trade 12 in for 1 ft → 8 ft 3 in"]
+        ]
+      },
+      "example": {
+        "problem": "Add 4 lb 11 oz + 2 lb 9 oz.",
+        "steps": [
+          {
+            "say": "Add the ounces and pounds separately: 11 oz + 9 oz = 20 oz, and 4 lb + 2 lb = 6 lb.",
+            "why": "Adding matching units gives 6 lb 20 oz before regrouping."
+          },
+          {
+            "say": "Check the ounces: 20 oz is greater than 16 oz (1 pound).",
+            "why": "A mixed unit isn't finished while the smaller unit can make another whole larger unit."
+          },
+          {
+            "say": "Regroup 20 oz: 20 − 16 = 4 oz, so 20 oz = 1 lb 4 oz.",
+            "why": "Trade 16 ounces for 1 pound."
+          },
+          {
+            "say": "Add the extra pound: 6 lb + 1 lb 4 oz = 7 lb 4 oz.",
+            "why": "4 oz is less than 16 oz, so the answer is completely regrouped."
+          }
+        ],
+        "answer": "7 lb 4 oz"
+      },
+      "try_it": [
+        {
+          "question": "Add 3 ft 9 in + 4 ft 8 in. What is the sum?",
+          "kind": "multiple_choice",
+          "choices": [
+            "8 ft 5 in",
+            "7 ft 17 in",
+            "7 ft 5 in",
+            "8 ft 7 in"
+          ],
+          "answer": "8 ft 5 in",
+          "hints": [
+            "Add feet and inches separately: 3 + 4 = 7 ft and 9 + 8 = 17 in.",
+            "Trade 12 inches from 17 inches for 1 extra foot."
+          ],
+          "solution": [
+            "3 ft + 4 ft = 7 ft, and 9 in + 8 in = 17 in.",
+            "Since 12 in = 1 ft, 17 in = 1 ft 5 in.",
+            "7 ft + 1 ft 5 in = 8 ft 5 in."
+          ],
+          "wrong": [
+            {
+              "answer": "7 ft 17 in",
+              "feedback": "17 inches is more than 1 foot (12 inches), so regroup 12 inches into 1 extra foot."
+            },
+            {
+              "answer": "7 ft 5 in",
+              "feedback": "You subtracted 12 inches to get 5 inches, so remember to add that 1 foot to 7 feet."
+            },
+            {
+              "answer": "8 ft 7 in",
+              "feedback": "When regrouping 17 inches, subtract 12 (not 10) because 1 foot = 12 inches."
+            }
+          ]
+        },
+        {
+          "question": "Two backpacks weigh 2 lb 13 oz and 3 lb 10 oz. What is their combined weight in ounces?",
+          "kind": "numeric",
+          "answer": "103",
+          "hints": [
+            "Add the mixed units first (5 lb 23 oz = 6 lb 7 oz), then convert to ounces—or convert each backpack to ounces first.",
+            "1 pound = 16 ounces, so 6 lb 7 oz = 6 × 16 + 7."
+          ],
+          "solution": [
+            "Add mixed units: 2 lb 13 oz + 3 lb 10 oz = 5 lb 23 oz = 6 lb 7 oz.",
+            "Convert to ounces: 6 × 16 + 7 = 96 + 7 = 103 ounces.",
+            "(Check by converting first: 45 oz + 58 oz = 103 oz.)"
+          ],
+          "wrong": [
+            {
+              "answer": "83",
+              "feedback": "1 pound is 16 ounces, not 10, so multiply pounds by 16 instead of 10."
+            },
+            {
+              "answer": "67",
+              "feedback": "6 lb 7 oz isn't 67 ounces—multiply 6 × 16 = 96 ounces, then add 7."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always check the smaller unit at the end of an addition problem. If it reaches 12 inches, 16 ounces, or 60 minutes, trade up!"
+    },
+    {
+      "heading": "Subtracting mixed units and borrowing",
+      "read": [
+        "To subtract mixed units, subtract the smaller units first, then the larger units.",
+        "When the top smaller unit isn't big enough—like `3 lb 12 oz − 1 lb 15 oz`—you need to **borrow 1** from the larger unit. Be careful: **you are NOT borrowing 10!**",
+        "Instead, add the **conversion number** for that unit: borrow `1 ft` and add `12 in`; borrow `1 lb` and add `16 oz`; borrow `1 h` and add `60 min`; borrow `1 gal` and add `4 qt`."
+      ],
+      "model": {
+        "caption": "Borrowing 1 from the larger unit (never borrow 10!)",
+        "rows": [
+          ["Top measurement", "Borrow 1 larger unit", "Rewritten measurement"],
+          ["3 lb 12 oz", "1 lb = 16 oz → 12 + 16 = 28 oz", "2 lb 28 oz"],
+          ["6 ft 4 in", "1 ft = 12 in → 4 + 12 = 16 in", "5 ft 16 in"],
+          ["4 h 15 min", "1 h = 60 min → 15 + 60 = 75 min", "3 h 75 min"],
+          ["5 gal 1 qt", "1 gal = 4 qt → 1 + 4 = 5 qt", "4 gal 5 qt"]
+        ]
+      },
+      "example": {
+        "problem": "Subtract 3 lb 12 oz − 1 lb 15 oz.",
+        "steps": [
+          {
+            "say": "Check the ounces: you can't subtract 15 oz from 12 oz without borrowing.",
+            "why": "12 is smaller than 15."
+          },
+          {
+            "say": "Borrow 1 lb from 3 lb (leaving 2 lb) and add 16 oz to 12 oz: 12 + 16 = 28 oz.",
+            "why": "3 lb 12 oz equals 2 lb 28 oz because 1 lb = 16 oz."
+          },
+          {
+            "say": "Subtract ounces: 28 − 15 = 13 oz.",
+            "why": "Subtract matching units from right to left."
+          },
+          {
+            "say": "Subtract pounds: 2 − 1 = 1 lb. Result: 1 lb 13 oz.",
+            "why": "Check by adding back: 1 lb 13 oz + 1 lb 15 oz = 2 lb 28 oz = 3 lb 12 oz. ✓"
+          }
+        ],
+        "answer": "1 lb 13 oz"
+      },
+      "try_it": [
+        {
+          "question": "Subtract 6 ft 4 in − 2 ft 9 in. What is the difference?",
+          "kind": "multiple_choice",
+          "choices": [
+            "3 ft 7 in",
+            "4 ft 5 in",
+            "4 ft 7 in",
+            "3 ft 5 in"
+          ],
+          "answer": "3 ft 7 in",
+          "hints": [
+            "Since 4 in is less than 9 in, borrow 1 ft (= 12 in) from 6 ft.",
+            "Rewrite 6 ft 4 in as 5 ft 16 in, then subtract 2 ft 9 in."
+          ],
+          "solution": [
+            "Borrow 1 ft from 6 ft: 6 ft 4 in = 5 ft 16 in.",
+            "Subtract inches: 16 − 9 = 7 in.",
+            "Subtract feet: 5 − 2 = 3 ft. Answer: 3 ft 7 in."
+          ],
+          "wrong": [
+            {
+              "answer": "4 ft 5 in",
+              "feedback": "You subtracted 9 − 4 = 5 upside down without borrowing from 6 ft."
+            },
+            {
+              "answer": "4 ft 7 in",
+              "feedback": "After borrowing 1 foot from 6 feet, 5 feet remain, so 5 − 2 = 3 feet."
+            },
+            {
+              "answer": "3 ft 5 in",
+              "feedback": "Remember 1 foot = 12 inches, not 10! Borrowing 1 foot turns 4 in into 4 + 12 = 16 in, not 14 in."
+            }
+          ]
+        },
+        {
+          "question": "A charity bike ride has a 4 h 15 min time limit. Maya has been riding for 1 h 40 min. How many minutes does she have left?",
+          "kind": "numeric",
+          "answer": "155",
+          "hints": [
+            "Borrow 1 hour (= 60 minutes) from 4 h 15 min so you can subtract 40 min.",
+            "3 h 75 min − 1 h 40 min = 2 h 35 min. Now convert hours and minutes to total minutes."
+          ],
+          "solution": [
+            "Borrow 1 hour: 4 h 15 min = 3 h 75 min.",
+            "Subtract: 3 h 75 min − 1 h 40 min = 2 h 35 min.",
+            "Convert to minutes: 2 × 60 + 35 = 120 + 35 = 155 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "235",
+              "feedback": "2 h 35 min isn't 235 minutes! Each hour is 60 minutes, so compute 2 × 60 + 35."
+            },
+            {
+              "answer": "195",
+              "feedback": "Look closely at 75 − 40 = 35 minutes, and check 2 × 60 = 120."
+            }
+          ]
+        }
+      ],
+      "mentor": "Anytime you cross out a number to borrow, ask yourself right away: 'How many small units are in ONE of these big units?'"
+    }
+  ],
+  "mistake": {
+    "problem": "Elena subtracted 5 ft 2 in − 1 ft 8 in.",
+    "work": [
+      "Borrow 1 from 5 ft to leave 4 ft",
+      "Turn 2 in into 12 in",
+      "12 − 8 = 4 in, and 4 − 1 = 3 ft",
+      "Answer: 3 ft 4 in"
+    ],
+    "what_went_wrong": "Elena borrowed 10 inches (like regular base-10 subtraction) instead of 12 inches! Because 1 foot = 12 inches, borrowing 1 foot adds 12 to the 2 inches.",
+    "fix": "Rewrite 5 ft 2 in as 4 ft 14 in (since 2 + 12 = 14). Then 14 − 8 = 6 in and 4 − 1 = 3 ft, giving 3 ft 6 in."
+  },
+  "summary": [
+    "To convert mixed units to a single unit, multiply the larger unit by its conversion factor and add the smaller unit; to go back, divide and keep the remainder.",
+    "When adding mixed units, add matching columns and trade up any full group (12 in, 16 oz, 4 qt, 60 min) into the larger unit.",
+    "When subtracting mixed units, borrow 1 larger unit and add its true equivalent (12 in, 16 oz, 4 qt, 60 min)—never 10."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Add 4 gal 3 qt + 2 gal 3 qt. What is the sum?",
+      "kind": "multiple_choice",
+      "choices": [
+        "7 gal 2 qt",
+        "6 gal 6 qt",
+        "7 gal 1 qt",
+        "6 gal 2 qt"
+      ],
+      "answer": "7 gal 2 qt",
+      "hints": [
+        "Add gallons and quarts separately: 4 + 2 = 6 gal and 3 + 3 = 6 qt.",
+        "Since 1 gallon = 4 quarts, regroup 6 quarts into gallons and quarts."
+      ],
+      "solution": [
+        "4 gal + 2 gal = 6 gal, and 3 qt + 3 qt = 6 qt.",
+        "Since 4 qt = 1 gal, 6 qt = 1 gal 2 qt.",
+        "6 gal + 1 gal 2 qt = 7 gal 2 qt."
+      ],
+      "wrong": [
+        {
+          "answer": "6 gal 6 qt",
+          "feedback": "6 quarts is more than 1 gallon (4 quarts), so regroup 4 quarts into 1 gallon."
+        },
+        {
+          "answer": "7 gal 1 qt",
+          "feedback": "Check 6 − 4 = 2 quarts remaining after trading 4 quarts for 1 gallon."
+        },
+        {
+          "answer": "6 gal 2 qt",
+          "feedback": "When you traded 4 quarts out of 6 quarts, remember to add that 1 gallon to 6 gallons."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Subtract 7 lb 5 oz − 3 lb 11 oz. What is the difference?",
+      "kind": "multiple_choice",
+      "choices": [
+        "3 lb 10 oz",
+        "4 lb 6 oz",
+        "3 lb 4 oz",
+        "4 lb 10 oz"
+      ],
+      "answer": "3 lb 10 oz",
+      "hints": [
+        "Borrow 1 pound (= 16 ounces) from 7 pounds.",
+        "Rewrite 7 lb 5 oz as 6 lb 21 oz, then subtract 3 lb 11 oz."
+      ],
+      "solution": [
+        "Borrow 1 lb: 7 lb 5 oz = 6 lb 21 oz.",
+        "Subtract ounces: 21 − 11 = 10 oz.",
+        "Subtract pounds: 6 − 3 = 3 lb. Answer: 3 lb 10 oz."
+      ],
+      "wrong": [
+        {
+          "answer": "4 lb 6 oz",
+          "feedback": "Subtracting 11 − 5 upside down skips borrowing from 7 pounds."
+        },
+        {
+          "answer": "3 lb 4 oz",
+          "feedback": "1 pound equals 16 ounces, not 10, so borrowing adds 16 to 5 to make 21 oz (not 15 oz)."
+        },
+        {
+          "answer": "4 lb 10 oz",
+          "feedback": "After borrowing 1 pound from 7 pounds, 6 pounds remain, so 6 − 3 = 3 pounds."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Convert 5 yards 2 feet to feet. (1 yard = 3 feet)",
+      "kind": "numeric",
+      "answer": "17",
+      "hints": [
+        "Multiply 5 yards by 3 feet per yard.",
+        "Add the extra 2 feet to that product."
+      ],
+      "solution": [
+        "5 yards = 5 × 3 = 15 feet.",
+        "15 + 2 = 17 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "15 feet is only the 5 yards—don't forget to add the extra 2 feet."
+        },
+        {
+          "answer": "52",
+          "feedback": "Multiply 5 × 3 = 15 feet first rather than putting the digits 5 and 2 together."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Add 2 h 48 min + 1 h 35 min. What is the sum?",
+      "kind": "multiple_choice",
+      "choices": [
+        "4 h 23 min",
+        "3 h 83 min",
+        "4 h 13 min",
+        "3 h 23 min"
+      ],
+      "answer": "4 h 23 min",
+      "hints": [
+        "Add hours and minutes: 2 + 1 = 3 h and 48 + 35 = 83 min.",
+        "Trade 60 minutes from 83 minutes for 1 hour."
+      ],
+      "solution": [
+        "2 h + 1 h = 3 h, and 48 min + 35 min = 83 min.",
+        "83 − 60 = 23 min, so 83 min = 1 h 23 min.",
+        "3 h + 1 h 23 min = 4 h 23 min."
+      ],
+      "wrong": [
+        {
+          "answer": "3 h 83 min",
+          "feedback": "83 minutes is more than 1 hour (60 minutes), so regroup 60 minutes into 1 hour."
+        },
+        {
+          "answer": "4 h 13 min",
+          "feedback": "Check 83 − 60 carefully: 8 tens minus 6 tens leaves 23 minutes."
+        },
+        {
+          "answer": "3 h 23 min",
+          "feedback": "When trading 60 minutes for 1 hour, remember to add 1 to 3 hours."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A pine board is 8 ft 3 in long. A woodworker saws off 2 ft 10 in for a shelf. How many inches long is the remaining board?",
+      "kind": "numeric",
+      "answer": "65",
+      "hints": [
+        "Borrow 1 foot (= 12 inches) from 8 ft 3 in to make 7 ft 15 in, then subtract 2 ft 10 in.",
+        "Convert the remaining feet and inches to total inches (1 foot = 12 inches)."
+      ],
+      "solution": [
+        "Borrow 1 ft: 8 ft 3 in = 7 ft 15 in.",
+        "Subtract: 7 ft 15 in − 2 ft 10 in = 5 ft 5 in.",
+        "Convert to inches: 5 × 12 + 5 = 60 + 5 = 65 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "55",
+          "feedback": "5 ft 5 in isn't 55 inches! Multiply 5 feet by 12 inches per foot, then add 5."
+        },
+        {
+          "answer": "63",
+          "feedback": "When borrowing 1 foot from 8 ft 3 in, add 12 (not 10) to 3 in to get 15 in."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Sam packs two care packages for camp. One weighs 4 lb 14 oz and the other weighs 6 lb 9 oz. What is their combined weight?",
+      "kind": "multiple_choice",
+      "choices": [
+        "11 lb 7 oz",
+        "10 lb 23 oz",
+        "11 lb 13 oz",
+        "10 lb 7 oz"
+      ],
+      "answer": "11 lb 7 oz",
+      "hints": [
+        "Add pounds and ounces separately: 10 lb 23 oz.",
+        "Trade 16 ounces out of 23 ounces for 1 pound."
+      ],
+      "solution": [
+        "4 lb + 6 lb = 10 lb, and 14 oz + 9 oz = 23 oz.",
+        "23 oz − 16 oz = 7 oz, so 23 oz = 1 lb 7 oz.",
+        "10 lb + 1 lb 7 oz = 11 lb 7 oz."
+      ],
+      "wrong": [
+        {
+          "answer": "10 lb 23 oz",
+          "feedback": "23 ounces is at least 1 pound (16 ounces), so regroup 16 ounces into 1 pound."
+        },
+        {
+          "answer": "11 lb 13 oz",
+          "feedback": "1 pound is 16 ounces, not 10, so subtract 16 from 23 (not 10)."
+        },
+        {
+          "answer": "10 lb 7 oz",
+          "feedback": "Don't forget to add the regrouped 1 pound to 10 pounds."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school play has Act 1 lasting 52 minutes, a 15-minute intermission, and Act 2 lasting 1 hour 18 minutes. How many minutes long is the entire event from start to finish?",
+      "kind": "numeric",
+      "answer": "145",
+      "hints": [
+        "Add the three times together: 52 min + 15 min + 1 h 18 min.",
+        "Convert 1 hour to 60 minutes so all parts are in minutes."
+      ],
+      "solution": [
+        "Convert Act 2 to minutes: 1 h 18 min = 60 + 18 = 78 minutes.",
+        "Add all three parts: 52 + 15 + 78 = 145 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "185",
+          "feedback": "1 hour is 60 minutes, not 100—convert 1 h 18 min to 78 minutes."
+        },
+        {
+          "answer": "130",
+          "feedback": "130 minutes leaves out the 15-minute intermission. Add all three parts."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "When subtracting 4 lb 3 oz − 1 lb 9 oz, why can't you cross out the 4 and change 3 oz to 13 oz?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because 1 pound equals 16 ounces, not 10 ounces, so borrowing 1 pound adds 16 oz to make 19 oz.",
+        "Because you can never borrow in weight problems.",
+        "Because 1 pound equals 12 ounces, so 3 oz becomes 15 oz.",
+        "Because you should add 4 lb + 1 lb instead of subtracting."
+      ],
+      "answer": "Because 1 pound equals 16 ounces, not 10 ounces, so borrowing 1 pound adds 16 oz to make 19 oz.",
+      "hints": [
+        "In regular subtraction, borrowing 1 ten adds 10 ones. What happens when you borrow 1 pound?",
+        "How many ounces are inside 1 pound?"
+      ],
+      "solution": [
+        "Borrowing 1 from the pounds column trades 1 pound for 16 ounces.",
+        "So 3 oz + 16 oz = 19 oz, giving 3 lb 19 oz − 1 lb 9 oz = 2 lb 10 oz."
+      ],
+      "wrong": [
+        {
+          "answer": "Because you can never borrow in weight problems.",
+          "feedback": "You definitely can borrow in weight problems—you trade 1 pound for 16 ounces."
+        },
+        {
+          "answer": "Because 1 pound equals 12 ounces, so 3 oz becomes 15 oz.",
+          "feedback": "12 is for inches in a foot; 1 pound equals 16 ounces."
+        },
+        {
+          "answer": "Because you should add 4 lb + 1 lb instead of subtracting.",
+          "feedback": "The problem asks for the difference, so we subtract after borrowing properly."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which measurement equals 3 ft 28 in after regrouping completely?",
+      "kind": "multiple_choice",
+      "choices": [
+        "5 ft 4 in",
+        "4 ft 16 in",
+        "5 ft 8 in",
+        "4 ft 4 in"
+      ],
+      "answer": "5 ft 4 in",
+      "hints": [
+        "How many full groups of 12 inches fit inside 28 inches?",
+        "28 ÷ 12 = 2 R 4, so 28 inches = 2 ft 4 in."
+      ],
+      "solution": [
+        "Since 12 inches = 1 foot, 24 inches = 2 feet.",
+        "28 in = 24 in + 4 in = 2 ft 4 in.",
+        "3 ft + 2 ft 4 in = 5 ft 4 in."
+      ],
+      "wrong": [
+        {
+          "answer": "4 ft 16 in",
+          "feedback": "4 ft 16 in is equal in length, yet 16 inches isn't regrouped completely because 16 is still at least 12."
+        },
+        {
+          "answer": "5 ft 8 in",
+          "feedback": "Regrouping 28 inches trades 24 inches (2 × 12), not 20 inches, leaving 28 − 24 = 4 inches."
+        },
+        {
+          "answer": "4 ft 4 in",
+          "feedback": "28 inches holds TWO whole feet (24 inches), not one foot."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Convert 4,200 grams to kilograms. (1 kilogram = 1,000 grams)",
+      "kind": "numeric",
+      "answer": "4.2",
+      "hints": [
+        "Grams are smaller than kilograms, so divide 4,200 by 1,000.",
+        "Shift the decimal point 3 places to the left."
+      ],
+      "solution": [
+        "4,200 ÷ 1,000 = 4.2 kilograms."
+      ],
+      "wrong": [
+        {
+          "answer": "42",
+          "feedback": "1 kilogram = 1,000 grams (3 zeros), so shift the decimal 3 places left instead of 2."
+        },
+        {
+          "answer": "0.42",
+          "feedback": "Shifting 3 places left from the end of 4,200 puts the decimal point between 4 and 2."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A beverage dispenser holds 2 gallons 1 quart of iced tea. At a picnic, guests drink 5 quarts before lunch and 3 pints after lunch. How many pints of iced tea are left in the dispenser?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Convert everything to pints (1 gallon = 4 quarts, and 1 quart = 2 pints).",
+        "Start with 2 gal 1 qt in quarts, turn that into pints, then subtract 5 qt (in pints) and 3 pints."
+      ],
+      "solution": [
+        "Starting amount: 2 gal 1 qt = (2 × 4) + 1 = 9 quarts.",
+        "Convert 9 quarts to pints: 9 × 2 = 18 pints.",
+        "Drunk before lunch: 5 quarts = 5 × 2 = 10 pints.",
+        "Remaining: 18 − 10 − 3 = 5 pints."
+      ],
+      "wrong": [
+        {
+          "answer": "1",
+          "feedback": "Check your subtraction carefully: 5 quarts is 10 pints, and 18 − 10 − 3 leaves more than 1 pint."
+        },
+        {
+          "answer": "10",
+          "feedback": "10 pints is the amount drunk before lunch (5 quarts). Subtract 10 pints and 3 pints from the starting 18 pints."
+        },
+        {
+          "answer": "8",
+          "feedback": "8 pints is what was left before subtracting the 3 pints drunk after lunch."
+        }
+      ]
+    }
+  ]
+}

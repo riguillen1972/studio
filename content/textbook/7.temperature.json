@@ -1,0 +1,646 @@
+{
+  "version": 2,
+  "skill_id": "7.temperature",
+  "title": "Fahrenheit and Celsius",
+  "hook": "A weather app for Tokyo shows 25°C, while a forecast in Chicago shows 72°F—and an oven recipe from London says 180°C! Why can't you compare 25 and 72 directly, and how do the formulas F = (9/5)C + 32 and C = (5/9)(F − 32) let you translate between Fahrenheit and Celsius?",
+  "goal": "I can convert temperatures using F = (9/5)C + 32 and C = (5/9)(F − 32), and compare temperatures given in different scales.",
+  "vocabulary": [
+    {
+      "term": "Fahrenheit (°F)",
+      "meaning": "the customary temperature scale where water freezes at 32°F and boils at 212°F",
+      "example": "A comfortable room temperature is about 68°F."
+    },
+    {
+      "term": "Celsius (°C)",
+      "meaning": "the metric temperature scale where water freezes at 0°C and boils at 100°C",
+      "example": "A comfortable room temperature is about 20°C."
+    },
+    {
+      "term": "temperature scale",
+      "meaning": "a system of numbered degrees with a chosen zero point and degree size used to measure heat",
+      "example": "1 degree Celsius covers the same temperature change as 9/5 (or 1.8) degrees Fahrenheit."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Use the formula P = 2l + 2w to find the perimeter P when l = 7.5 and w = 4.5.",
+      "kind": "numeric",
+      "answer": "24",
+      "hints": [
+        "Substitute l = 7.5 and w = 4.5 into 2l + 2w.",
+        "Multiply first: 2 × 7.5 = 15 and 2 × 4.5 = 9, then add."
+      ],
+      "solution": [
+        "P = 2(7.5) + 2(4.5)",
+        "P = 15 + 9 = 24."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 is l + w (half the perimeter). Multiply both length and width by 2 first."
+        },
+        {
+          "answer": "33.75",
+          "feedback": "33.75 is the area l × w. Use the perimeter formula P = 2l + 2w."
+        }
+      ]
+    },
+    {
+      "question": "Convert 3.2 kilograms to grams. (1 kilogram = 1,000 grams)",
+      "kind": "numeric",
+      "answer": "3200",
+      "hints": [
+        "Kilograms are larger than grams, so multiply by 1,000.",
+        "Shift the decimal point 3 places to the right."
+      ],
+      "solution": [
+        "3.2 × 1,000 = 3,200 grams."
+      ],
+      "wrong": [
+        {
+          "answer": "320",
+          "feedback": "1 kilogram is 1,000 grams (3 zeros), so shift 3 places right instead of 2."
+        },
+        {
+          "answer": "0.0032",
+          "feedback": "Going from kilograms to grams moves to a smaller unit, so multiply rather than divide."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Converting Celsius to Fahrenheit: F = (9/5)C + 32",
+      "read": [
+        "Water freezes at `0°C` or `32°F` and boils at `100°C` or `212°F`. Notice two differences: the zero points are shifted by `32`, and `100` Celsius degrees cover the same span as `180` Fahrenheit degrees (`180/100 = 9/5`, or `1.8`).",
+        "That's why the formula from Celsius to Fahrenheit is **F = (9/5)C + 32**.",
+        "Follow **order of operations**: substitute `C`, **multiply by 9/5 first** (divide by `5` and multiply by `9`, or multiply by `1.8`), and **add 32 last**. This works for negative Celsius temperatures too!"
+      ],
+      "model": {
+        "caption": "Everyday temperature benchmarks on both scales",
+        "rows": [
+          ["Situation", "Celsius (°C)", "Fahrenheit (°F)"],
+          ["Where the two scales match", "-40°C", "-40°F"],
+          ["Water freezes", "0°C", "32°F"],
+          ["Room temperature", "20°C", "68°F"],
+          ["Normal human body temperature", "37°C", "98.6°F"],
+          ["Water boils", "100°C", "212°F"]
+        ]
+      },
+      "example": {
+        "problem": "A winter forecast in Montreal predicts -15°C. Convert -15°C to degrees Fahrenheit.",
+        "steps": [
+          {
+            "say": "Write the formula and substitute C = -15: F = (9/5)(-15) + 32.",
+            "why": "Replace C with -15, keeping the negative sign."
+          },
+          {
+            "say": "Multiply first: (9/5)(-15) = 9 × (-15 ÷ 5) = 9 × (-3) = -27.",
+            "why": "Order of operations does multiplication before addition, and a positive times a negative is negative."
+          },
+          {
+            "say": "Add 32: -27 + 32 = 5.",
+            "why": "Adding 32 moves 32 units right from -27 on the number line."
+          }
+        ],
+        "answer": "5°F"
+      },
+      "try_it": [
+        {
+          "question": "A spring afternoon in Paris is 25°C. What is this temperature in degrees Fahrenheit?",
+          "kind": "numeric",
+          "answer": "77",
+          "hints": [
+            "Substitute C = 25 into F = (9/5)C + 32.",
+            "Multiply (9/5) × 25 first (25 ÷ 5 = 5, then 5 × 9 = 45), then add 32."
+          ],
+          "solution": [
+            "F = (9/5)(25) + 32",
+            "F = 45 + 32 = 77°F."
+          ],
+          "wrong": [
+            {
+              "answer": "57",
+              "feedback": "You added 25 + 32 without multiplying 25 by 9/5 first."
+            },
+            {
+              "answer": "45",
+              "feedback": "45 is (9/5)(25)—don't forget to add 32 at the end."
+            }
+          ]
+        },
+        {
+          "question": "An ice rink chiller stays at -20°C. What is this temperature in degrees Fahrenheit?",
+          "kind": "numeric",
+          "answer": "-4",
+          "hints": [
+            "Substitute C = -20 into F = (9/5)C + 32.",
+            "(9/5)(-20) = -36. Now compute -36 + 32."
+          ],
+          "solution": [
+            "F = (9/5)(-20) + 32",
+            "(9/5)(-20) = 9 × (-4) = -36.",
+            "F = -36 + 32 = -4°F."
+          ],
+          "wrong": [
+            {
+              "answer": "68",
+              "feedback": "Check the negative sign on -20: (9/5)(-20) = -36, not +36."
+            },
+            {
+              "answer": "-68",
+              "feedback": "Adding +32 to -36 moves 32 units right toward zero, rather than making the temperature further below zero."
+            }
+          ]
+        }
+      ],
+      "mentor": "Divide by 5 before multiplying by 9 whenever C is a multiple of 5—that keeps the numbers small and friendly!"
+    },
+    {
+      "heading": "Converting Fahrenheit to Celsius: C = (5/9)(F − 32)",
+      "read": [
+        "To go from Fahrenheit back to Celsius, undo the steps in reverse using **C = (5/9)(F − 32)**.",
+        "Notice the parentheses around `F − 32`! Because **parentheses come first** in order of operations, **subtract 32 first**, then **multiply by 5/9** (divide by `9` and multiply by `5`).",
+        "Watch for Fahrenheit temperatures below `32°F`: subtracting `32` gives a **negative number**, so the Celsius temperature is below `0°C` (freezing)."
+      ],
+      "model": {
+        "caption": "Compare the order of operations in the two formulas",
+        "rows": [
+          ["Direction", "Formula", "Step 1", "Step 2"],
+          ["°C → °F", "F = (9/5)C + 32", "Multiply C by 9/5", "Add 32"],
+          ["°F → °C", "C = (5/9)(F − 32)", "Subtract 32 from F (parentheses!)", "Multiply result by 5/9"]
+        ]
+      },
+      "example": {
+        "problem": "A brownie recipe bakes at 356°F. Convert 356°F to degrees Celsius.",
+        "steps": [
+          {
+            "say": "Substitute F = 356 into C = (5/9)(F − 32): C = (5/9)(356 − 32).",
+            "why": "Start by replacing F with the given temperature."
+          },
+          {
+            "say": "Subtract inside the parentheses first: 356 − 32 = 324.",
+            "why": "Parentheses always come before multiplication."
+          },
+          {
+            "say": "Multiply by 5/9: divide 324 ÷ 9 = 36, then multiply 36 × 5 = 180.",
+            "why": "Dividing by 9 first keeps the arithmetic small."
+          }
+        ],
+        "answer": "180°C"
+      },
+      "try_it": [
+        {
+          "question": "A summer morning reaches 86°F. What is this temperature in degrees Celsius?",
+          "kind": "numeric",
+          "answer": "30",
+          "hints": [
+            "Substitute F = 86 into C = (5/9)(F − 32) and subtract inside parentheses first.",
+            "86 − 32 = 54. Now divide 54 by 9, then multiply by 5."
+          ],
+          "solution": [
+            "C = (5/9)(86 − 32)",
+            "86 − 32 = 54.",
+            "C = (5/9)(54) = 5 × 6 = 30°C."
+          ],
+          "wrong": [
+            {
+              "answer": "54",
+              "feedback": "54 is F − 32. Finish by multiplying 54 by 5/9."
+            },
+            {
+              "answer": "97.2",
+              "feedback": "Check which formula goes from F to C: use (5/9)(F − 32), not (9/5)(F − 32)."
+            }
+          ]
+        },
+        {
+          "question": "A ski slope reports 14°F. What is this temperature in degrees Celsius?",
+          "kind": "numeric",
+          "answer": "-10",
+          "hints": [
+            "Subtract 32 first: 14 − 32 gives a negative number.",
+            "14 − 32 = -18. Now multiply -18 by 5/9."
+          ],
+          "solution": [
+            "C = (5/9)(14 − 32)",
+            "14 − 32 = -18.",
+            "C = (5/9)(-18) = 5 × (-2) = -10°C."
+          ],
+          "wrong": [
+            {
+              "answer": "10",
+              "feedback": "14°F is below freezing (32°F), so 14 − 32 = -18 gives a negative Celsius temperature."
+            },
+            {
+              "answer": "-18",
+              "feedback": "-18 is only 14 − 32. Multiply -18 by 5/9 to finish converting."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice the clue in the formula: 5/9 goes with F → C because Fahrenheit has the BIGGER numbers (180 degrees between freezing and boiling vs. 100), so multiplying by 5/9 shrinks the gap!"
+    },
+    {
+      "heading": "Comparing temperatures in different scales",
+      "read": [
+        "Never compare `25°C` and `72°F` by comparing `25` and `72`. Because the scales have different zeros and different degree sizes, **convert one temperature so both use the same scale**.",
+        "Which way should you convert? Pick whichever gives **friendlier numbers**: convert `°C → °F` when `C` is a multiple of `5` (or quick to multiply by `1.8`), and convert `°F → °C` when `F − 32` is a multiple of `9`.",
+        "When a problem asks **how many degrees warmer or colder** one temperature is in a certain scale, convert the other temperature into **that target scale** before subtracting."
+      ],
+      "model": {
+        "caption": "Choosing which temperature to convert when comparing",
+        "rows": [
+          ["Temperatures to compare", "Friendlier conversion", "Result"],
+          ["15°C vs. 62°F", "15 is a multiple of 5 → convert 15°C to °F", "(9/5)(15) + 32 = 59°F < 62°F"],
+          ["28°C vs. 77°F", "77 − 32 = 45 is a multiple of 9 → convert 77°F to °C", "(5/9)(45) = 25°C < 28°C"]
+        ]
+      },
+      "example": {
+        "problem": "Which is warmer: 15°C or 62°F, and by how many degrees Fahrenheit?",
+        "steps": [
+          {
+            "say": "The question asks for the difference in degrees Fahrenheit, so convert 15°C to °F.",
+            "why": "Converting into the target scale lets you compare and subtract right away."
+          },
+          {
+            "say": "Compute F = (9/5)(15) + 32 = 27 + 32 = 59°F.",
+            "why": "15 ÷ 5 = 3, and 3 × 9 = 27."
+          },
+          {
+            "say": "Compare 59°F and 62°F, then subtract: 62 − 59 = 3°F.",
+            "why": "Now both temperatures are on the Fahrenheit scale."
+          }
+        ],
+        "answer": "62°F is warmer by 3°F."
+      },
+      "try_it": [
+        {
+          "question": "Which temperature is colder: -5°C or 18°F?",
+          "kind": "multiple_choice",
+          "choices": [
+            "18°F",
+            "-5°C",
+            "They are equal"
+          ],
+          "answer": "18°F",
+          "hints": [
+            "Convert -5°C to Fahrenheit using F = (9/5)C + 32.",
+            "-5°C equals 23°F. Which is colder, 23°F or 18°F?"
+          ],
+          "solution": [
+            "Convert -5°C to °F: F = (9/5)(-5) + 32 = -9 + 32 = 23°F.",
+            "Since 18°F < 23°F, 18°F is colder."
+          ],
+          "wrong": [
+            {
+              "answer": "-5°C",
+              "feedback": "-5°C is negative on the Celsius scale, yet in Fahrenheit it equals 23°F, which is warmer than 18°F."
+            },
+            {
+              "answer": "They are equal",
+              "feedback": "Convert -5°C to °F: (9/5)(-5) + 32 = 23°F, which does not match 18°F."
+            }
+          ]
+        },
+        {
+          "question": "A freezer is set to -10°C, and a refrigerator is set to 41°F. How many degrees Fahrenheit warmer is the refrigerator than the freezer?",
+          "kind": "numeric",
+          "answer": "27",
+          "hints": [
+            "Since the question asks for degrees Fahrenheit, convert -10°C to °F first.",
+            "F = (9/5)(-10) + 32 = 14°F. Now find the difference from 41°F."
+          ],
+          "solution": [
+            "Convert the freezer temperature to °F: (9/5)(-10) + 32 = -18 + 32 = 14°F.",
+            "Subtract: 41 − 14 = 27°F warmer."
+          ],
+          "wrong": [
+            {
+              "answer": "51",
+              "feedback": "Don't subtract -10 from 41 directly—different scales can't be subtracted until you convert -10°C to 14°F."
+            },
+            {
+              "answer": "15",
+              "feedback": "15 is the difference in degrees Celsius (5°C − (-10°C) = 15°C). The question asks for degrees Fahrenheit."
+            }
+          ]
+        }
+      ],
+      "mentor": "A negative Celsius temperature doesn't automatically beat a positive Fahrenheit temperature—always convert to the same scale before deciding!"
+    }
+  ],
+  "mistake": {
+    "problem": "Liam converted 50°F to Celsius using C = (5/9)(F − 32).",
+    "work": [
+      "C = (5/9)(50) − 32",
+      "≈ 27.8 − 32",
+      "= -4.2°C"
+    ],
+    "what_went_wrong": "Liam ignored the parentheses in C = (5/9)(F − 32) and multiplied 50 by 5/9 before subtracting 32.",
+    "fix": "Subtract inside the parentheses first: 50 − 32 = 18. Then multiply by 5/9: (5/9)(18) = 10°C."
+  },
+  "summary": [
+    "To convert °C to °F, use F = (9/5)C + 32: multiply C by 9/5 first, then add 32.",
+    "To convert °F to °C, use C = (5/9)(F − 32): subtract 32 inside the parentheses first, then multiply by 5/9.",
+    "To compare or subtract temperatures from different scales, convert one into the other's scale first."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Convert 35°C to degrees Fahrenheit.",
+      "kind": "numeric",
+      "answer": "95",
+      "hints": [
+        "Use F = (9/5)C + 32 with C = 35.",
+        "Divide 35 ÷ 5 = 7, multiply 7 × 9 = 63, then add 32."
+      ],
+      "solution": [
+        "F = (9/5)(35) + 32",
+        "F = 63 + 32 = 95°F."
+      ],
+      "wrong": [
+        {
+          "answer": "67",
+          "feedback": "You added 35 + 32 without multiplying 35 by 9/5 first."
+        },
+        {
+          "answer": "63",
+          "feedback": "63 is (9/5)(35)—remember to add 32 at the end."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Convert 122°F to degrees Celsius.",
+      "kind": "numeric",
+      "answer": "50",
+      "hints": [
+        "Use C = (5/9)(F − 32) and subtract 32 first.",
+        "122 − 32 = 90. Multiply 90 by 5/9."
+      ],
+      "solution": [
+        "C = (5/9)(122 − 32)",
+        "122 − 32 = 90.",
+        "C = (5/9)(90) = 5 × 10 = 50°C."
+      ],
+      "wrong": [
+        {
+          "answer": "90",
+          "feedback": "90 is 122 − 32. Multiply by 5/9 to finish converting to Celsius."
+        },
+        {
+          "answer": "162",
+          "feedback": "Check the fraction: converting from F to C uses 5/9, not 9/5."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Convert -30°C to degrees Fahrenheit.",
+      "kind": "numeric",
+      "answer": "-22",
+      "hints": [
+        "Substitute C = -30 into F = (9/5)C + 32.",
+        "(9/5)(-30) = -54. Now add 32 to -54."
+      ],
+      "solution": [
+        "F = (9/5)(-30) + 32",
+        "(9/5)(-30) = 9 × (-6) = -54.",
+        "F = -54 + 32 = -22°F."
+      ],
+      "wrong": [
+        {
+          "answer": "86",
+          "feedback": "Keep the negative sign on -30: (9/5)(-30) is -54, not +54."
+        },
+        {
+          "answer": "-86",
+          "feedback": "Adding +32 to -54 moves 32 units right toward zero, rather than going further below zero to -86."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Convert 5°F to degrees Celsius.",
+      "kind": "numeric",
+      "answer": "-15",
+      "hints": [
+        "Subtract 32 first: 5 − 32 = -27.",
+        "Multiply -27 by 5/9 (divide -27 by 9, then multiply by 5)."
+      ],
+      "solution": [
+        "C = (5/9)(5 − 32)",
+        "5 − 32 = -27.",
+        "C = (5/9)(-27) = 5 × (-3) = -15°C."
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "5°F is below freezing (32°F), so 5 − 32 = -27 gives a negative Celsius temperature."
+        },
+        {
+          "answer": "-27",
+          "feedback": "-27 is 5 − 32 before multiplying by 5/9."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A soup recipe says to simmer the broth at 85°C. What is that temperature in degrees Fahrenheit?",
+      "kind": "numeric",
+      "answer": "185",
+      "hints": [
+        "Use F = (9/5)C + 32 with C = 85.",
+        "85 ÷ 5 = 17, then 17 × 9 = 153, and add 32."
+      ],
+      "solution": [
+        "F = (9/5)(85) + 32",
+        "85 ÷ 5 = 17, and 17 × 9 = 153.",
+        "F = 153 + 32 = 185°F."
+      ],
+      "wrong": [
+        {
+          "answer": "153",
+          "feedback": "153 is (9/5)(85)—don't forget to add 32."
+        },
+        {
+          "answer": "117",
+          "feedback": "Multiply 85 by 9/5 before adding 32."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "On Monday, the high temperature in Toronto is 10°C. On Tuesday, the high temperature is 59°F. By how many degrees Celsius did the temperature rise from Monday to Tuesday?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Convert Tuesday's 59°F into degrees Celsius using C = (5/9)(F − 32).",
+        "Subtract Monday's 10°C from Tuesday's temperature in Celsius."
+      ],
+      "solution": [
+        "Convert 59°F to °C: C = (5/9)(59 − 32) = (5/9)(27) = 15°C.",
+        "Find the rise in Celsius: 15 − 10 = 5°C."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "9 is the rise in degrees Fahrenheit (59°F − 50°F). The question asks for degrees Celsius."
+        },
+        {
+          "answer": "49",
+          "feedback": "Don't subtract 10°C from 59°F directly—convert 59°F to Celsius first."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A desert lizard habitat is warmed to 95°F during the day and cooled to 20°C at night. By how many degrees Fahrenheit does the temperature drop from day to night?",
+      "kind": "numeric",
+      "answer": "27",
+      "hints": [
+        "Convert the nighttime temperature 20°C to degrees Fahrenheit.",
+        "Subtract the nighttime Fahrenheit temperature from 95°F."
+      ],
+      "solution": [
+        "Convert 20°C to °F: F = (9/5)(20) + 32 = 36 + 32 = 68°F.",
+        "Drop in temperature: 95 − 68 = 27°F."
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "15 is the drop in degrees Celsius (35°C − 20°C). Give the drop in degrees Fahrenheit."
+        },
+        {
+          "answer": "75",
+          "feedback": "Convert 20°C to Fahrenheit before subtracting from 95°F."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "When converting 68°F to Celsius with C = (5/9)(F − 32), why must you subtract 32 before multiplying by 5/9?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because parentheses come first in order of operations, and subtracting 32 shifts the zero point before scaling by 5/9.",
+        "Because 32 is smaller than 68.",
+        "Because multiplying by 5/9 always comes last in every math formula.",
+        "Because 5/9 is less than 1, so you can't multiply 68 by a fraction."
+      ],
+      "answer": "Because parentheses come first in order of operations, and subtracting 32 shifts the zero point before scaling by 5/9.",
+      "hints": [
+        "Look at the grouping symbols in C = (5/9)(F − 32).",
+        "Remember that 32°F corresponds to 0°C before scaling the degree size by 5/9."
+      ],
+      "solution": [
+        "Parentheses around (F − 32) require subtracting 32 first.",
+        "Doing (68 − 32) = 36 measures how many Fahrenheit degrees above freezing it is, then × (5/9) scales that to 20°C."
+      ],
+      "wrong": [
+        {
+          "answer": "Because 32 is smaller than 68.",
+          "feedback": "You also subtract 32 first when F is smaller than 32 (like 14°F), which gives a negative number inside the parentheses."
+        },
+        {
+          "answer": "Because multiplying by 5/9 always comes last in every math formula.",
+          "feedback": "Order of operations depends on the grouping symbols in each formula—parentheses are what put F − 32 first here."
+        },
+        {
+          "answer": "Because 5/9 is less than 1, so you can't multiply 68 by a fraction.",
+          "feedback": "You can multiply any number by a fraction, yet the parentheses tell you to subtract 32 first."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "City A reports a temperature of 0°C, and City B reports 0°F. Which city is colder, and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "City B (0°F) is colder, because 0°C equals 32°F, which is warmer than 0°F.",
+        "City A (0°C) is colder, because Celsius degrees are smaller than Fahrenheit degrees.",
+        "Both cities have the exact same temperature because both read 0.",
+        "City A (0°C) is colder, because 0°F equals 32°C."
+      ],
+      "answer": "City B (0°F) is colder, because 0°C equals 32°F, which is warmer than 0°F.",
+      "hints": [
+        "Convert 0°C into degrees Fahrenheit using F = (9/5)(0) + 32.",
+        "Compare that result to 0°F."
+      ],
+      "solution": [
+        "0°C = (9/5)(0) + 32 = 32°F.",
+        "Since 0°F is 32 degrees below 32°F, City B (0°F) is colder."
+      ],
+      "wrong": [
+        {
+          "answer": "City A (0°C) is colder, because Celsius degrees are smaller than Fahrenheit degrees.",
+          "feedback": "Celsius degrees are actually larger (1°C = 1.8°F), and 0°C = 32°F is warmer than 0°F."
+        },
+        {
+          "answer": "Both cities have the exact same temperature because both read 0.",
+          "feedback": "The two scales put 0 at different temperatures: 0°C is freezing (32°F), whereas 0°F is much colder (-17.8°C)."
+        },
+        {
+          "answer": "City A (0°C) is colder, because 0°F equals 32°C.",
+          "feedback": "That has the conversion backwards: 0°C = 32°F, not 0°F = 32°C."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Use the formula V = s^3 to find the volume V, in cubic centimeters, of a cube with side length s = 2.5 centimeters.",
+      "kind": "numeric",
+      "answer": "15.625",
+      "hints": [
+        "s^3 means s × s × s, so compute 2.5 × 2.5 × 2.5.",
+        "2.5 × 2.5 = 6.25. Now multiply 6.25 × 2.5."
+      ],
+      "solution": [
+        "V = 2.5 × 2.5 × 2.5",
+        "2.5 × 2.5 = 6.25.",
+        "6.25 × 2.5 = 15.625 cubic centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "7.5",
+          "feedback": "s^3 means multiplying s by itself three times (2.5 × 2.5 × 2.5), not 2.5 × 3."
+        },
+        {
+          "answer": "6.25",
+          "feedback": "6.25 is 2.5^2 (the area of one face). Multiply by 2.5 one more time for s^3."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "At what Celsius temperature is the Fahrenheit reading equal to exactly twice the Celsius reading (F = 2C)? Use F = (9/5)C + 32 to find C.",
+      "kind": "numeric",
+      "answer": "160",
+      "hints": [
+        "Replace F with 2C in the formula F = (9/5)C + 32 to get 2C = (9/5)C + 32.",
+        "Rewrite 9/5 as 1.8 (so 2C = 1.8C + 32), then subtract 1.8C from both sides."
+      ],
+      "solution": [
+        "Substitute F = 2C into F = (9/5)C + 32: 2C = 1.8C + 32.",
+        "Subtract 1.8C from both sides: 0.2C = 32.",
+        "Divide both sides by 0.2: C = 32 ÷ 0.2 = 160.",
+        "Check: F = (9/5)(160) + 32 = 288 + 32 = 320, and 320 = 2 × 160. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "320",
+          "feedback": "320 is the Fahrenheit reading (320°F). The question asks for the Celsius temperature C."
+        },
+        {
+          "answer": "64",
+          "feedback": "Check the equation 2C = 1.8C + 32: subtracting 1.8C gives 0.2C = 32. Now divide 32 by 0.2."
+        },
+        {
+          "answer": "-40",
+          "feedback": "-40 is where F = C, whereas this problem asks where F = 2C."
+        }
+      ]
+    }
+  ]
+}
