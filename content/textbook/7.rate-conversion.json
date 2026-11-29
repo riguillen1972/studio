@@ -1,0 +1,648 @@
+{
+  "version": 2,
+  "skill_id": "7.rate-conversion",
+  "title": "Convert rates",
+  "hook": "A peregrine falcon can dive at 88 feet per second—how fast is that in miles per hour? Meanwhile, a garden hose fills a rain barrel at 12 liters per minute, and you want to know how many liters it pours per hour. Rates compare two different units at once, so how can you convert one or both units without guessing whether to multiply or divide?",
+  "goal": "I can convert rates by changing the top unit, the bottom unit, or both units using conversion factors.",
+  "vocabulary": [
+    {
+      "term": "rate",
+      "meaning": "a ratio that compares two quantities measured in different units",
+      "example": "60 miles per hour compares distance in miles to time in hours."
+    },
+    {
+      "term": "conversion factor",
+      "meaning": "a fraction equal to 1 built from two equal measurements in different units",
+      "example": "60 seconds / 1 minute and 1 mile / 5,280 feet are both conversion factors."
+    },
+    {
+      "term": "unit cancellation",
+      "meaning": "matching a unit in a numerator with the same unit in a denominator so they divide out to 1",
+      "example": "In (10 ft / 1 s) × (60 s / 1 min), seconds cancel and leave feet per minute."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Convert 2.5 miles to feet. (1 mile = 5,280 feet)",
+      "kind": "numeric",
+      "answer": "13200",
+      "hints": [
+        "Feet are smaller than miles, so there will be more feet than miles—multiply.",
+        "Compute 2 × 5,280 and 0.5 × 5,280, then add them."
+      ],
+      "solution": [
+        "2 miles = 2 × 5,280 = 10,560 feet.",
+        "0.5 mile = 5,280 ÷ 2 = 2,640 feet.",
+        "10,560 + 2,640 = 13,200 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "10560",
+          "feedback": "10,560 feet is 2 miles—remember to include the extra 0.5 mile (2,640 feet) as well."
+        },
+        {
+          "answer": "2112",
+          "feedback": "Since feet are much smaller than miles, multiply 2.5 by 5,280 instead of dividing 5,280 by 2.5."
+        }
+      ]
+    },
+    {
+      "question": "A cooler holds 3,600 milliliters of water. How many liters is that? (1 liter = 1,000 milliliters)",
+      "kind": "numeric",
+      "answer": "3.6",
+      "hints": [
+        "Liters are larger than milliliters, so you need fewer liters—divide by 1,000.",
+        "Dividing by 1,000 shifts the decimal point 3 places to the left."
+      ],
+      "solution": [
+        "Divide 3,600 by 1,000: 3,600 ÷ 1,000 = 3.6 liters."
+      ],
+      "wrong": [
+        {
+          "answer": "36",
+          "feedback": "1 liter has 1,000 milliliters, not 100, so divide by 1,000 (shift 3 decimal places left)."
+        },
+        {
+          "answer": "3600000",
+          "feedback": "Milliliters are smaller than liters, so converting to liters gives a smaller number—divide by 1,000."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Changing the top unit",
+      "read": [
+        "Every rate can be written as a fraction with **1 unit** on the bottom—for example, `18 feet per second` is `18 ft / 1 s`.",
+        "When the bottom unit stays the same (still per second) and only the **top unit** changes, multiply by one **conversion factor** that puts the **old top unit on the bottom**. Putting matching units on top and bottom lets them cancel out.",
+        "Check your answer with unit sizes: changing the top unit to a **smaller** unit (like yards to feet) makes the number bigger, while changing to a **larger** unit (like feet to yards) makes the number smaller."
+      ],
+      "model": {
+        "caption": "Changing only the top unit of 18 feet per second",
+        "rows": [
+          ["Goal unit", "Conversion setup", "What cancels?", "Result"],
+          ["yards per second", "(18 ft / 1 s) × (1 yd / 3 ft)", "ft on top & bottom", "6 yards per second"],
+          ["inches per second", "(18 ft / 1 s) × (12 in / 1 ft)", "ft on top & bottom", "216 inches per second"]
+        ]
+      },
+      "example": {
+        "problem": "A remote-control drone climbs at 450 centimeters per second. How many meters per second does it climb? (1 meter = 100 centimeters)",
+        "steps": [
+          {
+            "say": "Write the rate as a fraction: 450 cm / 1 s.",
+            "why": "Seeing centimeters on top and seconds on the bottom shows which unit needs to move."
+          },
+          {
+            "say": "Set up a conversion factor with centimeters on the bottom and meters on top: 1 m / 100 cm.",
+            "why": "Putting cm in the denominator cancels cm in the numerator, leaving meters per second."
+          },
+          {
+            "say": "Multiply and divide: (450 cm / 1 s) × (1 m / 100 cm) = 450 ÷ 100 = 4.5 m/s.",
+            "why": "Dividing by 100 shifts the decimal point two places to the left."
+          }
+        ],
+        "answer": "4.5 meters per second"
+      },
+      "try_it": [
+        {
+          "question": "An electric scooter rolls at 15 yards per second. How many feet per second is that? (1 yard = 3 feet)",
+          "kind": "numeric",
+          "answer": "45",
+          "hints": [
+            "Write 15 yd / 1 s, then put yards on the bottom of your conversion factor.",
+            "Multiply 15 by 3 feet per yard."
+          ],
+          "solution": [
+            "(15 yd / 1 s) × (3 ft / 1 yd) = 45 ft / 1 s.",
+            "The scooter travels 45 feet per second."
+          ],
+          "wrong": [
+            {
+              "answer": "5",
+              "feedback": "Feet are smaller than yards, so there are more feet per second—multiply by 3 instead of dividing."
+            },
+            {
+              "answer": "180",
+              "feedback": "Use 1 yard = 3 feet here (12 is inches in a foot)."
+            }
+          ]
+        },
+        {
+          "question": "A garden stream flows at 2,400 milliliters per minute. How many liters per minute is that? (1 liter = 1,000 milliliters)",
+          "kind": "numeric",
+          "answer": "2.4",
+          "hints": [
+            "Put milliliters on the bottom of your conversion factor: 1 L / 1,000 mL.",
+            "Divide 2,400 by 1,000."
+          ],
+          "solution": [
+            "(2,400 mL / 1 min) × (1 L / 1,000 mL) = 2,400 ÷ 1,000 = 2.4 L/min."
+          ],
+          "wrong": [
+            {
+              "answer": "24",
+              "feedback": "There are 1,000 milliliters in 1 liter, not 100, so divide by 1,000."
+            },
+            {
+              "answer": "2400000",
+              "feedback": "Liters are larger than milliliters, so the number of liters per minute must be smaller—divide by 1,000."
+            }
+          ]
+        }
+      ],
+      "mentor": "Writing the starting rate as a fraction makes unit cancellation click right away: whatever sits on top gets canceled from the bottom."
+    },
+    {
+      "heading": "Changing the bottom unit",
+      "read": [
+        "Now suppose the top unit stays the same and the **bottom unit** changes—for instance, turning `liters per minute` into `liters per hour`.",
+        "Here is where unit cancellation saves you from guessing! Because the old unit (`min`) starts in the **denominator**, put `min` in the **numerator** of your conversion factor (`60 min / 1 hr`) so it cancels out.",
+        "Notice what happens: converting `per minute` to `per hour` **multiplies** by `60`, even though an hour is larger than a minute! That makes complete sense when you picture it: in one full hour (`60` minutes), a hose pours `60` times as much water as it pours in `1` minute."
+      ],
+      "model": {
+        "caption": "Changing only the bottom unit of 12 liters per minute",
+        "rows": [
+          ["Goal unit", "Conversion setup", "Why it makes sense", "Result"],
+          ["liters per hour", "(12 L / 1 min) × (60 min / 1 hr)", "60 minutes in 1 hour → 60 times as much", "720 L/hr"],
+          ["liters per second", "(12 L / 1 min) × (1 min / 60 s)", "1 second is 1/60 of a minute → 1/60 as much", "0.2 L/s"]
+        ]
+      },
+      "example": {
+        "problem": "A backyard fountain pumps 14 liters of water per minute. How many liters per hour does it pump? (1 hour = 60 minutes)",
+        "steps": [
+          {
+            "say": "Write the rate as a fraction: 14 L / 1 min.",
+            "why": "Minutes are in the denominator, so our conversion factor needs minutes in the numerator."
+          },
+          {
+            "say": "Multiply by 60 min / 1 hr so minutes cancel out.",
+            "why": "1 hour equals 60 minutes, and canceling min leaves liters on top and hours on the bottom."
+          },
+          {
+            "say": "Compute 14 × 60 = 840 L/hr.",
+            "why": "14 × 6 = 84, so 14 × 60 = 840."
+          }
+        ],
+        "answer": "840 liters per hour"
+      },
+      "try_it": [
+        {
+          "question": "A leaky outdoor faucet drips 3 fluid ounces per minute. How many fluid ounces per hour does it drip? (1 hour = 60 minutes)",
+          "kind": "numeric",
+          "answer": "180",
+          "hints": [
+            "Minutes are on the bottom, so put 60 minutes on top: (3 fl oz / 1 min) × (60 min / 1 hr).",
+            "In 1 hour, it drips 60 times what it drips in 1 minute."
+          ],
+          "solution": [
+            "(3 fl oz / 1 min) × (60 min / 1 hr) = 3 × 60 = 180 fluid ounces per hour."
+          ],
+          "wrong": [
+            {
+              "answer": "0.05",
+              "feedback": "In a whole hour (60 minutes), way more water drips than in 1 minute—multiply by 60 instead of dividing."
+            },
+            {
+              "answer": "72",
+              "feedback": "1 hour has 60 minutes, not 24 (24 is hours in a day)."
+            }
+          ]
+        },
+        {
+          "question": "A track runner runs at 480 meters per minute. How many meters per second is that? (1 minute = 60 seconds)",
+          "kind": "numeric",
+          "answer": "8",
+          "hints": [
+            "Put minutes on top so it cancels: (480 m / 1 min) × (1 min / 60 s).",
+            "In 1 second, the runner covers 1/60 of the distance covered in 1 minute."
+          ],
+          "solution": [
+            "(480 m / 1 min) × (1 min / 60 s) = 480 ÷ 60 = 8 meters per second."
+          ],
+          "wrong": [
+            {
+              "answer": "28800",
+              "feedback": "In 1 second you run much less than in 1 full minute—divide 480 by 60 instead of multiplying."
+            },
+            {
+              "answer": "48",
+              "feedback": "There are 60 seconds in 1 minute, not 10, so divide 480 by 60."
+            }
+          ]
+        }
+      ],
+      "mentor": "Converting the bottom unit flips the usual direction because the unit is in the denominator—let canceled units guide every step."
+    },
+    {
+      "heading": "Changing both units with two conversion factors",
+      "read": [
+        "To convert **both** units of a rate—like `feet per second` to `miles per hour`—multiply by **two conversion factors** in one row: one to switch the top unit and one to switch the bottom unit.",
+        "Notice a helpful bridge for time: `1 hour = 60 minutes = 3,600 seconds`. So converting `per second` directly to `per hour` uses `3,600 s / 1 hr`.",
+        "Always check your setup before calculating: cross out matching top-and-bottom units. When only your target top unit and target bottom unit remain, multiply across the tops, multiply across the bottoms, and divide."
+      ],
+      "model": {
+        "caption": "Converting 88 feet per second to miles per hour in one line",
+        "rows": [
+          ["Step", "Expression", "Units left"],
+          ["Start rate", "88 ft / 1 s", "ft / s"],
+          ["Convert top (ft → mi)", "× (1 mi / 5,280 ft)", "mi / s (ft canceled)"],
+          ["Convert bottom (s → hr)", "× (3,600 s / 1 hr)", "mi / hr (s canceled)"],
+          ["Compute", "(88 × 3,600) ÷ 5,280 = 316,800 ÷ 5,280", "60 miles per hour"]
+        ]
+      },
+      "example": {
+        "problem": "A go-kart speeds down a straight track at 44 feet per second. What is its speed in miles per hour? (1 mile = 5,280 feet, 1 hour = 3,600 seconds)",
+        "steps": [
+          {
+            "say": "Write the starting rate as a fraction: 44 ft / 1 s.",
+            "why": "We want to cancel feet (on top) and seconds (on bottom)."
+          },
+          {
+            "say": "Add the distance conversion factor: × (1 mi / 5,280 ft).",
+            "why": "Putting ft on the bottom cancels ft and leaves miles on top."
+          },
+          {
+            "say": "Add the time conversion factor: × (3,600 s / 1 hr).",
+            "why": "Putting s on top cancels s on the bottom and leaves hours on the bottom."
+          },
+          {
+            "say": "Multiply tops, multiply bottoms, and divide: (44 × 3,600) ÷ 5,280 = 158,400 ÷ 5,280 = 30.",
+            "why": "Check: 30 × 5,280 = 158,400, so the speed is exact."
+          }
+        ],
+        "answer": "30 miles per hour"
+      },
+      "try_it": [
+        {
+          "question": "A cheetah can sprint at 110 feet per second. What is that speed in miles per hour? (1 mile = 5,280 feet, 1 hour = 3,600 seconds)",
+          "kind": "numeric",
+          "answer": "75",
+          "hints": [
+            "Set up (110 ft / 1 s) × (1 mi / 5,280 ft) × (3,600 s / 1 hr).",
+            "Multiply 110 × 3,600, then divide by 5,280."
+          ],
+          "solution": [
+            "(110 ft / 1 s) × (1 mi / 5,280 ft) × (3,600 s / 1 hr)",
+            "= (110 × 3,600) ÷ 5,280 = 396,000 ÷ 5,280 = 75 miles per hour."
+          ],
+          "wrong": [
+            {
+              "answer": "1.25",
+              "feedback": "1 hour has 3,600 seconds (60 × 60), not 60 seconds—multiply by 3,600 instead of 60."
+            },
+            {
+              "answer": "396000",
+              "feedback": "396,000 is feet per hour! Now divide by 5,280 feet per mile to switch to miles per hour."
+            }
+          ]
+        },
+        {
+          "question": "A lazy river ride moves at 25 meters per minute. What is that speed in kilometers per hour? (1 kilometer = 1,000 meters, 1 hour = 60 minutes)",
+          "kind": "numeric",
+          "answer": "1.5",
+          "hints": [
+            "Cancel meters with (1 km / 1,000 m) and cancel minutes with (60 min / 1 hr).",
+            "Compute (25 × 60) ÷ 1,000."
+          ],
+          "solution": [
+            "(25 m / 1 min) × (1 km / 1,000 m) × (60 min / 1 hr)",
+            "= 1,500 ÷ 1,000 = 1.5 kilometers per hour."
+          ],
+          "wrong": [
+            {
+              "answer": "1500",
+              "feedback": "1,500 is meters per hour—now divide by 1,000 meters per kilometer."
+            },
+            {
+              "answer": "15",
+              "feedback": "There are 1,000 meters in 1 kilometer, not 100, so divide 1,500 by 1,000."
+            }
+          ]
+        }
+      ],
+      "mentor": "Before touching arithmetic, verify that every unwanted unit appears once on top and once on the bottom. Clean units guarantee a clean answer!"
+    }
+  ],
+  "mistake": {
+    "problem": "Noah converted 15 meters per second to kilometers per hour (1 km = 1,000 m, 1 hr = 3,600 s).",
+    "work": [
+      "(15 m / 1 s) × (1 km / 1,000 m) × (60 s / 1 hr)",
+      "= (15 × 60) ÷ 1,000",
+      "= 0.9 km/hr"
+    ],
+    "what_went_wrong": "Noah remembered 60 for time, yet 60 seconds only makes 1 minute—not 1 hour! That turned 15 m/s into kilometers per minute instead of kilometers per hour.",
+    "fix": "Use 1 hour = 60 × 60 = 3,600 seconds: (15 m / 1 s) × (1 km / 1,000 m) × (3,600 s / 1 hr) = 54,000 ÷ 1,000 = 54 km/hr."
+  },
+  "summary": [
+    "Write any rate as a fraction (top unit / 1 bottom unit) so you can see where each unit sits.",
+    "Multiply by conversion factors arranged so each unwanted unit cancels on top and bottom.",
+    "Converting a bottom unit flips the usual direction—switching from per second or per minute to per hour multiplies by 3,600 or 60."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Convert 24 feet per second to inches per second. (1 foot = 12 inches)",
+      "kind": "numeric",
+      "answer": "288",
+      "hints": [
+        "Only the top unit changes (feet to inches), so put feet on the bottom of your conversion factor.",
+        "Multiply 24 by 12."
+      ],
+      "solution": [
+        "(24 ft / 1 s) × (12 in / 1 ft) = 24 × 12 = 288 inches per second."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "Inches are smaller than feet, so there are more inches per second—multiply by 12 instead of dividing."
+        },
+        {
+          "answer": "72",
+          "feedback": "1 foot equals 12 inches, not 3 (3 feet make 1 yard)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Convert 6 gallons per minute to gallons per hour. (1 hour = 60 minutes)",
+      "kind": "numeric",
+      "answer": "360",
+      "hints": [
+        "Minutes are on the bottom, so multiply by 60 min / 1 hr.",
+        "Compute 6 × 60."
+      ],
+      "solution": [
+        "(6 gal / 1 min) × (60 min / 1 hr) = 6 × 60 = 360 gallons per hour."
+      ],
+      "wrong": [
+        {
+          "answer": "0.1",
+          "feedback": "In 1 full hour (60 minutes), 60 times as many gallons flow as in 1 minute—multiply by 60."
+        },
+        {
+          "answer": "144",
+          "feedback": "Use 60 minutes per hour rather than 24 hours per day."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Convert 20 meters per second to kilometers per hour. (1 kilometer = 1,000 meters, 1 hour = 3,600 seconds)",
+      "kind": "numeric",
+      "answer": "72",
+      "hints": [
+        "Set up (20 m / 1 s) × (1 km / 1,000 m) × (3,600 s / 1 hr).",
+        "Multiply 20 × 3,600, then divide by 1,000."
+      ],
+      "solution": [
+        "(20 m / 1 s) × (1 km / 1,000 m) × (3,600 s / 1 hr)",
+        "= 72,000 ÷ 1,000 = 72 kilometers per hour."
+      ],
+      "wrong": [
+        {
+          "answer": "1.2",
+          "feedback": "1 hour has 3,600 seconds, not 60 seconds—multiply by 3,600 before dividing by 1,000."
+        },
+        {
+          "answer": "72000",
+          "feedback": "72,000 is meters per hour. Now divide by 1,000 to convert meters into kilometers."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Convert 66 feet per second to miles per hour. (1 mile = 5,280 feet, 1 hour = 3,600 seconds)",
+      "kind": "numeric",
+      "answer": "45",
+      "hints": [
+        "Cancel feet with (1 mi / 5,280 ft) and seconds with (3,600 s / 1 hr).",
+        "Compute (66 × 3,600) ÷ 5,280."
+      ],
+      "solution": [
+        "(66 ft / 1 s) × (1 mi / 5,280 ft) × (3,600 s / 1 hr)",
+        "= 237,600 ÷ 5,280 = 45 miles per hour."
+      ],
+      "wrong": [
+        {
+          "answer": "237600",
+          "feedback": "237,600 is feet per hour—divide by 5,280 feet per mile to get miles per hour."
+        },
+        {
+          "answer": "0.75",
+          "feedback": "Use 3,600 seconds per hour instead of 60 seconds."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A water slide sprays 450 milliliters of water per second. How many liters of water does it spray per minute? (1 liter = 1,000 milliliters, 1 minute = 60 seconds)",
+      "kind": "numeric",
+      "answer": "27",
+      "hints": [
+        "Set up (450 mL / 1 s) × (1 L / 1,000 mL) × (60 s / 1 min).",
+        "Multiply 450 × 60 first, then divide by 1,000."
+      ],
+      "solution": [
+        "(450 mL / 1 s) × (1 L / 1,000 mL) × (60 s / 1 min)",
+        "= 27,000 ÷ 1,000 = 27 liters per minute."
+      ],
+      "wrong": [
+        {
+          "answer": "27000",
+          "feedback": "27,000 is milliliters per minute—divide by 1,000 to convert milliliters to liters."
+        },
+        {
+          "answer": "0.0075",
+          "feedback": "In 1 full minute (60 seconds), the slide sprays 60 times as much water, so multiply by 60 instead of dividing."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A commuter train travels at 55 feet per second. How many miles does it travel in 2 hours? (1 mile = 5,280 feet, 1 hour = 3,600 seconds)",
+      "kind": "numeric",
+      "answer": "75",
+      "hints": [
+        "First convert 55 feet per second into miles per hour.",
+        "Once you have miles per hour (37.5), multiply by 2 hours."
+      ],
+      "solution": [
+        "Speed in mph: (55 ft / 1 s) × (1 mi / 5,280 ft) × (3,600 s / 1 hr) = 198,000 ÷ 5,280 = 37.5 mph.",
+        "Distance in 2 hours: 37.5 × 2 = 75 miles."
+      ],
+      "wrong": [
+        {
+          "answer": "37.5",
+          "feedback": "37.5 miles is how far the train goes in 1 hour—the question asks for 2 hours."
+        },
+        {
+          "answer": "198000",
+          "feedback": "198,000 is feet in 1 hour. Convert to miles by dividing by 5,280, and multiply by 2 hours."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school print shop machine prints 15 pages per second. How many 500-page packs of paper does it use in 1 hour? (1 hour = 3,600 seconds)",
+      "kind": "numeric",
+      "answer": "108",
+      "hints": [
+        "First convert 15 pages per second to pages per hour by multiplying by 3,600.",
+        "Divide total pages per hour by 500 pages per pack."
+      ],
+      "solution": [
+        "Pages per hour: (15 pages / 1 s) × (3,600 s / 1 hr) = 54,000 pages per hour.",
+        "Packs per hour: 54,000 ÷ 500 = 108 packs."
+      ],
+      "wrong": [
+        {
+          "answer": "54000",
+          "feedback": "54,000 is the number of single pages—divide by 500 pages per pack."
+        },
+        {
+          "answer": "1.8",
+          "feedback": "Use 3,600 seconds in 1 hour rather than 60 seconds."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does converting 4 liters per minute to liters per hour multiply by 60 instead of dividing by 60?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because 1 hour contains 60 minutes, so 60 times as many liters flow in 1 hour as in 1 minute.",
+        "Because liters are smaller than hours, so every unit conversion multiplies by 60.",
+        "Because minutes are bigger than hours, so you always multiply when moving to a smaller time unit.",
+        "Because 4 is an even number, and even numbers always multiply."
+      ],
+      "answer": "Because 1 hour contains 60 minutes, so 60 times as many liters flow in 1 hour as in 1 minute.",
+      "hints": [
+        "Picture a bucket filling at 4 liters every minute for 60 minutes in a row.",
+        "Compare how much fills in 1 minute versus 60 minutes."
+      ],
+      "solution": [
+        "With minutes in the denominator, canceling min requires putting 60 min on top: (4 L / 1 min) × (60 min / 1 hr) = 240 L/hr.",
+        "In 60 minutes (1 hour), 60 times as much water flows."
+      ],
+      "wrong": [
+        {
+          "answer": "Because liters are smaller than hours, so every unit conversion multiplies by 60.",
+          "feedback": "Liters measure liquid capacity and hours measure time—they don't convert into each other."
+        },
+        {
+          "answer": "Because minutes are bigger than hours, so you always multiply when moving to a smaller time unit.",
+          "feedback": "An hour is 60 times longer than a minute, not smaller."
+        },
+        {
+          "answer": "Because 4 is an even number, and even numbers always multiply.",
+          "feedback": "Whether you multiply or divide depends on unit cancellation, never on whether a number is even or odd."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Elena wants to convert 30 meters per second to kilometers per hour (1 km = 1,000 m, 1 hr = 3,600 s). Which setup cancels the unwanted units cleanly?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(30 m / 1 s) × (1 km / 1,000 m) × (3,600 s / 1 hr)",
+        "(30 m / 1 s) × (1,000 m / 1 km) × (3,600 s / 1 hr)",
+        "(30 m / 1 s) × (1 km / 1,000 m) × (1 hr / 3,600 s)",
+        "(30 m / 1 s) × (1,000 m / 1 km) × (1 hr / 3,600 s)"
+      ],
+      "answer": "(30 m / 1 s) × (1 km / 1,000 m) × (3,600 s / 1 hr)",
+      "hints": [
+        "Since m starts on top, the first factor needs m on the bottom.",
+        "Since s starts on the bottom, the second factor needs s on top."
+      ],
+      "solution": [
+        "Putting m on the bottom (1 km / 1,000 m) cancels m and leaves km on top.",
+        "Putting s on top (3,600 s / 1 hr) cancels s and leaves hr on the bottom, giving km/hr."
+      ],
+      "wrong": [
+        {
+          "answer": "(30 m / 1 s) × (1,000 m / 1 km) × (3,600 s / 1 hr)",
+          "feedback": "In this setup m is on top twice, so meters don't cancel out."
+        },
+        {
+          "answer": "(30 m / 1 s) × (1 km / 1,000 m) × (1 hr / 3,600 s)",
+          "feedback": "In this setup s is on the bottom twice, so seconds don't cancel out."
+        },
+        {
+          "answer": "(30 m / 1 s) × (1,000 m / 1 km) × (1 hr / 3,600 s)",
+          "feedback": "Both conversion factors are upside down, so neither m nor s cancels."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A nature trail is 3,750 meters long. How many kilometers long is the trail? (1 kilometer = 1,000 meters)",
+      "kind": "numeric",
+      "answer": "3.75",
+      "hints": [
+        "Kilometers are larger than meters, so divide by 1,000.",
+        "Shift the decimal point 3 places left."
+      ],
+      "solution": [
+        "3,750 ÷ 1,000 = 3.75 kilometers."
+      ],
+      "wrong": [
+        {
+          "answer": "37.5",
+          "feedback": "1 kilometer is 1,000 meters, not 100, so divide by 1,000."
+        },
+        {
+          "answer": "3750000",
+          "feedback": "Meters are smaller than kilometers, so the number of kilometers must be smaller—divide instead of multiplying."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A soup recipe calls for 3.5 quarts of broth. How many cups of broth is that? (1 quart = 4 cups)",
+      "kind": "numeric",
+      "answer": "14",
+      "hints": [
+        "Cups are smaller than quarts, so multiply 3.5 by 4.",
+        "3 × 4 = 12 and 0.5 × 4 = 2."
+      ],
+      "solution": [
+        "3.5 × 4 = 12 + 2 = 14 cups."
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "2 cups make 1 pint, while 4 cups make 1 quart—multiply by 4."
+        },
+        {
+          "answer": "0.875",
+          "feedback": "Cups are smaller than quarts, so multiply 3.5 by 4 instead of dividing."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Priya bikes at 22 feet per second, and Marcus bikes at 18 miles per hour. How many miles per hour faster does Marcus bike than Priya? (1 mile = 5,280 feet, 1 hour = 3,600 seconds)",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "First convert Priya's speed from 22 feet per second into miles per hour.",
+        "Once both speeds are in miles per hour, subtract Priya's speed from 18 mph."
+      ],
+      "solution": [
+        "Convert Priya's speed: (22 ft / 1 s) × (1 mi / 5,280 ft) × (3,600 s / 1 hr) = 79,200 ÷ 5,280 = 15 mph.",
+        "Find the difference: 18 − 15 = 3 miles per hour faster."
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "15 mph is Priya's speed—now subtract 15 from Marcus's speed of 18 mph."
+        },
+        {
+          "answer": "4",
+          "feedback": "Don't subtract 22 − 18 directly because they use different units! Convert 22 ft/s to mph first."
+        }
+      ]
+    }
+  ]
+}

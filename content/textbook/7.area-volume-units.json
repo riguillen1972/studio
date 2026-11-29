@@ -1,0 +1,656 @@
+{
+  "version": 2,
+  "skill_id": "7.area-volume-units",
+  "title": "Convert area and volume units",
+  "hook": "A square rug measures 1 yard on each side, so its area is 1 square yard. Yet each side is also 3 feet long, which means the rug covers 3 × 3 = 9 square feet—not 3! Why do area and volume conversions use much larger multipliers than plain lengths?",
+  "goal": "I can convert square units for area and cubic units for volume by squaring or cubing the linear conversion factor.",
+  "vocabulary": [
+    {
+      "term": "square unit",
+      "meaning": "a unit for measuring area, equal to a square whose sides each measure 1 unit",
+      "example": "1 square yard (1 yd^2) is a 1 yd × 1 yd square, which equals 9 ft^2."
+    },
+    {
+      "term": "cubic unit",
+      "meaning": "a unit for measuring volume, equal to a cube whose edges each measure 1 unit",
+      "example": "1 cubic foot (1 ft^3) is a 1 ft × 1 ft × 1 ft cube, which equals 1,728 in^3."
+    },
+    {
+      "term": "linear conversion factor",
+      "meaning": "the conversion number between plain 1D lengths before squaring for area or cubing for volume",
+      "example": "1 ft = 12 in is linear (12); 1 ft^2 = 144 in^2 squares 12; 1 ft^3 = 1,728 in^3 cubes 12."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Convert 4.5 yards to feet. (1 yard = 3 feet)",
+      "kind": "numeric",
+      "answer": "13.5",
+      "hints": [
+        "Feet are smaller than yards, so multiply 4.5 by 3.",
+        "4 × 3 = 12 and 0.5 × 3 = 1.5."
+      ],
+      "solution": [
+        "4.5 × 3 = 12 + 1.5 = 13.5 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "1.5",
+          "feedback": "Feet are smaller than yards, so there are more feet than yards—multiply by 3 instead of dividing."
+        },
+        {
+          "answer": "54",
+          "feedback": "1 yard is 3 feet (12 is inches in a foot), so multiply 4.5 by 3."
+        }
+      ]
+    },
+    {
+      "question": "A parallelogram has a base of 14 meters and a height of 6 meters. What is its area, in square meters?",
+      "kind": "numeric",
+      "answer": "84",
+      "hints": [
+        "The area of a parallelogram is base × height.",
+        "Multiply 14 × 6."
+      ],
+      "solution": [
+        "Area = base × height = 14 × 6 = 84 square meters."
+      ],
+      "wrong": [
+        {
+          "answer": "42",
+          "feedback": "That divides by 2 like a triangle! A parallelogram's area is base × height without dividing by 2."
+        },
+        {
+          "answer": "20",
+          "feedback": "Multiply base × height to find area rather than adding 14 + 6."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Converting square units for area",
+      "read": [
+        "A length runs along **1 dimension**, so `1 yard = 3 feet`. An **area** covers **2 dimensions**—length AND width. Picture a square measuring `1 yard` by `1 yard`: it is `3 feet` wide and `3 feet` tall, so it holds `3 × 3 = 9` little `1-foot` squares!",
+        "That gives you the **square-unit rule**: to convert square units (`^2`), **square the linear conversion factor** (`k^2`).",
+        "Your unit-size check still works the same way: moving to a **smaller** square unit gives more squares, so **multiply** by `k^2`. Moving to a **larger** square unit gives fewer squares, so **divide** by `k^2`."
+      ],
+      "model": {
+        "caption": "Linear vs. square conversion factors (area multiplies or divides by k^2)",
+        "rows": [
+          ["Linear (1D) fact", "Square (2D) conversion", "Why"],
+          ["1 yd = 3 ft", "1 yd^2 = 9 ft^2", "3 × 3 = 3^2 = 9"],
+          ["1 ft = 12 in", "1 ft^2 = 144 in^2", "12 × 12 = 12^2 = 144"],
+          ["1 m = 100 cm", "1 m^2 = 10,000 cm^2", "100 × 100 = 100^2 = 10,000"],
+          ["1 cm = 10 mm", "1 cm^2 = 100 mm^2", "10 × 10 = 10^2 = 100"]
+        ]
+      },
+      "example": {
+        "problem": "A robotics lab floor has an area of 450 square feet. How many square yards of flooring does that equal? (1 yard = 3 feet)",
+        "steps": [
+          {
+            "say": "Find the square conversion factor from 1 yd = 3 ft: square 3 to get 1 yd^2 = 9 ft^2.",
+            "why": "Area covers two dimensions, so both length and width scale by 3."
+          },
+          {
+            "say": "Decide whether to multiply or divide: square yards are larger than square feet, so there will be fewer square yards—divide.",
+            "why": "A 1-yard square holds nine 1-foot squares, so 9 ft^2 pack into 1 yd^2."
+          },
+          {
+            "say": "Divide: 450 ÷ 9 = 50 yd^2.",
+            "why": "Check: 50 × 9 = 450 ft^2. ✓"
+          }
+        ],
+        "answer": "50 square yards"
+      },
+      "try_it": [
+        {
+          "question": "Convert 5 square feet to square inches. (1 foot = 12 inches)",
+          "kind": "numeric",
+          "answer": "720",
+          "hints": [
+            "Square the linear factor 12: 1 ft^2 = 12^2 = 144 in^2.",
+            "Square inches are smaller than square feet, so multiply 5 × 144."
+          ],
+          "solution": [
+            "1 ft^2 = 12 × 12 = 144 in^2.",
+            "5 × 144 = 720 square inches."
+          ],
+          "wrong": [
+            {
+              "answer": "60",
+              "feedback": "12 is the linear factor for plain feet to inches. For square feet to square inches, square 12 first (12 × 12 = 144)."
+            },
+            {
+              "answer": "8640",
+              "feedback": "1,728 is 12^3 (for cubic volume), while area uses 12^2 = 144."
+            }
+          ]
+        },
+        {
+          "question": "A science fair poster has an area of 35,000 square centimeters. What is its area in square meters? (1 meter = 100 centimeters)",
+          "kind": "numeric",
+          "answer": "3.5",
+          "hints": [
+            "Square 100: 1 m^2 = 100 × 100 = 10,000 cm^2.",
+            "Square meters are larger than square centimeters, so divide 35,000 by 10,000."
+          ],
+          "solution": [
+            "1 m^2 = 100^2 = 10,000 cm^2.",
+            "35,000 ÷ 10,000 = 3.5 square meters."
+          ],
+          "wrong": [
+            {
+              "answer": "350",
+              "feedback": "Dividing by 100 only converts one dimension! For square centimeters to square meters, divide by 100^2 = 10,000."
+            },
+            {
+              "answer": "35",
+              "feedback": "100^2 is 10,000 (four zeros), not 1,000—shift the decimal 4 places left."
+            }
+          ]
+        }
+      ],
+      "mentor": "Area covers two directions—left-to-right AND front-to-back—so the linear conversion factor shows up twice!"
+    },
+    {
+      "heading": "Converting cubic units for volume",
+      "read": [
+        "Volume fills **3 dimensions**: length, width, AND height. Picture a cube that measures `1 foot` on every edge: it is `12 inches` long, `12 inches` wide, and `12 inches` tall.",
+        "How many `1-inch` cubes pack inside that `1-foot` cube? `12 × 12 × 12 = 1,728` cubic inches! That gives you the **cubic-unit rule**: to convert cubic units (`^3`), **cube the linear conversion factor** (`k^3`).",
+        "As with area, converting to a **smaller** cubic unit multiplies by `k^3`, and converting to a **larger** cubic unit divides by `k^3`."
+      ],
+      "model": {
+        "caption": "Linear vs. cubic conversion factors (volume multiplies or divides by k^3)",
+        "rows": [
+          ["Linear (1D) fact", "Cubic (3D) conversion", "Why"],
+          ["1 yd = 3 ft", "1 yd^3 = 27 ft^3", "3 × 3 × 3 = 3^3 = 27"],
+          ["1 ft = 12 in", "1 ft^3 = 1,728 in^3", "12 × 12 × 12 = 12^3 = 1,728"],
+          ["1 m = 100 cm", "1 m^3 = 1,000,000 cm^3", "100 × 100 × 100 = 100^3 = 1,000,000"],
+          ["1 cm = 10 mm", "1 cm^3 = 1,000 mm^3", "10 × 10 × 10 = 10^3 = 1,000"]
+        ]
+      },
+      "example": {
+        "problem": "A shipping crate has a volume of 4 cubic feet. What is its volume in cubic inches? (1 foot = 12 inches)",
+        "steps": [
+          {
+            "say": "Cube the linear factor 12: 1 ft^3 = 12^3 = 12 × 12 × 12 = 1,728 in^3.",
+            "why": "Volume covers 3 dimensions (length, width, and height), so each edge scales by 12."
+          },
+          {
+            "say": "Check unit sizes: cubic inches are smaller than cubic feet, so multiply.",
+            "why": "Many tiny inch-cubes fit inside 1 foot-cube."
+          },
+          {
+            "say": "Multiply: 4 × 1,728 = 6,912 in^3.",
+            "why": "4 × 1,700 = 6,800 and 4 × 28 = 112; 6,800 + 112 = 6,912."
+          }
+        ],
+        "answer": "6,912 cubic inches"
+      },
+      "try_it": [
+        {
+          "question": "A landscaping truck hauls 216 cubic feet of gravel. How many cubic yards is that? (1 yard = 3 feet)",
+          "kind": "numeric",
+          "answer": "8",
+          "hints": [
+            "Cube 3 to find how many cubic feet make 1 cubic yard: 3 × 3 × 3 = 27.",
+            "Cubic yards are larger than cubic feet, so divide 216 by 27."
+          ],
+          "solution": [
+            "1 yd^3 = 3^3 = 27 ft^3.",
+            "216 ÷ 27 = 8 cubic yards."
+          ],
+          "wrong": [
+            {
+              "answer": "72",
+              "feedback": "Dividing by 3 uses the 1D length factor! For cubic volume, divide by 3^3 = 27."
+            },
+            {
+              "answer": "24",
+              "feedback": "Dividing by 9 uses the 2D area factor (3^2). For 3D volume, divide by 3^3 = 27."
+            }
+          ]
+        },
+        {
+          "question": "A glass paperweight has a volume of 4.5 cubic centimeters. What is its volume in cubic millimeters? (1 centimeter = 10 millimeters)",
+          "kind": "numeric",
+          "answer": "4500",
+          "hints": [
+            "Cube 10: 1 cm^3 = 10 × 10 × 10 = 1,000 mm^3.",
+            "Cubic millimeters are smaller than cubic centimeters, so multiply 4.5 by 1,000."
+          ],
+          "solution": [
+            "1 cm^3 = 10^3 = 1,000 mm^3.",
+            "4.5 × 1,000 = 4,500 cubic millimeters."
+          ],
+          "wrong": [
+            {
+              "answer": "45",
+              "feedback": "Multiplying by 10 converts plain centimeters to millimeters. For cubic centimeters, multiply by 10^3 = 1,000."
+            },
+            {
+              "answer": "450",
+              "feedback": "Multiplying by 100 is for square units (10^2). Volume is cubic, so multiply by 10^3 = 1,000."
+            }
+          ]
+        }
+      ],
+      "mentor": "Let the exponent on the unit remind you what to do with k: no exponent uses k, ^2 uses k^2, and ^3 uses k^3."
+    },
+    {
+      "heading": "Two paths in area and volume problems",
+      "read": [
+        "Real geometry problems often hand you lengths in **one unit**—like feet or inches—and ask for area or volume in **another** square or cubic unit.",
+        "You have **two paths** that always reach the exact same answer: **Path 1** converts every length first, then computes area or volume; **Path 2** computes area or volume first, then converts using `k^2` or `k^3`.",
+        "Converting lengths first often gives friendly numbers you can multiply mentally, while computing both ways is a rock-solid check on your work!"
+      ],
+      "model": {
+        "caption": "Finding the area of a 6 ft by 9 ft garden bed in square yards (1 yd = 3 ft)",
+        "rows": [
+          ["Path", "Step 1", "Step 2", "Result"],
+          ["Path 1: Convert lengths first", "6 ft = 2 yd; 9 ft = 3 yd", "Area = 2 yd × 3 yd", "6 yd^2"],
+          ["Path 2: Convert area at the end", "Area = 6 ft × 9 ft = 54 ft^2", "54 ÷ 3^2 = 54 ÷ 9", "6 yd^2"]
+        ]
+      },
+      "example": {
+        "problem": "A wooden planter box is 3 feet long, 2 feet wide, and 1.5 feet tall. What is its volume in cubic inches? (1 foot = 12 inches)",
+        "steps": [
+          {
+            "say": "Use Path 2 first: find the volume in cubic feet: 3 × 2 × 1.5 = 9 ft^3.",
+            "why": "3 × 2 = 6, and 6 × 1.5 = 9."
+          },
+          {
+            "say": "Convert 9 cubic feet to cubic inches by multiplying by 12^3 = 1,728: 9 × 1,728 = 15,552 in^3.",
+            "why": "Cubic inches are smaller than cubic feet, so multiply by 1,728."
+          },
+          {
+            "say": "Double-check with Path 1: convert sides to inches (36 in × 24 in × 18 in) = 15,552 in^3. ✓",
+            "why": "Both paths agree, confirming the calculation."
+          }
+        ],
+        "answer": "15,552 cubic inches"
+      },
+      "try_it": [
+        {
+          "question": "A triangular pennant flag has a base of 24 inches and a height of 36 inches. What is its area in square feet? (1 foot = 12 inches)",
+          "kind": "numeric",
+          "answer": "3",
+          "hints": [
+            "Path 1 is friendly here: convert 24 inches and 36 inches into feet first.",
+            "Remember the area of a triangle is (base × height) ÷ 2."
+          ],
+          "solution": [
+            "Convert lengths to feet: base = 24 ÷ 12 = 2 ft, height = 36 ÷ 12 = 3 ft.",
+            "Area = (2 × 3) ÷ 2 = 3 square feet.",
+            "(Check with Path 2: (24 × 36) ÷ 2 = 432 in^2, and 432 ÷ 144 = 3 ft^2.)"
+          ],
+          "wrong": [
+            {
+              "answer": "36",
+              "feedback": "Dividing 432 in^2 by 12 forgets that area has two dimensions—divide by 12^2 = 144, or convert both lengths to feet before finding area."
+            },
+            {
+              "answer": "6",
+              "feedback": "2 × 3 = 6 is for a rectangle! A triangle is half as big, so divide by 2."
+            }
+          ]
+        },
+        {
+          "question": "A storage bin measures 1.2 meters long, 0.5 meters wide, and 0.4 meters tall. What is its volume in cubic centimeters? (1 meter = 100 centimeters)",
+          "kind": "numeric",
+          "answer": "240000",
+          "hints": [
+            "Convert each dimension to centimeters (multiply each by 100), or multiply in cubic meters first.",
+            "1.2 m = 120 cm, 0.5 m = 50 cm, and 0.4 m = 40 cm."
+          ],
+          "solution": [
+            "Convert dimensions: 120 cm × 50 cm × 40 cm.",
+            "120 × 50 = 6,000, and 6,000 × 40 = 240,000 cubic centimeters.",
+            "(Check with Path 2: 1.2 × 0.5 × 0.4 = 0.24 m^3; 0.24 × 1,000,000 = 240,000 cm^3.)"
+          ],
+          "wrong": [
+            {
+              "answer": "24",
+              "feedback": "0.24 m^3 × 100 only converts one dimension! Multiply by 100^3 = 1,000,000, or convert all three side lengths to centimeters first."
+            },
+            {
+              "answer": "2400",
+              "feedback": "10,000 (100^2) is for area; volume uses 100^3 = 1,000,000."
+            }
+          ]
+        }
+      ],
+      "mentor": "Converting each length before multiplying often keeps you from working with giant or tiny decimals—and Path 2 gives you a built-in way to check!"
+    }
+  ],
+  "mistake": {
+    "problem": "Maya converted 18 square yards to square feet (1 yard = 3 feet).",
+    "work": [
+      "1 yard = 3 feet",
+      "18 × 3 = 54 square feet"
+    ],
+    "what_went_wrong": "Maya multiplied by the linear factor 3 as if she were converting plain 1D yards to feet, forgetting that square yards cover 2 dimensions.",
+    "fix": "Square the linear factor first: 1 yd^2 = 3^2 = 9 ft^2. Then multiply 18 × 9 = 162 square feet."
+  },
+  "summary": [
+    "To convert square units (area), square the linear conversion factor: 1 yd^2 = 9 ft^2, 1 ft^2 = 144 in^2, and 1 m^2 = 10,000 cm^2.",
+    "To convert cubic units (volume), cube the linear conversion factor: 1 yd^3 = 27 ft^3, 1 ft^3 = 1,728 in^3, and 1 m^3 = 1,000,000 cm^3.",
+    "In area and volume word problems with mixed units, either convert every length first or convert the final answer by k^2 or k^3."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Convert 108 square feet to square yards. (1 yard = 3 feet)",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "1 yd^2 = 3^2 = 9 ft^2.",
+        "Square yards are larger than square feet, so divide 108 by 9."
+      ],
+      "solution": [
+        "1 yd^2 = 9 ft^2.",
+        "108 ÷ 9 = 12 square yards."
+      ],
+      "wrong": [
+        {
+          "answer": "36",
+          "feedback": "Dividing by 3 converts plain feet to yards. For square feet to square yards, divide by 3^2 = 9."
+        },
+        {
+          "answer": "972",
+          "feedback": "Square yards are larger than square feet, so divide by 9 instead of multiplying."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Convert 3 square meters to square centimeters. (1 meter = 100 centimeters)",
+      "kind": "numeric",
+      "answer": "30000",
+      "hints": [
+        "Square 100 to get the square-unit factor: 1 m^2 = 10,000 cm^2.",
+        "Multiply 3 × 10,000."
+      ],
+      "solution": [
+        "1 m^2 = 100 × 100 = 10,000 cm^2.",
+        "3 × 10,000 = 30,000 square centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "300",
+          "feedback": "300 converts plain meters to centimeters. For square meters, multiply by 100^2 = 10,000."
+        },
+        {
+          "answer": "3000000",
+          "feedback": "1,000,000 is 100^3 (for cubic volume), while area uses 100^2 = 10,000."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Convert 2.5 cubic feet to cubic inches. (1 foot = 12 inches)",
+      "kind": "numeric",
+      "answer": "4320",
+      "hints": [
+        "1 ft^3 = 12^3 = 1,728 in^3.",
+        "Multiply 2.5 × 1,728 (compute 2 × 1,728 plus half of 1,728)."
+      ],
+      "solution": [
+        "1 ft^3 = 12 × 12 × 12 = 1,728 in^3.",
+        "2 × 1,728 = 3,456 and 0.5 × 1,728 = 864.",
+        "3,456 + 864 = 4,320 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "360",
+          "feedback": "144 (12^2) is for square area. For cubic volume, multiply by 12^3 = 1,728."
+        },
+        {
+          "answer": "30",
+          "feedback": "12 is for 1D length. For 3D cubic volume, multiply by 12^3 = 1,728."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Convert 5,400 cubic millimeters to cubic centimeters. (1 centimeter = 10 millimeters)",
+      "kind": "numeric",
+      "answer": "5.4",
+      "hints": [
+        "Cube 10 to find the cubic factor: 1 cm^3 = 1,000 mm^3.",
+        "Cubic centimeters are larger than cubic millimeters, so divide 5,400 by 1,000."
+      ],
+      "solution": [
+        "1 cm^3 = 10^3 = 1,000 mm^3.",
+        "5,400 ÷ 1,000 = 5.4 cubic centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "540",
+          "feedback": "Dividing by 10 converts 1D lengths. For cubic volume, divide by 10^3 = 1,000."
+        },
+        {
+          "answer": "54",
+          "feedback": "Dividing by 100 converts square area (10^2). For cubic volume, divide by 10^3 = 1,000."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A rectangular patio measures 15 feet by 12 feet. How many square yards of paving stone are needed to cover the patio? (1 yard = 3 feet)",
+      "kind": "numeric",
+      "answer": "20",
+      "hints": [
+        "Convert 15 feet and 12 feet into yards first, OR find the area in square feet and divide by 9.",
+        "15 ÷ 3 = 5 yards and 12 ÷ 3 = 4 yards."
+      ],
+      "solution": [
+        "Convert dimensions to yards: 15 ft ÷ 3 = 5 yd, and 12 ft ÷ 3 = 4 yd.",
+        "Area = 5 × 4 = 20 square yards.",
+        "(Check: 15 × 12 = 180 ft^2, and 180 ÷ 9 = 20 yd^2.)"
+      ],
+      "wrong": [
+        {
+          "answer": "60",
+          "feedback": "Dividing 180 ft^2 by 3 forgets to square the factor! Divide by 3^2 = 9, or convert both sides to yards first."
+        },
+        {
+          "answer": "180",
+          "feedback": "180 is the area in square feet—convert to square yards by dividing by 9."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A landscaper fills a raised garden bed that is 9 feet long, 6 feet wide, and 2 feet deep. How many cubic yards of topsoil are needed? (1 yard = 3 feet)",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "First find the volume in cubic feet: 9 × 6 × 2.",
+        "Convert cubic feet to cubic yards by dividing by 3^3 = 27."
+      ],
+      "solution": [
+        "Volume in cubic feet: 9 × 6 × 2 = 108 ft^3.",
+        "1 yd^3 = 3^3 = 27 ft^3.",
+        "108 ÷ 27 = 4 cubic yards."
+      ],
+      "wrong": [
+        {
+          "answer": "108",
+          "feedback": "108 is the volume in cubic feet—now divide by 27 to convert to cubic yards."
+        },
+        {
+          "answer": "12",
+          "feedback": "Dividing 108 by 9 uses the square-unit factor (3^2). Volume is 3D, so divide by 3^3 = 27."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "An art student covers a 2-square-foot display board using square glass tiles that each cover 4 square inches. How many tiles does she need? (1 foot = 12 inches)",
+      "kind": "numeric",
+      "answer": "72",
+      "hints": [
+        "First convert 2 square feet into square inches using 1 ft^2 = 144 in^2.",
+        "Divide the total square inches by 4 square inches per tile."
+      ],
+      "solution": [
+        "Board area in square inches: 2 × 144 = 288 in^2.",
+        "Number of 4-square-inch tiles: 288 ÷ 4 = 72 tiles."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "Check your unit conversion: 2 ft^2 is 2 × 144 = 288 in^2, not 2 × 12 = 24 in^2."
+        },
+        {
+          "answer": "288",
+          "feedback": "288 is the board's area in square inches—now divide by 4 square inches per tile."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why are there 1,728 cubic inches in 1 cubic foot instead of 12 or 144?",
+      "kind": "multiple_choice",
+      "choices": [
+        "A 1-foot cube is 12 inches long, 12 inches wide, and 12 inches tall, so 12 × 12 × 12 = 1,728 inch-cubes fill it.",
+        "1,728 is 12 × 12 × 10 because height is always multiplied by 10.",
+        "A cubic foot has 144 faces, and each face holds 12 inches.",
+        "Cubic inches are larger than cubic feet, so you multiply 12 × 144 to shrink the number."
+      ],
+      "answer": "A 1-foot cube is 12 inches long, 12 inches wide, and 12 inches tall, so 12 × 12 × 12 = 1,728 inch-cubes fill it.",
+      "hints": [
+        "Think about the 3 dimensions of a cube: length, width, and height.",
+        "How many inches are along each of those 3 edges?"
+      ],
+      "solution": [
+        "1 foot = 12 inches in each of the 3 dimensions.",
+        "Multiplying 12 × 12 × 12 gives 1,728 cubic inches in 1 cubic foot."
+      ],
+      "wrong": [
+        {
+          "answer": "1,728 is 12 × 12 × 10 because height is always multiplied by 10.",
+          "feedback": "12 × 12 × 10 = 1,440, not 1,728—every edge of a 1-foot cube is 12 inches."
+        },
+        {
+          "answer": "A cubic foot has 144 faces, and each face holds 12 inches.",
+          "feedback": "A cube has 6 faces, not 144; 1,728 comes from 12 × 12 × 12 along length, width, and height."
+        },
+        {
+          "answer": "Cubic inches are larger than cubic feet, so you multiply 12 × 144 to shrink the number.",
+          "feedback": "A cubic inch is much smaller than a cubic foot—1,728 of them fit inside one cubic foot."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Sam wants to convert 6,000 square centimeters to square meters (1 meter = 100 centimeters). Which calculation is right?",
+      "kind": "multiple_choice",
+      "choices": [
+        "6,000 ÷ 10,000",
+        "6,000 ÷ 100",
+        "6,000 × 10,000",
+        "6,000 ÷ 1,000,000"
+      ],
+      "answer": "6,000 ÷ 10,000",
+      "hints": [
+        "First find how many square centimeters equal 1 square meter: 100^2.",
+        "Square meters are larger than square centimeters, so should Sam multiply or divide?"
+      ],
+      "solution": [
+        "1 m^2 = 100 × 100 = 10,000 cm^2.",
+        "Going from smaller units (cm^2) to larger units (m^2) divides by 10,000: 6,000 ÷ 10,000 = 0.6 m^2."
+      ],
+      "wrong": [
+        {
+          "answer": "6,000 ÷ 100",
+          "feedback": "Dividing by 100 converts 1D centimeters to meters, not 2D square centimeters."
+        },
+        {
+          "answer": "6,000 × 10,000",
+          "feedback": "Square meters are larger than square centimeters, so divide instead of multiplying."
+        },
+        {
+          "answer": "6,000 ÷ 1,000,000",
+          "feedback": "1,000,000 is 100^3 (for cubic volume), whereas square area uses 100^2 = 10,000."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A marathon runner drinks 2.5 liters of water during a race. How many milliliters is that? (1 liter = 1,000 milliliters)",
+      "kind": "numeric",
+      "answer": "2500",
+      "hints": [
+        "Milliliters are smaller than liters, so multiply 2.5 by 1,000.",
+        "Shift the decimal point 3 places to the right."
+      ],
+      "solution": [
+        "2.5 × 1,000 = 2,500 milliliters."
+      ],
+      "wrong": [
+        {
+          "answer": "250",
+          "feedback": "1 liter has 1,000 milliliters, not 100, so multiply by 1,000."
+        },
+        {
+          "answer": "0.0025",
+          "feedback": "Milliliters are smaller than liters, so there are many more milliliters—multiply by 1,000 instead of dividing."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A trapezoid has parallel bases of 7 inches and 11 inches, and a height of 6 inches. What is its area, in square inches?",
+      "kind": "numeric",
+      "answer": "54",
+      "hints": [
+        "Add the two bases first: 7 + 11.",
+        "Use the trapezoid area formula: ((base 1 + base 2) × height) ÷ 2."
+      ],
+      "solution": [
+        "Sum of bases: 7 + 11 = 18 inches.",
+        "Multiply by height and divide by 2: (18 × 6) ÷ 2 = 108 ÷ 2 = 54 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "108",
+          "feedback": "Remember the ÷ 2 in the trapezoid area formula: ((b1 + b2) × h) ÷ 2."
+        },
+        {
+          "answer": "462",
+          "feedback": "Add the two bases (7 + 11) before multiplying by the height, rather than multiplying 7 × 11."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A rectangular aquarium measures 36 inches long, 18 inches wide, and 24 inches tall. It is filled with water to 2/3 of its height. How many cubic feet of water are in the aquarium? (1 foot = 12 inches)",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Convert the aquarium's length, width, and water depth into feet first (or find the water volume in cubic inches and divide by 1,728).",
+        "2/3 of 24 inches is 16 inches, or in feet: 2/3 of 2 feet is 4/3 feet."
+      ],
+      "solution": [
+        "Convert dimensions to feet: length = 36 ÷ 12 = 3 ft, width = 18 ÷ 12 = 1.5 ft, full height = 24 ÷ 12 = 2 ft.",
+        "Full tank volume: 3 × 1.5 × 2 = 9 ft^3.",
+        "Water is 2/3 of the height, so water volume = (2/3) × 9 = 6 cubic feet.",
+        "(Check in cubic inches: 36 × 18 × 16 = 10,368 in^3, and 10,368 ÷ 1,728 = 6 ft^3.)"
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "9 cubic feet is the full aquarium! The water only reaches 2/3 of the height."
+        },
+        {
+          "answer": "72",
+          "feedback": "Check your conversion from cubic inches to cubic feet: divide by 12^3 = 1,728 rather than 12^2 = 144."
+        }
+      ]
+    }
+  ]
+}

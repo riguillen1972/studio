@@ -1,0 +1,653 @@
+{
+  "version": 2,
+  "skill_id": "7.chain-conversions",
+  "title": "Multi-step unit conversions",
+  "hook": "On the highway, a car cruises at 60 miles per hour—how many feet does it cover in 1 second? Meanwhile, at a farmers' market, peaches sell for $3.20 per pound—how many cents is that per ounce? When no single conversion fact links your start to your finish, how can you chain several smaller conversion factors into one clean line?",
+  "goal": "I can chain three or more conversion factors to convert measurements and rates across multiple steps.",
+  "vocabulary": [
+    {
+      "term": "chain conversion",
+      "meaning": "multiplying a starting measurement or rate by several conversion factors in a row until all unwanted units cancel",
+      "example": "(60 mi / 1 hr) × (5,280 ft / 1 mi) × (1 hr / 60 min) × (1 min / 60 s) chains 3 factors."
+    },
+    {
+      "term": "bridge unit",
+      "meaning": "an intermediate unit that connects two units you don't have a single direct factor for",
+      "example": "Using minutes as a bridge links hours to seconds (hours → minutes → seconds)."
+    },
+    {
+      "term": "dimensional analysis",
+      "meaning": "tracking unit labels as fractions so every step automatically tells you whether to multiply or divide",
+      "example": "Writing ($3.20 / 1 lb) × (100 cents / $1) × (1 lb / 16 oz) cancels dollars and pounds, leaving cents per ounce."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A conveyor belt moves crates at 15 feet per minute. How many feet per hour is that? (1 hour = 60 minutes)",
+      "kind": "numeric",
+      "answer": "900",
+      "hints": [
+        "Write 15 ft / 1 min and multiply by 60 min / 1 hr so minutes cancel.",
+        "Compute 15 × 60."
+      ],
+      "solution": [
+        "(15 ft / 1 min) × (60 min / 1 hr) = 15 × 60 = 900 feet per hour."
+      ],
+      "wrong": [
+        {
+          "answer": "0.25",
+          "feedback": "In 1 full hour (60 minutes), the belt moves 60 times as far as in 1 minute—multiply by 60 instead of dividing."
+        },
+        {
+          "answer": "360",
+          "feedback": "There are 60 minutes in 1 hour, not 24 (24 is hours in a day)."
+        }
+      ]
+    },
+    {
+      "question": "A rain gauge fills at 180 milliliters per minute. How many liters per hour is that? (1 liter = 1,000 milliliters, 1 hour = 60 minutes)",
+      "kind": "numeric",
+      "answer": "10.8",
+      "hints": [
+        "Set up (180 mL / 1 min) × (1 L / 1,000 mL) × (60 min / 1 hr).",
+        "Multiply 180 × 60, then divide by 1,000."
+      ],
+      "solution": [
+        "(180 mL / 1 min) × (1 L / 1,000 mL) × (60 min / 1 hr)",
+        "= 10,800 ÷ 1,000 = 10.8 liters per hour."
+      ],
+      "wrong": [
+        {
+          "answer": "10800",
+          "feedback": "10,800 is milliliters per hour—now divide by 1,000 to convert milliliters to liters."
+        },
+        {
+          "answer": "0.18",
+          "feedback": "That converts milliliters to liters per minute! Don't forget to multiply by 60 minutes per hour."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Chaining through bridge units",
+      "read": [
+        "Suppose you want to turn `1.5` miles into inches, or `5` gallons into cups, and you don't know a single number that connects them directly.",
+        "Instead of hunting for a special chart, chain the facts you already know through a **bridge unit**—like `miles → feet → inches` or `gallons → quarts → cups`.",
+        "Write your starting measurement as a fraction over `1`, then line up each **conversion factor** so every unwanted unit appears once on top and once on the bottom. Cross out matching pairs as you go until only your target unit remains."
+      ],
+      "model": {
+        "caption": "Chaining through bridge units in one line",
+        "rows": [
+          ["Goal", "Bridge path", "Chain of conversion factors", "Result"],
+          ["2 miles → inches", "miles → feet → inches", "(2 mi / 1) × (5,280 ft / 1 mi) × (12 in / 1 ft)", "126,720 in"],
+          ["5 gallons → cups", "gallons → quarts → cups", "(5 gal / 1) × (4 qt / 1 gal) × (4 c / 1 qt)", "80 c"]
+        ]
+      },
+      "example": {
+        "problem": "Convert 1.5 miles to inches. (1 mile = 5,280 feet, 1 foot = 12 inches)",
+        "steps": [
+          {
+            "say": "Pick feet as the bridge unit between miles and inches: miles → feet → inches.",
+            "why": "We know both 1 mi = 5,280 ft and 1 ft = 12 in."
+          },
+          {
+            "say": "Set up the chain so miles and feet cancel: (1.5 mi / 1) × (5,280 ft / 1 mi) × (12 in / 1 ft).",
+            "why": "mi cancels mi, and ft cancels ft, leaving only inches on top."
+          },
+          {
+            "say": "Multiply across: 1.5 × 5,280 = 7,920 feet, then 7,920 × 12 = 95,040 inches.",
+            "why": "7,920 × 10 = 79,200 and 7,920 × 2 = 15,840; 79,200 + 15,840 = 95,040."
+          }
+        ],
+        "answer": "95,040 inches"
+      },
+      "try_it": [
+        {
+          "question": "Convert 2 days into minutes. (1 day = 24 hours, 1 hour = 60 minutes)",
+          "kind": "numeric",
+          "answer": "2880",
+          "hints": [
+            "Use hours as the bridge unit: days → hours → minutes.",
+            "Multiply 2 × 24 × 60."
+          ],
+          "solution": [
+            "(2 days / 1) × (24 hr / 1 day) × (60 min / 1 hr) = 48 × 60 = 2,880 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "120",
+              "feedback": "2 × 60 treats 1 day as 60 minutes instead of 24 hours! Convert days to hours first (× 24), then hours to minutes (× 60)."
+            },
+            {
+              "answer": "1440",
+              "feedback": "1,440 minutes is 1 day—remember to multiply by 2 days."
+            }
+          ]
+        },
+        {
+          "question": "A shipping container holds 3 tons of rice. How many ounces is that? (1 ton = 2,000 pounds, 1 pound = 16 ounces)",
+          "kind": "numeric",
+          "answer": "96000",
+          "hints": [
+            "Use pounds as your bridge unit: tons → pounds → ounces.",
+            "Multiply 3 × 2,000 × 16."
+          ],
+          "solution": [
+            "(3 tons / 1) × (2,000 lb / 1 ton) × (16 oz / 1 lb) = 6,000 × 16 = 96,000 ounces."
+          ],
+          "wrong": [
+            {
+              "answer": "6000",
+              "feedback": "6,000 is the weight in pounds—add the second step in the chain to convert pounds to ounces (× 16)."
+            },
+            {
+              "answer": "32000",
+              "feedback": "32,000 ounces is 1 ton. Multiply by 3 tons."
+            }
+          ]
+        }
+      ],
+      "mentor": "Bridge units let you convert almost anything using everyday facts—write every unit down and watch them cancel on the diagonal."
+    },
+    {
+      "heading": "Chaining rate conversions: mph to feet per second",
+      "read": [
+        "When a rate changes **both** its top and bottom units across several steps—like `miles per hour` into `feet per second`—a chain handles every piece in one line.",
+        "Notice the directions carefully: `miles` sits on top, so `5,280 ft / 1 mi` puts `5,280` in the **numerator**. Meanwhile, `hours` sits on the **bottom**, so `1 hr / 60 min` and `1 min / 60 s` put both `60`s in the **denominator**!",
+        "Before multiplying giant numbers, you can **simplify common factors** between top and bottom (for instance, `60 ÷ 60 = 1`), or multiply all tops, multiply all bottoms (`60 × 60 = 3,600`), and divide at the end."
+      ],
+      "model": {
+        "caption": "Converting 60 miles per hour to feet per second with a 3-factor chain",
+        "rows": [
+          ["Step", "Factor added", "Remaining units"],
+          ["Start", "60 mi / 1 hr", "mi / hr"],
+          ["1. Switch top (mi → ft)", "× (5,280 ft / 1 mi)", "ft / hr"],
+          ["2. Bridge bottom (hr → min)", "× (1 hr / 60 min)", "ft / min"],
+          ["3. Finish bottom (min → s)", "× (1 min / 60 s)", "ft / s"],
+          ["Compute", "(60 × 5,280) ÷ (60 × 60) = 5,280 ÷ 60", "88 feet per second"]
+        ]
+      },
+      "example": {
+        "problem": "A fastball pitch travels at 90 miles per hour. How many feet per second is that? (1 mile = 5,280 feet, 1 hour = 60 minutes, 1 minute = 60 seconds)",
+        "steps": [
+          {
+            "say": "Write the starting rate: 90 mi / 1 hr.",
+            "why": "Miles starts in the numerator and hours starts in the denominator."
+          },
+          {
+            "say": "Add the distance factor and the two time factors: (90 mi / 1 hr) × (5,280 ft / 1 mi) × (1 hr / 60 min) × (1 min / 60 s).",
+            "why": "mi cancels mi, hr cancels hr, and min cancels min, leaving ft / s."
+          },
+          {
+            "say": "Multiply tops and bottoms: (90 × 5,280) ÷ (60 × 60) = 475,200 ÷ 3,600.",
+            "why": "Multiplying the two 60s in the denominator gives 3,600 seconds per hour."
+          },
+          {
+            "say": "Divide: 475,200 ÷ 3,600 = 132 ft/s.",
+            "why": "Notice 90/3,600 simplifies to 1/40, and 5,280 ÷ 40 = 132. ✓"
+          }
+        ],
+        "answer": "132 feet per second"
+      },
+      "try_it": [
+        {
+          "question": "A neighborhood scooter travels at 15 miles per hour. How many feet per second is that? (1 mile = 5,280 feet, 1 hour = 60 minutes, 1 minute = 60 seconds)",
+          "kind": "numeric",
+          "answer": "22",
+          "hints": [
+            "Set up (15 mi / 1 hr) × (5,280 ft / 1 mi) × (1 hr / 60 min) × (1 min / 60 s).",
+            "Compute (15 × 5,280) ÷ 3,600."
+          ],
+          "solution": [
+            "(15 × 5,280) ÷ (60 × 60) = 79,200 ÷ 3,600 = 22 feet per second."
+          ],
+          "wrong": [
+            {
+              "answer": "1320",
+              "feedback": "Dividing by 60 gives feet per minute! Divide by 60 one more time (total 3,600) to reach feet per second."
+            },
+            {
+              "answer": "79200",
+              "feedback": "79,200 is feet per hour—now divide by 3,600 seconds per hour."
+            }
+          ]
+        },
+        {
+          "question": "A high-speed train travels at 108 kilometers per hour. How many meters per second is that? (1 kilometer = 1,000 meters, 1 hour = 60 minutes, 1 minute = 60 seconds)",
+          "kind": "numeric",
+          "answer": "30",
+          "hints": [
+            "Cancel km with (1,000 m / 1 km), and chain hr → min → s in the denominator.",
+            "Compute (108 × 1,000) ÷ 3,600."
+          ],
+          "solution": [
+            "(108 km / 1 hr) × (1,000 m / 1 km) × (1 hr / 60 min) × (1 min / 60 s)",
+            "= 108,000 ÷ 3,600 = 30 meters per second."
+          ],
+          "wrong": [
+            {
+              "answer": "1800",
+              "feedback": "Dividing by 60 gives meters per minute—divide by 60 again (for 3,600 total) to get meters per second."
+            },
+            {
+              "answer": "388.8",
+              "feedback": "Check which side of the fraction 3,600 goes on: hours is in the denominator, so (1 hr / 3,600 s) puts 3,600 in the denominator."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice a neat pattern: 15 mph = 22 ft/s, 60 mph = 88 ft/s, and 90 mph = 132 ft/s! Every 15 mph adds 22 feet per second."
+    },
+    {
+      "heading": "Money, weight, and capacity rate chains",
+      "read": [
+        "Dimensional analysis isn't only for speed—it works any time two kinds of units change, such as **dollars per pound** to **cents per ounce**, or **gallons per hour** to **cups per minute**.",
+        "Put every fact you need into one chain: `$1 = 100 cents`, `1 pound = 16 ounces`, `1 gallon = 16 cups`, `1 hour = 60 minutes`.",
+        "Always pause after writing your chain to verify two things: **units cancel cleanly** down to the target rate, and the **size of your answer makes sense** (1 ounce costs less than 1 pound, even in cents? Wait—100 cents makes dollars look bigger while dividing by 16 shrinks it—let the canceled units decide!)."
+      ],
+      "model": {
+        "caption": "Converting $4.80 per pound to cents per ounce",
+        "rows": [
+          ["Step", "Factor", "Units left"],
+          ["Start price", "$4.80 / 1 lb", "$ / lb"],
+          ["Dollars → cents", "× (100 cents / $1)", "cents / lb"],
+          ["Pounds → ounces", "× (1 lb / 16 oz)", "cents / oz"],
+          ["Compute", "($4.80 × 100) ÷ 16 = 480 ÷ 16", "30 cents per ounce"]
+        ]
+      },
+      "example": {
+        "problem": "Roasted almonds cost $6.40 per pound. How many cents per ounce is that? ($1 = 100 cents, 1 pound = 16 ounces)",
+        "steps": [
+          {
+            "say": "Write the starting price rate: $6.40 / 1 lb.",
+            "why": "Dollars is on top and pounds is on the bottom."
+          },
+          {
+            "say": "Convert dollars to cents on top: × (100 cents / $1).",
+            "why": "Dollars cancel, leaving cents in the numerator."
+          },
+          {
+            "say": "Convert pounds to ounces on the bottom: × (1 lb / 16 oz).",
+            "why": "Pounds on top cancels pounds on the bottom, leaving ounces in the denominator."
+          },
+          {
+            "say": "Multiply and divide: (6.40 × 100) ÷ 16 = 640 ÷ 16 = 40 cents per ounce.",
+            "why": "Check: 16 oz × 40 cents = 640 cents = $6.40. ✓"
+          }
+        ],
+        "answer": "40 cents per ounce"
+      },
+      "try_it": [
+        {
+          "question": "Fresh blueberries cost $4.00 per pound. How many cents per ounce is that? ($1 = 100 cents, 1 pound = 16 ounces)",
+          "kind": "numeric",
+          "answer": "25",
+          "hints": [
+            "Convert $4.00 into cents first (4.00 × 100 = 400 cents).",
+            "Divide by 16 ounces in 1 pound."
+          ],
+          "solution": [
+            "($4.00 / 1 lb) × (100 cents / $1) × (1 lb / 16 oz)",
+            "= 400 ÷ 16 = 25 cents per ounce."
+          ],
+          "wrong": [
+            {
+              "answer": "0.25",
+              "feedback": "0.25 is the cost in DOLLARS per ounce! Multiply by 100 to give the answer in cents."
+            },
+            {
+              "answer": "6400",
+              "feedback": "1 ounce costs much less than 1 pound, so divide by 16 ounces per pound instead of multiplying."
+            }
+          ]
+        },
+        {
+          "question": "A sports drink cooler drains at 15 gallons per hour. How many cups per minute is that? (1 gallon = 16 cups, 1 hour = 60 minutes)",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "Cancel gallons with (16 c / 1 gal) and hours with (1 hr / 60 min).",
+            "Compute (15 × 16) ÷ 60."
+          ],
+          "solution": [
+            "(15 gal / 1 hr) × (16 c / 1 gal) × (1 hr / 60 min)",
+            "= 240 ÷ 60 = 4 cups per minute."
+          ],
+          "wrong": [
+            {
+              "answer": "240",
+              "feedback": "240 is cups per hour—remember to divide by 60 minutes per hour."
+            },
+            {
+              "answer": "14400",
+              "feedback": "In 1 minute you get far fewer cups than in 1 hour—put (1 hr / 60 min) so you divide by 60."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how writing the whole chain out lets you simplify before multiplying—15/60 reduces to 1/4, turning 16 × 1/4 right into 4!"
+    }
+  ],
+  "mistake": {
+    "problem": "Liam converted 45 miles per hour to feet per second (1 mile = 5,280 feet, 1 hour = 3,600 seconds).",
+    "work": [
+      "(45 mi / 1 hr) × (5,280 ft / 1 mi) × (3,600 s / 1 hr)",
+      "= 45 × 5,280 × 3,600",
+      "= 855,360,000 ft/s"
+    ],
+    "what_went_wrong": "Liam wrote 3,600 s / 1 hr, which put hr on the bottom TWICE instead of canceling it! That gave units of (ft × s) / hr^2 instead of ft/s.",
+    "fix": "Flip the time factor to 1 hr / 3,600 s so hr on top cancels hr on the bottom: (45 × 5,280) ÷ 3,600 = 237,600 ÷ 3,600 = 66 feet per second."
+  },
+  "summary": [
+    "When no single fact connects your start and end units, chain conversion factors through bridge units like feet, hours, or pounds.",
+    "Arrange every conversion factor so each unwanted unit appears once in a numerator and once in a denominator and cancels out.",
+    "Multiply all numerators together, multiply all denominators together, and divide at the end—or cancel common numbers early to make arithmetic lighter."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Convert 3 yards to inches using a chain. (1 yard = 3 feet, 1 foot = 12 inches)",
+      "kind": "numeric",
+      "answer": "108",
+      "hints": [
+        "Use feet as the bridge unit: yards → feet → inches.",
+        "Multiply 3 × 3 × 12."
+      ],
+      "solution": [
+        "(3 yd / 1) × (3 ft / 1 yd) × (12 in / 1 ft) = 9 × 12 = 108 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "9 is the length in feet—finish the chain by multiplying by 12 inches per foot."
+        },
+        {
+          "answer": "36",
+          "feedback": "36 inches is 1 yard! Multiply by 3 yards."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Convert 45 miles per hour to feet per second. (1 mile = 5,280 feet, 1 hour = 3,600 seconds)",
+      "kind": "numeric",
+      "answer": "66",
+      "hints": [
+        "Set up (45 mi / 1 hr) × (5,280 ft / 1 mi) × (1 hr / 3,600 s).",
+        "Multiply 45 × 5,280, then divide by 3,600."
+      ],
+      "solution": [
+        "(45 × 5,280) ÷ 3,600 = 237,600 ÷ 3,600 = 66 feet per second."
+      ],
+      "wrong": [
+        {
+          "answer": "3960",
+          "feedback": "Dividing by 60 gives feet per minute! Divide by 3,600 seconds per hour."
+        },
+        {
+          "answer": "237600",
+          "feedback": "237,600 is feet per hour—divide by 3,600 seconds in 1 hour."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Convert 72 kilometers per hour to meters per second. (1 kilometer = 1,000 meters, 1 hour = 3,600 seconds)",
+      "kind": "numeric",
+      "answer": "20",
+      "hints": [
+        "Put km on the bottom (1,000 m / 1 km) and hr on top (1 hr / 3,600 s).",
+        "Compute (72 × 1,000) ÷ 3,600."
+      ],
+      "solution": [
+        "(72 km / 1 hr) × (1,000 m / 1 km) × (1 hr / 3,600 s)",
+        "= 72,000 ÷ 3,600 = 20 meters per second."
+      ],
+      "wrong": [
+        {
+          "answer": "1200",
+          "feedback": "Dividing by 60 stops at meters per minute—divide by 3,600 seconds per hour."
+        },
+        {
+          "answer": "259.2",
+          "feedback": "Check the time conversion factor: hours is on the bottom, so (1 hr / 3,600 s) divides by 3,600 instead of multiplying."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Convert $5.60 per pound to cents per ounce. ($1 = 100 cents, 1 pound = 16 ounces)",
+      "kind": "numeric",
+      "answer": "35",
+      "hints": [
+        "Turn $5.60 into cents first by multiplying by 100.",
+        "Divide total cents per pound by 16 ounces."
+      ],
+      "solution": [
+        "($5.60 / 1 lb) × (100 cents / $1) × (1 lb / 16 oz)",
+        "= 560 ÷ 16 = 35 cents per ounce."
+      ],
+      "wrong": [
+        {
+          "answer": "0.35",
+          "feedback": "0.35 is in dollars per ounce—multiply by 100 to convert dollars to cents."
+        },
+        {
+          "answer": "8960",
+          "feedback": "1 ounce costs less than 1 pound, so divide by 16 instead of multiplying."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A garden sprinkler uses 9 gallons of water per hour. How many fluid ounces of water does it use per minute? (1 gallon = 4 quarts, 1 quart = 32 fluid ounces, 1 hour = 60 minutes)",
+      "kind": "numeric",
+      "answer": "19.2",
+      "hints": [
+        "Chain gallons → quarts → fluid ounces on top, and hours → minutes on the bottom.",
+        "Compute (9 × 4 × 32) ÷ 60."
+      ],
+      "solution": [
+        "(9 gal / 1 hr) × (4 qt / 1 gal) × (32 fl oz / 1 qt) × (1 hr / 60 min)",
+        "= 1,152 ÷ 60 = 19.2 fluid ounces per minute."
+      ],
+      "wrong": [
+        {
+          "answer": "1152",
+          "feedback": "1,152 is fluid ounces per hour—divide by 60 minutes per hour."
+        },
+        {
+          "answer": "4.8",
+          "feedback": "Did you forget the factor of 4 quarts per gallon? Remember 1 gallon = 4 × 32 = 128 fluid ounces."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A marathon runner drinks 24 fluid ounces of sports drink every hour for 3 hours. How many pints of sports drink does she drink in all? (1 pint = 2 cups, 1 cup = 8 fluid ounces)",
+      "kind": "numeric",
+      "answer": "4.5",
+      "hints": [
+        "First find total fluid ounces drunk in 3 hours: 24 × 3.",
+        "Now chain fluid ounces → cups → pints: divide by 8, then divide by 2."
+      ],
+      "solution": [
+        "Total fluid ounces in 3 hours: 24 × 3 = 72 fl oz.",
+        "Chain conversion: (72 fl oz / 1) × (1 c / 8 fl oz) × (1 pt / 2 c) = 72 ÷ 16 = 4.5 pints."
+      ],
+      "wrong": [
+        {
+          "answer": "1.5",
+          "feedback": "1.5 pints is for 1 hour—remember the runner drinks for 3 hours."
+        },
+        {
+          "answer": "9",
+          "feedback": "9 is the total in CUPS (72 ÷ 8 = 9). Convert cups to pints by dividing by 2."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Artisan cheddar cheese costs $9.60 per pound. A shopper buys 12 ounces of cheddar. What is the cost, in dollars?",
+      "kind": "numeric",
+      "answer": "7.2",
+      "hints": [
+        "First convert $9.60 per pound to dollars per ounce by dividing by 16 ounces per pound.",
+        "Multiply the price per ounce by 12 ounces."
+      ],
+      "solution": [
+        "Price per ounce: $9.60 ÷ 16 = $0.60 per ounce.",
+        "Cost for 12 ounces: $0.60 × 12 = $7.20 (7.2 dollars)."
+      ],
+      "wrong": [
+        {
+          "answer": "0.6",
+          "feedback": "0.6 ($0.60) is the price for 1 ounce—multiply by 12 ounces."
+        },
+        {
+          "answer": "720",
+          "feedback": "720 is the cost in CENTS! Divide by 100 to give the cost in dollars."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "To convert 30 miles per hour to feet per second, which chain leaves ONLY feet per second?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(30 mi / 1 hr) × (5,280 ft / 1 mi) × (1 hr / 60 min) × (1 min / 60 s)",
+        "(30 mi / 1 hr) × (5,280 ft / 1 mi) × (60 min / 1 hr) × (60 s / 1 min)",
+        "(30 mi / 1 hr) × (1 mi / 5,280 ft) × (1 hr / 60 min) × (1 min / 60 s)",
+        "(30 mi / 1 hr) × (5,280 ft / 1 mi) × (1 hr / 60 min) × (60 s / 1 min)"
+      ],
+      "answer": "(30 mi / 1 hr) × (5,280 ft / 1 mi) × (1 hr / 60 min) × (1 min / 60 s)",
+      "hints": [
+        "Check each pair of units: mi on top needs mi on bottom, hr on bottom needs hr on top, and min on bottom needs min on top.",
+        "Only ft on top and s on the bottom should stay uncanceled."
+      ],
+      "solution": [
+        "mi cancels mi, hr cancels hr, and min cancels min, leaving ft on top and s on the bottom."
+      ],
+      "wrong": [
+        {
+          "answer": "(30 mi / 1 hr) × (5,280 ft / 1 mi) × (60 min / 1 hr) × (60 s / 1 min)",
+          "feedback": "Here hr is on the bottom twice and doesn't cancel."
+        },
+        {
+          "answer": "(30 mi / 1 hr) × (1 mi / 5,280 ft) × (1 hr / 60 min) × (1 min / 60 s)",
+          "feedback": "The distance factor is upside down, so mi stays on top twice instead of canceling."
+        },
+        {
+          "answer": "(30 mi / 1 hr) × (5,280 ft / 1 mi) × (1 hr / 60 min) × (60 s / 1 min)",
+          "feedback": "Here min is on the bottom twice and s ends up on top, giving ft × s / min^2."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which explanation shows why converting 1 gallon per hour to cups per minute divides 16 by 60?",
+      "kind": "multiple_choice",
+      "choices": [
+        "1 gallon equals 16 cups in the numerator, and 1 hour equals 60 minutes in the denominator, giving 16 cups / 60 minutes.",
+        "1 gallon equals 60 cups and 1 hour equals 16 minutes.",
+        "Gallons and minutes are both smaller than cups and hours, so both numbers divide.",
+        "Because 16 is smaller than 60, every conversion divides the smaller number by the larger number."
+      ],
+      "answer": "1 gallon equals 16 cups in the numerator, and 1 hour equals 60 minutes in the denominator, giving 16 cups / 60 minutes.",
+      "hints": [
+        "Look at the two unit replacements: 1 gal → 16 c (top) and 1 hr → 60 min (bottom).",
+        "Put those directly into (1 gal / 1 hr) × (16 c / 1 gal) × (1 hr / 60 min)."
+      ],
+      "solution": [
+        "(1 gal / 1 hr) × (16 c / 1 gal) × (1 hr / 60 min) = 16 cups / 60 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "1 gallon equals 60 cups and 1 hour equals 16 minutes.",
+          "feedback": "Those two numbers are swapped: 1 gallon = 16 cups and 1 hour = 60 minutes."
+        },
+        {
+          "answer": "Gallons and minutes are both smaller than cups and hours, so both numbers divide.",
+          "feedback": "A gallon is larger than a cup, and an hour is larger than a minute."
+        },
+        {
+          "answer": "Because 16 is smaller than 60, every conversion divides the smaller number by the larger number.",
+          "feedback": "Unit cancellation—not which number is smaller—determines what goes in the numerator and denominator."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A decorative fountain pumps 8 liters of water per minute. How many liters per hour does it pump? (1 hour = 60 minutes)",
+      "kind": "numeric",
+      "answer": "480",
+      "hints": [
+        "Minutes sit on the bottom, so multiply by 60 min / 1 hr.",
+        "Compute 8 × 60."
+      ],
+      "solution": [
+        "(8 L / 1 min) × (60 min / 1 hr) = 8 × 60 = 480 liters per hour."
+      ],
+      "wrong": [
+        {
+          "answer": "192",
+          "feedback": "Use 60 minutes per hour rather than 24 hours per day."
+        },
+        {
+          "answer": "120",
+          "feedback": "Check 8 × 60 carefully: multiply 8 × 6, then multiply by 10."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A model rocket climbs at 50 meters per second. How many kilometers per hour is that? (1 kilometer = 1,000 meters, 1 hour = 3,600 seconds)",
+      "kind": "numeric",
+      "answer": "180",
+      "hints": [
+        "Cancel meters with (1 km / 1,000 m) and seconds with (3,600 s / 1 hr).",
+        "Compute (50 × 3,600) ÷ 1,000."
+      ],
+      "solution": [
+        "(50 m / 1 s) × (1 km / 1,000 m) × (3,600 s / 1 hr)",
+        "= 180,000 ÷ 1,000 = 180 kilometers per hour."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "1 hour has 3,600 seconds, not 60 seconds—multiply by 3,600 before dividing by 1,000."
+        },
+        {
+          "answer": "180000",
+          "feedback": "180,000 is meters per hour—divide by 1,000 meters per kilometer."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Trail Mix A sells for $7.20 per pound, and Trail Mix B sells for 42 cents per ounce. How many cents per ounce cheaper is the better deal? ($1 = 100 cents, 1 pound = 16 ounces)",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Convert Trail Mix A's price from dollars per pound into cents per ounce using a chain.",
+        "Once both prices are in cents per ounce, subtract the smaller price from the larger price."
+      ],
+      "solution": [
+        "Convert Trail Mix A: ($7.20 / 1 lb) × (100 cents / $1) × (1 lb / 16 oz) = 720 ÷ 16 = 45 cents per ounce.",
+        "Compare with Trail Mix B (42 cents per ounce): 45 − 42 = 3 cents per ounce cheaper."
+      ],
+      "wrong": [
+        {
+          "answer": "45",
+          "feedback": "45 cents per ounce is Trail Mix A's price—now subtract Trail Mix B's 42 cents per ounce."
+        },
+        {
+          "answer": "48",
+          "feedback": "Convert $7.20 per pound to cents per ounce (divide 720 by 16) before comparing with 42 cents per ounce."
+        }
+      ]
+    }
+  ]
+}
