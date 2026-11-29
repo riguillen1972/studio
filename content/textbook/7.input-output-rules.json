@@ -1,0 +1,655 @@
+{
+  "version": 2,
+  "skill_id": "7.input-output-rules",
+  "title": "Input–Output Rules",
+  "hook": "A screen-printing shop charges $15 for a custom shirt design plus $18 for every shirt you order. Whether you buy 3 shirts, 8 shirts, or 25 shirts, the same two-step rule links your order size to the price. How can you uncover a hidden two-operation rule from a table of numbers and use it to predict any missing value?",
+  "goal": "I can find a two-operation rule from an input–output table and use the rule to compute missing outputs and inputs.",
+  "vocabulary": [
+    {
+      "term": "input",
+      "meaning": "the starting number fed into a rule (often labeled x)",
+      "example": "In the table for y = 3x − 2, if you plug in 4, then 4 is the input."
+    },
+    {
+      "term": "output",
+      "meaning": "the result that comes out after applying the rule to the input (often labeled y)",
+      "example": "Using y = 3x − 2 with input 4 gives 3(4) − 2 = 10, so 10 is the output."
+    },
+    {
+      "term": "two-operation rule",
+      "meaning": "a rule that uses two steps—usually multiplying (or dividing) first, then adding or subtracting—to turn every input into its output",
+      "example": "'Multiply by 3, then subtract 2' (or y = 3x − 2) is a two-operation rule."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A number pattern starts 6, 11, 16, 21, … What is the 20th term in this pattern?",
+      "kind": "numeric",
+      "answer": "101",
+      "hints": [
+        "Each step adds 5, starting from 6 at term 1.",
+        "To go from the 1st term to the 20th term, add 5 nineteen times: 6 + 19 × 5."
+      ],
+      "solution": [
+        "Start at 6 (the 1st term) and add 5 for each step.",
+        "From term 1 to term 20 is 19 steps: 6 + 19 × 5 = 6 + 95 = 101."
+      ],
+      "wrong": [
+        {
+          "answer": "106",
+          "feedback": "Count the steps from term 1 to term 20: there are 19 jumps of 5, not 20 jumps starting from 6."
+        },
+        {
+          "answer": "26",
+          "feedback": "26 is the 5th term. Use the rule 5n + 1 to jump straight to n = 20."
+        }
+      ]
+    },
+    {
+      "question": "What is the next term in the geometric pattern 3, 12, 48, 192, …?",
+      "kind": "numeric",
+      "answer": "768",
+      "hints": [
+        "Find what number you multiply each term by to get the next term.",
+        "3 × 4 = 12 and 12 × 4 = 48. Multiply 192 by 4."
+      ],
+      "solution": [
+        "Each term is multiplied by 4 (12 ÷ 3 = 4, 48 ÷ 12 = 4).",
+        "192 × 4 = 768."
+      ],
+      "wrong": [
+        {
+          "answer": "336",
+          "feedback": "This pattern is geometric (multiplying by 4 each step), rather than adding 144."
+        },
+        {
+          "answer": "576",
+          "feedback": "Check the multiplier: 3 × 4 = 12, so multiply 192 by 4 rather than 3."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Using a two-operation rule forward and backward",
+      "read": [
+        "Think of an input–output rule as a number machine. A **two-operation rule** takes an **input** `x`, performs two steps in order (like **multiply by 3, then subtract 2**, written `y = 3x − 2`), and produces an **output** `y`.",
+        "To find a missing **output**, plug the input into the rule and follow the order of operations: multiply or divide first, then add or subtract.",
+        "To find a missing **input**, run the machine **in reverse**: undo the addition or subtraction first, then undo the multiplication or division!"
+      ],
+      "model": {
+        "caption": "Running the rule y = 3x − 2 forward and backward",
+        "rows": [
+          ["Direction", "Given", "Steps", "Result"],
+          ["Forward (find y)", "x = 7", "3(7) − 2 = 21 − 2", "y = 19"],
+          ["Backward (find x)", "y = 25", "Add 2 → 27, then ÷ 3 → 9", "x = 9"]
+        ]
+      },
+      "example": {
+        "problem": "A printing shop's price rule is y = 18x + 15, where x is the number of shirts and y is the cost in dollars. Find the cost for 4 shirts, and find how many shirts cost $159.",
+        "steps": [
+          {
+            "say": "Forward for x = 4: multiply 18 × 4 = 72, then add 15 to get y = 87.",
+            "why": "Follow order of operations when computing an output from an input."
+          },
+          {
+            "say": "Backward for y = 159: undo + 15 first by subtracting 15: 159 − 15 = 144.",
+            "why": "Running a two-operation rule backward undoes the last step first."
+          },
+          {
+            "say": "Next undo × 18 by dividing by 18: 144 ÷ 18 = 8.",
+            "why": "Check forward: 18(8) + 15 = 144 + 15 = 159. ✓"
+          }
+        ],
+        "answer": "4 shirts cost $87; $159 buys 8 shirts."
+      },
+      "try_it": [
+        {
+          "question": "Using the rule 'multiply the input by 4, then subtract 7', what is the output when the input is 9?",
+          "kind": "numeric",
+          "answer": "29",
+          "hints": [
+            "Start by multiplying the input 9 by 4.",
+            "Now subtract 7 from 36."
+          ],
+          "solution": [
+            "Multiply first: 4 × 9 = 36.",
+            "Then subtract 7: 36 − 7 = 29."
+          ],
+          "wrong": [
+            {
+              "answer": "8",
+              "feedback": "Multiply the input by 4 before subtracting 7, rather than subtracting 7 first."
+            },
+            {
+              "answer": "43",
+              "feedback": "The second step says subtract 7, not add 7."
+            }
+          ]
+        },
+        {
+          "question": "For the rule y = 5x + 3, what input x gives an output of y = 48?",
+          "kind": "numeric",
+          "answer": "9",
+          "hints": [
+            "Work backward from 48: undo + 3 first.",
+            "Subtract 3 to get 45, then divide by 5."
+          ],
+          "solution": [
+            "Undo + 3: 48 − 3 = 45.",
+            "Undo × 5: 45 ÷ 5 = 9.",
+            "Check: 5(9) + 3 = 48."
+          ],
+          "wrong": [
+            {
+              "answer": "243",
+              "feedback": "48 is the output y, not the input x. Work backward to solve 5x + 3 = 48."
+            },
+            {
+              "answer": "10.2",
+              "feedback": "Subtract 3 from 48 before dividing by 5."
+            }
+          ]
+        }
+      ],
+      "mentor": "Forward follows order of operations (multiply, then add/subtract). Backward flips the order (undo add/subtract, then divide)."
+    },
+    {
+      "heading": "Cracking the rule when inputs increase by 1",
+      "read": [
+        "Now let's flip the puzzle around: you have the table, and you want to discover the two-operation rule! When the inputs go up by `1` (`1, 2, 3, 4`), start by looking at **how much the output changes from row to row**.",
+        "That steady jump in the output is your **multiplier**. Why? Because every time `x` grows by `1`, `mx` grows by `m`.",
+        "Next, test `multiplier × input` on the first row and see what you still need to **add or subtract** to match the output. Finally, check your rule on at least two other rows to be sure!"
+      ],
+      "model": {
+        "caption": "Finding the rule for (1, 5), (2, 9), (3, 13), (4, 17)",
+        "rows": [
+          ["Input (x)", "Output (y)", "Jump in y", "Compare 4x to y"],
+          ["1", "5", "—", "4(1) = 4 → need + 1 to get 5"],
+          ["2", "9", "+4", "4(2) = 8 → need + 1 to get 9"],
+          ["3", "13", "+4", "4(3) = 12 → need + 1 to get 13"],
+          ["4", "17", "+4", "4(4) = 16 → need + 1 to get 17"]
+        ]
+      },
+      "example": {
+        "problem": "Find the rule for the pairs (1, 1), (2, 4), (3, 7), (4, 10).",
+        "steps": [
+          {
+            "say": "Find the steady jump in output: 4 − 1 = 3, 7 − 4 = 3, and 10 − 7 = 3.",
+            "why": "Since x goes up by 1 each row, the output jump (+3) tells us the multiplier is 3."
+          },
+          {
+            "say": "Try multiplying by 3 on the first row: 3 × 1 = 3. To get 1, subtract 2.",
+            "why": "Compare 3x to the actual output to find the add/subtract step."
+          },
+          {
+            "say": "Test 'multiply by 3, then subtract 2' on the other rows: 3(2) − 2 = 4, 3(3) − 2 = 7, 3(4) − 2 = 10. ✓",
+            "why": "Checking multiple rows makes sure the rule works for the whole table, not a lucky first row."
+          }
+        ],
+        "answer": "Multiply by 3, then subtract 2 (y = 3x − 2)."
+      },
+      "try_it": [
+        {
+          "question": "An input–output table has pairs (1, 5), (2, 8), (3, 11), (4, 14). Which rule matches the table?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Multiply the input by 3, then add 2",
+            "Multiply the input by 2, then add 3",
+            "Add 4 to the input",
+            "Multiply the input by 3, then subtract 2"
+          ],
+          "answer": "Multiply the input by 3, then add 2",
+          "hints": [
+            "Find how much the output increases each time the input increases by 1.",
+            "Since outputs jump by 3, start with 3 × input. What do you add to 3 × 1 to get 5?"
+          ],
+          "solution": [
+            "Outputs go up by 3 each step (5 → 8 → 11 → 14), so the multiplier is 3.",
+            "At input 1: 3(1) = 3, and 3 + 2 = 5.",
+            "Check input 4: 3(4) + 2 = 14. ✓"
+          ],
+          "wrong": [
+            {
+              "answer": "Multiply the input by 2, then add 3",
+              "feedback": "This works on row 1 (2 × 1 + 3 = 5), yet on row 2 it gives 2 × 2 + 3 = 7 instead of 8."
+            },
+            {
+              "answer": "Add 4 to the input",
+              "feedback": "Adding 4 only matches row 1 (1 + 4 = 5). On row 4, 4 + 4 = 8 instead of 14."
+            },
+            {
+              "answer": "Multiply the input by 3, then subtract 2",
+              "feedback": "Check row 1: 3(1) − 2 = 1, whereas the table gives 5."
+            }
+          ]
+        },
+        {
+          "question": "A table follows a two-operation rule and contains the pairs (1, 3), (2, 8), (3, 13), (4, 18). What is the output when the input is 10?",
+          "kind": "numeric",
+          "answer": "48",
+          "hints": [
+            "First find the jump in output from row to row: 8 − 3 = 5.",
+            "Use 5 as the multiplier, then check what to subtract at input 1 (5 × 1 = 5 → 3). Then plug in 10."
+          ],
+          "solution": [
+            "Outputs increase by 5 each time x increases by 1, so the multiplier is 5.",
+            "At x = 1: 5(1) − 2 = 3 (check x = 4: 5(4) − 2 = 18).",
+            "For x = 10: 5(10) − 2 = 48."
+          ],
+          "wrong": [
+            {
+              "answer": "52",
+              "feedback": "Compare 5(1) = 5 to the output 3: you need to subtract 2, not add 2."
+            },
+            {
+              "answer": "50",
+              "feedback": "5 × 10 is only the first step of the rule—don't forget the second operation."
+            }
+          ]
+        }
+      ],
+      "mentor": "Two quick checks save you every time: the row-to-row jump gives the multiplier, and plugging in row 2 or row 3 confirms the second step."
+    },
+    {
+      "heading": "Tables with gaps, negatives, and decimals",
+      "read": [
+        "Real tables don't always list `x = 1, 2, 3, 4` in order. Sometimes inputs jump by `2`, `3`, or irregular steps—like `x = 2, 5, 8`—or the outputs **decrease** as `x` grows, giving a **negative** multiplier.",
+        "Here's the trick when inputs skip numbers: divide the **change in output** by the **change in input** between two rows (`change in y ÷ change in x`). That gives the true multiplier for every `1` unit of input!",
+        "Once you have the multiplier, plug in any `(x, y)` pair from the table to find the add/subtract adjustment, then double-check on another row."
+      ],
+      "model": {
+        "caption": "Finding the multiplier when inputs skip numbers",
+        "rows": [
+          ["Pairs in table", "Change in y ÷ change in x", "Multiplier", "Find adjustment using first pair"],
+          ["(2, 7), (4, 13), (6, 19)", "(13 − 7) ÷ (4 − 2) = 6 ÷ 2", "3", "3(2) = 6 → + 1 gives 7 → y = 3x + 1"],
+          ["(2, 11), (5, 2), (8, -7)", "(2 − 11) ÷ (5 − 2) = -9 ÷ 3", "-3", "-3(2) = -6 → + 17 gives 11 → y = -3x + 17"]
+        ]
+      },
+      "example": {
+        "problem": "A table follows a two-operation rule and contains (2, 11), (5, 2), and (8, -7). Find the output when x = 20.",
+        "steps": [
+          {
+            "say": "Find the change from (2, 11) to (5, 2): y changes by 2 − 11 = -9 while x changes by 5 − 2 = 3.",
+            "why": "Since x jumped by 3 instead of 1, we need both changes."
+          },
+          {
+            "say": "Divide to get the multiplier: -9 ÷ 3 = -3.",
+            "why": "Every 1-unit increase in x decreases y by 3."
+          },
+          {
+            "say": "Find the second step using (2, 11): -3(2) = -6. To reach 11, add 17 (since -6 + 17 = 11), so y = -3x + 17.",
+            "why": "Test on (8, -7): -3(8) + 17 = -24 + 17 = -7. ✓"
+          },
+          {
+            "say": "Plug in x = 20: y = -3(20) + 17 = -60 + 17 = -43.",
+            "why": "Once the rule works for all given pairs, it predicts any input."
+          }
+        ],
+        "answer": "When x = 20, y = -43."
+      },
+      "try_it": [
+        {
+          "question": "A table has pairs (0, 4), (3, 10), and (7, 18). Which equation gives output y in terms of input x?",
+          "kind": "multiple_choice",
+          "choices": ["y = 2x + 4", "y = 6x + 4", "y = 3x + 1", "y = 2x − 4"],
+          "answer": "y = 2x + 4",
+          "hints": [
+            "Divide the change in y from (0, 4) to (3, 10) by the change in x.",
+            "Once you have the multiplier, look at (0, 4): when x = 0, multiplying by x gives 0, so the adjustment is right there."
+          ],
+          "solution": [
+            "From (0, 4) to (3, 10): change in y is 10 − 4 = 6, change in x is 3 − 0 = 3.",
+            "Multiplier: 6 ÷ 3 = 2.",
+            "At x = 0, y = 4, so the rule is y = 2x + 4. Check (7, 18): 2(7) + 4 = 18. ✓"
+          ],
+          "wrong": [
+            {
+              "answer": "y = 6x + 4",
+              "feedback": "6 is the jump in y across 3 units of x. Divide 6 by 3 to get the multiplier per 1 unit of x."
+            },
+            {
+              "answer": "y = 3x + 1",
+              "feedback": "Check (0, 4): 3(0) + 1 = 1 instead of 4."
+            },
+            {
+              "answer": "y = 2x − 4",
+              "feedback": "At x = 0, the output is positive 4, not -4."
+            }
+          ]
+        },
+        {
+          "question": "A table follows a two-operation rule and contains (2, 5), (4, 8), and (6, 11). What is the output when the input is 12?",
+          "kind": "numeric",
+          "answer": "20",
+          "hints": [
+            "Notice x jumps by 2 while y jumps by 3. What is 3 ÷ 2?",
+            "The multiplier is 1.5. Use (2, 5) to find what gets added after multiplying by 1.5."
+          ],
+          "solution": [
+            "Change in y ÷ change in x = (8 − 5) ÷ (4 − 2) = 3 ÷ 2 = 1.5.",
+            "At x = 2: 1.5(2) = 3, and 3 + 2 = 5, so the rule is y = 1.5x + 2.",
+            "For x = 12: 1.5(12) + 2 = 18 + 2 = 20."
+          ],
+          "wrong": [
+            {
+              "answer": "35",
+              "feedback": "x goes up by 2 each row, not 1. Divide the output jump (3) by the input jump (2) to get the multiplier."
+            },
+            {
+              "answer": "18",
+              "feedback": "1.5 × 12 = 18 is only the first step; add the constant from the rule too."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever inputs skip numbers, dividing (change in y) by (change in x) rescues the multiplier—even when it turns out negative or a decimal!"
+    }
+  ],
+  "mistake": {
+    "problem": "Devon tried to find the rule for the table (1, 7), (2, 12), (3, 17), (4, 22).",
+    "work": [
+      "Look at the first row: input = 1, output = 7.",
+      "1 + 6 = 7.",
+      "Rule: Add 6 to the input."
+    ],
+    "what_went_wrong": "Devon checked only the first row. Adding 6 gives 2 + 6 = 8 for the second row, which doesn't match 12.",
+    "fix": "Find the output jump per 1-unit input step (+5), use 5 as the multiplier, then adjust: 5(1) + 2 = 7. The rule is 'multiply by 5, then add 2' (check row 4: 5(4) + 2 = 22)."
+  },
+  "summary": [
+    "To apply a two-operation rule forward, multiply or divide first, then add or subtract; to find a missing input, undo the steps in reverse order.",
+    "When inputs increase by 1, the constant jump in output is the multiplier; compare multiplier × input to the actual output to find the add/subtract step.",
+    "When inputs skip numbers, divide (change in output) by (change in input) to find the multiplier, and always check your rule on more than one row."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Using the rule 'multiply the input by 6, then subtract 5', what is the output when the input is 8?",
+      "kind": "numeric",
+      "answer": "43",
+      "hints": [
+        "Multiply 8 by 6 first.",
+        "Subtract 5 from 48."
+      ],
+      "solution": [
+        "6 × 8 = 48",
+        "48 − 5 = 43"
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "Multiply the input by 6 before subtracting 5, rather than subtracting 5 first."
+        },
+        {
+          "answer": "53",
+          "feedback": "The second step is subtract 5, not add 5."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "For the rule y = 4x − 9, what input x gives an output y = 27?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "Work backward from 27: undo subtracting 9 first.",
+        "Add 9 to 27 to get 36, then divide by 4."
+      ],
+      "solution": [
+        "Undo − 9: 27 + 9 = 36.",
+        "Undo × 4: 36 ÷ 4 = 9."
+      ],
+      "wrong": [
+        {
+          "answer": "99",
+          "feedback": "27 is the output y, not the input x. Solve 4x − 9 = 27 backward."
+        },
+        {
+          "answer": "4.5",
+          "feedback": "To undo − 9, add 9 to 27 rather than subtracting 9."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "An input–output table has pairs (1, 2), (2, 9), (3, 16), (4, 23). Which rule matches this table?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Multiply by 7, then subtract 5",
+        "Multiply by 5, then subtract 3",
+        "Add 1 to the input",
+        "Multiply by 7, then add 2"
+      ],
+      "answer": "Multiply by 7, then subtract 5",
+      "hints": [
+        "Find how much the output jumps each time the input goes up by 1.",
+        "Outputs jump by 7. Compare 7 × 1 = 7 to the actual output 2."
+      ],
+      "solution": [
+        "Outputs increase by 7 each step (9 − 2 = 7), so the multiplier is 7.",
+        "7(1) − 5 = 2, and 7(4) − 5 = 23. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "Multiply by 5, then subtract 3",
+          "feedback": "This matches (1, 2), yet for x = 2 it gives 5(2) − 3 = 7 instead of 9."
+        },
+        {
+          "answer": "Add 1 to the input",
+          "feedback": "Adding 1 only works for (1, 2), not for the other rows."
+        },
+        {
+          "answer": "Multiply by 7, then add 2",
+          "feedback": "For x = 1, 7(1) + 2 = 9, whereas the output is 2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "An input–output table has pairs (2, 9), (5, 21), (8, 33). What is the output when the input is 11?",
+      "kind": "numeric",
+      "answer": "45",
+      "hints": [
+        "Check the jump in output: 21 − 9 = 12 while x increases by 3.",
+        "Divide 12 by 3 to find the multiplier, or continue the steady +12 jump since 11 is 3 more than 8."
+      ],
+      "solution": [
+        "From x = 2 to 5, y jumps by 12 while x jumps by 3, so the multiplier is 12 ÷ 3 = 4.",
+        "Rule: y = 4x + 1 (check: 4(2) + 1 = 9).",
+        "At x = 11: 4(11) + 1 = 45."
+      ],
+      "wrong": [
+        {
+          "answer": "44",
+          "feedback": "4 × 11 = 44 is the first step; remember the + 1 adjustment from the table."
+        },
+        {
+          "answer": "133",
+          "feedback": "12 is the output change when x increases by 3, so divide 12 by 3 to get the multiplier."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A bowling alley charges $4.50 to rent shoes plus $6.25 per game played. Using the total cost rule, how many dollars will 4 games cost?",
+      "kind": "numeric",
+      "answer": "29.5",
+      "hints": [
+        "Write the rule: cost = 6.25 × games + 4.50.",
+        "Multiply 6.25 × 4 first, then add 4.50."
+      ],
+      "solution": [
+        "4 games at $6.25 each: 6.25 × 4 = 25.",
+        "Add the $4.50 shoe rental: 25 + 4.50 = 29.50 ($29.50)."
+      ],
+      "wrong": [
+        {
+          "answer": "43",
+          "feedback": "You pay the $4.50 shoe rental once, not 4 times. Multiply 6.25 by 4, then add 4.50 once."
+        },
+        {
+          "answer": "24.25",
+          "feedback": "Multiply the per-game price ($6.25) by 4 rather than multiplying the shoe rental by 4."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A water tank holds 85 gallons and drains at 3.5 gallons per minute, giving the rule water left = 85 − 3.5t after t minutes. After how many minutes will 36 gallons remain?",
+      "kind": "numeric",
+      "answer": "14",
+      "hints": [
+        "Find how many gallons drained out: 85 − 36.",
+        "Divide the 49 drained gallons by 3.5 gallons per minute."
+      ],
+      "solution": [
+        "Gallons drained: 85 − 36 = 49.",
+        "Minutes: 49 ÷ 3.5 = 14 minutes.",
+        "Check: 85 − 3.5(14) = 85 − 49 = 36."
+      ],
+      "wrong": [
+        {
+          "answer": "10",
+          "feedback": "Check 85 − 3.5(10) = 50 gallons. Divide the 49 drained gallons by 3.5."
+        },
+        {
+          "answer": "34.6",
+          "feedback": "Run the rule backward: subtract 36 from 85 before dividing by 3.5."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A climbing gym awards points p based on routes climbed r: (1, 14), (2, 23), (3, 32), (4, 41). How many points do you earn for climbing 12 routes?",
+      "kind": "numeric",
+      "answer": "113",
+      "hints": [
+        "Find the jump in points per route: 23 − 14 = 9.",
+        "Use 9 as the multiplier and find the starting bonus at r = 1: 9(1) + ? = 14. Then plug in r = 12."
+      ],
+      "solution": [
+        "Points increase by 9 per route, so the rule starts with 9r.",
+        "At r = 1: 9(1) + 5 = 14, so p = 9r + 5.",
+        "At r = 12: 9(12) + 5 = 108 + 5 = 113 points."
+      ],
+      "wrong": [
+        {
+          "answer": "108",
+          "feedback": "9 × 12 = 108 leaves out the 5-point starting bonus shown in the table."
+        },
+        {
+          "answer": "168",
+          "feedback": "14 is the total for 1 route (9 + 5), not the points per route. Only the 9 gets multiplied by 12."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why is checking only the first row (1, 8) not enough to prove a table's rule is 'multiply by 8'?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Many two-operation rules give 8 when x = 1, such as 5x + 3 or 2x + 6",
+        "Because 1 is never allowed as an input in a table",
+        "Because two-operation rules cannot include multiplication",
+        "Because an input–output rule can never give an even output"
+      ],
+      "answer": "Many two-operation rules give 8 when x = 1, such as 5x + 3 or 2x + 6",
+      "hints": [
+        "Try plugging x = 1 into 5x + 3 and 2x + 6.",
+        "A second row tells you how the output actually grows as x increases."
+      ],
+      "solution": [
+        "When x = 1, 8(1) = 8, 5(1) + 3 = 8, and 2(1) + 6 = 8 all match the first row.",
+        "You need at least a second row (and better yet a third) to know the true multiplier."
+      ],
+      "wrong": [
+        {
+          "answer": "Because 1 is never allowed as an input in a table",
+          "feedback": "1 is a valid input—you need more than one row to determine a two-operation rule."
+        },
+        {
+          "answer": "Because two-operation rules cannot include multiplication",
+          "feedback": "Most two-operation rules use multiplication or division as their first step."
+        },
+        {
+          "answer": "Because an input–output rule can never give an even output",
+          "feedback": "Outputs can be even, odd, negative, or decimals."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "In a table where x increases by 3 each row (1, 4, 7, 10) and y increases by 12 each row (5, 17, 29, 41), what is the multiplier in the rule?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "The multiplier is the change in y for every 1 unit of x.",
+        "Divide the jump in y (12) by the jump in x (3)."
+      ],
+      "solution": [
+        "Change in y ÷ change in x = 12 ÷ 3 = 4.",
+        "Check the full rule: y = 4x + 1 gives 4(1) + 1 = 5 and 4(4) + 1 = 17. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 is how much y jumps when x jumps by 3. Divide by 3 to get the change per 1 unit of x."
+        },
+        {
+          "answer": "3",
+          "feedback": "3 is how much x changes each row, not the multiplier for y."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A geometric pattern multiplies by 3 each step: 2, 6, 18, 54, … What is the 6th term?",
+      "kind": "numeric",
+      "answer": "486",
+      "hints": [
+        "54 is the 4th term. Multiply by 3 to get the 5th term.",
+        "The 5th term is 162. Multiply by 3 once more for the 6th term."
+      ],
+      "solution": [
+        "5th term: 54 × 3 = 162.",
+        "6th term: 162 × 3 = 486."
+      ],
+      "wrong": [
+        {
+          "answer": "162",
+          "feedback": "162 is the 5th term. Multiply by 3 one more time to reach the 6th term."
+        },
+        {
+          "answer": "1458",
+          "feedback": "1,458 is the 7th term—54 is already the 4th term, so you only need two more steps."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A linear input–output table contains the pairs (3, -1), (7, 11), and (10, 20). What input x gives an output of 50?",
+      "kind": "numeric",
+      "answer": "20",
+      "hints": [
+        "First find the multiplier using (7, 11) and (10, 20): change in y ÷ change in x.",
+        "The multiplier is 3, and at x = 10, 3(10) − 10 = 20, so the rule is y = 3x − 10. Now solve 3x − 10 = 50."
+      ],
+      "solution": [
+        "Multiplier: (20 − 11) ÷ (10 − 7) = 9 ÷ 3 = 3.",
+        "Check (3, -1): 3(3) = 9, and 9 − 10 = -1, so y = 3x − 10.",
+        "Run backward for y = 50: 50 + 10 = 60, then 60 ÷ 3 = 20."
+      ],
+      "wrong": [
+        {
+          "answer": "13.3",
+          "feedback": "To undo − 10 in y = 3x − 10, add 10 to 50 before dividing by 3."
+        },
+        {
+          "answer": "140",
+          "feedback": "50 is the output y, not the input x. Solve 3x − 10 = 50 backward."
+        }
+      ]
+    }
+  ]
+}
