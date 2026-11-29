@@ -372,7 +372,11 @@ async function isUrlSafe(urlString: string): Promise<boolean> {
 
 const MAX_REDIRECTS = 3;
 
-async function fetchPageContent(url: string): Promise<string> {
+/**
+ * The page's text, or null when the site can't be read (many sites block automated readers,
+ * e.g. with 403 Forbidden). Throws only for addresses that aren't allowed at all.
+ */
+async function fetchPageContent(url: string): Promise<string | null> {
   let current = url;
   let response: Response | null = null;
   // Redirects are followed by hand so every hop is checked (http -> https, wiki -> mobile, ...)
@@ -387,7 +391,7 @@ async function fetchPageContent(url: string): Promise<string> {
         redirect: 'manual',
       });
     } catch {
-      throw new Error(`Could not fetch the webpage. Make sure the URL is correct and the site is publicly accessible.`);
+      return null;
     }
     const location = response.status >= 300 && response.status < 400 ? response.headers.get('location') : null;
     if (!location) break;
@@ -395,10 +399,9 @@ async function fetchPageContent(url: string): Promise<string> {
     response = null;
   }
 
-  if (!response || !response.ok) {
-    throw new Error(`Could not fetch the webpage. Make sure the URL is correct and the site is publicly accessible.`);
-  }
-  const html = await response.text();
+  if (!response || !response.ok) return null;
+  const html = await response.text().catch(() => null);
+  if (html === null) return null;
   // Strip HTML tags, scripts, styles and extract text
   const text = html
     .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
@@ -449,7 +452,8 @@ export async function webTutorAction(input: { url: string; question: string; con
     const pageContent = await fetchPageContent(parsedInput.data.url);
     const result = await webTutor({
       url: parsedInput.data.url,
-      pageContent,
+      // Empty when the site blocks reading; the tutor then says so and answers from general knowledge
+      pageContent: pageContent ?? "",
       question: parsedInput.data.question,
       conversationHistory: parsedInput.data.conversationHistory,
       model,

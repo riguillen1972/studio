@@ -44,13 +44,18 @@ const webTutorFlow = ai.defineFlow(
       ? input.pageContent.slice(0, 12000) + '\n\n[Content truncated for length...]'
       : input.pageContent;
 
+    const pageSection = truncatedContent.trim()
+      ? `--- PAGE CONTENT ---
+${truncatedContent}
+--- END PAGE CONTENT ---`
+      : `The page itself could not be read: this website blocks automated readers, so you do not have its text.
+Start with one short sentence telling the student you couldn't read this exact page because the site blocks automated reading. Then help anyway from what you generally know about this website or topic, and say clearly that it's general knowledge that may not match what the page shows right now. If they need help with the exact page, suggest copying its text into the question box or the Summarizer. Never pretend to quote or describe the page's actual content.`;
+
     const prompt = `You are a helpful AI tutor assisting a student who is reading a webpage. Your job is to help them understand the content of the page.
 
 URL: ${input.url}
 
---- PAGE CONTENT ---
-${truncatedContent}
---- END PAGE CONTENT ---
+${pageSection}
 ${historyContext}
 
 Student's question: ${input.question}

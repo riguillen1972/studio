@@ -234,7 +234,7 @@ export default function WebTutorPage() {
                     <div className="bg-background/90 backdrop-blur-sm border rounded-lg p-2.5 text-xs text-muted-foreground flex items-start gap-2 shadow-sm">
                       <AlertTriangle className="h-3.5 w-3.5 shrink-0 mt-0.5 text-yellow-500" />
                       <span>
-                        Some websites block iframe previews. Don&apos;t worry — the AI can still read and analyze the page content. Click the <strong>Ask AI</strong> button at the top!
+                        Some websites block previews. The AI can still read most pages: click <strong>Ask AI</strong> at the top. A few sites block the AI too, and then it will say so.
                       </span>
                     </div>
                   </div>
@@ -274,7 +274,7 @@ export default function WebTutorPage() {
                 <div className="absolute top-2 left-2 right-2 z-10">
                   <div className="bg-background/90 backdrop-blur-sm border rounded-lg p-2 text-xs text-muted-foreground flex items-start gap-2">
                     <AlertTriangle className="h-3.5 w-3.5 shrink-0 mt-0.5 text-yellow-500" />
-                    <span>Some websites may not show here, but the AI can still read the page.</span>
+                    <span>Some websites may not show here, but the AI can still read most pages.</span>
                   </div>
                 </div>
               </CardContent>
