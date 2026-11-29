@@ -1,0 +1,761 @@
+{
+  "version": 2,
+  "skill_id": "7.compare-box-plots",
+  "title": "Compare Box Plots",
+  "hook": "Two middle school track clubs—the Eagles and the Falcons—record long-jump distances (in feet) for 40 athletes each. Instead of reading 80 separate numbers, the coaches summarize each club with a five-number summary for a box plot: Eagles (9, 11, 13, 15, 18) and Falcons (12, 14, 16, 17, 20). From those ten numbers alone, how can you tell which team typically jumps farther, which is more consistent, and how much the two clubs overlap?",
+  "goal": "I can compare two groups from their five-number summaries by checking their medians, IQRs, ranges, section percents, and overlap.",
+  "vocabulary": [
+    {
+      "term": "five-number summary",
+      "meaning": "the five boundary numbers that build a box plot: minimum, Q1 (lower quartile), median, Q3 (upper quartile), and maximum",
+      "example": "Eagles' five-number summary is Min = 9, Q1 = 11, Median = 13, Q3 = 15, Max = 18."
+    },
+    {
+      "term": "IQR (interquartile range)",
+      "meaning": "the width of the box (Q3 − Q1), showing the spread of the middle 50% of the data",
+      "example": "For Eagles (9, 11, 13, 15, 18), IQR = 15 − 11 = 4."
+    },
+    {
+      "term": "range",
+      "meaning": "the total span from minimum to maximum (Max − Min), covering all 100% of the data",
+      "example": "For Eagles (9, 11, 13, 15, 18), range = 18 − 9 = 9."
+    },
+    {
+      "term": "overlap",
+      "meaning": "how much two groups share the same values, especially where their middle boxes (Q1 to Q3) cover the same numbers",
+      "example": "Eagles' box (11 to 15) and Falcons' box (14 to 17) overlap from 14 to 15."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A box plot of quiz scores has five-number summary: Min = 62, Q1 = 74, Median = 81, Q3 = 89, Max = 98. What **percent** of the scores lie between 74 and 89? (Enter a plain number without a % sign.)",
+      "kind": "numeric",
+      "answer": "50",
+      "hints": [
+        "Notice that 74 is Q1 (the left edge of the box) and 89 is Q3 (the right edge of the box).",
+        "Each of the four sections of a box plot holds 25% of the data—how many sections lie between Q1 and Q3?"
+      ],
+      "solution": [
+        "74 is Q1 and 89 is Q3, which form the two ends of the box.",
+        "The box holds two quarters of the data: 25% (Q1 to Median) + 25% (Median to Q3) = 50%."
+      ],
+      "wrong": [
+        {
+          "answer": "25",
+          "feedback": "25% is the share in ONE quarter (like Q1 to Median). From Q1 all the way to Q3 spans TWO quarters."
+        },
+        {
+          "answer": "75",
+          "feedback": "75% covers three quarters (for example, Q1 to Max or Min to Q3). Between Q1 and Q3 there are two quarters."
+        },
+        {
+          "answer": "15",
+          "feedback": "15 is the IQR (89 − 74 in points), not the percent of scores inside the box."
+        }
+      ]
+    },
+    {
+      "question": "Find **Q3** (the upper quartile) of this ordered data set: 4, 7, 9, 11, 13, 16, 18, 21, 25.",
+      "kind": "numeric",
+      "answer": "19.5",
+      "hints": [
+        "First find the median of all 9 numbers (13), and leave it out when splitting into lower and upper halves.",
+        "The upper half is 16, 18, 21, 25. Average the two middle numbers of that upper half."
+      ],
+      "solution": [
+        "There are 9 numbers, so the median (5th number) is 13.",
+        "Upper half (4 numbers above 13): 16, 18, 21, 25.",
+        "Q3 is the median of the upper half: (18 + 21) ÷ 2 = 39 ÷ 2 = 19.5."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "18 is the 2nd number of the upper half, which you would get if you accidentally included 13 in the upper half. Leave the median out, then average 18 and 21."
+        },
+        {
+          "answer": "21",
+          "feedback": "21 is the 3rd number of the upper half. With 4 numbers in the upper half, average the middle pair (18 and 21)."
+        },
+        {
+          "answer": "8",
+          "feedback": "8 is Q1 (the lower quartile). Look at the upper half above 13 to find Q3."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Comparing medians, IQRs, and ranges",
+      "read": [
+        "A five-number summary (`Min, Q1, Median, Q3, Max`) lets you compare two groups right away without seeing every single data point.",
+        "Compare **center** using the **medians**: the higher median tells you which group has higher typical values. Compare **middle spread** using **IQR = Q3 − Q1**: the smaller IQR means the middle 50% of values pack closer together (more consistent).",
+        "Also check **overall spread** with **range = Max − Min**. Watch closely: one extreme value on a whisker can make a group's range look huge even when its middle box (`IQR`) is tight!"
+      ],
+      "model": {
+        "caption": "Long jumps (in feet) for two 40-athlete track clubs",
+        "rows": [
+          ["Club", "Min", "Q1", "Median", "Q3", "Max", "IQR (Q3 − Q1)", "Range (Max − Min)"],
+          ["Eagles", "9", "11", "13", "15", "18", "15 − 11 = 4", "18 − 9 = 9"],
+          ["Falcons", "12", "14", "16", "17", "20", "17 − 14 = 3", "20 − 12 = 8"]
+        ]
+      },
+      "example": {
+        "problem": "Compare the Eagles and Falcons track clubs using the five-number summaries in the table above.",
+        "steps": [
+          {
+            "say": "Compare medians: Falcons' median is 16 ft and Eagles' median is 13 ft.",
+            "why": "Falcons typically jump 3 feet farther than Eagles."
+          },
+          {
+            "say": "Compare IQRs: Falcons' IQR is 17 − 14 = 3 ft; Eagles' IQR is 15 − 11 = 4 ft.",
+            "why": "Falcons have a slightly smaller IQR, so their middle 50% of jumpers are more consistent."
+          },
+          {
+            "say": "Compare ranges: Falcons' range is 20 − 12 = 8 ft; Eagles' range is 18 − 9 = 9 ft.",
+            "why": "Falcons also have a slightly smaller total spread from shortest to longest jump."
+          }
+        ],
+        "answer": "Falcons typically jump 3 ft farther (median 16 vs. 13) and are slightly more consistent in both IQR (3 vs. 4) and range (8 vs. 9)."
+      },
+      "try_it": [
+        {
+          "question": "Two typing classes record speeds in words per minute:\n• Class A: Min = 22, Q1 = 28, Median = 34, Q3 = 41, Max = 50\n• Class B: Min = 25, Q1 = 33, Median = 40, Q3 = 44, Max = 56\nHow many words per minute **smaller** is Class B's IQR than Class A's IQR?",
+          "kind": "numeric",
+          "answer": "2",
+          "hints": [
+            "Compute IQR = Q3 − Q1 for Class A and for Class B.",
+            "Subtract Class B's IQR from Class A's IQR."
+          ],
+          "solution": [
+            "Class A IQR: 41 − 28 = 13.",
+            "Class B IQR: 44 − 33 = 11.",
+            "Difference: 13 − 11 = 2 words per minute smaller."
+          ],
+          "wrong": [
+            {
+              "answer": "11",
+              "feedback": "11 is Class B's IQR by itself. Subtract it from Class A's IQR."
+            },
+            {
+              "answer": "13",
+              "feedback": "13 is Class A's IQR by itself. Subtract Class B's IQR from it."
+            },
+            {
+              "answer": "3",
+              "feedback": "3 is the difference between the overall ranges (31 − 28). Compare the IQRs (Q3 − Q1), not the ranges."
+            }
+          ]
+        },
+        {
+          "question": "Two pizza shops track delivery times (in minutes):\n• Shop 1: 14, 18, 22, 26, 45\n• Shop 2: 12, 16, 22, 30, 36\nWhich statement correctly compares the two shops?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Both have the same median (22 min); Shop 1's middle 50% is more consistent (IQR 8 vs. 14), even though Shop 1 has a larger overall range (31 vs. 24).",
+            "Shop 1 has a higher median than Shop 2 because its maximum is 45.",
+            "Shop 2's middle 50% is more consistent because its overall range is smaller (24 vs. 31).",
+            "Both shops have the exact same IQR of 22."
+          ],
+          "answer": "Both have the same median (22 min); Shop 1's middle 50% is more consistent (IQR 8 vs. 14), even though Shop 1 has a larger overall range (31 vs. 24).",
+          "hints": [
+            "Compute the median, IQR (Q3 − Q1), and range (Max − Min) for each shop.",
+            "Notice that Shop 1's 45-minute delivery stretches its overall range, while its box (18 to 26) stays tighter than Shop 2's box (16 to 30)."
+          ],
+          "solution": [
+            "Shop 1: Median = 22, IQR = 26 − 18 = 8, Range = 45 − 14 = 31.",
+            "Shop 2: Median = 22, IQR = 30 − 16 = 14, Range = 36 − 12 = 24.",
+            "Same median (22 min), smaller IQR for Shop 1 (8 vs. 14), larger overall range for Shop 1 (31 vs. 24)."
+          ],
+          "wrong": [
+            {
+              "answer": "Shop 1 has a higher median than Shop 2 because its maximum is 45.",
+              "feedback": "Look at the 3rd number in each five-number summary: both medians are 22."
+            },
+            {
+              "answer": "Shop 2's middle 50% is more consistent because its overall range is smaller (24 vs. 31).",
+              "feedback": "Overall range (Max − Min) measures 100% of the data, not the middle 50%. Compare Q3 − Q1 for the middle 50%."
+            },
+            {
+              "answer": "Both shops have the exact same IQR of 22.",
+              "feedback": "22 is the median for both shops, not the IQR. Subtract Q1 from Q3 for each shop."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how a single slow pizza delivery (45 min) stretches the whisker and overall range while leaving the middle box tight. That's why checking BOTH IQR and range pays off!"
+    },
+    {
+      "heading": "Comparing sections and percents across two groups",
+      "read": [
+        "Every box plot splits a group into **four quarters**, and **each quarter holds 25%** of the data: `Min to Q1` (25%), `Q1 to Median` (25%), `Median to Q3` (25%), and `Q3 to Max` (25%).",
+        "Because those 25% blocks are fixed, you can compare **what share** of each group passes a shared benchmark!",
+        "For instance, if `80` is `Q3` for Class 1 but `Q1` for Class 2, then only **25%** of Class 1 scored `80` or higher, while **75%** of Class 2 scored `80` or higher!"
+      ],
+      "model": {
+        "caption": "Percents inside a five-number summary",
+        "rows": [
+          ["Section", "Percent of data", "Combined benchmarks"],
+          ["Min to Q1", "25%", "Bottom 25% of the group"],
+          ["Q1 to Median", "25%", "Min to Median = bottom 50%"],
+          ["Median to Q3", "25%", "Min to Q3 = bottom 75%"],
+          ["Q3 to Max", "25%", "Q1 to Max = top 75%; Q3 to Max = top 25%"]
+        ]
+      },
+      "example": {
+        "problem": "Two science classes of 28 students each take the same quiz (scores out of 100):\n• Period 1: 55, 68, 74, 80, 92\n• Period 2: 64, 80, 86, 91, 98\nHow many students in each class scored 80 or higher?",
+        "steps": [
+          {
+            "say": "Locate 80 in Period 1's summary: 80 is Q3.",
+            "why": "From Q3 to Max is the top quarter (25%) of the class."
+          },
+          {
+            "say": "Find 25% of 28 students: 0.25 × 28 = 7 students in Period 1.",
+            "why": "One-fourth of 28 is 7."
+          },
+          {
+            "say": "Locate 80 in Period 2's summary: 80 is Q1.",
+            "why": "From Q1 to Max covers three quarters (25% + 25% + 25% = 75%) of the class."
+          },
+          {
+            "say": "Find 75% of 28 students: 0.75 × 28 = 21 students in Period 2.",
+            "why": "Three times as many students in Period 2 reached 80 or higher!"
+          }
+        ],
+        "answer": "7 students in Period 1 (25%) and 21 students in Period 2 (75%)."
+      },
+      "try_it": [
+        {
+          "question": "Using the same quiz summaries (Period 1: 55, 68, 74, 80, 92; Period 2: 64, 80, 86, 91, 98), suppose each class has **32 students**. How many **more** students in Period 2 scored 80 or higher than in Period 1?",
+          "kind": "numeric",
+          "answer": "16",
+          "hints": [
+            "80 is Q3 in Period 1 (top 25%) and Q1 in Period 2 (top 75%).",
+            "Find 75% of 32 and 25% of 32, then subtract."
+          ],
+          "solution": [
+            "Period 2 (75% at or above Q1 = 80): 0.75 × 32 = 24 students.",
+            "Period 1 (25% at or above Q3 = 80): 0.25 × 32 = 8 students.",
+            "Difference: 24 − 8 = 16 more students."
+          ],
+          "wrong": [
+            {
+              "answer": "24",
+              "feedback": "24 is the total number of Period 2 students who scored 80 or higher. Subtract the Period 1 count to find how many MORE."
+            },
+            {
+              "answer": "8",
+              "feedback": "8 is the number of Period 1 students who scored 80 or higher. Subtract that from Period 2's 24 students."
+            },
+            {
+              "answer": "50",
+              "feedback": "50 is the difference in PERCENTS (75% − 25%), not the number of students out of 32."
+            }
+          ]
+        },
+        {
+          "question": "Two reading clubs track books finished over a semester:\n• Club X: 2, 5, 8, 11, 16\n• Club Y: 4, 11, 14, 18, 22\nWhich statement must be true based on the two five-number summaries?",
+          "kind": "multiple_choice",
+          "choices": [
+            "About 75% of Club Y read 11 or more books, compared to only about 25% of Club X.",
+            "Every member of Club Y read more books than every member of Club X.",
+            "More than half of Club X read at least 11 books.",
+            "Club X's middle half (5 to 11) is wider than Club Y's entire range."
+          ],
+          "answer": "About 75% of Club Y read 11 or more books, compared to only about 25% of Club X.",
+          "hints": [
+            "Spot the shared boundary number 11 in both summaries: which quartile is 11 in Club X, and which quartile is 11 in Club Y?",
+            "Count how many 25% quarters lie at or above 11 in each club."
+          ],
+          "solution": [
+            "In Club Y, 11 is Q1, so three quarters (75%) read 11 or more books.",
+            "In Club X, 11 is Q3, so only the top quarter (25%) read 11 or more books."
+          ],
+          "wrong": [
+            {
+              "answer": "Every member of Club Y read more books than every member of Club X.",
+              "feedback": "Club Y's minimum is 4 while Club X's maximum is 16, so some Club X readers beat some Club Y readers."
+            },
+            {
+              "answer": "More than half of Club X read at least 11 books.",
+              "feedback": "11 is Club X's Q3 (not its median), so only about 25%—not more than half—reached 11."
+            },
+            {
+              "answer": "Club X's middle half (5 to 11) is wider than Club Y's entire range.",
+              "feedback": "Club X's IQR is 11 − 5 = 6, whereas Club Y's entire range is 22 − 4 = 18."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever two five-number summaries share a number (like Q3 of one group matching Q1 of the other), you can compare 25%, 50%, and 75% chunks right away!"
+    },
+    {
+      "heading": "Judging how much two box plots overlap",
+      "read": [
+        "When you place two box plots on the same number line, look closely at their **overlap**—especially how much their **boxes (`Q1` to `Q3`)** share the same values.",
+        "If most of both boxes cover the same stretch of the number line and **each median sits inside the other group's box**, there is **high overlap**: the two groups behave similarly overall. If the boxes share only a narrow strip and the medians sit outside the other box, there is **partial (moderate) overlap**.",
+        "If one group's **Q1 is greater than the other group's Q3**, the boxes do **not overlap at all**—the middle halves are completely separated!"
+      ],
+      "model": {
+        "caption": "Reading overlap from two boxes (Q1 to Q3)",
+        "rows": [
+          ["Overlap level", "What the summaries show", "What it means"],
+          ["High overlap", "Boxes mostly cover the same interval; each median sits inside the other's box", "The two groups are very similar overall"],
+          ["Partial overlap", "Boxes share a narrow strip; medians sit outside the other's box", "One group tends to be higher, with some shared middle values"],
+          ["No box overlap", "Higher group's Q1 > lower group's Q3 (even if whiskers cross)", "Clear separation between the middle 50% of both groups"]
+        ]
+      },
+      "example": {
+        "problem": "Check how much the Eagles (9, 11, 13, 15, 18) and Falcons (12, 14, 16, 17, 20) long-jump box plots overlap.",
+        "steps": [
+          {
+            "say": "Write each box's interval (Q1 to Q3): Eagles' box runs from 11 to 15; Falcons' box runs from 14 to 17.",
+            "why": "Focusing on the boxes compares the middle 50% of each club."
+          },
+          {
+            "say": "Find where the two boxes overlap: from 14 to 15, a width of only 15 − 14 = 1 foot.",
+            "why": "Out of box widths 4 ft and 3 ft, sharing 1 ft is only a small overlap."
+          },
+          {
+            "say": "Check where each median sits: Eagles' median (13) is below Falcons' box (14–17), and Falcons' median (16) is above Eagles' box (11–15).",
+            "why": "Neither median lands inside the other club's box, showing a clear shift between the clubs with only small partial overlap."
+          }
+        ],
+        "answer": "Small partial overlap: the boxes share only 1 foot (14 to 15 ft), and neither median sits inside the other box."
+      },
+      "try_it": [
+        {
+          "question": "Two dog breeds have adult weights (in pounds) summarized by:\n• Breed A: Min = 18, Q1 = 22, Median = 26, Q3 = 30, Max = 35\n• Breed B: Min = 24, Q1 = 28, Median = 32, Q3 = 36, Max = 42\nOver how many pounds do the **boxes** (Q1 to Q3) of Breed A and Breed B overlap?",
+          "kind": "numeric",
+          "answer": "2",
+          "hints": [
+            "Find Breed A's box interval (22 to 30) and Breed B's box interval (28 to 36).",
+            "What stretch of weights lies inside BOTH boxes? Subtract the lower bound of the overlap from the upper bound."
+          ],
+          "solution": [
+            "Breed A's box: 22 to 30 pounds. Breed B's box: 28 to 36 pounds.",
+            "Both boxes cover the interval from 28 to 30 pounds.",
+            "Overlap width: 30 − 28 = 2 pounds."
+          ],
+          "wrong": [
+            {
+              "answer": "8",
+              "feedback": "8 is the IQR of each box (30 − 22 and 36 − 28), not how far the two boxes overlap."
+            },
+            {
+              "answer": "11",
+              "feedback": "11 is how much the WHISKERS overlap (24 to 35). Look at only the BOXES (Q1 to Q3)."
+            },
+            {
+              "answer": "6",
+              "feedback": "6 is the distance between the two medians (32 − 26). Find the shared interval between 22–30 and 28–36."
+            }
+          ]
+        },
+        {
+          "question": "Two greenhouses measure heights (in cm) of 40 tomato plants each:\n• Greenhouse 1: 30, 36, 40, 44, 52\n• Greenhouse 2: 34, 38, 41, 46, 54\nHow much do these two box plots overlap?",
+          "kind": "multiple_choice",
+          "choices": [
+            "High overlap: their boxes (36–44 and 38–46) share almost the same range, and each median (40 and 41) sits inside the other's box.",
+            "No overlap at all: neither box touches the other.",
+            "Little overlap: both medians sit far outside the other group's box.",
+            "Complete separation: every plant in Greenhouse 2 is taller than every plant in Greenhouse 1."
+          ],
+          "answer": "High overlap: their boxes (36–44 and 38–46) share almost the same range, and each median (40 and 41) sits inside the other's box.",
+          "hints": [
+            "Compare the two boxes (36 to 44 vs. 38 to 46) and check where the medians (40 and 41) fall.",
+            "Both medians sit comfortably inside the other greenhouse's box!"
+          ],
+          "solution": [
+            "Greenhouse 1's box (36–44) and Greenhouse 2's box (38–46) overlap from 38 to 44 (width 6 cm out of 8 cm).",
+            "Each median (40 and 41) sits well inside the other greenhouse's box, showing high overlap and very similar plant heights."
+          ],
+          "wrong": [
+            {
+              "answer": "No overlap at all: neither box touches the other.",
+              "feedback": "Look closely: 36–44 and 38–46 share every number from 38 to 44."
+            },
+            {
+              "answer": "Little overlap: both medians sit far outside the other group's box.",
+              "feedback": "40 sits inside 38–46, and 41 sits inside 36–44—both medians are inside the other box!"
+            },
+            {
+              "answer": "Complete separation: every plant in Greenhouse 2 is taller than every plant in Greenhouse 1.",
+              "feedback": "Greenhouse 1 reaches 52 cm while Greenhouse 2 starts at 34 cm, so the groups overlap heavily."
+            }
+          ]
+        }
+      ],
+      "mentor": "A quick check for big vs. small difference: ask whether each median lands inside the other box. If both medians sit inside, the groups overlap a lot!"
+    }
+  ],
+  "mistake": {
+    "problem": "A box plot summarizes cafeteria wait times (in minutes) for 30 students in Line B: Min = 2, Q1 = 3, Median = 5, Q3 = 10, Max = 18. Maya compared the two whiskers.",
+    "work": [
+      "Left whisker (Min to Q1): 2 to 3 minutes (length 1).",
+      "Right whisker (Q3 to Max): 10 to 18 minutes (length 8).",
+      "Maya said: \"Way more students waited 10–18 minutes than 2–3 minutes because the right whisker is 8 times longer!\""
+    ],
+    "what_went_wrong": "Maya mixed up **length on the number line** with **number of students**. In any box plot, each of the four quarters holds the same **25%** of the data—no matter how short or stretched out that section looks!",
+    "fix": "Both whiskers represent 25% of the 30 students (about 7–8 students each). The right whisker is longer only because the top 25% of wait times were more **spread out** (10 to 18 min), while the bottom 25% were tightly clustered (2 to 3 min)."
+  },
+  "summary": [
+    "From five-number summaries, compare **medians** for typical center, **IQRs (Q3 − Q1)** for middle spread (consistency), and **ranges (Max − Min)** for overall spread.",
+    "Each quarter of a box plot (`Min–Q1`, `Q1–Median`, `Median–Q3`, `Q3–Max`) holds **25%** of the data regardless of its visual length.",
+    "Check **overlap** by comparing the two boxes (`Q1` to `Q3`) and seeing whether each median falls inside or outside the other group's box."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Two data sets have these five-number summaries:\n• Group 1: 12, 18, 25, 31, 40\n• Group 2: 15, 22, 29, 34, 46\nHow much greater is Group 2's **median** than Group 1's **median**?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Find the median (3rd number) in each five-number summary.",
+        "Subtract Group 1's median from Group 2's median."
+      ],
+      "solution": [
+        "Group 1 median = 25; Group 2 median = 29.",
+        "Difference: 29 − 25 = 4."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "6 is the difference between the maximums (46 − 40). Compare the 3rd value (median) in each summary."
+        },
+        {
+          "answer": "3",
+          "feedback": "3 is the difference between Q3 values (34 − 31) or minimums (15 − 12). Compare the medians."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Using those same five-number summaries (Group 1: 12, 18, 25, 31, 40; Group 2: 15, 22, 29, 34, 46), how much greater is Group 1's **IQR** than Group 2's **IQR**?",
+      "kind": "numeric",
+      "answer": "1",
+      "hints": [
+        "Compute IQR = Q3 − Q1 for Group 1 (31 − 18) and for Group 2 (34 − 22).",
+        "Subtract Group 2's IQR from Group 1's IQR."
+      ],
+      "solution": [
+        "Group 1 IQR: 31 − 18 = 13.",
+        "Group 2 IQR: 34 − 22 = 12.",
+        "Difference: 13 − 12 = 1."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "3 is the difference between the overall ranges (31 − 28). Compare IQRs (Q3 − Q1), not ranges."
+        },
+        {
+          "answer": "13",
+          "feedback": "13 is Group 1's IQR by itself. Subtract Group 2's IQR from it."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Still using Group 1 (12, 18, 25, 31, 40) and Group 2 (15, 22, 29, 34, 46), how many units wide is the overlap between Group 1's **box** (Q1 to Q3) and Group 2's **box** (Q1 to Q3)?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "Write each box's interval from Q1 to Q3: Group 1 is 18 to 31, and Group 2 is 22 to 34.",
+        "What interval is inside BOTH boxes? Subtract its start from its end."
+      ],
+      "solution": [
+        "Group 1's box: 18 to 31. Group 2's box: 22 to 34.",
+        "Shared interval inside both boxes: 22 to 31.",
+        "Overlap width: 31 − 22 = 9."
+      ],
+      "wrong": [
+        {
+          "answer": "25",
+          "feedback": "25 is the overlap of the entire WHISKERS (15 to 40). Find the overlap of the BOXES (Q1 to Q3)."
+        },
+        {
+          "answer": "12",
+          "feedback": "12 is Group 2's IQR (34 − 22), not the overlap between the two boxes."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Compare these two five-number summaries:\n• Group P: 5, 10, 14, 18, 28\n• Group Q: 16, 20, 24, 29, 35\nWhich statement accurately describes their overlap?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Their boxes do not overlap at all (Group P's box ends at 18 and Group Q's box starts at 20), though their outer whiskers overlap from 16 to 28.",
+        "Their boxes overlap from 16 to 28.",
+        "Group P's median sits inside Group Q's box.",
+        "Neither the boxes nor the whiskers touch anywhere."
+      ],
+      "answer": "Their boxes do not overlap at all (Group P's box ends at 18 and Group Q's box starts at 20), though their outer whiskers overlap from 16 to 28.",
+      "hints": [
+        "Write Group P's box (Q1 to Q3 = 10 to 18) and Group Q's box (Q1 to Q3 = 20 to 29).",
+        "Do the boxes share any numbers? Now check the full Min-to-Max spans (5–28 and 16–35)."
+      ],
+      "solution": [
+        "Group P's box is 10 to 18 and Group Q's box is 20 to 29, so the boxes have zero overlap.",
+        "However, Group P's upper whisker reaches 28 and Group Q's lower whisker starts at 16, so the whiskers overlap from 16 to 28."
+      ],
+      "wrong": [
+        {
+          "answer": "Their boxes overlap from 16 to 28.",
+          "feedback": "16 to 28 is where the WHISKERS overlap, not the boxes (10–18 and 20–29)."
+        },
+        {
+          "answer": "Group P's median sits inside Group Q's box.",
+          "feedback": "Group P's median is 14, which is well below Group Q's box (20 to 29)."
+        },
+        {
+          "answer": "Neither the boxes nor the whiskers touch anywhere.",
+          "feedback": "Check the whiskers: Group P reaches up to 28 and Group Q starts down at 16, so the outer tails do cross."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two city bus routes track arrival lateness (minutes past schedule) over 40 school days each:\n• Route 4: 0, 2, 4, 7, 15\n• Route 9: 1, 7, 9, 12, 20\nHow many **more** days out of 40 was Route 9 at least 7 minutes late compared to Route 4?",
+      "kind": "numeric",
+      "answer": "20",
+      "hints": [
+        "Find where 7 sits in Route 9 (Q1) and in Route 4 (Q3). What percent of days are 7 or higher on each route?",
+        "Find 75% of 40 days and 25% of 40 days, then subtract."
+      ],
+      "solution": [
+        "Route 9 has Q1 = 7, so 75% of 40 days = 0.75 × 40 = 30 days were 7+ minutes late.",
+        "Route 4 has Q3 = 7, so 25% of 40 days = 0.25 × 40 = 10 days were 7+ minutes late.",
+        "Difference: 30 − 10 = 20 more days."
+      ],
+      "wrong": [
+        {
+          "answer": "30",
+          "feedback": "30 is the number of days Route 9 was 7+ minutes late. Subtract Route 4's 7+ minute days to find how many MORE."
+        },
+        {
+          "answer": "10",
+          "feedback": "10 is the number of days Route 4 was 7+ minutes late. Subtract 10 from Route 9's count."
+        },
+        {
+          "answer": "50",
+          "feedback": "50 is the difference in PERCENTS (75% − 25%), not the number of days out of 40."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two summer basketball camps test players' free-throw percents:\n• Camp West (24 players): 40, 58, 66, 72, 85\n• Camp East (36 players): 50, 64, 72, 80, 92\nAcross **both camps combined**, how many players scored 72% or higher?",
+      "kind": "numeric",
+      "answer": "24",
+      "hints": [
+        "In Camp West (24 players), 72 is Q3 (top 25%). In Camp East (36 players), 72 is the Median (top 50%).",
+        "Compute 25% of 24 and 50% of 36, then add both counts together."
+      ],
+      "solution": [
+        "Camp West (top 25% at or above Q3 = 72): 0.25 × 24 = 6 players.",
+        "Camp East (top 50% at or above Median = 72): 0.50 × 36 = 18 players.",
+        "Total across both camps: 6 + 18 = 24 players."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "6 is only Camp West's players scoring 72% or higher. Add Camp East's players too."
+        },
+        {
+          "answer": "18",
+          "feedback": "18 is only Camp East's players scoring 72% or higher. Add Camp West's players too."
+        },
+        {
+          "answer": "22",
+          "feedback": "Notice the two camps have DIFFERENT sizes (24 vs. 36 players), so apply each percent to its own camp size before adding."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two streaming video apps record loading times (in seconds) across 100 tests each:\n• App A: 1.2, 2.0, 2.8, 3.6, 8.5\n• App B: 1.5, 2.2, 3.1, 4.4, 5.8\nA tech reviewer claims: \"App A has a wider **overall** range, yet App B has a wider spread in its **middle 50%**.\" Do the five-number summaries support the reviewer?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Yes: App A's overall range (7.3 s) is wider than App B's (4.3 s), while App B's IQR (2.2 s) is wider than App A's (1.6 s).",
+        "No: App A has a wider IQR (2.8 s) than App B (3.1 s).",
+        "No: App B has the wider overall range because 5.8 is larger than 3.6.",
+        "Yes: both apps have the exact same median of 3.0 seconds."
+      ],
+      "answer": "Yes: App A's overall range (7.3 s) is wider than App B's (4.3 s), while App B's IQR (2.2 s) is wider than App A's (1.6 s).",
+      "hints": [
+        "Calculate Range = Max − Min and IQR = Q3 − Q1 for both App A and App B.",
+        "Compare the two ranges (8.5 − 1.2 vs. 5.8 − 1.5) and the two IQRs (3.6 − 2.0 vs. 4.4 − 2.2)."
+      ],
+      "solution": [
+        "Overall range: App A = 8.5 − 1.2 = 7.3 s; App B = 5.8 − 1.5 = 4.3 s (App A is wider overall).",
+        "Middle 50% (IQR): App A = 3.6 − 2.0 = 1.6 s; App B = 4.4 − 2.2 = 2.2 s (App B is wider in the middle 50%).",
+        "Both parts of the reviewer's claim match the numbers!"
+      ],
+      "wrong": [
+        {
+          "answer": "No: App A has a wider IQR (2.8 s) than App B (3.1 s).",
+          "feedback": "2.8 and 3.1 are the medians, not the IQRs. Subtract Q1 from Q3 for each app."
+        },
+        {
+          "answer": "No: App B has the wider overall range because 5.8 is larger than 3.6.",
+          "feedback": "Compare Max − Min for both apps: App A's maximum reaches 8.5, giving a range of 7.3 vs. App B's 4.3."
+        },
+        {
+          "answer": "Yes: both apps have the exact same median of 3.0 seconds.",
+          "feedback": "App A's median is 2.8 s and App B's median is 3.1 s—and the reviewer's claim is about range and IQR."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Group 1 and Group 2 have the **exact same** five-number summary (10, 20, 30, 40, 50), except Group 1 has 20 data values and Group 2 has 200 data values. Which statement is true?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Both groups have the same median (30), IQR (20), and percent inside the box (50%), though Group 2 has 100 values inside its box while Group 1 has 10.",
+        "Group 2's box plot must be 10 times wider on the number line.",
+        "Group 1 has a smaller IQR because 20 is smaller than 200.",
+        "Group 2 has a larger percent of data inside its whiskers."
+      ],
+      "answer": "Both groups have the same median (30), IQR (20), and percent inside the box (50%), though Group 2 has 100 values inside its box while Group 1 has 10.",
+      "hints": [
+        "Does sample size change the five-number summary numbers (10, 20, 30, 40, 50) or the percent in each quarter (25%)?",
+        "What DOES change when you multiply 50% by 20 values vs. 200 values?"
+      ],
+      "solution": [
+        "Because both summaries are 10, 20, 30, 40, 50, both have median 30, IQR = 40 − 20 = 20, and 50% of values inside the box.",
+        "The difference is the raw count: 50% of 20 = 10 values in Group 1's box vs. 50% of 200 = 100 values in Group 2's box."
+      ],
+      "wrong": [
+        {
+          "answer": "Group 2's box plot must be 10 times wider on the number line.",
+          "feedback": "Both boxes sit from 20 to 40 on the number line, so both have the exact same IQR of 20."
+        },
+        {
+          "answer": "Group 1 has a smaller IQR because 20 is smaller than 200.",
+          "feedback": "IQR depends on Q3 − Q1 (40 − 20 = 20 for both), not on how many people were measured."
+        },
+        {
+          "answer": "Group 2 has a larger percent of data inside its whiskers.",
+          "feedback": "Every box plot puts 25% in each whisker regardless of total sample size."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Two classes of 24 students have five-number summaries for a science test:\n• Class A: 40, 65, 75, 85, 95\n• Class B: 55, 70, 78, 86, 98\nWhy can't you find the exact **mean** of Class A from its five-number summary alone?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The five-number summary gives five boundary markers, not the individual scores of all 24 students needed to find the total sum.",
+        "Because Class A's minimum is 40, which makes the mean undefined.",
+        "Because the mean is always equal to the median, so it's impossible to calculate separately.",
+        "You CAN find the exact mean by averaging the five numbers (40 + 65 + 75 + 85 + 95) ÷ 5."
+      ],
+      "answer": "The five-number summary gives five boundary markers, not the individual scores of all 24 students needed to find the total sum.",
+      "hints": [
+        "What information do you need in order to compute an exact mean?",
+        "Could all 6 students between 40 and 65 have scored 42, or all scored 64—keeping the same five-number summary while changing the mean?"
+      ],
+      "solution": [
+        "To compute the exact mean, you need the sum of all 24 scores. Many different sets of 24 scores share the same five boundary values (Min, Q1, Median, Q3, Max) yet have different sums and different means."
+      ],
+      "wrong": [
+        {
+          "answer": "Because Class A's minimum is 40, which makes the mean undefined.",
+          "feedback": "A score of 40 is a normal number—it doesn't make a mean undefined."
+        },
+        {
+          "answer": "Because the mean is always equal to the median, so it's impossible to calculate separately.",
+          "feedback": "Mean and median are often different, especially when scores are skewed."
+        },
+        {
+          "answer": "You CAN find the exact mean by averaging the five numbers (40 + 65 + 75 + 85 + 95) ÷ 5.",
+          "feedback": "Averaging only those five boundary numbers ignores where the other 19 students scored inside each quarter."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the five-number summary of this data set, then enter its **IQR**: 3, 5, 8, 10, 12, 15, 19, 21, 24, 28, 30.",
+      "kind": "numeric",
+      "answer": "16",
+      "hints": [
+        "There are 11 ordered numbers, so the 6th number (15) is the median. Leave 15 out of both halves.",
+        "Find Q1 (median of 3, 5, 8, 10, 12) and Q3 (median of 19, 21, 24, 28, 30), then compute Q3 − Q1."
+      ],
+      "solution": [
+        "Median (6th of 11 numbers) = 15.",
+        "Lower half (3, 5, 8, 10, 12) → Q1 = 8.",
+        "Upper half (19, 21, 24, 28, 30) → Q3 = 24.",
+        "IQR = 24 − 8 = 16."
+      ],
+      "wrong": [
+        {
+          "answer": "27",
+          "feedback": "27 is the overall range (30 − 3), not the IQR. Subtract Q1 from Q3."
+        },
+        {
+          "answer": "14",
+          "feedback": "Leave the single median (15) OUT of both halves when finding Q1 and Q3."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A box plot of grocery spending (in dollars) has five-number summary 15, 24, 30, 38, 52 and represents **60 shoppers**. How many shoppers spent between $24 and $38?",
+      "kind": "numeric",
+      "answer": "30",
+      "hints": [
+        "Locate $24 (Q1) and $38 (Q3) in the five-number summary. What percent of shoppers lie inside the box (Q1 to Q3)?",
+        "Find 50% of 60 shoppers."
+      ],
+      "solution": [
+        "$24 is Q1 and $38 is Q3, which hold the middle 50% of shoppers.",
+        "50% of 60 shoppers = 0.50 × 60 = 30 shoppers."
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "15 is 25% of 60 (one quarter, like Q1 to Median). From Q1 to Q3 covers TWO quarters (50%)."
+        },
+        {
+          "answer": "45",
+          "feedback": "45 is 75% of 60 (three quarters). Between Q1 and Q3 there are two quarters (50%)."
+        },
+        {
+          "answer": "14",
+          "feedback": "14 is the IQR in dollars (38 − 24), not the number of shoppers."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Two hiking clubs track miles hiked per month:\n• Club Summit (five-number summary): 4, 10, 14, 18, 32\n• Club Valley (9 hikers' miles): 26, 12, 18, 14, 20, 16, 22, 10, 24\nFind Club Valley's five-number summary, then compute the **sum** of: (1) the difference between the two clubs' **medians**, and (2) the width of the **overlap** between their two **boxes** (Q1 to Q3).",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "First order Club Valley's 9 values (10, 12, 14, 16, 18, 20, 22, 24, 26) to find its Median (18), Q1 (13), and Q3 (23).",
+        "Now find the difference between medians (18 − 14) and the overlap between boxes (10–18 and 13–23 share 13–18), then add those two answers."
+      ],
+      "solution": [
+        "Club Valley ordered: 10, 12, 14, 16, 18, 20, 22, 24, 26.",
+        "Club Valley summary: Min = 10; Q1 = (12 + 14) ÷ 2 = 13; Median = 18; Q3 = (22 + 24) ÷ 2 = 23; Max = 26.",
+        "(1) Difference between medians: 18 − 14 = 4.",
+        "(2) Box overlap between Club Summit (10 to 18) and Club Valley (13 to 23): shared interval is 13 to 18, width = 18 − 13 = 5.",
+        "Sum: 4 + 5 = 9."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "4 is only the difference between the medians. Also find the width of the box overlap and add them together."
+        },
+        {
+          "answer": "5",
+          "feedback": "5 is only the width of the box overlap. Add it to the difference between the two medians."
+        },
+        {
+          "answer": "10",
+          "feedback": "Check Club Valley's Q1 carefully: leave the median 18 out of the lower half (10, 12, 14, 16), giving Q1 = 13 rather than 14."
+        }
+      ]
+    }
+  ]
+}

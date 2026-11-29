@@ -1,0 +1,751 @@
+{
+  "version": 2,
+  "skill_id": "7.compare-populations",
+  "title": "Compare Two Populations",
+  "hook": "Two middle school robotics teams, the Sparks and the Gears, recently finished 7 practice runs of their maze-solving bot. The Sparks' times in seconds are 28, 30, 31, 29, 32, 30, 30, while the Gears' times are 24, 27, 29, 31, 35, 33, 31. Both teams have a mean of 30 seconds! Does that mean the two teams perform the exact same—or does comparing their spread tell a very different story?",
+  "goal": "I can compare two data sets using their center (mean or median) and spread (MAD or IQR) to say which group is typically higher and which is more consistent.",
+  "vocabulary": [
+    {
+      "term": "mean",
+      "meaning": "the average of a data set found by adding all values and dividing by how many values there are",
+      "example": "For 28, 30, 31, 29, 32, 30, 30, the sum is 210 and the mean is 210 ÷ 7 = 30."
+    },
+    {
+      "term": "median",
+      "meaning": "the middle value of an ordered data set (or the mean of the two middle values when the count is even)",
+      "example": "Ordered 28, 29, 30, 30, 30, 31, 32 has median 30."
+    },
+    {
+      "term": "MAD (mean absolute deviation)",
+      "meaning": "the average distance of each value from the mean; a smaller MAD means values are packed closer together (more consistent)",
+      "example": "Distances of 10, 12, 12, 14 from 12 are 2, 0, 0, 2, so MAD = 4 ÷ 4 = 1."
+    },
+    {
+      "term": "IQR (interquartile range)",
+      "meaning": "the spread of the middle half of an ordered data set, found by subtracting Q1 from Q3 (Q3 − Q1)",
+      "example": "If Q1 = 18 and Q3 = 25, the IQR is 25 − 18 = 7."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Seven students record how many minutes they practiced piano yesterday: 15, 20, 20, 22, 23, 25, 85. How does the outlier 85 affect the **mean** compared to the **median**?",
+      "kind": "multiple_choice",
+      "choices": [
+        "It pulls the mean noticeably higher than the median, while the median stays near the typical values.",
+        "It pulls the median noticeably higher than the mean.",
+        "It lowers both the mean and the median by the same amount.",
+        "It leaves both the mean and the median unchanged."
+      ],
+      "answer": "It pulls the mean noticeably higher than the median, while the median stays near the typical values.",
+      "hints": [
+        "Notice six of the seven students practiced between 15 and 25 minutes.",
+        "When you add 85 to the total and divide by 7, what happens to the mean compared to the middle number (22)?"
+      ],
+      "solution": [
+        "The median is the middle value, 22 minutes, right among the typical practice times.",
+        "Adding the outlier 85 raises the sum to 210, pulling the mean up to 210 ÷ 7 = 30 minutes—higher than six of the seven students!"
+      ],
+      "wrong": [
+        {
+          "answer": "It pulls the median noticeably higher than the mean.",
+          "feedback": "The median only cares about the middle position (22 minutes), so an extreme high value does not pull the median up the way it pulls the mean."
+        },
+        {
+          "answer": "It lowers both the mean and the median by the same amount.",
+          "feedback": "85 is much higher than the rest of the numbers, so it pulls the mean UP, not down."
+        },
+        {
+          "answer": "It leaves both the mean and the median unchanged.",
+          "feedback": "Because the mean adds every value in the list, one very large number increases the mean."
+        }
+      ]
+    },
+    {
+      "question": "A neighborhood has nine typical houses priced around $250,000 and one mansion priced at $1,900,000. Which pair of measures best summarizes the center and spread of house prices in this neighborhood?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Median and IQR",
+        "Mean and MAD",
+        "Mean and range",
+        "Mode and range"
+      ],
+      "answer": "Median and IQR",
+      "hints": [
+        "The $1,900,000 mansion is a huge high outlier.",
+        "Which center and spread pair resists outliers instead of getting pulled upward by them?"
+      ],
+      "solution": [
+        "Because the $1,900,000 mansion is a strong outlier, the mean, MAD, and range would all be stretched upward.",
+        "Median and IQR focus on the middle of the ordered data and resist outliers."
+      ],
+      "wrong": [
+        {
+          "answer": "Mean and MAD",
+          "feedback": "Mean and MAD include every value's size, so the $1,900,000 outlier pulls both the mean and MAD much higher."
+        },
+        {
+          "answer": "Mean and range",
+          "feedback": "Both the mean and the range (max − min) are heavily distorted by the $1,900,000 outlier."
+        },
+        {
+          "answer": "Mode and range",
+          "feedback": "The range uses the $1,900,000 maximum directly, making the spread look huge for typical homes."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Comparing centers (mean vs. median)",
+      "read": [
+        "When you compare two populations from their data lists, start with the **center** to see which group has **typically** higher (or lower) values.",
+        "If both data sets are fairly balanced with **no outliers**, compare their **means**. If either data set has an **outlier** or is strongly skewed to one side, compare their **medians** instead so one extreme number doesn't mislead you.",
+        "Keep in mind: a higher center tells you what is **typical** for a group—not that every value in one group beats every value in the other."
+      ],
+      "model": {
+        "caption": "Daily reading minutes for two 5-student book clubs",
+        "rows": [
+          ["Book club", "Ordered minutes", "Mean", "Median"],
+          ["Page Turners", "18, 20, 22, 24, 26", "22 min", "22 min"],
+          ["Night Owls", "14, 16, 18, 20, 62", "26 min", "18 min"]
+        ]
+      },
+      "example": {
+        "problem": "Look at the two book clubs in the table above. Which club typically reads more minutes per day, and by how many minutes?",
+        "steps": [
+          {
+            "say": "Inspect both lists for outliers: Page Turners are evenly spaced (18 to 26), while Night Owls have an extreme value of 62.",
+            "why": "Four of the five Night Owls read 20 minutes or less, so 62 is a strong high outlier."
+          },
+          {
+            "say": "Choose the median instead of the mean to compare centers.",
+            "why": "The outlier 62 pulls Night Owls' mean up to 26, even though most Night Owls read less than every Page Turner!"
+          },
+          {
+            "say": "Compare medians: Page Turners' median is 22 minutes and Night Owls' median is 18 minutes, so 22 − 18 = 4.",
+            "why": "Page Turners typically read 4 minutes more per day."
+          }
+        ],
+        "answer": "Page Turners typically read 4 minutes more per day (median 22 min vs. 18 min)."
+      },
+      "try_it": [
+        {
+          "question": "Two archery groups shoot 5 arrows each and record their points:\n• Group A: 6, 8, 7, 9, 10\n• Group B: 5, 7, 6, 8, 9\nHow many points higher is Group A's **mean** score than Group B's **mean** score?",
+          "kind": "numeric",
+          "answer": "1",
+          "hints": [
+            "Find the mean of Group A (add all 5 scores and divide by 5), then do the same for Group B.",
+            "Subtract Group B's mean from Group A's mean."
+          ],
+          "solution": [
+            "Group A mean: (6 + 8 + 7 + 9 + 10) ÷ 5 = 40 ÷ 5 = 8 points.",
+            "Group B mean: (5 + 7 + 6 + 8 + 9) ÷ 5 = 35 ÷ 5 = 7 points.",
+            "Difference: 8 − 7 = 1 point higher."
+          ],
+          "wrong": [
+            {
+              "answer": "5",
+              "feedback": "5 is the difference between the SUMS (40 − 35). Divide by 5 arrows first to compare the means."
+            },
+            {
+              "answer": "8",
+              "feedback": "8 is Group A's mean by itself. Subtract Group B's mean to find how much higher Group A is."
+            }
+          ]
+        },
+        {
+          "question": "Two basketball players record their points in 5 games:\n• Maya: 10, 12, 14, 15, 19\n• Leo: 8, 9, 11, 12, 40\nBecause Leo has an outlier (40), use the **median** to compare them. How many more points per game does Maya typically score than Leo?",
+          "kind": "numeric",
+          "answer": "3",
+          "hints": [
+            "Both lists are already in order from least to greatest—find the middle value in each list.",
+            "Subtract Leo's median from Maya's median."
+          ],
+          "solution": [
+            "Maya's median (middle of 5 values): 14 points.",
+            "Leo's median (middle of 5 values): 11 points.",
+            "Maya's typical score is 14 − 11 = 3 points higher."
+          ],
+          "wrong": [
+            {
+              "answer": "2",
+              "feedback": "2 comes from comparing their means (16 − 14 = 2), where Leo's outlier 40 pulls his mean up to 16. Compare their MEDIANS instead."
+            },
+            {
+              "answer": "14",
+              "feedback": "14 is Maya's median by itself. Subtract Leo's median to find the difference."
+            }
+          ]
+        }
+      ],
+      "mentor": "Check for outliers BEFORE picking a center! One huge number can make a group's mean look higher even when most of its members are lower."
+    },
+    {
+      "heading": "Comparing spread with MAD",
+      "read": [
+        "Two groups can share the exact same mean yet feel completely different. To see which group is **more consistent** (less spread out), compare their **MAD (mean absolute deviation)**.",
+        "Here are the three steps for MAD: (1) Find the **mean**. (2) Find each value's positive distance from the mean (`|value − mean|`). (3) Take the **mean of those distances**.",
+        "A **smaller MAD** means the values stay closer to the mean (more consistent). A **larger MAD** means the values bounce wider around the mean (less consistent)."
+      ],
+      "model": {
+        "caption": "Finding MAD for two bowling teams (5 games each, both mean = 120)",
+        "rows": [
+          ["Team", "Scores", "Distances from 120", "MAD"],
+          ["Alley Cats", "116, 118, 120, 122, 124", "4, 2, 0, 2, 4", "(4+2+0+2+4) ÷ 5 = 2.4"],
+          ["Pin Busters", "100, 110, 120, 130, 140", "20, 10, 0, 10, 20", "(20+10+0+10+20) ÷ 5 = 12"]
+        ]
+      },
+      "example": {
+        "problem": "Two science clubs test solar cars over 6 trials and record speeds (in cm/s):\n• Team Sun: 18, 20, 22, 22, 23, 27\n• Team Moon: 12, 16, 20, 24, 28, 32\nCompare the two teams using their means and MADs.",
+        "steps": [
+          {
+            "say": "Find both means: Team Sun sum = 132 → 132 ÷ 6 = 22. Team Moon sum = 132 → 132 ÷ 6 = 22.",
+            "why": "Both teams average 22 cm/s, so center alone doesn't separate them."
+          },
+          {
+            "say": "Find Team Sun's distances from 22: 4, 2, 0, 0, 1, 5. Sum = 12, so MAD = 12 ÷ 6 = 2 cm/s.",
+            "why": "Every distance is 0 or positive."
+          },
+          {
+            "say": "Find Team Moon's distances from 22: 10, 6, 2, 2, 6, 10. Sum = 36, so MAD = 36 ÷ 6 = 6 cm/s.",
+            "why": "Averaging all 6 distances gives Team Moon's MAD."
+          },
+          {
+            "say": "Compare: Both average 22 cm/s, yet Team Sun is much more consistent because its MAD (2) is one-third of Team Moon's MAD (6).",
+            "why": "A smaller MAD means less spread around the mean."
+          }
+        ],
+        "answer": "Both teams have a mean of 22 cm/s, but Team Sun is far more consistent (MAD = 2 vs. MAD = 6)."
+      },
+      "try_it": [
+        {
+          "question": "Find the MAD (mean absolute deviation) of these five quiz scores: 80, 84, 86, 86, 89.",
+          "kind": "numeric",
+          "answer": "2.4",
+          "hints": [
+            "First find the mean of 80, 84, 86, 86, 89.",
+            "The mean is 85. Find each score's positive distance from 85, add those 5 distances, and divide by 5."
+          ],
+          "solution": [
+            "Mean: (80 + 84 + 86 + 86 + 89) ÷ 5 = 425 ÷ 5 = 85.",
+            "Distances from 85: |80−85| = 5, |84−85| = 1, |86−85| = 1, |86−85| = 1, |89−85| = 4.",
+            "MAD: (5 + 1 + 1 + 1 + 4) ÷ 5 = 12 ÷ 5 = 2.4."
+          ],
+          "wrong": [
+            {
+              "answer": "12",
+              "feedback": "12 is the sum of the five distances from the mean. Divide by 5 scores to get the average distance."
+            },
+            {
+              "answer": "0",
+              "feedback": "Make sure every distance from 85 is POSITIVE (for example, 80 is 5 away, not −5) before adding."
+            },
+            {
+              "answer": "9",
+              "feedback": "9 is the range (89 − 80), not the MAD. Find the average distance of all 5 scores from 85."
+            }
+          ]
+        },
+        {
+          "question": "Team Red's long-jump distances (in feet) are 10, 12, 12, 14 (mean = 12). Team Blue's distances are 7, 11, 13, 17 (mean = 12). How much greater is Team Blue's MAD than Team Red's MAD?",
+          "kind": "numeric",
+          "answer": "2",
+          "hints": [
+            "Find the distances from 12 for Team Red (2, 0, 0, 2) and average them; then do the same for Team Blue.",
+            "Subtract Team Red's MAD from Team Blue's MAD."
+          ],
+          "solution": [
+            "Team Red distances from 12: 2, 0, 0, 2 → MAD = (2 + 0 + 0 + 2) ÷ 4 = 4 ÷ 4 = 1.",
+            "Team Blue distances from 12: 5, 1, 1, 5 → MAD = (5 + 1 + 1 + 5) ÷ 4 = 12 ÷ 4 = 3.",
+            "Difference: 3 − 1 = 2 feet."
+          ],
+          "wrong": [
+            {
+              "answer": "3",
+              "feedback": "3 is Team Blue's MAD by itself. Subtract Team Red's MAD to find how much greater it is."
+            },
+            {
+              "answer": "8",
+              "feedback": "8 is the difference in the sums of distances (12 − 4). Divide each sum by 4 jumps before subtracting."
+            }
+          ]
+        }
+      ],
+      "mentor": "Distances are always zero or positive—never negative! If your deviations add up to 0, you kept minus signs by accident."
+    },
+    {
+      "heading": "Comparing spread with IQR",
+      "read": [
+        "When data sets have **outliers** or strong skew, use the **median** for center and the **IQR (interquartile range)** for spread.",
+        "To find the IQR: (1) **Order** the list from least to greatest and locate the median. (2) Split the list into a **lower half** and an **upper half** (if there is an odd number of values, leave the single middle number out of both halves). (3) Find **Q1** (the median of the lower half) and **Q3** (the median of the upper half). (4) Compute **IQR = Q3 − Q1**.",
+        "As with MAD, a **smaller IQR** means the middle 50% of the group is packed tighter and is **more consistent**, even if an outlier sits way out at one end."
+      ],
+      "model": {
+        "caption": "Comparing two 7-value lists using median and IQR",
+        "rows": [
+          ["Group", "Ordered data", "Q1", "Median", "Q3", "IQR (Q3 − Q1)"],
+          ["Trail A (hours)", "3, 4, 5, 6, 7, 8, 9", "4", "6", "8", "8 − 4 = 4"],
+          ["Trail B (hours)", "2, 2, 3, 6, 9, 10, 25", "2", "6", "10", "10 − 2 = 8"]
+        ]
+      },
+      "example": {
+        "problem": "Compare the hiking times (in hours) on Trail A and Trail B in the table above using median and IQR.",
+        "steps": [
+          {
+            "say": "Check for outliers: Trail B has a 25-hour hike, far above the rest, so median and IQR are the right measures.",
+            "why": "Outliers distort the mean and MAD, while median and IQR ignore extreme ends."
+          },
+          {
+            "say": "Compare medians: both Trail A and Trail B have a median of 6 hours.",
+            "why": "A typical hike takes about 6 hours on either trail."
+          },
+          {
+            "say": "Compare IQRs: Trail A's IQR is 8 − 4 = 4 hours, while Trail B's IQR is 10 − 2 = 8 hours.",
+            "why": "Leaving out the single middle value (6), Q1 is the middle of the first 3 numbers and Q3 is the middle of the last 3 numbers."
+          },
+          {
+            "say": "Conclude: both trails have the same typical time (6 h), yet Trail A's middle half of hikers finish in half the spread (IQR 4 vs. 8), making Trail A more consistent.",
+            "why": "Smaller IQR means tighter middle values."
+          }
+        ],
+        "answer": "Same median (6 h), and Trail A is more consistent with half the IQR (4 h vs. 8 h)."
+      },
+      "try_it": [
+        {
+          "question": "Find the IQR of these 7 science lab scores: 72, 75, 79, 82, 85, 90, 94.",
+          "kind": "numeric",
+          "answer": "15",
+          "hints": [
+            "The scores are already ordered, and the median is 82. Split around 82 into lower half (72, 75, 79) and upper half (85, 90, 94).",
+            "Find Q1 (middle of the lower half) and Q3 (middle of the upper half), then compute Q3 − Q1."
+          ],
+          "solution": [
+            "Median (4th of 7 numbers) = 82.",
+            "Lower half (72, 75, 79) → Q1 = 75.",
+            "Upper half (85, 90, 94) → Q3 = 90.",
+            "IQR = 90 − 75 = 15."
+          ],
+          "wrong": [
+            {
+              "answer": "22",
+              "feedback": "22 is the overall range (94 − 72), not the IQR. Subtract Q1 from Q3."
+            },
+            {
+              "answer": "11",
+              "feedback": "Leave the single median (82) OUT of both halves before finding Q1 and Q3."
+            }
+          ]
+        },
+        {
+          "question": "Two pizza shops log delivery minutes for 7 random orders:\n• Shop A: 18, 20, 21, 22, 24, 25, 28\n• Shop B: 14, 15, 16, 22, 28, 30, 52\nWhich statement correctly compares Shop A and Shop B using median and IQR?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Both have a median of 22 minutes, and Shop A is more consistent because its IQR is 5 minutes compared to Shop B's 15 minutes.",
+            "Both have a median of 22 minutes, and Shop B is more consistent because its Q1 is 15.",
+            "Shop B is typically slower because its median is 25 minutes.",
+            "Shop A's IQR is 10 minutes and Shop B's IQR is 38 minutes."
+          ],
+          "answer": "Both have a median of 22 minutes, and Shop A is more consistent because its IQR is 5 minutes compared to Shop B's 15 minutes.",
+          "hints": [
+            "Find the median (4th of 7 values) for each shop, then find Q1 and Q3 from the 3-value lower and upper halves.",
+            "Subtract Q3 − Q1 for each shop and remember that a smaller IQR means more consistent."
+          ],
+          "solution": [
+            "Shop A: median = 22; Q1 = 20, Q3 = 25 → IQR = 25 − 20 = 5 minutes.",
+            "Shop B: median = 22; Q1 = 15, Q3 = 30 → IQR = 30 − 15 = 15 minutes.",
+            "Same median (22 min), and Shop A is much more consistent (IQR 5 vs. 15)."
+          ],
+          "wrong": [
+            {
+              "answer": "Both have a median of 22 minutes, and Shop B is more consistent because its Q1 is 15.",
+              "feedback": "Consistency comes from the width of the IQR (Q3 − Q1), not from having a smaller Q1."
+            },
+            {
+              "answer": "Shop B is typically slower because its median is 25 minutes.",
+              "feedback": "Count carefully to the 4th value of Shop B's ordered list: 14, 15, 16, 22, 28, 30, 52."
+            },
+            {
+              "answer": "Shop A's IQR is 10 minutes and Shop B's IQR is 38 minutes.",
+              "feedback": "10 and 38 are the overall ranges (max − min), not the IQRs (Q3 − Q1)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Remember the rule for splitting into halves: with an odd number of values, cross out the middle number before finding Q1 and Q3; with an even number, split right down the middle."
+    }
+  ],
+  "mistake": {
+    "problem": "Devon found the MAD of the data set 14, 16, 18, 20, 22 (mean = 18).",
+    "work": [
+      "14 − 18 = −4, 16 − 18 = −2, 18 − 18 = 0, 20 − 18 = +2, 22 − 18 = +4",
+      "Sum of differences: −4 + (−2) + 0 + 2 + 4 = 0",
+      "MAD = 0 ÷ 5 = 0"
+    ],
+    "what_went_wrong": "Devon kept negative signs when subtracting from the mean, so the values below 18 canceled out the values above 18! Signed differences from the mean ALWAYS add up to 0—even when a data set is widely spread out.",
+    "fix": "Take the **absolute** distance (always 0 or positive) for each value: 4, 2, 0, 2, 4. Add them (4 + 2 + 0 + 2 + 4 = 12) and divide by 5 to get MAD = 12 ÷ 5 = 2.4."
+  },
+  "summary": [
+    "To compare two populations, check both **center** (which is typically higher) and **spread** (which is more consistent).",
+    "Use **mean and MAD** when data sets are fairly symmetric without outliers; use **median and IQR** when there are outliers or skew.",
+    "Always order the data first for median and IQR, and always use positive distances from the mean for MAD."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Find the mean of this data set: 12, 15, 18, 21, 24.",
+      "kind": "numeric",
+      "answer": "18",
+      "hints": [
+        "Add all 5 numbers together.",
+        "Divide the sum by 5."
+      ],
+      "solution": [
+        "Sum: 12 + 15 + 18 + 21 + 24 = 90.",
+        "Mean: 90 ÷ 5 = 18."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 is the range (24 − 12), not the mean."
+        },
+        {
+          "answer": "90",
+          "feedback": "90 is the sum of the numbers. Divide by 5 to find the mean."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the MAD (mean absolute deviation) of this data set: 10, 12, 14, 16, 18 (mean = 14).",
+      "kind": "numeric",
+      "answer": "2.4",
+      "hints": [
+        "Find each value's positive distance from 14.",
+        "Add those five distances (4 + 2 + 0 + 2 + 4) and divide by 5."
+      ],
+      "solution": [
+        "Distances from 14: 4, 2, 0, 2, 4.",
+        "Sum of distances: 4 + 2 + 0 + 2 + 4 = 12.",
+        "MAD = 12 ÷ 5 = 2.4."
+      ],
+      "wrong": [
+        {
+          "answer": "0",
+          "feedback": "Make every distance from 14 positive (for example, |10 − 14| = 4) so low and high values don't cancel out."
+        },
+        {
+          "answer": "12",
+          "feedback": "12 is the total of all five distances. Divide by 5 to get the mean distance."
+        },
+        {
+          "answer": "8",
+          "feedback": "8 is the range (18 − 10), not the MAD."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the IQR of this ordered data set: 6, 9, 11, 14, 17, 20, 25.",
+      "kind": "numeric",
+      "answer": "11",
+      "hints": [
+        "The median is 14. Split the data around 14 into lower half (6, 9, 11) and upper half (17, 20, 25).",
+        "Find Q1 and Q3, then compute Q3 − Q1."
+      ],
+      "solution": [
+        "Median = 14.",
+        "Lower half (6, 9, 11) → Q1 = 9.",
+        "Upper half (17, 20, 25) → Q3 = 20.",
+        "IQR = 20 − 9 = 11."
+      ],
+      "wrong": [
+        {
+          "answer": "19",
+          "feedback": "19 is the overall range (25 − 6), not the IQR."
+        },
+        {
+          "answer": "8",
+          "feedback": "Check Q1 and Q3 without including the median 14 in either half: Q1 is the middle of 6, 9, 11 and Q3 is the middle of 17, 20, 25."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the IQR of this 8-value data set: 10, 12, 14, 16, 20, 24, 28, 32.",
+      "kind": "numeric",
+      "answer": "13",
+      "hints": [
+        "Because there are 8 values, split right down the middle into 4 values in the lower half and 4 values in the upper half.",
+        "Q1 is the mean of the two middle values of (10, 12, 14, 16), and Q3 is the mean of the two middle values of (20, 24, 28, 32)."
+      ],
+      "solution": [
+        "Lower half: 10, 12, 14, 16 → Q1 = (12 + 14) ÷ 2 = 13.",
+        "Upper half: 20, 24, 28, 32 → Q3 = (24 + 28) ÷ 2 = 26.",
+        "IQR = 26 − 13 = 13."
+      ],
+      "wrong": [
+        {
+          "answer": "22",
+          "feedback": "22 is the overall range (32 − 10), not the IQR."
+        },
+        {
+          "answer": "12",
+          "feedback": "Check Q3 carefully: the middle of 20, 24, 28, 32 is halfway between 24 and 28."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two swim teams record 50-meter freestyle times (in seconds) for 5 swimmers:\n• Dolphins: 31, 33, 35, 36, 40 (mean = 35)\n• Sharks: 28, 32, 34, 38, 43 (mean = 35)\nHow much smaller is the Dolphins' MAD than the Sharks' MAD, in seconds?",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "Compute the MAD for the Dolphins (distances from 35) and the MAD for the Sharks (distances from 35).",
+        "Subtract the Dolphins' MAD from the Sharks' MAD."
+      ],
+      "solution": [
+        "Dolphins distances from 35: 4, 2, 0, 1, 5 → sum = 12 → MAD = 12 ÷ 5 = 2.4 s.",
+        "Sharks distances from 35: 7, 3, 1, 3, 8 → sum = 22 → MAD = 22 ÷ 5 = 4.4 s.",
+        "Difference: 4.4 − 2.4 = 2 seconds smaller."
+      ],
+      "wrong": [
+        {
+          "answer": "2.4",
+          "feedback": "2.4 is the Dolphins' MAD by itself. Subtract it from the Sharks' MAD to find how much smaller it is."
+        },
+        {
+          "answer": "4.4",
+          "feedback": "4.4 is the Sharks' MAD by itself. Subtract the Dolphins' MAD from it."
+        },
+        {
+          "answer": "10",
+          "feedback": "10 is the difference in the distance sums (22 − 12). Divide each sum by 5 swimmers before subtracting."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two bike-repair shops log how many days repairs took for 7 recent bikes:\n• Shop X: 2, 3, 3, 4, 5, 5, 6\n• Shop Y: 1, 2, 2, 4, 6, 7, 20\nWhich comparison is best supported by median and IQR?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Both shops have the same typical repair time (median 4 days), and Shop X is more consistent (IQR 2 days vs. 5 days).",
+        "Shop Y is typically slower because its median is 6 days.",
+        "Both shops have a median of 4 days, and Shop Y is more consistent because its Q1 is smaller.",
+        "Shop X has a wider middle spread because 6 is larger than 5."
+      ],
+      "answer": "Both shops have the same typical repair time (median 4 days), and Shop X is more consistent (IQR 2 days vs. 5 days).",
+      "hints": [
+        "Find the 4th (middle) value of each 7-value list, then find Q1 and Q3 for each shop.",
+        "Remember: a smaller IQR means the middle 50% of repair times vary less."
+      ],
+      "solution": [
+        "Shop X: median = 4; lower half (2, 3, 3) → Q1 = 3; upper half (5, 5, 6) → Q3 = 5 → IQR = 5 − 3 = 2 days.",
+        "Shop Y: median = 4; lower half (1, 2, 2) → Q1 = 2; upper half (6, 7, 20) → Q3 = 7 → IQR = 7 − 2 = 5 days.",
+        "Both have median 4 days, and Shop X has a smaller IQR (2 vs. 5), so Shop X is more consistent."
+      ],
+      "wrong": [
+        {
+          "answer": "Shop Y is typically slower because its median is 6 days.",
+          "feedback": "Count to the 4th value in Shop Y's list (1, 2, 2, 4, 6, 7, 20): 6 is the mean (42 ÷ 7 = 6), pulled up by the 20-day outlier, not the median."
+        },
+        {
+          "answer": "Both shops have a median of 4 days, and Shop Y is more consistent because its Q1 is smaller.",
+          "feedback": "Consistency is measured by Q3 − Q1 (the width of the middle 50%), not by how small Q1 is."
+        },
+        {
+          "answer": "Shop X has a wider middle spread because 6 is larger than 5.",
+          "feedback": "Compare Q3 − Q1 for each shop: 5 − 3 = 2 for Shop X vs. 7 − 2 = 5 for Shop Y."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two school greenhouses grow basil plants for 3 weeks and measure the heights (in cm) of 6 plants each:\n• Greenhouse 1: 15, 16, 17, 19, 20, 21\n• Greenhouse 2: 10, 11, 12, 18, 19, 20\nHow many times as large is Greenhouse 2's MAD as Greenhouse 1's MAD?",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "First find the mean of Greenhouse 1 (18 cm) and Greenhouse 2 (15 cm).",
+        "Compute both MADs (divide each distance sum by 6 plants), then divide Greenhouse 2's MAD by Greenhouse 1's MAD."
+      ],
+      "solution": [
+        "Greenhouse 1: sum = 108 → mean = 18. Distances from 18: 3, 2, 1, 1, 2, 3 → sum = 12 → MAD = 12 ÷ 6 = 2 cm.",
+        "Greenhouse 2: sum = 90 → mean = 15. Distances from 15: 5, 4, 3, 3, 4, 5 → sum = 24 → MAD = 24 ÷ 6 = 4 cm.",
+        "Ratio: 4 ÷ 2 = 2 times as large."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "4 is Greenhouse 2's MAD by itself. Divide it by Greenhouse 1's MAD."
+        },
+        {
+          "answer": "3",
+          "feedback": "3 is the difference between the two means (18 − 15). Compare their MADs by dividing."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Two classes compare how many books students read over summer break:\n• Class A: 4, 5, 5, 6, 7, 8, 9\n• Class B: 3, 4, 5, 6, 7, 8, 51\nWhy should you compare **medians and IQRs** here rather than **means and MADs**?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Class B's extreme outlier (51 books) pulls Class B's mean and MAD way up, hiding the fact that both classes have the same median (6) and very similar IQRs (3 vs. 4).",
+        "Means and MADs only work when a list has an even number of values.",
+        "Because Class A has two 5s, its mean cannot be computed.",
+        "Class A's median is 51, which matches Class B."
+      ],
+      "answer": "Class B's extreme outlier (51 books) pulls Class B's mean and MAD way up, hiding the fact that both classes have the same median (6) and very similar IQRs (3 vs. 4).",
+      "hints": [
+        "Compare the middle values (median) and middle spreads (IQR) of both classes, then notice what 51 does to Class B.",
+        "How does 51 affect Class B's mean (12) and MAD compared to its median (6)?"
+      ],
+      "solution": [
+        "Six of the seven students in Class B read 3 to 8 books—nearly identical to Class A (median 6, IQR = 8 − 4 = 4 vs. Class A's median 6, IQR = 8 − 5 = 3). The single outlier 51 pulls Class B's mean up to 12, making median and IQR the fair comparison."
+      ],
+      "wrong": [
+        {
+          "answer": "Means and MADs only work when a list has an even number of values.",
+          "feedback": "You can compute a mean and MAD for any number of values—they are avoided here because of the outlier 51, not because 7 is odd."
+        },
+        {
+          "answer": "Because Class A has two 5s, its mean cannot be computed.",
+          "feedback": "Repeated values are completely fine when finding a mean."
+        },
+        {
+          "answer": "Class A's median is 51, which matches Class B.",
+          "feedback": "51 is Class B's maximum value, not Class A's median."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Look at these two 7-value data sets:\n• Set 1: 10, 12, 13, 20, 27, 28, 30\n• Set 2: 10, 18, 19, 20, 21, 22, 30\nBoth sets have the same median (20) and the same overall range (30 − 10 = 20). Which statement explains how their **IQRs** still show a real difference?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Set 2's IQR is much smaller (4 vs. 16), showing that Set 2's middle values pack tightly near 20 even though the outer ends reach 10 and 30.",
+        "Set 1's IQR is smaller because 12 is less than 18.",
+        "If two sets have the same median and range, their IQRs must always be equal.",
+        "Set 2 has a larger IQR because 22 is closer to 20 than 28 is."
+      ],
+      "answer": "Set 2's IQR is much smaller (4 vs. 16), showing that Set 2's middle values pack tightly near 20 even though the outer ends reach 10 and 30.",
+      "hints": [
+        "Compute Q1 and Q3 for Set 1 (12 and 28) and for Set 2 (18 and 22).",
+        "Compare Set 1's IQR (28 − 12) with Set 2's IQR (22 − 18)."
+      ],
+      "solution": [
+        "Set 1: Q1 = 12, Q3 = 28 → IQR = 28 − 12 = 16.",
+        "Set 2: Q1 = 18, Q3 = 22 → IQR = 22 − 18 = 4.",
+        "Even with identical medians (20) and ranges (20), Set 2's IQR is 4 times smaller because its middle half clusters tightly around 20."
+      ],
+      "wrong": [
+        {
+          "answer": "Set 1's IQR is smaller because 12 is less than 18.",
+          "feedback": "IQR is Q3 − Q1, not Q1 by itself: 28 − 12 = 16 is much wider than 22 − 18 = 4."
+        },
+        {
+          "answer": "If two sets have the same median and range, their IQRs must always be equal.",
+          "feedback": "Range only looks at min and max, while IQR looks at the middle half (Q1 to Q3), which can be very tight or very wide."
+        },
+        {
+          "answer": "Set 2 has a larger IQR because 22 is closer to 20 than 28 is.",
+          "feedback": "Values clustering closer to 20 make Q3 − Q1 SMALLER, not larger."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A data set of daily screen-free minutes is 12, 14, 15, 16, 17, 18, 62. How do the mean and median change if the outlier 62 is removed?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The mean drops sharply (from 22 to 15.3), while the median barely moves (from 16 to 15.5).",
+        "The median drops sharply while the mean stays at 22.",
+        "Both the mean and the median increase.",
+        "Neither the mean nor the median changes."
+      ],
+      "answer": "The mean drops sharply (from 22 to 15.3), while the median barely moves (from 16 to 15.5).",
+      "hints": [
+        "Find the mean and median with 62 included: sum = 154, mean = 22, median = 16.",
+        "Now remove 62 and check the new mean (92 ÷ 6) and new median (middle of 15 and 16)."
+      ],
+      "solution": [
+        "With 62: mean = 154 ÷ 7 = 22, median = 16.",
+        "Without 62: mean = 92 ÷ 6 ≈ 15.3, median = (15 + 16) ÷ 2 = 15.5.",
+        "Removing the outlier drops the mean sharply by nearly 7 minutes, while the median shifts by only 0.5."
+      ],
+      "wrong": [
+        {
+          "answer": "The median drops sharply while the mean stays at 22.",
+          "feedback": "The mean depends directly on every value's size, so removing 62 drops the mean sharply while barely nudging the median."
+        },
+        {
+          "answer": "Both the mean and the median increase.",
+          "feedback": "62 is the highest value—removing a high value pulls both measures down, not up."
+        },
+        {
+          "answer": "Neither the mean nor the median changes.",
+          "feedback": "Removing an outlier of 62 lowers the mean dramatically."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the median of this unordered data set: 24, 19, 31, 22, 28, 25.",
+      "kind": "numeric",
+      "answer": "24.5",
+      "hints": [
+        "First put all 6 numbers in order from least to greatest.",
+        "With 6 numbers, average the 3rd and 4th numbers in the ordered list."
+      ],
+      "solution": [
+        "Ordered list: 19, 22, 24, 25, 28, 31.",
+        "The two middle numbers are 24 and 25.",
+        "Median: (24 + 25) ÷ 2 = 24.5."
+      ],
+      "wrong": [
+        {
+          "answer": "26.5",
+          "feedback": "It looks like you averaged the middle numbers (31 and 22) WITHOUT ordering the list first."
+        },
+        {
+          "answer": "24",
+          "feedback": "When there is an even count of numbers (6), the median is halfway between BOTH middle values (24 and 25)."
+        },
+        {
+          "answer": "25",
+          "feedback": "25 is only the 4th value. Average the 3rd and 4th values in the ordered list."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Two cross-country squads run 8 time trials (minutes):\n• North Squad: 22, 16, 20, 18, 24, 17, 21, 38\n• South Squad: 19, 15, 28, 20, 17, 27, 22, 26\nBecause North Squad has an outlier (38), compare the two squads using IQR. How much smaller is North Squad's IQR than South Squad's IQR, in minutes?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Order BOTH lists from least to greatest first! Each list has 8 numbers, so split each into a 4-number lower half and a 4-number upper half.",
+        "Find Q1 and Q3 for North Squad (17.5 and 23) and for South Squad (18 and 26.5), compute both IQRs, and subtract."
+      ],
+      "solution": [
+        "North Squad ordered: 16, 17, 18, 20 | 21, 22, 24, 38.",
+        "North Q1 = (17 + 18) ÷ 2 = 17.5; North Q3 = (22 + 24) ÷ 2 = 23 → North IQR = 23 − 17.5 = 5.5.",
+        "South Squad ordered: 15, 17, 19, 20 | 22, 26, 27, 28.",
+        "South Q1 = (17 + 19) ÷ 2 = 18; South Q3 = (26 + 27) ÷ 2 = 26.5 → South IQR = 26.5 − 18 = 8.5.",
+        "Difference in IQRs: 8.5 − 5.5 = 3 minutes smaller."
+      ],
+      "wrong": [
+        {
+          "answer": "5.5",
+          "feedback": "5.5 is North Squad's IQR by itself. Subtract it from South Squad's IQR."
+        },
+        {
+          "answer": "8.5",
+          "feedback": "8.5 is South Squad's IQR by itself. Subtract North Squad's IQR from it."
+        },
+        {
+          "answer": "9",
+          "feedback": "9 is the difference between the overall ranges (22 − 13). Compare their IQRs (Q3 − Q1), not their ranges."
+        }
+      ]
+    }
+  ]
+}
