@@ -1,0 +1,827 @@
+{
+  "version": 2,
+  "skill_id": "7.unique-triangles",
+  "title": "When conditions make a unique triangle",
+  "hook": "Two students in geometry club follow the exact same clue card to cut felt pennants: \"Make a triangle with angles 50°, 60°, and 70°.\" When they hold up their finished pennants, one fits on a notebook while the other spans half a wall! Why do some sets of side and angle clues lock in ONE exact triangle, others allow MANY different triangles, and others make NO triangle at all?",
+  "goal": "I can decide whether given side and angle conditions make exactly one unique triangle, more than one triangle, or no triangle at all.",
+  "vocabulary": [
+    {
+      "term": "unique triangle",
+      "meaning": "when given clues force every matching triangle to have the exact same size and shape (rotations and flips count as the same triangle)",
+      "example": "Sides 6 cm, 8 cm, and 10 cm make one unique triangle—turning it upside down does not make a new one."
+    },
+    {
+      "term": "included angle",
+      "meaning": "the angle formed directly between two given sides (where those two sides meet)",
+      "example": "In SAS, the given angle sits right at the corner joining the two given sides."
+    },
+    {
+      "term": "included side",
+      "meaning": "the side connecting the corners of two given angles",
+      "example": "In ASA, the two given angles sit at opposite ends of the given side."
+    },
+    {
+      "term": "ambiguous (swinging) case",
+      "meaning": "when two sides and a non-included angle (SSA) let the opposite side swing across the base in two different places, forming two different triangles",
+      "example": "An angle of 30°, an adjacent side of 10 cm, and an opposite side of 6 cm make two different triangles."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Two angles of a triangle measure 38° and 67°. What is the measure of the third angle, in degrees?",
+      "kind": "numeric",
+      "answer": "75",
+      "hints": [
+        "All three angles of any triangle add up to 180°.",
+        "Add 38 + 67, then subtract from 180."
+      ],
+      "solution": [
+        "38 + 67 = 105°.",
+        "180 − 105 = 75°."
+      ],
+      "wrong": [
+        {
+          "answer": "105",
+          "feedback": "105° is the sum of the two known angles. Subtract 105 from 180 to find the third angle."
+        },
+        {
+          "answer": "85",
+          "feedback": "Check 180 − 105 carefully: 180 − 100 = 80, then subtract 5 more."
+        }
+      ]
+    },
+    {
+      "question": "Which set of three side lengths CANNOT form a triangle?",
+      "kind": "multiple_choice",
+      "choices": [
+        "4 cm, 7 cm, 10 cm",
+        "5 cm, 6 cm, 11 cm",
+        "6 cm, 8 cm, 12 cm",
+        "7 cm, 7 cm, 9 cm"
+      ],
+      "answer": "5 cm, 6 cm, 11 cm",
+      "hints": [
+        "In each choice, add the two shortest side lengths together.",
+        "Remember: a tie equals a flat line, not a triangle."
+      ],
+      "solution": [
+        "4 + 7 = 11 > 10 (works).",
+        "5 + 6 = 11 = 11 (tie, lies flat, CANNOT form a triangle).",
+        "6 + 8 = 14 > 12 (works).",
+        "7 + 7 = 14 > 9 (works)."
+      ],
+      "wrong": [
+        {
+          "answer": "4 cm, 7 cm, 10 cm",
+          "feedback": "4 + 7 = 11 is strictly greater than 10, so those sides form a triangle."
+        },
+        {
+          "answer": "6 cm, 8 cm, 12 cm",
+          "feedback": "6 + 8 = 14 is strictly greater than 12, so those sides form a triangle."
+        },
+        {
+          "answer": "7 cm, 7 cm, 9 cm",
+          "feedback": "7 + 7 = 14 is strictly greater than 9, so those sides form an isosceles triangle."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "First check: can the clues make ANY triangle?",
+      "read": [
+        "Before asking whether clues make one triangle or many, run a **validity check**—because impossible clues make **zero triangles**!",
+        "There are two common ways clues fail. **1. Side failure:** three given sides break the triangle inequality (the two shortest sides add up to less than or equal to the longest side, `a + b ≤ c`).",
+        "**2. Angle-sum failure:** three given angles do not add up to `180°` (too small or too big), OR two given angles already add up to **`180°` or more**, leaving `0°` or less for the third corner!"
+      ],
+      "model": {
+        "caption": "How clues fail to make any triangle (0 triangles)",
+        "rows": [
+          ["Clue card", "What to check", "Result"],
+          ["Sides: 4 in, 5 in, 9 in", "4 + 5 = 9 (tie, not > 9)", "0 triangles (lies flat)"],
+          ["Angles: 50°, 60°, 80°", "50 + 60 + 80 = 190° ≠ 180°", "0 triangles (sum not 180°)"],
+          ["Angles: 95°, 90° and side 6 cm", "95 + 90 = 185° ≥ 180°", "0 triangles (no room for 3rd angle)"]
+        ]
+      },
+      "example": {
+        "problem": "Test two clue cards: Card A has angles 40°, 55°, and 75°; Card B has sides 6 cm, 7 cm, and 14 cm. Can either card make a triangle?",
+        "steps": [
+          {
+            "say": "Check Card A's angle sum: 40 + 55 + 75 = 170°.",
+            "why": "Every triangle's three angles must add up to exactly 180°."
+          },
+          {
+            "say": "Since 170° ≠ 180°, Card A makes 0 triangles.",
+            "why": "The sides would never close into three corners."
+          },
+          {
+            "say": "Check Card B with the triangle inequality: 6 + 7 = 13 cm, and 13 < 14.",
+            "why": "The two shortest sides fall short of the 14 cm side, so Card B also makes 0 triangles."
+          }
+        ],
+        "answer": "Neither Card A nor Card B can make any triangle."
+      },
+      "try_it": [
+        {
+          "question": "Which set of conditions makes NO triangle at all?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Angles of 45°, 65°, and 80°",
+            "Sides of 5 in, 7 in, and 9 in",
+            "Angles of 30°, 60°, and 90°",
+            "Sides of 8 cm, 8 cm, and 10 cm"
+          ],
+          "answer": "Angles of 45°, 65°, and 80°",
+          "hints": [
+            "Check the angle sum of any all-angle set (must equal 180°), and check the triangle inequality for side sets.",
+            "Compute 45 + 65 + 80."
+          ],
+          "solution": [
+            "45 + 65 + 80 = 190°, which does not equal 180°—so no triangle can have those three angles!",
+            "The other three choices all pass (5 + 7 > 9; 30 + 60 + 90 = 180; 8 + 8 > 10)."
+          ],
+          "wrong": [
+            {
+              "answer": "Sides of 5 in, 7 in, and 9 in",
+              "feedback": "5 + 7 = 12 > 9, so those three sides do form a triangle."
+            },
+            {
+              "answer": "Angles of 30°, 60°, and 90°",
+              "feedback": "30 + 60 + 90 = 180°, so those angles form (many) right triangles."
+            },
+            {
+              "answer": "Sides of 8 cm, 8 cm, and 10 cm",
+              "feedback": "8 + 8 = 16 > 10, so those sides form an isosceles triangle."
+            }
+          ]
+        },
+        {
+          "question": "How many triangles can be constructed with two angles measuring 110° and 75° and a side of 8 cm between them?",
+          "kind": "multiple_choice",
+          "choices": [
+            "No triangle (0 triangles)",
+            "Exactly one unique triangle",
+            "Exactly two different triangles",
+            "Infinitely many triangles"
+          ],
+          "answer": "No triangle (0 triangles)",
+          "hints": [
+            "Even though ASA usually locks in a triangle, run the angle-sum validity check FIRST!",
+            "Add 110° + 75° and compare to 180°."
+          ],
+          "solution": [
+            "110 + 75 = 185°, which is already greater than 180°.",
+            "Because there is nothing left for a third angle (the two rays open away from each other and never meet), 0 triangles can be made."
+          ],
+          "wrong": [
+            {
+              "answer": "Exactly one unique triangle",
+              "feedback": "ASA only makes a unique triangle when the two given angles add up to LESS than 180°! Here 110 + 75 = 185°."
+            },
+            {
+              "answer": "Exactly two different triangles",
+              "feedback": "Add the two angles first: 110 + 75 = 185° already breaks the 180° limit for all three angles."
+            },
+            {
+              "answer": "Infinitely many triangles",
+              "feedback": "Check 110 + 75 = 185°—no triangle can have two angles summing to 180° or more."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always run the validity check first! Even an 'ASA' or 'SSS' card makes zero triangles if the angles exceed 180° or the sides fail a + b > c."
+    },
+    {
+      "heading": "Conditions that lock in ONE unique triangle",
+      "read": [
+        "Once clues pass the validity check, four famous recipes lock in **exactly one unique triangle** (remember: rotating, sliding, or flipping a triangle still counts as the **same** unique triangle, because all sides and angles match!).",
+        "**1. SSS (three sides):** knowing all three lengths fixes every angle—nothing can wiggle. **2. SAS (two sides and the included angle between them):** pinning two lengths at a fixed corner angle leaves only one straight path connecting their tips.",
+        "**3. ASA (two angles and the included side between them):** shooting two fixed rays from each end of a fixed base forces them to cross at one exact point. **4. AAS (two angles and a non-included side):** since `180°` minus two angles automatically tells you the third angle, AAS turns right into ASA—so it locks in one unique triangle too!"
+      ],
+      "model": {
+        "caption": "The four recipes that lock in ONE unique triangle (when valid)",
+        "rows": [
+          ["Recipe", "What is given", "Validity check", "Why it is unique"],
+          ["SSS", "3 side lengths", "Two shortest > longest", "Rigid triangle—angles cannot change"],
+          ["SAS", "2 sides + angle BETWEEN them", "Angle < 180° (and > 0°)", "Only one segment connects the two fixed tips"],
+          ["ASA", "2 angles + side BETWEEN them", "Sum of 2 angles < 180°", "Two rays from the base meet at one point"],
+          ["AAS", "2 angles + side NOT between them", "Sum of 2 angles < 180°", "3rd angle = 180 − A − B, which turns it into ASA"]
+        ]
+      },
+      "example": {
+        "problem": "Decide how many triangles each valid clue card makes: Card 1 gives sides 6 cm, 8 cm, and 10 cm; Card 2 gives angles 40° and 70° with a 9 cm side between them.",
+        "steps": [
+          {
+            "say": "Card 1 gives three side lengths (SSS). Check validity: 6 + 8 = 14 > 10. ✓",
+            "why": "Every valid SSS set locks in one rigid shape and size."
+          },
+          {
+            "say": "Conclusion for Card 1: exactly one unique triangle.",
+            "why": "Turning or flipping that 6-8-10 triangle does not create a different triangle."
+          },
+          {
+            "say": "Card 2 gives two angles and the included side between them (ASA). Check validity: 40 + 70 = 110° < 180°. ✓",
+            "why": "The third angle must be 180 − 110 = 70°, and the 9 cm side fixes the exact scale."
+          },
+          {
+            "say": "Conclusion for Card 2: exactly one unique triangle.",
+            "why": "Every valid ASA condition locks in one unique triangle."
+          }
+        ],
+        "answer": "Both Card 1 and Card 2 make exactly one unique triangle."
+      },
+      "try_it": [
+        {
+          "question": "How many different triangles can be made with sides of 7 cm and 10 cm and a 55° angle between them?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Exactly one unique triangle",
+            "No triangle (0 triangles)",
+            "Two different triangles",
+            "Infinitely many triangles"
+          ],
+          "answer": "Exactly one unique triangle",
+          "hints": [
+            "Notice where the 55° angle sits: BETWEEN the 7 cm and 10 cm sides (SAS).",
+            "Once two sides are fixed at a 55° corner, how many ways can you connect their open ends?"
+          ],
+          "solution": [
+            "Two sides (7 cm, 10 cm) and the included angle (55°) is SAS.",
+            "Only one straight segment can connect the ends of the 7 cm and 10 cm sides, making exactly one unique triangle."
+          ],
+          "wrong": [
+            {
+              "answer": "No triangle (0 triangles)",
+              "feedback": "Any two positive side lengths with an angle between 0° and 180° between them always close into a triangle!"
+            },
+            {
+              "answer": "Two different triangles",
+              "feedback": "Swinging happens only when the angle is NOT between the two given sides (SSA). Here the angle IS between them (SAS)."
+            },
+            {
+              "answer": "Infinitely many triangles",
+              "feedback": "Both side lengths are fixed (7 cm and 10 cm), so the triangle cannot stretch or shrink."
+            }
+          ]
+        },
+        {
+          "question": "Which clue card locks in ONE unique triangle?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Angles of 35° and 85°, with a 6-inch side between them",
+            "Angles of 35°, 60°, and 85° (no side lengths given)",
+            "Sides of 4 inches, 5 inches, and 10 inches",
+            "Angles of 100° and 85°, with a 6-inch side between them"
+          ],
+          "answer": "Angles of 35° and 85°, with a 6-inch side between them",
+          "hints": [
+            "Run the validity check on every choice first (180° limit and triangle inequality).",
+            "Then check whether at least one side length is given to lock the size."
+          ],
+          "solution": [
+            "35° and 85° add up to 120° (< 180°), and the 6-inch side between them (ASA) locks in the size → 1 unique triangle.",
+            "Choice 2 has no side lengths (many triangles); Choice 3 fails 4 + 5 > 10 (0 triangles); Choice 4 has 100 + 85 = 185° > 180° (0 triangles)."
+          ],
+          "wrong": [
+            {
+              "answer": "Angles of 35°, 60°, and 85° (no side lengths given)",
+              "feedback": "Three angles add to 180°, yet without any side length you can stretch or shrink the triangle into infinitely many sizes!"
+            },
+            {
+              "answer": "Sides of 4 inches, 5 inches, and 10 inches",
+              "feedback": "Check the triangle inequality: 4 + 5 = 9 is less than 10, so those sides make 0 triangles."
+            },
+            {
+              "answer": "Angles of 100° and 85°, with a 6-inch side between them",
+              "feedback": "Check the angle sum: 100 + 85 = 185° already exceeds 180°, so no triangle can exist."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice why AAS works too: knowing two angles always gives you the third angle for free (180 − A − B), turning AAS right back into ASA!"
+    },
+    {
+      "heading": "When valid clues make MORE THAN ONE triangle",
+      "read": [
+        "Some valid clue cards do NOT lock everything down—they let you build **more than one** genuinely different triangle!",
+        "**Case 1 — AAA (angles only, summing to 180°):** three angles fix the **shape** (making all results similar), yet leave the **size** completely open. Draw a `50°-60°-70°` triangle at `3 cm` wide, `6 cm` wide, or `300 m` wide—you get **infinitely many** different triangles!",
+        "**Case 2 — SSA (two sides and a non-included angle):** imagine fixing a `30°` corner with a `10 cm` side along the top, `5 cm` above the bottom ray. Now hang a **`6 cm`** side from the tip like a swinging gate! Because `6 cm` is longer than the `5 cm` gap yet shorter than the `10 cm` side, an arc of radius `6 cm` crosses the bottom ray in **two different spots**—making **two different triangles** (one with an acute corner, one with an obtuse corner)."
+      ],
+      "model": {
+        "caption": "Conditions that make MORE than one triangle",
+        "rows": [
+          ["Pattern", "Example", "How many triangles?", "Why it isn't unique"],
+          ["AAA (3 angles summing to 180°)", "Angles 50°, 60°, 70°", "Infinitely many", "No side length fixes the size (zoom in or out)"],
+          ["2 angles only (summing < 180°)", "Angles 40°, 80°", "Infinitely many", "3rd angle is 60°, still no side length to fix size"],
+          ["SSA (swinging gate)", "Angle 30°, adjacent 10 cm, opposite 6 cm", "2 different triangles", "6 cm reaches the 5 cm height and swings to hit the base twice"]
+        ]
+      },
+      "example": {
+        "problem": "Compare two clue cards: Card X gives angles 45°, 65°, and 70°; Card Y gives a 30° angle, an adjacent side of 10 cm, and an opposite side of 6 cm. How many triangles does each card make?",
+        "steps": [
+          {
+            "say": "Check Card X: 45 + 65 + 70 = 180°, so triangles exist, yet zero side lengths are given (AAA).",
+            "why": "Without a side length, you can scale the same shape to any size."
+          },
+          {
+            "say": "Conclusion for Card X: infinitely many triangles (more than one).",
+            "why": "Changing size creates different, non-congruent triangles."
+          },
+          {
+            "say": "Check Card Y: two sides (10 cm and 6 cm) and a non-included 30° angle (SSA).",
+            "why": "In a 30° corner, a 10 cm side sits 5 cm above the bottom ray, so the 6 cm opposite side swings across and hits the base in two places."
+          },
+          {
+            "say": "Conclusion for Card Y: 2 different triangles (more than one).",
+            "why": "One triangle leans left (obtuse corner) and the other leans right (acute corner)."
+          }
+        ],
+        "answer": "Card X makes infinitely many triangles; Card Y makes 2 different triangles."
+      },
+      "try_it": [
+        {
+          "question": "How many triangles can be made with angles measuring 40°, 65°, and 75° (with no side lengths given)?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Infinitely many triangles",
+            "Exactly one unique triangle",
+            "No triangle (0 triangles)",
+            "Exactly two triangles"
+          ],
+          "answer": "Infinitely many triangles",
+          "hints": [
+            "First check whether 40 + 65 + 75 equals 180°.",
+            "Since no side length is fixed, can you draw a tiny version and a giant version with the same angles?"
+          ],
+          "solution": [
+            "40 + 65 + 75 = 180°, so valid triangles exist.",
+            "With zero side lengths fixed (AAA), you can resize the triangle endlessly—giving infinitely many triangles."
+          ],
+          "wrong": [
+            {
+              "answer": "Exactly one unique triangle",
+              "feedback": "Three angles fix the shape, yet without at least one side length you can stretch or shrink the triangle into many sizes."
+            },
+            {
+              "answer": "No triangle (0 triangles)",
+              "feedback": "Check the sum: 40 + 65 + 75 = 180°, so triangles with these angles definitely exist."
+            },
+            {
+              "answer": "Exactly two triangles",
+              "feedback": "Any scale factor (× 2, × 3, × 10, × 0.5…) makes a new size, so there are infinitely many, not two."
+            }
+          ]
+        },
+        {
+          "question": "Which change would turn the clue card \"angles 50°, 60°, and 70°\" into conditions for ONE unique triangle?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Fix the length of the side opposite the 60° angle as 8 cm.",
+            "Say the three angles must add up to 180°.",
+            "Require the triangle to be acute.",
+            "Draw the triangle rotated sideways."
+          ],
+          "answer": "Fix the length of the side opposite the 60° angle as 8 cm.",
+          "hints": [
+            "What is missing from an AAA clue card that allows infinitely many sizes?",
+            "Adding one side length turns AAA into ASA / AAS."
+          ],
+          "solution": [
+            "Fixing one specific side (8 cm opposite 60°) locks the overall scale, turning AAA into ASA/AAS and forcing exactly one unique triangle."
+          ],
+          "wrong": [
+            {
+              "answer": "Say the three angles must add up to 180°.",
+              "feedback": "50 + 60 + 70 already equals 180°—that doesn't fix the size of the triangle."
+            },
+            {
+              "answer": "Require the triangle to be acute.",
+              "feedback": "50°, 60°, and 70° are already acute! You still need a side length to lock the size."
+            },
+            {
+              "answer": "Draw the triangle rotated sideways.",
+              "feedback": "Rotating a triangle keeps it the same, yet you can still draw a giant one and a tiny one unless a side length is fixed."
+            }
+          ]
+        }
+      ],
+      "mentor": "Think of AAA as a photo zoom: the angles keep the shape identical, and only a side length locks the zoom level!"
+    }
+  ],
+  "mistake": {
+    "problem": "Sofia checked how many triangles can be made with angles of 45°, 65°, and 70°.",
+    "work": [
+      "45 + 65 + 70 = 180°.",
+      "Every single corner of the triangle is given!",
+      "So these conditions make ONE unique triangle."
+    ],
+    "what_went_wrong": "Sofia proved that a triangle CAN exist (`180°`), yet forgot that angles alone do not fix **size**! You can draw a `45°-65°-70°` triangle whose longest side is `2 cm`, `5 cm`, or `50 m`—and all of them match the clues.",
+    "fix": "Three angles summing to `180°` (AAA) make **infinitely many** (more than one) similar triangles. To lock in **one unique** triangle, you need at least **one side length** too (as in SSS, SAS, ASA, or AAS)."
+  },
+  "summary": [
+    "Always run the validity check first: sides fail (0 triangles) if a + b ≤ c, and angles fail (0 triangles) if three angles don't sum to 180° or two angles sum to ≥ 180°.",
+    "Valid SSS, SAS, ASA, and AAS conditions lock in ONE unique triangle (rotations and flips count as the same triangle).",
+    "Valid AAA conditions make infinitely many triangles (shape fixed, size open), and valid SSA conditions can swing into two different triangles."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "How many triangles can be constructed with angles measuring 40°, 75°, and 65° (with no side lengths given)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "More than one (infinitely many) triangle",
+        "Exactly one unique triangle",
+        "No triangle (0 triangles)",
+        "Exactly two triangles"
+      ],
+      "answer": "More than one (infinitely many) triangle",
+      "hints": [
+        "Check 40 + 75 + 65 first.",
+        "Without any side length, is the size locked?"
+      ],
+      "solution": [
+        "40 + 75 + 65 = 180°, so triangles with these angles exist.",
+        "With no side length fixed (AAA), the triangle can be scaled to infinitely many sizes."
+      ],
+      "wrong": [
+        {
+          "answer": "Exactly one unique triangle",
+          "feedback": "Angles fix the shape, yet without a side length you can stretch or shrink the triangle into many sizes."
+        },
+        {
+          "answer": "No triangle (0 triangles)",
+          "feedback": "Add the angles: 40 + 75 + 65 = 180°, so triangles definitely exist."
+        },
+        {
+          "answer": "Exactly two triangles",
+          "feedback": "Any scale factor creates another valid triangle, so there are infinitely many sizes."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "How many triangles can be constructed with side lengths of 4 m, 6 m, and 11 m?",
+      "kind": "multiple_choice",
+      "choices": [
+        "No triangle (0 triangles)",
+        "Exactly one unique triangle",
+        "Two different triangles",
+        "Infinitely many triangles"
+      ],
+      "answer": "No triangle (0 triangles)",
+      "hints": [
+        "Run the triangle inequality check before thinking about SSS!",
+        "Add the two shortest sides (4 + 6) and compare to 11."
+      ],
+      "solution": [
+        "4 + 6 = 10, which is less than 11.",
+        "The two shorter sides cannot reach across the 11 m side, so 0 triangles can be made."
+      ],
+      "wrong": [
+        {
+          "answer": "Exactly one unique triangle",
+          "feedback": "SSS only makes one unique triangle AFTER passing the triangle inequality! Here 4 + 6 = 10 < 11."
+        },
+        {
+          "answer": "Two different triangles",
+          "feedback": "Check 4 + 6 = 10 against 11—the sides cannot even connect once."
+        },
+        {
+          "answer": "Infinitely many triangles",
+          "feedback": "Check the triangle inequality: 4 + 6 < 11 means zero triangles are possible."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "How many triangles can be constructed with side lengths of 8 cm and 11 cm and an included angle of 62° between them?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Exactly one unique triangle",
+        "No triangle (0 triangles)",
+        "Two different triangles",
+        "Infinitely many triangles"
+      ],
+      "answer": "Exactly one unique triangle",
+      "hints": [
+        "Two sides and the angle BETWEEN them is SAS.",
+        "Is the angle strictly between 0° and 180°?"
+      ],
+      "solution": [
+        "Two given sides (8 cm, 11 cm) joined at a fixed 62° angle (SAS) leave only one segment connecting their ends.",
+        "This locks in exactly one unique triangle."
+      ],
+      "wrong": [
+        {
+          "answer": "No triangle (0 triangles)",
+          "feedback": "Any two side lengths joined at an angle under 180° always close into a triangle."
+        },
+        {
+          "answer": "Two different triangles",
+          "feedback": "Two triangles can happen in SSA (non-included angle), whereas here the 62° angle is directly between the 8 cm and 11 cm sides (SAS)."
+        },
+        {
+          "answer": "Infinitely many triangles",
+          "feedback": "Both side lengths and the angle between them are fixed, locking both size and shape."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "How many triangles can be constructed with angles of 55° and 75° and a 9-inch side between them?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Exactly one unique triangle",
+        "No triangle (0 triangles)",
+        "Two different triangles",
+        "Infinitely many triangles"
+      ],
+      "answer": "Exactly one unique triangle",
+      "hints": [
+        "First check 55 + 75 < 180°.",
+        "Two valid angles with the side BETWEEN them is ASA."
+      ],
+      "solution": [
+        "55 + 75 = 130° (< 180°), so the third angle is fixed at 50°.",
+        "With the 9-inch side between 55° and 75° (ASA), the two rays intersect at one exact point—making one unique triangle."
+      ],
+      "wrong": [
+        {
+          "answer": "No triangle (0 triangles)",
+          "feedback": "Check the sum: 55 + 75 = 130°, which leaves 50° for the third angle—so a triangle definitely forms."
+        },
+        {
+          "answer": "Two different triangles",
+          "feedback": "Two rays drawn at 55° and 75° from the ends of a 9-inch segment can meet at only one point."
+        },
+        {
+          "answer": "Infinitely many triangles",
+          "feedback": "Because the 9-inch side is fixed, the triangle cannot grow or shrink."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A carpenter's work order says: \"Build a triangular shelf bracket with sides 5 inches, 8 inches, and 13 inches.\" How many brackets can the carpenter build with these exact side lengths?",
+      "kind": "multiple_choice",
+      "choices": [
+        "0 brackets, because 5 + 8 equals 13 and lies flat",
+        "1 unique bracket, because three sides are given (SSS)",
+        "2 different brackets, depending on which side faces the wall",
+        "Infinitely many brackets of different sizes"
+      ],
+      "answer": "0 brackets, because 5 + 8 equals 13 and lies flat",
+      "hints": [
+        "Check the triangle inequality: add the two shortest pieces (5 and 8).",
+        "Compare 5 + 8 to 13."
+      ],
+      "solution": [
+        "5 + 8 = 13, which equals the longest side instead of being strictly greater than 13.",
+        "The pieces lie flat in a straight line, so 0 triangular brackets can be built."
+      ],
+      "wrong": [
+        {
+          "answer": "1 unique bracket, because three sides are given (SSS)",
+          "feedback": "SSS only makes a triangle if the two shortest sides add up to MORE than the longest side! Check 5 + 8."
+        },
+        {
+          "answer": "2 different brackets, depending on which side faces the wall",
+          "feedback": "Rotating a bracket doesn't make a new one—and 5 + 8 = 13 can't even form one triangle."
+        },
+        {
+          "answer": "Infinitely many brackets of different sizes",
+          "feedback": "All three lengths are fixed—and 5 + 8 = 13 fails to form even one triangle."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school banner pattern specifies two angles measuring 48° and 62°, and a 12-inch side opposite the 48° angle. How many unique banner designs match these rules?",
+      "kind": "multiple_choice",
+      "choices": [
+        "1 unique banner (AAS locks in the third angle and the scale)",
+        "0 banners (the two angles add to more than 180°)",
+        "2 different banners (one acute and one obtuse)",
+        "Infinitely many banners of different sizes"
+      ],
+      "answer": "1 unique banner (AAS locks in the third angle and the scale)",
+      "hints": [
+        "Check 48 + 62 first to find the forced third angle.",
+        "With two angles and one specific side (AAS), is the triangle completely locked?"
+      ],
+      "solution": [
+        "48 + 62 = 110° (< 180°), forcing the third angle to be 180 − 110 = 70°.",
+        "Knowing all three angles and the exact 12-inch side opposite 48° (AAS) locks in 1 unique banner."
+      ],
+      "wrong": [
+        {
+          "answer": "0 banners (the two angles add to more than 180°)",
+          "feedback": "Check 48 + 62 = 110°, which is well under 180°."
+        },
+        {
+          "answer": "2 different banners (one acute and one obtuse)",
+          "feedback": "Two triangles can happen in SSA (two sides and one angle). Here we have two angles and one side (AAS), which makes only one triangle."
+        },
+        {
+          "answer": "Infinitely many banners of different sizes",
+          "feedback": "The 12-inch side fixes the banner's exact size, so it cannot stretch or shrink."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A quilt maker cuts fabric using a pattern with angles of 95° and 90° and a 6-inch side between them. Can she cut a triangle with these measurements, and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "No, because 95° + 90° = 185° already exceeds 180°, leaving nothing for a third angle.",
+        "Yes, because two angles and the included side (ASA) always make one unique triangle.",
+        "Yes, because 185° is less than 360°.",
+        "No, because a triangle cannot have a 6-inch side between two angles."
+      ],
+      "answer": "No, because 95° + 90° = 185° already exceeds 180°, leaving nothing for a third angle.",
+      "hints": [
+        "Add the two given angles: 95° + 90°.",
+        "Compare that sum to the 180° total for all three angles in any triangle."
+      ],
+      "solution": [
+        "95 + 90 = 185°.",
+        "Since all three angles of a triangle must add up to 180°, no triangle can have both a 95° angle and a 90° angle."
+      ],
+      "wrong": [
+        {
+          "answer": "Yes, because two angles and the included side (ASA) always make one unique triangle.",
+          "feedback": "ASA only works AFTER passing the angle-sum check (the two given angles must add up to LESS than 180°)."
+        },
+        {
+          "answer": "Yes, because 185° is less than 360°.",
+          "feedback": "Quadrilaterals sum to 360°; triangles always sum to 180°."
+        },
+        {
+          "answer": "No, because a triangle cannot have a 6-inch side between two angles.",
+          "feedback": "Any triangle has a side between any two of its angles—the problem here is that 95° + 90° = 185° exceeds 180°."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does giving two angles and ANY one side (ASA or AAS) make one unique triangle, while giving three angles alone (AAA) makes infinitely many triangles?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Two angles automatically lock in the third angle (180° minus the two), and the given side locks the size; three angles alone have no side to fix the size.",
+        "Three angles always add up to more than 180°, while two angles do not.",
+        "Giving a side length changes the angle sum from 180° to 360°.",
+        "AAA triangles can only be equilateral, whereas ASA triangles can be scalene."
+      ],
+      "answer": "Two angles automatically lock in the third angle (180° minus the two), and the given side locks the size; three angles alone have no side to fix the size.",
+      "hints": [
+        "If you know two angles of a triangle, do you automatically know the third angle?",
+        "Once all three angles are known, what one extra piece of information locks the size?"
+      ],
+      "solution": [
+        "Knowing two angles fixes the third angle (180 − A − B), so both ASA/AAS and AAA fix all three angles (the shape).",
+        "The difference is that ASA and AAS also give one side length, which locks the zoom/size—whereas AAA leaves the size free to grow or shrink forever."
+      ],
+      "wrong": [
+        {
+          "answer": "Three angles always add up to more than 180°, while two angles do not.",
+          "feedback": "Valid AAA clues do add up to 180° (like 50° + 60° + 70° = 180°); what's missing is a side length."
+        },
+        {
+          "answer": "Giving a side length changes the angle sum from 180° to 360°.",
+          "feedback": "Every triangle's angles always sum to 180°, regardless of side lengths."
+        },
+        {
+          "answer": "AAA triangles can only be equilateral, whereas ASA triangles can be scalene.",
+          "feedback": "AAA clues can have any three angles summing to 180° (like 30°, 60°, 90°), making scalene, isosceles, or equilateral shapes."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Devon says, \"Sides of 5 cm, 9 cm, and 12 cm can make more than one triangle because you can put the 12 cm side on the bottom or on the left.\" What explains why Devon is wrong?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Rotating or flipping the same triangle does not create a different triangle—three valid side lengths (SSS) make one unique triangle.",
+        "Sides of 5 cm, 9 cm, and 12 cm cannot form any triangle at all.",
+        "You must always put the shortest side on the bottom when building a triangle.",
+        "Putting 12 cm on the left changes the angles inside the triangle."
+      ],
+      "answer": "Rotating or flipping the same triangle does not create a different triangle—three valid side lengths (SSS) make one unique triangle.",
+      "hints": [
+        "Does turning a cardboard triangle sideways change its side lengths or corner angles?",
+        "Remember what 'unique triangle' means in geometry."
+      ],
+      "solution": [
+        "Check validity: 5 + 9 = 14 > 12, so a triangle forms.",
+        "Turning or flipping a triangle keeps every side and angle identical (congruent), so SSS makes 1 unique triangle."
+      ],
+      "wrong": [
+        {
+          "answer": "Sides of 5 cm, 9 cm, and 12 cm cannot form any triangle at all.",
+          "feedback": "Check 5 + 9 = 14 > 12—these three sides definitely form a valid triangle."
+        },
+        {
+          "answer": "You must always put the shortest side on the bottom when building a triangle.",
+          "feedback": "Any side can sit on the bottom; rotating the triangle gives the exact same triangle."
+        },
+        {
+          "answer": "Putting 12 cm on the left changes the angles inside the triangle.",
+          "feedback": "Rotating a rigid triangle keeps all three angles completely unchanged."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Two angles of a triangle measure 36° and 54°. How is this triangle classified by its angles?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Right triangle",
+        "Acute triangle",
+        "Obtuse triangle",
+        "Equilateral triangle"
+      ],
+      "answer": "Right triangle",
+      "hints": [
+        "Find the missing third angle first: 180 − (36 + 54).",
+        "Classify the triangle by its largest angle."
+      ],
+      "solution": [
+        "36 + 54 = 90°.",
+        "Third angle = 180 − 90 = 90°, which makes it a right triangle."
+      ],
+      "wrong": [
+        {
+          "answer": "Acute triangle",
+          "feedback": "36° and 54° are both under 90°, yet you must find the third angle (180 − 90 = 90°) before classifying!"
+        },
+        {
+          "answer": "Obtuse triangle",
+          "feedback": "Compute 180 − (36 + 54) carefully—the third angle is 90°, not greater than 90°."
+        },
+        {
+          "answer": "Equilateral triangle",
+          "feedback": "Equilateral triangles have three 60° angles, whereas here the angles are 36°, 54°, and 90°."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "An isosceles triangle has two equal sides of 13 cm each and a total perimeter of 35 cm. What is the length of the third side, in centimeters?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "Add the two equal 13 cm sides together first.",
+        "Subtract that sum from the 35 cm perimeter."
+      ],
+      "solution": [
+        "Two equal sides: 13 + 13 = 26 cm.",
+        "Third side: 35 − 26 = 9 cm. (Check triangle inequality: 9 + 13 = 22 > 13. ✓)"
+      ],
+      "wrong": [
+        {
+          "answer": "22",
+          "feedback": "22 comes from subtracting 13 only once (35 − 13). Remember BOTH equal sides are 13 cm."
+        },
+        {
+          "answer": "13",
+          "feedback": "If the third side were also 13 cm, the perimeter would be 13 + 13 + 13 = 39 cm instead of 35 cm."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Which clue card describes MORE THAN ONE possible triangle (not counting rotations or flips)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "A 30° angle, an adjacent side of 10 cm, and an opposite side of 6 cm",
+        "Angles of 35°, 65°, and 80° with a total perimeter of 24 cm",
+        "Sides of 7 cm, 9 cm, and 14 cm",
+        "Angles of 42° and 78°, with a 10 cm side opposite the 42° angle"
+      ],
+      "answer": "A 30° angle, an adjacent side of 10 cm, and an opposite side of 6 cm",
+      "hints": [
+        "Check each card: does 35° + 65° + 80° plus a fixed perimeter allow more than one size, or only one scale?",
+        "Look for the SSA (two sides and a non-included angle) swinging-gate case."
+      ],
+      "solution": [
+        "In a 30° corner, the end of a 10 cm adjacent side sits 5 cm above the base ray. A 6 cm opposite side (5 < 6 < 10) swings in an arc that hits the base ray in TWO spots, making 2 different triangles.",
+        "Why the other three are unique: 35°-65°-80° fixes the shape and the 24 cm perimeter locks the single scale; 7-9-14 is valid SSS (7 + 9 > 14); 42°-78° with 10 cm opposite 42° is valid AAS (42 + 78 = 120 < 180)."
+      ],
+      "wrong": [
+        {
+          "answer": "Angles of 35°, 65°, and 80° with a total perimeter of 24 cm",
+          "feedback": "Three angles alone give many sizes, yet fixing the perimeter at 24 cm locks in ONE exact size!"
+        },
+        {
+          "answer": "Sides of 7 cm, 9 cm, and 14 cm",
+          "feedback": "7 + 9 = 16 > 14, so this is a valid SSS card—making only 1 unique triangle."
+        },
+        {
+          "answer": "Angles of 42° and 78°, with a 10 cm side opposite the 42° angle",
+          "feedback": "42 + 78 = 120° (< 180°), forcing the third angle to be 60°—so this AAS card locks in 1 unique triangle."
+        }
+      ]
+    }
+  ]
+}

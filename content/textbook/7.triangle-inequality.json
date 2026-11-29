@@ -1,0 +1,762 @@
+{
+  "version": 2,
+  "skill_id": "7.triangle-inequality",
+  "title": "Can these sides make a triangle?",
+  "hook": "Imagine you are building a triangular garden trellis out of precut bamboo poles. You already have two poles measuring 8 feet and 13 feet, and you head to the hardware store to pick a third pole from a rack. Why do some third lengths snap into a sturdy triangle while others fall short or collapse flat—and what exact range of lengths will work?",
+  "goal": "I can use the triangle inequality to decide whether three lengths form a triangle and find the full range of possible lengths for a missing third side.",
+  "vocabulary": [
+    {
+      "term": "triangle inequality",
+      "meaning": "the rule that the sum of any two side lengths of a triangle must be strictly greater than the third side length",
+      "example": "Sides of 4.5 cm, 6 cm, and 10 cm form a triangle because 4.5 + 6 = 10.5, and 10.5 > 10."
+    },
+    {
+      "term": "degenerate (flat) triangle",
+      "meaning": "what happens when the two shorter sides add up to exactly the longest side, lying flat in a straight line with zero area",
+      "example": "Lengths of 5 in, 7 in, and 12 in lie flat because 5 + 7 = 12."
+    },
+    {
+      "term": "range of the third side",
+      "meaning": "all possible lengths for a missing third side, strictly between the difference and the sum of the two known sides",
+      "example": "For sides 8 ft and 13 ft, the third side x satisfies 13 − 8 < x < 13 + 8, or 5 < x < 21."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Two angles of a triangle measure 52° and 63°. What is the measure of the third angle, in degrees?",
+      "kind": "numeric",
+      "answer": "65",
+      "hints": [
+        "All three interior angles of a triangle add up to 180°.",
+        "Add 52 + 63, then subtract that total from 180."
+      ],
+      "solution": [
+        "52 + 63 = 115°.",
+        "180 − 115 = 65°."
+      ],
+      "wrong": [
+        {
+          "answer": "115",
+          "feedback": "115° is the sum of the two given angles. Subtract from 180° to find the third angle."
+        },
+        {
+          "answer": "75",
+          "feedback": "Check 180 − 115 carefully: 180 − 110 = 70, then subtract 5 more."
+        }
+      ]
+    },
+    {
+      "question": "A triangle has side lengths of 9 cm, 9 cm, and 14 cm, and one angle measuring 102°. How is this triangle classified by both its angles and its sides?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Obtuse isosceles triangle",
+        "Acute isosceles triangle",
+        "Obtuse scalene triangle",
+        "Right isosceles triangle"
+      ],
+      "answer": "Obtuse isosceles triangle",
+      "hints": [
+        "Name the angle type from the 102° angle (is it less than, equal to, or greater than 90°?).",
+        "Name the side type from having two equal 9 cm sides."
+      ],
+      "solution": [
+        "One angle is 102° (> 90°), so it is an obtuse triangle.",
+        "Two sides are equal (9 cm and 9 cm), so it is an isosceles triangle.",
+        "Combined, it is an obtuse isosceles triangle."
+      ],
+      "wrong": [
+        {
+          "answer": "Acute isosceles triangle",
+          "feedback": "Because 102° is greater than 90°, the triangle has an obtuse angle rather than three acute angles."
+        },
+        {
+          "answer": "Obtuse scalene triangle",
+          "feedback": "Scalene means no equal sides, while this triangle has two 9 cm sides."
+        },
+        {
+          "answer": "Right isosceles triangle",
+          "feedback": "A right triangle has a 90° angle, not a 102° angle."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Testing three side lengths",
+      "read": [
+        "For any three straight pieces to close into a triangle, **any two sides added together must be longer than the third side**. That means checking all three pairs: `a + b > c`, `a + c > b`, and `b + c > a`.",
+        "Here's a shortcut: if you put the three lengths in order from shortest to longest (`a ≤ b ≤ c`), you only have to check **one** sum—whether the **two shortest sides** add up to strictly more than the longest side (`a + b > c`). If the two smallest pieces beat the biggest piece, the larger sums win automatically!",
+        "Watch out for decimals, fractions, and ties. If `a + b = c`, the two shorter pieces meet flat on top of the longest piece with zero space inside—so a tie does **not** make a triangle."
+      ],
+      "model": {
+        "caption": "Testing three lengths with the shortcut (shortest + middle > longest)",
+        "rows": [
+          ["Given lengths", "Ordered shortest to longest", "Two shortest sum vs. longest", "Forms a triangle?"],
+          ["4.5 cm, 9.2 cm, 3.8 cm", "3.8, 4.5, 9.2", "3.8 + 4.5 = 8.3 < 9.2", "No (too short)"],
+          ["6.5 ft, 8.5 ft, 15 ft", "6.5, 8.5, 15", "6.5 + 8.5 = 15 = 15", "No (lies flat)"],
+          ["5.4 m, 13.8 m, 8.7 m", "5.4, 8.7, 13.8", "5.4 + 8.7 = 14.1 > 13.8", "Yes"]
+        ]
+      },
+      "example": {
+        "problem": "Can three metal rods measuring 8.7 cm, 13.8 cm, and 5.4 cm form a triangle?",
+        "steps": [
+          {
+            "say": "Order the three lengths from least to greatest: 5.4 cm, 8.7 cm, 13.8 cm.",
+            "why": "Ordering makes sure you add the two shortest sides and compare to the longest."
+          },
+          {
+            "say": "Add the two shortest lengths: 5.4 + 8.7 = 14.1 cm.",
+            "why": "We need to see whether the two shorter rods reach past the longest rod."
+          },
+          {
+            "say": "Compare to the longest length: 14.1 > 13.8.",
+            "why": "Because 14.1 is strictly greater than 13.8, the tips lift up and meet above the base."
+          }
+        ],
+        "answer": "Yes, they can form a triangle."
+      },
+      "try_it": [
+        {
+          "question": "Which set of three lengths CAN form a triangle?",
+          "kind": "multiple_choice",
+          "choices": [
+            "2.5 m, 3.5 m, 6 m",
+            "4.2 m, 5.1 m, 9.8 m",
+            "3.8 m, 6.4 m, 9.5 m",
+            "1.9 m, 4.0 m, 6.2 m"
+          ],
+          "answer": "3.8 m, 6.4 m, 9.5 m",
+          "hints": [
+            "In each choice, add the two shortest decimal lengths together.",
+            "Look for the choice where the sum is strictly greater than the third length."
+          ],
+          "solution": [
+            "2.5 + 3.5 = 6 (tie, lies flat, no).",
+            "4.2 + 5.1 = 9.3 < 9.8 (no).",
+            "3.8 + 6.4 = 10.2 > 9.5 (yes!).",
+            "1.9 + 4.0 = 5.9 < 6.2 (no)."
+          ],
+          "wrong": [
+            {
+              "answer": "2.5 m, 3.5 m, 6 m",
+              "feedback": "2.5 + 3.5 = 6 equals the third side, so those pieces lie completely flat instead of forming a triangle."
+            },
+            {
+              "answer": "4.2 m, 5.1 m, 9.8 m",
+              "feedback": "4.2 + 5.1 = 9.3, which falls short of 9.8."
+            },
+            {
+              "answer": "1.9 m, 4.0 m, 6.2 m",
+              "feedback": "1.9 + 4.0 = 5.9, which is less than 6.2."
+            }
+          ]
+        },
+        {
+          "question": "Can three bamboo poles measuring 6.5 feet, 8.5 feet, and 15 feet form a triangular trellis?",
+          "kind": "multiple_choice",
+          "choices": [
+            "No, because 6.5 + 8.5 equals 15 instead of being greater than 15.",
+            "Yes, because 6.5 + 8.5 = 15 reaches all the way across the 15-foot pole.",
+            "Yes, because 8.5 + 15 = 23.5 is greater than 6.5.",
+            "No, because a triangle cannot have decimal side lengths."
+          ],
+          "answer": "No, because 6.5 + 8.5 equals 15 instead of being greater than 15.",
+          "hints": [
+            "Add the two shortest lengths: 6.5 + 8.5.",
+            "Ask whether two poles that meet flat on the 15-foot pole leave any space inside."
+          ],
+          "solution": [
+            "6.5 + 8.5 = 15.",
+            "Since 15 is not strictly greater than 15, the poles lie flat and cannot form a triangle."
+          ],
+          "wrong": [
+            {
+              "answer": "Yes, because 6.5 + 8.5 = 15 reaches all the way across the 15-foot pole.",
+              "feedback": "Reaching across flat on the ground creates a flat segment with zero height, not a triangle."
+            },
+            {
+              "answer": "Yes, because 8.5 + 15 = 23.5 is greater than 6.5.",
+              "feedback": "Every pair must beat the third side—including the two shortest sides (6.5 and 8.5) against 15."
+            },
+            {
+              "answer": "No, because a triangle cannot have decimal side lengths.",
+              "feedback": "Triangles can have decimal or fraction side lengths; what stops this one is the tie 6.5 + 8.5 = 15."
+            }
+          ]
+        }
+      ],
+      "mentor": "Putting the three lengths in order takes a moment and keeps you from testing the wrong pair. And remember: ties lie flat!"
+    },
+    {
+      "heading": "Finding the range of a missing third side",
+      "read": [
+        "Now suppose you know **two** sides of a triangle—say `8 ft` and `13 ft`—and want to know every possible length `x` for the **third** side.",
+        "There are two boundary limits because `x` might be the **longest** side OR `13` might be the **longest** side. First, if `x` is longest, the two known sides must beat `x`: `8 + 13 > x`, so **`x < 21`** (sum). Second, if `13` is longest, `8` and `x` together must beat `13`: `8 + x > 13`, so **`x > 5`** (difference: `13 − 8`).",
+        "Put both limits together into one inequality: **`difference < x < sum`**, or `5 < x < 21`. Any length strictly between `5` and `21`—including decimals and fractions like `5.1` or `20 3/4`—makes a real triangle!"
+      ],
+      "model": {
+        "caption": "Finding the range of the third side x: difference < x < sum",
+        "rows": [
+          ["Known sides", "Lower limit (larger − smaller)", "Upper limit (larger + smaller)", "Range for x"],
+          ["5 cm and 9 cm", "9 − 5 = 4", "5 + 9 = 14", "4 < x < 14"],
+          ["7 in and 7 in", "7 − 7 = 0", "7 + 7 = 14", "0 < x < 14"],
+          ["4.5 m and 11 m", "11 − 4.5 = 6.5", "4.5 + 11 = 15.5", "6.5 < x < 15.5"]
+        ]
+      },
+      "example": {
+        "problem": "A triangular stage prop has two sides measuring 8 feet and 14 feet. Find the range of possible lengths x for the third side.",
+        "steps": [
+          {
+            "say": "Find the lower limit by subtracting: 14 − 8 = 6.",
+            "why": "If 14 is the longest side, then 8 + x > 14, so x must be greater than 6."
+          },
+          {
+            "say": "Find the upper limit by adding: 8 + 14 = 22.",
+            "why": "If x is the longest side, then 8 + 14 > x, so x must be less than 22."
+          },
+          {
+            "say": "Write the range using strict inequality signs: 6 < x < 22.",
+            "why": "Neither 6 nor 22 is allowed because both would lie flat (6 + 8 = 14 and 8 + 14 = 22)."
+          }
+        ],
+        "answer": "6 < x < 22 (in feet)"
+      },
+      "try_it": [
+        {
+          "question": "Two sides of a triangle measure 9 cm and 15 cm. Which inequality shows all possible lengths x (in cm) for the third side?",
+          "kind": "multiple_choice",
+          "choices": [
+            "6 < x < 24",
+            "6 ≤ x ≤ 24",
+            "9 < x < 15",
+            "15 < x < 24"
+          ],
+          "answer": "6 < x < 24",
+          "hints": [
+            "Subtract the two known sides to get the lower limit, and add them to get the upper limit.",
+            "Decide whether the boundary numbers 6 and 24 should be included (≤) or excluded (<)."
+          ],
+          "solution": [
+            "Difference: 15 − 9 = 6.",
+            "Sum: 9 + 15 = 24.",
+            "Because ties lie flat, use strict inequalities: 6 < x < 24."
+          ],
+          "wrong": [
+            {
+              "answer": "6 ≤ x ≤ 24",
+              "feedback": "Using ≤ includes 6 and 24, yet 6 + 9 = 15 and 9 + 15 = 24 both lie flat! Use < instead."
+            },
+            {
+              "answer": "9 < x < 15",
+              "feedback": "The third side does not have to stay between 9 and 15—for instance, 7 cm and 20 cm both work!"
+            },
+            {
+              "answer": "15 < x < 24",
+              "feedback": "15 − 9 = 6 is the lower limit, not 15. Lengths between 6 and 15 also form triangles."
+            }
+          ]
+        },
+        {
+          "question": "Two sides of a triangle measure 7 inches and 12 inches. Which length CANNOT be the third side?",
+          "kind": "multiple_choice",
+          "choices": [
+            "5 inches",
+            "6 inches",
+            "14 inches",
+            "18 inches"
+          ],
+          "answer": "5 inches",
+          "hints": [
+            "Find the valid range first: (12 − 7) < x < (7 + 12).",
+            "Pick the choice that falls on or outside the boundary of that range."
+          ],
+          "solution": [
+            "Valid range: 5 < x < 19.",
+            "6, 14, and 18 are all strictly between 5 and 19.",
+            "5 inches fails because 5 + 7 = 12 (lies flat)."
+          ],
+          "wrong": [
+            {
+              "answer": "6 inches",
+              "feedback": "Check 6 + 7 = 13 > 12, so 6 inches does form a triangle."
+            },
+            {
+              "answer": "14 inches",
+              "feedback": "Check 7 + 12 = 19 > 14, so 14 inches does form a triangle."
+            },
+            {
+              "answer": "18 inches",
+              "feedback": "Check 7 + 12 = 19 > 18, so 18 inches does form a triangle."
+            }
+          ]
+        }
+      ],
+      "mentor": "Difference on the left, sum on the right, and always strict < signs in between—that one line gives you every valid third side!"
+    },
+    {
+      "heading": "Smallest, largest, and counting whole-number sides",
+      "read": [
+        "Many geometry problems ask for the **smallest whole number**, the **largest whole number**, or **how many whole-number lengths** can finish a triangle.",
+        "First write the exact range `low < x < high` using `difference < x < sum`. Notice what happens next depends on whether `low` and `high` are whole numbers or decimals!",
+        "If `low` and `high` are **whole numbers** (like `5 < x < 21`), you cannot use `5` or `21`, so the smallest whole number is `5 + 1 = 6` and the largest is `21 − 1 = 20`. If `low` and `high` are **decimals** (like `3.5 < x < 16.5`), the smallest whole number strictly above `3.5` is `4`, and the largest strictly below `16.5` is `16`. To count all whole numbers from `a` through `b` inclusive, use **`b − a + 1`**."
+      ],
+      "model": {
+        "caption": "Finding whole-number third sides from the strict range",
+        "rows": [
+          ["Known sides", "Strict range", "Smallest whole number", "Largest whole number", "Total whole-number choices"],
+          ["5 ft and 12 ft", "7 < x < 17", "8", "16", "16 − 8 + 1 = 9"],
+          ["6.5 m and 10 m", "3.5 < x < 16.5", "4", "16", "16 − 4 + 1 = 13"],
+          ["9 in and 9 in", "0 < x < 18", "1", "17", "17 − 1 + 1 = 17"]
+        ]
+      },
+      "example": {
+        "problem": "Two sides of a triangle measure 6.5 meters and 10 meters. How many different whole-number lengths are possible for the third side?",
+        "steps": [
+          {
+            "say": "Find the strict range for the third side x: (10 − 6.5) < x < (6.5 + 10), which is 3.5 < x < 16.5.",
+            "why": "Every valid length must sit strictly between the difference and the sum."
+          },
+          {
+            "say": "Find the smallest whole number strictly greater than 3.5: that is 4.",
+            "why": "3 is too small (3 + 6.5 = 9.5 < 10), whereas 4 works (4 + 6.5 = 10.5 > 10)."
+          },
+          {
+            "say": "Find the largest whole number strictly less than 16.5: that is 16.",
+            "why": "17 is too big (6.5 + 10 = 16.5 < 17), whereas 16 works."
+          },
+          {
+            "say": "Count all whole numbers from 4 through 16: 16 − 4 + 1 = 13.",
+            "why": "Subtracting 16 − 4 skips the starting number 4, so adding 1 includes both endpoints."
+          }
+        ],
+        "answer": "13 different whole-number lengths"
+      },
+      "try_it": [
+        {
+          "question": "Two sides of a triangle measure 11 inches and 19 inches. What is the smallest whole-number length, in inches, the third side can have?",
+          "kind": "numeric",
+          "answer": "9",
+          "hints": [
+            "First find the lower limit: 19 − 11.",
+            "Remember the third side must be STRICTLY greater than that difference."
+          ],
+          "solution": [
+            "Lower limit: 19 − 11 = 8, so x > 8.",
+            "The smallest whole number strictly greater than 8 is 9 inches.",
+            "Check: 9 + 11 = 20 > 19. ✓"
+          ],
+          "wrong": [
+            {
+              "answer": "8",
+              "feedback": "If the third side were 8 inches, then 8 + 11 = 19 would lie flat! Pick the next whole number up."
+            },
+            {
+              "answer": "7",
+              "feedback": "Check 7 + 11 = 18, which is less than 19."
+            }
+          ]
+        },
+        {
+          "question": "Two sides of a triangle measure 7.5 cm and 12 cm. How many different whole-number lengths are possible for the third side?",
+          "kind": "numeric",
+          "answer": "15",
+          "hints": [
+            "Find the strict range first: (12 − 7.5) < x < (7.5 + 12).",
+            "List the smallest and largest whole numbers inside 4.5 < x < 19.5, then count them using largest − smallest + 1."
+          ],
+          "solution": [
+            "Range: 4.5 < x < 19.5.",
+            "Smallest whole number > 4.5 is 5; largest whole number < 19.5 is 19.",
+            "Count from 5 through 19: 19 − 5 + 1 = 15 possible lengths."
+          ],
+          "wrong": [
+            {
+              "answer": "14",
+              "feedback": "When counting whole numbers from 5 through 19 (including both 5 and 19), compute 19 − 5 + 1 so you don't drop one endpoint."
+            },
+            {
+              "answer": "16",
+              "feedback": "Check whether 4 or 20 slipped in: 4 + 7.5 = 11.5 < 12 and 7.5 + 12 = 19.5 < 20."
+            }
+          ]
+        }
+      ],
+      "mentor": "Careful with the + 1 when counting whole numbers! Test your rule on a tiny list like 5 through 7: there are 3 numbers (5, 6, 7), and 7 − 5 + 1 = 3."
+    }
+  ],
+  "mistake": {
+    "problem": "Elena needed to know if a 5 cm rod could be the third side of a triangle with sides 6 cm and 13 cm.",
+    "work": [
+      "6 + 13 = 19",
+      "The third side must be less than 19 cm.",
+      "Since 5 < 19, a 5 cm rod works!"
+    ],
+    "what_went_wrong": "Elena checked only the upper limit (`x < 6 + 13`), forgetting the lower limit! When 13 cm is the longest side, the two shorter sides (`5` and `6`) must add up to more than `13`, yet `5 + 6 = 11 < 13`.",
+    "fix": "Always check BOTH limits (`13 − 6 < x < 13 + 6`, giving `7 < x < 19`). A third side must be greater than `7 cm`, so `5 cm` cannot reach across the `13 cm` side."
+  },
+  "summary": [
+    "Three lengths form a triangle only when the sum of the two shortest sides is strictly greater than the longest side (a + b > c; ties lie flat).",
+    "For two known sides a and b, any third side x must fall strictly between their difference and their sum: |a − b| < x < a + b.",
+    "To find whole-number lengths in a strict range low < x < high, exclude the endpoints when low or high is a whole number, and count inclusive whole numbers with high − low + 1."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Which set of three lengths CAN form a triangle?",
+      "kind": "multiple_choice",
+      "choices": [
+        "2 1/2 in, 3 1/4 in, 6 in",
+        "4 1/2 in, 5 in, 9 1/2 in",
+        "3 1/4 in, 5 1/2 in, 8 in",
+        "1 3/4 in, 4 in, 6 in"
+      ],
+      "answer": "3 1/4 in, 5 1/2 in, 8 in",
+      "hints": [
+        "In each choice, add the two shortest lengths together.",
+        "Remember that 5 1/2 = 5 2/4."
+      ],
+      "solution": [
+        "2 1/2 + 3 1/4 = 5 3/4 < 6 (no).",
+        "4 1/2 + 5 = 9 1/2 (tie, lies flat, no).",
+        "3 1/4 + 5 1/2 = 8 3/4 > 8 (yes!).",
+        "1 3/4 + 4 = 5 3/4 < 6 (no)."
+      ],
+      "wrong": [
+        {
+          "answer": "2 1/2 in, 3 1/4 in, 6 in",
+          "feedback": "2 1/2 + 3 1/4 = 5 3/4, which is less than 6."
+        },
+        {
+          "answer": "4 1/2 in, 5 in, 9 1/2 in",
+          "feedback": "4 1/2 + 5 = 9 1/2 equals the longest side, so those pieces lie flat."
+        },
+        {
+          "answer": "1 3/4 in, 4 in, 6 in",
+          "feedback": "1 3/4 + 4 = 5 3/4, which falls short of 6."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Two sides of a triangle measure 11 m and 17 m. Which inequality shows all possible lengths x (in meters) for the third side?",
+      "kind": "multiple_choice",
+      "choices": [
+        "6 < x < 28",
+        "6 ≤ x ≤ 28",
+        "11 < x < 17",
+        "6 < x < 17"
+      ],
+      "answer": "6 < x < 28",
+      "hints": [
+        "Find the difference (17 − 11) and the sum (11 + 17).",
+        "Use strict < signs because ties lie flat."
+      ],
+      "solution": [
+        "Lower limit: 17 − 11 = 6.",
+        "Upper limit: 11 + 17 = 28.",
+        "Range: 6 < x < 28."
+      ],
+      "wrong": [
+        {
+          "answer": "6 ≤ x ≤ 28",
+          "feedback": "6 and 28 both make flat ties (6 + 11 = 17 and 11 + 17 = 28), so exclude them with <."
+        },
+        {
+          "answer": "11 < x < 17",
+          "feedback": "The third side can be shorter than 11 (like 8 m) or longer than 17 (like 20 m)."
+        },
+        {
+          "answer": "6 < x < 17",
+          "feedback": "The upper limit comes from adding 11 + 17 = 28, so lengths from 17 up to 28 also work."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Two sides of a triangle measure 14 cm and 23 cm. What is the largest whole-number length, in centimeters, the third side can have?",
+      "kind": "numeric",
+      "answer": "36",
+      "hints": [
+        "Add 14 + 23 to find the upper limit.",
+        "Pick the largest whole number strictly less than that sum."
+      ],
+      "solution": [
+        "Upper limit: x < 14 + 23, so x < 37.",
+        "The largest whole number strictly less than 37 is 36 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "37",
+          "feedback": "37 cm would make 14 + 23 = 37, lying flat. The third side must be strictly less than 37."
+        },
+        {
+          "answer": "38",
+          "feedback": "14 + 23 = 37 is already shorter than 38, so 38 cm cannot close into a triangle."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Two sides of a triangle measure 8.5 feet and 13 feet. What is the smallest whole-number length, in feet, the third side can have?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Subtract 13 − 8.5 to find the lower limit.",
+        "Pick the smallest whole number strictly greater than that difference."
+      ],
+      "solution": [
+        "Lower limit: x > 13 − 8.5, so x > 4.5.",
+        "The smallest whole number greater than 4.5 is 5 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "Check 4 + 8.5 = 12.5, which is less than 13."
+        },
+        {
+          "answer": "4.5",
+          "feedback": "Two mistakes here: 4.5 is not a whole number, and 4.5 + 8.5 = 13 lies flat!"
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A carpenter has two cedar boards measuring 12 feet and 19 feet to frame a triangular roof gable. What is the shortest whole-number board, in feet, he can use for the third side?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "19 feet will be the longest side, so 12 + x > 19.",
+        "Solve x > 19 − 12 for the smallest whole number."
+      ],
+      "solution": [
+        "12 + x > 19, so x > 7.",
+        "The shortest whole-number board strictly greater than 7 feet is 8 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "With a 7-foot board, 7 + 12 = 19 lies completely flat with no room for a roof pitch."
+        },
+        {
+          "answer": "30",
+          "feedback": "30 feet is the longest whole-number board he could use, whereas the question asks for the shortest."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "An orienteering club sets three checkpoints so the distances between them are 1.8 km, 2.7 km, and d km. Which distance d is IMPOSSIBLE for forming a triangle?",
+      "kind": "multiple_choice",
+      "choices": [
+        "0.9 km",
+        "1.2 km",
+        "3.5 km",
+        "4.2 km"
+      ],
+      "answer": "0.9 km",
+      "hints": [
+        "Find the valid range for d: (2.7 − 1.8) < d < (1.8 + 2.7).",
+        "Spot the choice that lands right on an endpoint instead of strictly inside the range."
+      ],
+      "solution": [
+        "Difference: 2.7 − 1.8 = 0.9; Sum: 1.8 + 2.7 = 4.5.",
+        "Range: 0.9 < d < 4.5.",
+        "0.9 km is impossible because 0.9 + 1.8 = 2.7 lies in a straight line."
+      ],
+      "wrong": [
+        {
+          "answer": "1.2 km",
+          "feedback": "1.2 + 1.8 = 3.0 > 2.7, so 1.2 km works."
+        },
+        {
+          "answer": "3.5 km",
+          "feedback": "1.8 + 2.7 = 4.5 > 3.5, so 3.5 km works."
+        },
+        {
+          "answer": "4.2 km",
+          "feedback": "1.8 + 2.7 = 4.5 > 4.2, so 4.2 km works."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "An isosceles triangle has one side measuring 8 cm and another side measuring 18 cm. What is the perimeter of the triangle, in centimeters?",
+      "kind": "numeric",
+      "answer": "44",
+      "hints": [
+        "An isosceles triangle has two equal sides, so the third side must be either 8 cm or 18 cm.",
+        "Test BOTH choices with the triangle inequality—only one can form a triangle! Then add all three sides."
+      ],
+      "solution": [
+        "If the third side were 8 cm, the sides would be 8, 8, 18. Since 8 + 8 = 16 < 18, that cannot form a triangle!",
+        "So the third side must be 18 cm (8 + 18 = 26 > 18, ✓).",
+        "Perimeter = 8 + 18 + 18 = 44 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "34",
+          "feedback": "34 comes from using 8, 8, 18, yet 8 + 8 = 16 is less than 18! Those sides cannot close."
+        },
+        {
+          "answer": "26",
+          "feedback": "26 is the sum of only the two given sides (8 + 18). Find the valid third side and add all three."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why is the range of the third side for lengths 5 cm and 12 cm written 7 < x < 17 instead of 7 ≤ x ≤ 17?",
+      "kind": "multiple_choice",
+      "choices": [
+        "If x equals 7 or 17, the two shorter sides add up to the longest side, forming a flat line instead of a triangle.",
+        "Triangle side lengths can never be whole numbers like 7 or 17.",
+        "A triangle's perimeter must always be an even number.",
+        "Because 7 and 17 are prime numbers."
+      ],
+      "answer": "If x equals 7 or 17, the two shorter sides add up to the longest side, forming a flat line instead of a triangle.",
+      "hints": [
+        "Plug x = 7 and x = 17 into the triangle inequality with 5 and 12.",
+        "What happens when the two shortest sides equal the longest side?"
+      ],
+      "solution": [
+        "If x = 7, then 7 + 5 = 12 (flat line).",
+        "If x = 17, then 5 + 12 = 17 (flat line).",
+        "Strict < signs exclude both flat-line endpoints."
+      ],
+      "wrong": [
+        {
+          "answer": "Triangle side lengths can never be whole numbers like 7 or 17.",
+          "feedback": "Whole numbers like 8, 9, and 13 work fine here—only the exact endpoints 7 and 17 fail."
+        },
+        {
+          "answer": "A triangle's perimeter must always be an even number.",
+          "feedback": "Perimeters can be odd or even (for example, 5 + 10 + 12 = 27)."
+        },
+        {
+          "answer": "Because 7 and 17 are prime numbers.",
+          "feedback": "Being prime has nothing to do with it; what matters is that 7 + 5 = 12 and 5 + 12 = 17."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Marcus has sticks of 6 inches and 10 inches. He says a 3-inch stick works as the third side because 6 + 10 > 3. What mistake did Marcus make?",
+      "kind": "multiple_choice",
+      "choices": [
+        "He did not check the two shortest sides against the longest side: 3 + 6 = 9, which is less than 10.",
+        "He should have checked 3 + 10 > 6 instead.",
+        "He forgot to multiply 6 × 10 before comparing to 3.",
+        "A 3-inch stick works; Marcus did not make a mistake."
+      ],
+      "answer": "He did not check the two shortest sides against the longest side: 3 + 6 = 9, which is less than 10.",
+      "hints": [
+        "Among 3, 6, and 10, which two are the shortest sides?",
+        "Add the two shortest sides and compare to 10."
+      ],
+      "solution": [
+        "Every pair of sides must beat the third, especially the two shortest sides against the longest side.",
+        "Here 3 + 6 = 9 < 10, so the 3-inch and 6-inch sticks cannot reach across the 10-inch stick."
+      ],
+      "wrong": [
+        {
+          "answer": "He should have checked 3 + 10 > 6 instead.",
+          "feedback": "10 is already larger than 6, so 3 + 10 > 6 doesn't test the bottleneck—the two shortest sides (3 and 6) must beat 10."
+        },
+        {
+          "answer": "He forgot to multiply 6 × 10 before comparing to 3.",
+          "feedback": "The triangle inequality adds two side lengths rather than multiplying them."
+        },
+        {
+          "answer": "A 3-inch stick works; Marcus did not make a mistake.",
+          "feedback": "Try laying a 10-inch stick flat and swinging 3-inch and 6-inch sticks from its ends: 3 + 6 = 9 leaves a 1-inch gap!"
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A triangle has angles measuring 42° and 48°. What is the measure of the third angle, in degrees?",
+      "kind": "numeric",
+      "answer": "90",
+      "hints": [
+        "The three angles of any triangle add up to 180°.",
+        "Add 42 + 48, then subtract from 180."
+      ],
+      "solution": [
+        "42 + 48 = 90°.",
+        "180 − 90 = 90° (making it a right triangle)."
+      ],
+      "wrong": [
+        {
+          "answer": "100",
+          "feedback": "Add 42 + 48 carefully first, then subtract that sum from 180."
+        },
+        {
+          "answer": "80",
+          "feedback": "Check 42 + 48: 40 + 40 = 80 and 2 + 8 = 10—combine those before subtracting from 180."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A triangle has sides measuring 7 cm, 10 cm, and 12 cm, and angles measuring 36°, 53°, and 91°. How is it classified by both its angles and its sides?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Obtuse scalene triangle",
+        "Acute scalene triangle",
+        "Right scalene triangle",
+        "Obtuse isosceles triangle"
+      ],
+      "answer": "Obtuse scalene triangle",
+      "hints": [
+        "Look at the largest angle (91°) to name the angle type.",
+        "Check whether any of the sides (7, 10, 12) have the same length."
+      ],
+      "solution": [
+        "91° > 90°, so it is an obtuse triangle.",
+        "All three sides (7, 10, 12) are different, so it is a scalene triangle.",
+        "Together: obtuse scalene triangle."
+      ],
+      "wrong": [
+        {
+          "answer": "Acute scalene triangle",
+          "feedback": "An acute triangle has all three angles strictly under 90°, whereas 91° is over 90°."
+        },
+        {
+          "answer": "Right scalene triangle",
+          "feedback": "A right triangle has an exact 90° angle, whereas 91° is slightly wider than 90°."
+        },
+        {
+          "answer": "Obtuse isosceles triangle",
+          "feedback": "An isosceles triangle has at least two equal sides; here 7, 10, and 12 are all different."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "An architect designs a triangular plaza whose side lengths are all whole numbers in meters. Two sides measure 9 meters and 16 meters, and the total perimeter must be an odd number. How many different possible lengths can the third side have?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "First find the strict range for the third side x: (16 − 9) < x < (9 + 16).",
+        "Since 9 + 16 = 25 is odd, what must x be (even or odd) so that 25 + x is an odd perimeter? Count those whole numbers strictly inside the range."
+      ],
+      "solution": [
+        "Triangle inequality range: 7 < x < 25.",
+        "The two known sides add to 9 + 16 = 25 (an odd number). For the perimeter 25 + x to be odd, x must be EVEN (odd + even = odd).",
+        "Even whole numbers strictly between 7 and 25: 8, 10, 12, 14, 16, 18, 20, 22, 24.",
+        "Count: 9 possible lengths."
+      ],
+      "wrong": [
+        {
+          "answer": "17",
+          "feedback": "17 counts ALL whole numbers from 8 through 24, including the odd ones that would make the perimeter even!"
+        },
+        {
+          "answer": "8",
+          "feedback": "List every even number from 8 through 24 carefully—remember to include both 8 and 24."
+        }
+      ]
+    }
+  ]
+}

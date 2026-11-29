@@ -1,0 +1,674 @@
+{
+  "version": 2,
+  "skill_id": "7.rescale-drawings",
+  "title": "Redraw at a different scale",
+  "hook": "Your robotics club drew a poster-sized blueprint of its competition arena at a scale of 1 inch = 12 feet, and the main ramp measures 6 inches long on the poster. Now the club wants to print a pocket-sized flyer of the exact same arena at a scale of 1 inch = 24 feet—or enlarge it onto a whiteboard at 1 inch = 8 feet! How do you find every length on the new drawing, and how does the drawing's area change when the scale changes?",
+  "goal": "I can find new drawing lengths when a scale drawing is redrawn at a different scale, and compare the drawing areas at the two scales.",
+  "vocabulary": [
+    {
+      "term": "rescaling",
+      "meaning": "creating a new scale drawing of the same real-world object using a different scale",
+      "example": "Redrawing a map from 1 inch = 12 feet to 1 inch = 8 feet."
+    },
+    {
+      "term": "actual-length bridge",
+      "meaning": "converting a length from the first drawing into the real-world measurement first, then converting that real measurement into the second drawing's scale",
+      "example": "6 in at 1 in = 12 ft gives 72 actual ft; at 1 in = 24 ft, 72 ÷ 24 = 3 in."
+    },
+    {
+      "term": "drawing length ratio (r)",
+      "meaning": "how many times longer each length on the new drawing is compared to the old drawing",
+      "example": "Moving from 1 in = 12 ft to 1 in = 6 ft doubles every drawing length (r = 12 ÷ 6 = 2)."
+    },
+    {
+      "term": "drawing area ratio (r^2)",
+      "meaning": "how many times larger the new drawing's area is compared to the old drawing's area, equal to the square of the drawing length ratio",
+      "example": "When drawing lengths double (r = 2), the drawing area becomes 2^2 = 4 times as large."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "On a museum floor plan with a scale of 1 inch = 16 feet, a gallery hallway measures 4.5 inches long. How many feet long is the actual hallway?",
+      "kind": "numeric",
+      "answer": "72",
+      "hints": [
+        "Each inch on the plan represents 16 actual feet.",
+        "Multiply 4.5 × 16 (compute 4 × 16 plus 0.5 × 16)."
+      ],
+      "solution": [
+        "4 × 16 = 64 feet and 0.5 × 16 = 8 feet.",
+        "64 + 8 = 72 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "64",
+          "feedback": "64 feet is for 4 inches—remember to add the extra 0.5 inch (8 feet)."
+        },
+        {
+          "answer": "20.5",
+          "feedback": "Scale drawings multiply by the scale rate (16) rather than adding 4.5 + 16."
+        }
+      ]
+    },
+    {
+      "question": "An actual soccer pitch is 105 meters long. On a coach's diagram with a scale of 1 cm = 15 m, how many centimeters long should the pitch be drawn?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "Going from actual meters to drawing centimeters divides by 15.",
+        "Compute 105 ÷ 15."
+      ],
+      "solution": [
+        "105 ÷ 15 = 7 centimeters. Check: 7 × 15 = 105 m. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "1575",
+          "feedback": "The paper diagram is smaller than the real pitch—divide 105 by 15 instead of multiplying."
+        },
+        {
+          "answer": "90",
+          "feedback": "Scale drawings divide or multiply by the scale rate rather than subtracting 105 − 15."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Redrawing lengths with the actual-length bridge",
+      "read": [
+        "When you redraw a blueprint or map at a new scale, the **real-world object never changes**—only the paper size changes! That gives us a two-step **actual-length bridge** that works for any two scales, even when their units differ.",
+        "**Step 1 (Old drawing → Actual):** use the first scale to find the true real-world length. **Step 2 (Actual → New drawing):** divide that real-world length by what `1` unit represents on the new scale.",
+        "Notice the flip in size: if `1 inch` now represents **more** actual feet (like going from `1 in = 10 ft` to `1 in = 20 ft`), you need **fewer** inches on paper, so the new drawing shrinks! If `1 inch` represents **fewer** actual feet, the new drawing grows."
+      ],
+      "model": {
+        "caption": "Rescaling a 6-inch wall drawn at 1 inch = 10 feet (actual = 60 feet)",
+        "rows": [
+          ["New scale", "Actual feet per 1 new inch", "New drawing length", "What happened to the drawing?"],
+          ["1 in = 5 ft", "5 ft (smaller than 10 ft)", "60 ÷ 5 = 12 in", "Grew (2 times as long)"],
+          ["1 in = 10 ft", "10 ft (unchanged)", "60 ÷ 10 = 6 in", "Stayed the same"],
+          ["1 in = 15 ft", "15 ft (larger than 10 ft)", "60 ÷ 15 = 4 in", "Shrank (2/3 as long)"]
+        ]
+      },
+      "example": {
+        "problem": "On Blueprint A (scale 1 inch = 12 feet), a school theater stage measures 5 inches wide. How many inches wide should the stage be drawn on Blueprint B (scale 1 inch = 8 feet)?",
+        "steps": [
+          {
+            "say": "Step 1 — find the actual width from Blueprint A: 5 × 12 = 60 feet.",
+            "why": "The real theater stage stays 60 feet wide no matter which scale is used on paper."
+          },
+          {
+            "say": "Step 2 — convert 60 actual feet to Blueprint B (1 inch = 8 feet): 60 ÷ 8 = 7.5 inches.",
+            "why": "Every 8 actual feet takes 1 inch on Blueprint B."
+          },
+          {
+            "say": "Sanity check: 8 feet per inch is less than 12 feet per inch, so Blueprint B should look larger than 5 inches—and 7.5 > 5. ✓",
+            "why": "Checking direction prevents multiplying when you meant to divide."
+          }
+        ],
+        "answer": "7.5 inches"
+      },
+      "try_it": [
+        {
+          "question": "A community swimming pool measures 4 inches long on Plan A (scale 1 inch = 15 feet). How many inches long should the pool be drawn on Plan B (scale 1 inch = 10 feet)?",
+          "kind": "numeric",
+          "answer": "6",
+          "hints": [
+            "Step 1: find the actual length of the pool using Plan A (4 × 15).",
+            "Step 2: divide that actual length by 10 feet per inch on Plan B."
+          ],
+          "solution": [
+            "Actual length from Plan A: 4 × 15 = 60 feet.",
+            "Plan B length: 60 ÷ 10 = 6 inches."
+          ],
+          "wrong": [
+            {
+              "answer": "60",
+              "feedback": "60 feet is the actual length of the pool—now divide by Plan B's rate (10 feet per inch)."
+            },
+            {
+              "answer": "2.67",
+              "feedback": "Since Plan B puts fewer feet in each inch (10 instead of 15), Plan B needs MORE inches than 4, not fewer!"
+            }
+          ]
+        },
+        {
+          "question": "A bike path measures 9 cm on Map A (scale 3 cm = 12 m). How many centimeters long is the same bike path on Map B (scale 1 cm = 6 m)?",
+          "kind": "numeric",
+          "answer": "6",
+          "hints": [
+            "On Map A, find what 1 cm represents first (12 ÷ 3 = 4 m per cm), then multiply by 9 cm to get actual meters.",
+            "Divide the actual meters by 6 m per cm for Map B."
+          ],
+          "solution": [
+            "Map A unit rate: 12 ÷ 3 = 4 meters per cm.",
+            "Actual bike path length: 9 × 4 = 36 meters.",
+            "Map B length: 36 ÷ 6 = 6 centimeters."
+          ],
+          "wrong": [
+            {
+              "answer": "18",
+              "feedback": "On Map A, 12 meters matches 3 cm (not 1 cm)—divide 12 by 3 to get 4 m per cm first."
+            },
+            {
+              "answer": "36",
+              "feedback": "36 meters is the actual length of the path—now divide by 6 meters per cm for Map B."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever two scales feel confusing, cross the bridge through the real-world object: old drawing → actual size → new drawing!"
+    },
+    {
+      "heading": "Comparing two scales directly",
+      "read": [
+        "Once you see the bridge in action, you can also compare two scales **directly** without needing any side length first.",
+        "Suppose Drawing A uses `1 inch = 18 feet` and Drawing B uses `1 inch = 12 feet`. Ask yourself: *One inch on Drawing A holds `18 actual feet`. How many inches does `18 feet` take on Drawing B?* Compute **`18 ÷ 12 = 1.5`**!",
+        "So **every** length on Drawing B is `1.5` times (`3/2` of) the matching length on Drawing A! In general, when both scales are written for `1` drawing unit (`1 unit = a` and `1 unit = b`), the drawing length multiplier from A to B is **`r = a ÷ b`**."
+      ],
+      "model": {
+        "caption": "Direct length multiplier r = (old actual per 1 unit) ÷ (new actual per 1 unit)",
+        "rows": [
+          ["Old scale (A)", "New scale (B)", "Length multiplier r (A → B)", "Effect on a 10-unit length"],
+          ["1 in = 20 ft", "1 in = 10 ft", "20 ÷ 10 = 2", "10 × 2 = 20 in (doubles)"],
+          ["1 in = 10 ft", "1 in = 25 ft", "10 ÷ 25 = 0.4 (or 2/5)", "10 × 0.4 = 4 in (shrinks)"],
+          ["1 in = 18 ft", "1 cm = 6 ft", "18 ft ÷ 6 ft per cm = 3 cm per in", "10 in × 3 = 30 cm"]
+        ]
+      },
+      "example": {
+        "problem": "A building plan at scale 1 inch = 18 feet is redrawn at scale 1 inch = 12 feet. Find the length multiplier from the old plan to the new plan, and find the new length of a wall that measured 8 inches on the old plan.",
+        "steps": [
+          {
+            "say": "Find how many new inches match 1 old inch (18 actual feet): 18 ÷ 12 = 1.5.",
+            "why": "Every 1 inch on the old plan equals 18 actual feet, which needs 18 ÷ 12 = 1.5 inches on the new plan."
+          },
+          {
+            "say": "Multiply the old drawing length by r = 1.5: 8 × 1.5 = 12 inches.",
+            "why": "Every length on the new plan is 1.5 times as long as on the old plan."
+          },
+          {
+            "say": "Verify with the actual-length bridge: 8 × 18 = 144 ft, and 144 ÷ 12 = 12 inches. ✓",
+            "why": "Both methods give the exact same length."
+          }
+        ],
+        "answer": "Length multiplier is 1.5; the new wall measures 12 inches."
+      },
+      "try_it": [
+        {
+          "question": "A rectangular patio measures 10 cm long on Drawing A (scale 1 cm = 4 m). It is redrawn on Drawing B (scale 1 cm = 10 m). How many centimeters long is the patio on Drawing B?",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "Either find the actual length (10 × 4 = 40 m) and divide by 10, OR find the length multiplier r = 4 ÷ 10 = 0.4.",
+            "Compute 40 ÷ 10 (or 10 × 0.4)."
+          ],
+          "solution": [
+            "Actual length: 10 × 4 = 40 meters. On Drawing B: 40 ÷ 10 = 4 cm.",
+            "(Or length multiplier r = 4 ÷ 10 = 0.4, and 10 × 0.4 = 4 cm.)"
+          ],
+          "wrong": [
+            {
+              "answer": "25",
+              "feedback": "Notice that Drawing B packs MORE meters into each centimeter (10 m instead of 4 m), so the drawing shrinks rather than growing to 25 cm!"
+            },
+            {
+              "answer": "40",
+              "feedback": "40 meters is the actual patio length—divide by 10 meters per cm for Drawing B."
+            }
+          ]
+        },
+        {
+          "question": "A poster map uses the scale 1 inch = 8 miles, and a pocket map uses the scale 1 inch = 32 miles. How do lengths on the pocket map compare to lengths on the poster map?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Each length on the pocket map is 1/4 as long as on the poster map.",
+            "Each length on the pocket map is 4 times as long as on the poster map.",
+            "Each length on the pocket map is 1/24 as long as on the poster map.",
+            "Each length on the pocket map is 24 inches shorter than on the poster map."
+          ],
+          "answer": "Each length on the pocket map is 1/4 as long as on the poster map.",
+          "hints": [
+            "Find how many inches on the pocket map represent the 8 miles from 1 inch of the poster map: 8 ÷ 32.",
+            "Does a pocket map with more miles per inch look smaller or larger than a poster map?"
+          ],
+          "solution": [
+            "Length multiplier r = 8 ÷ 32 = 1/4.",
+            "Every length on the pocket map is 1/4 as long as on the poster map."
+          ],
+          "wrong": [
+            {
+              "answer": "Each length on the pocket map is 4 times as long as on the poster map.",
+              "feedback": "32 ÷ 8 goes the wrong direction—since 1 inch on the pocket map holds 4 times as many real miles, you need only 1/4 as many inches!"
+            },
+            {
+              "answer": "Each length on the pocket map is 1/24 as long as on the poster map.",
+              "feedback": "Compare scales by dividing (8 ÷ 32), not subtracting (32 − 8 = 24)."
+            },
+            {
+              "answer": "Each length on the pocket map is 24 inches shorter than on the poster map.",
+              "feedback": "Scales multiply or divide lengths by a ratio, never subtract a fixed number of inches."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how r = old_rate ÷ new_rate works like magic: bigger new rate makes r < 1 (drawing shrinks); smaller new rate makes r > 1 (drawing grows)!"
+    },
+    {
+      "heading": "Comparing drawing areas at two scales",
+      "read": [
+        "What happens to the **area on paper** when you redraw a floor plan at a different scale? Suppose every length on the new drawing becomes `r` times as long as on the old drawing (for example, `r = 2`).",
+        "Because **both** width and length multiply by `r`, the **new drawing area** multiplies by **`r^2`** (`r × r`)! If lengths double (`r = 2`), the drawing area becomes `2^2 = 4` times as large. If lengths shrink to `1/3` (`r = 1/3`), the drawing area shrinks to `(1/3)^2 = 1/9` as large!",
+        "You can always double-check using the **actual-area bridge**: multiply Old Drawing Area by `k_old^2` to get Actual Area, then divide Actual Area by `k_new^2` to get New Drawing Area."
+      ],
+      "model": {
+        "caption": "Comparing drawing areas for a 12 in^2 room on Plan A (1 in = 12 ft; actual = 1,728 ft^2)",
+        "rows": [
+          ["New scale (B)", "Length multiplier r", "Area multiplier r^2", "New drawing area (method 1: × r^2)", "Check via actual area (1,728 ÷ k_new^2)"],
+          ["1 in = 6 ft", "12 ÷ 6 = 2", "2^2 = 4", "12 × 4 = 48 in^2", "1,728 ÷ 36 = 48 in^2"],
+          ["1 in = 24 ft", "12 ÷ 24 = 1/2", "(1/2)^2 = 1/4", "12 × 1/4 = 3 in^2", "1,728 ÷ 576 = 3 in^2"]
+        ]
+      },
+      "example": {
+        "problem": "A rectangular gymnasium has an area of 20 square inches on Plan A (scale 1 inch = 15 feet). Find the drawing area of the gymnasium on Plan B (scale 1 inch = 5 feet) in two ways.",
+        "steps": [
+          {
+            "say": "Method 1 — find the length multiplier r from Plan A to Plan B: r = 15 ÷ 5 = 3.",
+            "why": "Every length on Plan B is 3 times as long as on Plan A."
+          },
+          {
+            "say": "Square r to get the area multiplier: r^2 = 3^2 = 9. Multiply 20 × 9 = 180 square inches.",
+            "why": "Both width and length triple, so drawing area multiplies by 3 × 3 = 9."
+          },
+          {
+            "say": "Method 2 (actual-area bridge) — actual area = 20 × 15^2 = 20 × 225 = 4,500 ft^2; Plan B area = 4,500 ÷ 5^2 = 4,500 ÷ 25 = 180 in^2. ✓",
+            "why": "Both methods confirm 180 square inches."
+          }
+        ],
+        "answer": "180 square inches"
+      },
+      "try_it": [
+        {
+          "question": "A city plaza covers 18 square centimeters on Map A (scale 1 cm = 10 m). It is redrawn on Map B (scale 1 cm = 5 m). What is the area of the plaza on Map B, in square centimeters?",
+          "kind": "numeric",
+          "answer": "72",
+          "hints": [
+            "First find how many times longer each side gets: r = 10 ÷ 5 = 2.",
+            "When every length multiplies by 2, area multiplies by 2^2 = 4."
+          ],
+          "solution": [
+            "Length multiplier: r = 10 ÷ 5 = 2.",
+            "Area multiplier: r^2 = 2^2 = 4.",
+            "Map B area: 18 × 4 = 72 square centimeters. (Bridge check: 18 × 100 = 1,800 m^2; 1,800 ÷ 25 = 72 cm^2.)"
+          ],
+          "wrong": [
+            {
+              "answer": "36",
+              "feedback": "36 doubles 18 (multiplying by 2 once)! Remember BOTH length and width double, so multiply by 2^2 = 4."
+            },
+            {
+              "answer": "1800",
+              "feedback": "1,800 square meters is the actual plaza area—divide by 5^2 = 25 to get the area on Map B."
+            }
+          ]
+        },
+        {
+          "question": "A rectangular school courtyard measures 6 inches by 8 inches on Plan A (scale 1 inch = 10 feet). It is redrawn on Plan B (scale 1 inch = 20 feet). What is the courtyard's area on Plan B, in square inches?",
+          "kind": "numeric",
+          "answer": "12",
+          "hints": [
+            "Rescale the 6-inch and 8-inch sides first (each shrinks by half on Plan B), OR multiply Plan A's area (48 in^2) by (1/2)^2 = 1/4.",
+            "Compute the Plan B dimensions: 3 inches by 4 inches."
+          ],
+          "solution": [
+            "Actual courtyard: 60 ft by 80 ft.",
+            "Plan B dimensions: 60 ÷ 20 = 3 inches by 80 ÷ 20 = 4 inches.",
+            "Plan B area: 3 × 4 = 12 square inches. (Check: 48 × (1/2)^2 = 48 ÷ 4 = 12.)"
+          ],
+          "wrong": [
+            {
+              "answer": "24",
+              "feedback": "24 divides Plan A's area (48 in^2) by 2 only once! Both sides shrink by half, so area divides by 2^2 = 4."
+            },
+            {
+              "answer": "192",
+              "feedback": "Since Plan B uses 1 in = 20 ft (more feet per inch than 1 in = 10 ft), Plan B is SMALLER than Plan A, not larger!"
+            }
+          ]
+        }
+      ],
+      "mentor": "Two ways to check every rescaled area: multiply old drawing area by r^2, or cross the actual-area bridge with k_old^2 and k_new^2!"
+    }
+  ],
+  "mistake": {
+    "problem": "Liam knew a triangular garden had an area of 12 cm^2 on Drawing A (1 cm = 10 m) and found its area on Drawing B (1 cm = 5 m).",
+    "work": [
+      "10 ÷ 5 = 2, so every length on Drawing B doubles.",
+      "Therefore, the area on Drawing B also doubles: 12 × 2 = 24 cm^2."
+    ],
+    "what_went_wrong": "Liam correctly found that lengths double (`r = 2`), yet he multiplied the area by `2` instead of `2^2 = 4`. Doubling BOTH base and height multiplies the area by `2 × 2 = 4`!",
+    "fix": "Square the length multiplier: `r^2 = 2^2 = 4`, so Drawing B's area is `12 × 4 = 48 cm^2`. (Check with actual area: `12 × 10^2 = 1,200 m^2`, and `1,200 ÷ 5^2 = 1,200 ÷ 25 = 48 cm^2`.)"
+  },
+  "summary": [
+    "To rescale a length, either cross the actual-length bridge (old drawing → actual length → new drawing) or multiply by r = old_rate ÷ new_rate.",
+    "Increasing how many real units fit in 1 drawing unit shrinks the drawing; decreasing the real units per drawing unit enlarges the drawing.",
+    "When drawing lengths multiply by r under a new scale, the drawing area multiplies by r^2 (and you can always check with actual area = old area × k_old^2 = new area × k_new^2)."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "On Drawing A (scale 1 inch = 8 feet), a wooden deck measures 5 inches long. On Drawing B (scale 1 inch = 20 feet), how many inches long is the deck?",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "First find the actual length of the deck from Drawing A: 5 × 8.",
+        "Divide that actual length by 20 feet per inch for Drawing B."
+      ],
+      "solution": [
+        "Actual deck length: 5 × 8 = 40 feet.",
+        "Drawing B length: 40 ÷ 20 = 2 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "40",
+          "feedback": "40 feet is the actual length of the deck—now divide by 20 feet per inch for Drawing B."
+        },
+        {
+          "answer": "12.5",
+          "feedback": "Since Drawing B fits 20 feet into each inch instead of 8 feet, Drawing B must be SMALLER than 5 inches, not larger!"
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "On Map A (scale 1 cm = 6 km), a river trail measures 7.5 cm long. On Map B (scale 1 cm = 15 km), how many centimeters long is the trail?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Find the actual trail length first: 7.5 × 6.",
+        "Divide the actual kilometers by 15 km per cm for Map B."
+      ],
+      "solution": [
+        "Actual trail length: 7.5 × 6 = 45 km.",
+        "Map B length: 45 ÷ 15 = 3 centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "45",
+          "feedback": "45 km is the actual trail length—divide by 15 km per cm to get the length on Map B."
+        },
+        {
+          "answer": "18.75",
+          "feedback": "Map B packs more kilometers per centimeter (15 instead of 6), so the trail looks shorter on Map B than 7.5 cm."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A triangular park has an area of 24 cm^2 on Plan A (scale 1 cm = 4 m). It is redrawn on Plan B (scale 1 cm = 2 m). What is its area on Plan B, in square centimeters?",
+      "kind": "numeric",
+      "answer": "96",
+      "hints": [
+        "Find the length multiplier r = 4 ÷ 2 = 2.",
+        "Multiply Plan A's area by r^2 = 2^2 = 4."
+      ],
+      "solution": [
+        "Length multiplier r = 4 ÷ 2 = 2, so area multiplier r^2 = 2^2 = 4.",
+        "Plan B area: 24 × 4 = 96 cm^2. (Bridge check: 24 × 16 = 384 m^2; 384 ÷ 4 = 96 cm^2.)"
+      ],
+      "wrong": [
+        {
+          "answer": "48",
+          "feedback": "48 doubles 24 (multiplying by 2 once)! Because both base and height double, multiply area by 2^2 = 4."
+        },
+        {
+          "answer": "6",
+          "feedback": "Plan B uses 2 m per cm instead of 4 m per cm, so Plan B is LARGER than Plan A."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A rectangular patio has an area of 54 square inches on Plan A (scale 1 inch = 4 feet). It is redrawn on Plan B (scale 1 inch = 12 feet). What is its area on Plan B, in square inches?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Find the length ratio r = 4 ÷ 12 = 1/3 (lengths shrink to 1/3).",
+        "Square 1/3 to get the area ratio (1/9), OR convert 54 in^2 to actual ft^2 (× 16) and divide by 12^2 = 144."
+      ],
+      "solution": [
+        "Length multiplier r = 4 ÷ 12 = 1/3.",
+        "Area multiplier r^2 = (1/3)^2 = 1/9.",
+        "Plan B area: 54 × (1/9) = 6 square inches. (Bridge check: 54 × 16 = 864 ft^2; 864 ÷ 144 = 6 in^2.)"
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "18 divides 54 by 3 only once! Since both length and width shrink to 1/3, divide area by 3^2 = 9."
+        },
+        {
+          "answer": "486",
+          "feedback": "Since Plan B puts 12 feet in each inch (more than 4 feet), Plan B is SMALLER than Plan A."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A soccer field measures 16 cm long on a coach's large chart (scale 2 cm = 9 m). She redraws the field for a pocket playbook using the scale 1 cm = 12 m. How many centimeters long is the field on the pocket playbook?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "First find what 1 cm equals on the coach's large chart: 9 ÷ 2 = 4.5 m per cm, then multiply by 16 cm.",
+        "Divide the actual field length (72 m) by 12 m per cm for the pocket playbook."
+      ],
+      "solution": [
+        "Large chart unit scale: 9 ÷ 2 = 4.5 meters per cm.",
+        "Actual soccer field length: 16 × 4.5 = 72 meters.",
+        "Pocket playbook length: 72 ÷ 12 = 6 centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "On the large chart, 9 meters corresponds to 2 cm (not 1 cm)—divide 9 by 2 first to find 4.5 m per cm."
+        },
+        {
+          "answer": "72",
+          "feedback": "72 meters is the actual length of the soccer field—divide by 12 m per cm for the pocket playbook."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A classroom blueprint uses the scale 1 inch = 6 feet, and a whiteboard wall measures 3.5 inches long on the blueprint. An art teacher redraws the room using a new scale of 1 cm = 3 feet. How many centimeters long is the whiteboard wall on the art teacher's drawing?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "Cross the actual-length bridge! Find the real wall length in feet from 3.5 inches at 1 in = 6 ft.",
+        "Now convert that actual length in feet into centimeters using 1 cm = 3 ft."
+      ],
+      "solution": [
+        "Actual wall length: 3.5 × 6 = 21 feet.",
+        "Art teacher's drawing: 21 ÷ 3 = 7 centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "21",
+          "feedback": "21 feet is the actual wall length—now convert 21 feet using 1 cm = 3 feet."
+        },
+        {
+          "answer": "1.75",
+          "feedback": "1 cm holds 3 feet while 1 inch held 6 feet, so you need twice as many centimeters on the new drawing as inches on the blueprint, not half!"
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A community mural wall is drawn as a 4-inch by 6-inch rectangle on Sketch A (scale 1 inch = 3 feet). A designer makes a larger poster of the mural on Sketch B (scale 1 inch = 1.5 feet) and colors it with paint markers that each cover 12 square inches. How many markers are needed to cover the mural on Sketch B?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "Find the area of the mural on Sketch B first: double both Sketch A dimensions (since 1.5 ft is half of 3 ft) and multiply them, or multiply 24 in^2 by 2^2 = 4.",
+        "Divide Sketch B's area in square inches by 12 square inches per marker."
+      ],
+      "solution": [
+        "Actual mural: 4 × 3 = 12 ft by 6 × 3 = 18 ft.",
+        "Sketch B dimensions: 12 ÷ 1.5 = 8 in by 18 ÷ 1.5 = 12 in.",
+        "Sketch B area: 8 × 12 = 96 square inches.",
+        "Markers needed: 96 ÷ 12 = 8 markers."
+      ],
+      "wrong": [
+        {
+          "answer": "96",
+          "feedback": "96 square inches is the area of the mural on Sketch B—divide by 12 square inches per marker."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 markers comes from doubling Sketch A's area (24 × 2 = 48) instead of quadrupling it (24 × 2^2 = 96)!"
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "When a floor plan drawn at 1 cm = 6 m is redrawn at 1 cm = 18 m, how does the new drawing compare to the original drawing?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Every length is 1/3 as long, and the drawing area is 1/9 as large.",
+        "Every length is 3 times as long, and the drawing area is 9 times as large.",
+        "Every length is 1/3 as long, and the drawing area is 1/3 as large.",
+        "Every length is 1/3 as long, and the drawing area is 1/6 as large."
+      ],
+      "answer": "Every length is 1/3 as long, and the drawing area is 1/9 as large.",
+      "hints": [
+        "Find the length ratio r = 6 ÷ 18.",
+        "Remember how area scales when every length scales by r."
+      ],
+      "solution": [
+        "Length multiplier r = 6 ÷ 18 = 1/3 (each cm now holds 3 times as many real meters, so lengths shrink to 1/3).",
+        "Area multiplier r^2 = (1/3)^2 = 1/9."
+      ],
+      "wrong": [
+        {
+          "answer": "Every length is 3 times as long, and the drawing area is 9 times as large.",
+          "feedback": "Fitting 18 m into 1 cm instead of 6 m into 1 cm makes the paper drawing SMALLER, not larger!"
+        },
+        {
+          "answer": "Every length is 1/3 as long, and the drawing area is 1/3 as large.",
+          "feedback": "Both width and length shrink to 1/3, so area shrinks by (1/3) × (1/3) = 1/9."
+        },
+        {
+          "answer": "Every length is 1/3 as long, and the drawing area is 1/6 as large.",
+          "feedback": "Square 1/3 (1/3 × 1/3 = 1/9) rather than multiplying by 1/2."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Nora says, \"Changing a road map's scale from 1 inch = 10 miles to 1 inch = 20 miles doubles the scale number, so the map gets twice as large.\" What mistake did Nora make?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Each inch now holds twice as many actual miles, so the map shrinks to half its length instead of doubling.",
+        "The map actually gets 4 times as large instead of twice as large.",
+        "Changing 10 miles to 20 miles adds 10 inches to every length on the map.",
+        "Scale changes only affect map areas, not map lengths."
+      ],
+      "answer": "Each inch now holds twice as many actual miles, so the map shrinks to half its length instead of doubling.",
+      "hints": [
+        "Test a real 40-mile highway on both maps: how many inches long is it at 1 in = 10 mi vs. 1 in = 20 mi?",
+        "Compare the two drawing lengths."
+      ],
+      "solution": [
+        "Test a 40-mile road: at 1 in = 10 mi it is 4 inches; at 1 in = 20 mi it is 2 inches.",
+        "Packing more real miles into each inch makes every drawing length half as long (and drawing area 1/4 as large)."
+      ],
+      "wrong": [
+        {
+          "answer": "The map actually gets 4 times as large instead of twice as large.",
+          "feedback": "Putting 20 miles in 1 inch instead of 10 miles makes the map SMALLER, not 4 times larger."
+        },
+        {
+          "answer": "Changing 10 miles to 20 miles adds 10 inches to every length on the map.",
+          "feedback": "Scales multiply or divide lengths by ratios, never add inches."
+        },
+        {
+          "answer": "Scale changes only affect map areas, not map lengths.",
+          "feedback": "Changing a scale changes every 1D length first, which in turn changes the 2D area by r^2."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "On a theater blueprint with scale 1 inch = 8 feet, a rectangular stage measures 3 inches by 5 inches. What is the actual area of the stage, in square feet?",
+      "kind": "numeric",
+      "answer": "960",
+      "hints": [
+        "Convert both 3 inches and 5 inches to actual feet first: 3 × 8 and 5 × 8.",
+        "Multiply the actual width and actual length together."
+      ],
+      "solution": [
+        "Actual width: 3 × 8 = 24 feet.",
+        "Actual length: 5 × 8 = 40 feet.",
+        "Actual area: 24 × 40 = 960 square feet. (Check: 15 × 8^2 = 15 × 64 = 960.)"
+      ],
+      "wrong": [
+        {
+          "answer": "120",
+          "feedback": "120 comes from multiplying the drawing area (15 in^2) by 8 only once! Convert both sides by 8 (multiply by 8^2 = 64)."
+        },
+        {
+          "answer": "15",
+          "feedback": "15 square inches is the drawing's area on paper—convert both dimensions to actual feet."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A national park trail is 27 kilometers long. On a park guidebook map with scale 2 cm = 9 km, how many centimeters long is the trail?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Find how many 9-km chunks fit into 27 km (27 ÷ 9), OR find what 1 cm equals (4.5 km).",
+        "Each 9-km chunk uses 2 cm on the map."
+      ],
+      "solution": [
+        "27 ÷ 9 = 3 chunks of 9 km.",
+        "Each chunk is 2 cm on the map, so 3 × 2 = 6 centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "3 is the number of 9-km sections—each section measures 2 cm on the map, so multiply 3 by 2."
+        },
+        {
+          "answer": "121.5",
+          "feedback": "The map drawing is smaller in centimeters than 27 km—divide 27 by 4.5 km per cm instead of multiplying."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "On Blueprint A (scale 2 inches = 15 feet), a triangular garden has an area of 16 square inches. An architect redraws the garden on Blueprint B using the scale 1 inch = 5 feet. What is the area of the garden on Blueprint B, in square inches?",
+      "kind": "numeric",
+      "answer": "36",
+      "hints": [
+        "On Blueprint A, find what 1 inch equals first: 15 ÷ 2 = 7.5 feet per inch.",
+        "Use the actual-area bridge: find the actual garden area (16 × 7.5^2), then divide by 5^2 = 25 (OR square the length ratio r = 7.5 ÷ 5 = 1.5)."
+      ],
+      "solution": [
+        "Blueprint A unit rate: k_A = 15 ÷ 2 = 7.5 feet per inch, so k_A^2 = 7.5 × 7.5 = 56.25.",
+        "Actual area: 16 × 56.25 = 900 square feet.",
+        "Blueprint B area: 900 ÷ 5^2 = 900 ÷ 25 = 36 square inches.",
+        "(Shortcut check: r = 7.5 ÷ 5 = 1.5, so r^2 = 2.25, and 16 × 2.25 = 36 in^2. ✓)"
+      ],
+      "wrong": [
+        {
+          "answer": "24",
+          "feedback": "24 multiplies 16 by the length ratio r = 1.5 only once! Square r to get 1.5^2 = 2.25."
+        },
+        {
+          "answer": "144",
+          "feedback": "15 feet corresponds to 2 inches on Blueprint A (not 1 inch)—divide 15 by 2 to get 7.5 feet per inch first."
+        }
+      ]
+    }
+  ]
+}
