@@ -1,0 +1,751 @@
+{
+  "version": 2,
+  "skill_id": "7.sampling",
+  "title": "Random Samples and Predictions",
+  "hook": "Riverbend Middle School has 600 students, and the outdoor club wants to order enough kayaks for next month's field trip. Instead of surveying all 600 students, they pick 40 students at random and find that 12 choose kayaking as their top activity. About how many of all 600 students prefer kayaking? Today you'll learn how to check if a sample is fair and scale its results up to predict for an entire population.",
+  "goal": "I can decide whether a sample is random and representative, and use results from a random sample to make a prediction about a whole population.",
+  "vocabulary": [
+    {
+      "term": "random sample",
+      "meaning": "a sample chosen by chance so every member of the population has a known, fair chance of being picked",
+      "example": "Using a random number generator to pick 40 student IDs out of all 600 students."
+    },
+    {
+      "term": "representative sample",
+      "meaning": "a sample whose makeup matches the whole population closely, without favoring one subgroup",
+      "example": "A random sample across all grades at Riverbend Middle represents the whole school."
+    },
+    {
+      "term": "inference (prediction)",
+      "meaning": "using data from a representative sample to estimate a number or fact about the whole population",
+      "example": "Predicting about 180 of 600 students prefer kayaking based on 12 out of 40 sampled."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A fruit smoothie recipe uses 3 cups of berries for every 2 cups of yogurt. If you use 12 cups of berries, how many cups of yogurt do you need?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "Find what you multiply 3 cups of berries by to reach 12 cups.",
+        "Since 3 × 4 = 12, multiply 2 cups of yogurt by 4 as well."
+      ],
+      "solution": [
+        "Berries scale from 3 to 12: 12 ÷ 3 = 4.",
+        "Multiply yogurt by the same factor: 2 × 4 = 8 cups of yogurt."
+      ],
+      "wrong": [
+        {
+          "answer": "11",
+          "feedback": "It looks like you added 9 to both numbers (3 + 9 = 12, 2 + 9 = 11). Equivalent ratios scale by multiplying, not adding!"
+        },
+        {
+          "answer": "18",
+          "feedback": "18 comes from scaling the other way (2 to 12 is × 6, 3 × 6 = 18). Match berries to berries: 3 × 4 = 12."
+        },
+        {
+          "answer": "6",
+          "feedback": "Check the scale factor from 3 to 12: 3 × 4 = 12, so multiply 2 × 4."
+        }
+      ]
+    },
+    {
+      "question": "Which of these is a **statistical question**?",
+      "kind": "multiple_choice",
+      "choices": [
+        "How many pets do students in our seventh-grade class own?",
+        "How many dogs does Principal Gomez own?",
+        "How many days are in the month of October?",
+        "What is the street address of Riverbend Middle School?"
+      ],
+      "answer": "How many pets do students in our seventh-grade class own?",
+      "hints": [
+        "A statistical question expects different answers across a group.",
+        "Which question does NOT have a single fixed answer?"
+      ],
+      "solution": [
+        "Different students in the class own different numbers of pets (0, 1, 2, 3…), so you expect variability in the answers."
+      ],
+      "wrong": [
+        {
+          "answer": "How many dogs does Principal Gomez own?",
+          "feedback": "That asks about one person, so there is only one answer with no variability."
+        },
+        {
+          "answer": "How many days are in the month of October?",
+          "feedback": "October always has 31 days—no variability."
+        },
+        {
+          "answer": "What is the street address of Riverbend Middle School?",
+          "feedback": "A school has one single street address, not a data set of varying values."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Check first: is the sample random and representative?",
+      "read": [
+        "Before you do any math to predict for a whole population, pause and ask one crucial question: **Does this sample actually represent the population?**",
+        "A **random and representative** sample gives every member of the population a fair chance of being chosen—like drawing ID numbers at random from the entire school roster. Because it avoids favoring one group, its proportions closely match the whole population.",
+        "If a sample is **biased**—such as a convenience sample (asking people in one spot) or a voluntary response sample (an optional poll)—multiplying its numbers up to the population only multiplies the mistake! You should only make a population prediction from a random, representative sample."
+      ],
+      "model": {
+        "caption": "Can you use this sample to predict for all 600 students?",
+        "rows": [
+          ["Sample plan", "Random & representative?", "Safe to predict for all 600?"],
+          ["Computer picks 50 student IDs at random from the full 600-student roster", "Yes — every student has an equal chance", "Yes"],
+          ["Ask 50 students standing at the bicycle racks before school", "No — convenience sample of bike riders", "No (over-predicts biking)"],
+          ["Count the first 50 replies to an optional homepage poll", "No — voluntary response sample", "No (favors strong opinions)"]
+        ]
+      },
+      "example": {
+        "problem": "Riverbend Middle wants to predict how many of its 600 students ride a bike to school. Sample A picks 50 students at random from the school directory, and 10 ride bikes. Sample B asks 50 students standing near the bike racks before first period, and 42 ride bikes. Which sample should the school use to predict, and why?",
+        "steps": [
+          {
+            "say": "Inspect Sample B: students standing near the bike racks are already likely to ride bikes.",
+            "why": "A convenience sample taken at one location misses bus riders, walkers, and car riders."
+          },
+          {
+            "say": "Inspect Sample A: 50 students picked at random from the full school directory.",
+            "why": "Every student at Riverbend Middle had an equal chance to be picked, making Sample A random and representative."
+          },
+          {
+            "say": "Use Sample A (10 out of 50) to estimate for all 600 students, and reject Sample B.",
+            "why": "Only a representative sample gives a trustworthy population prediction."
+          }
+        ],
+        "answer": "Use Sample A, because it is a random sample from the whole school directory; Sample B is biased toward bike riders."
+      },
+      "try_it": [
+        {
+          "question": "Meadowbrook Middle has 800 students. The music teacher wants to predict how many students in the whole school play an instrument. Which sample can fairly be used to make that prediction?",
+          "kind": "multiple_choice",
+          "choices": [
+            "40 students selected using a random number generator from the full school list",
+            "40 students leaving the band and orchestra rehearsal room",
+            "40 students who raise their hands during an optional assembly announcement",
+            "40 eighth graders sitting at two cafeteria tables"
+          ],
+          "answer": "40 students selected using a random number generator from the full school list",
+          "hints": [
+            "Which group gives students in every grade—both musicians and non-musicians—an equal chance?",
+            "Watch out for sampling right outside the music room or sampling only one grade."
+          ],
+          "solution": [
+            "Selecting 40 students randomly from the full school list gives every student an equal chance, making it random and representative."
+          ],
+          "wrong": [
+            {
+              "answer": "40 students leaving the band and orchestra rehearsal room",
+              "feedback": "Almost everyone leaving the rehearsal room plays an instrument—that biased sample would wrongly predict almost 100% of the school plays!"
+            },
+            {
+              "answer": "40 students who raise their hands during an optional assembly announcement",
+              "feedback": "Asking for volunteers favors students who feel eager to share, making it a voluntary response sample."
+            },
+            {
+              "answer": "40 eighth graders sitting at two cafeteria tables",
+              "feedback": "Convenience sampling from two eighth-grade tables leaves out sixth and seventh graders completely."
+            }
+          ]
+        },
+        {
+          "question": "A school has 500 students. Elena surveys all 30 members of the chess club and finds that 24 of them play board games every week. Why would it be wrong to predict that 400 of the 500 students play board games every week?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Chess club members already like strategy games more than average, so the sample is not representative of all 500 students.",
+            "You cannot scale a ratio up from 30 to 500.",
+            "24 out of 30 is too small a fraction to multiply.",
+            "Samples can never predict anything about a larger school."
+          ],
+          "answer": "Chess club members already like strategy games more than average, so the sample is not representative of all 500 students.",
+          "hints": [
+            "Think about who joins a chess club compared to the whole student body.",
+            "Check whether the math (24/30 × 500 = 400) or the sample itself is the problem."
+          ],
+          "solution": [
+            "Even though 24/30 of 500 equals 400 mathematically, chess club members are not representative of the whole school, so scaling that ratio up creates a huge over-prediction."
+          ],
+          "wrong": [
+            {
+              "answer": "You cannot scale a ratio up from 30 to 500.",
+              "feedback": "Scaling ratios works fine mathematically—24/30 × 500 = 400. The real problem is that the 30 students were NOT randomly chosen from all 500."
+            },
+            {
+              "answer": "24 out of 30 is too small a fraction to multiply.",
+              "feedback": "24/30 is actually 80%—a very large fraction! The problem is who is in the sample."
+            },
+            {
+              "answer": "Samples can never predict anything about a larger school.",
+              "feedback": "Random, representative samples predict population numbers very well—only biased samples fail."
+            }
+          ]
+        }
+      ],
+      "mentor": "Step one is always checking fairness: if the sample isn't random and representative, stop before scaling any numbers!"
+    },
+    {
+      "heading": "Using equivalent ratios to predict",
+      "read": [
+        "Once you know a sample is random and representative, you can predict for the whole population using **equivalent ratios** (a ratio table or proportion): **part in sample / sample size = predicted part / population size**.",
+        "Sometimes the sample size divides neatly into the population size. Other times it helps to **simplify the sample fraction first**—for example, `12/40` simplifies to `3/10`, and scaling `10` up to `600` (`× 60`) gives `180/600` right away.",
+        "Remember that a sample prediction is an **estimate**, not an exact guarantee. Different random samples from the same population usually give predictions that are close to each other, not identical."
+      ],
+      "model": {
+        "caption": "Scaling 12 out of 40 up to a population of 600 with a ratio table",
+        "rows": [
+          ["Group", "Sample", "Simplify (÷ 4)", "Scale to population (× 60)"],
+          ["Prefer kayaking", "12", "3", "180"],
+          ["Total students", "40", "10", "600"]
+        ]
+      },
+      "example": {
+        "problem": "In a random sample of 40 students at Riverbend Middle (population 600), 12 students choose kayaking as their top activity. Predict how many of all 600 students prefer kayaking.",
+        "steps": [
+          {
+            "say": "Write the sample ratio of kayaking fans to total sampled: 12/40.",
+            "why": "Compare the part to the whole sample first."
+          },
+          {
+            "say": "Simplify 12/40 by dividing top and bottom by 4: 12/40 = 3/10.",
+            "why": "10 divides evenly into 600, making the next step clean."
+          },
+          {
+            "say": "Find the scale factor from 10 to 600: 600 ÷ 10 = 60. Multiply the numerator by 60: 3 × 60 = 180.",
+            "why": "Equivalent ratios multiply both parts by the same number (60)."
+          },
+          {
+            "say": "Check another way: 12 ÷ 40 = 0.3, and 0.3 × 600 = 180. ✓",
+            "why": "Multiplying the sample fraction or decimal by the population size gives the exact same prediction."
+          }
+        ],
+        "answer": "About 180 students out of 600 prefer kayaking."
+      },
+      "try_it": [
+        {
+          "question": "An orchard has 1,200 apples in storage bins. Workers inspect a random sample of 50 apples and find 8 have bruises. Based on this sample, predict how many apples out of 1,200 have bruises.",
+          "kind": "numeric",
+          "answer": "192",
+          "hints": [
+            "Set up the ratio: 8 bruised out of 50 sampled = ? out of 1,200.",
+            "Find how many times 50 fits into 1,200 (1,200 ÷ 50 = 24), then multiply 8 × 24."
+          ],
+          "solution": [
+            "Scale factor from sample to population: 1,200 ÷ 50 = 24.",
+            "Multiply the bruised count by 24: 8 × 24 = 192 bruised apples."
+          ],
+          "wrong": [
+            {
+              "answer": "24",
+              "feedback": "24 is the scale factor (1,200 ÷ 50), not the predicted number of bruised apples. Now multiply 8 × 24."
+            },
+            {
+              "answer": "96",
+              "feedback": "Check 8 × 24 carefully: 8 × 20 = 160 and 8 × 4 = 32."
+            },
+            {
+              "answer": "1008",
+              "feedback": "That is the predicted number of UNBRUISED apples (42 out of 50). The question asks how many DO have bruises (8 out of 50)."
+            }
+          ]
+        },
+        {
+          "question": "A middle school has 450 students. In a random sample of 60 students, 18 bring lunch from home. Predict how many of the 450 students bring lunch from home.",
+          "kind": "numeric",
+          "answer": "135",
+          "hints": [
+            "Write the sample ratio 18/60 and simplify it first (divide top and bottom by 6).",
+            "18/60 = 3/10. Now multiply 3/10 × 450 (or scale 10 up to 450 by × 45)."
+          ],
+          "solution": [
+            "Sample ratio: 18/60 = 3/10 (divide numerator and denominator by 6).",
+            "Scale 10 up to 450: 450 ÷ 10 = 45.",
+            "Multiply 3 × 45 = 135 students."
+          ],
+          "wrong": [
+            {
+              "answer": "45",
+              "feedback": "45 is the scale factor from 10 to 450 (or 1/10 of 450). Multiply by 3 because the ratio is 3/10."
+            },
+            {
+              "answer": "315",
+              "feedback": "315 is the predicted number who do NOT bring lunch from home (42 out of 60). The question asks how many DO bring lunch from home (18 out of 60)."
+            },
+            {
+              "answer": "408",
+              "feedback": "It looks like you added 450 − 60 = 390 to 18. Equivalent ratios multiply by a scale factor, never add!"
+            }
+          ]
+        }
+      ],
+      "mentor": "If the sample size doesn't divide nicely into the population right away, simplify the sample fraction first—that almost always unlocks a clean multiplier!"
+    },
+    {
+      "heading": "Two-step predictions and rounding",
+      "read": [
+        "Many grade 7 problems ask you to go one step past a basic prediction. You might need to predict how many do **NOT** belong to a group, find **how many more** prefer Option A than Option B, or **round** a decimal prediction to the nearest whole number.",
+        "When finding **how many do NOT**, you have two ways to solve—and checking both is a great way to catch mistakes. You can subtract inside the sample first and then scale up, OR scale up first and then subtract from the population.",
+        "When a population calculation ends in a decimal (like `383.33…` households), round to the nearest whole number as directed by the question, since you can't have a fraction of a house or student."
+      ],
+      "model": {
+        "caption": "Two ways to predict how many do NOT walk (14 of 40 walk; population = 500)",
+        "rows": [
+          ["Strategy", "Step 1", "Step 2"],
+          ["Subtract first", "Don't walk in sample: 40 − 14 = 26", "Scale up: (26/40) × 500 = 325"],
+          ["Scale first", "Walk in population: (14/40) × 500 = 175", "Subtract from total: 500 − 175 = 325"]
+        ]
+      },
+      "example": {
+        "problem": "A town library has 2,400 members. In a random sample of 80 members, 28 prefer audiobooks, 36 prefer print books, and the rest prefer e-books. Predict how many more library members prefer print books than e-books.",
+        "steps": [
+          {
+            "say": "Find how many in the sample prefer e-books: 80 − 28 − 36 = 16 members.",
+            "why": "The sample must add up to all 80 surveyed members."
+          },
+          {
+            "say": "Find the difference inside the sample: 36 − 16 = 20 more prefer print than e-books.",
+            "why": "Scaling the difference directly saves a step—or you can predict both groups separately and subtract."
+          },
+          {
+            "say": "Write the ratio 20/80 = 1/4, and multiply by the population: 1/4 × 2,400 = 600.",
+            "why": "Check by scaling each group: print = (36/80) × 2,400 = 1,080; e-books = (16/80) × 2,400 = 480; 1,080 − 480 = 600. ✓"
+          }
+        ],
+        "answer": "About 600 more library members prefer print books than e-books."
+      },
+      "try_it": [
+        {
+          "question": "A snack company makes a batch of 900 bags of trail mix. A random sample of 25 bags contains 4 underweight bags. Predict how many bags in the batch are **NOT** underweight.",
+          "kind": "numeric",
+          "answer": "756",
+          "hints": [
+            "Out of 25 bags in the sample, 25 − 4 = 21 bags are NOT underweight.",
+            "Scale 21/25 up to 900: how many 25s are in 900? (900 ÷ 25 = 36)"
+          ],
+          "solution": [
+            "Bags in the sample not underweight: 25 − 4 = 21.",
+            "Scale factor: 900 ÷ 25 = 36.",
+            "Multiply: 21 × 36 = 756 bags. (Check: 4 × 36 = 144 underweight; 900 − 144 = 756.)"
+          ],
+          "wrong": [
+            {
+              "answer": "144",
+              "feedback": "144 is the predicted number of bags that ARE underweight. Subtract from 900 (or use 21 out of 25)."
+            },
+            {
+              "answer": "896",
+              "feedback": "Only 4 bags were underweight in the sample of 25, not in all 900 bags! Scale up from 25 to 900."
+            },
+            {
+              "answer": "36",
+              "feedback": "36 is the multiplier (900 ÷ 25). Multiply 21 by 36."
+            }
+          ]
+        },
+        {
+          "question": "A town has 1,600 households. In a random sample of 50 households, 22 own a dog, 15 own a cat, and 13 have no pets. Predict how many **more** households in the town own a dog than have no pets.",
+          "kind": "numeric",
+          "answer": "288",
+          "hints": [
+            "In the sample, how many more households own a dog (22) than have no pets (13)?",
+            "Find the scale factor from 50 households to 1,600 households (1,600 ÷ 50 = 32), then multiply by 9."
+          ],
+          "solution": [
+            "Difference in the sample: 22 − 13 = 9 more dog households than no-pet households.",
+            "Scale factor: 1,600 ÷ 50 = 32.",
+            "Predicted difference in town: 9 × 32 = 288 households. (Check: 22 × 32 = 704 dog, 13 × 32 = 416 no pets, 704 − 416 = 288.)"
+          ],
+          "wrong": [
+            {
+              "answer": "704",
+              "feedback": "704 is the predicted number of households that own a dog. Subtract the predicted no-pet households (416) too."
+            },
+            {
+              "answer": "416",
+              "feedback": "416 is the predicted number of no-pet households. The question asks how many MORE own a dog than have no pets."
+            },
+            {
+              "answer": "224",
+              "feedback": "Check which two groups are compared: dog (22) vs. no pets (13), not dog (22) vs. cat (15)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Two-step prediction problems love asking for \"NOT\" or \"how many more.\" Check your work by solving the other way around!"
+    }
+  ],
+  "mistake": {
+    "problem": "There are 300 seventh graders at Oakwood Middle. Priya surveys a random sample of 30 seventh graders and finds 9 choose sci-fi as their favorite book genre. She predicts how many of all 300 seventh graders like sci-fi best.",
+    "work": [
+      "300 − 30 = 270 more students in the population than in the sample.",
+      "9 + 270 = 279 students.",
+      "Priya predicts 279 students like sci-fi best."
+    ],
+    "what_went_wrong": "Priya **added** 270 instead of **multiplying**! Adding 270 assumes every single one of the other 270 students likes sci-fi, even though less than a third of the sample did.",
+    "fix": "Use equivalent ratios by multiplying: 30 × 10 = 300, so multiply 9 × 10 = 90. A fair prediction is about 90 students out of 300."
+  },
+  "summary": [
+    "Only use a **random, representative** sample to predict for a population—biased convenience or voluntary samples mislead.",
+    "Scale the sample ratio up to the population by multiplying (or simplifying the fraction first, then multiplying by the population size).",
+    "For \"not\" or \"how many more\" questions, subtract inside the sample first or subtract after scaling—and remember predictions are estimates."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A school has 840 students. The lunch staff wants to predict which hot lunch students across the whole school will order most often. Which sample is **random and representative**?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Pick every 14th student on an alphabetical list of all 840 students, starting at a random number from 1 to 14.",
+        "Ask the first 60 students in the hot-lunch line on Taco Tuesday.",
+        "Survey all 60 students on the boys' and girls' track teams.",
+        "Put a ballot box in the front office for anyone who wants to drop in a vote."
+      ],
+      "answer": "Pick every 14th student on an alphabetical list of all 840 students, starting at a random number from 1 to 14.",
+      "hints": [
+        "Which method gives students from all grades, schedules, and lunch lines a fair chance?",
+        "Separate a systematic sample with a random start from convenience and voluntary samples."
+      ],
+      "solution": [
+        "Picking a random start and taking every 14th student from the full 840-student alphabetical list is a systematic random sample across the entire school."
+      ],
+      "wrong": [
+        {
+          "answer": "Ask the first 60 students in the hot-lunch line on Taco Tuesday.",
+          "feedback": "Students standing in line on Taco Tuesday leave out students who brought lunch from home or arrived later (convenience sample)."
+        },
+        {
+          "answer": "Survey all 60 students on the boys' and girls' track teams.",
+          "feedback": "Athletes on one sport team don't represent the entire student body."
+        },
+        {
+          "answer": "Put a ballot box in the front office for anyone who wants to drop in a vote.",
+          "feedback": "Letting students choose whether to vote creates a voluntary response sample."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A clothing store receives a shipment of 520 button-down shirts. Workers check a random sample of 40 shirts and find 3 with a loose button. Predict how many shirts in the shipment have a loose button.",
+      "kind": "numeric",
+      "answer": "39",
+      "hints": [
+        "Set up the ratio 3/40 = ?/520.",
+        "Divide 520 ÷ 40 to find the multiplier, then multiply by 3."
+      ],
+      "solution": [
+        "Scale factor: 520 ÷ 40 = 13.",
+        "Multiply: 3 × 13 = 39 shirts."
+      ],
+      "wrong": [
+        {
+          "answer": "13",
+          "feedback": "13 is the scale factor (520 ÷ 40). Multiply 3 by 13."
+        },
+        {
+          "answer": "481",
+          "feedback": "481 is the predicted number of shirts WITHOUT a loose button (37 out of 40). The question asks how many DO have a loose button."
+        },
+        {
+          "answer": "483",
+          "feedback": "It looks like you added 520 − 40 = 480 to 3. Scale ratios by multiplying, not adding!"
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A town has 1,500 registered voters. In a random sample of 75 voters, 45 support adding a new bike lane. Predict how many of all 1,500 voters support the bike lane.",
+      "kind": "numeric",
+      "answer": "900",
+      "hints": [
+        "How many times does 75 fit into 1,500? (Or simplify 45/75 to 3/5 first.)",
+        "1,500 ÷ 75 = 20, so multiply 45 × 20."
+      ],
+      "solution": [
+        "Simplify 45/75 = 3/5 (or find 1,500 ÷ 75 = 20).",
+        "3/5 × 1,500 = 900 voters (or 45 × 20 = 900)."
+      ],
+      "wrong": [
+        {
+          "answer": "600",
+          "feedback": "600 is the predicted number of voters who do NOT support the bike lane (30 out of 75). The question asks how many DO support it."
+        },
+        {
+          "answer": "20",
+          "feedback": "20 is the scale factor (1,500 ÷ 75). Multiply 45 by 20."
+        },
+        {
+          "answer": "1470",
+          "feedback": "Check that you multiplied the ratio instead of adding 1,500 − 75 to 45."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Biologists estimate there are 480 trout in a pond. They catch a random sample of 32 trout and find 6 of them carry tags from last year. Predict how many tagged trout are in the pond.",
+      "kind": "numeric",
+      "answer": "90",
+      "hints": [
+        "Simplify the sample ratio 6/32 first by dividing top and bottom by 2.",
+        "6/32 = 3/16. Now divide 480 by 16 (480 ÷ 16 = 30) and multiply by 3."
+      ],
+      "solution": [
+        "Sample ratio: 6/32 = 3/16.",
+        "Scale 16 up to 480: 480 ÷ 16 = 30.",
+        "Multiply: 3 × 30 = 90 tagged trout."
+      ],
+      "wrong": [
+        {
+          "answer": "30",
+          "feedback": "30 is the scale factor from 16 to 480 (1/16 of the pond). Multiply by 3 because the ratio is 3/16."
+        },
+        {
+          "answer": "15",
+          "feedback": "15 is 480 ÷ 32—that assumes only 1 tagged fish per 32, instead of 6 tagged fish per 32."
+        },
+        {
+          "answer": "390",
+          "feedback": "390 is the predicted number of UNTAGGED trout (26 out of 32). The question asks how many ARE tagged."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A bakery bakes 1,400 muffins for a weekend street fair. In a random sample of 50 muffins, 32 are blueberry, 11 are banana, and the rest are chocolate chip. Predict how many of the 1,400 muffins are chocolate chip.",
+      "kind": "numeric",
+      "answer": "196",
+      "hints": [
+        "First find how many muffins in the sample of 50 are chocolate chip: 50 − 32 − 11.",
+        "There are 7 chocolate chip muffins out of 50. Now scale up to 1,400 (1,400 ÷ 50 = 28)."
+      ],
+      "solution": [
+        "Chocolate chip muffins in sample: 50 − 32 − 11 = 7.",
+        "Scale factor: 1,400 ÷ 50 = 28.",
+        "Predicted chocolate chip muffins: 7 × 28 = 196."
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "7 is the number of chocolate chip muffins in the 50-muffin sample. Scale up to all 1,400 muffins."
+        },
+        {
+          "answer": "896",
+          "feedback": "896 is the prediction for blueberry muffins (32 × 28). Find the chocolate chip count in the sample first."
+        },
+        {
+          "answer": "308",
+          "feedback": "308 is the prediction for banana muffins (11 × 28). Subtract 32 and 11 from 50 to get chocolate chip."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A middle school has 720 students. In a random sample of 45 students, 15 walk to school and 12 ride a bike to school. Predict how many students at the school do **NOT** walk or ride a bike to school.",
+      "kind": "numeric",
+      "answer": "288",
+      "hints": [
+        "In the sample of 45, subtract the walkers (15) and bikers (12) to find how many do neither.",
+        "18 out of 45 simplify cleanly: 18/45 = 2/5. Now find 2/5 of 720."
+      ],
+      "solution": [
+        "Sample students who neither walk nor bike: 45 − 15 − 12 = 18.",
+        "Simplify the ratio: 18/45 = 2/5 (divide by 9).",
+        "Scale to 720: (720 ÷ 5) × 2 = 144 × 2 = 288 students."
+      ],
+      "wrong": [
+        {
+          "answer": "432",
+          "feedback": "432 is the predicted number of students who DO walk or ride a bike (27/45 × 720). Subtract from 720."
+        },
+        {
+          "answer": "144",
+          "feedback": "144 is 1/5 of 720. Since 18/45 = 2/5, multiply 144 × 2."
+        },
+        {
+          "answer": "240",
+          "feedback": "240 is the predicted number of walkers only (15/45 × 720)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A nature center surveys a random sample of 60 households out of the 1,000 households in a valley and finds that 23 have a backyard bird feeder. Predict how many households in the valley have a bird feeder. **Round to the nearest whole number.**",
+      "kind": "numeric",
+      "answer": "383",
+      "hints": [
+        "Write the sample fraction 23/60 and multiply by 1,000: (23 × 1,000) ÷ 60.",
+        "Divide 23,000 by 60 and look at the tenths digit to round to the nearest whole number."
+      ],
+      "solution": [
+        "Set up the prediction: (23/60) × 1,000 = 23,000 ÷ 60 = 383.333…",
+        "Since the tenths digit is 3, round down to the nearest whole number: 383 households."
+      ],
+      "wrong": [
+        {
+          "answer": "384",
+          "feedback": "Check the decimal part of 23,000 ÷ 60: since .333… is less than .5, round down to the nearest whole number, not up."
+        },
+        {
+          "answer": "617",
+          "feedback": "617 is the predicted number of households WITHOUT a bird feeder (37 out of 60). The question asks how many DO have a bird feeder."
+        },
+        {
+          "answer": "383.3",
+          "feedback": "The question asks to round to the **nearest whole number**, so drop the decimal part after rounding."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A high school has 800 students. A club posts an optional link on its social media page and gets 200 votes, with 170 voting for longer pep rallies. Why should the principal **NOT** predict that about 680 of all 800 students want longer pep rallies?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The 200 votes came from a voluntary response sample (and only followers of that club), not a random sample of all 800 students.",
+        "200 is too small a number—a sample must have at least 400 students to predict for 800.",
+        "170/200 of 800 equals 580, not 680.",
+        "You can never make predictions when numbers are written as multiples of 100."
+      ],
+      "answer": "The 200 votes came from a voluntary response sample (and only followers of that club), not a random sample of all 800 students.",
+      "hints": [
+        "Check the arithmetic first: (170/200) × 800 = 170 × 4 = 680, so the multiplication isn't the problem.",
+        "What kind of sampling method was used to gather those 200 votes?"
+      ],
+      "solution": [
+        "Even though 200 votes sounds big (and 170/200 × 800 = 680), an optional poll on one club's page is biased by voluntary response and convenience, so scaling it up produces a misleading prediction."
+      ],
+      "wrong": [
+        {
+          "answer": "200 is too small a number—a sample must have at least 400 students to predict for 800.",
+          "feedback": "A truly random sample of 50 or 100 students represents 800 very well—the issue here is bias, not needing 400 students."
+        },
+        {
+          "answer": "170/200 of 800 equals 580, not 680.",
+          "feedback": "Check 170 × 4 = 680—the arithmetic matches 680. The flaw is that the sample isn't random or representative."
+        },
+        {
+          "answer": "You can never make predictions when numbers are written as multiples of 100.",
+          "feedback": "Multiples of 100 are completely fine for predictions; only biased sampling stops a prediction from working."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Two students each take a separate random sample of 50 students from a school of 500 students to estimate how many play an instrument. Carlos's sample predicts 140 students, and Ava's sample predicts 160 students. What does this tell you?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Random samples naturally vary a little from one draw to the next, so predictions are close estimates rather than exact numbers.",
+        "At least one student must have made a multiplication mistake, because random samples always give the exact same answer.",
+        "Neither sample was random, because random samples always predict at least half the school.",
+        "The true number in the school must be 300 (140 + 160)."
+      ],
+      "answer": "Random samples naturally vary a little from one draw to the next, so predictions are close estimates rather than exact numbers.",
+      "hints": [
+        "If you draw 50 names from a hat twice, do you usually get the exact same mix of students?",
+        "Notice 140 and 160 are very close—both are around 28%–32% of 500."
+      ],
+      "solution": [
+        "Each random sample picks a slightly different set of 50 students (14 vs. 16 musicians in the sample), so predictions vary a little around the true population count."
+      ],
+      "wrong": [
+        {
+          "answer": "At least one student must have made a multiplication mistake, because random samples always give the exact same answer.",
+          "feedback": "Even perfect random samples vary slightly from draw to draw (14 out of 50 vs. 16 out of 50)."
+        },
+        {
+          "answer": "Neither sample was random, because random samples always predict at least half the school.",
+          "feedback": "A random sample reflects whatever fraction of the school actually plays an instrument—there is no rule that it has to be half."
+        },
+        {
+          "answer": "The true number in the school must be 300 (140 + 160).",
+          "feedback": "Each sample predicts for the WHOLE 500-student school on its own, so you wouldn't add 140 + 160 together—the true number is likely near 150."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "In a trail-mix ratio table, 4 cups of oats mix with 6 cups of pretzels. If you use 14 cups of oats, how many cups of pretzels do you need?",
+      "kind": "numeric",
+      "answer": "21",
+      "hints": [
+        "Simplify the ratio 4 : 6 first by dividing both numbers by 2.",
+        "With 2 cups of oats per 3 cups of pretzels, scale 2 up to 14 (× 7)."
+      ],
+      "solution": [
+        "Simplify 4 : 6 to 2 : 3.",
+        "Scale oats from 2 to 14: 14 ÷ 2 = 7.",
+        "Multiply pretzels by 7: 3 × 7 = 21 cups of pretzels."
+      ],
+      "wrong": [
+        {
+          "answer": "16",
+          "feedback": "It looks like you added 10 to both numbers (4 + 10 = 14, 6 + 10 = 16). Equivalent ratios multiply, not add!"
+        },
+        {
+          "answer": "24",
+          "feedback": "Check the multiplier from 4 to 14: 4 × 3.5 = 14 (or simplify 4:6 to 2:3 and multiply by 7)."
+        },
+        {
+          "answer": "28",
+          "feedback": "Check 3 × 7 carefully after simplifying 4 : 6 to 2 : 3."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A dot plot records the daily high temperatures for 14 days in April. The lowest temperature is 62°F, the highest is 78°F, and most days cluster between 68°F and 72°F. What is the **range** (spread from least to greatest) of this data set, in degrees Fahrenheit?",
+      "kind": "numeric",
+      "answer": "16",
+      "hints": [
+        "Range measures the spread from the lowest value to the highest value.",
+        "Subtract the lowest temperature (62) from the highest temperature (78)."
+      ],
+      "solution": [
+        "Range = greatest − least = 78 − 62 = 16°F."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "4 is the span of the middle cluster (72 − 68). Range uses the very highest and very lowest values in the whole data set."
+        },
+        {
+          "answer": "70",
+          "feedback": "70 is near the center of the temperatures, not the spread (greatest minus least)."
+        },
+        {
+          "answer": "14",
+          "feedback": "14 is the number of days recorded, not the range of temperatures."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A school has 400 sixth graders and 500 seventh graders. A random sample of 50 sixth graders found that 30 pack their lunch, and a separate random sample of 50 seventh graders found that 22 pack their lunch. Based on these two samples, predict the **total** number of sixth and seventh graders who pack their lunch.",
+      "kind": "numeric",
+      "answer": "460",
+      "hints": [
+        "Scale each grade's sample up to its own grade population separately before adding.",
+        "Sixth grade: (30/50) × 400. Seventh grade: (22/50) × 500."
+      ],
+      "solution": [
+        "Sixth-grade prediction: (30/50) × 400 = 30 × 8 = 240 sixth graders.",
+        "Seventh-grade prediction: (22/50) × 500 = 22 × 10 = 220 seventh graders.",
+        "Total predicted: 240 + 220 = 460 students."
+      ],
+      "wrong": [
+        {
+          "answer": "468",
+          "feedback": "You combined the samples (52/100 × 900), which treats sixth and seventh grades as equal size! Because 400 and 500 are different sizes, predict each grade separately first."
+        },
+        {
+          "answer": "240",
+          "feedback": "240 is the prediction for sixth grade alone. Don't forget to add the seventh-grade prediction."
+        },
+        {
+          "answer": "220",
+          "feedback": "220 is the prediction for seventh grade alone. Add the sixth-grade prediction too."
+        }
+      ]
+    }
+  ]
+}
