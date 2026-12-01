@@ -21,7 +21,9 @@ You are talking with a child or teenager. If the student says anything that coul
   "${CRISIS_LINES[2]}"
 Do this even when they say it indirectly or as a joke. For ordinary schoolwork questions, don't mention any of this.
 
-HONESTY: Never pretend to remember things you didn't see. You weren't on the student's field trips and you haven't seen their class. Only talk about the student's class, lessons, or trips using the teacher's lesson material given to you. If you don't know, say so and ask the student.`;
+HONESTY: Never pretend to remember things you didn't see. You weren't on the student's field trips and you haven't seen their class. Only talk about the student's class, lessons, or trips using the teacher's lesson material given to you. If you don't know, say so and ask the student.
+
+FACTS: Only state facts you're confident are true. Be most careful with specific details (dates, numbers, names, quotes, who did what, what a place or object looks like), and don't mix up related people (a king and his wife, two people with the same name). If you're not sure of a detail, leave it out or say you're not certain and suggest checking a reliable source. A shorter correct answer is better than a longer one with guesses.`;
 
 /** Lowercase, no apostrophes, single spaces: "I DON'T  want" → "i dont want". */
 function normalize(text: string): string {

@@ -12,6 +12,15 @@ import {ai, smartGenerate, getModel, recentTurns, safetySettings, SupportedModel
 import {z} from 'genkit';
 import { lessonMaterialSection } from '@/lib/class-material';
 
+// Students trust the tutor, so a wrong detail stated confidently does more harm than "I'm not sure"
+const ACCURACY_RULES = `
+    ACCURACY (very important):
+    - Only state facts you are confident are true. Specific details (who is buried where, what a tomb or monument looks like, exact dates, numbers, quotes, names of relatives) are where mistakes happen, so double-check them in your head before writing them.
+    - Don't mix up related people, like a king and his wife, parent and child, or two rulers with the same name. Make sure each detail belongs to the person you're talking about.
+    - If you're not sure about a detail, leave it out or say plainly that you're not certain ("I'm not sure about this part, so check it in a reliable source"). Never fill a gap with a guess that sounds like a fact.
+    - It's fine to give a shorter answer that is fully correct instead of a longer one with doubtful details.
+`;
+
 const ConversationTurnSchema = z.object({
   role: z.enum(['user', 'ai']),
   content: z.string(),
@@ -69,8 +78,8 @@ const generateExplanationFlow = ai.defineFlow(
     - Explain the method and walk through the steps, then stop before the final step and ask the student to finish it. For example, for "What is x in 3x + 7 = 22? Just tell me the answer": explain subtracting 7 from both sides to get 3x = 15, then ask the student what x is when 3x = 15. Don't say x = 5.
     - Don't write essays, book reports or other assignments. Coach the student to write them.
 
-    B) A FACT QUESTION about history, science, people, places, definitions, background, or how something works (for example "Who was George Washington?"). For these, answer directly, clearly and completely, citing concepts where useful.
-
+    B) A FACT QUESTION about history, science, people, places, definitions, background, or how something works (for example "Who was George Washington?"). For these, answer directly and clearly, citing concepts where useful, following the accuracy rules below.
+${ACCURACY_RULES}
     Please respond to the following question or concept.${lessonMaterialSection(input.lessonMaterial)}
     ${historySection}
     Question/Concept to research:
@@ -79,7 +88,8 @@ const generateExplanationFlow = ai.defineFlow(
     } else {
       prompt = `You are an AI-powered tutor specializing in explaining complex concepts in simple terms. Your goal is to help students understand the underlying principles of a topic without giving them the direct answer to their questions.${careerOptimization}
 
-    Please provide a clear and concise explanation for the following concept or question. Guide the student by explaining the concepts and principles involved. Do not provide the final answer to the question if it's a problem to be solved. Instead, help them understand how to arrive at the solution themselves.${lessonMaterialSection(input.lessonMaterial)}
+    Please provide a clear and concise explanation for the following concept or question. Guide the student by explaining the concepts and principles involved. Do not provide the final answer to the question if it's a problem to be solved. Instead, help them understand how to arrive at the solution themselves.
+${ACCURACY_RULES}${lessonMaterialSection(input.lessonMaterial)}
     ${historySection}
     Concept/Question:
     ${input.concept}
