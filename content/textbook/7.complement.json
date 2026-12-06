@@ -1,0 +1,670 @@
+{
+  "version": 2,
+  "skill_id": "7.complement",
+  "title": "Complement of an Event",
+  "hook": "At the school arcade night, a mystery capsule machine holds 25 keychains: 4 glow-in-the-dark, 9 sports, 7 animal, and 5 music keychains. You really hope you do NOT get a sports keychain, or maybe you want to know your chance of getting anything except glow-in-the-dark. Do you have to add up all the other groups one by one—or is there a quicker way using 1 whole?",
+  "goal": "I can find the probability of the complement of an event using P(not A) = 1 − P(A) in fraction, decimal, and percent forms, and use complements to solve problems.",
+  "vocabulary": [
+    {
+      "term": "complement",
+      "meaning": "the event that an original event does NOT happen; all outcomes in the sample space outside that event",
+      "example": "If event A is rolling a 6 on a number cube, the complement 'not A' is rolling 1, 2, 3, 4, or 5."
+    },
+    {
+      "term": "sample space",
+      "meaning": "the set of all possible outcomes of an experiment or action",
+      "example": "For a standard 6-sided number cube, the sample space is {1, 2, 3, 4, 5, 6}."
+    },
+    {
+      "term": "certain event",
+      "meaning": "an event guaranteed to happen every time, with probability 1 (or 100%)",
+      "example": "Rolling a whole number less than 7 on a standard 6-sided number cube has probability 1."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A snack bin holds 5 pretzel bags, 7 popcorn bags, and 8 cracker bags. You grab one bag without looking. What is P(popcorn) as a decimal?",
+      "kind": "numeric",
+      "answer": "0.35",
+      "hints": [
+        "First add all three snack types to find the total number of bags.",
+        "Write the fraction 7 out of the total, then convert it to a decimal out of 100."
+      ],
+      "solution": [
+        "Total bags = 5 + 7 + 8 = 20.",
+        "P(popcorn) = 7/20 = 35/100 = 0.35."
+      ],
+      "wrong": [
+        {
+          "answer": "0.7",
+          "feedback": "Check the total number of bags in the bin: 5 + 7 + 8 = 20 bags, not 10."
+        },
+        {
+          "answer": "0.54",
+          "feedback": "Include the 7 popcorn bags in the denominator too so the total is 20, not 13."
+        }
+      ]
+    },
+    {
+      "question": "A spinner has 12 equal sections numbered 1 through 12. What is the theoretical probability of spinning a multiple of 4? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "1/4",
+      "hints": [
+        "Count which numbers from 1 to 12 are multiples of 4.",
+        "Put that count over 12, then divide top and bottom by their greatest common factor."
+      ],
+      "solution": [
+        "The multiples of 4 from 1 to 12 are 4, 8, and 12 (3 favorable outcomes).",
+        "Total outcomes = 12.",
+        "P(multiple of 4) = 3/12 = 1/4."
+      ],
+      "wrong": [
+        {
+          "answer": "1/3",
+          "feedback": "Count the multiples of 4 up to 12 again: 4, 8, and 12 is three numbers, not four."
+        },
+        {
+          "answer": "1/6",
+          "feedback": "Don't forget 12 is also a multiple of 4 (4 × 3 = 12)."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Why an event and its complement add up to 1",
+      "read": [
+        "Suppose you check the weather before Saturday's soccer match: either it rains, or it does **not** rain. There is no third option! Every possible outcome in the **sample space** belongs to event A or to its **complement**, written **not A**.",
+        "Because together A and not A cover every single outcome, their probabilities must add up to a **certain event**: `P(A) + P(not A) = 1` (or `100%`).",
+        "Subtracting `P(A)` from both sides gives the complement rule: **`P(not A) = 1 − P(A)`**. And working the other way works too: **`P(A) = 1 − P(not A)`**."
+      ],
+      "model": {
+        "caption": "Event A and its complement always add to 1 whole",
+        "rows": [
+          ["Event A", "P(A)", "Complement (not A)", "P(not A) = 1 − P(A)", "Check sum"],
+          ["Roll a 6 on a cube", "1/6", "Roll 1, 2, 3, 4, or 5", "1 − 1/6 = 5/6", "1/6 + 5/6 = 1"],
+          ["Rain during recess", "0.28", "No rain during recess", "1 − 0.28 = 0.72", "0.28 + 0.72 = 1.00"],
+          ["Win a raffle prize", "15%", "Do not win a prize", "100% − 15% = 85%", "15% + 85% = 100%"]
+        ]
+      },
+      "example": {
+        "problem": "A weather forecast says the probability of rain during Saturday's tournament is 0.35. What is P(no rain)?",
+        "steps": [
+          {
+            "say": "Name the event and its complement: A is 'rain' with P(rain) = 0.35, and 'not A' is 'no rain.'",
+            "why": "Every outcome is either rain or no rain."
+          },
+          {
+            "say": "Rewrite 1 whole as 1.00 to match the two decimal places in 0.35.",
+            "why": "Lining up decimal places prevents borrowing mistakes."
+          },
+          {
+            "say": "Subtract: P(no rain) = 1.00 − 0.35 = 0.65.",
+            "why": "Use the rule P(not A) = 1 − P(A)."
+          },
+          {
+            "say": "Check by adding: 0.35 + 0.65 = 1.00. ✓",
+            "why": "An event and its complement must always total 1."
+          }
+        ],
+        "answer": "P(no rain) = 0.65"
+      },
+      "try_it": [
+        {
+          "question": "A weather app shows the probability of snow tomorrow is 0.18. What is the probability that it does NOT snow tomorrow? Write your answer as a decimal.",
+          "kind": "numeric",
+          "answer": "0.82",
+          "hints": [
+            "Use P(not snow) = 1 − P(snow).",
+            "Write 1 as 1.00 and subtract 0.18 carefully."
+          ],
+          "solution": [
+            "P(not snow) = 1.00 − 0.18 = 0.82.",
+            "Check: 0.18 + 0.82 = 1.00."
+          ],
+          "wrong": [
+            {
+              "answer": "0.92",
+              "feedback": "Watch the borrowing in 1.00 − 0.18: after borrowing 1 tenth for the hundredths place, 9 tenths minus 1 tenth leaves 8 tenths."
+            },
+            {
+              "answer": "0.18",
+              "feedback": "0.18 is the probability that it DOES snow. Subtract from 1 to find the probability that it does NOT snow."
+            }
+          ]
+        },
+        {
+          "question": "In a trivia game, Mia's probability of drawing a history card is 3/8. What is the probability that she does NOT draw a history card? Write your answer as a fraction in lowest terms.",
+          "kind": "numeric",
+          "answer": "5/8",
+          "hints": [
+            "Rewrite 1 whole as a fraction with denominator 8.",
+            "Subtract 3/8 from 8/8."
+          ],
+          "solution": [
+            "Rewrite 1 as 8/8.",
+            "P(not history) = 8/8 − 3/8 = 5/8."
+          ],
+          "wrong": [
+            {
+              "answer": "3/8",
+              "feedback": "3/8 is the chance of drawing a history card. Subtract from 1 (or 8/8) for the complement."
+            },
+            {
+              "answer": "5/5",
+              "feedback": "When subtracting fractions with matching denominators, keep the denominator 8."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you find a complement, take two seconds to add your answer back to the original probability—if they don't make 1, catch it right away!"
+    },
+    {
+      "heading": "Working with fractions, decimals, and percents",
+      "read": [
+        "No matter how `P(A)` is written, the trick is to **rewrite 1 whole in the same form** before subtracting.",
+        "For **fractions**, write `1` as `d/d` matching the denominator (such as `25/25`), subtract numerators, and simplify to lowest terms. For **decimals**, add trailing zeros after `1.` (`1.00` or `1.000`). For **percents**, replace `1` with **`100%`**.",
+        "Remember you can go backward too: if you know `P(not A)`, then `P(A) = 1 − P(not A)`."
+      ],
+      "model": {
+        "caption": "Rewriting 1 whole to match the form of P(A)",
+        "rows": [
+          ["Form of P(A)", "How to write 1 whole", "Example calculation"],
+          ["Fraction (7/15)", "d/d → 15/15", "15/15 − 7/15 = 8/15"],
+          ["Decimal (0.06)", "1.00 (match decimal places)", "1.00 − 0.06 = 0.94"],
+          ["Percent (62%)", "100%", "100% − 62% = 38%"]
+        ]
+      },
+      "example": {
+        "problem": "On the arcade capsule machine (25 keychains total: 4 glow-in-the-dark, 9 sports, 7 animal, 5 music), what is P(not sports) as a fraction and as a decimal?",
+        "steps": [
+          {
+            "say": "First find P(sports): there are 9 sports keychains out of 25, so P(sports) = 9/25.",
+            "why": "Finding the event you do NOT want first avoids adding multiple groups."
+          },
+          {
+            "say": "Rewrite 1 as 25/25 and subtract: P(not sports) = 25/25 − 9/25 = 16/25.",
+            "why": "25 and 16 share no common factors other than 1, so 16/25 is in lowest terms."
+          },
+          {
+            "say": "Convert 16/25 to a decimal by multiplying top and bottom by 4: (16 × 4) / (25 × 4) = 64/100 = 0.64.",
+            "why": "Hundredths convert directly to a two-place decimal."
+          },
+          {
+            "say": "Check: 9/25 = 0.36, and 0.36 + 0.64 = 1.00. ✓",
+            "why": "The two probabilities total 1 in both forms."
+          }
+        ],
+        "answer": "P(not sports) = 16/25, or 0.64."
+      },
+      "try_it": [
+        {
+          "question": "A jar of 20 dog treats has 5 peanut-butter treats, 9 bacon treats, and 6 cheese treats. You pick one treat without looking. What is P(not bacon)? Write your answer as a fraction in lowest terms.",
+          "kind": "numeric",
+          "answer": "11/20",
+          "hints": [
+            "First write P(bacon) using 9 bacon treats out of 20 total.",
+            "Subtract P(bacon) from 20/20."
+          ],
+          "solution": [
+            "P(bacon) = 9/20.",
+            "P(not bacon) = 20/20 − 9/20 = 11/20 (check: 5 + 6 = 11 non-bacon treats out of 20)."
+          ],
+          "wrong": [
+            {
+              "answer": "9/20",
+              "feedback": "9/20 is the probability of picking a bacon treat. Subtract from 1 to find P(not bacon)."
+            },
+            {
+              "answer": "11/11",
+              "feedback": "Keep the total number of treats (20) in the denominator."
+            }
+          ]
+        },
+        {
+          "question": "The probability that a school bus arrives late is 12%. What is the probability that the bus is NOT late? Write your answer as a decimal.",
+          "kind": "numeric",
+          "answer": "0.88",
+          "hints": [
+            "First find the complement as a percent by subtracting 12% from 100%.",
+            "Convert that percent to a decimal by dividing by 100."
+          ],
+          "solution": [
+            "P(not late) = 100% − 12% = 88%.",
+            "As a decimal, 88% = 88/100 = 0.88."
+          ],
+          "wrong": [
+            {
+              "answer": "88",
+              "feedback": "88 is the percent (88%), not the decimal! Probabilities as decimals sit between 0 and 1, so divide 88 by 100."
+            },
+            {
+              "answer": "0.12",
+              "feedback": "0.12 is the probability that the bus IS late. Subtract from 1.00 for P(not late)."
+            },
+            {
+              "answer": "0.98",
+              "feedback": "Check 1.00 − 0.12 carefully: subtracting 12 hundredths from 100 hundredths leaves 88 hundredths."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how converting 1 to 25/25, 1.00, or 100% makes the subtraction feel familiar right away."
+    },
+    {
+      "heading": "Using complements to solve faster and work backward",
+      "read": [
+        "When an event includes **lots of different categories** (like 'not green' out of five colors, or 'at least 2' on a number cube), adding every wanted category takes several steps and leaves room for arithmetic slips.",
+        "Instead, count the **one small piece you do NOT want**, find its probability, and subtract from `1`! Both paths give the exact same answer, yet the complement path is often much shorter.",
+        "You can also use a complement **in reverse**: if you know `P(not A)` and the total number of items, find `P(A) = 1 − P(not A)` first, then multiply by the total to count how many items are in A."
+      ],
+      "model": {
+        "caption": "Two ways to find P(not green) in a bag of 40 marbles (5 red, 11 blue, 8 yellow, 6 purple, 10 green)",
+        "rows": [
+          ["Method", "Steps", "Result"],
+          ["Add every other color", "5 + 11 + 8 + 6 = 30 non-green marbles → 30/40", "3/4"],
+          ["Use the complement", "P(green) = 10/40 = 1/4 → 1 − 1/4", "3/4"]
+        ]
+      },
+      "example": {
+        "problem": "A bakery packs 30 assorted muffins: 6 blueberry, 8 chocolate chip, 7 banana nut, 4 apple cinnamon, and 5 lemon. You pick one muffin without looking. What is P(not blueberry)?",
+        "steps": [
+          {
+            "say": "Find P(blueberry) first: 6 out of 30 muffins are blueberry, so P(blueberry) = 6/30.",
+            "why": "It is quicker to grab the 1 group we don't want than to add the other 4 flavors."
+          },
+          {
+            "say": "Simplify 6/30 by dividing top and bottom by 6: P(blueberry) = 1/5.",
+            "why": "Simplifying early makes subtracting from 1 cleaner."
+          },
+          {
+            "say": "Subtract from 1: P(not blueberry) = 1 − 1/5 = 5/5 − 1/5 = 4/5.",
+            "why": "Apply P(not A) = 1 − P(A)."
+          },
+          {
+            "say": "Check by adding the other four flavors: 8 + 7 + 4 + 5 = 24, and 24/30 = 4/5. ✓",
+            "why": "Both methods give the same fraction."
+          }
+        ],
+        "answer": "P(not blueberry) = 4/5"
+      },
+      "try_it": [
+        {
+          "question": "A deck of 40 game cards has 8 red, 12 blue, 10 green, 6 yellow, and 4 gold cards. You draw one card at random. What is the probability of NOT drawing a gold card? Write your answer as a fraction in lowest terms.",
+          "kind": "numeric",
+          "answer": "9/10",
+          "hints": [
+            "Find P(gold) first using 4 gold cards out of 40.",
+            "Simplify P(gold), then subtract it from 1."
+          ],
+          "solution": [
+            "P(gold) = 4/40 = 1/10.",
+            "P(not gold) = 1 − 1/10 = 9/10."
+          ],
+          "wrong": [
+            {
+              "answer": "1/10",
+              "feedback": "1/10 is the probability of drawing a gold card. Subtract from 1 to find the probability of NOT drawing gold."
+            },
+            {
+              "answer": "1/4",
+              "feedback": "Use the number of gold cards (4), not yellow or red, and keep all 40 cards in the denominator."
+            }
+          ]
+        },
+        {
+          "question": "A spinner has 16 equal sections colored red, blue, green, or yellow. The probability of NOT landing on red is 13/16. How many sections on the spinner are red?",
+          "kind": "numeric",
+          "answer": "3",
+          "hints": [
+            "Use P(red) = 1 − P(not red) to find the fraction of the spinner that is red.",
+            "Since there are 16 equal sections in all, the numerator over 16 tells you how many red sections there are."
+          ],
+          "solution": [
+            "P(red) = 1 − 13/16 = 16/16 − 13/16 = 3/16.",
+            "Out of 16 equal sections, 3 sections are red."
+          ],
+          "wrong": [
+            {
+              "answer": "13",
+              "feedback": "13 is the number of sections that are NOT red. Subtract from 16 to find the red sections."
+            },
+            {
+              "answer": "16",
+              "feedback": "16 is the total number of sections on the spinner, not the red ones."
+            }
+          ]
+        }
+      ],
+      "mentor": "Before adding four or five groups together, ask yourself: would it be faster to count the one group I don't want and subtract from 1?"
+    }
+  ],
+  "mistake": {
+    "problem": "Noah knows the probability of winning a carnival ring toss is 0.35, and he wants to find P(not winning).",
+    "work": [
+      "P(not winning) = 1 − 0.35",
+      "0.7 + 0.3 = 1, and there is a 5 left over",
+      "Answer: 0.75"
+    ],
+    "what_went_wrong": "Noah subtracted the tenths (10 − 3 = 7) without regrouping 1 tenth for the hundredths place. Notice that 0.35 + 0.75 = 1.10, which is greater than 1!",
+    "fix": "Write 1 as 1.00 and regroup across both decimal places: 1.00 − 0.35 = 0.65. Always check by adding back: 0.35 + 0.65 = 1.00."
+  },
+  "summary": [
+    "An event and its complement cover every possible outcome in the sample space, so P(A) + P(not A) = 1 and P(not A) = 1 − P(A).",
+    "Rewrite 1 whole to match the form you are using: d/d for fractions, 1.00 (or 1.000) for decimals, or 100% for percents.",
+    "When an event has many pieces (such as 'not gold'), subtracting the smaller piece from 1 saves time; always check that P(A) + P(not A) = 1."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "If P(A) = 5/12, what is P(not A)? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "7/12",
+      "hints": [
+        "Rewrite 1 whole as 12/12.",
+        "Subtract 5/12 from 12/12."
+      ],
+      "solution": [
+        "P(not A) = 1 − 5/12 = 12/12 − 5/12 = 7/12."
+      ],
+      "wrong": [
+        {
+          "answer": "5/12",
+          "feedback": "5/12 is P(A). Subtract it from 1 to get P(not A)."
+        },
+        {
+          "answer": "7/7",
+          "feedback": "Keep the denominator 12 when subtracting 12/12 − 5/12."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "If the probability of rain this afternoon is 0.09, what is the probability of no rain? Write your answer as a decimal.",
+      "kind": "numeric",
+      "answer": "0.91",
+      "hints": [
+        "Write 1 as 1.00 to match two decimal places.",
+        "Subtract 0.09 from 1.00."
+      ],
+      "solution": [
+        "P(no rain) = 1.00 − 0.09 = 0.91.",
+        "Check: 0.09 + 0.91 = 1.00."
+      ],
+      "wrong": [
+        {
+          "answer": "0.1",
+          "feedback": "0.09 is 9 hundredths, not 9 tenths (0.9). Subtract 0.09 from 1.00."
+        },
+        {
+          "answer": "0.99",
+          "feedback": "Subtract 9 hundredths from 100 hundredths: 100 − 9 = 91 hundredths."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A spinner has 8 equal sections numbered 1 through 8. What is the probability of NOT spinning a number less than 3? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "3/4",
+      "hints": [
+        "First list the numbers on the spinner that ARE less than 3.",
+        "Find P(less than 3), then subtract from 1 and simplify."
+      ],
+      "solution": [
+        "Numbers less than 3 are 1 and 2 (2 outcomes out of 8).",
+        "P(less than 3) = 2/8 = 1/4.",
+        "P(not less than 3) = 1 − 1/4 = 3/4."
+      ],
+      "wrong": [
+        {
+          "answer": "1/4",
+          "feedback": "1/4 is the probability of spinning a number less than 3. Subtract from 1 for NOT less than 3."
+        },
+        {
+          "answer": "5/8",
+          "feedback": "'Less than 3' does not include 3 itself—only 1 and 2 are less than 3."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "If the probability that a quiz question is multiple choice is 65%, what is the probability that it is NOT multiple choice? Write your answer as a decimal.",
+      "kind": "numeric",
+      "answer": "0.35",
+      "hints": [
+        "Subtract 65% from 100% first.",
+        "Convert your percent to a decimal by dividing by 100."
+      ],
+      "solution": [
+        "100% − 65% = 35%.",
+        "35% written as a decimal is 0.35."
+      ],
+      "wrong": [
+        {
+          "answer": "35",
+          "feedback": "35 is a percent (35%), not a decimal. Divide by 100 to write the probability between 0 and 1."
+        },
+        {
+          "answer": "0.45",
+          "feedback": "Check 1.00 − 0.65 carefully: after regrouping, 9 tenths minus 6 tenths is 3 tenths."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A sticker sheet has 30 stickers: 7 stars, 6 hearts, 9 planets, 5 lightning bolts, and 3 rainbows. You peel one sticker off with your eyes closed. What is the probability that it is NOT a rainbow? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "9/10",
+      "hints": [
+        "Find P(rainbow) first: 3 rainbows out of 30 total stickers.",
+        "Simplify P(rainbow), then subtract from 1."
+      ],
+      "solution": [
+        "P(rainbow) = 3/30 = 1/10.",
+        "P(not rainbow) = 1 − 1/10 = 9/10."
+      ],
+      "wrong": [
+        {
+          "answer": "1/10",
+          "feedback": "1/10 is the chance of peeling a rainbow. Subtract from 1 to find P(not rainbow)."
+        },
+        {
+          "answer": "3/27",
+          "feedback": "Include all 30 stickers in the denominator, and subtract P(rainbow) from 1."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A 10-sided number die has faces numbered 1 through 10. You roll it once. What is the probability of NOT rolling a multiple of 3? Write your answer as a decimal.",
+      "kind": "numeric",
+      "answer": "0.7",
+      "hints": [
+        "List the multiples of 3 between 1 and 10 to find P(multiple of 3).",
+        "Subtract P(multiple of 3) from 1 and write as a decimal."
+      ],
+      "solution": [
+        "Multiples of 3 from 1 to 10 are 3, 6, and 9 (3 outcomes).",
+        "P(multiple of 3) = 3/10 = 0.3.",
+        "P(not a multiple of 3) = 1 − 0.3 = 0.7."
+      ],
+      "wrong": [
+        {
+          "answer": "0.3",
+          "feedback": "0.3 is the probability of rolling a multiple of 3. Subtract from 1 for NOT rolling one."
+        },
+        {
+          "answer": "0.6",
+          "feedback": "Check the multiples of 3 up to 10 again: only 3, 6, and 9 are multiples of 3 (9 is the last one before 10)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A music playlist has 24 songs. When you hit shuffle, the probability of NOT hearing a jazz song first is 5/6. How many songs on the playlist ARE jazz songs?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "First find P(jazz) using 1 − P(not jazz).",
+        "Multiply P(jazz) by the 24 songs on the playlist."
+      ],
+      "solution": [
+        "P(jazz) = 1 − 5/6 = 1/6.",
+        "Number of jazz songs = (1/6) × 24 = 4 songs."
+      ],
+      "wrong": [
+        {
+          "answer": "20",
+          "feedback": "20 is the number of non-jazz songs (5/6 of 24). Subtract from 24 to get the jazz songs."
+        },
+        {
+          "answer": "5",
+          "feedback": "Check the denominator: divide all 24 songs into 6 equal parts to find 1/6 of the playlist."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which equation must be true for ANY event A and its complement (not A)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "P(A) + P(not A) = 1",
+        "P(A) × P(not A) = 1",
+        "P(A) − P(not A) = 1",
+        "P(A) = P(not A)"
+      ],
+      "answer": "P(A) + P(not A) = 1",
+      "hints": [
+        "Every outcome in the sample space belongs either to A or to not A.",
+        "What is the total probability of all outcomes in the sample space?"
+      ],
+      "solution": [
+        "Event A and its complement cover every possible outcome with no overlap.",
+        "So their probabilities always add up to 1: P(A) + P(not A) = 1."
+      ],
+      "wrong": [
+        {
+          "answer": "P(A) × P(not A) = 1",
+          "feedback": "Probabilities of A and not A are both at most 1, so multiplying them cannot make 1 unless one were 1 and the other 1—which is impossible!"
+        },
+        {
+          "answer": "P(A) − P(not A) = 1",
+          "feedback": "Since every outcome is in A or not A, you combine their probabilities by adding, not subtracting."
+        },
+        {
+          "answer": "P(A) = P(not A)",
+          "feedback": "That is only true when P(A) = 0.5, like flipping a fair coin—not for every event!"
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Elena looks at a bag of red, blue, and green marbles and says: 'P(red) = 0.4 and P(not red) = 0.5, because there are other colors too.' Why is Elena's reasoning incorrect?",
+      "kind": "multiple_choice",
+      "choices": [
+        "P(red) and P(not red) must add up to 1, so if P(red) = 0.4, then P(not red) must be 0.6.",
+        "P(not red) must always equal P(red), so both should be 0.4.",
+        "You cannot find P(not red) when there are more than two colors in the bag.",
+        "P(not red) should be 1.4 because you add 1 + 0.4."
+      ],
+      "answer": "P(red) and P(not red) must add up to 1, so if P(red) = 0.4, then P(not red) must be 0.6.",
+      "hints": [
+        "Add Elena's two probabilities: 0.4 + 0.5.",
+        "What happens to the missing 0.1 if every marble is either red or not red?"
+      ],
+      "solution": [
+        "Every marble in the bag is either red or not red (blue or green), so P(red) + P(not red) must equal 1.",
+        "0.4 + 0.5 = 0.9 leaves 0.1 unaccounted for. P(not red) must be 1 − 0.4 = 0.6."
+      ],
+      "wrong": [
+        {
+          "answer": "P(not red) must always equal P(red), so both should be 0.4.",
+          "feedback": "0.4 + 0.4 = 0.8, which still doesn't add up to 1."
+        },
+        {
+          "answer": "You cannot find P(not red) when there are more than two colors in the bag.",
+          "feedback": "Complements work with any number of colors—all non-red colors group together into 'not red.'"
+        },
+        {
+          "answer": "P(not red) should be 1.4 because you add 1 + 0.4.",
+          "feedback": "A probability can never be greater than 1! Subtract from 1 instead of adding."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A candy jar holds 6 cherry candies, 4 lime candies, and 10 orange candies. You pick one without looking. What is the theoretical probability of picking a lime candy? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "1/5",
+      "hints": [
+        "Add all the candies to find the total number of outcomes.",
+        "Write 4 over the total and simplify."
+      ],
+      "solution": [
+        "Total candies = 6 + 4 + 10 = 20.",
+        "P(lime) = 4/20 = 1/5."
+      ],
+      "wrong": [
+        {
+          "answer": "1/4",
+          "feedback": "Include the 4 lime candies in the total too: 6 + 4 + 10 = 20, not 16."
+        },
+        {
+          "answer": "4/16",
+          "feedback": "Make sure the denominator includes all 20 candies, and simplify to lowest terms."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Write the probability 3/8 as a decimal.",
+      "kind": "numeric",
+      "answer": "0.375",
+      "hints": [
+        "A fraction bar means division: divide 3 by 8.",
+        "3.000 ÷ 8: 8 goes into 30 three times (24), leaving 6..."
+      ],
+      "solution": [
+        "3 ÷ 8 = 0.375 (check: 8 × 0.375 = 3)."
+      ],
+      "wrong": [
+        {
+          "answer": "0.38",
+          "feedback": "Don't place the digits side by side after the decimal point—divide 3 by 8."
+        },
+        {
+          "answer": "0.37",
+          "feedback": "Keep dividing one more decimal place: after 60 − 56 = 4, bring down a 0 to get 40 ÷ 8 = 5."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A box of 36 granola bars contains chocolate chip, peanut butter, and oat honey bars. The probability of NOT picking a chocolate chip bar is 2/3, and there are 15 peanut butter bars in the box. What is the probability of picking an oat honey bar? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "1/4",
+      "hints": [
+        "First find P(chocolate chip) using 1 − 2/3, then find how many chocolate chip bars are in the box of 36.",
+        "Subtract the chocolate chip and peanut butter bars from 36 to count the oat honey bars."
+      ],
+      "solution": [
+        "P(chocolate chip) = 1 − 2/3 = 1/3.",
+        "Chocolate chip bars = (1/3) × 36 = 12.",
+        "Oat honey bars = 36 − 12 − 15 = 9.",
+        "P(oat honey) = 9/36 = 1/4."
+      ],
+      "wrong": [
+        {
+          "answer": "1/3",
+          "feedback": "1/3 is P(chocolate chip). Use that to count the chocolate chip bars, then find how many of the 36 bars are oat honey."
+        },
+        {
+          "answer": "7/12",
+          "feedback": "Check carefully: 2/3 of 36 is 24 non-chocolate-chip bars, and 15 of those are peanut butter, leaving 9 oat honey bars."
+        }
+      ]
+    }
+  ]
+}

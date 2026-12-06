@@ -1,0 +1,708 @@
+{
+  "version": 2,
+  "skill_id": "7.theoretical-vs-experimental",
+  "title": "Theoretical or Experimental?",
+  "hook": "At the school fair, a booth claims its 4-color spinner is fair (1/4 for each color). You watch the first 20 spins, and Red comes up 9 times—almost half the spins! Does that prove the spinner is rigged, or can random chance look like that in 20 spins—and what happens if you watch 2,000 spins instead?",
+  "goal": "I can compare experimental probability with theoretical probability, explain why they differ in small samples, and describe what happens as the number of trials grows.",
+  "vocabulary": [
+    {
+      "term": "theoretical probability",
+      "meaning": "the probability expected from a mathematical model of equally likely outcomes, without running trials",
+      "example": "For a fair 4-color spinner, theoretical P(Red) = 1/4 = 0.25."
+    },
+    {
+      "term": "experimental probability",
+      "meaning": "the probability observed from actual test results: (times the event happened) ÷ (total trials)",
+      "example": "Getting Red 9 times in 20 spins gives experimental P(Red) = 9/20 = 0.45."
+    },
+    {
+      "term": "Law of Large Numbers",
+      "meaning": "the pattern that as you run more and more trials, experimental probability tends to get closer to theoretical probability",
+      "example": "Over 2,000 spins of a fair 4-color spinner, experimental P(Red) should sit close to 0.25."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "In 25 free throws, Maya makes 17 shots. What is her experimental probability of making a free throw, written as a decimal?",
+      "kind": "numeric",
+      "answer": "0.68",
+      "hints": [
+        "Write the ratio of shots made to total shots taken: 17/25.",
+        "Multiply top and bottom by 4 to turn twenty-fifths into hundredths."
+      ],
+      "solution": [
+        "Experimental P(make) = 17/25.",
+        "(17 × 4) / (25 × 4) = 68/100 = 0.68."
+      ],
+      "wrong": [
+        {
+          "answer": "0.17",
+          "feedback": "17 out of 25 is much more than 17 out of 100! Convert 17/25 to hundredths by multiplying top and bottom by 4."
+        },
+        {
+          "answer": "0.32",
+          "feedback": "0.32 is the probability that Maya MISSED (8/25). Count the 17 shots she MADE."
+        }
+      ]
+    },
+    {
+      "question": "A spinner has 5 equal sections, and 2 of them are orange. Based on theoretical probability, about how many times would you expect orange in 150 spins?",
+      "kind": "numeric",
+      "answer": "60",
+      "hints": [
+        "Find theoretical P(orange) = 2/5.",
+        "Multiply (2/5) × 150."
+      ],
+      "solution": [
+        "Theoretical P(orange) = 2/5.",
+        "Expected orange spins = (2/5) × 150 = 2 × 30 = 60."
+      ],
+      "wrong": [
+        {
+          "answer": "30",
+          "feedback": "30 is 1/5 of 150. Since 2 sections are orange, multiply by 2 for 2/5."
+        },
+        {
+          "answer": "90",
+          "feedback": "90 is the expected count for the 3 non-orange sections (3/5), not the 2 orange sections."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Comparing theoretical and experimental probability",
+      "read": [
+        "**Theoretical probability** comes from analyzing equally likely outcomes on paper (`favorable ÷ total possible`). **Experimental probability** comes from testing in the real world (`times it happened ÷ total trials`).",
+        "Because they often start with different denominators—like `1/4` on paper versus `9/20` in `20` spins—convert **both probabilities to decimals** (or matching fractions) before comparing.",
+        "Once both are decimals, subtract to see **which one is larger and by how much**."
+      ],
+      "model": {
+        "caption": "Comparing theoretical and experimental P(Red) on a 4-color spinner",
+        "rows": [
+          ["Type", "Where it comes from", "Fraction", "Decimal"],
+          ["Theoretical", "1 Red out of 4 equal sections", "1/4", "0.25"],
+          ["Experimental (20 spins)", "9 Reds observed in 20 spins", "9/20", "0.45"],
+          ["Gap (Experimental − Theoretical)", "How far apart they are", "9/20 − 5/20 = 4/20", "0.20"]
+        ]
+      },
+      "example": {
+        "problem": "A bag holds 2 green, 3 blue, and 5 white tiles (10 total). Jordan draws one tile with replacement 40 times and gets a blue tile 14 times. How much greater is the experimental probability of blue than the theoretical probability, as a decimal?",
+        "steps": [
+          {
+            "say": "Find theoretical P(blue): 3 blue tiles out of 10 total tiles = 3/10 = 0.30.",
+            "why": "Theoretical probability uses the actual counts inside the bag."
+          },
+          {
+            "say": "Find experimental P(blue): 14 blue draws out of 40 trials = 14/40 = 7/20.",
+            "why": "Experimental probability uses the trial results."
+          },
+          {
+            "say": "Convert 7/20 to a decimal: (7 × 5) / (20 × 5) = 35/100 = 0.35.",
+            "why": "Writing both as decimals makes comparing immediate."
+          },
+          {
+            "say": "Subtract: 0.35 − 0.30 = 0.05.",
+            "why": "Experimental P(blue) is 0.05 higher than theoretical P(blue)."
+          }
+        ],
+        "answer": "Experimental P(blue) is greater by 0.05."
+      },
+      "try_it": [
+        {
+          "question": "A fair 6-sided number cube is rolled 50 times, and it lands on 2 exactly 11 times. What is the experimental probability of rolling a 2, written as a decimal?",
+          "kind": "numeric",
+          "answer": "0.22",
+          "hints": [
+            "Write experimental P(2) as 11 out of 50 trials.",
+            "Multiply top and bottom of 11/50 by 2 to write it out of 100."
+          ],
+          "solution": [
+            "Experimental P(2) = 11/50 = 22/100 = 0.22."
+          ],
+          "wrong": [
+            {
+              "answer": "0.11",
+              "feedback": "0.11 would be 11 out of 100 trials, not 11 out of 50 trials. Double the numerator when doubling 50 to 100."
+            },
+            {
+              "answer": "0.17",
+              "feedback": "Notice the question asks for the EXPERIMENTAL probability from the 50 rolls, not the theoretical probability 1/6."
+            }
+          ]
+        },
+        {
+          "question": "A fair 8-section spinner (theoretical P(Star) = 1/8) lands on Star 9 times in 40 spins. How much greater is the experimental probability of Star than the theoretical probability? Write your answer as a decimal.",
+          "kind": "numeric",
+          "answer": "0.1",
+          "hints": [
+            "Convert both 1/8 and 9/40 to decimals (1/8 = 0.125, and 9/40 = 225/1000).",
+            "Subtract Theoretical from Experimental: 0.225 − 0.125."
+          ],
+          "solution": [
+            "Theoretical P(Star) = 1/8 = 0.125.",
+            "Experimental P(Star) = 9/40 = 225/1000 = 0.225.",
+            "Difference = 0.225 − 0.125 = 0.1 (or 0.100)."
+          ],
+          "wrong": [
+            {
+              "answer": "0.225",
+              "feedback": "0.225 is the experimental probability by itself. Subtract the theoretical probability 0.125."
+            },
+            {
+              "answer": "0.125",
+              "feedback": "0.125 is the theoretical probability. Find Experimental − Theoretical."
+            }
+          ]
+        }
+      ],
+      "mentor": "Turning both probabilities into decimals puts them on the exact same ruler so you can compare them right away!"
+    },
+    {
+      "heading": "Why they differ—and what happens with more trials",
+      "read": [
+        "Why did a fair spinner land on Red `9` times in `20` spins (`0.45`) instead of `5` times (`0.25`)? Because chance has **random variation**! In a small number of trials, a few lucky hits cause a big swing: `1` extra Red out of `20` moves the rate by `0.05` (`5%`), while `1` extra Red out of `1,000` moves it by only `0.001` (`0.1%`).",
+        "As the number of trials grows, the experimental probability tends to settle closer to the theoretical probability. Mathematicians call this the **Law of Large Numbers**.",
+        "Careful! The **fraction or decimal** gets closer to theoretical probability, even if the raw count difference (`actual − expected`) grows slightly. And a spinner or coin has **no memory**: it does not 'owe' you opposite outcomes to catch up—new fair trials naturally dilute an early streak."
+      ],
+      "model": {
+        "caption": "What happens to a fair 4-color spinner (theoretical P(Red) = 0.25) as spins increase",
+        "rows": [
+          ["Total spins", "Expected Reds (0.25 × n)", "Observed Reds", "Experimental P(Red)", "Gap from 0.25"],
+          ["20", "5", "9 (+4)", "0.45", "+0.20"],
+          ["100", "25", "29 (+4)", "0.29", "+0.04"],
+          ["1,000", "250", "261 (+11)", "0.261", "+0.011"],
+          ["10,000", "2,500", "2,518 (+18)", "0.2518", "+0.0018"]
+        ]
+      },
+      "example": {
+        "problem": "Look at the table above: in 20 spins, Red is 4 hits above expected (0.45). In 1,000 spins, Red is 11 hits above expected (0.261). Why is 1,000 spins much closer to 0.25 even though 11 is bigger than 4?",
+        "steps": [
+          {
+            "say": "Compute the gap in probability for 20 spins: 4 extra hits ÷ 20 spins = 0.20 above 0.25.",
+            "why": "Dividing by 20 means each extra hit counts for 0.05."
+          },
+          {
+            "say": "Compute the gap in probability for 1,000 spins: 11 extra hits ÷ 1,000 spins = 0.011 above 0.25.",
+            "why": "Dividing by 1,000 makes each extra hit count for only 0.001."
+          },
+          {
+            "say": "Compare: 0.011 is nearly twenty times smaller than 0.20.",
+            "why": "Even though the raw extra count rose from 4 to 11, dividing by 50 times more trials shrank the probability gap."
+          }
+        ],
+        "answer": "Dividing by 1,000 trials shrinks the effect of random extra hits, bringing experimental probability close to 0.25."
+      },
+      "try_it": [
+        {
+          "question": "Four students each toss a fair coin and calculate experimental P(heads). Which student's result is MOST likely to be closest to 0.50?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Sam, who tossed 500 times",
+            "Ava, who tossed 10 times",
+            "Leo, who tossed 25 times",
+            "Mia, who tossed 50 times"
+          ],
+          "answer": "Sam, who tossed 500 times",
+          "hints": [
+            "Think about the Law of Large Numbers.",
+            "More trials reduce the effect of random variation."
+          ],
+          "solution": [
+            "By the Law of Large Numbers, experimental probability tends to move closer to theoretical probability as the number of trials increases.",
+            "500 tosses is the largest sample, so Sam's result is most likely to be closest to 0.50."
+          ],
+          "wrong": [
+            {
+              "answer": "Ava, who tossed 10 times",
+              "feedback": "10 tosses is a tiny sample where 7 or 8 heads (0.70 or 0.80) happens very often by chance."
+            },
+            {
+              "answer": "Leo, who tossed 25 times",
+              "feedback": "25 tosses is still small compared to 500—individual tosses still swing the fraction quite a bit."
+            },
+            {
+              "answer": "Mia, who tossed 50 times",
+              "feedback": "50 is better than 10 or 25, yet 500 trials gives a much steadier estimate."
+            }
+          ]
+        },
+        {
+          "question": "In a science lab, a fair coin lands on heads 7 times in 10 tosses (0.70). If you toss the coin 990 more times for 1,000 tosses total, what do you expect to happen to the overall experimental probability of heads?",
+          "kind": "multiple_choice",
+          "choices": [
+            "It will likely move much closer to 0.50 because the 990 new fair tosses dilute the early streak.",
+            "It will stay at 0.70 forever because the first 10 tosses locked in the rate.",
+            "The coin must land on tails way more than half the time to make up for the 7 heads.",
+            "It will keep rising toward 1.00."
+          ],
+          "answer": "It will likely move much closer to 0.50 because the 990 new fair tosses dilute the early streak.",
+          "hints": [
+            "Does a coin remember its first 10 tosses?",
+            "Imagine getting about 495 heads in the next 990 tosses: (7 + 495) ÷ 1,000."
+          ],
+          "solution": [
+            "The coin has no memory, so the next 990 tosses should yield close to half heads (around 495).",
+            "Altogether, (7 + 495) / 1,000 = 502/1,000 = 0.502, which is right near 0.50."
+          ],
+          "wrong": [
+            {
+              "answer": "It will stay at 0.70 forever because the first 10 tosses locked in the rate.",
+              "feedback": "Only the first 10 tosses had 0.70; 990 more trials carry 99 times as much weight in the overall average."
+            },
+            {
+              "answer": "The coin must land on tails way more than half the time to make up for the 7 heads.",
+              "feedback": "Coins have no memory and don't 'owe' tails—future tosses still have P(heads) = 0.50."
+            },
+            {
+              "answer": "It will keep rising toward 1.00.",
+              "feedback": "A fair coin averages 0.50 heads, so adding more fair tosses pulls the rate toward 0.50, not 1.00."
+            }
+          ]
+        }
+      ],
+      "mentor": "Watch out for the 'coin owes me tails' myth! Future trials don't compensate for a streak—large numbers naturally drown out small streaks."
+    },
+    {
+      "heading": "Testing whether a model is fair (or finding an unknown model)",
+      "read": [
+        "Sometimes, even after **hundreds or thousands of trials**, experimental probability stays far away from the theoretical claim. Or maybe you have an irregular object (like tossing a plastic cup or picking from a **mystery bag**) where you don't know the theoretical probability ahead of time!",
+        "Here is how to decide: in a **small** sample (like `20` spins), a big gap from `0.25` can happen from luck alone. In a **large** sample (like `2,000` spins), a huge gap is strong evidence that the spinner or die is **not fair**.",
+        "And when the contents of a bag are hidden, the experimental probability from a large number of trials lets you **estimate the theoretical model** inside!"
+      ],
+      "model": {
+        "caption": "Judging a 4-color spinner claiming theoretical P(Red) = 0.25",
+        "rows": [
+          ["Observed data", "Sample size", "Experimental P(Red)", "Best conclusion"],
+          ["9 Reds in 20 spins", "Small", "0.45 (+0.20 gap)", "Too few trials to tell—random variation can do this."],
+          ["512 Reds in 2,000 spins", "Large", "0.256 (+0.006 gap)", "Consistent with a fair 0.25 spinner."],
+          ["900 Reds in 2,000 spins", "Large", "0.45 (+0.20 gap)", "Strong evidence the spinner is NOT fair (Red is favored)."]
+        ]
+      },
+      "example": {
+        "problem": "A mystery bag holds 20 tokens (red, blue, or yellow), and you cannot see inside. You draw one token with replacement 500 times and get 198 red, 151 blue, and 151 yellow. Estimate how many red tokens are in the bag.",
+        "steps": [
+          {
+            "say": "Find experimental P(red): 198 ÷ 500 = 0.396 (very close to 0.40).",
+            "why": "With 500 trials, experimental probability closely estimates the bag's true theoretical probability."
+          },
+          {
+            "say": "Multiply the experimental probability by the 20 tokens in the bag: 0.396 × 20 = 7.92.",
+            "why": "Theoretical P(red) = (red tokens) ÷ 20, so red tokens ≈ P(red) × 20."
+          },
+          {
+            "say": "Round 7.92 to the nearest whole token: about 8 red tokens.",
+            "why": "Check: 8/20 = 0.40, and 0.40 × 500 = 200, right next to 198! ✓"
+          }
+        ],
+        "answer": "About 8 red tokens"
+      },
+      "try_it": [
+        {
+          "question": "A mystery box holds 10 marbles. After 200 draws with replacement, 59 draws are green. About how many marbles in the box are probably green? Round to the nearest whole number.",
+          "kind": "numeric",
+          "answer": "3",
+          "hints": [
+            "Find experimental P(green) = 59/200 as a decimal.",
+            "Multiply that decimal by the 10 marbles in the box and round to the nearest whole number."
+          ],
+          "solution": [
+            "Experimental P(green) = 59/200 = 0.295.",
+            "Estimated green marbles = 0.295 × 10 = 2.95, which rounds to 3 marbles."
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "59 out of 200 is close to 60/200 = 0.30, not 0.60! Divide 59 by 200 before multiplying by 10."
+            },
+            {
+              "answer": "2",
+              "feedback": "Check the tenths digit in 2.95: since 9 tenths is 5 or more, round up to the next whole number."
+            }
+          ]
+        },
+        {
+          "question": "A carnival booth claims its 6-sided number die is fair (theoretical P(6) = 1/6, or about 0.167). After 600 rolls, the number 6 comes up 195 times (0.325). Which conclusion makes the most sense?",
+          "kind": "multiple_choice",
+          "choices": [
+            "The die is likely NOT fair, because 0.325 is nearly double 0.167 over 600 rolls.",
+            "The die is definitely fair, because 600 rolls is far too small to tell.",
+            "In the next 600 rolls, 6 will appear 0 times to balance things out.",
+            "Theoretical probability of rolling a 6 on any die is always 0.325."
+          ],
+          "answer": "The die is likely NOT fair, because 0.325 is nearly double 0.167 over 600 rolls.",
+          "hints": [
+            "In 600 rolls of a fair die, you expect about 100 sixes (1/6 × 600).",
+            "Does getting 195 sixes instead of 100 over 600 rolls look like small random luck or a real bias?"
+          ],
+          "solution": [
+            "On a fair die, 600 rolls should give roughly 100 sixes (0.167).",
+            "Getting 195 sixes (0.325) in 600 rolls is a massive gap in a large sample—strong evidence the die is weighted toward 6."
+          ],
+          "wrong": [
+            {
+              "answer": "The die is definitely fair, because 600 rolls is far too small to tell.",
+              "feedback": "600 trials is quite large—if the die were fair, experimental P(6) should sit close to 0.167, not 0.325."
+            },
+            {
+              "answer": "In the next 600 rolls, 6 will appear 0 times to balance things out.",
+              "feedback": "Dice don't remember earlier rolls and don't try to balance out past counts."
+            },
+            {
+              "answer": "Theoretical probability of rolling a 6 on any die is always 0.325.",
+              "feedback": "0.325 is the experimental probability from these 600 rolls; a fair 6-sided die always has theoretical P(6) = 1/6 ≈ 0.167."
+            }
+          ]
+        }
+      ],
+      "mentor": "A surprising gap in 15 or 20 trials is normal chance. The same gap after 600 or 1,000 trials is a flashing sign that the theoretical model is off!"
+    }
+  ],
+  "mistake": {
+    "problem": "Toby rolls a standard 6-sided number cube 12 times and gets a 5 four times (experimental probability 4/12 = 1/3).",
+    "work": [
+      "Theoretical P(5) = 1/6",
+      "Experimental P(5) = 1/3, which is double 1/6",
+      "Conclusion: This number cube must be rigged."
+    ],
+    "what_went_wrong": "Toby judged fairness from only 12 rolls! In a tiny sample of 12 trials, getting 4 fives instead of the expected 2 fives happens often purely from random variation.",
+    "fix": "Run many more trials—such as 300 or 600 rolls—before deciding whether the cube is fair. With a fair cube, experimental P(5) will drift closer to 1/6 as trials grow."
+  },
+  "summary": [
+    "Theoretical probability predicts what should happen from equally likely outcomes; experimental probability measures what actually happened in trials (hits ÷ total trials).",
+    "Experimental and theoretical probabilities often differ in small samples due to random variation; converting both to decimals makes them quick to compare.",
+    "By the Law of Large Numbers, experimental probability tends to get closer to theoretical probability as trials grow—so a big gap after hundreds or thousands of trials suggests the model isn't fair."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A spinner with 4 equal sections (A, B, C, D) is spun 50 times and lands on C 16 times. What is the experimental probability of landing on C, written as a decimal?",
+      "kind": "numeric",
+      "answer": "0.32",
+      "hints": [
+        "Write experimental P(C) as 16 out of 50 spins.",
+        "Multiply numerator and denominator by 2 to get hundredths."
+      ],
+      "solution": [
+        "Experimental P(C) = 16/50 = 32/100 = 0.32."
+      ],
+      "wrong": [
+        {
+          "answer": "0.25",
+          "feedback": "0.25 is the theoretical probability (1/4). The question asks for the experimental probability from the 50 spins."
+        },
+        {
+          "answer": "0.16",
+          "feedback": "0.16 would be 16 out of 100 spins, not 16 out of 50 spins."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "In the 50-spin experiment from Question 1 (16 landings on C on a fair 4-section spinner), how much higher is the experimental probability of C than the theoretical probability (0.25)? Write your answer as a decimal.",
+      "kind": "numeric",
+      "answer": "0.07",
+      "hints": [
+        "Use your decimal experimental probability (0.32) and the theoretical probability (0.25).",
+        "Subtract 0.32 − 0.25."
+      ],
+      "solution": [
+        "Experimental P(C) = 16/50 = 0.32.",
+        "Theoretical P(C) = 1/4 = 0.25.",
+        "Difference = 0.32 − 0.25 = 0.07."
+      ],
+      "wrong": [
+        {
+          "answer": "0.7",
+          "feedback": "Watch the place value: 32 hundredths minus 25 hundredths gives hundredths, not tenths!"
+        },
+        {
+          "answer": "0.32",
+          "feedback": "0.32 is the experimental probability itself. Subtract the theoretical probability 0.25."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A bag holds 10 blocks: 4 red and 6 blue. You draw one block with replacement 200 times and get 74 red blocks. What is Theoretical P(red) − Experimental P(red) as a decimal?",
+      "kind": "numeric",
+      "answer": "0.03",
+      "hints": [
+        "Find theoretical P(red) = 4/10 and experimental P(red) = 74/200 as decimals.",
+        "Subtract Experimental from Theoretical: 0.40 − 0.37."
+      ],
+      "solution": [
+        "Theoretical P(red) = 4/10 = 0.40.",
+        "Experimental P(red) = 74/200 = 37/100 = 0.37.",
+        "Difference = 0.40 − 0.37 = 0.03."
+      ],
+      "wrong": [
+        {
+          "answer": "0.37",
+          "feedback": "0.37 is the experimental probability by itself. Subtract it from the theoretical probability 0.40."
+        },
+        {
+          "answer": "0.34",
+          "feedback": "Convert 74/200 to hundredths by dividing top and bottom by 2: 74 ÷ 2 = 37, so 0.37."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Four math classes test the same fair 4-section spinner (theoretical P(blue) = 0.25). Which class is MOST likely to get an experimental probability within 0.02 of 0.25?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Class D: 1,200 spins",
+        "Class A: 12 spins",
+        "Class B: 40 spins",
+        "Class C: 80 spins"
+      ],
+      "answer": "Class D: 1,200 spins",
+      "hints": [
+        "Remember the Law of Large Numbers.",
+        "Which class ran the greatest number of trials?"
+      ],
+      "solution": [
+        "More trials reduce random variation and pull experimental probability closer to the theoretical value of 0.25.",
+        "Class D ran 1,200 spins—far more than the other classes—so it is most likely to land within 0.02 of 0.25."
+      ],
+      "wrong": [
+        {
+          "answer": "Class A: 12 spins",
+          "feedback": "12 spins is tiny: even a single spin changes the probability by 1/12 ≈ 0.083!"
+        },
+        {
+          "answer": "Class B: 40 spins",
+          "feedback": "40 spins is much smaller than 1,200, so random streaks still move the fraction noticeably."
+        },
+        {
+          "answer": "Class C: 80 spins",
+          "feedback": "80 spins is still 15 times fewer trials than 1,200 spins."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A hockey goalie tests a new practice drill and blocks 42 out of 60 shots. What is the goalie's experimental probability of blocking a shot, written as a decimal?",
+      "kind": "numeric",
+      "answer": "0.7",
+      "hints": [
+        "Write the ratio of blocked shots to total shots: 42/60.",
+        "Divide numerator and denominator by 6 to get tenths."
+      ],
+      "solution": [
+        "Experimental P(block) = 42/60 = 7/10 = 0.7."
+      ],
+      "wrong": [
+        {
+          "answer": "0.3",
+          "feedback": "0.3 is the probability of NOT blocking a shot (18/60). Count the 42 blocked shots."
+        },
+        {
+          "answer": "0.42",
+          "feedback": "The goalie took 60 shots, not 100 shots! Divide 42 by 60."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A mystery jar holds 25 marbles of different colors. A class draws one marble with replacement 400 times and gets a yellow marble 112 times. Based on this experiment, about how many yellow marbles are in the jar?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "First find experimental P(yellow) = 112/400 as a decimal or simplified fraction.",
+        "Multiply that probability by the 25 marbles in the jar."
+      ],
+      "solution": [
+        "Experimental P(yellow) = 112/400 = 28/100 = 0.28.",
+        "Estimated yellow marbles = 0.28 × 25 = 7 marbles."
+      ],
+      "wrong": [
+        {
+          "answer": "28",
+          "feedback": "28 is the percent (28%), not the number of marbles inside a jar of 25! Multiply 0.28 × 25."
+        },
+        {
+          "answer": "11",
+          "feedback": "Divide 112 by 400 first (0.28), then multiply by 25."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A computer simulation rolls two fair 4-sided dice (numbered 1–4) 320 times and records 88 rolls where both dice show the same number. How much greater is the experimental probability of rolling doubles than the theoretical probability (4/16 = 0.25)? Write your answer as a decimal.",
+      "kind": "numeric",
+      "answer": "0.025",
+      "hints": [
+        "Compute experimental P(doubles) = 88/320 as a decimal (simplify 88/320 first by dividing by 8).",
+        "Subtract the theoretical probability 0.25 from your decimal."
+      ],
+      "solution": [
+        "Experimental P(doubles) = 88/320 = 11/40 = 0.275.",
+        "Theoretical P(doubles) = 4/16 = 0.25.",
+        "Difference = 0.275 − 0.25 = 0.025."
+      ],
+      "wrong": [
+        {
+          "answer": "0.275",
+          "feedback": "0.275 is the experimental probability by itself. Subtract the theoretical probability 0.25."
+        },
+        {
+          "answer": "0.25",
+          "feedback": "Line up the decimal places as 0.275 − 0.250 before subtracting so the thousandths and hundredths stay in their columns."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A fair coin lands on heads 8 times during a 10-toss trial (experimental probability 0.80). Which statement is true about the 11th toss?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The probability of heads on the 11th toss is still 0.50 because the coin has no memory of past tosses.",
+        "Tails is now much more likely than 0.50 because the coin has to balance out the 8 heads.",
+        "Heads is now more likely than 0.50 because the coin is on a hot streak.",
+        "The theoretical probability of heads for this fair coin has changed to 0.80."
+      ],
+      "answer": "The probability of heads on the 11th toss is still 0.50 because the coin has no memory of past tosses.",
+      "hints": [
+        "Does a fair coin know what happened on the first 10 tosses?",
+        "What stays true on every single toss of a fair coin?"
+      ],
+      "solution": [
+        "Each toss of a fair coin is independent, so P(heads) remains 0.50 on the 11th toss.",
+        "Over hundreds more tosses, new fair results dilute the early 8-out-of-10 streak."
+      ],
+      "wrong": [
+        {
+          "answer": "Tails is now much more likely than 0.50 because the coin has to balance out the 8 heads.",
+          "feedback": "A coin cannot remember past tosses—it never tries to 'make up' for earlier heads."
+        },
+        {
+          "answer": "Heads is now more likely than 0.50 because the coin is on a hot streak.",
+          "feedback": "A streak in 10 tosses does not change the 50/50 symmetry of a fair coin."
+        },
+        {
+          "answer": "The theoretical probability of heads for this fair coin has changed to 0.80.",
+          "feedback": "0.80 was the experimental probability in 10 tosses; the theoretical probability for a fair coin is always 0.50."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "In 50 spins of a fair 4-color spinner, Red lands 17 times (0.34), which is 4.5 hits above expected (12.5) and 0.09 above 0.25. In 5,000 spins, Red lands 1,280 times (0.256), which is 30 hits above expected (1,250) and 0.006 above 0.25. Why is the 5,000-spin probability closer to 0.25 even though 30 extra hits is bigger than 4.5 extra hits?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Probability divides the extra hits by total spins: 30 ÷ 5,000 = 0.006 is tiny compared to 4.5 ÷ 50 = 0.09.",
+        "Spinning 5,000 times changes the theoretical probability from 0.25 to 0.256.",
+        "After 5,000 spins, experimental probability is not allowed to use decimals.",
+        "The spinner stopped having random variation after spin 50."
+      ],
+      "answer": "Probability divides the extra hits by total spins: 30 ÷ 5,000 = 0.006 is tiny compared to 4.5 ÷ 50 = 0.09.",
+      "hints": [
+        "Compare 4.5 / 50 with 30 / 5,000.",
+        "Notice how dividing by 5,000 shrinks the effect of 30 extra hits."
+      ],
+      "solution": [
+        "The gap in probability equals (extra hits) ÷ (total trials).",
+        "At 50 spins, 4.5 ÷ 50 = 0.09; at 5,000 spins, 30 ÷ 5,000 = 0.006—fifteen times smaller!"
+      ],
+      "wrong": [
+        {
+          "answer": "Spinning 5,000 times changes the theoretical probability from 0.25 to 0.256.",
+          "feedback": "Theoretical probability stays 0.25; it is the experimental probability (0.256) that moves closer to 0.25."
+        },
+        {
+          "answer": "After 5,000 spins, experimental probability is not allowed to use decimals.",
+          "feedback": "Experimental probability can always be written as a fraction, decimal, or percent—0.256 is a decimal!"
+        },
+        {
+          "answer": "The spinner stopped having random variation after spin 50.",
+          "feedback": "Random variation still exists (that's why the count was 1,280 instead of 1,250), yet its share out of 5,000 is much smaller."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Over 40 days of spring practice, a track runner has windy weather on 14 days. Based on this experimental probability, about how many windy days should she expect during a 100-day season?",
+      "kind": "numeric",
+      "answer": "35",
+      "hints": [
+        "Find experimental P(windy) = 14/40 as a decimal or simplified fraction.",
+        "Multiply P(windy) by 100 days."
+      ],
+      "solution": [
+        "Experimental P(windy) = 14/40 = 7/20 = 0.35.",
+        "Expected windy days in 100 days = 0.35 × 100 = 35 days."
+      ],
+      "wrong": [
+        {
+          "answer": "14",
+          "feedback": "14 windy days happened in 40 days, not 100 days! Scale up by multiplying (14/40) × 100."
+        },
+        {
+          "answer": "7",
+          "feedback": "7/20 is the simplified probability—remember to multiply it by 100 days."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A baseball player gets 18 hits in 60 at-bats. What is his experimental probability of getting a hit, written as a fraction in lowest terms?",
+      "kind": "numeric",
+      "answer": "3/10",
+      "hints": [
+        "Put hits over total at-bats: 18/60.",
+        "Divide numerator and denominator by their greatest common factor (6)."
+      ],
+      "solution": [
+        "Experimental P(hit) = 18/60.",
+        "Divide top and bottom by 6: 18 ÷ 6 = 3 and 60 ÷ 6 = 10 → 3/10."
+      ],
+      "wrong": [
+        {
+          "answer": "3/7",
+          "feedback": "Put the 18 hits over all 60 at-bats, not over the 42 outs."
+        },
+        {
+          "answer": "1/3",
+          "feedback": "Divide both 18 and 60 by their greatest common factor, 6."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A toy company tests two 4-color spinners (claimed fair at 0.25 per color). Spinner X lands on Red 13 times in 40 spins (0.325). Spinner Y lands on Red 325 times in 1,000 spins (0.325). Both have the exact same experimental probability of 0.325, yet quality engineers flag ONLY Spinner Y as likely unfair. Why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "In 40 spins, 13 Reds instead of 10 can naturally happen from random variation, whereas sustaining 325 Reds instead of 250 across 1,000 spins is far too big a gap for chance alone.",
+        "Spinner X has a smaller denominator (40), which automatically proves it is fair.",
+        "Spinner Y should have landed on Red 250 times, and any spinner over 250 spins is always unfair.",
+        "0.325 for Spinner X rounds down to 0.25, while 0.325 for Spinner Y rounds up."
+      ],
+      "answer": "In 40 spins, 13 Reds instead of 10 can naturally happen from random variation, whereas sustaining 325 Reds instead of 250 across 1,000 spins is far too big a gap for chance alone.",
+      "hints": [
+        "Compare how far above expected each spinner is in actual hits: 13 vs. 10 in 40 spins, and 325 vs. 250 in 1,000 spins.",
+        "What does the Law of Large Numbers say should happen at 1,000 spins if a spinner is truly fair?"
+      ],
+      "solution": [
+        "On a fair 0.25 spinner, 40 spins expects 10 Reds (getting 13 is only 3 extra hits, normal random variation).",
+        "In 1,000 spins, the Law of Large Numbers says a fair spinner should sit much closer to 0.25 (250 Reds). Getting 325 Reds (75 extra hits!) across 1,000 trials strongly indicates Spinner Y favors Red."
+      ],
+      "wrong": [
+        {
+          "answer": "Spinner X has a smaller denominator (40), which automatically proves it is fair.",
+          "feedback": "A small test doesn't prove a spinner is fair—it means 40 spins isn't enough evidence to call it unfair."
+        },
+        {
+          "answer": "Spinner Y should have landed on Red 250 times, and any spinner over 250 spins is always unfair.",
+          "feedback": "Even a fair spinner rarely hits 250 on the dot in 1,000 spins (for instance, 244 or 258 is fine); it's the huge 75-hit gap that flags Spinner Y."
+        },
+        {
+          "answer": "0.325 for Spinner X rounds down to 0.25, while 0.325 for Spinner Y rounds up.",
+          "feedback": "The same number 0.325 rounds the same way—what differs is the sample size (40 vs. 1,000 trials)."
+        }
+      ]
+    }
+  ]
+}

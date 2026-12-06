@@ -1,0 +1,655 @@
+{
+  "version": 2,
+  "skill_id": "7.predict-outcomes",
+  "title": "Predict with Probability",
+  "hook": "Your school robotics team built a prize-drop board where 1/5 of the slots win a bonus ticket. If 350 students drop a puck during the fair, about how many bonus tickets should the team expect to hand out so they don't run out?",
+  "goal": "I can use theoretical or experimental probability to predict about how many times an event will happen in n trials, and work backward to estimate total trials.",
+  "vocabulary": [
+    {
+      "term": "expected count",
+      "meaning": "an estimate of how many times an event will happen in n trials, found by multiplying P(event) × n",
+      "example": "With P(win) = 1/5 over 350 trials, the expected count is 1/5 × 350 = 70."
+    },
+    {
+      "term": "proportion",
+      "meaning": "an equation showing that two ratios are equal, such as (expected count) / (total trials) = P(event)",
+      "example": "x / 300 = 1/6 gives x = 50 expected sixes in 300 rolls."
+    },
+    {
+      "term": "trial",
+      "meaning": "one repetition of an experiment, such as one roll, one spin, or one inspection",
+      "example": "Testing 400 headphones on an assembly line is 400 trials."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "What is 35% of 200?",
+      "kind": "numeric",
+      "answer": "70",
+      "hints": [
+        "Write 35% as the decimal 0.35 (or 35/100).",
+        "Multiply 0.35 × 200."
+      ],
+      "solution": [
+        "35% = 0.35.",
+        "0.35 × 200 = 70 (check: 35 per 100 means 70 per 200)."
+      ],
+      "wrong": [
+        {
+          "answer": "7000",
+          "feedback": "Convert 35% to 0.35 before multiplying instead of multiplying 35 × 200."
+        },
+        {
+          "answer": "165",
+          "feedback": "Find 35% of 200 by multiplying 0.35 × 200, not subtracting 200 − 35."
+        }
+      ]
+    },
+    {
+      "question": "A spinner has 10 equal sections: 3 red, 5 blue, and 2 yellow. What is P(blue) as a decimal?",
+      "kind": "numeric",
+      "answer": "0.5",
+      "hints": [
+        "Write the fraction of blue sections out of all 10 sections.",
+        "Convert tenths directly into a decimal."
+      ],
+      "solution": [
+        "P(blue) = 5/10 = 1/2 = 0.5."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "5 is the number of blue sections. A probability must be between 0 and 1, so divide 5 by 10."
+        },
+        {
+          "answer": "0.3",
+          "feedback": "0.3 is P(red). Count the blue sections (5 out of 10)."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Multiplying probability by the number of trials",
+      "read": [
+        "Probability tells you what fraction (or percent) of trials should land on an event over the long run. If you roll a `6` about `1/6` of the time, then out of `300` rolls you expect about `1/6` of `300` rolls to be sixes.",
+        "To predict the **expected count** in `n` trials, multiply: **`expected count = P(event) × n`**. You can also write it as a **proportion**: `x / n = P(event)`.",
+        "Keep in mind that a prediction is an **estimate**, not a promise! Rolling a cube `300` times might give `47` or `53` sixes rather than `50` on the dot, yet `50` is the best target."
+      ],
+      "model": {
+        "caption": "Predicting expected counts with P(event) × n",
+        "rows": [
+          ["Probability P(event)", "Number of trials (n)", "Multiply P(event) × n", "Expected count"],
+          ["1/6 (rolling a 6)", "300 rolls", "(1/6) × 300", "50 times"],
+          ["0.25 (landing on blue)", "120 spins", "0.25 × 120", "30 times"],
+          ["40% (making a shot)", "250 shots", "0.40 × 250", "100 times"]
+        ]
+      },
+      "example": {
+        "problem": "On the robotics prize-drop board, P(bonus ticket) = 1/5. If 350 students drop a puck, about how many bonus tickets should the team expect to give out?",
+        "steps": [
+          {
+            "say": "Identify the probability and total trials: P(bonus ticket) = 1/5 and n = 350.",
+            "why": "Both numbers go into the expected count formula."
+          },
+          {
+            "say": "Multiply probability by trials: (1/5) × 350 = 350 ÷ 5 = 70.",
+            "why": "One-fifth of 350 trials is the predicted number of winners."
+          },
+          {
+            "say": "Check with a proportion: 70 / 350 = 1/5. ✓",
+            "why": "The predicted ratio matches the probability, and 70 is less than 350."
+          }
+        ],
+        "answer": "About 70 bonus tickets"
+      },
+      "try_it": [
+        {
+          "question": "A fair 6-sided number cube is rolled 240 times. About how many times would you expect to roll a 4?",
+          "kind": "numeric",
+          "answer": "40",
+          "hints": [
+            "First find P(rolling a 4) on a fair 6-sided number cube.",
+            "Multiply (1/6) × 240."
+          ],
+          "solution": [
+            "P(4) = 1/6.",
+            "Expected count = (1/6) × 240 = 240 ÷ 6 = 40 times."
+          ],
+          "wrong": [
+            {
+              "answer": "60",
+              "feedback": "A 6-sided cube has 6 equally likely numbers, so P(4) is 1/6, not 1/4."
+            },
+            {
+              "answer": "160",
+              "feedback": "You multiplied by 4/6 instead of 1/6. Only one face on the cube shows the number 4."
+            }
+          ]
+        },
+        {
+          "question": "A quality inspector checks 500 flashlights. Based on past testing, the probability that a flashlight has a scratch is 0.06. About how many scratched flashlights should the inspector expect?",
+          "kind": "numeric",
+          "answer": "30",
+          "hints": [
+            "Multiply the probability 0.06 by the 500 flashlights.",
+            "Think: 0.06 is 6 per 100, and there are five hundreds in 500."
+          ],
+          "solution": [
+            "Expected scratched flashlights = 0.06 × 500 = 30."
+          ],
+          "wrong": [
+            {
+              "answer": "300",
+              "feedback": "Watch the decimal point! 0.06 is 6%, whereas 0.6 × 500 = 300 would be 60%."
+            },
+            {
+              "answer": "3",
+              "feedback": "Check place value: 0.06 × 100 equals 6, so multiply 6 by 5 for 500 flashlights."
+            }
+          ]
+        }
+      ],
+      "mentor": "Multiply P(event) by n, and do a quick sanity check: your predicted count should always sit between 0 and n!"
+    },
+    {
+      "heading": "Two-step predictions with percents and complements",
+      "read": [
+        "In many real problems, you first have to **prepare the probability** before you multiply by `n`.",
+        "For example, you might need to count favorable outcomes out of total outcomes, use the **complement** (`1 − P(A)`) when the question flips from 'hit' to 'miss,' or convert a **percent** like `18%` into `0.18` before multiplying.",
+        "And if a real-world prediction gives a decimal (like `14.8` people), follow the rounding directions—or round to the nearest whole number when counting items."
+      ],
+      "model": {
+        "caption": "Three steps for multi-step probability predictions",
+        "rows": [
+          ["Step", "What to do", "Example: rolling > 4 in 150 rolls"],
+          ["1. Find P(event)", "Match the exact event requested", "Numbers > 4 are 5 and 6 → P(> 4) = 2/6 = 1/3"],
+          ["2. Convert if needed", "Write percents as decimals or fractions", "Already a fraction: 1/3"],
+          ["3. Multiply by n", "Calculate P(event) × total trials", "(1/3) × 150 = 50 times"]
+        ]
+      },
+      "example": {
+        "problem": "A bag holds 20 marbles: 3 are striped and 17 are solid. You draw one marble, record it, and put it back 180 times. About how many times will you draw a solid marble?",
+        "steps": [
+          {
+            "say": "Find P(solid): 17 out of 20 marbles are solid, so P(solid) = 17/20 (or 1 − 3/20 = 17/20).",
+            "why": "Always check that your probability matches the exact event asked for."
+          },
+          {
+            "say": "Multiply by total trials: (17/20) × 180.",
+            "why": "Expected count equals P(solid) × n."
+          },
+          {
+            "say": "Divide 180 by 20 first to simplify: 180 ÷ 20 = 9, then multiply 17 × 9 = 153.",
+            "why": "Dividing before multiplying keeps the numbers small."
+          }
+        ],
+        "answer": "About 153 times"
+      },
+      "try_it": [
+        {
+          "question": "A spinner has 8 equal sections numbered 1 through 8. You spin it 320 times. About how many times should it land on a number greater than 5?",
+          "kind": "numeric",
+          "answer": "120",
+          "hints": [
+            "List the numbers greater than 5 on the spinner (strictly bigger than 5) to find P(> 5).",
+            "Multiply (3/8) × 320."
+          ],
+          "solution": [
+            "Numbers greater than 5 are 6, 7, and 8 (3 outcomes out of 8), so P(> 5) = 3/8.",
+            "Expected count = (3/8) × 320 = 3 × 40 = 120 times."
+          ],
+          "wrong": [
+            {
+              "answer": "160",
+              "feedback": "'Greater than 5' does not include 5 itself—only 6, 7, and 8 are greater than 5."
+            },
+            {
+              "answer": "200",
+              "feedback": "Count the numbers greater than 5 (6, 7, 8), not the numbers 5 or less."
+            }
+          ]
+        },
+        {
+          "question": "At a carnival ring toss, players miss 82% of the time. If 250 rings are tossed today, about how many rings will LAND on a peg?",
+          "kind": "numeric",
+          "answer": "45",
+          "hints": [
+            "82% is the miss rate—use the complement 100% − 82% to find the percent that land on a peg.",
+            "Convert that percent to a decimal and multiply by 250."
+          ],
+          "solution": [
+            "P(land) = 100% − 82% = 18% = 0.18.",
+            "Expected hits = 0.18 × 250 = 45 rings."
+          ],
+          "wrong": [
+            {
+              "answer": "205",
+              "feedback": "205 is the number of rings that MISS (82% of 250). The question asks how many LAND on a peg."
+            },
+            {
+              "answer": "4500",
+              "feedback": "Convert 18% to 0.18 before multiplying instead of multiplying 18 × 250."
+            }
+          ]
+        }
+      ],
+      "mentor": "Slow down and underline the exact event the question asks for—half of all mistakes here happen when someone predicts 'miss' instead of 'hit'!"
+    },
+    {
+      "heading": "Working backward to find the total number of trials",
+      "read": [
+        "Sometimes you already know the probability and the **target count** you want, and you need to figure out **how many total trials** it will take.",
+        "Start from the exact same equation: **`P(event) × n = expected count`**. To solve for `n`, undo the multiplication by dividing: **`n = expected count ÷ P(event)`**.",
+        "Because `P(event)` is less than `1`, dividing by it makes `n` **larger** than the target count—which makes sense, since total trials must be bigger than the successful ones!"
+      ],
+      "model": {
+        "caption": "Comparing forward predictions and backward trial counts",
+        "rows": [
+          ["Direction", "What you know", "Formula", "Example"],
+          ["Forward (find count)", "P(event) and n", "count = P(event) × n", "0.25 × 80 = 20 hits"],
+          ["Backward (find n)", "P(event) and count", "n = count ÷ P(event)", "20 ÷ 0.25 = 80 trials"]
+        ]
+      },
+      "example": {
+        "problem": "In basketball practice, Marcus makes 75% of his free throws. About how many free throws must he shoot to expect 60 made shots?",
+        "steps": [
+          {
+            "say": "Write the relationship: 75% of total shots (n) equals 60, so 0.75 × n = 60 (or 3/4 × n = 60).",
+            "why": "75% applies to the unknown total number of shots, not to 60."
+          },
+          {
+            "say": "Divide both sides by 0.75 (or 3/4): n = 60 ÷ (3/4).",
+            "why": "Division undoes multiplication."
+          },
+          {
+            "say": "Multiply by the reciprocal: 60 × (4/3) = 240 ÷ 3 = 80.",
+            "why": "To divide by a fraction, multiply by its reciprocal."
+          },
+          {
+            "say": "Check forward: 75% of 80 = 0.75 × 80 = 60. ✓",
+            "why": "Total shots (80) is bigger than made shots (60), and 75% of 80 gives 60."
+          }
+        ],
+        "answer": "About 80 free throws"
+      },
+      "try_it": [
+        {
+          "question": "The probability of finding a collector sticker inside a cereal box is 1/4. About how many cereal boxes would a family need to buy to expect 12 stickers?",
+          "kind": "numeric",
+          "answer": "48",
+          "hints": [
+            "Set up (1/4) × n = 12.",
+            "Divide 12 by 1/4 (which is the same as multiplying 12 × 4)."
+          ],
+          "solution": [
+            "(1/4) × n = 12.",
+            "n = 12 ÷ (1/4) = 12 × 4 = 48 boxes."
+          ],
+          "wrong": [
+            {
+              "answer": "3",
+              "feedback": "3 is 1/4 of 12, which is smaller than 12! You need MORE boxes than stickers, so divide 12 by 1/4."
+            },
+            {
+              "answer": "16",
+              "feedback": "Multiply 12 × 4 rather than adding 12 + 4."
+            }
+          ]
+        },
+        {
+          "question": "About 30% of visitors to a science museum buy a planetarium ticket. On a day when 135 visitors buy planetarium tickets, about how many total visitors came to the museum?",
+          "kind": "numeric",
+          "answer": "450",
+          "hints": [
+            "Set up 0.30 × total visitors = 135.",
+            "Divide 135 by 0.30 (tip: 135 ÷ 0.3 is the same as 1,350 ÷ 3)."
+          ],
+          "solution": [
+            "0.30 × n = 135.",
+            "n = 135 ÷ 0.30 = 1,350 ÷ 3 = 450 total visitors."
+          ],
+          "wrong": [
+            {
+              "answer": "40.5",
+              "feedback": "You multiplied 135 × 0.30 instead of dividing! Total museum visitors must be MORE than the 135 ticket buyers."
+            },
+            {
+              "answer": "45",
+              "feedback": "Watch the decimal shift: dividing 135 by 0.30 is the same as dividing 1,350 by 3."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you solve for total trials, check that your answer is larger than the target count—if it got smaller, you multiplied when you meant to divide!"
+    }
+  ],
+  "mistake": {
+    "problem": "In a town, 8% of library books checked out are mystery novels. Out of 500 books checked out this week, Maya predicts how many are mystery novels.",
+    "work": [
+      "8% = 0.8",
+      "0.8 × 500 = 400",
+      "Prediction: 400 mystery novels"
+    ],
+    "what_went_wrong": "Maya converted 8% to 0.8 instead of 0.08. Notice that 0.8 equals 80%, not 8%, which is why 400 out of 500 books is way too high.",
+    "fix": "Percent means 'out of 100,' so 8% = 8/100 = 0.08. Multiply 0.08 × 500 = 40 mystery novels."
+  },
+  "summary": [
+    "To predict about how many times an event will happen in n trials, multiply: expected count = P(event) × n.",
+    "Make sure your probability matches the exact event requested (use 1 − P(A) when needed) and convert percents to decimals or fractions before multiplying.",
+    "To find the total number of trials n needed for a target count, divide: n = count ÷ P(event)."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A fair coin is tossed 420 times. About how many times would you expect it to land on tails?",
+      "kind": "numeric",
+      "answer": "210",
+      "hints": [
+        "For a fair coin, P(tails) = 1/2.",
+        "Multiply (1/2) × 420."
+      ],
+      "solution": [
+        "P(tails) = 1/2.",
+        "Expected tails = (1/2) × 420 = 210 times."
+      ],
+      "wrong": [
+        {
+          "answer": "105",
+          "feedback": "Divide 420 by 2 for 1/2, not by 4."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A spinner has 5 equal sections, and 2 of them are green. If you spin it 175 times, about how many times should it land on green?",
+      "kind": "numeric",
+      "answer": "70",
+      "hints": [
+        "Write P(green) = 2/5.",
+        "Multiply (2/5) × 175 (divide 175 by 5 first, then multiply by 2)."
+      ],
+      "solution": [
+        "P(green) = 2/5.",
+        "175 ÷ 5 = 35, and 35 × 2 = 70 times."
+      ],
+      "wrong": [
+        {
+          "answer": "35",
+          "feedback": "35 is 1/5 of 175. Because 2 sections are green, multiply by 2 for 2/5."
+        },
+        {
+          "answer": "105",
+          "feedback": "105 is the prediction for the 3 non-green sections (3/5), not the 2 green sections."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "In an adventure video game, the probability of finding a rare gem inside a treasure chest is 0.12. If you open 250 chests, about how many rare gems should you expect?",
+      "kind": "numeric",
+      "answer": "30",
+      "hints": [
+        "Multiply 0.12 × 250.",
+        "Break 250 into 100 + 100 + 50: 12 + 12 + 6."
+      ],
+      "solution": [
+        "Expected rare gems = 0.12 × 250 = 30."
+      ],
+      "wrong": [
+        {
+          "answer": "300",
+          "feedback": "Watch your decimal places: 0.12 × 250 cannot be greater than 250!"
+        },
+        {
+          "answer": "3",
+          "feedback": "Check place value: 0.12 × 100 = 12, so 0.12 × 250 must be more than 24."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A neighborhood bakery knows from past receipts that 18% of customers order a muffin. Out of 350 customers today, about how many muffins should they expect to sell?",
+      "kind": "numeric",
+      "answer": "63",
+      "hints": [
+        "Convert 18% to the decimal 0.18.",
+        "Multiply 0.18 × 350."
+      ],
+      "solution": [
+        "18% = 0.18.",
+        "0.18 × 350 = 63 muffins."
+      ],
+      "wrong": [
+        {
+          "answer": "630",
+          "feedback": "Check place value: 630 is bigger than all 350 customers! Make sure 18% becomes 0.18."
+        },
+        {
+          "answer": "287",
+          "feedback": "287 is the customers who do NOT order a muffin (82% of 350)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A pouch holds 4 red, 5 blue, and 3 yellow tiles. You draw one tile, record its color, and put it back 144 times. About how many times will you draw a red tile?",
+      "kind": "numeric",
+      "answer": "48",
+      "hints": [
+        "First find P(red) by adding all the tiles in the pouch for the denominator.",
+        "Simplify P(red) and multiply by 144."
+      ],
+      "solution": [
+        "Total tiles = 4 + 5 + 3 = 12.",
+        "P(red) = 4/12 = 1/3.",
+        "Expected red draws = (1/3) × 144 = 48 times."
+      ],
+      "wrong": [
+        {
+          "answer": "36",
+          "feedback": "Check the total number of tiles: 4 + 5 + 3 = 12 tiles, not 16."
+        },
+        {
+          "answer": "72",
+          "feedback": "Count only the 4 red tiles out of 12 (1/3), not 1/2."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "An electronics factory tests 800 earbuds and knows from past data that 96.5% pass inspection. About how many earbuds should the factory expect to FAIL inspection?",
+      "kind": "numeric",
+      "answer": "28",
+      "hints": [
+        "Use the complement 100% − 96.5% to find the percent that FAIL inspection.",
+        "Convert that percent to a decimal (remember 3.5% = 0.035) and multiply by 800."
+      ],
+      "solution": [
+        "P(fail) = 100% − 96.5% = 3.5% = 0.035.",
+        "Expected failures = 0.035 × 800 = 28 earbuds."
+      ],
+      "wrong": [
+        {
+          "answer": "772",
+          "feedback": "772 is the number of earbuds that PASS (96.5% of 800). Subtract from 800 to find how many fail."
+        },
+        {
+          "answer": "280",
+          "feedback": "3.5% equals 0.035, not 0.35 (0.35 would be 35%)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "You roll a fair 6-sided number cube 270 times. About how many times would you expect to roll a number that is NOT a 5 or 6?",
+      "kind": "numeric",
+      "answer": "180",
+      "hints": [
+        "Find P(not 5 or 6) either by counting 1, 2, 3, 4 out of 6 or by computing 1 − 2/6.",
+        "Multiply that probability by 270."
+      ],
+      "solution": [
+        "P(5 or 6) = 2/6 = 1/3, so P(not 5 or 6) = 1 − 1/3 = 2/3.",
+        "Expected count = (2/3) × 270 = 2 × 90 = 180 times."
+      ],
+      "wrong": [
+        {
+          "answer": "90",
+          "feedback": "90 is the expected count for rolling 5 or 6 (1/3 of 270). The question asks for NOT rolling 5 or 6."
+        },
+        {
+          "answer": "225",
+          "feedback": "There are two excluded numbers (both 5 and 6), leaving 4 out of 6 numbers, not 5 out of 6."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Carlos rolls a fair 6-sided number cube 60 times and predicts he will get 10 sixes. Which statement best explains what could happen when he actually rolls it?",
+      "kind": "multiple_choice",
+      "choices": [
+        "10 is the expected average, yet getting 8 or 12 sixes in 60 rolls is completely normal because of random variation.",
+        "He must get exactly 10 sixes, because 1/6 × 60 = 10 is an exact math rule.",
+        "If he gets 7 sixes in the first 30 rolls, he is guaranteed to get 3 sixes in the last 30 rolls.",
+        "Probability can only predict coin flips, not number cube rolls."
+      ],
+      "answer": "10 is the expected average, yet getting 8 or 12 sixes in 60 rolls is completely normal because of random variation.",
+      "hints": [
+        "Think about whether probability guarantees exact counts in real trials.",
+        "Does a number cube 'remember' past rolls?"
+      ],
+      "solution": [
+        "Expected count (10) tells us the long-run average, not an exact guarantee.",
+        "In 60 real rolls, landing slightly above or below 10 (such as 8 or 12) happens naturally due to random variation."
+      ],
+      "wrong": [
+        {
+          "answer": "He must get exactly 10 sixes, because 1/6 × 60 = 10 is an exact math rule.",
+          "feedback": "Probability predicts what tends to happen on average, not an exact count every single time."
+        },
+        {
+          "answer": "If he gets 7 sixes in the first 30 rolls, he is guaranteed to get 3 sixes in the last 30 rolls.",
+          "feedback": "A number cube has no memory of earlier rolls—every roll still has P(6) = 1/6."
+        },
+        {
+          "answer": "Probability can only predict coin flips, not number cube rolls.",
+          "feedback": "Expected count = P(event) × n works for any random experiment, including number cubes, spinners, and quality checks."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "On a trivia wheel, P(science) = 3/8. Which equation helps you find how many total spins n are needed to expect 24 science landings?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(3/8) × n = 24",
+        "24 × (3/8) = n",
+        "(3/8) ÷ 24 = n",
+        "n + 3/8 = 24"
+      ],
+      "answer": "(3/8) × n = 24",
+      "hints": [
+        "Start with the prediction rule: P(event) × total trials = expected count.",
+        "Which number is the expected count here (24), and which is unknown (n)?"
+      ],
+      "solution": [
+        "Using P(science) × total spins = expected science landings gives (3/8) × n = 24.",
+        "Solving gives n = 24 ÷ (3/8) = 64 spins."
+      ],
+      "wrong": [
+        {
+          "answer": "24 × (3/8) = n",
+          "feedback": "That multiplies 24 by 3/8, which gives 9—smaller than 24! Total spins n must be larger than 24."
+        },
+        {
+          "answer": "(3/8) ÷ 24 = n",
+          "feedback": "To undo multiplication in (3/8) × n = 24, divide 24 by 3/8, not the other way around."
+        },
+        {
+          "answer": "n + 3/8 = 24",
+          "feedback": "Probability multiplies the total number of trials; it does not add to it."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "42 is 60% of what number?",
+      "kind": "numeric",
+      "answer": "70",
+      "hints": [
+        "Set up 0.60 × whole = 42.",
+        "Divide 42 by 0.60 (think 420 ÷ 6)."
+      ],
+      "solution": [
+        "0.60 × whole = 42.",
+        "whole = 42 ÷ 0.60 = 420 ÷ 6 = 70."
+      ],
+      "wrong": [
+        {
+          "answer": "25.2",
+          "feedback": "25.2 is 60% OF 42 (0.60 × 42). Here 42 IS the 60% part, so divide 42 by 0.60."
+        },
+        {
+          "answer": "7",
+          "feedback": "Watch the decimal shift: dividing 42 by 0.60 is the same as dividing 420 by 6."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "One letter tile is drawn at random from the word GEOMETRY. What is P(E) as a fraction in lowest terms?",
+      "kind": "numeric",
+      "answer": "1/4",
+      "hints": [
+        "Count how many letters are in GEOMETRY in all, and how many of them are E.",
+        "Write the fraction and simplify."
+      ],
+      "solution": [
+        "GEOMETRY has 8 letters total, and 2 of them are E.",
+        "P(E) = 2/8 = 1/4."
+      ],
+      "wrong": [
+        {
+          "answer": "1/2",
+          "feedback": "Count how many letters are in GEOMETRY in all (8), and put the 2 E's over 8 before simplifying."
+        },
+        {
+          "answer": "1/8",
+          "feedback": "Look closely at GEOMETRY—the letter E appears twice, not once."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Two fair 4-sided spinners labeled 1, 2, 3, 4 are spun together 400 times. About how many times would you expect the sum of the two numbers to be 6 or greater?",
+      "kind": "numeric",
+      "answer": "150",
+      "hints": [
+        "First find the sample space of 4 × 4 = 16 pairs and count how many pairs have a sum of 6, 7, or 8.",
+        "Multiply P(sum ≥ 6) by 400."
+      ],
+      "solution": [
+        "Total outcomes for two 1–4 spinners = 4 × 4 = 16.",
+        "Pairs with sum ≥ 6: (2,4), (3,3), (4,2) [sum 6]; (3,4), (4,3) [sum 7]; (4,4) [sum 8] → 6 outcomes.",
+        "P(sum ≥ 6) = 6/16 = 3/8.",
+        "Expected count in 400 spins = (3/8) × 400 = 3 × 50 = 150 times."
+      ],
+      "wrong": [
+        {
+          "answer": "100",
+          "feedback": "Check all sums of 6 or greater: 6 comes up 3 ways, 7 comes up 2 ways, and 8 comes up 1 way—that is 6 out of 16, not 4 out of 16."
+        },
+        {
+          "answer": "75",
+          "feedback": "Be sure to count both orders for different numbers, like (2,4) AND (4,2), and (3,4) AND (4,3)."
+        },
+        {
+          "answer": "250",
+          "feedback": "250 is the expected count for sums LESS than 6 (10/16 of 400). Count sums of 6, 7, and 8."
+        }
+      ]
+    }
+  ]
+}
