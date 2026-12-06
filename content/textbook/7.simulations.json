@@ -1,0 +1,724 @@
+{
+  "version": 2,
+  "skill_id": "7.simulations",
+  "title": "Simulations",
+  "hook": "A cereal brand packs 1 of 4 collectible stickers inside every box, each equally likely. What is the probability of getting at least 2 different stickers when you buy 3 boxes—or collecting all 4 stickers in 5 boxes? Buying hundreds of boxes isn't practical, so how can you use coins, number cubes, or random digits to simulate the real event and estimate its compound probability?",
+  "goal": "I can choose a simulation that models a real event's probabilities and steps, and estimate a compound probability from simulation results.",
+  "vocabulary": [
+    {
+      "term": "simulation",
+      "meaning": "an experiment using a chance tool (such as coins, spinners, number cubes, or random digits) to imitate a real-world event with matching probabilities",
+      "example": "Tossing a fair coin can simulate a 50% chance of rain each day."
+    },
+    {
+      "term": "digit assignment",
+      "meaning": "a key that pairs random numbers or tool outcomes with real-world outcomes in the exact same proportions",
+      "example": "Using digits 0–3 for a 40% chance and 4–9 for a 60% chance."
+    },
+    {
+      "term": "simulation trial",
+      "meaning": "one complete run of the compound event being modeled, containing one simulated step for every real action",
+      "example": "If a player takes 3 free throws, one simulation trial uses 3 random digits—not 1."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "You toss a fair coin and roll a fair 6-sided number cube. How many total outcomes are in the sample space?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "Count the outcomes for the coin (2) and the number cube (6).",
+        "Use the Fundamental Counting Principle: multiply the two counts."
+      ],
+      "solution": [
+        "A coin has 2 outcomes (H, T) and a number cube has 6 outcomes (1–6).",
+        "Total outcomes = 2 × 6 = 12."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "Multiply 2 × 6 instead of adding 2 + 6."
+        },
+        {
+          "answer": "6",
+          "feedback": "6 counts only the number cube. Multiply by the 2 coin outcomes too."
+        }
+      ]
+    },
+    {
+      "question": "In 50 trials of a ring-toss game, a player wins 18 times. What is the experimental probability of winning? Write your answer as a decimal.",
+      "kind": "numeric",
+      "answer": "0.36",
+      "hints": [
+        "Write the ratio of wins to total trials: 18/50.",
+        "Multiply top and bottom by 2 to rewrite 18/50 over 100."
+      ],
+      "solution": [
+        "Experimental P(win) = 18/50.",
+        "(18 × 2) / (50 × 2) = 36/100 = 0.36."
+      ],
+      "wrong": [
+        {
+          "answer": "0.18",
+          "feedback": "The player had 50 trials, not 100. Multiply both top and bottom of 18/50 by 2."
+        },
+        {
+          "answer": "0.64",
+          "feedback": "0.64 is the experimental probability of losing (32/50). The question asks for winning."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Choosing a tool that matches the probability",
+      "read": [
+        "A valid **simulation** must match two things from the real situation: the **probability** of each step, and the **number of steps** in one compound event.",
+        "Pick a chance tool whose equally likely outcomes split cleanly into the fraction or percent you need. A **coin** gives halves (`50%`). A **6-sided number cube** gives sixths, thirds, or halves. **Random digits 0–9** give tenths (`10%` chunks), and **two-digit numbers 01–100** give hundredths (any whole percent).",
+        "Make sure every outcome on your tool is accounted for—or if you skip extra numbers (like skipping `6` on a cube to simulate 5 equal choices), keep rolling until you get an active number. Then run **one action per step** of the real event: 4 penalty kicks need 4 rolls or 4 random digits per trial."
+      ],
+      "model": {
+        "caption": "Matching real probabilities to simulation tools",
+        "rows": [
+          ["Real probability", "Tool", "How to assign outcomes"],
+          ["50% (1/2)", "Fair coin", "Heads = yes, Tails = no"],
+          ["1/3 (2/6)", "6-sided number cube", "1 or 2 = yes, 3–6 = no"],
+          ["40% (4/10)", "Random digits 0–9", "0–3 = yes, 4–9 = no"],
+          ["25% (1/4)", "4-section spinner or 01–100", "1 section (or 01–25) = yes; other 3 (or 26–100) = no"]
+        ]
+      },
+      "example": {
+        "problem": "Coach Diaz's soccer team scores on 30% of its penalty kicks. She wants to simulate the next 4 penalty kicks to estimate the probability of scoring at least twice. Design a valid simulation trial.",
+        "steps": [
+          {
+            "say": "Match the 30% probability using 10 equally likely digits (0–9): assign 3 digits (0, 1, 2) to 'goal' and 7 digits (3–9) to 'miss'.",
+            "why": "3 out of 10 digits equals 3/10 = 30%, and 7 out of 10 equals 70%."
+          },
+          {
+            "say": "Use a group of 4 random digits for each simulation trial.",
+            "why": "The team takes 4 penalty kicks, so each trial needs 4 digits—one per kick."
+          },
+          {
+            "say": "Count a trial as a success if 2 or more of its 4 digits are 0, 1, or 2.",
+            "why": "'At least twice' means 2, 3, or 4 goals out of the 4 kicks."
+          }
+        ],
+        "answer": "Generate 4 random digits from 0–9 per trial (0–2 = goal, 3–9 = miss), repeat many trials, and find the fraction of trials with at least two digits from 0–2."
+      },
+      "try_it": [
+        {
+          "question": "Every morning, there is a 1/6 chance a school bus arrives before 7:40 AM. Which simulation best models 5 school mornings?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Roll a fair 6-sided number cube 5 times per trial, where rolling 1 means early and 2–6 means not early.",
+            "Flip a fair coin 5 times per trial, where Heads means early and Tails means not early.",
+            "Roll a fair 6-sided number cube 1 time per trial, where rolling 1–5 means early and 6 means not early.",
+            "Draw 5 cards without replacement from 1 red card and 5 black cards."
+          ],
+          "answer": "Roll a fair 6-sided number cube 5 times per trial, where rolling 1 means early and 2–6 means not early.",
+          "hints": [
+            "Check both parts: which tool gives a 1/6 probability on each day, and how many days make one trial?",
+            "Rolling a 6-sided cube gives 1/6 for a single face, and 5 rolls represent 5 mornings."
+          ],
+          "solution": [
+            "A 6-sided cube models 1/6 (rolling 1) vs. 5/6 (rolling 2–6).",
+            "Rolling it 5 times per trial models all 5 mornings independently."
+          ],
+          "wrong": [
+            {
+              "answer": "Flip a fair coin 5 times per trial, where Heads means early and Tails means not early.",
+              "feedback": "A coin models a 1/2 (50%) chance, not a 1/6 chance."
+            },
+            {
+              "answer": "Roll a fair 6-sided number cube 1 time per trial, where rolling 1–5 means early and 6 means not early.",
+              "feedback": "That gives 5/6 for early instead of 1/6, and models only 1 morning instead of 5."
+            },
+            {
+              "answer": "Draw 5 cards without replacement from 1 red card and 5 black cards.",
+              "feedback": "Drawing without replacement changes the chance on each morning instead of keeping 1/6 every day."
+            }
+          ]
+        },
+        {
+          "question": "An archer hits the bullseye 60% of the time. Which random-digit assignment accurately simulates whether the archer hits the bullseye on 3 independent shots?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Use groups of 3 digits from 0–9: digits 0–5 represent a hit, and digits 6–9 represent a miss.",
+            "Use groups of 3 digits from 0–9: digits 1–6 represent a hit, and digits 7–9 represent a miss (skipping 0).",
+            "Use groups of 6 digits from 0–9: digits 0–2 represent a hit, and digits 3–9 represent a miss.",
+            "Flip a fair coin 3 times, where Heads represents a hit and Tails represents a miss."
+          ],
+          "answer": "Use groups of 3 digits from 0–9: digits 0–5 represent a hit, and digits 6–9 represent a miss.",
+          "hints": [
+            "Count carefully how many digits are in 0–5 out of the 10 digits 0–9.",
+            "Make sure the group size matches 3 shots, and beware of skipping 0 (which leaves only 9 digits!)."
+          ],
+          "solution": [
+            "There are 10 digits from 0 through 9. Digits 0, 1, 2, 3, 4, 5 are 6 digits: 6/10 = 60%.",
+            "Digits 6, 7, 8, 9 are 4 digits: 4/10 = 40%. And 3 digits per group matches 3 shots."
+          ],
+          "wrong": [
+            {
+              "answer": "Use groups of 3 digits from 0–9: digits 1–6 represent a hit, and digits 7–9 represent a miss (skipping 0).",
+              "feedback": "Skipping 0 leaves only 9 digits (1–9), making 6/9 = 66.7% instead of 60%."
+            },
+            {
+              "answer": "Use groups of 6 digits from 0–9: digits 0–2 represent a hit, and digits 3–9 represent a miss.",
+              "feedback": "0–2 is only 30% (3/10), and 6 digits models 6 shots instead of 3."
+            },
+            {
+              "answer": "Flip a fair coin 3 times, where Heads represents a hit and Tails represents a miss.",
+              "feedback": "A fair coin gives 50%, not 60%."
+            }
+          ]
+        }
+      ],
+      "mentor": "Count the digits carefully! From 0 to 9 there are 10 digits, so 0–5 is six digits (60%), whereas 1–5 is only five digits (50%)."
+    },
+    {
+      "heading": "Estimating probability from simulation results",
+      "read": [
+        "Once a simulation is run, you get a list of trials—such as `HHT, TTH, ...` or `158, 492, ...`. From those results, you estimate the compound probability in the same way you find experimental probability.",
+        "Read the **key** first so you know which letters or digits count as a success. Then go through **every single trial** in order, mark whether the compound event happened, and divide **`(matching trials) ÷ (total trials)`**.",
+        "Watch wording like **'at least 2'** (meaning 2 OR MORE, so 2 and 3 both count!) versus **'exactly 2'**."
+      ],
+      "model": {
+        "caption": "Checking 8 simulated trials of 3 coin flips for 'at least 2 Heads'",
+        "rows": [
+          ["Trial", "Result", "Heads count", "At least 2 Heads?"],
+          ["1", "HHT", "2", "Yes"],
+          ["2", "TTT", "0", "No"],
+          ["3", "HHH", "3", "Yes"],
+          ["4", "THT", "1", "No"],
+          ["5", "THH", "2", "Yes"],
+          ["6", "HTT", "1", "No"],
+          ["7", "HTH", "2", "Yes"],
+          ["8", "TTH", "1", "No"]
+        ]
+      },
+      "example": {
+        "problem": "A weather app predicts a 40% chance of rain on each of the next 3 days. Using digits 0–9 (0–3 = rain, 4–9 = dry), a student generates 15 trials of 3 digits: 158, 492, 037, 681, 240, 753, 019, 864, 335, 952, 576, 128, 449, 207, 643. Estimate the probability that it rains on at least 2 of the 3 days.",
+        "steps": [
+          {
+            "say": "Identify the key: digits 0, 1, 2, 3 mean rain; digits 4–9 mean dry. We want trials with 2 or 3 rain digits.",
+            "why": "'At least 2' means 2 or 3 days of rain out of 3."
+          },
+          {
+            "say": "Check all 15 trials: 037 (0,3), 240 (2,0), 019 (0,1), 335 (3,3), 128 (1,2), and 207 (2,0) have at least 2 rain digits. All other 9 trials have 0 or 1 rain digit.",
+            "why": "Scanning every trial systematically prevents skipping or double-counting."
+          },
+          {
+            "say": "Divide matching trials by total trials: 6/15 = 2/5 = 0.4.",
+            "why": "6 out of 15 simulated 3-day stretches had at least 2 rainy days."
+          }
+        ],
+        "answer": "Estimated probability = 6/15 = 2/5 (or 0.4)."
+      },
+      "try_it": [
+        {
+          "question": "A board game uses a coin flip (H = move forward, T = stay) for each of 3 turns. A simulation of 20 three-turn trials gave these results: HHT, TTT, HTH, THT, HHH, TTH, HTT, THH, HHT, TTH, HHH, TTT, HTH, THT, HHT, HTT, THH, TTH, HTH, TTT. Based on this simulation, what is the estimated probability of moving forward on at least 2 of the 3 turns? Write your answer as a decimal.",
+          "kind": "numeric",
+          "answer": "0.5",
+          "hints": [
+            "Count every trial that has 2 or 3 H's (don't skip HHH!).",
+            "Divide your count by 20."
+          ],
+          "solution": [
+            "Trials with 2 or 3 H's: HHT, HTH, HHH, THH, HHT, HHH, HTH, HHT, THH, HTH (10 trials).",
+            "Estimated probability = 10/20 = 0.5."
+          ],
+          "wrong": [
+            {
+              "answer": "0.4",
+              "feedback": "0.4 counts only the 8 trials with exactly 2 H's. 'At least 2' also includes the 2 trials of HHH."
+            },
+            {
+              "answer": "0.1",
+              "feedback": "0.1 counts only HHH (2/20). Include trials with 2 H's as well."
+            }
+          ]
+        },
+        {
+          "question": "A cereal brand puts a prize inside 1 out of every 3 boxes (probability 1/3). A student simulates buying 2 boxes by rolling a 6-sided number cube twice per trial (1–2 = prize, 3–6 = no prize) for 20 trials: 35, 14, 62, 44, 21, 56, 31, 45, 26, 66, 15, 34, 52, 43, 11, 24, 33, 25, 46, 51. Based on this simulation, what is the estimated probability of getting at least 1 prize in 2 boxes? Write your answer as a decimal.",
+          "kind": "numeric",
+          "answer": "0.55",
+          "hints": [
+            "A trial has at least 1 prize if EITHER digit (or both) is 1 or 2.",
+            "Count the matching trials out of 20, then divide by 20."
+          ],
+          "solution": [
+            "Trials with at least one 1 or 2: 14, 62, 21, 31, 26, 15, 52, 11, 24, 25, 51 (11 trials).",
+            "Estimated probability = 11/20 = 0.55."
+          ],
+          "wrong": [
+            {
+              "answer": "0.45",
+              "feedback": "0.45 is the probability of getting NO prize (9/20). Subtract from 1 or count the trials that DO contain 1 or 2."
+            },
+            {
+              "answer": "0.1",
+              "feedback": "0.1 counts only trials with TWO prizes (21 and 11). Any trial with a 1 or 2 counts as 'at least 1'."
+            }
+          ]
+        }
+      ],
+      "mentor": "Crossing off or tallying each trial as you check it is the surest way to avoid losing your place in a long list of digits."
+    },
+    {
+      "heading": "Spotting flaws and using simulations to predict",
+      "read": [
+        "Not every simulation design is trustworthy. Check for three common mistakes: **wrong probabilities** (like using a coin for a 30% chance), **wrong trial length** (rolling once instead of 4 times for 4 events), and **mixing up with vs. without replacement** (removing cards when real shots or weather days are independent).",
+        "Also remember sample size: 10 or 15 simulated trials give a rough estimate that can bounce around, while **100 or more trials** smooth out random swings.",
+        "Once you have an estimated probability from a simulation, you can multiply it by a larger group size to **predict future counts**."
+      ],
+      "model": {
+        "caption": "Three simulation mistakes and how to fix them",
+        "rows": [
+          ["Mistake", "Flawed setup", "Fix"],
+          ["Wrong probability", "Coin flip for a 25% event", "Use a 4-section spinner or 01–25 out of 01–100"],
+          ["Wrong trial length", "2 digits to simulate 5 free throws", "Use 5 digits per trial"],
+          ["Wrong replacement", "Pulling 3 marbles without replacement for 3 independent 70% shots", "Put the marble back (with replacement) or use random digits"]
+        ]
+      },
+      "example": {
+        "problem": "Priya wants to simulate 4 classmates each randomly picking 1 of 3 lunch choices (Pasta, Tacos, or Wrap) with equal probability. She uses digits 1–9 (1–3 = Pasta, 4–6 = Tacos, 7–9 = Wrap, skipping 0) and records 3 digits per trial. What is wrong with Priya's simulation, and how should she fix it?",
+        "steps": [
+          {
+            "say": "Check the digit assignment: 1–3, 4–6, and 7–9 each have 3 digits out of 9 (skipping 0), so each lunch choice has probability 3/9 = 1/3.",
+            "why": "Skipping 0 leaves 9 equally likely digits, which splits cleanly into thirds."
+          },
+          {
+            "say": "Check the trial length: Priya recorded 3 digits per trial, which models only 3 classmates instead of 4.",
+            "why": "There are 4 classmates making choices, so each trial needs 4 digits."
+          },
+          {
+            "say": "Fix: keep the same digit key (1–3, 4–6, 7–9, skipping 0), and record 4 digits per trial.",
+            "why": "Then both the 1/3 probability and the 4-person trial size match the real situation."
+          }
+        ],
+        "answer": "Her digit key for 1/3 is valid, but she used 3 digits per trial instead of 4. She should record 4 digits per trial."
+      },
+      "try_it": [
+        {
+          "question": "A basketball player makes 70% of her free throws. To simulate 3 independent free throws, Andre puts 7 red tiles and 3 blue tiles in a bag and draws 3 tiles WITHOUT putting them back. What is wrong with Andre's simulation?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Drawing without replacement changes the probability after each shot instead of keeping it at 70% for every throw.",
+            "7 red tiles out of 10 does not equal 70%.",
+            "He should draw 7 tiles per trial instead of 3.",
+            "You cannot simulate free throws using colored tiles."
+          ],
+          "answer": "Drawing without replacement changes the probability after each shot instead of keeping it at 70% for every throw.",
+          "hints": [
+            "Ask yourself: after Andre pulls out 1 red tile and keeps it out, is the chance of red still 7/10?",
+            "Because the 3 shots are independent, each shot needs the exact same 70% chance."
+          ],
+          "solution": [
+            "At the start, 7/10 = 70%. If Andre draws a red tile and keeps it out, only 6 red out of 9 tiles remain (66.7%), changing the probability.",
+            "He should put each tile back before the next draw (with replacement), or use 3 random digits from 0–9."
+          ],
+          "wrong": [
+            {
+              "answer": "7 red tiles out of 10 does not equal 70%.",
+              "feedback": "7 out of 10 IS 70% on the first draw—the trouble starts on the second and third draws when he doesn't put tiles back."
+            },
+            {
+              "answer": "He should draw 7 tiles per trial instead of 3.",
+              "feedback": "The player takes 3 free throws, so drawing 3 tiles per trial is the right count."
+            },
+            {
+              "answer": "You cannot simulate free throws using colored tiles.",
+              "feedback": "Colored tiles work well as long as you draw WITH replacement (or use digits) so the 70% chance stays constant."
+            }
+          ]
+        },
+        {
+          "question": "A student runs 25 simulation trials to model guessing randomly on a 3-question true/false quiz and gets all 3 right in 3 out of 25 trials. Based on this simulation, out of 200 students who guess on all 3 questions, how many would you expect to get all 3 right?",
+          "kind": "numeric",
+          "answer": "24",
+          "hints": [
+            "Find the estimated probability from the simulation: 3 out of 25.",
+            "Multiply 3/25 by 200."
+          ],
+          "solution": [
+            "Estimated probability = 3/25.",
+            "Expected students = (3/25) × 200 = 3 × 8 = 24."
+          ],
+          "wrong": [
+            {
+              "answer": "3",
+              "feedback": "3 is the count out of 25 trials. Multiply 3/25 by 200 students."
+            },
+            {
+              "answer": "12",
+              "feedback": "12% is the probability (3/25 = 12/100). Apply that 12% to 200 students, not 100."
+            }
+          ]
+        }
+      ],
+      "mentor": "Two quick checks catch almost every simulation bug: does each step have the right probability, and do the trials stay independent when the real event is independent?"
+    }
+  ],
+  "mistake": {
+    "problem": "Devon wants to simulate opening 3 trading-card packs when each pack has a 25% chance of holding a foil card. He flips 1 fair coin 3 times per trial (Heads = foil card, Tails = regular card).",
+    "work": [
+      "3 packs → 3 coin flips per trial",
+      "Heads = foil card, Tails = regular card"
+    ],
+    "what_went_wrong": "Devon matched the number of packs (3 flips), yet 1 coin flip gives a 50% (1/2) chance of Heads, not a 25% (1/4) chance!",
+    "fix": "Use a tool with a 1/4 chance for each pack—such as spinning a 4-equal-section spinner 3 times (1 = foil, 2–4 = regular), or taking 3 two-digit numbers from 01–100 (01–25 = foil, 26–100 = regular)."
+  },
+  "summary": [
+    "A valid simulation matches both the probability of each step (using coins, number cubes, spinners, or random digits) and the number of steps in one trial.",
+    "To estimate a compound probability from simulation results, count how many trials meet the condition and divide by the total number of trials.",
+    "Check that independent real events stay independent in the simulation (with replacement), and use many trials for more reliable estimates and predictions."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A prize wheel has a 20% chance of landing on Gold on each spin. Which simulation accurately models 4 independent spins?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Use random digits 0–9 in groups of 4, where 0–1 = Gold and 2–9 = not Gold.",
+        "Flip a fair coin 4 times, where Heads = Gold and Tails = not Gold.",
+        "Roll a 6-sided number cube 4 times, where 1–2 = Gold and 3–6 = not Gold.",
+        "Use random digits 0–9 in groups of 2, where 0–1 = Gold and 2–9 = not Gold."
+      ],
+      "answer": "Use random digits 0–9 in groups of 4, where 0–1 = Gold and 2–9 = not Gold.",
+      "hints": [
+        "20% equals 2/10. Which tool splits into tenths?",
+        "Count how many spins make one trial: 4 spins."
+      ],
+      "solution": [
+        "Digits 0–9 have 10 equally likely outcomes, and 0–1 is 2 out of 10 = 20%.",
+        "Using groups of 4 digits models 4 independent spins."
+      ],
+      "wrong": [
+        {
+          "answer": "Flip a fair coin 4 times, where Heads = Gold and Tails = not Gold.",
+          "feedback": "A fair coin gives 50% (1/2), not 20% (1/5)."
+        },
+        {
+          "answer": "Roll a 6-sided number cube 4 times, where 1–2 = Gold and 3–6 = not Gold.",
+          "feedback": "Rolling 1–2 out of 6 gives 2/6 = 33.3%, not 20%."
+        },
+        {
+          "answer": "Use random digits 0–9 in groups of 2, where 0–1 = Gold and 2–9 = not Gold.",
+          "feedback": "The digit key is right, yet groups of 2 model only 2 spins instead of 4."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A baseball player gets a hit 30% of the time at bat. In a simulation of 2 at-bats using random digits 0–9 (0–2 = hit, 3–9 = out), here are 20 two-digit trials: 48, 17, 90, 65, 22, 39, 81, 04, 57, 73, 19, 44, 62, 88, 25, 30, 76, 11, 59, 84. Based on this simulation, what is the estimated probability of getting at least 1 hit in 2 at-bats? Write your answer as a decimal.",
+      "kind": "numeric",
+      "answer": "0.5",
+      "hints": [
+        "A trial has at least 1 hit if one or both of its digits is 0, 1, or 2.",
+        "Count the matching trials out of 20 and divide by 20."
+      ],
+      "solution": [
+        "Trials with at least one digit in 0–2: 17, 90, 22, 81, 04, 19, 62, 25, 30, 11 (10 trials).",
+        "Estimated probability = 10/20 = 0.5."
+      ],
+      "wrong": [
+        {
+          "answer": "0.1",
+          "feedback": "0.1 counts only the 2 trials with TWO hits (22 and 11). Include every trial with 1 or 2 hits."
+        },
+        {
+          "answer": "0.3",
+          "feedback": "0.3 is the probability of a hit on 1 at-bat, not the simulation estimate for at least 1 hit in 2 at-bats."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A miniature-golf hole has a 1/2 chance of a hole-in-one. Using 4 coin flips per trial (H = hole-in-one, T = miss), 25 trials gave: HTTH, TTTT, HHHH, THHT, HHTT, TTHH, HTHT, THTT, HTHH, TTTH, HHTT, THHH, TTTT, HTTH, HHTH, TTHT, TTHH, HTHH, THTT, HHHT, TTTH, HHTT, THHT, TTTT, HTHT. Based on this simulation, what is the estimated probability of getting at least 3 holes-in-one out of 4 tries? Write your answer as a decimal.",
+      "kind": "numeric",
+      "answer": "0.24",
+      "hints": [
+        "Look for trials that contain 3 or 4 H's.",
+        "Divide your count by 25 (multiply top and bottom by 4 to get hundredths)."
+      ],
+      "solution": [
+        "Trials with 3 or 4 H's: HHHH (1), HTHH (1), THHH (1), HHTH (1), HTHH (1), HHHT (1) → 6 trials.",
+        "Estimated probability = 6/25 = 24/100 = 0.24."
+      ],
+      "wrong": [
+        {
+          "answer": "0.2",
+          "feedback": "0.2 counts only the 5 trials with exactly 3 H's. 'At least 3' also includes HHHH."
+        },
+        {
+          "answer": "0.04",
+          "feedback": "0.04 counts only HHHH (1/25). Include all trials with 3 H's too."
+        },
+        {
+          "answer": "0.76",
+          "feedback": "0.76 is the probability of getting fewer than 3 holes-in-one (19/25)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A pet shelter reports that 2/3 of the dogs it receives are mixed-breed. Which tool and key accurately simulates the next 4 dogs arriving at the shelter?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Roll a 6-sided number cube 4 times per trial: 1–4 = mixed-breed, 5–6 = purebred.",
+        "Use random digits 0–9 in groups of 4: 0–5 = mixed-breed, 6–9 = purebred.",
+        "Flip a coin 4 times per trial: Heads = mixed-breed, Tails = purebred.",
+        "Roll a 6-sided number cube 3 times per trial: 1–4 = mixed-breed, 5–6 = purebred."
+      ],
+      "answer": "Roll a 6-sided number cube 4 times per trial: 1–4 = mixed-breed, 5–6 = purebred.",
+      "hints": [
+        "Which tool has outcomes that split cleanly into 2/3 and 1/3?",
+        "4 out of 6 equals 2/3, and 4 dogs arriving means 4 rolls per trial."
+      ],
+      "solution": [
+        "On a 6-sided cube, 1–4 is 4/6 = 2/3 (mixed-breed) and 5–6 is 2/6 = 1/3 (purebred).",
+        "Rolling 4 times per trial models the next 4 dogs."
+      ],
+      "wrong": [
+        {
+          "answer": "Use random digits 0–9 in groups of 4: 0–5 = mixed-breed, 6–9 = purebred.",
+          "feedback": "0–5 out of 10 digits is 6/10 = 3/5 (60%), which does not equal 2/3."
+        },
+        {
+          "answer": "Flip a coin 4 times per trial: Heads = mixed-breed, Tails = purebred.",
+          "feedback": "A coin gives 1/2, not 2/3."
+        },
+        {
+          "answer": "Roll a 6-sided number cube 3 times per trial: 1–4 = mixed-breed, 5–6 = purebred.",
+          "feedback": "3 rolls model only 3 dogs instead of 4."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A juice company prints 1 of 4 collectible codes (1, 2, 3, 4) under every bottle cap, each equally likely. A student simulates buying 5 bottles using 5-digit trials with digits 1–4: 14231, 22414, 11224, 34143, 43311, 21443, 13112, 32244, 41234, 12132, 24324, 33121, 14423, 21312, 42243, 31321, 12341, 23324, 41122, 34423. Based on this simulation, out of 400 customers who each buy 5 bottles, how many would you expect to collect all 4 different codes?",
+      "kind": "numeric",
+      "answer": "100",
+      "hints": [
+        "Count how many of the 20 trials contain ALL FOUR digits (1, 2, 3, and 4).",
+        "Divide that count by 20 to get the estimated probability, then multiply by 400."
+      ],
+      "solution": [
+        "Trials containing 1, 2, 3, and 4: 14231, 21443, 41234, 14423, 12341 (5 out of 20 trials).",
+        "Estimated probability = 5/20 = 1/4 = 0.25.",
+        "Expected customers = 0.25 × 400 = 100."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "5 is the number of matching trials in the 20-trial simulation. Scale that fraction up to 400 customers."
+        },
+        {
+          "answer": "25",
+          "feedback": "25% is the probability as a percent, not the expected number of customers out of 400."
+        },
+        {
+          "answer": "300",
+          "feedback": "300 is the expected number who do NOT collect all 4 codes (15/20 × 400)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A carnival ring-toss game has a 20% chance of winning on any toss. A player has 3 rings. Using digits 0–9 (0–1 = win, 2–9 = miss), 25 three-digit trials were recorded: 582, 094, 371, 665, 240, 883, 159, 447, 728, 306, 915, 632, 048, 551, 793, 214, 860, 492, 117, 684, 359, 772, 025, 946, 538. Based on this simulation, what is the estimated probability of winning at least once in 3 tosses? Write your answer as a decimal.",
+      "kind": "numeric",
+      "answer": "0.48",
+      "hints": [
+        "A trial wins at least once if it contains one or more 0s or 1s.",
+        "Count the matching trials out of 25 and convert the fraction to a decimal."
+      ],
+      "solution": [
+        "Trials containing at least one 0 or 1: 094, 371, 240, 159, 306, 915, 048, 551, 214, 860, 117, 025 (12 trials).",
+        "Estimated probability = 12/25 = 48/100 = 0.48."
+      ],
+      "wrong": [
+        {
+          "answer": "0.52",
+          "feedback": "0.52 is the probability of winning ZERO times (13/25). Subtract from 1 or count the trials with 0 or 1."
+        },
+        {
+          "answer": "0.04",
+          "feedback": "0.04 counts only 117 (two wins). Any trial with at least one 0 or 1 counts as winning at least once."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "In a town, 40% of households own a pet. A student simulates surveying 3 random households per trial using digits 0–9 (0–3 = pet, 4–9 = no pet). Out of 50 trials, 18 trials had at least 2 pet-owning households. Based on this simulation, out of 300 groups of 3 households, how many groups would you expect to have at least 2 pet-owning households?",
+      "kind": "numeric",
+      "answer": "108",
+      "hints": [
+        "Find the simulation's estimated probability: 18 out of 50.",
+        "Multiply 18/50 by 300."
+      ],
+      "solution": [
+        "Estimated probability = 18/50 = 0.36.",
+        "Expected groups = (18/50) × 300 = 18 × 6 = 108."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "18 is the count out of 50 trials. Scale up to 300 groups."
+        },
+        {
+          "answer": "36",
+          "feedback": "36% is the probability as a percent. Multiply 0.36 by 300."
+        },
+        {
+          "answer": "192",
+          "feedback": "192 is the expected count for fewer than 2 pet-owning households (32/50 × 300)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A traffic light is green 50% of the time, yellow 10% of the time, and red 40% of the time. Mia wants to simulate passing through 3 independent lights on her bike ride. Which setup works best?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Use 3 digits from 0–9 per trial: 0–4 = green, 5 = yellow, 6–9 = red.",
+        "Roll a 6-sided number cube 3 times per trial: 1–3 = green, 4 = yellow, 5–6 = red.",
+        "Use 1 digit from 0–9 per trial: 0–4 = green, 5 = yellow, 6–9 = red.",
+        "Use 3 digits from 1–9 per trial: 1–5 = green, 6 = yellow, 7–9 = red."
+      ],
+      "answer": "Use 3 digits from 0–9 per trial: 0–4 = green, 5 = yellow, 6–9 = red.",
+      "hints": [
+        "Check all three percents (50%, 10%, 40%) AND the number of traffic lights (3).",
+        "Digits 0–9 give 10 outcomes, where 5 digits = 50%, 1 digit = 10%, and 4 digits = 40%."
+      ],
+      "solution": [
+        "With digits 0–9, 0–4 gives 5/10 = 50% (green), 5 gives 1/10 = 10% (yellow), and 6–9 gives 4/10 = 40% (red).",
+        "Using 3 digits per trial models passing through 3 lights."
+      ],
+      "wrong": [
+        {
+          "answer": "Roll a 6-sided number cube 3 times per trial: 1–3 = green, 4 = yellow, 5–6 = red.",
+          "feedback": "On a 6-sided cube, 1 face is 1/6 (about 16.7%), not 10%, and 2 faces is 1/3 (about 33.3%), not 40%."
+        },
+        {
+          "answer": "Use 1 digit from 0–9 per trial: 0–4 = green, 5 = yellow, 6–9 = red.",
+          "feedback": "Using 1 digit models only 1 traffic light, not 3."
+        },
+        {
+          "answer": "Use 3 digits from 1–9 per trial: 1–5 = green, 6 = yellow, 7–9 = red.",
+          "feedback": "Digits 1–9 have only 9 outcomes, not 10—so 1/9 isn't 10% and 3/9 isn't 40%."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Two students run valid simulations of the same 3-coin-toss event. Jay runs 15 trials and gets an estimate of 0.40. Kim runs 500 trials and gets an estimate of 0.49. Which statement is true?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Kim's estimate is more reliable because running 500 trials reduces random variation compared with 15 trials.",
+        "Jay's estimate is better because 15 trials avoid rounding issues.",
+        "Jay must have made a math mistake because any valid simulation must get 0.50.",
+        "Simulations cannot give different estimates if they use the same coin."
+      ],
+      "answer": "Kim's estimate is more reliable because running 500 trials reduces random variation compared with 15 trials.",
+      "hints": [
+        "Compare the number of trials: 15 vs. 500.",
+        "What happens to an experimental estimate as the number of trials grows larger?"
+      ],
+      "solution": [
+        "Small simulations (15 trials) swing more from random chance.",
+        "Running 500 trials gives a much steadier estimate closer to the true probability."
+      ],
+      "wrong": [
+        {
+          "answer": "Jay's estimate is better because 15 trials avoid rounding issues.",
+          "feedback": "More trials always improve reliability; 15 trials is very small."
+        },
+        {
+          "answer": "Jay must have made a math mistake because any valid simulation must get 0.50.",
+          "feedback": "6 out of 15 equals 0.40, which happens often by chance in only 15 trials."
+        },
+        {
+          "answer": "Simulations cannot give different estimates if they use the same coin.",
+          "feedback": "Because simulations rely on random trials, different runs naturally give slightly different estimates."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A lunch menu offers 3 sandwiches (turkey, veggie, ham), 2 sides (apple, carrots), and 2 drinks (water, milk). How many different 3-item meals are in the sample space?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "Count the number of choices at each step: 3, 2, and 2.",
+        "Use the Fundamental Counting Principle by multiplying all three counts."
+      ],
+      "solution": [
+        "3 sandwiches × 2 sides × 2 drinks = 12 different meals."
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "Multiply 3 × 2 × 2 rather than adding 3 + 2 + 2."
+        },
+        {
+          "answer": "6",
+          "feedback": "6 counts only sandwiches and sides (3 × 2). Remember to multiply by the 2 drink choices."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A quality inspector checks 80 bike helmets and finds 6 with scratched paint. Based on this data, how many scratched helmets would you expect in a shipment of 1,200 helmets?",
+      "kind": "numeric",
+      "answer": "90",
+      "hints": [
+        "Find the experimental probability of a scratched helmet: 6/80.",
+        "Multiply 6/80 by 1,200."
+      ],
+      "solution": [
+        "Experimental P(scratched) = 6/80 = 3/40.",
+        "Expected scratched helmets = (3/40) × 1,200 = 3 × 30 = 90."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "6 is the count out of 80 helmets. Scale up to 1,200 helmets."
+        },
+        {
+          "answer": "72",
+          "feedback": "6 is out of 80, not out of 100—divide 1,200 by 80 (which is 15), then multiply by 6."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A video game character opens 3 mystery chests in a row. Each chest has a 1/4 chance of holding a Rare Gem. A player simulates this using two-digit numbers from 01 to 100 (01–25 = Rare Gem, 26–100 = no gem), taking 3 two-digit numbers per trial: 18-64-92, 45-71-09, 88-33-52, 04-21-77, 63-99-15, 25-80-41, 31-55-68, 12-07-23, 91-44-36, 02-73-85, 50-61-19, 27-82-49, 14-38-05, 76-95-29, 22-11-60, 84-39-70, 08-53-97, 66-28-43, 17-89-30, 42-67-58. Based on this simulation, what is the estimated probability of getting AT LEAST 2 Rare Gems in 3 chests? Write your answer as a decimal.",
+      "kind": "numeric",
+      "answer": "0.2",
+      "hints": [
+        "Check each group of 3 numbers and count how many of its numbers are from 01 through 25 (including 25 itself!).",
+        "Count the trials with 2 OR 3 Rare Gems, then divide by 20."
+      ],
+      "solution": [
+        "Numbers from 01 to 25 count as a Rare Gem (note 25 counts, while 27, 28, 29, 30 do not).",
+        "Trials with 2 or 3 numbers in 01–25: 04-21-77 (2), 12-07-23 (3), 14-38-05 (2), and 22-11-60 (2) → 4 trials.",
+        "Estimated probability = 4/20 = 1/5 = 0.2."
+      ],
+      "wrong": [
+        {
+          "answer": "0.15",
+          "feedback": "0.15 counts only the 3 trials with exactly 2 Rare Gems. 'At least 2' also includes 12-07-23, which has 3 Rare Gems."
+        },
+        {
+          "answer": "0.05",
+          "feedback": "0.05 counts only the 1 trial with 3 Rare Gems. Include trials with 2 Rare Gems too."
+        },
+        {
+          "answer": "0.55",
+          "feedback": "0.55 is the estimated probability of getting at least 1 Rare Gem (11/20), not at least 2."
+        }
+      ]
+    }
+  ]
+}

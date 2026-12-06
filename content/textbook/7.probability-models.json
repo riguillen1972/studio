@@ -1,0 +1,715 @@
+{
+  "version": 2,
+  "skill_id": "7.probability-models",
+  "title": "Probability Models",
+  "hook": "A neighborhood pizzeria has a 'Spin for a Side' wheel for customers: one large slice says Free Drink, two medium slices say Garlic Knots and Salad, and one small slice says Dessert. Not every slice is the same size—and after 80 spins, Dessert landed only 8 times! How do you build a probability model when outcomes are not equally likely, and how can you tell when real results differ by chance versus a flawed model?",
+  "goal": "I can build uniform and non-uniform probability models from outcomes or observed frequencies, decide whether outcomes are equally likely, and explain differences between a model and actual results.",
+  "vocabulary": [
+    {
+      "term": "probability model",
+      "meaning": "a list of every possible outcome of a chance event paired with its probability, where each probability is from 0 to 1 and all probabilities add up to 1",
+      "example": "For a fair coin toss: P(Heads) = 1/2 and P(Tails) = 1/2; 1/2 + 1/2 = 1."
+    },
+    {
+      "term": "uniform probability model",
+      "meaning": "a probability model in which every outcome in the sample space has the exact same probability",
+      "example": "Rolling a fair 6-sided number cube gives each number 1 through 6 a probability of 1/6."
+    },
+    {
+      "term": "non-uniform probability model",
+      "meaning": "a probability model in which outcomes have different probabilities because they are not equally likely",
+      "example": "A bag with 5 blue, 3 green, and 2 yellow beads has P(blue) = 1/2, P(green) = 3/10, and P(yellow) = 1/5."
+    },
+    {
+      "term": "observed frequency",
+      "meaning": "the number of times an outcome actually occurred during an experiment or survey",
+      "example": "If a school bus arrived early 12 times in 40 days, the observed frequency for early is 12."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "In 40 practice serves, Jordan lands 28 serves in bounds. What is Jordan's experimental probability of landing a serve in bounds? Write your answer as a decimal.",
+      "kind": "numeric",
+      "answer": "0.7",
+      "hints": [
+        "Write the ratio of successful serves to total serves: 28/40.",
+        "Simplify 28/40 by dividing top and bottom by 4, then convert to a decimal."
+      ],
+      "solution": [
+        "Experimental P(in bounds) = 28/40.",
+        "Divide numerator and denominator by 4: 28/40 = 7/10 = 0.7."
+      ],
+      "wrong": [
+        {
+          "answer": "0.28",
+          "feedback": "28 is out of 40 serves, not out of 100. Divide 28 by 40."
+        },
+        {
+          "answer": "0.3",
+          "feedback": "0.3 is 12/40, the probability of missing. The question asks for serves that landed in bounds."
+        }
+      ]
+    },
+    {
+      "question": "A fair 8-section game wheel has 3 sections marked Bonus. Based on theoretical probability, how many times would you expect Bonus to land in 200 spins?",
+      "kind": "numeric",
+      "answer": "75",
+      "hints": [
+        "Find the theoretical probability of landing on Bonus: 3 out of 8.",
+        "Multiply 3/8 by 200."
+      ],
+      "solution": [
+        "Theoretical P(Bonus) = 3/8.",
+        "Expected Bonus spins = (3/8) × 200 = 3 × 25 = 75."
+      ],
+      "wrong": [
+        {
+          "answer": "25",
+          "feedback": "25 is 1/8 of 200. Since 3 sections say Bonus, multiply by 3."
+        },
+        {
+          "answer": "125",
+          "feedback": "125 is the expected count for the 5 non-Bonus sections (5/8 of 200), not the 3 Bonus sections."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Uniform and non-uniform probability models",
+      "read": [
+        "A **probability model** shows two things together: every possible outcome in the sample space, and the probability of each one. Two rules always hold: every probability is between **0 and 1**, and **all probabilities in the model add up to 1**.",
+        "When every outcome has the exact same chance—like rolling a fair 6-sided number cube (`1/6` each) or spinning a wheel cut into 4 equal slices (`1/4` each)—you have a **uniform probability model**.",
+        "When outcomes do NOT have the same chance—like a spinner with unequal slices or a jar with different counts of each color—you have a **non-uniform probability model**. Because all probabilities must add up to `1`, if one outcome's probability is missing, subtract the known probabilities from `1`."
+      ],
+      "model": {
+        "caption": "Comparing a uniform model and a non-uniform model",
+        "rows": [
+          ["Model type", "Situation", "Outcomes and probabilities", "Sum check"],
+          ["Uniform", "4 equal wheel slices", "Red 1/4, Blue 1/4, Green 1/4, Gold 1/4", "1/4 + 1/4 + 1/4 + 1/4 = 1"],
+          ["Non-uniform", "10 beads: 5 blue, 3 green, 2 yellow", "Blue 0.5, Green 0.3, Yellow 0.2", "0.5 + 0.3 + 0.2 = 1"]
+        ]
+      },
+      "example": {
+        "problem": "A raffle drum holds 60 tickets: 15 Gold, 25 Silver, and 20 Bronze. Build the probability model for drawing one ticket, decide whether the model is uniform, and check the sum.",
+        "steps": [
+          {
+            "say": "Divide each ticket count by the total (60): P(Gold) = 15/60 = 1/4, P(Silver) = 25/60 = 5/12, P(Bronze) = 20/60 = 1/3.",
+            "why": "Each ticket is equally likely to be drawn, so each prize color's chance equals its share of the 60 tickets."
+          },
+          {
+            "say": "Compare the three probabilities: 1/4, 5/12, and 1/3 are not equal.",
+            "why": "Because the outcomes have different probabilities, this is a non-uniform probability model."
+          },
+          {
+            "say": "Add all probabilities to verify: 15/60 + 25/60 + 20/60 = 60/60 = 1.",
+            "why": "Every valid probability model must cover all outcomes and sum to 1."
+          }
+        ],
+        "answer": "Non-uniform model: P(Gold) = 1/4, P(Silver) = 5/12, P(Bronze) = 1/3 (sum = 1)."
+      },
+      "try_it": [
+        {
+          "question": "A probability model for choosing a smoothie flavor has three outcomes: Berry with probability 0.45, Mango with probability 0.35, and Banana. What is the probability of Banana? Write your answer as a decimal.",
+          "kind": "numeric",
+          "answer": "0.2",
+          "hints": [
+            "All three probabilities in a valid model must add up to 1.",
+            "Add 0.45 + 0.35 first, then subtract that sum from 1."
+          ],
+          "solution": [
+            "Berry + Mango = 0.45 + 0.35 = 0.80.",
+            "P(Banana) = 1 − 0.80 = 0.20 = 0.2."
+          ],
+          "wrong": [
+            {
+              "answer": "0.8",
+              "feedback": "0.8 is the sum of Berry and Mango together. Subtract 0.8 from 1 to find what is left for Banana."
+            },
+            {
+              "answer": "0.1",
+              "feedback": "Recheck 0.45 + 0.35: it equals 0.80, not 0.90."
+            }
+          ]
+        },
+        {
+          "question": "A spinner has 4 sections: Red covers 1/2 of the circle, Blue covers 1/4 of the circle, Green covers 1/8 of the circle, and Yellow covers the rest. Which statement is true about the probability model for spinning this wheel?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Yellow has probability 1/8, and the model is non-uniform.",
+            "Yellow has probability 1/8, and the model is uniform.",
+            "Yellow has probability 1/4, and the model is non-uniform.",
+            "Yellow has probability 3/8, and the model is uniform."
+          ],
+          "answer": "Yellow has probability 1/8, and the model is non-uniform.",
+          "hints": [
+            "Convert 1/2 and 1/4 to eighths so you can add Red, Blue, and Green.",
+            "Subtract their sum from 1 (8/8), and check whether all four sections have equal probabilities."
+          ],
+          "solution": [
+            "Red + Blue + Green = 4/8 + 2/8 + 1/8 = 7/8.",
+            "P(Yellow) = 1 − 7/8 = 1/8.",
+            "Because the probabilities (1/2, 1/4, 1/8, 1/8) are not all equal, the model is non-uniform."
+          ],
+          "wrong": [
+            {
+              "answer": "Yellow has probability 1/8, and the model is uniform.",
+              "feedback": "You found Yellow correctly, but a uniform model requires ALL outcomes to have the exact same probability."
+            },
+            {
+              "answer": "Yellow has probability 1/4, and the model is non-uniform.",
+              "feedback": "Add 1/2 + 1/4 + 1/8 carefully using a common denominator of 8: 4/8 + 2/8 + 1/8 = 7/8."
+            },
+            {
+              "answer": "Yellow has probability 3/8, and the model is uniform.",
+              "feedback": "Subtract all three known sections (4/8 + 2/8 + 1/8 = 7/8) from 8/8, and notice the sections have unequal sizes."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you check a probability model, look for two things right away: are all the pieces between 0 and 1, and do they add up to 1?"
+    },
+    {
+      "heading": "Building a model from observed frequencies",
+      "read": [
+        "Sometimes you cannot tell the probabilities ahead of time by counting equal pieces—maybe you are tossing a plastic cup, checking how often a bus is on time, or tracking what snacks students buy.",
+        "In those cases, we run trials or gather data and build a probability model from **observed frequencies**. First **add all the frequencies** to find the total number of trials, then divide each outcome's frequency by that total.",
+        "Once you have the model, you can combine non-overlapping outcomes by adding their probabilities, or multiply a probability by a future count to make predictions."
+      ],
+      "model": {
+        "caption": "Probability model from 50 tosses of a plastic cup",
+        "rows": [
+          ["Landing position", "Observed frequency", "Model probability"],
+          ["On its side", "34", "34/50 = 0.68"],
+          ["Right-side up", "6", "6/50 = 0.12"],
+          ["Upside down", "10", "10/50 = 0.20"],
+          ["Total", "50", "0.68 + 0.12 + 0.20 = 1.00"]
+        ]
+      },
+      "example": {
+        "problem": "At a school book fair, 120 students buy one book: 48 choose mystery, 36 choose graphic novels, 24 choose science, and 12 choose puzzle books. Build the probability model and find the probability that the next student buys either a mystery book or a graphic novel.",
+        "steps": [
+          {
+            "say": "Check the total trials: 48 + 36 + 24 + 12 = 120 students.",
+            "why": "Every outcome's frequency will be divided by 120."
+          },
+          {
+            "say": "Divide each frequency by 120: P(mystery) = 48/120 = 0.4, P(graphic) = 36/120 = 0.3, P(science) = 24/120 = 0.2, P(puzzle) = 12/120 = 0.1.",
+            "why": "Check the sum: 0.4 + 0.3 + 0.2 + 0.1 = 1.0."
+          },
+          {
+            "say": "Add the probabilities for mystery and graphic novel: 0.4 + 0.3 = 0.7 (or 7/10).",
+            "why": "A student buys one book, so those two outcomes do not overlap."
+          }
+        ],
+        "answer": "P(mystery or graphic novel) = 0.7 (or 7/10)."
+      },
+      "try_it": [
+        {
+          "question": "A bent coin is flipped 80 times. It lands on Heads 52 times and Tails 28 times. Using a probability model built from these observed frequencies, what is the probability of Heads? Write your answer as a decimal.",
+          "kind": "numeric",
+          "answer": "0.65",
+          "hints": [
+            "Because the coin is bent, use the observed frequencies instead of assuming 0.5.",
+            "Divide 52 by 80."
+          ],
+          "solution": [
+            "Total flips = 52 + 28 = 80.",
+            "P(Heads) = 52/80 = 13/20 = 0.65."
+          ],
+          "wrong": [
+            {
+              "answer": "0.5",
+              "feedback": "This coin is bent, so Heads and Tails are not equally likely. Use the observed frequency 52 out of 80."
+            },
+            {
+              "answer": "0.35",
+              "feedback": "0.35 is 28/80, the probability of Tails. The question asks for Heads."
+            },
+            {
+              "answer": "0.52",
+              "feedback": "The coin was flipped 80 times, not 100 times. Divide 52 by 80."
+            }
+          ]
+        },
+        {
+          "question": "During 150 morning deliveries, a bakery's van arrived early 24 times, on time 105 times, and late 21 times. Based on this probability model, what is the probability that tomorrow's delivery is NOT late? Write your answer as a decimal.",
+          "kind": "numeric",
+          "answer": "0.86",
+          "hints": [
+            "'Not late' includes both early and on-time deliveries (or subtract P(late) from 1).",
+            "Add 24 + 105 = 129, then divide 129 by 150."
+          ],
+          "solution": [
+            "Not late = 24 + 105 = 129 out of 150 deliveries.",
+            "P(not late) = 129/150 = 43/50 = 0.86.",
+            "(Check: 1 − 21/150 = 1 − 0.14 = 0.86.)"
+          ],
+          "wrong": [
+            {
+              "answer": "0.14",
+              "feedback": "0.14 is the probability of being late (21/150). Subtract that from 1 for NOT late."
+            },
+            {
+              "answer": "0.7",
+              "feedback": "0.7 counts only on-time deliveries (105/150). Early deliveries are also not late!"
+            }
+          ]
+        }
+      ],
+      "mentor": "Real data rarely splits into neat equal shares—dividing each observed frequency by the total gives you a model rooted in what actually happened."
+    },
+    {
+      "heading": "Explaining differences between a model and results",
+      "read": [
+        "Suppose you start with a **uniform model**—say, `0.25` for each of 4 sections on a spinner—and then test it. Almost never will your observed frequencies match the model down to the exact count! Why?",
+        "There are two main reasons a model and actual results differ. First, in a **small number of trials** (like 12 or 20 spins), **random variation** naturally swings results up or down, even when the spinner is completely fair.",
+        "Second, if you run **hundreds of trials** and one outcome stays far above or below the model's prediction, random chance is no longer a good explanation. That tells you the outcomes are **not equally likely** (maybe a spinner slice is wider or a cube is weighted), so a **non-uniform model** is needed."
+      ],
+      "model": {
+        "caption": "Testing a 4-letter spinner against a uniform model (0.25 each)",
+        "rows": [
+          ["Number of trials", "Observed counts (A, B, C, D)", "Observed probabilities", "What it suggests"],
+          ["20 spins (small)", "7, 5, 4, 4", "0.35, 0.25, 0.20, 0.20", "Close enough for 20 spins—could be random variation on a fair spinner"],
+          ["400 spins (large)", "180, 95, 65, 60", "0.45, 0.24, 0.16, 0.15", "Too far from 0.25 after 400 spins—outcomes are not equally likely"]
+        ]
+      },
+      "example": {
+        "problem": "Elena suspects a 4-sided pyramid die (labeled 1, 2, 3, 4) is weighted toward 4. Under a uniform model, each number should have probability 0.25. She rolls it 200 times and gets 1: 32 times, 2: 34 times, 3: 34 times, and 4: 100 times. Compare the results to the uniform model and explain the difference.",
+        "steps": [
+          {
+            "say": "Find the experimental probabilities: P(1) = 32/200 = 0.16, P(2) = 34/200 = 0.17, P(3) = 34/200 = 0.17, P(4) = 100/200 = 0.50.",
+            "why": "Converting frequencies to decimals lets us compare directly with 0.25."
+          },
+          {
+            "say": "Compare with the uniform model: 4 came up 0.50 of the time (100 times instead of 50), while 1, 2, and 3 came up around 0.16 to 0.17 each.",
+            "why": "200 trials is large enough that a fair die should sit much closer to 0.25 per face."
+          },
+          {
+            "say": "Conclude: the outcomes are not equally likely, so a non-uniform model fits this die better.",
+            "why": "A huge gap in a large sample points to a physical bias rather than small-sample luck."
+          }
+        ],
+        "answer": "In 200 rolls, 4 appeared half the time (0.50 vs. 0.25), so the die does not have equally likely outcomes and needs a non-uniform model."
+      },
+      "try_it": [
+        {
+          "question": "A student tests a 6-sided number cube by rolling it 12 times and gets the number 5 four times (experimental probability 4/12 instead of 1/6). Which is the best explanation for this difference?",
+          "kind": "multiple_choice",
+          "choices": [
+            "With only 12 rolls, natural random variation can cause results to differ from 1/6 even if the cube is fair.",
+            "Rolling four 5s in 12 trials proves the cube is weighted to land on 5.",
+            "The theoretical probability of rolling a 5 on a fair cube is actually 4/12.",
+            "Each number on a fair cube must land at least twice before 12 rolls are finished."
+          ],
+          "answer": "With only 12 rolls, natural random variation can cause results to differ from 1/6 even if the cube is fair.",
+          "hints": [
+            "Think about how small 12 rolls is—expected count for 5 is 2, and getting 4 instead of 2 is a difference of only 2 rolls.",
+            "Can a small test prove a cube is unfair?"
+          ],
+          "solution": [
+            "In 12 rolls, a fair cube expects 2 fives, and getting 4 fives is a normal swing from random variation.",
+            "You would need many more trials (like 120 or 300) before concluding the cube is unfair."
+          ],
+          "wrong": [
+            {
+              "answer": "Rolling four 5s in 12 trials proves the cube is weighted to land on 5.",
+              "feedback": "Twelve rolls is far too small a sample to prove bias—getting two extra 5s happens often by chance."
+            },
+            {
+              "answer": "The theoretical probability of rolling a 5 on a fair cube is actually 4/12.",
+              "feedback": "Theoretical probability for a fair 6-sided cube is always 1/6, regardless of 12 test rolls."
+            },
+            {
+              "answer": "Each number on a fair cube must land at least twice before 12 rolls are finished.",
+              "feedback": "Random trials have no memory and do not force every face to appear equally in 12 rolls."
+            }
+          ]
+        },
+        {
+          "question": "A game spinner has 4 sections labeled A, B, C, and D. A player spins it 500 times and gets A: 245 times, B: 85 times, C: 88 times, and D: 82 times. What does this suggest about a uniform probability model (0.25 for each letter)?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Over 500 trials, A came up nearly half the time instead of 0.25, so the outcomes are probably not equally likely and a non-uniform model fits better.",
+            "The uniform model is fine because A, B, C, and D all appeared at least 80 times.",
+            "The results prove that B, C, and D actually have theoretical probability 0.25 each.",
+            "More trials are needed because 500 spins is too small to notice any pattern."
+          ],
+          "answer": "Over 500 trials, A came up nearly half the time instead of 0.25, so the outcomes are probably not equally likely and a non-uniform model fits better.",
+          "hints": [
+            "Convert 245/500 to a decimal and compare it with 0.25.",
+            "In 500 trials, a uniform spinner should give around 125 of each letter."
+          ],
+          "solution": [
+            "Observed P(A) = 245/500 = 0.49, while B, C, and D are around 0.16 to 0.18 each.",
+            "Over 500 spins, 245 vs. the expected 125 is far too large to blame on random variation, showing the outcomes are not equally likely."
+          ],
+          "wrong": [
+            {
+              "answer": "The uniform model is fine because A, B, C, and D all appeared at least 80 times.",
+              "feedback": "Under a uniform model, each letter should appear around 125 times out of 500—getting 245 for A is nearly double that."
+            },
+            {
+              "answer": "The results prove that B, C, and D actually have theoretical probability 0.25 each.",
+              "feedback": "85/500 = 0.17, not 0.25, and the probabilities in a model must sum to 1."
+            },
+            {
+              "answer": "More trials are needed because 500 spins is too small to notice any pattern.",
+              "feedback": "500 spins is a large sample! A gap from 125 to 245 in 500 spins is a very clear signal."
+            }
+          ]
+        }
+      ],
+      "mentor": "Before claiming a game piece is unfair, always ask how many trials were run: 12 trials can bounce around by luck, while 500 trials tell a much clearer story."
+    }
+  ],
+  "mistake": {
+    "problem": "Leo wrote a probability model for a 3-color spinner: P(Red) = 1/2, P(Blue) = 1/3, and P(Green) = 1/4.",
+    "work": [
+      "Red = 1/2",
+      "Blue = 1/3",
+      "Green = 1/4"
+    ],
+    "what_went_wrong": "Leo did not check whether his probabilities add up to 1. Using a common denominator of 12: 6/12 + 4/12 + 3/12 = 13/12, which is greater than 1! A probability model cannot have a total different from 1.",
+    "fix": "Find the third probability by subtracting the first two from 1. If P(Red) = 1/2 and P(Blue) = 1/3, then P(Green) = 1 − (1/2 + 1/3) = 1 − 5/6 = 1/6."
+  },
+  "summary": [
+    "A probability model pairs every possible outcome with a probability from 0 to 1, and all probabilities in the model must add up to 1.",
+    "Use a uniform model when outcomes are equally likely, and a non-uniform model (from unequal counts/sizes or observed frequencies divided by total trials) when they are not.",
+    "Small gaps between a model and results in a few trials happen from random variation, while large gaps over hundreds of trials show the outcomes are not equally likely."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A probability model has four outcomes: North (0.22), East (0.31), South (0.19), and West. What is the probability of West? Write your answer as a decimal.",
+      "kind": "numeric",
+      "answer": "0.28",
+      "hints": [
+        "All four probabilities in the model must sum to 1.",
+        "Add 0.22 + 0.31 + 0.19, then subtract from 1."
+      ],
+      "solution": [
+        "North + East + South = 0.22 + 0.31 + 0.19 = 0.72.",
+        "P(West) = 1 − 0.72 = 0.28."
+      ],
+      "wrong": [
+        {
+          "answer": "0.72",
+          "feedback": "0.72 is the sum of North, East, and South. Subtract 0.72 from 1 to get West."
+        },
+        {
+          "answer": "0.25",
+          "feedback": "This model is not uniform, so West does not have to be 0.25. Subtract the known sum from 1."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A prize box holds 12 stickers, 18 pencils, and 10 erasers. You pick one item without looking. What is the probability of picking a pencil? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "9/20",
+      "hints": [
+        "Add all the items in the box to find the total number of outcomes.",
+        "Put 18 over the total and simplify."
+      ],
+      "solution": [
+        "Total items = 12 + 18 + 10 = 40.",
+        "P(pencil) = 18/40 = 9/20."
+      ],
+      "wrong": [
+        {
+          "answer": "1/3",
+          "feedback": "The three prize types do not have equal counts, so the model is non-uniform—not 1/3 each."
+        },
+        {
+          "answer": "9/11",
+          "feedback": "Put 18 pencils over all 40 items in the box, not over the 22 non-pencil items."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "In a survey of 250 eighth graders' favorite lunch, 95 chose tacos, 80 chose pizza, 45 chose pasta, and 30 chose salad. Using a probability model built from these observed frequencies, what is the probability a randomly chosen student chose pizza or salad? Write your answer as a decimal.",
+      "kind": "numeric",
+      "answer": "0.44",
+      "hints": [
+        "Add the observed frequencies for pizza and salad.",
+        "Divide that sum by 250."
+      ],
+      "solution": [
+        "Pizza or salad = 80 + 30 = 110 students.",
+        "P(pizza or salad) = 110/250 = 44/100 = 0.44."
+      ],
+      "wrong": [
+        {
+          "answer": "0.32",
+          "feedback": "0.32 is only pizza (80/250). Remember to include the 30 students who chose salad."
+        },
+        {
+          "answer": "0.56",
+          "feedback": "0.56 is tacos or pasta (140/250). The question asks for pizza or salad."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which table describes a valid probability model?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Red: 0.35, Blue: 0.25, Green: 0.40",
+        "Red: 0.40, Blue: 0.35, Green: 0.35",
+        "Red: 0.50, Blue: 0.30, Green: 0.15",
+        "Red: 0.60, Blue: 0.50, Green: -0.10"
+      ],
+      "answer": "Red: 0.35, Blue: 0.25, Green: 0.40",
+      "hints": [
+        "Check two rules: every probability must be between 0 and 1, and all probabilities must add up to 1.",
+        "Add the three numbers in each choice and watch out for negative numbers."
+      ],
+      "solution": [
+        "0.35 + 0.25 + 0.40 = 1.00, and all values are between 0 and 1.",
+        "The other choices sum to 1.10, sum to 0.95, or include a negative probability (-0.10)."
+      ],
+      "wrong": [
+        {
+          "answer": "Red: 0.40, Blue: 0.35, Green: 0.35",
+          "feedback": "Add them up: 0.40 + 0.35 + 0.35 = 1.10, which is more than 1."
+        },
+        {
+          "answer": "Red: 0.50, Blue: 0.30, Green: 0.15",
+          "feedback": "Add them up: 0.50 + 0.30 + 0.15 = 0.95, which falls short of 1."
+        },
+        {
+          "answer": "Red: 0.60, Blue: 0.50, Green: -0.10",
+          "feedback": "Even though they add to 1, a probability can never be negative."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A board game spinner has 5 sections: 1, 2, 3, 4, and 5. In the model for the spinner, P(1) = 0.15, P(2) = 0.25, P(3) = 0.20, and sections 4 and 5 are equal in size. Based on this model, how many times would you expect the spinner to land on section 4 in 300 spins?",
+      "kind": "numeric",
+      "answer": "60",
+      "hints": [
+        "First find the remaining probability for sections 4 and 5 combined: 1 − (0.15 + 0.25 + 0.20).",
+        "Split that remaining probability equally between 4 and 5, then multiply by 300."
+      ],
+      "solution": [
+        "P(1, 2, or 3) = 0.15 + 0.25 + 0.20 = 0.60.",
+        "P(4 or 5) = 1 − 0.60 = 0.40. Since 4 and 5 are equal, P(4) = 0.40 ÷ 2 = 0.20.",
+        "Expected count in 300 spins = 0.20 × 300 = 60."
+      ],
+      "wrong": [
+        {
+          "answer": "120",
+          "feedback": "0.40 is shared by BOTH sections 4 and 5. Divide 0.40 by 2 before multiplying by 300."
+        },
+        {
+          "answer": "75",
+          "feedback": "75 uses 0.25 instead of finding P(4) from the model."
+        },
+        {
+          "answer": "20",
+          "feedback": "20% is the probability as a percent, not the expected count out of 300 spins."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A weather station's model for April mornings gives Sunny = 9/20, Cloudy = 3/10, Rainy = 1/5, and Foggy = the rest. Out of 160 April mornings, how many mornings are expected to be Foggy?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "Rewrite 3/10 and 1/5 with a denominator of 20 so you can add them to 9/20.",
+        "Subtract the sum from 1 to find P(Foggy), then multiply by 160."
+      ],
+      "solution": [
+        "Sunny + Cloudy + Rainy = 9/20 + 6/20 + 4/20 = 19/20.",
+        "P(Foggy) = 1 − 19/20 = 1/20.",
+        "Expected Foggy mornings = (1/20) × 160 = 8."
+      ],
+      "wrong": [
+        {
+          "answer": "40",
+          "feedback": "The four weather types do not have equal probabilities (not 1/4 each). Find P(Foggy) by subtracting from 1."
+        },
+        {
+          "answer": "16",
+          "feedback": "Check your addition in twentieths: 9/20 + 6/20 + 4/20 = 19/20, leaving 1/20, not 2/20."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school snack cart tracked 200 sales: 74 pretzels, 56 fruit cups, 42 granola bars, and 28 yogurt cups. Using this observed-frequency model, how many times would you expect a customer to buy either a fruit cup or a yogurt cup out of the next 500 sales?",
+      "kind": "numeric",
+      "answer": "210",
+      "hints": [
+        "Find the probability of fruit cup or yogurt cup from the 200 tracked sales: (56 + 28) / 200.",
+        "Multiply that probability by 500."
+      ],
+      "solution": [
+        "Fruit cup or yogurt cup = 56 + 28 = 84 out of 200 sales.",
+        "Model probability = 84/200 = 0.42.",
+        "Expected count in 500 sales = 0.42 × 500 = 210."
+      ],
+      "wrong": [
+        {
+          "answer": "84",
+          "feedback": "84 is the count in 200 sales. Scale up to predict out of 500 sales."
+        },
+        {
+          "answer": "140",
+          "feedback": "140 predicts only fruit cups (56/200 × 500). Include yogurt cups too."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A bag contains 12 tiles: 6 red, 4 blue, and 2 yellow. Sam says, 'There are 3 colors, so a uniform probability model gives 1/3 for each color.' Why is Sam's model wrong?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The 3 color outcomes are not equally likely because there are different numbers of each color, so a non-uniform model (6/12, 4/12, 2/12) should be used.",
+        "Sam forgot to include 0 as a fourth color outcome.",
+        "A probability model can only use decimals, not fractions like 1/3.",
+        "1/3 + 1/3 + 1/3 does not equal 1."
+      ],
+      "answer": "The 3 color outcomes are not equally likely because there are different numbers of each color, so a non-uniform model (6/12, 4/12, 2/12) should be used.",
+      "hints": [
+        "Ask yourself: is picking a red tile as likely as picking a yellow tile?",
+        "Count how many tiles of each color are in the bag."
+      ],
+      "solution": [
+        "Each individual tile is equally likely (1/12), not each color.",
+        "Because 6 red, 4 blue, and 2 yellow have different counts, a non-uniform model with P(red) = 6/12, P(blue) = 4/12, and P(yellow) = 2/12 is required."
+      ],
+      "wrong": [
+        {
+          "answer": "Sam forgot to include 0 as a fourth color outcome.",
+          "feedback": "There are only 3 colors in the bag; the mistake is treating unequal color counts as equally likely."
+        },
+        {
+          "answer": "A probability model can only use decimals, not fractions like 1/3.",
+          "feedback": "Fractions, decimals, and percents are all fine in probability models as long as the values are accurate."
+        },
+        {
+          "answer": "1/3 + 1/3 + 1/3 does not equal 1.",
+          "feedback": "1/3 + 1/3 + 1/3 does equal 1, yet the model is still wrong because red, blue, and yellow are not equally likely."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Maya drops a thumbtack 20 times and it lands point-up 13 times (0.65). Noah drops the same thumbtack 400 times and it lands point-up 248 times (0.62). Which probability model should they use for the thumbtack, and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Use a non-uniform model close to 0.62 point-up and 0.38 point-side, because 400 trials give a more reliable estimate and show the two ways are not equally likely.",
+        "Use a uniform model of 0.50 each, because a thumbtack has only two ways to land.",
+        "Use Maya's 0.65 from 20 trials, because smaller tests have less random variation.",
+        "Neither model can work, because 0.65 and 0.62 are not identical."
+      ],
+      "answer": "Use a non-uniform model close to 0.62 point-up and 0.38 point-side, because 400 trials give a more reliable estimate and show the two ways are not equally likely.",
+      "hints": [
+        "Which experiment has far more trials: 20 drops or 400 drops?",
+        "Does a thumbtack's shape make point-up and point-side equally likely?"
+      ],
+      "solution": [
+        "A thumbtack is not symmetric, so its two landing positions do not have equal chances.",
+        "Noah's 400 trials reduce random variation much more than 20 trials, pointing to a non-uniform model near 0.62 point-up and 0.38 point-side."
+      ],
+      "wrong": [
+        {
+          "answer": "Use a uniform model of 0.50 each, because a thumbtack has only two ways to land.",
+          "feedback": "Having two outcomes does not automatically make them 50-50—248 out of 400 is far above 200."
+        },
+        {
+          "answer": "Use Maya's 0.65 from 20 trials, because smaller tests have less random variation.",
+          "feedback": "Larger samples have LESS random variation, not smaller ones."
+        },
+        {
+          "answer": "Neither model can work, because 0.65 and 0.62 are not identical.",
+          "feedback": "Experimental results always vary slightly from run to run, and both runs agree that point-up happens around 62%–65% of the time."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A basketball player makes 14 out of 25 free throws in a game. What is her experimental probability of making a free throw, written as a decimal?",
+      "kind": "numeric",
+      "answer": "0.56",
+      "hints": [
+        "Write the ratio of shots made to shots taken: 14/25.",
+        "Multiply top and bottom by 4 to turn twenty-fifths into hundredths."
+      ],
+      "solution": [
+        "Experimental P(make) = 14/25.",
+        "(14 × 4) / (25 × 4) = 56/100 = 0.56."
+      ],
+      "wrong": [
+        {
+          "answer": "0.14",
+          "feedback": "14 is out of 25 shots, not 100 shots. Multiply top and bottom of 14/25 by 4."
+        },
+        {
+          "answer": "0.44",
+          "feedback": "0.44 is the probability she missed (11/25). The question asks for shots she made."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "In 60 spins of a wheel, Green landed 15 times. Based on this experimental probability, how many times would you expect Green to land in 240 spins?",
+      "kind": "numeric",
+      "answer": "60",
+      "hints": [
+        "Find the experimental probability: 15/60, and simplify it.",
+        "Multiply that simplified probability by 240."
+      ],
+      "solution": [
+        "Experimental P(Green) = 15/60 = 1/4.",
+        "Expected count in 240 spins = (1/4) × 240 = 60."
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "15 is the count for 60 spins. Multiply the probability 1/4 by 240 spins."
+        },
+        {
+          "answer": "180",
+          "feedback": "180 is the expected count for NOT landing on Green (3/4 × 240)."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A special 6-sided number cube is weighted so that 2, 3, 4, and 5 are equally likely, 1 is twice as likely as 2, and 6 is three times as likely as 2. What is the probability of rolling an even number on this cube? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "5/9",
+      "hints": [
+        "Think of P(2) as 1 part. Then 3, 4, and 5 are each 1 part, 1 is 2 parts, and 6 is 3 parts.",
+        "Add up all the parts to see what fraction 1 part equals, then add the parts for the even numbers (2, 4, and 6)."
+      ],
+      "solution": [
+        "Let P(2) = 1 part. Then P(3) = 1 part, P(4) = 1 part, P(5) = 1 part, P(1) = 2 parts, and P(6) = 3 parts.",
+        "Total parts = 2 + 1 + 1 + 1 + 1 + 3 = 9 parts, so each part = 1/9.",
+        "Even numbers are 2, 4, and 6: 1 + 1 + 3 = 5 parts.",
+        "P(even) = 5/9."
+      ],
+      "wrong": [
+        {
+          "answer": "1/2",
+          "feedback": "1/2 assumes the cube is uniform. Because 6 has 3 parts, the even numbers do not total half the weight."
+        },
+        {
+          "answer": "1/3",
+          "feedback": "Make sure to include all three even faces (2, 4, and 6) and give 6 three parts instead of one."
+        },
+        {
+          "answer": "4/9",
+          "feedback": "Recheck the even faces: 2 (1 part) + 4 (1 part) + 6 (3 parts) makes 5 parts out of 9."
+        }
+      ]
+    }
+  ]
+}

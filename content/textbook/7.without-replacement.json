@@ -1,0 +1,693 @@
+{
+  "version": 2,
+  "skill_id": "7.without-replacement",
+  "title": "Draws Without Replacement",
+  "hook": "A movie-night bowl holds 5 strawberry candies and 3 lemon candies. You reach in without looking, grab one candy and eat it, then reach in for a second candy. Why is the chance of getting two strawberry candies in a row NOT 5/8 × 5/8—and how do you find the exact probability when the first item does not go back?",
+  "goal": "I can find the probability of two dependent events drawn without replacement by updating the counts after the first draw.",
+  "vocabulary": [
+    {
+      "term": "with replacement",
+      "meaning": "putting the first chosen item back before drawing the second item, so all counts stay the same",
+      "example": "Drawing a card, putting it back, shuffling, and drawing a second card."
+    },
+    {
+      "term": "without replacement",
+      "meaning": "keeping the first chosen item out before drawing the second item, so the total number of items drops by 1",
+      "example": "Grabbing two socks from a drawer one after another without putting the first sock back."
+    },
+    {
+      "term": "dependent events",
+      "meaning": "two events where the outcome of the first event changes the probability of the second event",
+      "example": "Eating one strawberry candy leaves fewer strawberry candies and fewer total candies for the next pick."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "You spin a 4-color spinner (Red, Blue, Green, Yellow) and toss a fair coin. How many outcomes are in the sample space?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "Count the choices for the spinner (4) and for the coin (2).",
+        "Multiply the two counts using the Fundamental Counting Principle."
+      ],
+      "solution": [
+        "Spinner outcomes = 4, coin outcomes = 2.",
+        "Total outcomes = 4 × 2 = 8."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "Multiply 4 × 2 instead of adding 4 + 2."
+        },
+        {
+          "answer": "4",
+          "feedback": "Each of the 4 colors can pair with Heads OR Tails, doubling the count."
+        }
+      ]
+    },
+    {
+      "question": "A spinner has 5 equal sections numbered 1 to 5, and a fair 6-sided number cube is numbered 1 to 6. What is the probability of spinning a 2 AND rolling an even number? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "1/10",
+      "hints": [
+        "Find P(2) on the spinner (1/5) and P(even) on the number cube (3/6).",
+        "Multiply those two probabilities together and simplify."
+      ],
+      "solution": [
+        "P(spin 2) = 1/5.",
+        "Even numbers on the cube are 2, 4, 6, so P(even) = 3/6 = 1/2.",
+        "P(2 and even) = 1/5 × 1/2 = 1/10."
+      ],
+      "wrong": [
+        {
+          "answer": "7/10",
+          "feedback": "Multiply 1/5 × 1/2 rather than adding 1/5 + 1/2."
+        },
+        {
+          "answer": "1/30",
+          "feedback": "There are 3 even numbers on a 6-sided cube (2, 4, and 6), not 1."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Updating counts after the first draw",
+      "read": [
+        "When you draw **with replacement**, the bag resets before your second draw, so `P(A then B) = P(A) × P(B)` uses the original counts both times.",
+        "When you draw **without replacement**, the first item stays out! That makes the two draws **dependent events**, and two rules guide the second fraction:",
+        "First, the **total count (denominator) always drops by 1** on the second draw. Second, the **numerator drops by 1 ONLY if the second draw asks for the same kind** as the first draw; if it asks for a different kind, that kind's count stays unchanged."
+      ],
+      "model": {
+        "caption": "Jar with 4 blue and 6 white tokens (10 total): drawing twice without replacement",
+        "rows": [
+          ["Event", "1st draw P", "What is left in jar", "2nd draw P", "Combined probability"],
+          ["Blue, then Blue", "4/10", "3 blue, 6 white (9 total)", "3/9", "4/10 × 3/9 = 12/90 = 2/15"],
+          ["Blue, then White", "4/10", "3 blue, 6 white (9 total)", "6/9", "4/10 × 6/9 = 24/90 = 4/15"]
+        ]
+      },
+      "example": {
+        "problem": "A craft box holds 5 red markers and 3 green markers. You pick two markers at random without putting the first one back. What is the probability that both markers are red?",
+        "steps": [
+          {
+            "say": "Find the probability of red on the first draw: 5 red out of 8 total markers gives 5/8.",
+            "why": "Before any draw, there are 5 + 3 = 8 markers."
+          },
+          {
+            "say": "Update the box after removing 1 red marker: 4 red markers and 7 total markers remain, so the second draw has probability 4/7.",
+            "why": "Both the red count and the total count drop by 1."
+          },
+          {
+            "say": "Multiply the two probabilities: 5/8 × 4/7 = 20/56 = 5/14.",
+            "why": "Multiplying the first probability by the updated second probability gives the chance of both happening."
+          }
+        ],
+        "answer": "P(red, then red) = 5/14."
+      },
+      "try_it": [
+        {
+          "question": "A pouch holds 4 gold coins and 6 silver coins. You draw two coins one after another without putting the first coin back. What is the probability that both coins are gold? Write your answer as a fraction in lowest terms.",
+          "kind": "numeric",
+          "answer": "2/15",
+          "hints": [
+            "Start with P(1st is gold) = 4/10.",
+            "Once 1 gold coin is out, how many gold coins and how many total coins remain?"
+          ],
+          "solution": [
+            "Total coins at start = 4 + 6 = 10, so P(1st gold) = 4/10.",
+            "After taking 1 gold coin, 3 gold and 9 total remain: P(2nd gold) = 3/9.",
+            "P(both gold) = 4/10 × 3/9 = 12/90 = 2/15."
+          ],
+          "wrong": [
+            {
+              "answer": "4/25",
+              "feedback": "4/10 × 4/10 is WITH replacement. Without replacement, subtract 1 from both the gold count and the total for the second draw."
+            },
+            {
+              "answer": "8/45",
+              "feedback": "You lowered the total to 9, yet kept 4 gold coins on top. After taking 1 gold coin, only 3 gold coins remain."
+            },
+            {
+              "answer": "3/25",
+              "feedback": "You lowered the gold count to 3, yet kept the total at 10. Total coins also drop to 9."
+            }
+          ]
+        },
+        {
+          "question": "A cooler holds 3 apple juice boxes and 5 orange juice boxes. You grab two juice boxes in a row without putting the first one back. What is the probability of grabbing an apple juice box first and an orange juice box second? Write your answer as a fraction in lowest terms.",
+          "kind": "numeric",
+          "answer": "15/56",
+          "hints": [
+            "On the first draw, 3 out of 8 boxes are apple.",
+            "After taking 1 apple box, 7 boxes are left—how many of those 7 are orange?"
+          ],
+          "solution": [
+            "P(1st apple) = 3/8.",
+            "After removing 1 apple box, 7 boxes remain and all 5 orange boxes are still inside: P(2nd orange) = 5/7.",
+            "P(apple then orange) = 3/8 × 5/7 = 15/56."
+          ],
+          "wrong": [
+            {
+              "answer": "15/64",
+              "feedback": "After taking the apple box, only 7 boxes remain in the cooler—not 8."
+            },
+            {
+              "answer": "3/14",
+              "feedback": "The first draw removed an apple box, so all 5 orange boxes are still in the cooler (5/7, not 4/7)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always ask two quick questions before writing the second fraction: how many items are left in ALL, and did the first draw take one of the items I want next?"
+    },
+    {
+      "heading": "When order isn't fixed: adding the paths",
+      "read": [
+        "Notice the difference between **'red first, then blue second'** (one specific order) and **'one red and one blue'** (either order works!).",
+        "If the order is not fixed, picture the two winning branches of a tree diagram: **(Red first, Blue second)** OR **(Blue first, Red second)**.",
+        "Find each branch's probability by multiplying along the branch without replacement, then **add the branches together**. The same idea works for **'both the same color'** when there are two colors: add `P(both Color A) + P(both Color B)`."
+      ],
+      "model": {
+        "caption": "Getting 1 Red and 1 Blue from 3 Red, 2 Blue marbles (without replacement)",
+        "rows": [
+          ["Branch", "1st draw", "2nd draw", "Branch probability"],
+          ["Red, then Blue", "3/5", "2/4", "3/5 × 2/4 = 6/20"],
+          ["Blue, then Red", "2/5", "3/4", "2/5 × 3/4 = 6/20"],
+          ["Total (either order)", "—", "—", "6/20 + 6/20 = 12/20 = 3/5"]
+        ]
+      },
+      "example": {
+        "problem": "A shelf holds 4 mystery books and 5 sci-fi books. Mia picks 2 books at random without replacement. What is the probability she gets 1 mystery book and 1 sci-fi book?",
+        "steps": [
+          {
+            "say": "List both orders that give 1 mystery and 1 sci-fi: (Mystery, then Sci-fi) OR (Sci-fi, then Mystery).",
+            "why": "The question does not specify which book comes first, so either order succeeds."
+          },
+          {
+            "say": "Find each branch: P(Mystery, Sci-fi) = 4/9 × 5/8 = 20/72, and P(Sci-fi, Mystery) = 5/9 × 4/8 = 20/72.",
+            "why": "Each branch drops the total from 9 to 8 while keeping the other book type intact."
+          },
+          {
+            "say": "Add the two branches: 20/72 + 20/72 = 40/72 = 5/9.",
+            "why": "Adding non-overlapping winning branches gives the total probability."
+          }
+        ],
+        "answer": "P(1 mystery and 1 sci-fi) = 5/9."
+      },
+      "try_it": [
+        {
+          "question": "A bakery bag holds 3 plain bagels and 4 sesame bagels. You pull out 2 bagels without putting the first one back. What is the probability that you get 1 plain bagel and 1 sesame bagel (in either order)? Write your answer as a fraction in lowest terms.",
+          "kind": "numeric",
+          "answer": "4/7",
+          "hints": [
+            "There are two ways: (Plain, then Sesame) OR (Sesame, then Plain).",
+            "Multiply the two draw probabilities for each order (remember 6 bagels remain for the second draw), then add both results together."
+          ],
+          "solution": [
+            "P(Plain, Sesame) = 3/7 × 4/6 = 12/42.",
+            "P(Sesame, Plain) = 4/7 × 3/6 = 12/42.",
+            "Total = 12/42 + 12/42 = 24/42 = 4/7."
+          ],
+          "wrong": [
+            {
+              "answer": "2/7",
+              "feedback": "2/7 is only one order (Plain then Sesame). You can also draw Sesame first and Plain second, so add both paths."
+            },
+            {
+              "answer": "24/49",
+              "feedback": "Without replacement, the second draw has 6 bagels left in the bag, not 7."
+            }
+          ]
+        },
+        {
+          "question": "A drawer has 4 black socks and 2 white socks. You grab 2 socks at random without replacement. What is the probability that both socks are the same color? Write your answer as a fraction in lowest terms.",
+          "kind": "numeric",
+          "answer": "7/15",
+          "hints": [
+            "There are two matching pairs: (Black, Black) OR (White, White).",
+            "Find P(Black, Black) = 4/6 × 3/5 and P(White, White) = 2/6 × 1/5, then add."
+          ],
+          "solution": [
+            "P(Black, Black) = 4/6 × 3/5 = 12/30.",
+            "P(White, White) = 2/6 × 1/5 = 2/30.",
+            "P(same color) = 12/30 + 2/30 = 14/30 = 7/15."
+          ],
+          "wrong": [
+            {
+              "answer": "2/5",
+              "feedback": "2/5 is P(Black, Black) by itself. Getting two white socks also counts as the same color!"
+            },
+            {
+              "answer": "5/9",
+              "feedback": "Remember the socks are drawn WITHOUT replacement, so the total drops from 6 to 5 on the second sock."
+            },
+            {
+              "answer": "8/15",
+              "feedback": "8/15 is the probability of getting DIFFERENT colors. Add P(both black) and P(both white) for the same color."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever order isn't mentioned for two different items, check both branches on your tree diagram—it doubles the chance compared with one fixed order."
+    },
+    {
+      "heading": "Using 'at least one' and comparing replacement",
+      "read": [
+        "Some two-draw questions ask for **'at least one'**—such as at least one picture card in 2 draws. Counting all winning branches (`Picture then Picture`, `Picture then Number`, `Number then Picture`) works, yet takes three steps.",
+        "A faster trick uses the **complement**: the only way to FAIL getting at least one picture card is to get **NO picture cards at all** (both Number cards). So **`P(at least one A) = 1 − P(not A, then not A)`**.",
+        "Always check whether a problem says **with replacement** or **without replacement**—removing the first item changes the fraction, and comparing the two shows how much dependence matters."
+      ],
+      "model": {
+        "caption": "Finding 'at least one blue' from 3 blue and 5 gray tiles (without replacement)",
+        "rows": [
+          ["Method", "Calculation", "Result"],
+          ["Add 3 winning branches", "(3/8 × 2/7) + (3/8 × 5/7) + (5/8 × 3/7) = (6 + 15 + 15)/56", "36/56 = 9/14"],
+          ["Complement: 1 − P(none blue)", "1 − P(gray, then gray) = 1 − (5/8 × 4/7) = 1 − 20/56", "36/56 = 9/14"]
+        ]
+      },
+      "example": {
+        "problem": "A mini deck has 6 number cards and 4 picture cards. You draw 2 cards without replacement. What is the probability of drawing at least one picture card?",
+        "steps": [
+          {
+            "say": "Find the opposite event: drawing NO picture cards (both draws are number cards).",
+            "why": "Using 1 − P(none) replaces three branches with one branch."
+          },
+          {
+            "say": "Compute P(number, then number) without replacement: 6/10 × 5/9 = 30/90 = 1/3.",
+            "why": "After drawing 1 number card, 5 number cards and 9 total cards remain."
+          },
+          {
+            "say": "Subtract from 1: 1 − 1/3 = 2/3.",
+            "why": "Every outcome except 'two number cards' has at least one picture card."
+          }
+        ],
+        "answer": "P(at least one picture card) = 2/3."
+      },
+      "try_it": [
+        {
+          "question": "A bowl has 5 mint candies and 3 caramel candies. You pick 2 candies without replacement. What is the probability that at least one of your candies is a caramel? Write your answer as a fraction in lowest terms.",
+          "kind": "numeric",
+          "answer": "9/14",
+          "hints": [
+            "Use the complement: find the probability that BOTH candies are mint (no caramels).",
+            "Compute P(mint, then mint) = 5/8 × 4/7, then subtract from 1."
+          ],
+          "solution": [
+            "P(both mint) = 5/8 × 4/7 = 20/56 = 5/14.",
+            "P(at least one caramel) = 1 − 5/14 = 9/14."
+          ],
+          "wrong": [
+            {
+              "answer": "5/14",
+              "feedback": "5/14 is the probability that NEITHER candy is caramel. Subtract 5/14 from 1 for at least one caramel."
+            },
+            {
+              "answer": "3/28",
+              "feedback": "3/28 is the probability that BOTH candies are caramel (3/8 × 2/7). 'At least one' also includes getting 1 caramel and 1 mint."
+            },
+            {
+              "answer": "39/64",
+              "feedback": "Make sure the second draw updates to 4/7 without replacement, rather than keeping 5/8."
+            }
+          ]
+        },
+        {
+          "question": "A coin jar has 2 quarters and 3 dimes. Find the difference: P(two quarters WITH replacement) − P(two quarters WITHOUT replacement). Write your answer as a fraction in lowest terms.",
+          "kind": "numeric",
+          "answer": "3/50",
+          "hints": [
+            "With replacement: 2/5 × 2/5. Without replacement: 2/5 × 1/4.",
+            "Use a common denominator of 50 to subtract the two probabilities."
+          ],
+          "solution": [
+            "With replacement: P(Q, Q) = 2/5 × 2/5 = 4/25 = 8/50.",
+            "Without replacement: P(Q, Q) = 2/5 × 1/4 = 2/20 = 1/10 = 5/50.",
+            "Difference = 8/50 − 5/50 = 3/50."
+          ],
+          "wrong": [
+            {
+              "answer": "4/25",
+              "feedback": "4/25 is the with-replacement probability by itself. Now find the without-replacement probability and subtract."
+            },
+            {
+              "answer": "1/10",
+              "feedback": "1/10 is the without-replacement probability by itself. Subtract it from the with-replacement probability 4/25."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how 1 − P(none) turns a three-branch headache into one clean subtraction—and always double-check whether the item goes back or stays out."
+    }
+  ],
+  "mistake": {
+    "problem": "Chloe has 4 blueberry muffins and 6 banana muffins in a basket. She picks 2 muffins without putting the first back and finds the probability that both are blueberry.",
+    "work": [
+      "P(1st blueberry) = 4/10",
+      "P(2nd blueberry) = 4/10",
+      "P(both blueberry) = 4/10 × 4/10 = 16/100 = 4/25"
+    ],
+    "what_went_wrong": "Chloe treated the draws as independent (with replacement). Because she did NOT put the first blueberry muffin back, both the number of blueberry muffins and the total number of muffins dropped by 1.",
+    "fix": "After taking 1 blueberry muffin, 3 blueberry muffins and 9 total muffins remain, so P(both blueberry) = 4/10 × 3/9 = 12/90 = 2/15."
+  },
+  "summary": [
+    "Without replacement, the total count in the denominator drops by 1 on the second draw; the numerator also drops by 1 if the second draw wants the same type, and stays the same if it wants a different type.",
+    "When order is not fixed for two different items (like 1 red and 1 blue), compute both branches and add them together.",
+    "To find 'at least one' in two draws without replacement, use the complement: 1 − P(none of that item)."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A bag contains 6 green marbles and 4 yellow marbles. You draw 2 marbles one after another without replacement. What is the probability that both marbles are green? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "1/3",
+      "hints": [
+        "Start with 6 green out of 10 total marbles.",
+        "After removing 1 green marble, 5 green out of 9 total marbles remain."
+      ],
+      "solution": [
+        "P(1st green) = 6/10.",
+        "P(2nd green) = 5/9.",
+        "P(both green) = 6/10 × 5/9 = 30/90 = 1/3."
+      ],
+      "wrong": [
+        {
+          "answer": "9/25",
+          "feedback": "9/25 comes from 6/10 × 6/10 (with replacement). Remember to subtract 1 from both counts on the second draw."
+        },
+        {
+          "answer": "2/5",
+          "feedback": "You lowered the total to 9, yet kept 6 green marbles on top. Only 5 green marbles remain."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A pencil case holds 3 blue pens and 7 black pens. You pull out 2 pens without replacement. What is the probability of pulling a blue pen first and a black pen second? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "7/30",
+      "hints": [
+        "P(1st blue) = 3/10.",
+        "After taking 1 blue pen, 9 pens remain and all 7 black pens are still in the case."
+      ],
+      "solution": [
+        "P(1st blue) = 3/10.",
+        "P(2nd black) = 7/9.",
+        "P(blue, then black) = 3/10 × 7/9 = 21/90 = 7/30."
+      ],
+      "wrong": [
+        {
+          "answer": "21/100",
+          "feedback": "On the second draw, only 9 pens remain in the pencil case—not 10."
+        },
+        {
+          "answer": "1/5",
+          "feedback": "The first draw took a blue pen, so all 7 black pens are still there (7/9, not 6/9)."
+        },
+        {
+          "answer": "7/15",
+          "feedback": "The question asks for a specific order (blue FIRST, black SECOND), so do not double for both orders."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A stack of flashcards has 5 math cards and 3 history cards. You draw 2 cards without replacement. What is the probability that both cards are history cards? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "3/28",
+      "hints": [
+        "Total cards = 5 + 3 = 8.",
+        "Multiply 3/8 by the updated fraction for the second history card."
+      ],
+      "solution": [
+        "P(1st history) = 3/8.",
+        "After removing 1 history card, 2 history and 7 total remain: P(2nd history) = 2/7.",
+        "P(both history) = 3/8 × 2/7 = 6/56 = 3/28."
+      ],
+      "wrong": [
+        {
+          "answer": "9/64",
+          "feedback": "9/64 is 3/8 × 3/8 (with replacement). Without replacement, both numerator and denominator drop by 1."
+        },
+        {
+          "answer": "9/56",
+          "feedback": "Check the numerator on the second draw: after taking 1 history card, only 2 history cards remain."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A fruit bowl holds 4 apples and 5 oranges. You grab 2 pieces of fruit without replacement. What is the probability of getting 1 apple and 1 orange (in either order)? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "5/9",
+      "hints": [
+        "Either order works: (Apple, then Orange) OR (Orange, then Apple).",
+        "Multiply the two draw probabilities for each order (remember 8 pieces of fruit remain for the second draw), then add both results together."
+      ],
+      "solution": [
+        "P(Apple, Orange) = 4/9 × 5/8 = 20/72.",
+        "P(Orange, Apple) = 5/9 × 4/8 = 20/72.",
+        "Total = 20/72 + 20/72 = 40/72 = 5/9."
+      ],
+      "wrong": [
+        {
+          "answer": "5/18",
+          "feedback": "5/18 counts only one order. Because either order gives 1 apple and 1 orange, add both branches."
+        },
+        {
+          "answer": "40/81",
+          "feedback": "Without replacement, the second draw has 8 pieces of fruit left, not 9."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A teacher's raffle jar holds 8 blue tickets, 5 red tickets, and 7 green tickets. Two winning tickets are drawn one at a time without replacement. What is the probability that NEITHER ticket is red? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "21/38",
+      "hints": [
+        "Count the non-red tickets (blue + green = 15) out of the 20 total tickets.",
+        "Find P(1st non-red) × P(2nd non-red) without replacement."
+      ],
+      "solution": [
+        "Total tickets = 8 + 5 + 7 = 20, and non-red tickets = 8 + 7 = 15.",
+        "P(1st not red) = 15/20 = 3/4.",
+        "After 1 non-red ticket is drawn, 14 non-red and 19 total remain: P(2nd not red) = 14/19.",
+        "P(neither red) = 3/4 × 14/19 = 42/76 = 21/38."
+      ],
+      "wrong": [
+        {
+          "answer": "9/16",
+          "feedback": "9/16 comes from (15/20)^2 (with replacement). Without replacement, drop both the non-red count and total by 1."
+        },
+        {
+          "answer": "1/19",
+          "feedback": "1/19 is the probability that BOTH tickets ARE red (5/20 × 4/19). The question asks for NEITHER ticket red."
+        },
+        {
+          "answer": "17/38",
+          "feedback": "17/38 is the probability that at least one ticket IS red. Use the 15 non-red tickets out of 20 to find P(neither red)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A playlist has 4 rock songs and 6 pop songs. When shuffle plays 2 different songs in a row without repeating a song, what is the probability that at least one of the first 2 songs is rock? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "2/3",
+      "hints": [
+        "Use the complement: what is the probability that BOTH songs are pop (zero rock songs)?",
+        "Compute 6/10 × 5/9, then subtract from 1."
+      ],
+      "solution": [
+        "P(both pop) = 6/10 × 5/9 = 30/90 = 1/3.",
+        "P(at least one rock) = 1 − 1/3 = 2/3."
+      ],
+      "wrong": [
+        {
+          "answer": "1/3",
+          "feedback": "1/3 is the probability of playing NO rock songs (both pop). Subtract 1/3 from 1."
+        },
+        {
+          "answer": "2/15",
+          "feedback": "2/15 is the probability that BOTH songs are rock (4/10 × 3/9). 'At least one' also includes 1 rock and 1 pop."
+        },
+        {
+          "answer": "16/25",
+          "feedback": "Because shuffle does not repeat the first song, the second fraction is 5/9, not 6/10."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A team captain picks 2 volunteers at random without replacement from a group of 6 seventh graders and 4 eighth graders. What is the probability that both volunteers are from the SAME grade? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "7/15",
+      "hints": [
+        "Find two separate paths: P(both 7th graders) and P(both 8th graders).",
+        "Add those two probabilities together."
+      ],
+      "solution": [
+        "Total students = 6 + 4 = 10.",
+        "P(both 7th) = 6/10 × 5/9 = 30/90.",
+        "P(both 8th) = 4/10 × 3/9 = 12/90.",
+        "P(same grade) = 30/90 + 12/90 = 42/90 = 7/15."
+      ],
+      "wrong": [
+        {
+          "answer": "1/3",
+          "feedback": "1/3 is only P(both 7th graders). Picking two 8th graders also gives the same grade!"
+        },
+        {
+          "answer": "13/25",
+          "feedback": "You cannot pick the same student twice! Update the counts to 9 students left for the second pick."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A jar has 3 red beads and 5 blue beads. Liam wants the probability of drawing a red bead first and a blue bead second without replacement. He multiplies 3/8 × 4/7. What mistake did Liam make?",
+      "kind": "multiple_choice",
+      "choices": [
+        "After drawing a red bead, all 5 blue beads are still in the jar, so the second fraction should be 5/7 instead of 4/7.",
+        "The total drops by 2, so the denominator should be 6 instead of 7.",
+        "With different colors, you should add 3/8 + 5/7 instead of multiplying.",
+        "He forgot to multiply by 2 because blue could also come first."
+      ],
+      "answer": "After drawing a red bead, all 5 blue beads are still in the jar, so the second fraction should be 5/7 instead of 4/7.",
+      "hints": [
+        "Track what is inside the jar after 1 red bead is removed.",
+        "Did the number of blue beads change when a red bead was taken?"
+      ],
+      "solution": [
+        "Removing 1 red bead leaves 2 red beads and 5 blue beads (7 total).",
+        "So P(2nd blue) = 5/7, giving 3/8 × 5/7 = 15/56."
+      ],
+      "wrong": [
+        {
+          "answer": "The total drops by 2, so the denominator should be 6 instead of 7.",
+          "feedback": "Only 1 bead is removed before the second draw, so the total drops by 1 (from 8 to 7)."
+        },
+        {
+          "answer": "With different colors, you should add 3/8 + 5/7 instead of multiplying.",
+          "feedback": "For two draws happening in sequence ('first red AND second blue'), multiply the two probabilities."
+        },
+        {
+          "answer": "He forgot to multiply by 2 because blue could also come first.",
+          "feedback": "The problem specifies 'red bead first and blue bead second', which is one fixed order."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A drawer has 4 green socks and 4 gray socks. Which statement correctly compares the probability of drawing 2 green socks WITH replacement versus WITHOUT replacement?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Drawing with replacement has a higher probability (1/4 vs. 3/14) because putting the first green sock back keeps the chance of a second green sock at 4/8 instead of dropping to 3/7.",
+        "Drawing without replacement has a higher probability (3/14 vs. 1/4) because fewer total socks remain.",
+        "Both probabilities equal 1/4 because 4 out of 8 socks are green at the start.",
+        "Drawing without replacement has probability 0 because two green socks cannot be drawn in a row."
+      ],
+      "answer": "Drawing with replacement has a higher probability (1/4 vs. 3/14) because putting the first green sock back keeps the chance of a second green sock at 4/8 instead of dropping to 3/7.",
+      "hints": [
+        "Calculate both: 4/8 × 4/8 (with replacement) and 4/8 × 3/7 (without replacement).",
+        "Compare 1/4 = 0.25 with 3/14 ≈ 0.214 (or 7/28 vs. 6/28)."
+      ],
+      "solution": [
+        "With replacement: 4/8 × 4/8 = 1/2 × 1/2 = 1/4 = 7/28.",
+        "Without replacement: 4/8 × 3/7 = 1/2 × 3/7 = 3/14 = 6/28.",
+        "Because 3/7 < 4/8, drawing without replacement lowers the probability of getting a second green sock."
+      ],
+      "wrong": [
+        {
+          "answer": "Drawing without replacement has a higher probability (3/14 vs. 1/4) because fewer total socks remain.",
+          "feedback": "Compare 3/14 = 6/28 and 1/4 = 7/28: taking out a green sock leaves a smaller fraction of green socks (3/7 < 1/2)."
+        },
+        {
+          "answer": "Both probabilities equal 1/4 because 4 out of 8 socks are green at the start.",
+          "feedback": "Without replacement, the second draw depends on the first draw and uses 3/7, not 4/8."
+        },
+        {
+          "answer": "Drawing without replacement has probability 0 because two green socks cannot be drawn in a row.",
+          "feedback": "There are 4 green socks in the drawer, so drawing two in a row is still possible (3/14)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A fair 6-sided number cube is rolled twice. What is the probability of rolling a number less than 3 on the first roll AND a 5 on the second roll? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "1/18",
+      "hints": [
+        "Numbers less than 3 on a cube are 1 and 2 (2 out of 6).",
+        "Multiply P(less than 3) × P(5) and simplify."
+      ],
+      "solution": [
+        "P(less than 3) = 2/6 = 1/3.",
+        "P(5) = 1/6.",
+        "P(less than 3, then 5) = 1/3 × 1/6 = 1/18."
+      ],
+      "wrong": [
+        {
+          "answer": "1/12",
+          "feedback": "'Less than 3' does not include 3 itself—count only 1 and 2."
+        },
+        {
+          "answer": "1/2",
+          "feedback": "Multiply 1/3 × 1/6 rather than adding 1/3 + 1/6."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "At a frozen yogurt shop, you pick 1 base (vanilla, chocolate, or strawberry), 1 fruit (berries, mango, banana, or kiwi), and 1 crunch topping (granola or sprinkles). How many different 3-part bowls are possible?",
+      "kind": "numeric",
+      "answer": "24",
+      "hints": [
+        "Count the choices in each step: 3 bases, 4 fruits, 2 toppings.",
+        "Multiply all three counts together."
+      ],
+      "solution": [
+        "3 bases × 4 fruits × 2 toppings = 24 different bowls."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "Multiply 3 × 4 × 2 instead of adding 3 + 4 + 2."
+        },
+        {
+          "answer": "12",
+          "feedback": "12 counts only bases and fruits (3 × 4). Multiply by the 2 crunch toppings too."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A box holds 3 white T-shirts, 4 navy T-shirts, and 5 black T-shirts. You pull out 2 T-shirts in the dark without replacement. What is the probability that the two T-shirts are DIFFERENT colors? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "47/66",
+      "hints": [
+        "It is much faster to use the complement: 1 − P(both T-shirts are the SAME color).",
+        "Find P(both white) + P(both navy) + P(both black) out of 12 × 11 = 132, then subtract from 1."
+      ],
+      "solution": [
+        "Total T-shirts = 3 + 4 + 5 = 12.",
+        "P(both white) = 3/12 × 2/11 = 6/132.",
+        "P(both navy) = 4/12 × 3/11 = 12/132.",
+        "P(both black) = 5/12 × 4/11 = 20/132.",
+        "P(same color) = (6 + 12 + 20)/132 = 38/132 = 19/66.",
+        "P(different colors) = 1 − 19/66 = 47/66."
+      ],
+      "wrong": [
+        {
+          "answer": "19/66",
+          "feedback": "19/66 is the probability that both T-shirts are the SAME color. Subtract from 1 for DIFFERENT colors."
+        },
+        {
+          "answer": "47/72",
+          "feedback": "47/72 uses 12 × 12 = 144 (with replacement). Without replacement, the second draw has 11 T-shirts left."
+        }
+      ]
+    }
+  ]
+}
