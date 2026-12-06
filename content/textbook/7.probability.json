@@ -1,0 +1,695 @@
+{
+  "version": 2,
+  "skill_id": "7.probability",
+  "title": "Probability of Single Events",
+  "hook": "Your science class has a mystery prize jar with 12 pens: 3 blue, 5 green, and 4 purple. If you reach in without looking and grab one pen, what are your chances of pulling a green pen—or not pulling a blue one? Today you'll learn how to measure those chances as exact numbers between 0 and 1.",
+  "goal": "I can find the theoretical probability of a single event as a fraction, decimal, or percent, and find the probability that an event does not happen.",
+  "vocabulary": [
+    {
+      "term": "outcome",
+      "meaning": "one possible result of an experiment or action",
+      "example": "Rolling a 4 on a standard 6-sided number cube is one outcome."
+    },
+    {
+      "term": "single event",
+      "meaning": "a single outcome or a group of outcomes from one action, like rolling a cube once or drawing one card",
+      "example": "Rolling an even number (2, 4, or 6) on a number cube is a single event."
+    },
+    {
+      "term": "theoretical probability",
+      "meaning": "the ratio of favorable outcomes to total equally likely outcomes, written as P(event)",
+      "example": "With 3 blue pens out of 12 pens, P(blue) = 3/12 = 1/4."
+    },
+    {
+      "term": "complement",
+      "meaning": "the event that something does NOT happen; its probability is 1 minus the probability that it does happen",
+      "example": "If P(rain) = 0.35, then P(not rain) = 1 − 0.35 = 0.65."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Write 12/18 in lowest terms as a fraction.",
+      "kind": "multiple_choice",
+      "choices": ["2/3", "6/9", "4/6", "3/4"],
+      "answer": "2/3",
+      "hints": [
+        "Find the greatest common factor of 12 and 18.",
+        "Divide both the numerator and the denominator by 6."
+      ],
+      "solution": [
+        "The greatest common factor of 12 and 18 is 6.",
+        "12 ÷ 6 = 2 and 18 ÷ 6 = 3, so 12/18 = 2/3."
+      ],
+      "wrong": [
+        {
+          "answer": "6/9",
+          "feedback": "You divided by 2, which is a good start, yet 6 and 9 still share a common factor of 3. Keep dividing until no factor greater than 1 divides both."
+        },
+        {
+          "answer": "4/6",
+          "feedback": "You divided by 3, yet 4 and 6 are still both even. Divide by 2 as well to reach lowest terms."
+        },
+        {
+          "answer": "3/4",
+          "feedback": "To simplify a fraction, divide both top and bottom by the same number rather than subtracting."
+        }
+      ]
+    },
+    {
+      "question": "Write 3/5 as a decimal.",
+      "kind": "numeric",
+      "answer": "0.6",
+      "hints": [
+        "A fraction bar means division: divide 3 by 5 (or make an equivalent fraction out of 10).",
+        "3/5 = 6/10. How is 6 tenths written as a decimal?"
+      ],
+      "solution": [
+        "3/5 = (3 × 2) / (5 × 2) = 6/10.",
+        "Six tenths written as a decimal is 0.6 (check: 3 ÷ 5 = 0.6)."
+      ],
+      "wrong": [
+        {
+          "answer": "0.35",
+          "feedback": "Do not place the numerator and denominator side by side after the decimal point. Divide 3 by 5 or convert to tenths."
+        },
+        {
+          "answer": "3.5",
+          "feedback": "3/5 is less than 1, while 3.5 is greater than 3. Divide the numerator by the denominator: 3 ÷ 5."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Theoretical probability as a fraction",
+      "read": [
+        "When every possible **outcome** has the exact same chance of happening—like each face of a fair number cube or identical pens in a jar—we can calculate **theoretical probability** without even running a test.",
+        "Count two things: how many outcomes match what you want (**favorable outcomes**), and how many **total equally likely outcomes** exist. Then write the ratio: **`P(event) = favorable outcomes / total outcomes`**.",
+        "Always simplify your fraction to lowest terms. Remember to count the favorable outcomes inside the total too—the denominator is ALL outcomes, not the 'other' outcomes."
+      ],
+      "model": {
+        "caption": "Drawing one marble from a bag of 20 marbles (5 red, 8 blue, 4 yellow, 3 green)",
+        "rows": [
+          ["Event", "Favorable outcomes", "Total outcomes", "P(event) in lowest terms"],
+          ["Blue marble", "8", "20", "8/20 = 2/5"],
+          ["Red marble", "5", "20", "5/20 = 1/4"],
+          ["Yellow or green", "4 + 3 = 7", "20", "7/20"]
+        ]
+      },
+      "example": {
+        "problem": "A fair 12-sided number cube labeled 1 through 12 is rolled once. What is P(multiple of 3)?",
+        "steps": [
+          {
+            "say": "List the total equally likely outcomes: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 (12 outcomes).",
+            "why": "The total number of outcomes is the denominator."
+          },
+          {
+            "say": "Count the multiples of 3 in that list: 3, 6, 9, and 12 (4 favorable outcomes).",
+            "why": "Favorable outcomes are the results that make the event happen."
+          },
+          {
+            "say": "Write the ratio: P(multiple of 3) = 4/12.",
+            "why": "Probability equals favorable outcomes over total outcomes."
+          },
+          {
+            "say": "Simplify by dividing top and bottom by 4: 4/12 = 1/3.",
+            "why": "Probabilities should be written in lowest terms."
+          }
+        ],
+        "answer": "1/3"
+      },
+      "try_it": [
+        {
+          "question": "A spinner has 8 equal sections numbered 1 through 8. What is the probability of landing on an odd number? Write your answer as a fraction in lowest terms.",
+          "kind": "numeric",
+          "answer": "1/2",
+          "hints": [
+            "List the odd numbers from 1 to 8.",
+            "Put the count of odd numbers over 8, then simplify."
+          ],
+          "solution": [
+            "The odd numbers from 1 to 8 are 1, 3, 5, and 7 (4 favorable outcomes).",
+            "Total outcomes = 8.",
+            "P(odd) = 4/8 = 1/2."
+          ],
+          "wrong": [
+            {
+              "answer": "3/8",
+              "feedback": "Count the odd numbers from 1 to 8 again: 1, 3, 5, and 7 are four numbers, not three."
+            },
+            {
+              "answer": "4",
+              "feedback": "4 is the number of favorable outcomes. Divide by the 8 total sections to write a probability between 0 and 1."
+            }
+          ]
+        },
+        {
+          "question": "A fruit basket holds 6 apples, 4 bananas, and 10 oranges. You pick one piece of fruit without looking. What is P(banana) as a fraction in lowest terms?",
+          "kind": "numeric",
+          "answer": "1/5",
+          "hints": [
+            "First add all the fruit together to find the total number of outcomes.",
+            "Write 4 over the total count, then divide numerator and denominator by 4."
+          ],
+          "solution": [
+            "Total fruit = 6 + 4 + 10 = 20.",
+            "Favorable outcomes (bananas) = 4.",
+            "P(banana) = 4/20 = 1/5."
+          ],
+          "wrong": [
+            {
+              "answer": "4/16",
+              "feedback": "Include the 4 bananas in the total too: 6 + 4 + 10 = 20 pieces of fruit, not 16."
+            },
+            {
+              "answer": "1/4",
+              "feedback": "Check the total count in the basket: 6 + 4 + 10 = 20, so the denominator starts at 20 before simplifying."
+            }
+          ]
+        }
+      ],
+      "mentor": "Two quick habits keep probability accurate: add EVERY item to get the denominator, and simplify your fraction at the end."
+    },
+    {
+      "heading": "Writing probability as a decimal or percent",
+      "read": [
+        "Every probability sits between **`0` and `1`** (or **`0%` and `100%`**). Depending on the problem, you may want that number as a fraction, a decimal, or a percent.",
+        "To turn a fraction into a **decimal**, divide the numerator by the denominator (or scale the denominator up to `10`, `100`, or `1,000`).",
+        "To turn a decimal into a **percent**, multiply by `100` (move the decimal point two places right) and attach `%`. Going backwards works the same way: `35% = 0.35 = 35/100 = 7/20`."
+      ],
+      "model": {
+        "caption": "Three ways to write the same probability",
+        "rows": [
+          ["Fraction", "Decimal (numerator ÷ denominator)", "Percent (decimal × 100)"],
+          ["1/4", "0.25", "25%"],
+          ["2/5", "0.4", "40%"],
+          ["3/8", "0.375", "37.5%"],
+          ["7/10", "0.7", "70%"]
+        ]
+      },
+      "example": {
+        "problem": "A raffle box holds 40 tickets, and 14 of them have your name on them. What is your probability of winning as a fraction, a decimal, and a percent?",
+        "steps": [
+          {
+            "say": "Write the fraction and simplify: 14/40 = 7/20.",
+            "why": "Divide 14 and 40 by 2 to get lowest terms."
+          },
+          {
+            "say": "Convert 7/20 to hundredths: (7 × 5) / (20 × 5) = 35/100 = 0.35.",
+            "why": "Scaling to 100 gives the decimal directly (and 7 ÷ 20 = 0.35)."
+          },
+          {
+            "say": "Multiply the decimal by 100: 0.35 × 100 = 35%.",
+            "why": "Percent means 'per hundred,' so 35/100 is 35%."
+          }
+        ],
+        "answer": "7/20, 0.35, or 35%"
+      },
+      "try_it": [
+        {
+          "question": "A music case holds 25 guitar picks: 9 are neon green and the rest are black. What is the probability of pulling a neon green pick, written as a decimal?",
+          "kind": "numeric",
+          "answer": "0.36",
+          "hints": [
+            "Start with the fraction 9/25.",
+            "Multiply top and bottom by 4 to write an equivalent fraction out of 100."
+          ],
+          "solution": [
+            "P(neon green) = 9/25.",
+            "9/25 = (9 × 4) / (25 × 4) = 36/100 = 0.36."
+          ],
+          "wrong": [
+            {
+              "answer": "0.09",
+              "feedback": "9 out of 100 is 0.09, yet there are 25 picks here, not 100. Scale 9/25 to hundredths or divide 9 ÷ 25."
+            },
+            {
+              "answer": "0.9",
+              "feedback": "Check the denominator: 9/10 is 0.9, whereas 9/25 is smaller than half."
+            }
+          ]
+        },
+        {
+          "question": "A board game spinner has 16 equal wedges, and 6 of them say \"Move Ahead 2.\" What is the probability of landing on \"Move Ahead 2,\" written as a percent?",
+          "kind": "multiple_choice",
+          "choices": ["37.5%", "32.5%", "60%", "6%"],
+          "answer": "37.5%",
+          "hints": [
+            "First write and simplify the fraction 6/16.",
+            "Divide 3 by 8 to get the decimal, then multiply by 100."
+          ],
+          "solution": [
+            "6/16 = 3/8.",
+            "3 ÷ 8 = 0.375.",
+            "0.375 × 100 = 37.5%."
+          ],
+          "wrong": [
+            {
+              "answer": "32.5%",
+              "feedback": "Check 3 ÷ 8 again: 8 × 3 = 24 leaves 6, then 60 ÷ 8 = 7 (8 × 7 = 56), giving a 7 in the hundredths place."
+            },
+            {
+              "answer": "60%",
+              "feedback": "6 out of 10 is 60%, while here there are 16 wedges in all. Divide 6 by 16."
+            },
+            {
+              "answer": "6%",
+              "feedback": "6 is the count of winning wedges out of 16, not out of 100."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how friendly denominators like 20 and 25 scale straight to 100—and for trickier denominators like 8, long division gets you the decimal cleanly."
+    },
+    {
+      "heading": "Probability that an event does not happen",
+      "read": [
+        "Every outcome either makes an event happen or does NOT make it happen. Together, an event and its **complement** (the event NOT happening) cover 100% of all possible outcomes.",
+        "That gives us a super useful rule: **`P(event) + P(not event) = 1`**, so **`P(not event) = 1 − P(event)`** (or `100% − P(event)` for percents).",
+        "When you already know `P(event)`—say the chance of rain is `0.28`—subtracting from `1` finds `P(not rain)` right away, even without knowing any outcome counts!"
+      ],
+      "model": {
+        "caption": "Finding the complement with 1 − P(event)",
+        "rows": [
+          ["Event", "P(event)", "How to find P(not event)", "P(not event)"],
+          ["Drawing a red card", "3/10", "1 − 3/10 = 10/10 − 3/10", "7/10"],
+          ["Rain tomorrow", "0.65", "1 − 0.65", "0.35"],
+          ["Winning a prize", "18%", "100% − 18%", "82%"]
+        ]
+      },
+      "example": {
+        "problem": "A weather forecast says the probability of snow tomorrow is 3/8. What is the probability that it does NOT snow tomorrow, written as a decimal?",
+        "steps": [
+          {
+            "say": "Use the complement rule: P(not snow) = 1 − P(snow) = 1 − 3/8.",
+            "why": "Snowing and not snowing cover every possibility, so their probabilities add to 1."
+          },
+          {
+            "say": "Rewrite 1 as 8/8 and subtract: 8/8 − 3/8 = 5/8.",
+            "why": "Match the denominator 8 before subtracting the numerators."
+          },
+          {
+            "say": "Convert 5/8 to a decimal: 5 ÷ 8 = 0.625.",
+            "why": "Dividing the numerator by the denominator writes the fraction as a decimal."
+          }
+        ],
+        "answer": "0.625"
+      },
+      "try_it": [
+        {
+          "question": "A soccer goalie stops a penalty kick with probability 0.28. What is the probability that the goalie does NOT stop the kick?",
+          "kind": "numeric",
+          "answer": "0.72",
+          "hints": [
+            "Stopping the kick and not stopping the kick must add up to 1.",
+            "Subtract 1.00 − 0.28 carefully (watch the regrouping)."
+          ],
+          "solution": [
+            "P(not stopped) = 1 − 0.28 = 0.72.",
+            "Check: 0.28 + 0.72 = 1.00."
+          ],
+          "wrong": [
+            {
+              "answer": "0.82",
+              "feedback": "Check your subtraction with decimals: 0.28 + 0.82 = 1.10, which is more than 1."
+            },
+            {
+              "answer": "0.28",
+              "feedback": "0.28 is the probability the goalie DOES stop the kick. Subtract from 1 for the complement."
+            }
+          ]
+        },
+        {
+          "question": "A bag holds 15 cards numbered 1 through 15. You draw one card without looking. What is the probability of NOT drawing a multiple of 5? Write your answer as a fraction in lowest terms.",
+          "kind": "numeric",
+          "answer": "4/5",
+          "hints": [
+            "First find P(multiple of 5): the multiples of 5 from 1 to 15 are 5, 10, and 15.",
+            "Subtract P(multiple of 5) from 1 (or count how many of the 15 cards are not multiples of 5), then simplify."
+          ],
+          "solution": [
+            "Multiples of 5 from 1 to 15: 5, 10, 15 (3 cards), so P(multiple of 5) = 3/15 = 1/5.",
+            "P(not a multiple of 5) = 1 − 1/5 = 4/5 (or 12/15 = 4/5)."
+          ],
+          "wrong": [
+            {
+              "answer": "1/5",
+              "feedback": "1/5 is the probability of drawing a multiple of 5. The question asks for NOT drawing one—subtract from 1."
+            },
+            {
+              "answer": "10/15",
+              "feedback": "Count the multiples of 5 from 1 to 15 again: 5, 10, and 15 are three cards, leaving twelve other cards."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you see the word NOT in a probability question, subtract from 1 (or 100%)—and double-check that your two probabilities add right back to 1."
+    }
+  ],
+  "mistake": {
+    "problem": "Mia has a bag with 4 red tiles, 5 blue tiles, and 6 yellow tiles. She found the probability of drawing a red tile.",
+    "work": [
+      "Red tiles = 4",
+      "Other tiles = 5 + 6 = 11",
+      "P(red) = 4/11"
+    ],
+    "what_went_wrong": "Mia compared red tiles to the non-red tiles (a part-to-part ratio) instead of comparing red tiles to ALL tiles in the bag.",
+    "fix": "Add every tile to find the total outcomes: 4 + 5 + 6 = 15 total tiles. Then P(red) = 4/15."
+  },
+  "summary": [
+    "Theoretical probability is (favorable outcomes) / (total equally likely outcomes), always between 0 and 1 and simplified to lowest terms.",
+    "You can write any probability as a fraction, a decimal (numerator ÷ denominator), or a percent (decimal × 100).",
+    "An event and its complement add up to 1 (100%), so P(not event) = 1 − P(event)."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A jar holds 30 marbles: 12 blue, 8 white, and 10 green. You draw one marble without looking. What is P(green) as a fraction in lowest terms?",
+      "kind": "numeric",
+      "answer": "1/3",
+      "hints": [
+        "Write the number of green marbles over the total number of marbles (30).",
+        "Divide numerator and denominator by 10."
+      ],
+      "solution": [
+        "Green marbles = 10, total marbles = 30.",
+        "P(green) = 10/30 = 1/3."
+      ],
+      "wrong": [
+        {
+          "answer": "1/2",
+          "feedback": "10/20 is 1/2, yet there are 30 marbles in all (12 + 8 + 10), not 20."
+        },
+        {
+          "answer": "3/10",
+          "feedback": "Check the fraction carefully: 10 out of 30 simplifies by dividing both by 10."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A standard 6-sided number cube is rolled once. What is the probability of rolling a number less than 5? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "2/3",
+      "hints": [
+        "List the numbers on a 6-sided cube that are strictly less than 5.",
+        "Put that count over 6, then divide top and bottom by 2."
+      ],
+      "solution": [
+        "Numbers less than 5 are 1, 2, 3, and 4 (4 favorable outcomes).",
+        "Total outcomes = 6.",
+        "P(less than 5) = 4/6 = 2/3."
+      ],
+      "wrong": [
+        {
+          "answer": "5/6",
+          "feedback": "'Less than 5' does not include 5 itself. Count only 1, 2, 3, and 4."
+        },
+        {
+          "answer": "1/3",
+          "feedback": "1/3 is 2/6, which counts only two numbers. There are four numbers less than 5 on a number cube."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "One letter is chosen at random from the word GEOMETRY. What is the probability of choosing a vowel (A, E, I, O, or U), written as a decimal?",
+      "kind": "numeric",
+      "answer": "0.375",
+      "hints": [
+        "Count all 8 letters in GEOMETRY, and count how many are vowels (do not skip the repeated E).",
+        "Write the fraction over 8 and divide numerator by denominator."
+      ],
+      "solution": [
+        "GEOMETRY has 8 letters. The vowels are E, O, and E (3 vowels).",
+        "P(vowel) = 3/8.",
+        "3 ÷ 8 = 0.375."
+      ],
+      "wrong": [
+        {
+          "answer": "0.25",
+          "feedback": "Count both E's in GEOMETRY: E, O, and E make 3 vowels out of 8 letters, not 2 out of 8."
+        },
+        {
+          "answer": "0.38",
+          "feedback": "Do not round 3 ÷ 8; divide all the way to the thousandths place."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "In a ring-toss booth, the probability of winning a keychain is 7/12. What is the probability of NOT winning a keychain?",
+      "kind": "numeric",
+      "answer": "5/12",
+      "hints": [
+        "Subtract the probability of winning from 1.",
+        "Write 1 as 12/12, then subtract 7/12."
+      ],
+      "solution": [
+        "P(not winning) = 1 − 7/12 = 12/12 − 7/12 = 5/12."
+      ],
+      "wrong": [
+        {
+          "answer": "7/5",
+          "feedback": "Probability can never be greater than 1. Subtract 7/12 from 12/12."
+        },
+        {
+          "answer": "6/12",
+          "feedback": "Check 12 − 7 carefully so that both probabilities add up to 12/12."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A bakery packs 25 muffins into a box: 7 blueberry, 9 chocolate chip, and the rest banana nut. You pick one muffin without looking. What is the probability of picking a banana nut muffin, written as a percent?",
+      "kind": "multiple_choice",
+      "choices": ["36%", "28%", "64%", "9%"],
+      "answer": "36%",
+      "hints": [
+        "First subtract 7 + 9 from 25 to find how many banana nut muffins are in the box.",
+        "Write that count over 25, then scale to 100."
+      ],
+      "solution": [
+        "Banana nut muffins = 25 − (7 + 9) = 25 − 16 = 9.",
+        "P(banana nut) = 9/25 = 36/100 = 36%."
+      ],
+      "wrong": [
+        {
+          "answer": "28%",
+          "feedback": "28% (7/25) is the probability of picking blueberry. First subtract 7 + 9 from 25 to count banana nut muffins."
+        },
+        {
+          "answer": "64%",
+          "feedback": "64% (16/25) is the probability of picking blueberry OR chocolate chip. Subtract 16 from 25 for banana nut."
+        },
+        {
+          "answer": "9%",
+          "feedback": "9 is the count of banana nut muffins out of 25, not out of 100."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A raffle has 50 tickets numbered 1 through 50. Every ticket ending in 0 wins a small prize, and tickets 15 and 35 win a grand prize. If one ticket is drawn at random, what is the probability that it wins NO prize at all? Write your answer as a fraction.",
+      "kind": "numeric",
+      "answer": "43/50",
+      "hints": [
+        "List every winning ticket: numbers ending in 0 (10, 20, 30, 40, 50) plus 15 and 35.",
+        "Find P(wins a prize), then subtract from 1."
+      ],
+      "solution": [
+        "Winning tickets: 10, 20, 30, 40, 50, 15, and 35 (7 winning tickets).",
+        "Non-winning tickets = 50 − 7 = 43.",
+        "P(no prize) = 43/50."
+      ],
+      "wrong": [
+        {
+          "answer": "7/50",
+          "feedback": "7/50 is the probability of WINNING a prize. The question asks for the probability of winning NO prize."
+        },
+        {
+          "answer": "45/50",
+          "feedback": "Don't forget tickets 15 and 35! Count all 7 winning tickets before subtracting from 50."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "In a school orchestra of 45 musicians, 18 play violin, 12 play cello, and the rest play woodwinds or brass. One musician is picked at random to introduce the concert. What is the probability that the musician does NOT play violin? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "3/5",
+      "hints": [
+        "Find how many musicians do not play violin: 45 − 18 (or simplify 18/45 first and subtract from 1).",
+        "Simplify the fraction by dividing numerator and denominator by 9."
+      ],
+      "solution": [
+        "Musicians who do not play violin = 45 − 18 = 27.",
+        "P(not violin) = 27/45 = 3/5 (dividing top and bottom by 9)."
+      ],
+      "wrong": [
+        {
+          "answer": "2/5",
+          "feedback": "2/5 (18/45) is the probability of picking a violin player. Subtract from 1 to find the probability of NOT picking a violin player."
+        },
+        {
+          "answer": "15/45",
+          "feedback": "Watch out: cello players aren't the only non-violinists. Subtract 18 from 45 to include everyone who doesn't play violin."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A spinner has 5 equal sections labeled A, B, C, D, and E. The probability of landing on a vowel (A or E) is 2/5. Which statement must be true about landing on a consonant (B, C, or D)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The probability of landing on a consonant is 3/5, because 2/5 + 3/5 = 1.",
+        "The probability of landing on a consonant is 2/3, because there are 2 vowels and 3 consonants.",
+        "The probability of landing on a consonant is 3/5, because you always subtract 2 from both parts of 2/5.",
+        "The probability of landing on a consonant is 5/2, because you flip the fraction for the opposite event."
+      ],
+      "answer": "The probability of landing on a consonant is 3/5, because 2/5 + 3/5 = 1.",
+      "hints": [
+        "Every section is either a vowel or a consonant.",
+        "An event and its complement always add up to 1."
+      ],
+      "solution": [
+        "Landing on a consonant is the complement of landing on a vowel.",
+        "So P(consonant) = 1 − 2/5 = 3/5, because 2/5 + 3/5 = 1."
+      ],
+      "wrong": [
+        {
+          "answer": "The probability of landing on a consonant is 2/3, because there are 2 vowels and 3 consonants.",
+          "feedback": "2/3 compares vowels to consonants, rather than consonants to all 5 sections."
+        },
+        {
+          "answer": "The probability of landing on a consonant is 3/5, because you always subtract 2 from both parts of 2/5.",
+          "feedback": "Check the reasoning: subtracting 2 from both parts of 2/5 would give 0/3, not 3/5. The denominator stays 5 because total sections stay 5."
+        },
+        {
+          "answer": "The probability of landing on a consonant is 5/2, because you flip the fraction for the opposite event.",
+          "feedback": "Flipping 2/5 gives 5/2 = 2.5, which is greater than 1 and impossible as a probability."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Sam says the probability of rolling a 7 on a standard 6-sided number cube is 1/6 because 7 is one number. Why is Sam incorrect?",
+      "kind": "multiple_choice",
+      "choices": [
+        "7 is not one of the 6 outcomes on the number cube, so there are 0 favorable outcomes and the probability is 0.",
+        "A standard number cube has 7 sides, so the probability is 1/7.",
+        "7 is greater than 6, so the probability must be greater than 1.",
+        "You have to roll the cube 7 times first before finding the probability."
+      ],
+      "answer": "7 is not one of the 6 outcomes on the number cube, so there are 0 favorable outcomes and the probability is 0.",
+      "hints": [
+        "List the numbers actually printed on a standard 6-sided number cube.",
+        "How many faces show a 7?"
+      ],
+      "solution": [
+        "A standard number cube only has faces 1, 2, 3, 4, 5, and 6.",
+        "Zero faces show 7, so P(7) = 0/6 = 0."
+      ],
+      "wrong": [
+        {
+          "answer": "A standard number cube has 7 sides, so the probability is 1/7.",
+          "feedback": "A standard 6-sided cube only has sides 1 through 6."
+        },
+        {
+          "answer": "7 is greater than 6, so the probability must be greater than 1.",
+          "feedback": "Probability can never be greater than 1—rolling a 7 on faces 1–6 is impossible, which means probability 0."
+        },
+        {
+          "answer": "You have to roll the cube 7 times first before finding the probability.",
+          "feedback": "Theoretical probability comes from counting favorable faces out of total faces, without rolling first."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Simplify 24/64 to lowest terms as a fraction.",
+      "kind": "multiple_choice",
+      "choices": ["3/8", "6/16", "12/32", "4/9"],
+      "answer": "3/8",
+      "hints": [
+        "Find the greatest common factor of 24 and 64.",
+        "Divide both 24 and 64 by 8."
+      ],
+      "solution": [
+        "24 ÷ 8 = 3 and 64 ÷ 8 = 8.",
+        "24/64 = 3/8."
+      ],
+      "wrong": [
+        {
+          "answer": "6/16",
+          "feedback": "6 and 16 are both even—divide both by 2 again to reach lowest terms."
+        },
+        {
+          "answer": "12/32",
+          "feedback": "12/32 can still be simplified further. Keep dividing by common factors."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Put these numbers in order from least to greatest: 0.62, 5/8, 60%.",
+      "kind": "multiple_choice",
+      "choices": [
+        "60%, 0.62, 5/8",
+        "5/8, 60%, 0.62",
+        "0.62, 5/8, 60%",
+        "60%, 5/8, 0.62"
+      ],
+      "answer": "60%, 0.62, 5/8",
+      "hints": [
+        "Convert all three numbers into decimals so they are easier to compare side by side.",
+        "60% = 0.60 and 5 ÷ 8 = 0.625. Now compare 0.60, 0.62, and 0.625."
+      ],
+      "solution": [
+        "60% = 0.60.",
+        "5/8 = 5 ÷ 8 = 0.625.",
+        "In order from least to greatest: 0.60 < 0.62 < 0.625, which is 60%, 0.62, 5/8."
+      ],
+      "wrong": [
+        {
+          "answer": "5/8, 60%, 0.62",
+          "feedback": "Convert 5/8 to a decimal (5 ÷ 8 = 0.625)—it is actually the largest of the three numbers, not the smallest."
+        },
+        {
+          "answer": "0.62, 5/8, 60%",
+          "feedback": "60% equals 0.60, which is smaller than 0.62, not larger."
+        },
+        {
+          "answer": "60%, 5/8, 0.62",
+          "feedback": "Compare 0.620 and 0.625 in the thousandths place: 0.625 is slightly larger than 0.62."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A game bag holds 40 tokens colored red, blue, or green. The probability of drawing a red token is 0.35, and the probability of drawing a blue token is 2/5. If you draw one token at random, what is the probability of drawing a green token? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "1/4",
+      "hints": [
+        "Convert 0.35 and 2/5 to the same form (decimals or fractions with denominator 100).",
+        "The probabilities of red, blue, and green must add up to 1. Subtract red and blue from 1."
+      ],
+      "solution": [
+        "2/5 = 0.40.",
+        "Red + blue = 0.35 + 0.40 = 0.75 (or 14 + 16 = 30 out of 40 tokens).",
+        "P(green) = 1 − 0.75 = 0.25 = 1/4."
+      ],
+      "wrong": [
+        {
+          "answer": "3/4",
+          "feedback": "3/4 (0.75) is the probability of drawing red OR blue. Subtract from 1 to find green."
+        },
+        {
+          "answer": "13/20",
+          "feedback": "Check your conversion of 2/5: 2/5 = 0.40, not 0.04. Add 0.35 + 0.40, then subtract from 1."
+        }
+      ]
+    }
+  ]
+}

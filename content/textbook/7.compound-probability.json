@@ -1,0 +1,667 @@
+{
+  "version": 2,
+  "skill_id": "7.compound-probability",
+  "title": "Probability of Compound Events",
+  "hook": "At the lunch counter, you pick 1 sandwich (turkey, cheese, or veggie) and 1 drink (water, milk, or juice)—and then spin a bonus wheel at the register! How many total combinations are possible, and what is the probability of rolling two number cubes and getting a sum of 10 or more? Today you'll learn how to map out every combination so nothing gets missed or counted twice.",
+  "goal": "I can count all outcomes in a sample space using organized lists, tables, or tree diagrams, and find the probability of compound events.",
+  "vocabulary": [
+    {
+      "term": "compound event",
+      "meaning": "an event made up of two or more individual actions happening together or one after another",
+      "example": "Tossing a coin AND rolling a number cube is a compound event."
+    },
+    {
+      "term": "sample space",
+      "meaning": "the complete list of every possible outcome of an experiment",
+      "example": "For tossing two fair coins, the sample space is HH, HT, TH, TT (4 outcomes)."
+    },
+    {
+      "term": "tree diagram",
+      "meaning": "a branching map that lists every option for the first action, then branches out every option for the next action",
+      "example": "From Heads, branches lead to H and T (making HH, HT); from Tails, branches lead to H and T (making TH, TT)."
+    },
+    {
+      "term": "Fundamental Counting Principle",
+      "meaning": "when one action has m choices and a second action has n choices, together there are m × n total outcomes",
+      "example": "3 shirts and 4 pairs of shorts make 3 × 4 = 12 outfits."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A bag holds 4 red, 3 blue, and 5 green marbles. You draw one marble without looking. What is the probability of drawing a blue marble? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "1/4",
+      "hints": [
+        "Add all the marbles together to find the total number of outcomes.",
+        "Write 3 over the total count and simplify."
+      ],
+      "solution": [
+        "Total marbles = 4 + 3 + 5 = 12.",
+        "P(blue) = 3/12 = 1/4."
+      ],
+      "wrong": [
+        {
+          "answer": "1/3",
+          "feedback": "Include the 3 blue marbles in the total count too: 4 + 3 + 5 = 12 marbles, not 9."
+        },
+        {
+          "answer": "3/4",
+          "feedback": "3/4 is the probability of NOT drawing a blue marble. The question asks for blue."
+        }
+      ]
+    },
+    {
+      "question": "What is 2/3 × 3/5? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "2/5",
+      "hints": [
+        "Multiply numerators together and denominators together.",
+        "Simplify 6/15 by dividing top and bottom by 3."
+      ],
+      "solution": [
+        "(2 × 3) / (3 × 5) = 6/15.",
+        "Divide numerator and denominator by 3: 6/15 = 2/5."
+      ],
+      "wrong": [
+        {
+          "answer": "5/8",
+          "feedback": "Multiply across (2 × 3 over 3 × 5) rather than adding numerators and denominators."
+        },
+        {
+          "answer": "10/9",
+          "feedback": "You divided fractions by flipping 3/5. Here the problem is multiplication, so multiply straight across."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Counting outcomes with lists, tables, and the counting rule",
+      "read": [
+        "A **compound event** combines two or more actions, like picking a snack and a drink, or tossing a coin and spinning a wheel. Before finding probability, we need the full **sample space**—every possible combination.",
+        "Three tools keep you organized: an **organized list** (pair every first choice with every second choice in order), a **two-way table** (rows for action 1, columns for action 2), or a **tree diagram** (draw branches from each choice of action 1 to every choice of action 2).",
+        "When you only need the TOTAL count of outcomes, use the **Fundamental Counting Principle**: multiply the number of choices at each step (`m × n`, or `m × n × p` for three steps)."
+      ],
+      "model": {
+        "caption": "Two-way table for tossing a coin (H, T) and spinning a 3-section spinner (1, 2, 3)",
+        "rows": [
+          ["Coin \\ Spinner", "1", "2", "3"],
+          ["Heads (H)", "(H, 1)", "(H, 2)", "(H, 3)"],
+          ["Tails (T)", "(T, 1)", "(T, 2)", "(T, 3)"]
+        ]
+      },
+      "example": {
+        "problem": "At a taco truck, you choose 1 tortilla (corn or flour), 1 filling (beans, chicken, or beef), and 1 salsa (mild or spicy). How many different 3-part tacos are in the sample space?",
+        "steps": [
+          {
+            "say": "Count the choices at each step: 2 tortillas, 3 fillings, and 2 salsas.",
+            "why": "Every combination picks one item from each of the three steps."
+          },
+          {
+            "say": "Picture a tree diagram in words: each of the 2 tortillas branches to 3 fillings (2 × 3 = 6 combinations so far).",
+            "why": "Multiplying counts all pairs from the first two steps."
+          },
+          {
+            "say": "Each of those 6 branches splits into 2 salsas: 6 × 2 = 12 total tacos.",
+            "why": "By the Fundamental Counting Principle, 2 × 3 × 2 = 12."
+          }
+        ],
+        "answer": "12 different tacos"
+      },
+      "try_it": [
+        {
+          "question": "A bike lock has 2 dials: the first dial has letters A, B, C, D and the second dial has digits 1, 2, 3, 4, 5. How many total two-character codes are in the sample space?",
+          "kind": "numeric",
+          "answer": "20",
+          "hints": [
+            "Count how many choices are on the first dial and how many are on the second dial.",
+            "Multiply the two counts together."
+          ],
+          "solution": [
+            "First dial: 4 letters. Second dial: 5 digits.",
+            "Total codes = 4 × 5 = 20."
+          ],
+          "wrong": [
+            {
+              "answer": "9",
+              "feedback": "Each of the 4 letters can pair with ALL 5 digits, so multiply 4 × 5 rather than adding 4 + 5."
+            },
+            {
+              "answer": "16",
+              "feedback": "Check the digit dial carefully: 1, 2, 3, 4, 5 gives 5 digits, not 4."
+            }
+          ]
+        },
+        {
+          "question": "A smoothie shop offers 3 sizes (small, medium, large), 4 flavors (mango, berry, peach, banana), and 2 add-ins (spinach or chia). How many different 3-part smoothies can you order?",
+          "kind": "numeric",
+          "answer": "24",
+          "hints": [
+            "List the number of choices for size, flavor, and add-in.",
+            "Multiply 3 × 4 × 2."
+          ],
+          "solution": [
+            "3 sizes × 4 flavors × 2 add-ins = 12 × 2 = 24 smoothies."
+          ],
+          "wrong": [
+            {
+              "answer": "9",
+              "feedback": "Multiply the counts (3 × 4 × 2) instead of adding 3 + 4 + 2."
+            },
+            {
+              "answer": "12",
+              "feedback": "12 counts only size and flavor. Don't forget to multiply by the 2 add-ins!"
+            }
+          ]
+        }
+      ],
+      "mentor": "Remember: multiply the choices across independent steps, never add them—each branch splits into every option of the next step."
+    },
+    {
+      "heading": "Finding probabilities from tables and tree diagrams",
+      "read": [
+        "Once your organized list, table, or tree diagram shows every equally likely outcome in the **sample space**, finding a compound probability follows the same rule: **`P(event) = (favorable outcomes) / (total outcomes)`**.",
+        "Pay close attention to order! When tossing two coins, getting Heads first then Tails (`HT`) and getting Tails first then Heads (`TH`) are **two separate outcomes** in the 4-outcome sample space (`HH, HT, TH, TT`).",
+        "When the two actions don't affect each other, you can also check your answer by **multiplying each individual probability**: `P(A and B) = P(A) × P(B)`."
+      ],
+      "model": {
+        "caption": "Two-way table of sums when rolling two fair 4-sided dice (numbered 1 to 4)",
+        "rows": [
+          ["Die 1 \\ Die 2", "1", "2", "3", "4"],
+          ["1", "2", "3", "4", "5"],
+          ["2", "3", "4", "5", "6"],
+          ["3", "4", "5", "6", "7"],
+          ["4", "5", "6", "7", "8"]
+        ]
+      },
+      "example": {
+        "problem": "Two fair 4-sided dice (numbered 1 through 4) are rolled, as shown in the table above. What is the probability that the sum is at least 6?",
+        "steps": [
+          {
+            "say": "Count the total outcomes in the 4 × 4 table: 4 × 4 = 16 outcomes.",
+            "why": "Every cell in the table is one equally likely pair."
+          },
+          {
+            "say": "Count every cell with a sum of 6, 7, or 8 ('at least 6' includes 6): three 6s, two 7s, and one 8, making 6 favorable outcomes.",
+            "why": "The table keeps pairs like (2, 4) and (4, 2) separate so none are missed."
+          },
+          {
+            "say": "Write the fraction and simplify: 6/16 = 3/8.",
+            "why": "Divide top and bottom by 2 to write the probability in lowest terms."
+          }
+        ],
+        "answer": "3/8"
+      },
+      "try_it": [
+        {
+          "question": "Three fair coins are tossed at once. The 8 outcomes in the sample space are HHH, HHT, HTH, HTT, THH, THT, TTH, TTT. What is the probability of getting **exactly two heads**? Write your answer as a fraction in lowest terms.",
+          "kind": "numeric",
+          "answer": "3/8",
+          "hints": [
+            "Look through the 8 outcomes and underline every one that has exactly two H's and one T.",
+            "Count how many you underlined and put that over 8."
+          ],
+          "solution": [
+            "Outcomes with exactly two heads: HHT, HTH, and THH (3 outcomes).",
+            "Total outcomes = 8.",
+            "P(exactly 2 heads) = 3/8."
+          ],
+          "wrong": [
+            {
+              "answer": "1/2",
+              "feedback": "HHH has THREE heads, not 'exactly two' heads. Count only HHT, HTH, and THH."
+            },
+            {
+              "answer": "1/8",
+              "feedback": "HHT, HTH, and THH are three distinct outcomes in the sample space, not one."
+            }
+          ]
+        },
+        {
+          "question": "You spin Spinner A (4 equal sections: 1, 2, 3, 4) and Spinner B (3 equal sections: Red, Blue, Green). What is the probability of getting an **even number AND Blue**? Write your answer as a fraction in lowest terms.",
+          "kind": "numeric",
+          "answer": "1/6",
+          "hints": [
+            "Total outcomes = 4 × 3 = 12. Which pairs have an even number (2 or 4) and Blue?",
+            "You can also multiply P(even) × P(Blue): 1/2 × 1/3."
+          ],
+          "solution": [
+            "Total outcomes = 4 × 3 = 12.",
+            "Favorable pairs: (2, Blue) and (4, Blue) (2 outcomes).",
+            "P(even and Blue) = 2/12 = 1/6. (Check: 1/2 × 1/3 = 1/6. ✓)"
+          ],
+          "wrong": [
+            {
+              "answer": "1/12",
+              "feedback": "There are TWO even numbers on Spinner A (2 and 4), so both (2, Blue) and (4, Blue) win!"
+            },
+            {
+              "answer": "5/6",
+              "feedback": "Check the word 'AND': both an even number and Blue must happen at the same time."
+            }
+          ]
+        }
+      ],
+      "mentor": "Two ways to verify your work on independent events: count favorable cells in your table AND multiply P(first) × P(second)—both must agree!"
+    },
+    {
+      "heading": "Multi-stage events and \"at least one\" problems",
+      "read": [
+        "What if one spinner or bag has uneven chances—like a bag with `3` red tokens and `1` gold token? You can still map every stage with a **tree diagram** by writing each branch's probability right on the branch.",
+        "To find the probability of any full path down the tree, **multiply the probabilities along that path**. Check your tree by making sure all final path probabilities add up to `1`.",
+        "For **\"at least one\"** questions—like drawing at least one gold token—you have a neat shortcut: instead of adding three branches together, find the complement **`1 − P(none)`**!"
+      ],
+      "model": {
+        "caption": "Tree diagram in words: drawing twice (putting the first token back) from 3 Red (3/4) and 1 Gold (1/4)",
+        "rows": [
+          ["First draw", "Second draw", "Outcome", "Path probability"],
+          ["Red (3/4)", "Red (3/4)", "(R, R)", "3/4 × 3/4 = 9/16"],
+          ["Red (3/4)", "Gold (1/4)", "(R, G)", "3/4 × 1/4 = 3/16"],
+          ["Gold (1/4)", "Red (3/4)", "(G, R)", "1/4 × 3/4 = 3/16"],
+          ["Gold (1/4)", "Gold (1/4)", "(G, G)", "1/4 × 1/4 = 1/16"]
+        ]
+      },
+      "example": {
+        "problem": "Using the bag above (3 Red and 1 Gold token, putting the first token back before drawing again), what is the probability of drawing at least one Gold token?",
+        "steps": [
+          {
+            "say": "Method 1 — Add the paths with at least one Gold: (R, G), (G, R), and (G, G).",
+            "why": "'At least one' means 1 Gold OR 2 Golds."
+          },
+          {
+            "say": "Add their probabilities: 3/16 + 3/16 + 1/16 = 7/16.",
+            "why": "Adding disjoint paths gives the combined probability."
+          },
+          {
+            "say": "Method 2 — Use the complement: the only path with NO Gold is (R, R) = 9/16, so 1 − 9/16 = 7/16. ✓",
+            "why": "Every outcome either has at least one Gold or zero Golds."
+          }
+        ],
+        "answer": "7/16"
+      },
+      "try_it": [
+        {
+          "question": "A fair coin is tossed twice (sample space: HH, HT, TH, TT). What is the probability of getting **at least one tails**? Write your answer as a fraction in lowest terms.",
+          "kind": "numeric",
+          "answer": "3/4",
+          "hints": [
+            "'At least one tails' means 1 tails OR 2 tails.",
+            "Count which of HH, HT, TH, TT have one or two T's (or use 1 − P(HH))."
+          ],
+          "solution": [
+            "HT, TH, and TT each have at least one tails (3 out of 4 outcomes).",
+            "P(at least one tails) = 3/4. (Or 1 − 1/4 = 3/4.)"
+          ],
+          "wrong": [
+            {
+              "answer": "1/2",
+              "feedback": "Don't forget TT! 'At least one tails' includes getting 1 tails (HT, TH) AND getting 2 tails (TT)."
+            },
+            {
+              "answer": "1/4",
+              "feedback": "1/4 is the probability of getting TWO tails (TT) or ZERO tails (HH)—here we want one OR two tails."
+            }
+          ]
+        },
+        {
+          "question": "A spinner has 5 equal wedges: 2 are silver and 3 are purple. You spin it twice. What is the probability of landing on **silver both times**?",
+          "kind": "numeric",
+          "answer": "4/25",
+          "hints": [
+            "First find P(silver) on one spin.",
+            "Multiply P(silver on spin 1) × P(silver on spin 2)."
+          ],
+          "solution": [
+            "P(silver on one spin) = 2/5.",
+            "P(silver both times) = 2/5 × 2/5 = 4/25."
+          ],
+          "wrong": [
+            {
+              "answer": "4/5",
+              "feedback": "Multiply the denominators as well as the numerators: 5 × 5 = 25, not 5."
+            },
+            {
+              "answer": "2/25",
+              "feedback": "Multiply both numerators: 2 × 2 = 4, not 2."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you see 'at least one,' check whether 1 − P(none) gets you there faster—and always check your branch denominators!"
+    }
+  ],
+  "mistake": {
+    "problem": "Taylor tossed two fair coins and wanted the probability of getting one heads and one tails (in any order).",
+    "work": [
+      "The possible results are: both heads, both tails, or one of each.",
+      "That makes 3 outcomes in the sample space.",
+      "So P(one heads and one tails) = 1/3."
+    ],
+    "what_went_wrong": "Taylor grouped 'one of each' into a single outcome, forgetting that (Heads, Tails) and (Tails, Heads) are TWO separate, equally likely ways to land.",
+    "fix": "Write the complete ordered sample space: HH, HT, TH, TT (4 equally likely outcomes). Two of them (HT and TH) have one heads and one tails, so P(one of each) = 2/4 = 1/2."
+  },
+  "summary": [
+    "Use an organized list, two-way table, or tree diagram to map the full sample space, and multiply the choices at each step (m × n) to count total outcomes.",
+    "Different orders like (H, T) and (T, H) are separate outcomes in the sample space.",
+    "To find the probability of independent compound events, divide favorable outcomes by total outcomes—or multiply the probabilities along the path: P(A) × P(B)."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "An ice cream shop offers 4 flavors and 5 toppings. How many combinations of 1 flavor and 1 topping are in the sample space?",
+      "kind": "numeric",
+      "answer": "20",
+      "hints": [
+        "Each of the 4 flavors can pair with any of the 5 toppings.",
+        "Multiply 4 × 5."
+      ],
+      "solution": [
+        "4 flavors × 5 toppings = 20 combinations."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "Multiply 4 × 5 instead of adding 4 + 5."
+        },
+        {
+          "answer": "16",
+          "feedback": "Check the numbers: 4 flavors and 5 toppings give 4 × 5."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "You roll a fair 6-sided number cube and toss a fair coin. What is the probability of rolling a 5 AND tossing heads? Write your answer as a fraction.",
+      "kind": "numeric",
+      "answer": "1/12",
+      "hints": [
+        "Find P(5) and P(heads), or count total outcomes (6 × 2).",
+        "Multiply 1/6 × 1/2."
+      ],
+      "solution": [
+        "Total outcomes = 6 × 2 = 12, and only (5, H) matches.",
+        "P(5 and heads) = 1/6 × 1/2 = 1/12."
+      ],
+      "wrong": [
+        {
+          "answer": "1/8",
+          "feedback": "Multiply the counts (6 × 2 = 12 outcomes), rather than adding 6 + 2 = 8."
+        },
+        {
+          "answer": "2/3",
+          "feedback": "For 'AND', multiply 1/6 × 1/2 instead of adding 1/6 + 1/2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Three fair coins are tossed (sample space: HHH, HHT, HTH, HTT, THH, THT, TTH, TTT). What is the probability of getting **at least two tails**? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "1/2",
+      "hints": [
+        "'At least two tails' means 2 tails OR 3 tails.",
+        "Count the outcomes with two or three T's out of 8, then simplify."
+      ],
+      "solution": [
+        "Outcomes with 2 or 3 tails: HTT, THT, TTH, and TTT (4 outcomes).",
+        "Total outcomes = 8.",
+        "P(at least 2 tails) = 4/8 = 1/2."
+      ],
+      "wrong": [
+        {
+          "answer": "3/8",
+          "feedback": "Remember 'at least two' includes THREE tails (TTT) too, not only exactly two tails."
+        },
+        {
+          "answer": "1/8",
+          "feedback": "1/8 only counts TTT. Count HTT, THT, and TTH as well."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "You roll a fair 6-sided number cube (1 to 6) and spin a 3-section spinner (A, B, C). What is the probability of rolling an **odd number** AND spinning **C**? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "1/6",
+      "hints": [
+        "Find P(odd on cube) and P(C on spinner).",
+        "Multiply 1/2 × 1/3 (or count the 3 pairs out of 18)."
+      ],
+      "solution": [
+        "Odd numbers are 1, 3, and 5, so P(odd) = 3/6 = 1/2.",
+        "P(C) = 1/3.",
+        "P(odd and C) = 1/2 × 1/3 = 1/6 (or 3/18 = 1/6)."
+      ],
+      "wrong": [
+        {
+          "answer": "1/18",
+          "feedback": "There are THREE odd numbers (1, 3, and 5), so (1, C), (3, C), and (5, C) all win—that's 3 out of 18."
+        },
+        {
+          "answer": "5/6",
+          "feedback": "Multiply P(odd) × P(C) for 'AND', rather than adding 1/2 + 1/3."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A diner's lunch special includes 1 soup (tomato or chicken), 1 sandwich (ham, turkey, or club), and 1 side (chips, apple, or salad). How many different lunch specials include **chicken soup**?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "Chicken soup fixes the soup choice to 1 option.",
+        "Multiply the choices left for sandwich and side: 1 × 3 × 3."
+      ],
+      "solution": [
+        "Total lunch specials = 2 × 3 × 3 = 18.",
+        "With soup fixed as chicken (1 choice), the remaining choices are 3 sandwiches × 3 sides = 9 specials."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "18 is ALL lunch specials, including tomato soup. Count only those with chicken soup."
+        },
+        {
+          "answer": "6",
+          "feedback": "Multiply 3 sandwiches × 3 sides rather than adding 3 + 3."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "You roll two standard 6-sided number cubes and add the numbers. What is the probability that the sum is **10 or greater**? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "1/6",
+      "hints": [
+        "First find the total number of outcomes in the 6 × 6 sample space: 36.",
+        "List every pair whose sum is 10, 11, or 12 (don't forget reversed pairs like (4, 6) and (6, 4)!)."
+      ],
+      "solution": [
+        "Total outcomes = 6 × 6 = 36.",
+        "Sum of 10: (4, 6), (5, 5), (6, 4) → 3 outcomes.",
+        "Sum of 11: (5, 6), (6, 5) → 2 outcomes.",
+        "Sum of 12: (6, 6) → 1 outcome.",
+        "Total favorable = 3 + 2 + 1 = 6, so P(sum >= 10) = 6/36 = 1/6."
+      ],
+      "wrong": [
+        {
+          "answer": "1/9",
+          "feedback": "Make sure to count reversed pairs separately: (4, 6) and (6, 4) are two outcomes, and (5, 6) and (6, 5) are two outcomes."
+        },
+        {
+          "answer": "1/12",
+          "feedback": "'10 or greater' includes sums of 10, 11, AND 12—not only 11 and 12."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A game bag holds 3 red cubes and 5 yellow cubes. You draw one cube, record its color, **put it back**, and draw a second cube. What is the probability that **both cubes are red**?",
+      "kind": "numeric",
+      "answer": "9/64",
+      "hints": [
+        "Find P(red) on a single draw out of the 8 total cubes.",
+        "Because the first cube is put back, the second draw has the exact same probability: multiply 3/8 × 3/8."
+      ],
+      "solution": [
+        "Total cubes = 3 + 5 = 8, so P(red) = 3/8 on each draw.",
+        "P(red, then red) = 3/8 × 3/8 = 9/64."
+      ],
+      "wrong": [
+        {
+          "answer": "3/4",
+          "feedback": "Multiply 3/8 × 3/8 rather than adding 3/8 + 3/8."
+        },
+        {
+          "answer": "6/16",
+          "feedback": "Multiply numerators together (3 × 3) and denominators together (8 × 8) rather than doubling 3/8."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does 2 × 3 = 6 work to count the outcomes of tossing a coin (H, T) and spinning a 3-section spinner (1, 2, 3)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Each of the 2 coin outcomes pairs with all 3 spinner outcomes, making 2 groups of 3 (6 total outcomes).",
+        "You always add 2 + 3 + 1 to get 6 outcomes.",
+        "A coin has 3 sides and a spinner has 2 sides.",
+        "The probability of each outcome is always 1/2 + 1/3."
+      ],
+      "answer": "Each of the 2 coin outcomes pairs with all 3 spinner outcomes, making 2 groups of 3 (6 total outcomes).",
+      "hints": [
+        "Think about the 2 rows in the coin-and-spinner table: one row for Heads, one row for Tails.",
+        "How many pairs are in each row?"
+      ],
+      "solution": [
+        "Heads pairs with 1, 2, 3 (3 outcomes), and Tails pairs with 1, 2, 3 (3 outcomes).",
+        "Two groups of 3 make 2 × 3 = 6 total outcomes."
+      ],
+      "wrong": [
+        {
+          "answer": "You always add 2 + 3 + 1 to get 6 outcomes.",
+          "feedback": "Adding 1 is a coincidence here—for 4 flavors and 5 toppings, 4 + 5 + 1 = 10 would be way short of 4 × 5 = 20!"
+        },
+        {
+          "answer": "A coin has 3 sides and a spinner has 2 sides.",
+          "feedback": "Coins have 2 sides (H and T) and this spinner has 3 sections."
+        },
+        {
+          "answer": "The probability of each outcome is always 1/2 + 1/3.",
+          "feedback": "Each of the 6 equally likely outcomes has probability 1/2 × 1/3 = 1/6, not 1/2 + 1/3."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Priya draws a tree diagram for spinning a 3-color spinner (Red, Blue, Green) twice. Why are (Red, Blue) and (Blue, Red) counted as TWO different outcomes?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The first spin and second spin are separate actions, so getting Red first then Blue is a different path from getting Blue first then Red.",
+        "Spinners always have twice as many colors on the second spin.",
+        "You should never count Red on the second spin.",
+        "Probabilities must always have an even denominator."
+      ],
+      "answer": "The first spin and second spin are separate actions, so getting Red first then Blue is a different path from getting Blue first then Red.",
+      "hints": [
+        "Trace both paths on Priya's tree diagram.",
+        "Do they follow the same branches, or two separate branches?"
+      ],
+      "solution": [
+        "On the tree diagram, (Red, Blue) starts on the Red branch and goes to Blue, while (Blue, Red) starts on the Blue branch and goes to Red.",
+        "Both paths have equal probability (1/9 each), so both must be counted."
+      ],
+      "wrong": [
+        {
+          "answer": "Spinners always have twice as many colors on the second spin.",
+          "feedback": "The spinner keeps the exact same 3 colors on both spins."
+        },
+        {
+          "answer": "You should never count Red on the second spin.",
+          "feedback": "Red is a valid outcome on both spins—even (Red, Red) is in the sample space."
+        },
+        {
+          "answer": "Probabilities must always have an even denominator.",
+          "feedback": "Here there are 3 × 3 = 9 total outcomes, so the denominator is odd (9), not even."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A jar holds 18 buttons: 6 are wooden and the rest are plastic. You pick one button without looking. What is the probability of picking a plastic button? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "2/3",
+      "hints": [
+        "Find how many buttons are plastic (18 − 6), or find P(wooden) and subtract from 1.",
+        "Simplify 12/18 by dividing top and bottom by 6."
+      ],
+      "solution": [
+        "Plastic buttons = 18 − 6 = 12.",
+        "P(plastic) = 12/18 = 2/3."
+      ],
+      "wrong": [
+        {
+          "answer": "1/3",
+          "feedback": "1/3 (6/18) is the probability of picking a WOODEN button. The question asks for plastic."
+        },
+        {
+          "answer": "1/2",
+          "feedback": "6 out of 12 is 1/2, yet there are 18 buttons total, with 12 of them plastic."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A granola recipe calls for 3/4 cup of oats per batch. How many cups of oats do you need for 2/3 of a batch? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "1/2",
+      "hints": [
+        "Multiply 3/4 × 2/3.",
+        "Multiply across to get 6/12, then simplify."
+      ],
+      "solution": [
+        "3/4 × 2/3 = (3 × 2) / (4 × 3) = 6/12 = 1/2 cup."
+      ],
+      "wrong": [
+        {
+          "answer": "1 5/12",
+          "feedback": "Multiply the fractions to find 2/3 OF 3/4 rather than adding 3/4 + 2/3."
+        },
+        {
+          "answer": "9/8",
+          "feedback": "Multiply straight across (3/4 × 2/3) rather than flipping 2/3 to divide."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A bag holds 4 blue marbles and 2 white marbles. You draw one marble, **put it back**, and draw a second marble. What is the probability that you draw **at least one white marble**? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "5/9",
+      "hints": [
+        "First find the probability of drawing NO white marbles (meaning both draws are blue).",
+        "P(blue) = 4/6 = 2/3, so P(blue, then blue) = 2/3 × 2/3. Then subtract from 1."
+      ],
+      "solution": [
+        "On each draw, P(blue) = 4/6 = 2/3 and P(white) = 2/6 = 1/3.",
+        "P(no white, meaning blue both times) = 2/3 × 2/3 = 4/9.",
+        "P(at least one white) = 1 − 4/9 = 5/9. (Check by adding white branches: 1/9 + 2/9 + 2/9 = 5/9. ✓)"
+      ],
+      "wrong": [
+        {
+          "answer": "4/9",
+          "feedback": "4/9 is the probability of getting NO white marbles (both blue). Subtract from 1 to find at least one white."
+        },
+        {
+          "answer": "1/9",
+          "feedback": "1/9 is only the probability of drawing BOTH white (W, W). 'At least one white' also includes (W, B) and (B, W)."
+        },
+        {
+          "answer": "2/9",
+          "feedback": "Check all three paths with at least one white: (W, W) = 1/9, (W, B) = 2/9, and (B, W) = 2/9."
+        }
+      ]
+    }
+  ]
+}

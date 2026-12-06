@@ -1,0 +1,682 @@
+{
+  "version": 2,
+  "skill_id": "7.experimental-probability",
+  "title": "Experimental Probability",
+  "hook": "On paper, a fair 6-sided number cube should land on 6 once out of every 6 rolls. Yet when you roll one 30 times in a board game, you might get 6 eight times—or only twice! How do you calculate probability from actual test results, why doesn't it always match the math prediction, and how can you use test data to predict what happens next?",
+  "goal": "I can find experimental probability from trial results, compare it with theoretical probability, and use probability to predict future outcomes.",
+  "vocabulary": [
+    {
+      "term": "trial",
+      "meaning": "one repetition of an experiment, such as one coin toss, one spin, or one roll",
+      "example": "Spinning a game wheel 40 times means running 40 trials."
+    },
+    {
+      "term": "experimental probability",
+      "meaning": "a probability found from actual trial results: (times the event happened) ÷ (total number of trials)",
+      "example": "If a coin lands on heads 14 times in 25 tosses, the experimental probability of heads is 14/25."
+    },
+    {
+      "term": "relative frequency",
+      "meaning": "another name for experimental probability—how often an event happened compared to total trials",
+      "example": "9 hits in 20 turns at bat is a relative frequency of 9/20, or 0.45."
+    },
+    {
+      "term": "expected count",
+      "meaning": "the predicted number of times an event will happen in future trials, found by multiplying probability × future trials",
+      "example": "With probability 1/4 over 60 trials, the expected count is 1/4 × 60 = 15 times."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A fair 6-sided number cube is rolled once. What is the theoretical probability of rolling a number greater than 4? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "1/3",
+      "hints": [
+        "List the numbers on a 6-sided cube that are strictly greater than 4.",
+        "Put that count over 6 and simplify."
+      ],
+      "solution": [
+        "Numbers greater than 4 are 5 and 6 (2 favorable outcomes).",
+        "Total outcomes = 6.",
+        "P(greater than 4) = 2/6 = 1/3."
+      ],
+      "wrong": [
+        {
+          "answer": "1/2",
+          "feedback": "'Greater than 4' does not include 4 itself—count only 5 and 6."
+        },
+        {
+          "answer": "2/3",
+          "feedback": "Divide both numerator and denominator of 2/6 by 2 to write the fraction in lowest terms."
+        }
+      ]
+    },
+    {
+      "question": "A bag holds 3 gold tokens, 5 silver tokens, and 12 bronze tokens. You pick one without looking. What is the theoretical probability of picking a silver token? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "1/4",
+      "hints": [
+        "First add all the tokens to find the total number of outcomes.",
+        "Write 5 over the total and simplify."
+      ],
+      "solution": [
+        "Total tokens = 3 + 5 + 12 = 20.",
+        "P(silver) = 5/20 = 1/4."
+      ],
+      "wrong": [
+        {
+          "answer": "1/3",
+          "feedback": "Include the 5 silver tokens in the total too: 3 + 5 + 12 = 20 tokens in all, not 15."
+        },
+        {
+          "answer": "5/17",
+          "feedback": "Do not add only gold and bronze in the denominator—all 20 tokens belong in the total."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Finding experimental probability from trials",
+      "read": [
+        "Theoretical probability tells you what *should* happen in a perfect world of equal chances. **Experimental probability** (also called **relative frequency**) tells you what *actually* happened when someone ran **trials** and kept score.",
+        "To find experimental probability, divide the number of times your event happened by the **total number of trials**: **`Experimental P(event) = (event count) / (total trials)`**.",
+        "Watch out when results are listed side by side, like \"18 point-up and 12 point-down.\" Always **add all the counts together** first to get the total number of trials (`18 + 12 = 30`), then simplify your fraction or convert to a decimal or percent."
+      ],
+      "model": {
+        "caption": "Results of 40 spins on a colored wheel",
+        "rows": [
+          ["Color", "Times landed", "Experimental probability"],
+          ["Red", "12", "12/40 = 3/10 (0.30)"],
+          ["Blue", "16", "16/40 = 2/5 (0.40)"],
+          ["Yellow", "8", "8/40 = 1/5 (0.20)"],
+          ["Green", "4", "4/40 = 1/10 (0.10)"]
+        ]
+      },
+      "example": {
+        "problem": "Elena shoots 32 free throws at basketball practice and makes 20 of them. What is her experimental probability of making a free throw, written as a fraction and a percent?",
+        "steps": [
+          {
+            "say": "Identify the event count (20 makes) and total trials (32 shots).",
+            "why": "Experimental probability puts actual successes over total trials."
+          },
+          {
+            "say": "Write the fraction and simplify: 20/32 = (20 ÷ 4) / (32 ÷ 4) = 5/8.",
+            "why": "Divide numerator and denominator by their greatest common factor, 4."
+          },
+          {
+            "say": "Convert 5/8 to a percent: 5 ÷ 8 = 0.625, and 0.625 × 100 = 62.5%.",
+            "why": "Dividing numerator by denominator gives the decimal, then multiplying by 100 gives the percent."
+          }
+        ],
+        "answer": "5/8, or 62.5%"
+      },
+      "try_it": [
+        {
+          "question": "A spinner was spun 50 times and landed on red 20 times, blue 15 times, and green 15 times. What is the experimental probability of landing on red, as a fraction in lowest terms?",
+          "kind": "numeric",
+          "answer": "2/5",
+          "hints": [
+            "Write the count for red (20) over the total number of spins (50).",
+            "Divide top and bottom by 10."
+          ],
+          "solution": [
+            "Red happened 20 times out of 50 spins.",
+            "Experimental P(red) = 20/50 = 2/5."
+          ],
+          "wrong": [
+            {
+              "answer": "2/3",
+              "feedback": "Compare red (20) to ALL 50 spins, not to the 30 non-red spins."
+            },
+            {
+              "answer": "3/5",
+              "feedback": "3/5 (30/50) is the probability of NOT landing on red. Check the red count: 20 out of 50."
+            }
+          ]
+        },
+        {
+          "question": "Leo tested a thumbtack by tossing it onto a mat: it landed point-up 18 times and point-down 12 times. What is the experimental probability that the thumbtack lands point-up, written as a decimal?",
+          "kind": "numeric",
+          "answer": "0.6",
+          "hints": [
+            "First add 18 + 12 to find the total number of tosses.",
+            "Divide 18 by the total number of tosses."
+          ],
+          "solution": [
+            "Total trials = 18 + 12 = 30 tosses.",
+            "Experimental P(point-up) = 18/30 = 3/5 = 0.6."
+          ],
+          "wrong": [
+            {
+              "answer": "1.5",
+              "feedback": "A probability can never be greater than 1! You divided 18 by 12 instead of dividing by the total trials (18 + 12 = 30)."
+            },
+            {
+              "answer": "0.4",
+              "feedback": "0.4 (12/30) is the probability of landing point-down. The question asks for point-up (18 out of 30)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how every row in an experimental probability table adds up to the total trials—and the probabilities always add up to 1."
+    },
+    {
+      "heading": "Comparing experimental and theoretical probability",
+      "read": [
+        "When you toss a fair coin 10 times, getting 7 heads (`0.7`) doesn't mean the coin is broken! In a small number of trials, **experimental probability** bounces around **theoretical probability** because of random chance.",
+        "As you run **more and more trials**, random ups and downs balance out, so the experimental probability usually gets **closer to the theoretical probability**.",
+        "Wait—what if you run HUNDREDS of trials and the experimental probability is still way off from the theoretical prediction? That's a clue that the object might not be fair (for instance, an unbalanced spinner or a weighted die)."
+      ],
+      "model": {
+        "caption": "Coin toss results as the number of trials grows (Theoretical P(heads) = 0.50)",
+        "rows": [
+          ["Total tosses", "Heads count", "Experimental P(heads)", "How close to 0.50?"],
+          ["10", "7", "7/10 = 0.70", "0.20 away (wide gap)"],
+          ["50", "28", "28/50 = 0.56", "0.06 away (closer)"],
+          ["200", "103", "103/200 = 0.515", "0.015 away (very close)"],
+          ["1,000", "496", "496/1000 = 0.496", "0.004 away (almost exact)"]
+        ]
+      },
+      "example": {
+        "problem": "A fair 6-sided number cube is rolled 60 times and lands on 4 seven times. How much lower is the experimental probability than the theoretical probability?",
+        "steps": [
+          {
+            "say": "Find the theoretical probability of rolling a 4: P(4) = 1/6 = 10/60.",
+            "why": "Writing 1/6 with denominator 60 lets us compare directly with 60 rolls."
+          },
+          {
+            "say": "Find the experimental probability from the trials: 7/60.",
+            "why": "7 out of 60 rolls landed on 4."
+          },
+          {
+            "say": "Subtract to find the difference: 10/60 − 7/60 = 3/60 = 1/20 (or 0.05).",
+            "why": "Experimental probability was 1/20 lower than theoretical probability."
+          }
+        ],
+        "answer": "1/20 (or 0.05) lower"
+      },
+      "try_it": [
+        {
+          "question": "A fair coin is tossed 40 times and lands on heads 24 times. What is the difference between the experimental probability and the theoretical probability of heads? Write your answer as a decimal.",
+          "kind": "numeric",
+          "answer": "0.1",
+          "hints": [
+            "Find the experimental probability 24/40 as a decimal, and compare it to the theoretical probability 0.5.",
+            "24 ÷ 40 = 0.6. Now subtract 0.5."
+          ],
+          "solution": [
+            "Experimental P(heads) = 24/40 = 3/5 = 0.6.",
+            "Theoretical P(heads) = 1/2 = 0.5.",
+            "Difference = 0.6 − 0.5 = 0.1."
+          ],
+          "wrong": [
+            {
+              "answer": "0.6",
+              "feedback": "0.6 is the experimental probability itself. Subtract the theoretical probability (0.5) to find the difference."
+            },
+            {
+              "answer": "4",
+              "feedback": "4 is the difference in the COUNT of heads (24 − 20). The question asks for the difference in PROBABILITY (between 0 and 1)."
+            }
+          ]
+        },
+        {
+          "question": "A spinner has 4 equal-looking sections (North, South, East, West). In 200 spins, it lands on North 98 times. What is the most reasonable conclusion?",
+          "kind": "multiple_choice",
+          "choices": [
+            "The spinner is probably not fair, because 98 out of 200 is far from the theoretical 1/4 (50 times).",
+            "The spinner is fair, because any result under 100 is expected.",
+            "The theoretical probability of North must now change to 1/2.",
+            "200 trials are too few to notice a pattern."
+          ],
+          "answer": "The spinner is probably not fair, because 98 out of 200 is far from the theoretical 1/4 (50 times).",
+          "hints": [
+            "If the spinner were fair, how many times out of 200 would you expect it to land on North?",
+            "Compare 98/200 (nearly 1/2) with 1/4."
+          ],
+          "solution": [
+            "For 4 equal sections, theoretical P(North) = 1/4, which predicts 1/4 × 200 = 50 times.",
+            "Landing on North 98 times out of 200 is almost 1/2—nearly double the expected 50—so the spinner is probably weighted or uneven."
+          ],
+          "wrong": [
+            {
+              "answer": "The spinner is fair, because any result under 100 is expected.",
+              "feedback": "With 4 sections, we expect around 50 (one-fourth of 200), not 100."
+            },
+            {
+              "answer": "The theoretical probability of North must now change to 1/2.",
+              "feedback": "Theoretical probability assumes equal sections (1/4). A lopsided test result points to an unfair spinner rather than changing the geometry formula."
+            },
+            {
+              "answer": "200 trials are too few to notice a pattern.",
+              "feedback": "200 spins is plenty of trials to spot a gap as big as 98 versus 50."
+            }
+          ]
+        }
+      ],
+      "mentor": "Remember: small tests bounce around by luck, whereas big differences across hundreds of trials are a real signal."
+    },
+    {
+      "heading": "Predicting future outcomes",
+      "read": [
+        "One of the biggest reasons we calculate probability—whether experimental or theoretical—is to **predict future results** before running a huge number of trials.",
+        "To find the **expected count**, multiply the probability by the number of future trials: **`Expected count = P(event) × total future trials`**.",
+        "Keep in mind that a prediction is an **estimate**, not a guarantee. Saying you expect `45` defective earbuds out of `600` tells a factory roughly what to plan for, even if the real batch turns out to have `43` or `48`."
+      ],
+      "model": {
+        "caption": "Predicting purple draws from a test where 6 out of 25 draws were purple (P = 6/25 = 0.24)",
+        "rows": [
+          ["Future draws", "Calculation", "Expected purple draws"],
+          ["50", "6/25 × 50", "12"],
+          ["100", "6/25 × 100", "24"],
+          ["150", "6/25 × 150", "36"],
+          ["250", "6/25 × 250", "60"]
+        ]
+      },
+      "example": {
+        "problem": "In a quality check at a factory, 3 out of 40 earbuds had a loose wire. If the factory makes 600 earbuds in a day, how many would you expect to have a loose wire?",
+        "steps": [
+          {
+            "say": "Find the experimental probability of a loose wire: P(loose wire) = 3/40.",
+            "why": "3 out of 40 checked earbuds had the issue."
+          },
+          {
+            "say": "Multiply that probability by the 600 total earbuds: (3/40) × 600.",
+            "why": "Expected count = probability × future trials."
+          },
+          {
+            "say": "Divide 600 ÷ 40 = 15, then multiply 3 × 15 = 45.",
+            "why": "Dividing first keeps the numbers smaller and cleaner."
+          }
+        ],
+        "answer": "45 earbuds"
+      },
+      "try_it": [
+        {
+          "question": "During a carnival ring-toss game, Maya lands a ring on a bottle 7 times out of 20 throws. At that rate, how many times would you expect her to land a ring in 120 throws?",
+          "kind": "numeric",
+          "answer": "42",
+          "hints": [
+            "Write Maya's experimental probability as the fraction 7/20.",
+            "Multiply (7/20) × 120 (hint: 120 ÷ 20 = 6)."
+          ],
+          "solution": [
+            "Experimental P(ring) = 7/20.",
+            "Expected count = (7/20) × 120 = 7 × 6 = 42."
+          ],
+          "wrong": [
+            {
+              "answer": "35",
+              "feedback": "Check 120 ÷ 20: it equals 6, not 5, so multiply 7 by 6."
+            },
+            {
+              "answer": "78",
+              "feedback": "That would be 13/20 (misses) instead of 7/20 (hits). Multiply 7/20 × 120."
+            }
+          ]
+        },
+        {
+          "question": "A spinner has a theoretical probability of 3/8 of landing on gold. If you spin it 200 times, how many times would you expect it to land on gold?",
+          "kind": "numeric",
+          "answer": "75",
+          "hints": [
+            "Multiply the probability 3/8 by 200.",
+            "Find 200 ÷ 8 first, then multiply by 3."
+          ],
+          "solution": [
+            "Expected count = (3/8) × 200.",
+            "200 ÷ 8 = 25, and 3 × 25 = 75."
+          ],
+          "wrong": [
+            {
+              "answer": "25",
+              "feedback": "25 is 1/8 of 200. Since the probability is 3/8, multiply 25 by 3."
+            },
+            {
+              "answer": "125",
+              "feedback": "125 is 5/8 of 200 (not landing on gold). Multiply 3/8 × 200."
+            }
+          ]
+        }
+      ],
+      "mentor": "Divide the future trials by the denominator FIRST when it divides evenly—it turns big fraction multiplication into quick mental math!"
+    }
+  ],
+  "mistake": {
+    "problem": "Omar tossed a bottle cap 24 times. It landed flat-side up 9 times and open-side up 15 times. He tried to find the experimental probability of landing flat-side up.",
+    "work": [
+      "Flat-side up = 9",
+      "Open-side up = 15",
+      "P(flat-side up) = 9/15 = 3/5"
+    ],
+    "what_went_wrong": "Omar divided by the count of the other outcome (15) instead of dividing by the total number of tosses (24).",
+    "fix": "Add both counts to check the total trials (9 + 15 = 24), then divide: P(flat-side up) = 9/24 = 3/8."
+  },
+  "summary": [
+    "Experimental probability comes from actual trial results: (times the event happened) ÷ (total number of trials).",
+    "Experimental probability often differs from theoretical probability in a small test, and usually moves closer as you run more trials.",
+    "To predict how many times an event will happen in future trials, multiply the probability by the total number of future trials."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A 6-sided number cube is rolled 60 times and lands on 2 twelve times. What is the experimental probability of rolling a 2? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "1/5",
+      "hints": [
+        "Write the number of 2s rolled (12) over the total rolls (60).",
+        "Divide numerator and denominator by 12."
+      ],
+      "solution": [
+        "Experimental P(2) = 12/60 = 1/5."
+      ],
+      "wrong": [
+        {
+          "answer": "1/6",
+          "feedback": "1/6 is the theoretical probability of rolling a 2 on a fair cube. Here the trials gave 12 out of 60."
+        },
+        {
+          "answer": "1/4",
+          "feedback": "12 out of 48 is 1/4; here there were 60 rolls in all."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "In a class game, 25 students each pulled a mystery prize from a box: 8 got stickers, 11 got pencils, and the rest got erasers. What is the experimental probability of getting an eraser, written as a decimal?",
+      "kind": "numeric",
+      "answer": "0.24",
+      "hints": [
+        "First find how many students got erasers by subtracting 8 + 11 from 25.",
+        "Write that count over 25, then scale to 100 (or divide by 25)."
+      ],
+      "solution": [
+        "Erasers = 25 − (8 + 11) = 25 − 19 = 6.",
+        "Experimental P(eraser) = 6/25 = 24/100 = 0.24."
+      ],
+      "wrong": [
+        {
+          "answer": "0.32",
+          "feedback": "0.32 (8/25) is the experimental probability of getting stickers. First subtract 8 + 11 from 25 for erasers."
+        },
+        {
+          "answer": "0.44",
+          "feedback": "0.44 (11/25) is the experimental probability of getting pencils. Find the eraser count first."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A coin is tossed 80 times and lands on tails 36 times. What is the difference between the theoretical probability of tails (0.5) and this experimental probability, written as a decimal?",
+      "kind": "numeric",
+      "answer": "0.05",
+      "hints": [
+        "Write 36/80 in lowest terms, then convert it to a decimal.",
+        "36/80 = 9/20 = 0.45. Subtract from 0.50."
+      ],
+      "solution": [
+        "Experimental P(tails) = 36/80 = 9/20 = 45/100 = 0.45.",
+        "Theoretical P(tails) = 0.50.",
+        "Difference = 0.50 − 0.45 = 0.05."
+      ],
+      "wrong": [
+        {
+          "answer": "0.45",
+          "feedback": "0.45 is the experimental probability itself. The question asks for the difference between 0.50 and 0.45."
+        },
+        {
+          "answer": "0.5",
+          "feedback": "Check decimal place values: 0.50 − 0.45 is 5 hundredths, not 5 tenths."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Based on her season stats, a basketball player makes 3/4 of her free throws. If she shoots 36 free throws this week, how many would you expect her to make?",
+      "kind": "numeric",
+      "answer": "27",
+      "hints": [
+        "Multiply her probability (3/4) by 36.",
+        "Find 1/4 of 36 first, then multiply by 3."
+      ],
+      "solution": [
+        "Expected makes = (3/4) × 36 = 3 × 9 = 27."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "9 is 1/4 of 36 (the shots missed). Multiply by 3 to get 3/4 of 36."
+        },
+        {
+          "answer": "24",
+          "feedback": "Check 36 ÷ 4: it equals 9, not 8, so multiply 3 × 9."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A shop inspects 50 ceramic mugs from a shipment and finds 4 cracked mugs. If the warehouse ships 1,250 mugs in all, how many mugs would you expect to be cracked?",
+      "kind": "numeric",
+      "answer": "100",
+      "hints": [
+        "Write the experimental probability of a cracked mug as 4/50.",
+        "Multiply (4/50) × 1,250 (notice 1,250 ÷ 50 = 25)."
+      ],
+      "solution": [
+        "Experimental P(cracked) = 4/50.",
+        "Expected cracked mugs = (4/50) × 1,250 = 4 × 25 = 100."
+      ],
+      "wrong": [
+        {
+          "answer": "25",
+          "feedback": "25 is 1,250 ÷ 50 (one mug per 50). Multiply by the 4 cracked mugs found in each 50."
+        },
+        {
+          "answer": "50",
+          "feedback": "Check 1,250 ÷ 50 = 25, then multiply 25 × 4."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "At a school fair, students spun a prize wheel 45 times: it landed on Free Popcorn 15 times, Stickers 18 times, and Try Again 12 times. If 180 more students spin the wheel, how many students would you expect to win a prize (Free Popcorn or Stickers)?",
+      "kind": "numeric",
+      "answer": "132",
+      "hints": [
+        "First add Free Popcorn and Stickers to find how many out of 45 won a prize.",
+        "Multiply (33/45) × 180 (notice 180 ÷ 45 = 4)."
+      ],
+      "solution": [
+        "Prize winners in the test = 15 + 18 = 33 out of 45 spins.",
+        "Experimental P(prize) = 33/45 = 11/15.",
+        "Expected winners in 180 spins = (11/15) × 180 = 11 × 12 = 132."
+      ],
+      "wrong": [
+        {
+          "answer": "48",
+          "feedback": "48 (12/45 × 180) is the number expected to land on Try Again, not win a prize."
+        },
+        {
+          "answer": "60",
+          "feedback": "60 (15/45 × 180) only counts Free Popcorn. Include Stickers too!"
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A spinner has 5 equal sections colored red, blue, green, yellow, and orange. In 25 spins, it lands on red 8 times. Which comparison is correct?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The experimental probability (0.32) is 0.12 greater than the theoretical probability (0.20).",
+        "The theoretical probability (0.32) is 0.12 greater than the experimental probability (0.20).",
+        "The experimental probability (8/17) is greater than the theoretical probability (1/5).",
+        "The experimental and theoretical probabilities are equal because 25 ÷ 5 = 5."
+      ],
+      "answer": "The experimental probability (0.32) is 0.12 greater than the theoretical probability (0.20).",
+      "hints": [
+        "Compute both probabilities as decimals: 8/25 for experimental and 1/5 for theoretical.",
+        "Compare 8/25 = 0.32 with 1/5 = 0.20."
+      ],
+      "solution": [
+        "Experimental P(red) = 8/25 = 32/100 = 0.32.",
+        "Theoretical P(red) = 1/5 = 20/100 = 0.20.",
+        "0.32 − 0.20 = 0.12, so experimental probability is 0.12 greater."
+      ],
+      "wrong": [
+        {
+          "answer": "The theoretical probability (0.32) is 0.12 greater than the experimental probability (0.20).",
+          "feedback": "Look closely at the labels: 0.32 (8/25) came from the 25 spins, so it is the experimental probability, not theoretical."
+        },
+        {
+          "answer": "The experimental probability (8/17) is greater than the theoretical probability (1/5).",
+          "feedback": "Divide by total spins (25), not the 17 non-red spins."
+        },
+        {
+          "answer": "The experimental and theoretical probabilities are equal because 25 ÷ 5 = 5.",
+          "feedback": "5 is what you might expect on average, yet the actual test got 8 reds out of 25."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Jayden rolls a fair 6-sided number cube 12 times and gets a 5 four times (experimental probability 4/12 = 1/3), even though theoretical probability is 1/6. If Jayden rolls the same cube 600 more times, what should he expect?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The overall experimental probability of rolling a 5 will likely move closer to 1/6.",
+        "The number cube will avoid landing on 5 so the 4 extra 5s are canceled out.",
+        "The experimental probability will stay at exactly 1/3 forever.",
+        "The theoretical probability of rolling a 5 changes to 1/3."
+      ],
+      "answer": "The overall experimental probability of rolling a 5 will likely move closer to 1/6.",
+      "hints": [
+        "Think about what happens to experimental probability as the number of trials grows very large.",
+        "Does a number cube 'remember' past rolls?"
+      ],
+      "solution": [
+        "With hundreds more rolls, random streaks in the first 12 rolls are outweighed by long-run behavior, so experimental probability tends to move closer to theoretical probability (1/6)."
+      ],
+      "wrong": [
+        {
+          "answer": "The number cube will avoid landing on 5 so the 4 extra 5s are canceled out.",
+          "feedback": "A number cube has no memory! Future rolls still have a 1/6 chance of 5; the huge number of new rolls gradually shrinks the effect of the first 12."
+        },
+        {
+          "answer": "The experimental probability will stay at exactly 1/3 forever.",
+          "feedback": "Short-term streaks rarely hold over hundreds of trials on a fair cube."
+        },
+        {
+          "answer": "The theoretical probability of rolling a 5 changes to 1/3.",
+          "feedback": "Theoretical probability depends only on the 6 equal faces of the cube, so it stays 1/6."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which plan gives the MOST reliable experimental probability for how often a thumbtack lands point-up?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Tossing the thumbtack 500 times and recording every result",
+        "Tossing the thumbtack 5 times and recording every result",
+        "Assuming 1/2 without tossing because there are two ways it can land",
+        "Tossing the thumbtack 10 times and stopping as soon as it lands point-up"
+      ],
+      "answer": "Tossing the thumbtack 500 times and recording every result",
+      "hints": [
+        "Does a thumbtack have two equally shaped sides like a coin?",
+        "Does more trials make experimental probability more reliable or less reliable?"
+      ],
+      "solution": [
+        "A thumbtack is uneven, so you cannot use theoretical 1/2—you need trials.",
+        "Running 500 trials gives a far more stable and reliable estimate than 5 or 10 trials."
+      ],
+      "wrong": [
+        {
+          "answer": "Tossing the thumbtack 5 times and recording every result",
+          "feedback": "5 trials is too small; one lucky or unlucky bounce changes the answer by 0.20."
+        },
+        {
+          "answer": "Assuming 1/2 without tossing because there are two ways it can land",
+          "feedback": "Two outcomes are only 1/2 each when they are equally likely. A flat head and a sharp point are not equally balanced."
+        },
+        {
+          "answer": "Tossing the thumbtack 10 times and stopping as soon as it lands point-up",
+          "feedback": "Stopping early biases the experiment and leaves too few trials."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A deck has 24 cards numbered 1 through 24. You draw one card at random. What is the probability of drawing a number divisible by 6? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "1/6",
+      "hints": [
+        "List all multiples of 6 from 1 to 24.",
+        "Put that count over 24 and simplify."
+      ],
+      "solution": [
+        "Multiples of 6 from 1 to 24: 6, 12, 18, and 24 (4 cards).",
+        "P(divisible by 6) = 4/24 = 1/6."
+      ],
+      "wrong": [
+        {
+          "answer": "1/4",
+          "feedback": "6/24 is 1/4, yet there are only 4 multiples of 6 between 1 and 24."
+        },
+        {
+          "answer": "5/6",
+          "feedback": "5/6 is the probability of NOT drawing a multiple of 6."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "The probability that the morning school bus arrives on time is 0.83. What is the probability that the bus does NOT arrive on time?",
+      "kind": "numeric",
+      "answer": "0.17",
+      "hints": [
+        "An event and its complement add up to 1.",
+        "Subtract 1.00 − 0.83."
+      ],
+      "solution": [
+        "P(not on time) = 1 − 0.83 = 0.17."
+      ],
+      "wrong": [
+        {
+          "answer": "0.27",
+          "feedback": "Check your regrouping when subtracting 1.00 − 0.83: 0.83 + 0.27 = 1.10, which is too big."
+        },
+        {
+          "answer": "0.83",
+          "feedback": "0.83 is the probability the bus DOES arrive on time. Subtract from 1."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "In a first test of 40 spins on a wheel, 10 landed on gold. In a second test of 60 spins on the same wheel, 20 landed on gold. Combining ALL trials from both tests, what is the overall experimental probability of landing on gold? Write your answer as a fraction in lowest terms.",
+      "kind": "numeric",
+      "answer": "3/10",
+      "hints": [
+        "Do NOT average 10/40 and 20/60 directly because the two tests had different numbers of spins.",
+        "Add the total gold spins together, and add the total spins from both tests together."
+      ],
+      "solution": [
+        "Total gold spins = 10 + 20 = 30.",
+        "Total spins across both tests = 40 + 60 = 100.",
+        "Overall experimental P(gold) = 30/100 = 3/10 (or 0.3)."
+      ],
+      "wrong": [
+        {
+          "answer": "7/24",
+          "feedback": "You averaged 1/4 and 1/3, which treats 40 spins and 60 spins as equal. Combine total gold counts and total spins instead."
+        },
+        {
+          "answer": "1/2",
+          "feedback": "30 out of 60 is 1/2, yet there were 40 + 60 = 100 spins in total."
+        }
+      ]
+    }
+  ]
+}
