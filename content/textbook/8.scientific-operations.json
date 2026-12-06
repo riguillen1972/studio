@@ -1,0 +1,825 @@
+{
+  "version": 2,
+  "skill_id": "8.scientific-operations",
+  "title": "Operations with Scientific Notation",
+  "hook": "Earth orbits about 1.5 × 10^8 kilometers from the Sun, while Neptune is about 4.5 × 10^9 kilometers away. How many times farther is Neptune than Earth, and what is their combined distance—without writing out strings of zeros in standard form?",
+  "goal": "I can multiply, divide, add, and subtract numbers in scientific notation and write every answer in proper scientific notation.",
+  "vocabulary": [
+    {
+      "term": "scientific notation",
+      "meaning": "a number written as a × 10^n where 1 ≤ |a| < 10 and n is an integer",
+      "example": "3.6 × 10^8 and 2.5 × 10^-4 are in scientific notation, while 36 × 10^7 is not."
+    },
+    {
+      "term": "coefficient",
+      "meaning": "the first factor a in a × 10^n, which must be at least 1 and less than 10",
+      "example": "In 4.8 × 10^5, the coefficient is 4.8."
+    },
+    {
+      "term": "power of 10",
+      "meaning": "10 raised to an integer exponent, such as 10^6 or 10^-3",
+      "example": "Multiplying 10^5 × 10^-2 gives 10^3."
+    },
+    {
+      "term": "adjusting (re-normalizing)",
+      "meaning": "rewriting a product, quotient, sum, or difference so 1 ≤ |a| < 10 and updating the exponent on 10 to keep the value unchanged",
+      "example": "24 × 10^8 becomes 2.4 × 10^9, and 0.6 × 10^5 becomes 6 × 10^4."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Write 0.00072 in scientific notation.",
+      "kind": "multiple_choice",
+      "choices": [
+        "7.2 × 10^-4",
+        "7.2 × 10^4",
+        "7.2 × 10^-3",
+        "72 × 10^-5"
+      ],
+      "answer": "7.2 × 10^-4",
+      "hints": [
+        "Move the decimal point right until it lands after the first nonzero digit (between 7 and 2).",
+        "Count every place moved—three 0s plus the 7—and use a negative exponent because 0.00072 is less than 1."
+      ],
+      "solution": [
+        "Move the decimal point 4 places right from 0.00072 to get 7.2 (1 ≤ 7.2 < 10).",
+        "Because the original number is between 0 and 1, use a negative exponent: 7.2 × 10^-4."
+      ],
+      "wrong": [
+        {
+          "answer": "7.2 × 10^4",
+          "feedback": "7.2 × 10^4 equals 72,000, not 0.00072. Numbers between 0 and 1 need a negative exponent."
+        },
+        {
+          "answer": "7.2 × 10^-3",
+          "feedback": "Count all places moved: across three zeros AND past the 7 makes 4 places, not 3."
+        },
+        {
+          "answer": "72 × 10^-5",
+          "feedback": "72 is not less than 10. Proper scientific notation requires the first factor to satisfy 1 ≤ a < 10."
+        }
+      ]
+    },
+    {
+      "question": "Evaluate 10^5 × 10^-2 ÷ 10^1.",
+      "kind": "numeric",
+      "answer": "100",
+      "hints": [
+        "Use the product rule (add exponents) and quotient rule (subtract exponents) with base 10.",
+        "Compute 5 + (-2) − 1 for the exponent on 10, then evaluate that power of 10."
+      ],
+      "solution": [
+        "10^5 × 10^-2 = 10^(5 + (-2)) = 10^3.",
+        "10^3 ÷ 10^1 = 10^(3 − 1) = 10^2.",
+        "10^2 = 100."
+      ],
+      "wrong": [
+        {
+          "answer": "10",
+          "feedback": "Check the exponents: 5 + (-2) − 1 = 2, and evaluate 10^2 (10 × 10) rather than 10^1."
+        },
+        {
+          "answer": "1000",
+          "feedback": "10^3 is 1,000, which comes before dividing by 10^1."
+        },
+        {
+          "answer": "1000000",
+          "feedback": "Add 5 + (-2) = 3 rather than subtracting -2, then subtract 1."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Multiplying in scientific notation",
+      "read": [
+        "Because multiplication can be regrouped in any order, multiplying two numbers in scientific notation breaks into two quick steps: **multiply the coefficients** together, and **multiply the powers of 10** using the product rule (`10^m × 10^n = 10^(m + n)`).",
+        "Watch out for step 3: if your new coefficient is **10 or greater**, the answer is NOT in proper scientific notation yet! For example, `(4 × 10^5) × (6 × 10^3) = 24 × 10^8`.",
+        "To **adjust** `24 × 10^8`, move the decimal point 1 place left (`24 → 2.4`, which divides by `10`). To keep the total value the same, multiply `10^8` by `10` (adding `1` to the exponent): `24 × 10^8 = (2.4 × 10^1) × 10^8 = 2.4 × 10^9`."
+      ],
+      "model": {
+        "caption": "Multiplying and adjusting to valid scientific notation",
+        "rows": [
+          ["Problem", "Multiply coefficients & powers of 10", "Adjust if a ≥ 10", "Final answer"],
+          ["(4 × 10^5) × (6 × 10^3)", "24 × 10^(5 + 3) = 24 × 10^8", "24 → 2.4 (÷10), so +1 on exponent", "2.4 × 10^9"],
+          ["(5 × 10^-3) × (3.2 × 10^7)", "16 × 10^(-3 + 7) = 16 × 10^4", "16 → 1.6 (÷10), so +1 on exponent", "1.6 × 10^5"]
+        ]
+      },
+      "example": {
+        "problem": "Multiply (4.5 × 10^6) × (4 × 10^-2) and write the result in scientific notation.",
+        "steps": [
+          {
+            "say": "Multiply the coefficients: 4.5 × 4 = 18.",
+            "why": "Group the decimal factors together."
+          },
+          {
+            "say": "Multiply the powers of 10 using the product rule: 10^6 × 10^-2 = 10^(6 + (-2)) = 10^4.",
+            "why": "Same base 10 means we add the integer exponents."
+          },
+          {
+            "say": "Write the unadjusted product: 18 × 10^4. Since 18 ≥ 10, rewrite 18 as 1.8 × 10^1.",
+            "why": "The coefficient must satisfy 1 ≤ a < 10."
+          },
+          {
+            "say": "Combine the powers of 10: (1.8 × 10^1) × 10^4 = 1.8 × 10^5.",
+            "why": "Making 18 ten times smaller (1.8) means making 10^4 ten times larger (10^5)."
+          }
+        ],
+        "answer": "1.8 × 10^5"
+      },
+      "try_it": [
+        {
+          "question": "Multiply (3 × 10^4) × (2.5 × 10^5). Give your answer in scientific notation.",
+          "kind": "multiple_choice",
+          "choices": [
+            "7.5 × 10^9",
+            "7.5 × 10^20",
+            "5.5 × 10^9",
+            "75 × 10^8"
+          ],
+          "answer": "7.5 × 10^9",
+          "hints": [
+            "Multiply 3 × 2.5 for the coefficient, and add 4 + 5 for the exponent on 10.",
+            "Check whether your coefficient is already between 1 and 10."
+          ],
+          "solution": [
+            "Coefficients: 3 × 2.5 = 7.5 (already satisfies 1 ≤ 7.5 < 10).",
+            "Powers of 10: 10^4 × 10^5 = 10^(4 + 5) = 10^9.",
+            "Product: 7.5 × 10^9."
+          ],
+          "wrong": [
+            {
+              "answer": "7.5 × 10^20",
+              "feedback": "Use the product rule for powers of 10: add the exponents (4 + 5), don't multiply them."
+            },
+            {
+              "answer": "5.5 × 10^9",
+              "feedback": "Multiply the coefficients 3 × 2.5 instead of adding 3 + 2.5."
+            },
+            {
+              "answer": "75 × 10^8",
+              "feedback": "75 is not less than 10, so it is not valid scientific notation."
+            }
+          ]
+        },
+        {
+          "question": "Multiply (6 × 10^-3) × (5 × 10^8). Give your answer in scientific notation.",
+          "kind": "multiple_choice",
+          "choices": [
+            "3 × 10^6",
+            "3 × 10^4",
+            "30 × 10^5",
+            "3 × 10^-24"
+          ],
+          "answer": "3 × 10^6",
+          "hints": [
+            "Multiply 6 × 5 and add the exponents -3 + 8.",
+            "You get 30 × 10^5—rewrite 30 as 3 × 10^1 and combine powers of 10."
+          ],
+          "solution": [
+            "6 × 5 = 30, and 10^-3 × 10^8 = 10^(-3 + 8) = 10^5.",
+            "Adjust 30 × 10^5: 30 = 3 × 10^1, so (3 × 10^1) × 10^5 = 3 × 10^6."
+          ],
+          "wrong": [
+            {
+              "answer": "3 × 10^4",
+              "feedback": "When 30 shrinks to 3 (divided by 10), the power of 10 must grow by 10 (10^5 → 10^6), not shrink."
+            },
+            {
+              "answer": "30 × 10^5",
+              "feedback": "30 is greater than 10, so adjust it into proper scientific notation where 1 ≤ a < 10."
+            },
+            {
+              "answer": "3 × 10^-24",
+              "feedback": "Add the exponents (-3 + 8 = 5) instead of multiplying -3 × 8."
+            }
+          ]
+        }
+      ],
+      "mentor": "If your new coefficient is 10 or bigger, move the decimal point left (making the coefficient smaller) and ADD 1 to the exponent (making the power of 10 larger) to stay balanced!"
+    },
+    {
+      "heading": "Dividing in scientific notation",
+      "read": [
+        "To divide numbers in scientific notation, **divide the coefficients** and **divide the powers of 10** using the quotient rule (`10^m ÷ 10^n = 10^(m − n)`).",
+        "Watch two common traps. First, when dividing by a negative exponent, watch the double minus: `10^4 ÷ 10^-2 = 10^(4 − (-2)) = 10^6`.",
+        "Second, if the new coefficient is **less than 1** (like `0.6 × 10^5`), move the decimal point **1 place right** (`0.6 → 6`, multiplying by `10`). To keep the value balanced, divide `10^5` by `10` (subtract `1` from the exponent): `0.6 × 10^5 = (6 × 10^-1) × 10^5 = 6 × 10^4`."
+      ],
+      "model": {
+        "caption": "Dividing and adjusting when a < 1",
+        "rows": [
+          ["Problem", "Divide coefficients & powers of 10", "Adjust if a < 1", "Final answer"],
+          ["(1.8 × 10^7) ÷ (3 × 10^2)", "0.6 × 10^(7 − 2) = 0.6 × 10^5", "0.6 → 6 (×10), so −1 on exponent", "6 × 10^4"],
+          ["(2.4 × 10^5) ÷ (6 × 10^-3)", "0.4 × 10^(5 − (-3)) = 0.4 × 10^8", "0.4 → 4 (×10), so −1 on exponent", "4 × 10^7"]
+        ]
+      },
+      "example": {
+        "problem": "Neptune is about 4.5 × 10^9 km from the Sun and Earth is about 1.5 × 10^8 km from the Sun. How many times as far from the Sun is Neptune compared to Earth?",
+        "steps": [
+          {
+            "say": "Set up the division: (4.5 × 10^9) ÷ (1.5 × 10^8).",
+            "why": "'How many times as far' asks for the ratio of Neptune's distance to Earth's distance."
+          },
+          {
+            "say": "Divide the coefficients: 4.5 ÷ 1.5 = 3.",
+            "why": "1.5 × 3 = 4.5."
+          },
+          {
+            "say": "Divide the powers of 10: 10^9 ÷ 10^8 = 10^(9 − 8) = 10^1.",
+            "why": "Use the quotient rule to subtract exponents."
+          },
+          {
+            "say": "Evaluate 3 × 10^1 = 30 times as far.",
+            "why": "The question asks how many times as far, which is a plain number."
+          }
+        ],
+        "answer": "30 times as far"
+      },
+      "try_it": [
+        {
+          "question": "Divide (2.4 × 10^6) ÷ (8 × 10^2). Give your answer in scientific notation.",
+          "kind": "multiple_choice",
+          "choices": [
+            "3 × 10^3",
+            "3 × 10^5",
+            "0.3 × 10^4",
+            "3 × 10^2"
+          ],
+          "answer": "3 × 10^3",
+          "hints": [
+            "Divide 2.4 ÷ 8 = 0.3, and subtract exponents 6 − 2 = 4.",
+            "Adjust 0.3 × 10^4 so the coefficient is at least 1: 0.3 = 3 × 10^-1."
+          ],
+          "solution": [
+            "2.4 ÷ 8 = 0.3, and 10^6 ÷ 10^2 = 10^(6 − 2) = 10^4.",
+            "Adjust 0.3 × 10^4: (3 × 10^-1) × 10^4 = 3 × 10^3."
+          ],
+          "wrong": [
+            {
+              "answer": "3 × 10^5",
+              "feedback": "When 0.3 grows to 3 (multiplied by 10), the power of 10 must shrink by 10 (10^4 → 10^3), not grow."
+            },
+            {
+              "answer": "0.3 × 10^4",
+              "feedback": "0.3 is less than 1, so it is not valid scientific notation yet. Adjust it so 1 ≤ a < 10."
+            },
+            {
+              "answer": "3 × 10^2",
+              "feedback": "Check the quotient rule: 6 − 2 = 4, and adjusting 0.3 × 10^4 lowers the exponent by 1 to 3."
+            }
+          ]
+        },
+        {
+          "question": "Divide (3.6 × 10^-2) ÷ (4 × 10^-5). Give your answer in scientific notation.",
+          "kind": "multiple_choice",
+          "choices": [
+            "9 × 10^2",
+            "9 × 10^4",
+            "9 × 10^-8",
+            "0.9 × 10^3"
+          ],
+          "answer": "9 × 10^2",
+          "hints": [
+            "Divide 3.6 ÷ 4 = 0.9, and subtract the exponents: -2 − (-5).",
+            "Once you have 0.9 × 10^3, adjust 0.9 to 9 and subtract 1 from the exponent."
+          ],
+          "solution": [
+            "3.6 ÷ 4 = 0.9.",
+            "10^-2 ÷ 10^-5 = 10^(-2 − (-5)) = 10^(-2 + 5) = 10^3.",
+            "Adjust 0.9 × 10^3 = (9 × 10^-1) × 10^3 = 9 × 10^2."
+          ],
+          "wrong": [
+            {
+              "answer": "9 × 10^4",
+              "feedback": "Check the adjustment direction: moving 0.9 right to 9 multiplies by 10, so subtract 1 from the exponent (3 − 1 = 2)."
+            },
+            {
+              "answer": "9 × 10^-8",
+              "feedback": "Watch the quotient rule with negative exponents: -2 − (-5) = -2 + 5 = +3, not -7."
+            },
+            {
+              "answer": "0.9 × 10^3",
+              "feedback": "0.9 is less than 1, so adjust it into proper scientific notation."
+            }
+          ]
+        }
+      ],
+      "mentor": "When your coefficient is less than 1, moving the decimal right makes the coefficient bigger—so you MUST subtract 1 from the exponent to keep the total value the same."
+    },
+    {
+      "heading": "Adding and subtracting in scientific notation",
+      "read": [
+        "Why can't you add `(4.2 × 10^5) + (3 × 10^4)` by adding `4.2 + 3`? Because `10^5` (`100,000`s) and `10^4` (`10,000`s) are different place values! It would be like adding `4.2` dollars and `3` dimes to get `7.2` dollars.",
+        "Instead, **match the powers of 10 first**—usually by rewriting the smaller power up to match the larger power. Since `3 × 10^4 = 0.3 × 10^5` (shifting the decimal 1 place left adds `1` to the exponent), both terms now share `10^5`.",
+        "Once the powers of 10 match, add or subtract the coefficients while keeping the common power of 10: `(4.2 + 0.3) × 10^5 = 4.5 × 10^5`. Finally, check whether the answer needs adjusting so `1 ≤ a < 10`."
+      ],
+      "model": {
+        "caption": "Three steps for adding and subtracting",
+        "rows": [
+          ["Step", "Addition: (4.2 × 10^5) + (3 × 10^4)", "Subtraction: (7.1 × 10^-3) − (6 × 10^-4)"],
+          ["1. Match exponents", "3 × 10^4 = 0.3 × 10^5", "6 × 10^-4 = 0.6 × 10^-3"],
+          ["2. Add/subtract coefficients", "(4.2 + 0.3) × 10^5 = 4.5 × 10^5", "(7.1 − 0.6) × 10^-3 = 6.5 × 10^-3"],
+          ["3. Adjust if needed", "4.5 × 10^5 (already 1 ≤ a < 10)", "6.5 × 10^-3 (already 1 ≤ a < 10)"]
+        ]
+      },
+      "example": {
+        "problem": "Add Earth's and Neptune's distances from the Sun: (4.5 × 10^9) + (1.5 × 10^8). Give your answer in scientific notation.",
+        "steps": [
+          {
+            "say": "Compare the exponents: 10^9 is larger than 10^8, so rewrite 1.5 × 10^8 with 10^9.",
+            "why": "Terms must share the same power of 10 before adding coefficients."
+          },
+          {
+            "say": "Move the decimal 1 place left in 1.5 and add 1 to 8: 1.5 × 10^8 = 0.15 × 10^9.",
+            "why": "Dividing 1.5 by 10 and multiplying 10^8 by 10 keeps the value unchanged."
+          },
+          {
+            "say": "Add the coefficients: (4.5 + 0.15) × 10^9 = 4.65 × 10^9.",
+            "why": "Keep the common power of 10^9."
+          },
+          {
+            "say": "Check scientific notation: 1 ≤ 4.65 < 10, so 4.65 × 10^9 is finished.",
+            "why": "No adjustment is needed."
+          }
+        ],
+        "answer": "4.65 × 10^9 km"
+      },
+      "try_it": [
+        {
+          "question": "Add (6.4 × 10^5) + (5 × 10^4). Give your answer in scientific notation.",
+          "kind": "multiple_choice",
+          "choices": [
+            "6.9 × 10^5",
+            "1.14 × 10^6",
+            "6.9 × 10^9",
+            "1.14 × 10^10"
+          ],
+          "answer": "6.9 × 10^5",
+          "hints": [
+            "Match the powers of 10 by rewriting 5 × 10^4 as a decimal times 10^5.",
+            "5 × 10^4 = 0.5 × 10^5. Now add 6.4 + 0.5 and keep 10^5."
+          ],
+          "solution": [
+            "Rewrite 5 × 10^4 = 0.5 × 10^5.",
+            "Add coefficients: (6.4 + 0.5) × 10^5 = 6.9 × 10^5."
+          ],
+          "wrong": [
+            {
+              "answer": "1.14 × 10^6",
+              "feedback": "You added 6.4 + 5 directly before matching the powers of 10. Rewrite 5 × 10^4 as 0.5 × 10^5 first."
+            },
+            {
+              "answer": "6.9 × 10^9",
+              "feedback": "When adding like powers of 10, keep the common exponent (10^5)—don't add 5 + 4."
+            },
+            {
+              "answer": "1.14 × 10^10",
+              "feedback": "Don't add 6.4 + 5 directly or add exponents when adding; match the powers of 10 to 10^5 first."
+            }
+          ]
+        },
+        {
+          "question": "Subtract (5.2 × 10^6) − (4.7 × 10^6). Give your answer in scientific notation.",
+          "kind": "multiple_choice",
+          "choices": [
+            "5 × 10^5",
+            "0.5 × 10^6",
+            "5 × 10^7",
+            "9.9 × 10^6"
+          ],
+          "answer": "5 × 10^5",
+          "hints": [
+            "The powers of 10 already match (both 10^6), so subtract 5.2 − 4.7.",
+            "Since 0.5 is less than 1, adjust 0.5 × 10^6 into scientific notation."
+          ],
+          "solution": [
+            "(5.2 − 4.7) × 10^6 = 0.5 × 10^6.",
+            "Adjust 0.5 × 10^6 = (5 × 10^-1) × 10^6 = 5 × 10^5."
+          ],
+          "wrong": [
+            {
+              "answer": "0.5 × 10^6",
+              "feedback": "0.5 is less than 1, so adjust it so the coefficient is between 1 and 10."
+            },
+            {
+              "answer": "5 × 10^7",
+              "feedback": "Moving 0.5 to 5 multiplies by 10, so subtract 1 from the exponent (6 − 1 = 5), don't add 1."
+            },
+            {
+              "answer": "9.9 × 10^6",
+              "feedback": "Notice the minus sign: subtract 4.7 from 5.2 rather than adding."
+            }
+          ]
+        }
+      ],
+      "mentor": "Think of matching powers of 10 like lining up place values: rewrite the smaller exponent up to match the larger one, add or subtract the coefficients, then make sure 1 ≤ a < 10."
+    }
+  ],
+  "mistake": {
+    "problem": "Elena multiplied (5 × 10^4) × (6 × 10^3) and wrote her answer in scientific notation.",
+    "work": [
+      "5 × 6 = 30",
+      "10^4 × 10^3 = 10^7",
+      "30 × 10^7 = 3 × 10^6"
+    ],
+    "what_went_wrong": "Elena correctly found 30 × 10^7, then adjusted the exponent in the wrong direction! Dividing 30 by 10 to get 3 made the first factor 10 times smaller, so she needed to multiply 10^7 by 10 (raising the exponent to 8), not divide by 10.",
+    "fix": "30 × 10^7 = (3 × 10^1) × 10^7 = 3 × 10^8."
+  },
+  "summary": [
+    "To multiply or divide in scientific notation, multiply or divide the coefficients, then use the product rule (add exponents) or quotient rule (subtract exponents) on the powers of 10.",
+    "To add or subtract in scientific notation, first rewrite the smaller-exponent term so both terms have the same power of 10, then add or subtract the coefficients.",
+    "Always adjust the final answer so 1 ≤ |a| < 10: moving the decimal left adds to the exponent, and moving the decimal right subtracts from the exponent."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Multiply (7 × 10^5) × (4 × 10^-2). Give your answer in scientific notation.",
+      "kind": "multiple_choice",
+      "choices": [
+        "2.8 × 10^4",
+        "2.8 × 10^2",
+        "28 × 10^3",
+        "2.8 × 10^-9"
+      ],
+      "answer": "2.8 × 10^4",
+      "hints": [
+        "Multiply 7 × 4 and add the exponents 5 + (-2).",
+        "Adjust 28 × 10^3 into proper scientific notation by rewriting 28 as 2.8 × 10^1."
+      ],
+      "solution": [
+        "7 × 4 = 28 and 10^5 × 10^-2 = 10^(5 + (-2)) = 10^3.",
+        "Adjust 28 × 10^3 = (2.8 × 10^1) × 10^3 = 2.8 × 10^4."
+      ],
+      "wrong": [
+        {
+          "answer": "2.8 × 10^2",
+          "feedback": "When 28 shrinks to 2.8 (divided by 10), add 1 to the exponent (3 + 1 = 4) instead of subtracting 1."
+        },
+        {
+          "answer": "28 × 10^3",
+          "feedback": "28 is 10 or greater, so adjust it into valid scientific notation (1 ≤ a < 10)."
+        },
+        {
+          "answer": "2.8 × 10^-9",
+          "feedback": "Add the exponents (5 + (-2) = 3) for the product rule, rather than multiplying 5 × (-2)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Divide (1.5 × 10^3) ÷ (5 × 10^-4). Give your answer in scientific notation.",
+      "kind": "multiple_choice",
+      "choices": [
+        "3 × 10^6",
+        "3 × 10^8",
+        "3 × 10^-2",
+        "0.3 × 10^7"
+      ],
+      "answer": "3 × 10^6",
+      "hints": [
+        "Divide 1.5 ÷ 5 = 0.3, and subtract the exponents: 3 − (-4).",
+        "Adjust 0.3 × 10^7 so the coefficient is between 1 and 10."
+      ],
+      "solution": [
+        "1.5 ÷ 5 = 0.3.",
+        "10^3 ÷ 10^-4 = 10^(3 − (-4)) = 10^7.",
+        "Adjust 0.3 × 10^7 = (3 × 10^-1) × 10^7 = 3 × 10^6."
+      ],
+      "wrong": [
+        {
+          "answer": "3 × 10^8",
+          "feedback": "Moving 0.3 right to 3 multiplies by 10, so subtract 1 from the exponent (7 − 1 = 6)."
+        },
+        {
+          "answer": "3 × 10^-2",
+          "feedback": "Watch the quotient rule: 3 − (-4) = 3 + 4 = 7, not 3 − 4 = -1."
+        },
+        {
+          "answer": "0.3 × 10^7",
+          "feedback": "0.3 is less than 1, so rewrite it in proper scientific notation."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Add (8.5 × 10^4) + (2.5 × 10^4). Give your answer in scientific notation.",
+      "kind": "multiple_choice",
+      "choices": [
+        "1.1 × 10^5",
+        "11 × 10^4",
+        "1.1 × 10^9",
+        "1.1 × 10^3"
+      ],
+      "answer": "1.1 × 10^5",
+      "hints": [
+        "Both terms already have 10^4, so add 8.5 + 2.5 = 11.",
+        "Adjust 11 × 10^4 so the coefficient is less than 10."
+      ],
+      "solution": [
+        "(8.5 + 2.5) × 10^4 = 11 × 10^4.",
+        "Adjust 11 × 10^4 = (1.1 × 10^1) × 10^4 = 1.1 × 10^5."
+      ],
+      "wrong": [
+        {
+          "answer": "11 × 10^4",
+          "feedback": "11 is not less than 10, so adjust it into proper scientific notation."
+        },
+        {
+          "answer": "1.1 × 10^9",
+          "feedback": "Adding powers of 10 keeps the common exponent 10^4 before adjusting (it doesn't add 4 + 4)."
+        },
+        {
+          "answer": "1.1 × 10^3",
+          "feedback": "Dividing 11 by 10 to get 1.1 requires adding 1 to the exponent (4 + 1 = 5), not subtracting 1."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Subtract (4.3 × 10^-2) − (8 × 10^-3). Give your answer in scientific notation.",
+      "kind": "multiple_choice",
+      "choices": [
+        "3.5 × 10^-2",
+        "3.5 × 10^-3",
+        "3.7 × 10^-3",
+        "3.5 × 10^1"
+      ],
+      "answer": "3.5 × 10^-2",
+      "hints": [
+        "Which power of 10 is larger: 10^-2 or 10^-3? (-2 > -3, so 10^-2 is larger!)",
+        "Rewrite 8 × 10^-3 as 0.8 × 10^-2, then subtract from 4.3 × 10^-2."
+      ],
+      "solution": [
+        "Since 10^-2 > 10^-3, rewrite 8 × 10^-3 = 0.8 × 10^-2.",
+        "(4.3 − 0.8) × 10^-2 = 3.5 × 10^-2."
+      ],
+      "wrong": [
+        {
+          "answer": "3.5 × 10^-3",
+          "feedback": "10^-2 is larger than 10^-3, so matching to the larger power keeps 10^-2."
+        },
+        {
+          "answer": "3.7 × 10^-3",
+          "feedback": "Check which exponent is larger (-2 > -3) and match both terms to 10^-2 before subtracting."
+        },
+        {
+          "answer": "3.5 × 10^1",
+          "feedback": "When subtracting matched terms, keep the common power of 10^-2 rather than subtracting the exponents."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A giant redwood tree uses about 1.6 × 10^3 liters of water in a week, while a desert cactus uses about 4 × 10^1 liters. How many times as much water does the redwood tree use?",
+      "kind": "numeric",
+      "answer": "40",
+      "hints": [
+        "Divide the redwood's water (1.6 × 10^3) by the cactus's water (4 × 10^1).",
+        "1.6 ÷ 4 = 0.4, and 10^3 ÷ 10^1 = 10^2. Multiply 0.4 × 100."
+      ],
+      "solution": [
+        "(1.6 × 10^3) ÷ (4 × 10^1) = (1.6 ÷ 4) × 10^(3 − 1) = 0.4 × 10^2.",
+        "0.4 × 100 = 40 times as much water."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "Check 0.4 × 10^2: multiplying 0.4 by 100 shifts the decimal point 2 places to the right, not 1."
+        },
+        {
+          "answer": "400",
+          "feedback": "Check 1.6 ÷ 4 = 0.4: multiplying 0.4 by 10^2 moves the decimal point 2 places right from 0.4, not 3."
+        },
+        {
+          "answer": "1560",
+          "feedback": "Subtracting the cactus's water from the redwood's water (1,560) finds how many MORE liters, not how many TIMES as much. Divide instead of subtracting."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A smartphone flash chip holds 2.5 × 10^11 bytes, and an external card holds 8 × 10^10 bytes. What is the total storage of both together, in bytes (written in scientific notation)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "3.3 × 10^11",
+        "1.05 × 10^12",
+        "1.05 × 10^11",
+        "3.3 × 10^21"
+      ],
+      "answer": "3.3 × 10^11",
+      "hints": [
+        "Rewrite 8 × 10^10 with 10^11 so both storage amounts have the same power of 10.",
+        "8 × 10^10 = 0.8 × 10^11. Now add 2.5 + 0.8."
+      ],
+      "solution": [
+        "Rewrite 8 × 10^10 = 0.8 × 10^11.",
+        "Add: (2.5 + 0.8) × 10^11 = 3.3 × 10^11 bytes."
+      ],
+      "wrong": [
+        {
+          "answer": "1.05 × 10^12",
+          "feedback": "Match the powers of 10 before adding! 8 × 10^10 is 0.8 × 10^11, not 8 × 10^11."
+        },
+        {
+          "answer": "1.05 × 10^11",
+          "feedback": "Add 2.5 + 0.8 after matching exponents, rather than adding 2.5 + 8."
+        },
+        {
+          "answer": "3.3 × 10^21",
+          "feedback": "Keep the matched power of 10^11 when adding, instead of adding 11 + 10."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A rectangular solar panel measures 1.5 × 10^3 millimeters long by 8 × 10^2 millimeters wide. What is the combined area of 2 such solar panels, in square millimeters (written in scientific notation)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "2.4 × 10^6",
+        "1.2 × 10^6",
+        "2.4 × 10^5",
+        "24 × 10^5"
+      ],
+      "answer": "2.4 × 10^6",
+      "hints": [
+        "First find the area of ONE panel by multiplying (1.5 × 10^3) × (8 × 10^2).",
+        "Then multiply that area by 2 for 2 panels, and adjust into proper scientific notation."
+      ],
+      "solution": [
+        "Area of 1 panel = (1.5 × 8) × 10^(3 + 2) = 12 × 10^5 = 1.2 × 10^6 mm^2.",
+        "Area of 2 panels = 2 × (1.2 × 10^6) = 2.4 × 10^6 mm^2."
+      ],
+      "wrong": [
+        {
+          "answer": "1.2 × 10^6",
+          "feedback": "1.2 × 10^6 mm^2 is the area of ONE panel. Multiply by 2 for 2 panels."
+        },
+        {
+          "answer": "2.4 × 10^5",
+          "feedback": "When dividing 24 by 10 to get 2.4, add 1 to the exponent on 10^5 instead of keeping 10^5."
+        },
+        {
+          "answer": "24 × 10^5",
+          "feedback": "24 is not less than 10, so adjust it into valid scientific notation."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why must you match the powers of 10 before adding (3.2 × 10^5) + (4.5 × 10^4)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because 10^5 (hundred-thousands) and 10^4 (ten-thousands) are different place values, much like adding fractions with unlike denominators.",
+        "Because you can only add numbers in scientific notation when their coefficients are whole numbers.",
+        "Because adding 10^5 and 10^4 always makes 10^9.",
+        "Because the distributive property only works when exponents are negative."
+      ],
+      "answer": "Because 10^5 (hundred-thousands) and 10^4 (ten-thousands) are different place values, much like adding fractions with unlike denominators.",
+      "hints": [
+        "Think about what 3.2 × 10^5 (= 320,000) and 4.5 × 10^4 (= 45,000) represent in place value.",
+        "Adding 3.2 + 4.5 = 7.7 would mix up hundred-thousands with ten-thousands."
+      ],
+      "solution": [
+        "3.2 × 10^5 is 320,000, while 4.5 × 10^4 is 45,000—their leading digits sit in different place-value columns.",
+        "Matching both to 10^5 (3.2 × 10^5 + 0.45 × 10^5 = 3.65 × 10^5) lines up the place values so the distributive property applies."
+      ],
+      "wrong": [
+        {
+          "answer": "Because you can only add numbers in scientific notation when their coefficients are whole numbers.",
+          "feedback": "Decimals like 3.2 and 0.45 add together fine once their powers of 10 match."
+        },
+        {
+          "answer": "Because adding 10^5 and 10^4 always makes 10^9.",
+          "feedback": "You never add exponents when adding terms in scientific notation; you keep the matched power of 10."
+        },
+        {
+          "answer": "Because the distributive property only works when exponents are negative.",
+          "feedback": "The distributive property works for all integer exponents once both terms share the same power of 10."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A science calculator displays 4.2E-5 (meaning 4.2 × 10^-5) for a sample mass, and you multiply it by 5 × 10^8. Which result is right in scientific notation?",
+      "kind": "multiple_choice",
+      "choices": [
+        "2.1 × 10^4",
+        "2.1 × 10^2",
+        "21 × 10^3",
+        "2.1 × 10^-40"
+      ],
+      "answer": "2.1 × 10^4",
+      "hints": [
+        "4.2E-5 means 4.2 × 10^-5. Multiply 4.2 × 5 and add the exponents -5 + 8.",
+        "Adjust 21 × 10^3 so the coefficient is between 1 and 10."
+      ],
+      "solution": [
+        "4.2E-5 = 4.2 × 10^-5.",
+        "(4.2 × 5) × 10^(-5 + 8) = 21 × 10^3.",
+        "Adjust 21 × 10^3 = (2.1 × 10^1) × 10^3 = 2.1 × 10^4."
+      ],
+      "wrong": [
+        {
+          "answer": "2.1 × 10^2",
+          "feedback": "When 21 shrinks to 2.1, add 1 to the exponent (3 + 1 = 4) rather than subtracting 1."
+        },
+        {
+          "answer": "21 × 10^3",
+          "feedback": "21 is 10 or greater, so adjust it into proper scientific notation."
+        },
+        {
+          "answer": "2.1 × 10^-40",
+          "feedback": "Add the exponents (-5 + 8 = 3) for the product rule, rather than multiplying -5 × 8."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which standard-form number is equal to 3.09 × 10^-4?",
+      "kind": "multiple_choice",
+      "choices": [
+        "0.000309",
+        "0.00309",
+        "0.0000309",
+        "30,900"
+      ],
+      "answer": "0.000309",
+      "hints": [
+        "A negative exponent means the number is small (less than 1), so move the decimal point left.",
+        "Move the decimal point in 3.09 four places to the left."
+      ],
+      "solution": [
+        "Start at 3.09 and move the decimal point 4 places left: across the 3 (1 place) and three leading zeros (3 more places).",
+        "That gives 0.000309."
+      ],
+      "wrong": [
+        {
+          "answer": "0.00309",
+          "feedback": "Moving 3 places left gives 0.00309. With 10^-4, move 4 places left."
+        },
+        {
+          "answer": "0.0000309",
+          "feedback": "Don't put 4 zeros after the decimal point—crossing the 3 uses up 1 of the 4 places, leaving 3 zeros after the decimal point."
+        },
+        {
+          "answer": "30,900",
+          "feedback": "A negative exponent (-4) makes the number smaller than 1, not large."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Evaluate (10^2)^3 ÷ 10^4.",
+      "kind": "numeric",
+      "answer": "100",
+      "hints": [
+        "Use the power of a power rule on (10^2)^3 by multiplying 2 × 3.",
+        "Then subtract 4 using the quotient rule, and evaluate the power of 10."
+      ],
+      "solution": [
+        "(10^2)^3 = 10^(2 × 3) = 10^6.",
+        "10^6 ÷ 10^4 = 10^(6 − 4) = 10^2 = 100."
+      ],
+      "wrong": [
+        {
+          "answer": "10",
+          "feedback": "Check (10^2)^3: multiply 2 × 3 = 6 rather than adding 2 + 3 = 5."
+        },
+        {
+          "answer": "1000",
+          "feedback": "Check 6 − 4 = 2: evaluate 10^2 (two 10s multiplied) rather than 10^3."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Planet A has a mass of 6.4 × 10^24 kilograms, and Planet B has a mass of 1.6 × 10^24 kilograms. How many times as great is the combined mass of both planets as the mass of a moon that has a mass of 2 × 10^22 kilograms?",
+      "kind": "numeric",
+      "answer": "400",
+      "hints": [
+        "First add the two planets' masses (both already have 10^24).",
+        "Then divide the combined mass (8 × 10^24) by the moon's mass (2 × 10^22)."
+      ],
+      "solution": [
+        "Combined mass = (6.4 + 1.6) × 10^24 = 8 × 10^24 kilograms.",
+        "Divide by the moon's mass: (8 × 10^24) ÷ (2 × 10^22) = (8 ÷ 2) × 10^(24 − 22) = 4 × 10^2.",
+        "Evaluate: 4 × 100 = 400 times as great."
+      ],
+      "wrong": [
+        {
+          "answer": "40",
+          "feedback": "Check the exponent subtraction: 24 − 22 = 2, so multiply 4 by 10^2 (100), not 10^1."
+        },
+        {
+          "answer": "4",
+          "feedback": "Don't forget the powers of 10! 10^24 ÷ 10^22 = 10^2 = 100, so multiply 4 × 100."
+        },
+        {
+          "answer": "320",
+          "feedback": "Add both planets' masses first (6.4 + 1.6 = 8) rather than dividing only Planet A's mass by the moon's mass."
+        }
+      ]
+    }
+  ]
+}

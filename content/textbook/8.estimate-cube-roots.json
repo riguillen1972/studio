@@ -1,0 +1,771 @@
+{
+  "version": 2,
+  "skill_id": "8.estimate-cube-roots",
+  "title": "Estimate Cube Roots",
+  "hook": "You are 3D-printing a cube-shaped storage box with a volume of 50 cubic inches. Since Volume = side^3, each edge has length ∛50 inches—yet your ruler is marked in tenths of an inch, not cube roots! How can you tell which two whole numbers ∛50 lies between and estimate it to one decimal place?",
+  "goal": "I can tell which two whole numbers a cube root lies between, estimate positive and negative cube roots to the nearest tenth, and compare them on a number line.",
+  "vocabulary": [
+    {
+      "term": "cube root",
+      "meaning": "a number whose cube (third power) equals the given number, written with the symbol ∛",
+      "example": "∛64 = 4 because 4^3 = 4 × 4 × 4 = 64, and ∛(-64) = -4 because (-4)^3 = -64."
+    },
+    {
+      "term": "perfect cube",
+      "meaning": "an integer formed by cubing an integer",
+      "example": "1, 8, 27, 64, and 125 are perfect cubes (1^3, 2^3, 3^3, 4^3, and 5^3)."
+    },
+    {
+      "term": "irrational number",
+      "meaning": "a real number whose decimal digits go on forever without repeating and that cannot be written as a fraction of two integers",
+      "example": "Because 50 is not a perfect cube, ∛50 = 3.684... is an irrational number."
+    },
+    {
+      "term": "nearest tenth",
+      "meaning": "rounding a decimal to one digit after the decimal point",
+      "example": "3.684... rounds to 3.7 to the nearest tenth."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "What is (0.4)^3?",
+      "kind": "numeric",
+      "answer": "0.064",
+      "hints": [
+        "Raise 0.4 to the 3rd power by multiplying 0.4 × 0.4 × 0.4.",
+        "4 × 4 × 4 = 64, and each factor of 0.4 has 1 decimal place, so count 3 decimal places in the product."
+      ],
+      "solution": [
+        "(0.4)^3 = 0.4 × 0.4 × 0.4.",
+        "First multiply 0.4 × 0.4 = 0.16.",
+        "Then multiply 0.16 × 0.4 = 0.064."
+      ],
+      "wrong": [
+        {
+          "answer": "0.12",
+          "feedback": "Raising to the 3rd power means multiplying 0.4 by itself three times, not multiplying 0.4 × 3."
+        },
+        {
+          "answer": "0.64",
+          "feedback": "Check the decimal places: three factors of 0.4 give 3 decimal places in total, not 2."
+        },
+        {
+          "answer": "1.2",
+          "feedback": "Exponents mean repeated multiplication (0.4 × 0.4 × 0.4), not 0.4 × 3."
+        }
+      ]
+    },
+    {
+      "question": "Estimate √42 to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "6.5",
+      "hints": [
+        "Trap 42 between two consecutive perfect squares (36 and 49), so √42 is between 6 and 7.",
+        "Since 42 is a bit past halfway between 36 and 49, test the squares of tenths near the middle of 6 and 7 (starting at 6.4^2 and stepping up one tenth)."
+      ],
+      "solution": [
+        "36 < 42 < 49, so 6 < √42 < 7.",
+        "Test tenths: 6.4^2 = 40.96 and 6.5^2 = 42.25.",
+        "42 is much closer to 42.25 than to 40.96 (check: 6.45^2 = 41.6025 < 42, so √42 > 6.45).",
+        "Therefore √42 rounds to 6.5."
+      ],
+      "wrong": [
+        {
+          "answer": "6.4",
+          "feedback": "Compare how close 42 is to 6.4^2 = 40.96 versus the next tenth squared (42.25). Which square is closer to 42?"
+        },
+        {
+          "answer": "6.6",
+          "feedback": "Check 6.6^2 = 43.56—even one tenth below that is already above 42, so √42 must be smaller than 6.6."
+        },
+        {
+          "answer": "21",
+          "feedback": "√42 does not mean 42 ÷ 2. Look for a number that multiplies by itself to get near 42."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Finding the two whole numbers around a cube root",
+      "read": [
+        "A **cube root** (`∛`) undoes cubing. When the number inside is a **perfect cube** like `64`, the answer is a whole number (`∛64 = 4` because `4^3 = 64`). When it isn't, like `∛50`, its decimal goes on forever—yet we can trap it between two whole numbers right away.",
+        "Find the two consecutive **perfect cubes** right below and right above the number. Since `27 < 50 < 64`, taking cube roots keeps the order: `∛27 < ∛50 < ∛64`, which means `3 < ∛50 < 4`.",
+        "To round a cube root to the **nearest whole number**, don't rely only on the gap to the perfect cubes—cubes grow faster as numbers get larger! Checking the halfway number cubed (like `3.5^3 = 42.875`) tells you for sure whether the cube root is below or above `.5`."
+      ],
+      "model": {
+        "caption": "Perfect cubes from 1^3 to 10^3",
+        "rows": [
+          ["Whole number", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
+          ["Perfect cube", "1", "8", "27", "64", "125", "216", "343", "512", "729", "1,000"]
+        ]
+      },
+      "example": {
+        "problem": "Between which two consecutive whole numbers does ∛50 lie, and what is ∛50 rounded to the nearest whole number?",
+        "steps": [
+          {
+            "say": "Find the perfect cubes right below and above 50: 27 < 50 < 64.",
+            "why": "27 = 3^3 and 64 = 4^3 are consecutive perfect cubes."
+          },
+          {
+            "say": "Take cube roots: 3 < ∛50 < 4.",
+            "why": "Larger positive numbers have larger cube roots, so ∛50 sits between 3 and 4."
+          },
+          {
+            "say": "Check the halfway cube: 3.5^3 = 3.5 × 3.5 × 3.5 = 42.875.",
+            "why": "Testing 3.5^3 shows exactly where 3.5 sits compared to ∛50."
+          },
+          {
+            "say": "Since 50 > 42.875, ∛50 > 3.5, so ∛50 rounds up to 4.",
+            "why": "Any number above 3.5 and below 4 rounds to 4 to the nearest whole number."
+          }
+        ],
+        "answer": "∛50 lies between 3 and 4, and rounds to 4."
+      },
+      "try_it": [
+        {
+          "question": "Between which two consecutive whole numbers does ∛100 lie?",
+          "kind": "multiple_choice",
+          "choices": [
+            "3 and 4",
+            "4 and 5",
+            "5 and 6",
+            "9 and 10"
+          ],
+          "answer": "4 and 5",
+          "hints": [
+            "Look at the table of perfect cubes: which two cubes sit right below and right above 100?",
+            "Compare 100 with 4^3 = 64 and 5^3 = 125."
+          ],
+          "solution": [
+            "64 < 100 < 125, and 64 = 4^3 while 125 = 5^3.",
+            "Taking cube roots gives 4 < ∛100 < 5."
+          ],
+          "wrong": [
+            {
+              "answer": "3 and 4",
+              "feedback": "4^3 = 64, which is still smaller than 100, so ∛100 must be greater than 4."
+            },
+            {
+              "answer": "5 and 6",
+              "feedback": "5^3 = 125 is already larger than 100, so ∛100 is less than 5."
+            },
+            {
+              "answer": "9 and 10",
+              "feedback": "That range is for √100 (= 10), not ∛100. Use perfect cubes (4^3 and 5^3), not squares."
+            }
+          ]
+        },
+        {
+          "question": "To the nearest whole number, what is ∛140?",
+          "kind": "numeric",
+          "answer": "5",
+          "hints": [
+            "Trap 140 between the two consecutive perfect cubes right below and above it: 125 and 216.",
+            "Compare 140 to the cube of the halfway decimal between those two whole numbers, which equals 166.375."
+          ],
+          "solution": [
+            "125 < 140 < 216, so 5 < ∛140 < 6.",
+            "Check the halfway cube: 5.5^3 = 166.375.",
+            "Because 140 < 166.375, ∛140 < 5.5, so it rounds to 5."
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "140 is much closer to 125 than to 216 (and the cube of the halfway decimal between those two whole numbers is 166.375, still above 140)."
+            },
+            {
+              "answer": "4",
+              "feedback": "4^3 = 64 and 125 are both smaller than 140, so ∛140 is greater than the cube root of 125."
+            },
+            {
+              "answer": "47",
+              "feedback": "A cube root is not division by 3. Find the whole number whose cube is closest to 140."
+            }
+          ]
+        }
+      ],
+      "mentor": "Keeping the first ten perfect cubes handy makes trapping any cube root fast. Remember to check the halfway point cubed—not halfway between the two perfect cubes!"
+    },
+    {
+      "heading": "Estimating a cube root to one decimal place",
+      "read": [
+        "To estimate `∛50` to the **nearest tenth**, start from the whole-number range `3 < ∛50 < 4`. Because `50` is past `3.5^3 = 42.875` and fairly close to `4^3 = 64`, try cubing tenths above `3.5`, like `3.6` and `3.7`.",
+        "Compute `3.6^3 = 46.656` and `3.7^3 = 50.653`. Since `46.656 < 50 < 50.653`, we know `3.6 < ∛50 < 3.7`.",
+        "Now decide which tenth is closer. Notice `50` is only `0.653` below `50.653`, while it is `3.344` above `46.656`. Even better, checking the midpoint `3.65^3 = 48.627125` proves `∛50 > 3.65`, so `∛50` rounds to `3.7`."
+      ],
+      "model": {
+        "caption": "Zooming in on ∛50 to the nearest tenth",
+        "rows": [
+          ["Test value", "Cube (value^3)", "What it tells us"],
+          ["3.6", "46.656", "Below 50, so ∛50 > 3.6"],
+          ["3.65 (midpoint)", "48.627125", "Still below 50, so ∛50 > 3.65"],
+          ["3.7", "50.653", "Above 50, and closer to 50 than 3.6^3"]
+        ]
+      },
+      "example": {
+        "problem": "Estimate the edge length ∛50 of the 3D-printed storage box to the nearest tenth of an inch.",
+        "steps": [
+          {
+            "say": "Start with the whole numbers: 3^3 = 27 and 4^3 = 64, and 3.5^3 = 42.875, so 3.5 < ∛50 < 4.",
+            "why": "Narrowing to the upper half saves extra multiplying."
+          },
+          {
+            "say": "Cube 3.6 and 3.7: 3.6^3 = 46.656 and 3.7^3 = 50.653.",
+            "why": "Since 46.656 < 50 < 50.653, ∛50 is trapped between 3.6 and 3.7."
+          },
+          {
+            "say": "Check which is closer (or test 3.65^3 = 48.627125): 50.653 − 50 = 0.653, while 50 − 46.656 = 3.344.",
+            "why": "Because 50 > 3.65^3, ∛50 is greater than 3.65."
+          },
+          {
+            "say": "Round to the nearest tenth: 3.7 inches.",
+            "why": "Any number between 3.65 and 3.7 rounds up to 3.7."
+          }
+        ],
+        "answer": "About 3.7 inches"
+      },
+      "try_it": [
+        {
+          "question": "Estimate ∛90 to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "4.5",
+          "hints": [
+            "First trap 90 between 4^3 = 64 and 5^3 = 125. Notice 90 is near the middle of 64 and 125.",
+            "Cube 4.4 and the next tenth up to see which cube is closer to 90."
+          ],
+          "solution": [
+            "64 < 90 < 125, so 4 < ∛90 < 5.",
+            "Test tenths: 4.4^3 = 85.184 and 4.5^3 = 91.125.",
+            "90 is much closer to 91.125 (1.125 away) than to 85.184 (4.816 away), and 4.45^3 ≈ 88.12 < 90.",
+            "So ∛90 ≈ 4.5."
+          ],
+          "wrong": [
+            {
+              "answer": "4.4",
+              "feedback": "Compare 90 with 4.4^3 = 85.184 and the next tenth cubed (91.125)—90 is much closer to 91.125 (and above 4.45^3)."
+            },
+            {
+              "answer": "4.6",
+              "feedback": "Even one tenth below 4.6 already cubes to 91.125 (larger than 90), so ∛90 is less than that."
+            },
+            {
+              "answer": "9.5",
+              "feedback": "9.5^2 is near 90, not 9.5^3. Make sure you are cubing (multiplying three times), not squaring."
+            }
+          ]
+        },
+        {
+          "question": "Estimate ∛150 to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "5.3",
+          "hints": [
+            "Trap 150 between 125 and 216. Since 150 is closer to 125, test tenths in the lower half between 5 and 6.",
+            "Compare 5.2^3 = 140.608, the next tenth cubed (148.877), and 5.4^3 = 157.464."
+          ],
+          "solution": [
+            "125 < 150 < 216, so 5 < ∛150 < 6.",
+            "Test tenths: 5.3^3 = 148.877 and 5.4^3 = 157.464.",
+            "150 is only 1.123 away from 148.877 and 7.464 away from 157.464 (and 5.35^3 ≈ 153.13 > 150).",
+            "So ∛150 ≈ 5.3."
+          ],
+          "wrong": [
+            {
+              "answer": "5.4",
+              "feedback": "Check the tenth right below 5.4: its cube is 148.877, which is much closer to 150 than 5.4^3 = 157.464."
+            },
+            {
+              "answer": "5.2",
+              "feedback": "5.2^3 = 140.608, and even the next tenth up only reaches 148.877 (still below 150), so ∛150 must be larger."
+            }
+          ]
+        }
+      ],
+      "mentor": "You never have to guess blindly! Cube two tenths side by side—or check the .05 midpoint cubed—and the numbers tell you which tenth wins."
+    },
+    {
+      "heading": "Negative cube roots and ordering on a number line",
+      "read": [
+        "With square roots, you cannot take the real square root of a negative number because squaring any real number gives zero or positive. **Cube roots are different!** Multiplying three negative numbers stays negative, so `(-4)^3 = -64`, which means `∛(-64) = -4`.",
+        "That gives a clean rule for estimating negative cube roots: estimate the positive cube root first, then put the minus sign in front (`∛(-n) = -∛n`). For example, since `∛50 ≈ 3.7`, we get `∛(-50) ≈ -3.7`.",
+        "When **ordering** cube roots, square roots, `π`, and fractions on a number line, estimate each irrational number to one decimal place first. Watch negative signs carefully: because `3.7 > 3.1`, on the negative side `-3.7` sits farther left, so `-3.7 < -3.1`."
+      ],
+      "model": {
+        "caption": "Positive and negative cube roots on a number line",
+        "rows": [
+          ["Expression", "Nearest whole range", "Estimate to nearest tenth"],
+          ["∛30", "3 < ∛30 < 4", "3.1 (since 3.1^3 = 29.791)"],
+          ["∛(-30)", "-4 < ∛(-30) < -3", "-3.1 (sits slightly left of -3)"],
+          ["∛50", "3 < ∛50 < 4", "3.7 (since 3.7^3 = 50.653)"],
+          ["∛(-50)", "-4 < ∛(-50) < -3", "-3.7 (sits closer to -4)"]
+        ]
+      },
+      "example": {
+        "problem": "Order these four numbers from least to greatest: -∛30, -3.4, ∛12, √5.",
+        "steps": [
+          {
+            "say": "Estimate -∛30: 3.1^3 = 29.791 and 3.2^3 = 32.768, so ∛30 ≈ 3.1 and -∛30 ≈ -3.1.",
+            "why": "Compare the two negative numbers by estimating -∛30 to the nearest tenth."
+          },
+          {
+            "say": "Order the negatives: -3.4 < -3.1, so -3.4 < -∛30.",
+            "why": "-3.4 is farther left on the number line than -3.1."
+          },
+          {
+            "say": "Compare the positives ∛12 and √5 using 2.25: 2.25^2 = 5.0625 > 5 (so √5 < 2.25), while 2.25^3 ≈ 11.39 < 12 (so ∛12 > 2.25).",
+            "why": "Both sit near 2.2–2.3 (√5 ≈ 2.2 and ∛12 ≈ 2.3), and testing 2.25 separates them cleanly."
+          },
+          {
+            "say": "List all four from least to greatest: -3.4, -∛30, √5, ∛12.",
+            "why": "Negatives come first from left to right, followed by positives."
+          }
+        ],
+        "answer": "-3.4, -∛30, √5, ∛12"
+      },
+      "try_it": [
+        {
+          "question": "Estimate ∛(-75) to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "-4.2",
+          "hints": [
+            "Find the nearest tenth for ∛75 first, then put a negative sign in front.",
+            "Since 4^3 = 64 and 5^3 = 125, test cubes of tenths near the low 4s (such as 4.1^3 and stepping up a tenth)."
+          ],
+          "solution": [
+            "First estimate ∛75: 4.2^3 = 74.088 and 4.3^3 = 79.507.",
+            "75 is much closer to 74.088 than to 79.507 (and 4.25^3 ≈ 76.77 > 75), so ∛75 ≈ 4.2.",
+            "Attach the minus sign: ∛(-75) ≈ -4.2."
+          ],
+          "wrong": [
+            {
+              "answer": "4.2",
+              "feedback": "A negative number has a negative cube root: cubing a negative stays negative, while cubing a positive gives a positive."
+            },
+            {
+              "answer": "-4.3",
+              "feedback": "Check 4.3^3 = 79.507 versus the tenth right below it (whose cube is 74.088). 75 is much closer to 74.088."
+            },
+            {
+              "answer": "-3.8",
+              "feedback": "4^3 = 64 is smaller in size than 75, so ∛75 must be greater than 4 (and ∛(-75) is less than -4)."
+            }
+          ]
+        },
+        {
+          "question": "Which list orders these numbers from least to greatest?",
+          "kind": "multiple_choice",
+          "choices": [
+            "-∛42, -π, ∛24, √10",
+            "-π, -∛42, ∛24, √10",
+            "-∛42, -π, √10, ∛24",
+            "-π, -∛42, √10, ∛24"
+          ],
+          "answer": "-∛42, -π, ∛24, √10",
+          "hints": [
+            "Estimate each number to one decimal place: π ≈ 3.14, √10 is slightly above 3, ∛24 is below 3, and ∛42 is near 3.5.",
+            "Remember that on the negative side, -3.5 is farther left (smaller) than -3.14."
+          ],
+          "solution": [
+            "3.5^3 = 42.875, so ∛42 ≈ 3.5 and -∛42 ≈ -3.5.",
+            "-π ≈ -3.14, so -∛42 < -π.",
+            "∛24 < ∛27 = 3, while √10 > √9 = 3, so ∛24 < √10.",
+            "Order from least to greatest: -∛42, -π, ∛24, √10."
+          ],
+          "wrong": [
+            {
+              "answer": "-π, -∛42, ∛24, √10",
+              "feedback": "Check the negative numbers: ∛42 ≈ 3.5 and π ≈ 3.14, so -3.5 is to the left of -3.14 on the number line."
+            },
+            {
+              "answer": "-∛42, -π, √10, ∛24",
+              "feedback": "Compare ∛24 and √10 against 3: 3^3 = 27 > 24 so ∛24 < 3, while 3^2 = 9 < 10 so √10 > 3."
+            },
+            {
+              "answer": "-π, -∛42, √10, ∛24",
+              "feedback": "Both the negative pair and the positive pair are reversed: -3.5 < -3.14, and ∛24 < 3 < √10."
+            }
+          ]
+        }
+      ],
+      "mentor": "Negative numbers flip the order: since 3.5 > 3.14, -3.5 sits to the left of -3.14, which means -3.5 < -3.14."
+    }
+  ],
+  "mistake": {
+    "problem": "Devon estimated ∛50.",
+    "work": [
+      "49 < 50 < 64",
+      "√49 = 7 and √64 = 8, so ∛50 is between 7 and 8.",
+      "Since 50 is close to 49, ∛50 ≈ 7.1."
+    ],
+    "what_went_wrong": "Devon used perfect squares (7^2 = 49 and 8^2 = 64) instead of perfect cubes! A cube root asks what number multiplied by itself three times—not twice—equals 50.",
+    "fix": "Trap 50 between consecutive perfect cubes: 3^3 = 27 and 4^3 = 64, so 3 < ∛50 < 4. Checking tenths gives 3.6^3 = 46.656 and 3.7^3 = 50.653, so ∛50 ≈ 3.7."
+  },
+  "summary": [
+    "To find the two whole numbers around ∛n, trap n between two consecutive perfect cubes (1, 8, 27, 64, 125, 216, 343, 512, 729, 1,000), and test the .5 midpoint cubed when rounding to the nearest whole number.",
+    "To estimate a cube root to the nearest tenth, cube two neighboring tenths (or the .05 midpoint) and see which tenth's cube is closer.",
+    "Cube roots of negative numbers are negative (∛(-n) = -∛n); estimate each irrational number to one decimal place to compare and order them on a number line."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "To the nearest whole number, what is ∛200?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Trap 200 between two consecutive perfect cubes: 125 and 216.",
+        "Check 5.5^3 = 166.375 to confirm whether ∛200 is above or below 5.5."
+      ],
+      "solution": [
+        "125 < 200 < 216, so 5 < ∛200 < 6.",
+        "5.5^3 = 166.375 < 200, so ∛200 > 5.5.",
+        "Therefore ∛200 rounds up to 6."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "200 is much closer to 216 than to 125 (and 5.5^3 = 166.375 < 200)."
+        },
+        {
+          "answer": "14",
+          "feedback": "14^2 = 196 is for a square root. Use perfect cubes (125 and 216) for a cube root."
+        },
+        {
+          "answer": "7",
+          "feedback": "216 is already greater than 200, so ∛200 must be less than ∛216."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Between which two consecutive integers does ∛(-300) lie?",
+      "kind": "multiple_choice",
+      "choices": [
+        "-7 and -6",
+        "-6 and -5",
+        "-8 and -7",
+        "-18 and -17"
+      ],
+      "answer": "-7 and -6",
+      "hints": [
+        "First find which two positive whole numbers ∛300 lies between using 6^3 = 216 and 7^3 = 343.",
+        "Attach minus signs and check the order from least to greatest."
+      ],
+      "solution": [
+        "216 < 300 < 343, so 6 < ∛300 < 7.",
+        "Negating flips the inequality: (-7)^3 = -343 < -300 < -216 = (-6)^3.",
+        "So ∛(-300) lies between -7 and -6."
+      ],
+      "wrong": [
+        {
+          "answer": "-6 and -5",
+          "feedback": "(-6)^3 = -216, and -300 is farther left (more negative) than -216, so ∛(-300) is less than -6."
+        },
+        {
+          "answer": "-8 and -7",
+          "feedback": "(-7)^3 = -343 is already farther left than -300, so ∛(-300) is between -7 and -6."
+        },
+        {
+          "answer": "-18 and -17",
+          "feedback": "17^2 = 289 and 18^2 = 324 are squares, not cubes. Use perfect cubes around 300."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Estimate ∛300 to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "6.7",
+      "hints": [
+        "6^3 = 216 and 7^3 = 343, so ∛300 is between 6 and 7—closer to 7.",
+        "Cube 6.6 and the next tenth up to see which cube is closer to 300."
+      ],
+      "solution": [
+        "6.6^3 = 287.496 and 6.7^3 = 300.763.",
+        "300 is only 0.763 away from 300.763 (and 6.65^3 ≈ 294.08 < 300).",
+        "So ∛300 ≈ 6.7."
+      ],
+      "wrong": [
+        {
+          "answer": "6.6",
+          "feedback": "Compare 300 with 6.6^3 = 287.496 and the next tenth cubed (300.763)—which cube is almost right on 300?"
+        },
+        {
+          "answer": "6.8",
+          "feedback": "Even one tenth below 6.8 already cubes to 300.763 (above 300), so ∛300 must be smaller."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Estimate ∛(-500) to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "-7.9",
+      "hints": [
+        "Estimate ∛500 first: 7^3 = 343 and 8^3 = 512, so ∛500 is close to 8.",
+        "Test cubes of tenths slightly below 8 and compare 500 to the midpoint 7.95^3 = 502.46."
+      ],
+      "solution": [
+        "7^3 = 343 and 8^3 = 512, so 7 < ∛500 < 8.",
+        "7.9^3 = 493.039 and 8.0^3 = 512. Also 7.95^3 = 502.459875 > 500.",
+        "Since 500 < 7.95^3, ∛500 ≈ 7.9, so ∛(-500) ≈ -7.9."
+      ],
+      "wrong": [
+        {
+          "answer": "-8",
+          "feedback": "Check 7.95^3 ≈ 502.46: since 500 < 502.46, ∛500 is less than 7.95 and rounds down to the tenth below 8 (negated)."
+        },
+        {
+          "answer": "7.9",
+          "feedback": "Don't drop the negative sign! A negative number inside a cube root gives a negative result."
+        },
+        {
+          "answer": "-7.8",
+          "feedback": "7.8^3 = 474.552, and even one tenth higher reaches 493.039 (still below 500), so ∛500 is larger (meaning ∛(-500) is farther left)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A cubic shipping crate has a volume of 400 cubic feet. Estimate the length of one edge of the crate to the nearest tenth of a foot.",
+      "kind": "numeric",
+      "answer": "7.4",
+      "hints": [
+        "For a cube, edge length = ∛Volume = ∛400. Start between 7^3 = 343 and 8^3 = 512.",
+        "Cube 7.3 and the next tenth up, and check 7.35^3 = 397.065 to be sure which tenth is closer."
+      ],
+      "solution": [
+        "343 < 400 < 512, so 7 < ∛400 < 8.",
+        "7.3^3 = 389.017 and 7.4^3 = 405.224.",
+        "Also 7.35^3 = 397.065375 < 400, so ∛400 > 7.35.",
+        "To the nearest tenth, each edge is 7.4 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "7.3",
+          "feedback": "Check 7.35^3 ≈ 397.07: since 400 > 397.07, the edge length is above 7.35 and rounds up."
+        },
+        {
+          "answer": "7.5",
+          "feedback": "Even one tenth below 7.5 cubes to 405.224 (already larger than 400), so ∛400 is smaller."
+        },
+        {
+          "answer": "20",
+          "feedback": "20^2 = 400 is for a square's area. For a cube's volume, find the cube root, not the square root."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Elena is carving a solid cube of ice with a volume of 240 cubic inches for a winter festival display. Estimate the height of the ice cube to the nearest tenth of an inch.",
+      "kind": "numeric",
+      "answer": "6.2",
+      "hints": [
+        "Since 6^3 = 216 and 7^3 = 343, ∛240 is a little above 6.",
+        "Test 6.1^3 and the next two tenths up to see which cube is closest to 240."
+      ],
+      "solution": [
+        "216 < 240 < 343, so 6 < ∛240 < 7.",
+        "6.2^3 = 238.328 and 6.3^3 = 250.047.",
+        "240 is only 1.672 away from 238.328 (and 6.25^3 ≈ 244.14 > 240).",
+        "So the height is about 6.2 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "6.3",
+          "feedback": "Compare 240 to 6.3^3 = 250.047 versus one tenth lower cubed (238.328). Which cube is much closer to 240?"
+        },
+        {
+          "answer": "6.1",
+          "feedback": "6.1^3 = 226.981, and even the next tenth up reaches 238.328 (still below 240), so ∛240 must be larger."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A cube-shaped terrarium has a volume of 600 cubic inches. You estimate one edge to the nearest tenth of an inch, then cut 4 brass trim strips of that estimated length to frame the top square opening. What is the total length of the 4 trim strips, in inches?",
+      "kind": "numeric",
+      "answer": "33.6",
+      "hints": [
+        "First estimate ∛600 to the nearest tenth using 8^3 = 512 and 9^3 = 729 (test 8.4^3 and 8.5^3).",
+        "Once you have the estimated edge length to the nearest tenth, multiply it by 4 for the 4 top edges."
+      ],
+      "solution": [
+        "8^3 = 512 and 9^3 = 729, so 8 < ∛600 < 9.",
+        "8.4^3 = 592.704 and 8.5^3 = 614.125 (and 8.45^3 ≈ 603.35 > 600), so ∛600 ≈ 8.4 inches.",
+        "Multiply by 4 trim strips: 4 × 8.4 = 33.6 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "8.4",
+          "feedback": "8.4 inches is the length of one edge. The problem asks for the total length of all 4 trim strips."
+        },
+        {
+          "answer": "34",
+          "feedback": "Check 8.45^3 ≈ 603.35: since 600 < 603.35, the edge rounds to 8.4, not 8.5."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "45 is 18 away from 27 (45 − 27 = 18) and 19 away from 64 (64 − 45 = 19), yet ∛45 rounds to 4, not 3, to the nearest whole number. Why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Cubes grow faster as numbers get larger, so 3.5^3 = 42.875 is less than 45, making ∛45 > 3.5.",
+        "You should always round cube roots up to the larger whole number.",
+        "45 is an odd number, and odd numbers round up when taking a cube root.",
+        "45 is actually between 4^3 and 5^3, not between 3^3 and 4^3."
+      ],
+      "answer": "Cubes grow faster as numbers get larger, so 3.5^3 = 42.875 is less than 45, making ∛45 > 3.5.",
+      "hints": [
+        "Check where 3.5 lands when you cube it: what is 3.5^3?",
+        "Compare 3.5^3 = 42.875 with 45 to see whether ∛45 is above or below 3.5."
+      ],
+      "solution": [
+        "Because cubing accelerates as numbers grow, the cube of the halfway number 3.5 is 3.5^3 = 42.875—not halfway between 27 and 64 (which is 45.5).",
+        "Since 45 > 42.875, ∛45 > 3.5, so ∛45 rounds to 4."
+      ],
+      "wrong": [
+        {
+          "answer": "You should always round cube roots up to the larger whole number.",
+          "feedback": "Many cube roots round down—for instance, ∛30 ≈ 3.1 rounds down to 3."
+        },
+        {
+          "answer": "45 is an odd number, and odd numbers round up when taking a cube root.",
+          "feedback": "Even or odd has nothing to do with rounding; compare 45 with the halfway cube 3.5^3."
+        },
+        {
+          "answer": "45 is actually between 4^3 and 5^3, not between 3^3 and 4^3.",
+          "feedback": "3^3 = 27 and 4^3 = 64, so 45 is definitely between 3^3 and 4^3."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A classmate says ∛(-27) has no real value because you cannot take a square root of -27. Which response is right?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Cube roots of negative numbers exist: (-3)^3 = -27, so ∛(-27) = -3.",
+        "Your classmate is right—no root can ever have a negative number inside.",
+        "∛(-27) equals +3 because roots always turn negative signs positive.",
+        "∛(-27) equals -9 because -27 ÷ 3 = -9."
+      ],
+      "answer": "Cube roots of negative numbers exist: (-3)^3 = -27, so ∛(-27) = -3.",
+      "hints": [
+        "Test what happens when you multiply (-3) × (-3) × (-3).",
+        "An odd number of negative factors produces a negative product."
+      ],
+      "solution": [
+        "Squaring a real number never gives a negative, which is why √(-27) is not real.",
+        "Cubing multiplies three factors: (-3) × (-3) × (-3) = -27, so ∛(-27) = -3 is real."
+      ],
+      "wrong": [
+        {
+          "answer": "Your classmate is right—no root can ever have a negative number inside.",
+          "feedback": "Even roots like square roots cannot have negative numbers inside in the real numbers, but odd roots like cube roots can."
+        },
+        {
+          "answer": "∛(-27) equals +3 because roots always turn negative signs positive.",
+          "feedback": "Check (+3)^3: 3 × 3 × 3 = +27, not -27."
+        },
+        {
+          "answer": "∛(-27) equals -9 because -27 ÷ 3 = -9.",
+          "feedback": "A cube root undoes cubing, not multiplying by 3. Check (-9)^3 = -729."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Evaluate (3/5)^3. Write your answer as a fraction.",
+      "kind": "numeric",
+      "answer": "27/125",
+      "hints": [
+        "Cube both the numerator and the denominator: (3/5)^3 = 3^3 / 5^3.",
+        "Compute 3 × 3 × 3 for the numerator and 5 × 5 × 5 for the denominator."
+      ],
+      "solution": [
+        "(3/5)^3 = (3/5) × (3/5) × (3/5) = 3^3 / 5^3.",
+        "3^3 = 27 and 5^3 = 125, so (3/5)^3 = 27/125."
+      ],
+      "wrong": [
+        {
+          "answer": "9/15",
+          "feedback": "An exponent of 3 means multiplying 3/5 by itself three times, not multiplying numerator and denominator by 3."
+        },
+        {
+          "answer": "27/5",
+          "feedback": "Remember to cube the denominator too: 5^3 = 5 × 5 × 5 = 125."
+        },
+        {
+          "answer": "9/25",
+          "feedback": "9/25 is (3/5)^2. Multiply by one more 3/5 to get the 3rd power."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which list orders √11, π, and 3.4 from least to greatest?",
+      "kind": "multiple_choice",
+      "choices": [
+        "π, √11, 3.4",
+        "√11, π, 3.4",
+        "π, 3.4, √11",
+        "3.4, √11, π"
+      ],
+      "answer": "π, √11, 3.4",
+      "hints": [
+        "Use π ≈ 3.14, and estimate √11 to the nearest tenth by checking 3.3^2 and 3.4^2.",
+        "Compare 3.14, √11, and 3.4 on a number line."
+      ],
+      "solution": [
+        "π ≈ 3.14.",
+        "3.3^2 = 10.89 and 3.4^2 = 11.56, so 3.3 < √11 < 3.4 (in fact √11 ≈ 3.32).",
+        "Ordering from least to greatest gives π, √11, 3.4."
+      ],
+      "wrong": [
+        {
+          "answer": "√11, π, 3.4",
+          "feedback": "Check 3.2^2 = 10.24 < 11, so √11 is greater than 3.2, whereas π ≈ 3.14."
+        },
+        {
+          "answer": "π, 3.4, √11",
+          "feedback": "Check 3.4^2 = 11.56 > 11, which proves √11 < 3.4."
+        },
+        {
+          "answer": "3.4, √11, π",
+          "feedback": "That order is greatest to least! List from smallest to largest."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "How many integers lie strictly between -∛100 and ∛300?",
+      "kind": "numeric",
+      "answer": "11",
+      "hints": [
+        "First find which two integers -∛100 lies between, and which two integers ∛300 lies between.",
+        "List every integer greater than -∛100 and less than ∛300—don't forget 0!"
+      ],
+      "solution": [
+        "64 < 100 < 125 gives 4 < ∛100 < 5, so -5 < -∛100 < -4.",
+        "216 < 300 < 343 gives 6 < ∛300 < 7.",
+        "The integers strictly between -∛100 and ∛300 are -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6.",
+        "Counting them gives 4 + 1 + 6 = 11 integers."
+      ],
+      "wrong": [
+        {
+          "answer": "10",
+          "feedback": "Did you forget to count 0, or miss one endpoint? List every integer from -4 up to 6."
+        },
+        {
+          "answer": "12",
+          "feedback": "-5 is less than -∛100 (since -5^3 = -125 < -100), and 7 is greater than ∛300 (7^3 = 343 > 300), so neither -5 nor 7 is between them."
+        },
+        {
+          "answer": "13",
+          "feedback": "Check -5 and 7: both lie outside the interval between -∛100 and ∛300."
+        }
+      ]
+    }
+  ]
+}

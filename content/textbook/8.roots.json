@@ -1,0 +1,725 @@
+{
+  "version": 2,
+  "skill_id": "8.roots",
+  "title": "Square Roots and Cube Roots",
+  "hook": "An art club is building two pieces for the school entrance: a square mosaic banner with an area of 144 square feet, and a cubic display pedestal with a volume of 125 cubic feet. Finding their edge lengths means solving s^2 = 144 and e^3 = 125—yet in algebra, x^2 = 144 has TWO solutions while x^3 = -125 has ONE! How do we evaluate square and cube roots and solve both kinds of equations?",
+  "goal": "I can evaluate square roots of perfect squares and cube roots of perfect cubes (including fractions and negative cube roots), and solve equations of the form x^2 = p and x^3 = p.",
+  "vocabulary": [
+    {
+      "term": "square root",
+      "meaning": "a number whose square equals a given number; the symbol √p stands for the nonnegative (principal) square root",
+      "example": "√144 = 12 because 12^2 = 144, while both 12 and -12 solve x^2 = 144."
+    },
+    {
+      "term": "cube root",
+      "meaning": "a number whose cube (third power) equals a given number, written with the symbol ∛",
+      "example": "∛125 = 5 because 5^3 = 125, and ∛(-125) = -5 because (-5)^3 = -125."
+    },
+    {
+      "term": "perfect square",
+      "meaning": "a number formed by squaring an integer (or a fraction whose numerator and denominator are perfect squares)",
+      "example": "81 and 9/25 are perfect squares because 9^2 = 81 and (3/5)^2 = 9/25."
+    },
+    {
+      "term": "perfect cube",
+      "meaning": "a number formed by cubing an integer (or a fraction whose numerator and denominator are perfect cubes)",
+      "example": "27, -64, and 8/125 are perfect cubes."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Evaluate (-5)^2 − 4^2 + √64.",
+      "kind": "numeric",
+      "answer": "17",
+      "hints": [
+        "Evaluate each power and square root separately before subtracting and adding.",
+        "(-5)^2 = 25, 4^2 = 16, and √64 = 8."
+      ],
+      "solution": [
+        "(-5)^2 = (-5) × (-5) = 25.",
+        "4^2 = 16 and √64 = 8.",
+        "25 − 16 + 8 = 9 + 8 = 17."
+      ],
+      "wrong": [
+        {
+          "answer": "-1",
+          "feedback": "Check (-5)^2: parentheses attach the minus sign to 5, so (-5) × (-5) = +25, not -25."
+        },
+        {
+          "answer": "49",
+          "feedback": "Notice the minus sign in front of 4^2: subtract 16 from 25 instead of adding."
+        },
+        {
+          "answer": "33",
+          "feedback": "Remember to evaluate 4^2 = 16 and subtract it from 25 before adding √64 = 8."
+        }
+      ]
+    },
+    {
+      "question": "Between which two consecutive whole numbers does √70 lie?",
+      "kind": "multiple_choice",
+      "choices": [
+        "8 and 9",
+        "7 and 8",
+        "9 and 10",
+        "34 and 36"
+      ],
+      "answer": "8 and 9",
+      "hints": [
+        "Find the two consecutive perfect squares right below and right above 70.",
+        "Compare 70 with 8^2 = 64 and 9^2 = 81."
+      ],
+      "solution": [
+        "64 < 70 < 81, and 64 = 8^2 while 81 = 9^2.",
+        "Taking square roots gives 8 < √70 < 9."
+      ],
+      "wrong": [
+        {
+          "answer": "7 and 8",
+          "feedback": "8^2 = 64 is still less than 70, so √70 must be greater than 8."
+        },
+        {
+          "answer": "9 and 10",
+          "feedback": "9^2 = 81 is already larger than 70, so √70 is less than 9."
+        },
+        {
+          "answer": "34 and 36",
+          "feedback": "A square root does not mean dividing by 2. Look for consecutive whole numbers whose squares trap 70."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Evaluating square roots and cube roots",
+      "read": [
+        "A **square root** (`√`) undoes squaring, and a **cube root** (`∛`) undoes cubing. When you see the radical symbol `√p`, it always asks for the **nonnegative** square root (so `√25 = 5`, not `-5`).",
+        "To take the square root or cube root of a **fraction**, take the root of the top and the root of the bottom separately: `√(9/25) = √9 / √25 = 3/5`, and `∛(8/27) = ∛8 / ∛27 = 2/3`.",
+        "Watch negative signs inside a radical! No real number squared gives `-27`, so `√(-27)` is not real. With a cube root, multiplying three negatives stays negative: `(-3)^3 = -27`, so `∛(-27) = -3`."
+      ],
+      "model": {
+        "caption": "Small perfect squares and perfect cubes to recognize",
+        "rows": [
+          ["n", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+          ["n^2", "1", "4", "9", "16", "25", "36", "49", "64", "81", "100", "121", "144"],
+          ["n^3", "1", "8", "27", "64", "125", "216", "343", "512", "729", "1,000", "1,331", "1,728"]
+        ]
+      },
+      "example": {
+        "problem": "Evaluate √(49/100) + ∛(-27).",
+        "steps": [
+          {
+            "say": "Take the square root of numerator and denominator: √(49/100) = √49 / √100 = 7/10 = 0.7.",
+            "why": "Both 49 and 100 are perfect squares (7^2 and 10^2)."
+          },
+          {
+            "say": "Find ∛(-27): since (-3)^3 = -27, ∛(-27) = -3.",
+            "why": "An odd power keeps the negative sign, so the cube root of -27 is -3."
+          },
+          {
+            "say": "Add the two results: 0.7 + (-3) = -2.3.",
+            "why": "Evaluate each root before adding."
+          }
+        ],
+        "answer": "-2.3 (or -23/10)"
+      },
+      "try_it": [
+        {
+          "question": "Evaluate √196 − ∛64.",
+          "kind": "numeric",
+          "answer": "10",
+          "hints": [
+            "Find √196 and ∛64 separately before subtracting.",
+            "14^2 = 196 and 4^3 = 64."
+          ],
+          "solution": [
+            "√196 = 14 (since 14 × 14 = 196).",
+            "∛64 = 4 (since 4 × 4 × 4 = 64).",
+            "14 − 4 = 10."
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "Check ∛64: the cube root of 64 is 4 (4^3 = 64), whereas √64 = 8."
+            },
+            {
+              "answer": "18",
+              "feedback": "Notice the minus sign between the roots: subtract 4 from 14 instead of adding."
+            },
+            {
+              "answer": "8",
+              "feedback": "Check √196: 14 × 14 = 196 (12^2 is 144)."
+            }
+          ]
+        },
+        {
+          "question": "Evaluate ∛(8/125). Write your answer as a fraction.",
+          "kind": "numeric",
+          "answer": "2/5",
+          "hints": [
+            "Take the cube root of the numerator 8 and the cube root of the denominator 125 separately.",
+            "2^3 = 8 and 5^3 = 125."
+          ],
+          "solution": [
+            "∛(8/125) = ∛8 / ∛125.",
+            "∛8 = 2 and ∛125 = 5, so ∛(8/125) = 2/5."
+          ],
+          "wrong": [
+            {
+              "answer": "4/25",
+              "feedback": "Take the cube root of 8 and 125, rather than dividing by 2 and 5."
+            },
+            {
+              "answer": "8/5",
+              "feedback": "Remember to take the cube root of the numerator 8 too: ∛8 = 2."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice the sign rule: √p always asks for the nonnegative square root, while ∛(-p) keeps the negative sign!"
+    },
+    {
+      "heading": "Solving x^2 = p",
+      "read": [
+        "Solving **x^2 = p** asks: *Which numbers, when squared, equal p?* Look at `x^2 = 49`. Both `7^2 = 49` and `(-7)^2 = 49`, so `x^2 = 49` has **two** solutions: `x = 7` and `x = -7`.",
+        "There are three cases for `x^2 = p`: if `p > 0`, there are **two solutions** (`√p` and `-√p`, which stay under the radical like `√13` and `-√13` when `p` isn't a perfect square); if `p = 0`, there is **one solution** (`x = 0`); if `p < 0`, there is **no real solution** because squaring any real number gives `0` or positive.",
+        "In a **real-world length problem** (like finding the side of a square garden), you still solve `s^2 = 169`, yet a length cannot be negative—so you keep only the positive root `s = 13`."
+      ],
+      "model": {
+        "caption": "All cases for solving x^2 = p",
+        "rows": [
+          ["Equation", "Solutions", "Why"],
+          ["x^2 = 81", "x = 9 and x = -9", "9^2 = 81 and (-9)^2 = 81"],
+          ["x^2 = 16/25", "x = 4/5 and x = -4/5", "(4/5)^2 = 16/25 and (-4/5)^2 = 16/25"],
+          ["x^2 = 10", "x = √10 and x = -√10", "10 is not a perfect square, so keep √10"],
+          ["x^2 = 0", "x = 0", "Only 0^2 = 0"],
+          ["x^2 = -9", "No real solution", "No real number squared is negative"]
+        ]
+      },
+      "example": {
+        "problem": "Solve x^2 = 121, and then find the side length of a square deck with an area of 121 square feet.",
+        "steps": [
+          {
+            "say": "For x^2 = 121, take the square root: √121 = 11.",
+            "why": "11 × 11 = 121."
+          },
+          {
+            "say": "Include the negative square root too: (-11)^2 = 121, so the equation has two solutions, x = 11 and x = -11.",
+            "why": "Every positive number has both a positive and a negative square root."
+          },
+          {
+            "say": "For the square deck, side length must be positive, so each side is 11 feet.",
+            "why": "Physical lengths cannot be negative."
+          }
+        ],
+        "answer": "x = 11 and x = -11; the deck's side length is 11 feet."
+      },
+      "try_it": [
+        {
+          "question": "What are all real solutions of x^2 = 9/16?",
+          "kind": "multiple_choice",
+          "choices": [
+            "3/4 and -3/4",
+            "3/4 only",
+            "9/16 and -9/16",
+            "No real solution"
+          ],
+          "answer": "3/4 and -3/4",
+          "hints": [
+            "Find √(9/16) by taking the square root of 9 and 16 separately.",
+            "Remember that squaring a negative fraction also gives a positive fraction!"
+          ],
+          "solution": [
+            "√(9/16) = √9 / √16 = 3/4.",
+            "Both (3/4)^2 = 9/16 and (-3/4)^2 = 9/16.",
+            "So the solutions are 3/4 and -3/4."
+          ],
+          "wrong": [
+            {
+              "answer": "3/4 only",
+              "feedback": "Don't forget the negative solution! Check (-3/4) × (-3/4) = 9/16."
+            },
+            {
+              "answer": "9/16 and -9/16",
+              "feedback": "Remember to take the square root of both 9 and 16: (9/16)^2 is 81/256, not 9/16."
+            },
+            {
+              "answer": "No real solution",
+              "feedback": "9/16 is positive, so x^2 = 9/16 has two real solutions."
+            }
+          ]
+        },
+        {
+          "question": "A square community garden has an area of 169 square meters. What is the length of one side, in meters?",
+          "kind": "numeric",
+          "answer": "13",
+          "hints": [
+            "Write the area equation s^2 = 169.",
+            "Find the positive number whose square is 169 (check 12^2 = 144 and try the next whole number)."
+          ],
+          "solution": [
+            "Set up s^2 = 169.",
+            "13 × 13 = 169, and a side length must be positive.",
+            "Each side of the garden is 13 meters."
+          ],
+          "wrong": [
+            {
+              "answer": "-13",
+              "feedback": "Although squaring a negative number gives 169 algebraically, a garden's side length cannot be negative."
+            },
+            {
+              "answer": "42.25",
+              "feedback": "169 is the area (side × side), not the perimeter (4 × side). Find the square root of 169."
+            },
+            {
+              "answer": "14",
+              "feedback": "Check 14^2 = 196. Which whole number squared equals 169?"
+            }
+          ]
+        }
+      ],
+      "mentor": "In an equation like x^2 = 121, catch BOTH the positive and negative solutions. Only drop the negative root when a real-world length or count makes negatives impossible."
+    },
+    {
+      "heading": "Solving x^3 = p and two-step root equations",
+      "read": [
+        "Why does `x^3 = 64` have **only one** solution (`x = 4`) instead of two? Test `-4`: `(-4)^3 = (-4) × (-4) × (-4) = -64`, NOT `+64`! Cubing preserves the sign of `x`.",
+        "Because cubing keeps the sign, **x^3 = p always has exactly one real solution**: `x = ∛p`—whether `p` is positive (`x^3 = 64 → x = 4`), zero (`x^3 = 0 → x = 0`), or negative (`x^3 = -64 → x = -4`). If `p` is not a perfect cube, like `x^3 = 20`, the exact solution is `x = ∛20`.",
+        "When an equation has extra operations around `x^2` or `x^3`—like `3x^3 + 7 = -17`—undo addition or subtraction first, then multiplication or division, to **isolate** `x^3` (or `x^2`) before taking the root."
+      ],
+      "model": {
+        "caption": "Comparing x^2 = p and x^3 = p",
+        "rows": [
+          ["Equation", "Number of real solutions", "Solution(s)"],
+          ["x^2 = 64", "2", "x = 8 and x = -8"],
+          ["x^3 = 64", "1", "x = 4 (because (-4)^3 = -64 ≠ 64)"],
+          ["x^2 = -64", "0", "No real solution"],
+          ["x^3 = -64", "1", "x = -4 (because (-4)^3 = -64)"],
+          ["x^3 = 15", "1", "x = ∛15"]
+        ]
+      },
+      "example": {
+        "problem": "Solve 3x^3 + 7 = -17. What is x?",
+        "steps": [
+          {
+            "say": "Subtract 7 from both sides: 3x^3 = -17 − 7 = -24.",
+            "why": "Undo addition first to work toward isolating x^3."
+          },
+          {
+            "say": "Divide both sides by 3: x^3 = -24 ÷ 3 = -8.",
+            "why": "Get x^3 completely by itself before taking a cube root."
+          },
+          {
+            "say": "Take the cube root of both sides: x = ∛(-8) = -2.",
+            "why": "(-2)^3 = -8, and cube-root equations have one real solution."
+          },
+          {
+            "say": "Check: 3(-2)^3 + 7 = 3(-8) + 7 = -24 + 7 = -17. ✓",
+            "why": "Substituting back confirms the sign and arithmetic."
+          }
+        ],
+        "answer": "x = -2"
+      },
+      "try_it": [
+        {
+          "question": "Solve x^3 = -216. What is x?",
+          "kind": "numeric",
+          "answer": "-6",
+          "hints": [
+            "Because the right side is negative, the cube root will also be negative.",
+            "Which number multiplied by itself three times gives 216?"
+          ],
+          "solution": [
+            "Take the cube root of both sides: x = ∛(-216).",
+            "Since 6^3 = 216, (-6)^3 = -216.",
+            "So x = -6."
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "Cubing a positive integer gives +216. To get -216, x must be negative."
+            },
+            {
+              "answer": "-72",
+              "feedback": "Cube root undoes raising to the 3rd power, not multiplying by 3."
+            },
+            {
+              "answer": "-14",
+              "feedback": "Check (-14)^3 = (-14) × (-14) × (-14) = -2,744, which is way too large in size. Try a negative single-digit integer."
+            }
+          ]
+        },
+        {
+          "question": "Solve 2x^3 = 250. What is x?",
+          "kind": "numeric",
+          "answer": "5",
+          "hints": [
+            "Isolate x^3 first by dividing both sides by 2.",
+            "Once you have x^3 = 125, take the cube root."
+          ],
+          "solution": [
+            "Divide both sides by 2: x^3 = 250 ÷ 2 = 125.",
+            "Take the cube root: x = ∛125 = 5 (since 5^3 = 125)."
+          ],
+          "wrong": [
+            {
+              "answer": "125",
+              "feedback": "125 is x^3, not x. Take the cube root of 125 for the final step."
+            },
+            {
+              "answer": "-5",
+              "feedback": "Cubing a negative number stays negative (-125), so doubling it gives -250 instead of +250."
+            },
+            {
+              "answer": "25",
+              "feedback": "Check 25^3 = 15,625. Look for a number whose cube equals 125."
+            }
+          ]
+        }
+      ],
+      "mentor": "Before taking a square root or cube root in an equation, always isolate x^2 or x^3 on one side first!"
+    }
+  ],
+  "mistake": {
+    "problem": "Liam solved x^2 = 81 and x^3 = -27.",
+    "work": [
+      "For x^2 = 81: √81 = 9, so x = 9.",
+      "For x^3 = -27: you can't take a root of a negative number, so there is no real solution."
+    ],
+    "what_went_wrong": "Liam made two classic root mix-ups: he missed the negative solution (-9)^2 = 81 for x^2 = 81, and he treated x^3 = -27 like a square equation even though cubing a negative number works!",
+    "fix": "For x^2 = 81, there are two solutions: x = 9 and x = -9. For x^3 = -27, there is one real solution: x = -3 because (-3)^3 = -27."
+  },
+  "summary": [
+    "√p gives the nonnegative square root (for p ≥ 0), while ∛p gives the unique cube root (positive, zero, or negative); for fractions, take the root of numerator and denominator separately.",
+    "For x^2 = p: if p > 0, there are two solutions (√p and -√p); if p = 0, one solution (0); if p < 0, no real solution. In length problems, keep only the positive root.",
+    "For x^3 = p: there is always one real solution, x = ∛p, with the same sign as p. In multi-step equations, isolate x^2 or x^3 before taking the root."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Evaluate √225 + ∛343.",
+      "kind": "numeric",
+      "answer": "22",
+      "hints": [
+        "Find √225 and ∛343 separately.",
+        "15^2 = 225 and 7^3 = 343."
+      ],
+      "solution": [
+        "√225 = 15 (since 15^2 = 225).",
+        "∛343 = 7 (since 7^3 = 343).",
+        "15 + 7 = 22."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "Check √225: 15 × 15 = 225 (11^2 is 121)."
+        },
+        {
+          "answer": "21",
+          "feedback": "Check ∛343: 7 × 7 × 7 = 343, whereas 6^3 = 216."
+        },
+        {
+          "answer": "8",
+          "feedback": "Notice the plus sign: add the two roots instead of subtracting."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Evaluate √(36/49) − ∛(1/8). Write your answer as a fraction.",
+      "kind": "numeric",
+      "answer": "5/14",
+      "hints": [
+        "Take the square root of 36 and 49 for the first term, and the cube root of 1 and 8 for the second term.",
+        "Use a common denominator of 14 to subtract 6/7 − 1/2."
+      ],
+      "solution": [
+        "√(36/49) = 6/7 and ∛(1/8) = 1/2.",
+        "Find common denominator 14: 6/7 = 12/14 and 1/2 = 7/14.",
+        "12/14 − 7/14 = 5/14."
+      ],
+      "wrong": [
+        {
+          "answer": "19/14",
+          "feedback": "Subtract the two roots instead of adding them."
+        },
+        {
+          "answer": "3/7",
+          "feedback": "Check ∛(1/8): 2^3 = 8, so ∛(1/8) = 1/2, not 1/4 or 3/7."
+        },
+        {
+          "answer": "5/41",
+          "feedback": "Find a common denominator to subtract fractions—don't subtract denominators directly."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "What are all real solutions of x^2 = 196?",
+      "kind": "multiple_choice",
+      "choices": [
+        "14 and -14",
+        "14 only",
+        "16 and -16",
+        "98 and -98"
+      ],
+      "answer": "14 and -14",
+      "hints": [
+        "Which whole number squared equals 196? Check 14 × 14.",
+        "Remember that x^2 = p with p > 0 has both a positive and a negative solution."
+      ],
+      "solution": [
+        "14^2 = 196 and (-14)^2 = 196.",
+        "So all real solutions of x^2 = 196 are 14 and -14."
+      ],
+      "wrong": [
+        {
+          "answer": "14 only",
+          "feedback": "Check (-14)^2: a negative times a negative is positive 196 too, so there are two solutions."
+        },
+        {
+          "answer": "16 and -16",
+          "feedback": "16^2 = 256. Try a smaller whole number whose square ends in 6 (like 14)."
+        },
+        {
+          "answer": "98 and -98",
+          "feedback": "Taking a square root undoes squaring, not multiplying by 2 (98^2 = 9,604)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Solve x^3 = -1000. What is x?",
+      "kind": "numeric",
+      "answer": "-10",
+      "hints": [
+        "Take the cube root of -1,000.",
+        "Which negative number multiplied by itself three times gives -1,000?"
+      ],
+      "solution": [
+        "10^3 = 10 × 10 × 10 = 1,000.",
+        "So (-10)^3 = -1,000, giving x = -10."
+      ],
+      "wrong": [
+        {
+          "answer": "10",
+          "feedback": "Cubing a positive integer gives +1,000, not -1,000. Keep the negative sign."
+        },
+        {
+          "answer": "-100",
+          "feedback": "Check (-100)^3 = -1,000,000. Think what power of ten cubed has three zeros."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A square ceramic patio tile has an area of 144 square centimeters. What is the perimeter of the tile, in centimeters?",
+      "kind": "numeric",
+      "answer": "48",
+      "hints": [
+        "First find one side length s from s^2 = 144.",
+        "Once you know the side length, multiply by 4 to find the perimeter of the square."
+      ],
+      "solution": [
+        "Solve s^2 = 144: since length is positive, s = √144 = 12 centimeters.",
+        "Perimeter of a square = 4 × side = 4 × 12 = 48 centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 cm is the length of one side. The question asks for the perimeter around all 4 sides."
+        },
+        {
+          "answer": "36",
+          "feedback": "Check √144: 12 × 12 = 144, and a square has 4 equal sides."
+        },
+        {
+          "answer": "576",
+          "feedback": "Find the side length √144 first, rather than multiplying the area 144 by 4."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A shipping company packs glass ornaments in cube-shaped boxes with a volume of 512 cubic inches. What is the edge length of one box, in inches?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "For a cube, Volume = e^3, so solve e^3 = 512.",
+        "Compare 7^3 = 343 and 9^3 = 729—test the integer right between them."
+      ],
+      "solution": [
+        "Set up e^3 = 512.",
+        "8 × 8 × 8 = 64 × 8 = 512, so e = ∛512 = 8 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "7^3 = 343, which is less than 512. Try the next integer up."
+        },
+        {
+          "answer": "9",
+          "feedback": "9^3 = 729, which is larger than 512. Try one integer down."
+        },
+        {
+          "answer": "16",
+          "feedback": "Check 16^3 = 4,096. Look for a smaller integer whose cube is 512."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A sculptor carves two identical cube-shaped foam blocks. Together, the two cubes have a total volume of 432 cubic inches. What is the edge length of one cube, in inches?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "First find the volume of ONE cube by dividing the total volume 432 by 2.",
+        "Then solve e^3 = 216 for the edge length."
+      ],
+      "solution": [
+        "Volume of one cube = 432 ÷ 2 = 216 cubic inches.",
+        "Solve e^3 = 216: 6 × 6 × 6 = 216, so e = 6 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "216",
+          "feedback": "216 cubic inches is the volume of one cube. Take ∛216 to find its edge length."
+        },
+        {
+          "answer": "12",
+          "feedback": "Remember to divide 432 by 2 for one cube and take the cube root (rather than doubling the edge length)."
+        },
+        {
+          "answer": "7",
+          "feedback": "Check 7^3 = 343, while one cube has volume 432 ÷ 2 = 216."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "How many real solutions does the equation x^2 = -36 have, and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Zero real solutions, because multiplying any real number by itself gives 0 or a positive number, never -36.",
+        "Two real solutions (6 and -6), because every x^2 equation has two solutions.",
+        "One real solution (-6), because (-6)^2 = -36.",
+        "One real solution (-18), because -36 ÷ 2 = -18."
+      ],
+      "answer": "Zero real solutions, because multiplying any real number by itself gives 0 or a positive number, never -36.",
+      "hints": [
+        "Test what happens when you square a positive number, 0, or a negative number.",
+        "Can a real number multiplied by itself ever be negative?"
+      ],
+      "solution": [
+        "Positive × positive = positive, 0 × 0 = 0, and negative × negative = positive.",
+        "Since no real number squared equals -36, x^2 = -36 has zero real solutions."
+      ],
+      "wrong": [
+        {
+          "answer": "Two real solutions (6 and -6), because every x^2 equation has two solutions.",
+          "feedback": "Check both: 6^2 = +36 and (-6)^2 = +36—neither equals -36!"
+        },
+        {
+          "answer": "One real solution (-6), because (-6)^2 = -36.",
+          "feedback": "Careful: (-6)^2 means (-6) × (-6) = +36, not -36."
+        },
+        {
+          "answer": "One real solution (-18), because -36 ÷ 2 = -18.",
+          "feedback": "Squaring means multiplying by itself, not multiplying by 2: (-18)^2 = +324."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which equation has ONLY non-integer (irrational) real solutions?",
+      "kind": "multiple_choice",
+      "choices": [
+        "x^2 = 18",
+        "x^2 = 49",
+        "x^3 = -64",
+        "x^3 = 125"
+      ],
+      "answer": "x^2 = 18",
+      "hints": [
+        "Check which right-hand number is NOT a perfect square (for x^2) or NOT a perfect cube (for x^3).",
+        "49 = 7^2, -64 = (-4)^3, and 125 = 5^3."
+      ],
+      "solution": [
+        "x^2 = 49 has integer solutions 7 and -7; x^3 = -64 has -4; x^3 = 125 has 5.",
+        "18 is not a perfect square (4^2 = 16 and 5^2 = 25), so x^2 = 18 has irrational solutions √18 and -√18."
+      ],
+      "wrong": [
+        {
+          "answer": "x^2 = 49",
+          "feedback": "49 is a perfect square (7^2 = 49), so its solutions are the integers 7 and -7."
+        },
+        {
+          "answer": "x^3 = -64",
+          "feedback": "-64 is a perfect cube ((-4)^3 = -64), so its solution is the integer -4."
+        },
+        {
+          "answer": "x^3 = 125",
+          "feedback": "125 is a perfect cube (5^3 = 125), so its solution is the integer 5."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Evaluate (-7)^2 − 6^2 + (-2)^3.",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Evaluate each power separately, paying close attention to parentheses and signs.",
+        "(-7)^2 = 49, 6^2 = 36, and (-2)^3 = -8."
+      ],
+      "solution": [
+        "(-7)^2 = 49, 6^2 = 36, and (-2)^3 = -8.",
+        "49 − 36 + (-8) = 13 − 8 = 5."
+      ],
+      "wrong": [
+        {
+          "answer": "-93",
+          "feedback": "Parentheses around -7 mean (-7) × (-7) = +49, not -49."
+        },
+        {
+          "answer": "21",
+          "feedback": "Check (-2)^3: three negative factors multiply to -8, not +8."
+        },
+        {
+          "answer": "7",
+          "feedback": "Check (-2)^3: (-2) × (-2) × (-2) = -8, not -6."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A cube-shaped wooden crate has a volume of 343 cubic inches. What is the total surface area of all 6 faces of the crate, in square inches?",
+      "kind": "numeric",
+      "answer": "294",
+      "hints": [
+        "First find the length of one edge of the cube using Volume = e^3 = 343.",
+        "Find the area of one square face (e^2), then multiply by 6 faces."
+      ],
+      "solution": [
+        "Solve e^3 = 343: since 7 × 7 × 7 = 343, each edge is 7 inches.",
+        "Area of one square face = 7^2 = 49 square inches.",
+        "Total surface area of 6 faces = 6 × 49 = 294 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "7 inches is the length of one edge. Now find the area of one square face and multiply by 6 faces."
+        },
+        {
+          "answer": "49",
+          "feedback": "49 square inches is the area of one face. A cube has 6 identical faces."
+        },
+        {
+          "answer": "42",
+          "feedback": "Multiply 6 by the face area (7^2 = 49), rather than multiplying 6 by the edge length 7."
+        }
+      ]
+    }
+  ]
+}
