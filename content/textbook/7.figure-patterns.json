@@ -1,0 +1,676 @@
+{
+  "version": 2,
+  "skill_id": "7.figure-patterns",
+  "title": "Growing Shape Patterns",
+  "hook": "Maya is building a row of square patio tiles. Figure 1 uses 5 tiles, and each new figure adds 3 more tiles to the one before it. How many tiles will Figure 40 need—without drawing 40 figures by hand? Today you'll turn growing shape patterns into tables and rules so you can count the tiles in Figure n right away.",
+  "goal": "I can write a rule for a growing shape pattern described in words and find the number of tiles or blocks in Figure n.",
+  "vocabulary": [
+    {
+      "term": "figure number (n)",
+      "meaning": "the step number of a shape in a growing pattern (Figure 1, Figure 2, Figure 3, …)",
+      "example": "In a tile pattern, n = 4 stands for Figure 4."
+    },
+    {
+      "term": "constant rate of growth",
+      "meaning": "the fixed number of tiles or blocks added from each figure to the next",
+      "example": "If each figure adds 3 tiles to the one before, the constant rate of growth is 3."
+    },
+    {
+      "term": "algebraic rule",
+      "meaning": "an expression with the variable n that gives the total tiles for any Figure n",
+      "example": "The rule 3n + 2 gives the tiles in Figure n for 5, 8, 11, 14, …"
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A pattern starts at 7 and adds 4 each time: 7, 11, 15, 19, ... What is the 6th term?",
+      "kind": "numeric",
+      "answer": "27",
+      "hints": [
+        "19 is the 4th term. Add 4 to find the 5th term.",
+        "Add 4 one more time to get the 6th term."
+      ],
+      "solution": [
+        "5th term: 19 + 4 = 23.",
+        "6th term: 23 + 4 = 27."
+      ],
+      "wrong": [
+        {
+          "answer": "23",
+          "feedback": "23 is the 5th term. Add 4 one more time for the 6th term."
+        },
+        {
+          "answer": "31",
+          "feedback": "31 is the 7th term; check your count starting at 7 as the 1st term."
+        }
+      ]
+    },
+    {
+      "question": "Which rule gives the nth term of the pattern 4, 9, 14, 19, ...?",
+      "kind": "multiple_choice",
+      "choices": ["5n - 1", "5n + 4", "4n + 5", "n + 5"],
+      "answer": "5n - 1",
+      "hints": [
+        "Find how much is added each step: 9 - 4 = 5.",
+        "Test n = 1 in each choice to see which one gives 4."
+      ],
+      "solution": [
+        "Each step adds 5, so the rule starts with 5n.",
+        "At n = 1, 5(1) = 5, so subtract 1 to reach 4: 5n - 1.",
+        "Check n = 3: 5(3) - 1 = 14. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "5n + 4",
+          "feedback": "At n = 1, 5(1) + 4 = 9, which is the 2nd term instead of 4."
+        },
+        {
+          "answer": "4n + 5",
+          "feedback": "The amount added each step (5) multiplies n, not the 1st term (4)."
+        },
+        {
+          "answer": "n + 5",
+          "feedback": "At n = 2, 2 + 5 = 7, not 9. Adding 5 per step means multiplying 5 by n."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Turning words into a table of figures",
+      "read": [
+        "Shape patterns are often described in words: 'Figure 1 has 5 tiles, and each figure adds 3 tiles to the one before.' Before jumping to algebra, organize the pattern in a **table** showing the figure number and the total tiles.",
+        "In the table, you can separate the **starting tiles** (Figure 1) from the **new tiles added** at each step. That makes it clear why the pattern grows at a steady pace.",
+        "Building Figures 1, 2, 3, and 4 in a table lets you find the next few figures accurately and spot the structure behind the numbers."
+      ],
+      "model": {
+        "caption": "Maya's patio tiles: Figure 1 = 5 tiles, add 3 tiles each figure",
+        "rows": [
+          ["Figure (n)", "How it is built", "Total tiles"],
+          ["1", "5", "5"],
+          ["2", "5 + 3", "8"],
+          ["3", "5 + 3 + 3", "11"],
+          ["4", "5 + 3 + 3 + 3", "14"]
+        ]
+      },
+      "example": {
+        "problem": "Figure 1 has 4 tiles, and each new figure adds 6 tiles to the one before. How many tiles are in Figure 5?",
+        "steps": [
+          {
+            "say": "Start the list at Figure 1: 4 tiles.",
+            "why": "Figure 1 gives us our starting value."
+          },
+          {
+            "say": "Add 6 to get Figure 2 (4 + 6 = 10) and Figure 3 (10 + 6 = 16).",
+            "why": "Each figure adds 6 tiles to the figure right before it."
+          },
+          {
+            "say": "Add 6 to get Figure 4 (16 + 6 = 22).",
+            "why": "Keep stepping forward one figure at a time."
+          },
+          {
+            "say": "Add 6 one more time for Figure 5: 22 + 6 = 28 tiles.",
+            "why": "Check: we started at 4 and added 6 four times (4 + 4 × 6 = 28). ✓"
+          }
+        ],
+        "answer": "28 tiles"
+      },
+      "try_it": [
+        {
+          "question": "Figure 1 of a mosaic pattern has 6 tiles, and each new figure adds 4 tiles to the one before. How many tiles are in Figure 5?",
+          "kind": "numeric",
+          "answer": "22",
+          "hints": [
+            "List Figures 1, 2, 3, 4, 5 by adding 4 each step.",
+            "Start at 6: 6, 10, 14, 18, ..."
+          ],
+          "solution": [
+            "Figure 1: 6",
+            "Figure 2: 10, Figure 3: 14, Figure 4: 18",
+            "Figure 5: 18 + 4 = 22 tiles."
+          ],
+          "wrong": [
+            {
+              "answer": "26",
+              "feedback": "26 is Figure 6. To reach Figure 5 from Figure 1, add 4 four times, not five times."
+            },
+            {
+              "answer": "18",
+              "feedback": "18 is Figure 4. Add 4 one more time for Figure 5."
+            }
+          ]
+        },
+        {
+          "question": "A toothpick pattern starts with 3 toothpicks in Figure 1 and adds 2 toothpicks for each new figure. How many toothpicks are in Figure 6?",
+          "kind": "numeric",
+          "answer": "13",
+          "hints": [
+            "Count up from Figure 1 by 2s: 3, 5, 7, ...",
+            "From Figure 1 to Figure 6 is 5 steps of +2."
+          ],
+          "solution": [
+            "Figures 1 to 6: 3, 5, 7, 9, 11, 13.",
+            "Figure 6 uses 13 toothpicks."
+          ],
+          "wrong": [
+            {
+              "answer": "15",
+              "feedback": "15 is Figure 7. From Figure 1 to Figure 6 is 5 steps of adding 2."
+            },
+            {
+              "answer": "11",
+              "feedback": "11 is Figure 5. Add 2 one more time for Figure 6."
+            }
+          ]
+        }
+      ],
+      "mentor": "Making a quick four-row table turns any word description into clear numbers you can see and check."
+    },
+    {
+      "heading": "Writing the rule for Figure n",
+      "read": [
+        "When a figure adds 3 tiles each step, the **rate of growth (3)** multiplies the figure number **n**. That means the rule starts with **3n**.",
+        "Now ask: what constant number do we add or subtract so Figure 1 matches? Think of a pretend 'Figure 0' one step BEFORE Figure 1: subtract the growth from Figure 1 (**5 - 3 = 2**). So the rule is **3n + 2**!",
+        "Notice what happens if Figure 1 is SMALLER than the growth—say Figure 1 has 4 tiles and each step adds 7. Then 'Figure 0' is **4 - 7 = -3**, so the rule is **7n - 3**. You can also write **4 + 7(n - 1)**; both simplify to **7n - 3**."
+      ],
+      "model": {
+        "caption": "Two ways to write the rule for Figure 1 = 5 tiles, +3 per figure",
+        "rows": [
+          ["Figure (n)", "Start + growth × (n - 1)", "Growth × n + Figure 0", "Tiles"],
+          ["1", "5 + 3(0)", "3(1) + 2", "5"],
+          ["2", "5 + 3(1)", "3(2) + 2", "8"],
+          ["3", "5 + 3(2)", "3(3) + 2", "11"],
+          ["n", "5 + 3(n - 1)", "3n + 2", "3n + 2"]
+        ]
+      },
+      "example": {
+        "problem": "A stepping-stone pattern has 7 stones in Figure 1, and each new figure adds 4 stones to the one before. Write a rule for the number of stones in Figure n.",
+        "steps": [
+          {
+            "say": "Identify the constant rate of growth: 4 stones per figure, so the rule begins with 4n.",
+            "why": "Each new figure adds 4, so n is multiplied by 4."
+          },
+          {
+            "say": "Find the constant term by stepping back one figure from Figure 1: 7 - 4 = 3.",
+            "why": "At n = 1, 4(1) = 4, and adding 3 brings it up to 7."
+          },
+          {
+            "say": "Write the rule: 4n + 3.",
+            "why": "Putting the growth term and constant together gives the rule for Figure n."
+          },
+          {
+            "say": "Test Figure 1 and Figure 2: 4(1) + 3 = 7 ✓ and 4(2) + 3 = 11 (which is 7 + 4) ✓.",
+            "why": "Verifying the first two figures confirms both the growth rate and the starting count."
+          }
+        ],
+        "answer": "4n + 3"
+      },
+      "try_it": [
+        {
+          "question": "Figure 1 has 8 tiles, and each new figure adds 5 tiles to the one before. Which rule gives the number of tiles in Figure n?",
+          "kind": "multiple_choice",
+          "choices": ["5n + 3", "5n + 8", "8n + 5", "3n + 5"],
+          "answer": "5n + 3",
+          "hints": [
+            "The growth per figure (5) multiplies n.",
+            "Test n = 1 in 5n + b so the result equals 8 (or compute 8 - 5)."
+          ],
+          "solution": [
+            "Growth per figure is 5, so start with 5n.",
+            "Step back from Figure 1: 8 - 5 = 3, giving 5n + 3.",
+            "Check Figure 2: 5(2) + 3 = 13, and 8 + 5 = 13. ✓"
+          ],
+          "wrong": [
+            {
+              "answer": "5n + 8",
+              "feedback": "Test n = 1 in 5n + 8: 5(1) + 8 = 13, which is Figure 2 instead of Figure 1."
+            },
+            {
+              "answer": "8n + 5",
+              "feedback": "The number added each step (5) multiplies n, not Figure 1's count (8)."
+            },
+            {
+              "answer": "3n + 5",
+              "feedback": "Test n = 2 in 3n + 5: 3(2) + 5 = 11, not 13. The growth rate is 5."
+            }
+          ]
+        },
+        {
+          "question": "Figure 1 uses 4 blocks, and each new figure adds 7 blocks to the one before. Which rule gives the number of blocks in Figure n?",
+          "kind": "multiple_choice",
+          "choices": ["7n - 3", "7n + 4", "7n + 3", "4n + 7"],
+          "answer": "7n - 3",
+          "hints": [
+            "The growth per figure is 7, so start with 7n.",
+            "At n = 1, 7(1) = 7. What must you subtract from 7 to land on 4?"
+          ],
+          "solution": [
+            "Growth is 7 per figure → 7n.",
+            "Figure 0 value: 4 - 7 = -3, so the rule is 7n - 3.",
+            "Check Figure 1: 7(1) - 3 = 4; Figure 2: 7(2) - 3 = 11 (4 + 7). ✓"
+          ],
+          "wrong": [
+            {
+              "answer": "7n + 4",
+              "feedback": "Test n = 1 in 7n + 4: 7(1) + 4 = 11, which is Figure 2 instead of Figure 1."
+            },
+            {
+              "answer": "7n + 3",
+              "feedback": "Check the sign: 4 - 7 is -3, not +3 (7(1) + 3 = 10, not 4)."
+            },
+            {
+              "answer": "4n + 7",
+              "feedback": "The growth per step (7) multiplies n, not the starting count (4)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how subtracting the growth from Figure 1 can give a negative constant (like 7n - 3)—testing n = 1 catches sign slips right away."
+    },
+    {
+      "heading": "Using your rule forward and backward",
+      "read": [
+        "A rule for Figure n unlocks two kinds of problems. Going **forward**, you plug in a figure number like n = 40 to find the tile count without drawing a single extra figure.",
+        "Going **backward**, someone gives you a total number of tiles (like 62 tiles) and asks **which figure** has that many tiles. Set your rule equal to the tile total and solve the two-step equation for n!",
+        "Check your backward answer by plugging n back into the rule to make sure it lands on the exact tile count."
+      ],
+      "model": {
+        "caption": "Going forward and backward with rule 3n + 2",
+        "rows": [
+          ["Question type", "Equation or substitution", "Result"],
+          ["Forward: tiles in Figure 40", "3(40) + 2 = 120 + 2", "122 tiles"],
+          ["Backward: which figure has 62 tiles?", "3n + 2 = 62 → 3n = 60", "Figure 20 (n = 20)"]
+        ]
+      },
+      "example": {
+        "problem": "A tile border has 5 tiles in Figure 1 and adds 3 tiles each figure (rule: 3n + 2). (a) How many tiles are in Figure 25? (b) Which figure has 89 tiles?",
+        "steps": [
+          {
+            "say": "(a) Substitute n = 25 into 3n + 2: 3(25) + 2 = 75 + 2 = 77 tiles.",
+            "why": "Going forward replaces n with the figure number."
+          },
+          {
+            "say": "(b) Set the rule equal to 89: 3n + 2 = 89.",
+            "why": "Going backward treats the figure number n as the unknown."
+          },
+          {
+            "say": "Subtract 2 from both sides: 3n = 87.",
+            "why": "Isolate the term with n."
+          },
+          {
+            "say": "Divide by 3: n = 29, so Figure 29 has 89 tiles. Check: 3(29) + 2 = 87 + 2 = 89. ✓",
+            "why": "Plugging n = 29 back into the rule proves the equation is solved."
+          }
+        ],
+        "answer": "(a) 77 tiles; (b) Figure 29"
+      },
+      "try_it": [
+        {
+          "question": "A pattern starts with 9 squares in Figure 1 and adds 4 squares to each new figure. How many squares are in Figure 30?",
+          "kind": "numeric",
+          "answer": "125",
+          "hints": [
+            "Write the rule first: growth is 4, and 9 - 4 = 5, so 4n + 5.",
+            "Plug in n = 30: 4(30) + 5."
+          ],
+          "solution": [
+            "Rule for Figure n: 4n + 5 (check n = 1: 4 + 5 = 9).",
+            "For Figure 30: 4(30) + 5 = 120 + 5 = 125 squares."
+          ],
+          "wrong": [
+            {
+              "answer": "129",
+              "feedback": "To reach Figure 30 from Figure 1, add 4 twenty-nine times (4 × 30 + 5), not thirty times from 9."
+            },
+            {
+              "answer": "120",
+              "feedback": "4 × 30 = 120, and don't forget to add the constant 5 from the rule 4n + 5."
+            }
+          ]
+        },
+        {
+          "question": "A pattern starts with 6 tiles in Figure 1 and adds 5 tiles to each new figure. Which figure number has 76 tiles?",
+          "kind": "numeric",
+          "answer": "15",
+          "hints": [
+            "Write the rule: 5n + (6 - 5) = 5n + 1.",
+            "Solve 5n + 1 = 76."
+          ],
+          "solution": [
+            "Rule: 5n + 1.",
+            "Set equal to 76: 5n + 1 = 76.",
+            "Subtract 1: 5n = 75. Divide by 5: n = 15."
+          ],
+          "wrong": [
+            {
+              "answer": "14",
+              "feedback": "Figure 14 has 5(14) + 1 = 71 tiles. Check solving 5n + 1 = 76."
+            },
+            {
+              "answer": "381",
+              "feedback": "76 is the total number of tiles, not the figure number n—solve 5n + 1 = 76 for n."
+            }
+          ]
+        }
+      ],
+      "mentor": "Working backward from a tile count is really a two-step equation in disguise—skills from earlier in the year pay off right here!"
+    }
+  ],
+  "mistake": {
+    "problem": "Carlos read: 'Figure 1 has 6 tiles, and each new figure adds 4 tiles to the one before.' He wrote the rule 6n + 4.",
+    "work": [
+      "Figure 1 = 6 tiles",
+      "Added each time = 4 tiles",
+      "Rule = 6n + 4"
+    ],
+    "what_went_wrong": "Carlos swapped the starting number and the growth per figure! His rule 6n + 4 starts at 10 (when n = 1) and adds 6 each step.",
+    "fix": "The growth per figure (4) multiplies n, and Figure 0 is 6 - 4 = 2, so the rule is 4n + 2. Check: 4(1) + 2 = 6 and 4(2) + 2 = 10."
+  },
+  "summary": [
+    "Make a table for Figures 1, 2, 3, and 4 when a shape pattern is described in words.",
+    "Write the rule for Figure n as (growth)n + (Figure 1 − growth), or start + growth(n - 1), and check it on n = 1 and n = 2.",
+    "Substitute n to find tiles in a far-off figure, or set the rule equal to a tile total to find which figure it is."
+  ],
+  "faith": "Orderly growing patterns appear throughout nature—from pinecones and sunflower spirals to crystal shapes. Discovering the rule behind a pattern reflects the order God built into creation (1 Corinthians 14:33).",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Figure 1 has 5 cubes, and each new figure adds 6 cubes to the one before. How many cubes are in Figure 4?",
+      "kind": "numeric",
+      "answer": "23",
+      "hints": [
+        "Start at 5 for Figure 1 and add 6 for each new figure.",
+        "Figure 2 has 11, Figure 3 has 17. Add 6 once more."
+      ],
+      "solution": [
+        "Figure 1: 5",
+        "Figure 2: 11, Figure 3: 17, Figure 4: 23 cubes."
+      ],
+      "wrong": [
+        {
+          "answer": "29",
+          "feedback": "29 is Figure 5. Add 6 three times to get from Figure 1 to Figure 4."
+        },
+        {
+          "answer": "17",
+          "feedback": "17 is Figure 3. Add 6 one more time for Figure 4."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Figure 1 has 10 tiles, and each new figure adds 3 tiles to the one before. Which rule gives the number of tiles in Figure n?",
+      "kind": "multiple_choice",
+      "choices": ["3n + 7", "3n + 10", "10n + 3", "7n + 3"],
+      "answer": "3n + 7",
+      "hints": [
+        "The growth (3) multiplies n.",
+        "Subtract 3 from Figure 1 (10 - 3) to find the constant term."
+      ],
+      "solution": [
+        "Growth is 3 per figure → 3n.",
+        "10 - 3 = 7, so the rule is 3n + 7.",
+        "Check n = 1: 3(1) + 7 = 10. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "3n + 10",
+          "feedback": "At n = 1, 3(1) + 10 = 13, which is Figure 2 instead of Figure 1."
+        },
+        {
+          "answer": "10n + 3",
+          "feedback": "The growth per step (3) multiplies n, not Figure 1's tile count (10)."
+        },
+        {
+          "answer": "7n + 3",
+          "feedback": "At n = 2, 7(2) + 3 = 17, not 13. Check which number is the growth per step."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Figure 1 has 3 stars, and each new figure adds 8 stars to the one before. Which rule gives the number of stars in Figure n?",
+      "kind": "multiple_choice",
+      "choices": ["8n - 5", "8n + 3", "8n + 5", "3n + 8"],
+      "answer": "8n - 5",
+      "hints": [
+        "Start with 8n because each figure adds 8 stars.",
+        "Compute 3 - 8 to find the constant term."
+      ],
+      "solution": [
+        "Growth is 8 per figure → 8n.",
+        "3 - 8 = -5, so the rule is 8n - 5.",
+        "Check n = 1: 8(1) - 5 = 3; n = 2: 8(2) - 5 = 11 (3 + 8). ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "8n + 3",
+          "feedback": "At n = 1, 8(1) + 3 = 11, which is Figure 2 instead of Figure 1."
+        },
+        {
+          "answer": "8n + 5",
+          "feedback": "Check the sign of 3 - 8: subtracting 8 from 3 gives -5, not +5."
+        },
+        {
+          "answer": "3n + 8",
+          "feedback": "The growth per step (8) multiplies n, not the starting count (3)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Figure 1 has 7 tiles, and each new figure adds 6 tiles to the one before. How many tiles are in Figure 18?",
+      "kind": "numeric",
+      "answer": "109",
+      "hints": [
+        "Write the rule: 6n + (7 - 6) = 6n + 1.",
+        "Substitute n = 18: 6(18) + 1."
+      ],
+      "solution": [
+        "Rule: 6n + 1.",
+        "At n = 18: 6(18) + 1 = 108 + 1 = 109 tiles."
+      ],
+      "wrong": [
+        {
+          "answer": "115",
+          "feedback": "From Figure 1 to Figure 18 is 17 steps of +6 (7 + 17 × 6), not 18 steps added to 7."
+        },
+        {
+          "answer": "108",
+          "feedback": "6 × 18 = 108, and the rule 6n + 1 also adds 1."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A gym banner starts with 4 triangles in Section 1 and adds 3 triangles for every new section attached. How many triangles are on a banner with 16 sections?",
+      "kind": "numeric",
+      "answer": "49",
+      "hints": [
+        "Write the rule for n sections: 3n + (4 - 3) = 3n + 1.",
+        "Plug in n = 16."
+      ],
+      "solution": [
+        "Rule: 3n + 1.",
+        "For 16 sections: 3(16) + 1 = 48 + 1 = 49 triangles."
+      ],
+      "wrong": [
+        {
+          "answer": "52",
+          "feedback": "From Section 1 to Section 16 is 15 added sections (4 + 15 × 3), not 16."
+        },
+        {
+          "answer": "48",
+          "feedback": "3 × 16 = 48, and don't forget + 1 from the rule 3n + 1."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A model bridge uses 6 wooden sticks in Span 1 and adds 5 sticks for each extra span. If Maya has 91 wooden sticks and uses every stick, how many spans can her bridge have?",
+      "kind": "numeric",
+      "answer": "18",
+      "hints": [
+        "Write the rule for n spans: 5n + (6 - 5) = 5n + 1.",
+        "Solve 5n + 1 = 91 for n."
+      ],
+      "solution": [
+        "Rule: 5n + 1.",
+        "5n + 1 = 91 → 5n = 90 → n = 18 spans."
+      ],
+      "wrong": [
+        {
+          "answer": "17",
+          "feedback": "17 spans use 5(17) + 1 = 86 sticks, leaving 5 sticks unused."
+        },
+        {
+          "answer": "15",
+          "feedback": "Notice each extra span adds 5 sticks, not 6 sticks."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A courtyard border starts with 8 stone pavers in Design 1 and adds 4 pavers for each larger design number. Each paver costs $3. How many dollars do the pavers cost for Design 12?",
+      "kind": "numeric",
+      "answer": "156",
+      "hints": [
+        "First find the number of pavers in Design 12 using the rule 4n + 4.",
+        "Design 12 needs 4(12) + 4 = 52 pavers. Now multiply by $3 per paver."
+      ],
+      "solution": [
+        "Rule for pavers: 4n + (8 - 4) = 4n + 4.",
+        "Design 12 pavers: 4(12) + 4 = 52 pavers.",
+        "Total cost: 52 × 3 = 156 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "52",
+          "feedback": "52 is the number of pavers in Design 12. Multiply by $3 per paver to find the cost."
+        },
+        {
+          "answer": "168",
+          "feedback": "Check the paver count for Design 12: from Design 1 to Design 12 is 11 additions of 4 (8 + 44 = 52 pavers)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Two students wrote rules for a pattern that starts with 9 tiles in Figure 1 and adds 4 tiles each figure: Priya wrote 9 + 4(n - 1), and Leo wrote 4n + 5. Who is right?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Both Priya and Leo are right, because 9 + 4(n - 1) simplifies to 4n + 5.",
+        "Only Priya is right, because the pattern starts at 9.",
+        "Only Leo is right, because rules cannot have parentheses.",
+        "Neither is right, because the rule should be 9n + 4."
+      ],
+      "answer": "Both Priya and Leo are right, because 9 + 4(n - 1) simplifies to 4n + 5.",
+      "hints": [
+        "Distribute 4 across (n - 1) in Priya's expression.",
+        "Combine 9 - 4 and compare to Leo's rule."
+      ],
+      "solution": [
+        "9 + 4(n - 1) = 9 + 4n - 4 = 4n + 5.",
+        "Both expressions represent the exact same rule."
+      ],
+      "wrong": [
+        {
+          "answer": "Only Priya is right, because the pattern starts at 9.",
+          "feedback": "Test n = 1 in Leo's rule too: 4(1) + 5 = 9! Both rules work."
+        },
+        {
+          "answer": "Only Leo is right, because rules cannot have parentheses.",
+          "feedback": "Rules can definitely use parentheses; 9 + 4(n - 1) and 4n + 5 are equivalent."
+        },
+        {
+          "answer": "Neither is right, because the rule should be 9n + 4.",
+          "feedback": "9n + 4 grows by 9 each step instead of 4."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "In a shape pattern, Figure 1 has 5 tiles and Figure 2 has 9 tiles. Why can't you be sure the rule is 4n + 1 without reading what happens next?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Two figures alone could grow by adding 4 each time OR by another rule like doubling and subtracting 1.",
+        "Because 4 + 1 equals 5, not 9.",
+        "Because figure numbers must start at 0, not 1.",
+        "Because shape patterns can never use addition."
+      ],
+      "answer": "Two figures alone could grow by adding 4 each time OR by another rule like doubling and subtracting 1.",
+      "hints": [
+        "How many different patterns can start with 5, 9, ...?",
+        "Try doubling 5 and subtracting 1 (which gives 9); what would Figure 3 be then?"
+      ],
+      "solution": [
+        "5, 9, 13, 17, … adds 4 each step (rule 4n + 1).",
+        "5, 9, 17, 33, … doubles and subtracts 1 (also starts with 5, 9!). You need at least three figures or a rule in words to be sure."
+      ],
+      "wrong": [
+        {
+          "answer": "Because 4 + 1 equals 5, not 9.",
+          "feedback": "4(1) + 1 = 5 matches Figure 1, and 4(2) + 1 = 9 matches Figure 2—the catch is that other rules also match those two figures."
+        },
+        {
+          "answer": "Because figure numbers must start at 0, not 1.",
+          "feedback": "Figure numbers in shape patterns normally start at Figure 1."
+        },
+        {
+          "answer": "Because shape patterns can never use addition.",
+          "feedback": "Most growing shape patterns add a constant number of tiles each step."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "What is the 5th term of the geometric pattern 5, 10, 20, 40, ...?",
+      "kind": "numeric",
+      "answer": "80",
+      "hints": [
+        "Notice each term is multiplied by 2.",
+        "40 is the 4th term. Multiply 40 by 2."
+      ],
+      "solution": [
+        "Each step multiplies by 2: 5 × 2 = 10, 10 × 2 = 20, 20 × 2 = 40.",
+        "5th term: 40 × 2 = 80."
+      ],
+      "wrong": [
+        {
+          "answer": "45",
+          "feedback": "This pattern multiplies by 2 each step rather than adding 5."
+        },
+        {
+          "answer": "160",
+          "feedback": "160 is the 6th term. 40 is the 4th term, so multiply by 2 once."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Pattern A starts with 4 tiles in Figure 1 and adds 5 tiles each figure. Pattern B starts with 19 tiles in Figure 1 and adds 2 tiles each figure. For which figure number n do Pattern A and Pattern B have the exact same number of tiles?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Write the rule for each pattern: Pattern A is 5n - 1, and Pattern B is 2n + 17.",
+        "Set the two rules equal (5n - 1 = 2n + 17) and solve for n."
+      ],
+      "solution": [
+        "Pattern A rule: 5n + (4 - 5) = 5n - 1.",
+        "Pattern B rule: 2n + (19 - 2) = 2n + 17.",
+        "Set equal: 5n - 1 = 2n + 17 → 3n = 18 → n = 6.",
+        "Check at Figure 6: Pattern A has 5(6) - 1 = 29 tiles, and Pattern B has 2(6) + 17 = 29 tiles. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "At Figure 5, Pattern A has 24 tiles and Pattern B has 27 tiles—not equal yet."
+        },
+        {
+          "answer": "29",
+          "feedback": "29 is the number of tiles when they match; the question asks for the figure number n."
+        }
+      ]
+    }
+  ]
+}

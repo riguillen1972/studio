@@ -1,0 +1,684 @@
+{
+  "version": 2,
+  "skill_id": "7.arithmetic-sequences",
+  "title": "Arithmetic Sequences",
+  "hook": "A community theater has 18 seats in Row 1, 22 seats in Row 2, 26 seats in Row 3, and 30 seats in Row 4. How many seats are in Row 25? Adding 4 twenty-four times would take forever—and what if a sequence is counting down instead of up? Today you'll learn how to find the common difference and write a rule that jumps straight to any term.",
+  "goal": "I can find the common difference of an arithmetic sequence, write a rule for the nth term, and find any term—even when the sequence is decreasing.",
+  "vocabulary": [
+    {
+      "term": "arithmetic sequence",
+      "meaning": "an ordered list of numbers where each term comes from adding the same constant to the previous term",
+      "example": "18, 22, 26, 30, … is arithmetic because you add 4 each step."
+    },
+    {
+      "term": "common difference (d)",
+      "meaning": "the constant number added each step to go from one term to the next (negative when a sequence decreases)",
+      "example": "In 40, 34, 28, 22, …, the common difference is d = 34 - 40 = -6."
+    },
+    {
+      "term": "nth term",
+      "meaning": "the value of a sequence at position n (where n = 1 is the 1st term, n = 2 is the 2nd term, and so on)",
+      "example": "For the rule 4n + 14, the 5th term (n = 5) is 4(5) + 14 = 34."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "What is the next term in the pattern 6, 11, 16, 21, ...?",
+      "kind": "numeric",
+      "answer": "26",
+      "hints": [
+        "Find how much is added from each number to the next.",
+        "Add 5 to 21."
+      ],
+      "solution": [
+        "Each term increases by 5: 11 - 6 = 5, 16 - 11 = 5, 21 - 16 = 5.",
+        "Next term: 21 + 5 = 26."
+      ],
+      "wrong": [
+        {
+          "answer": "25",
+          "feedback": "Check the gap between 16 and 21: you add 5, not 4."
+        },
+        {
+          "answer": "27",
+          "feedback": "Check 21 + 5 one more time."
+        }
+      ]
+    },
+    {
+      "question": "A pattern follows the rule 'multiply the term position n by 3, then add 2.' What is the 20th term?",
+      "kind": "numeric",
+      "answer": "62",
+      "hints": [
+        "Substitute n = 20 into 3n + 2.",
+        "Compute 3 × 20 first, then add 2."
+      ],
+      "solution": [
+        "Multiply: 3 × 20 = 60.",
+        "Add 2: 60 + 2 = 62."
+      ],
+      "wrong": [
+        {
+          "answer": "60",
+          "feedback": "Don't forget to add 2 after multiplying 3 × 20."
+        },
+        {
+          "answer": "25",
+          "feedback": "Multiply n = 20 by 3 rather than adding 20 + 3."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Finding the common difference",
+      "read": [
+        "In an **arithmetic sequence**, the change from each term to the next never changes. We call that steady step the **common difference**, written as **d**.",
+        "To find d without flipping its sign by mistake, always subtract in this order: **next term minus previous term**. Check at least two pairs to make sure the difference is truly constant.",
+        "When a sequence goes up (like 8, 15, 22, 29), d is **positive** (15 - 8 = 7). When a sequence goes down (like 50, 42, 34, 26), d is **negative** (42 - 50 = -8)."
+      ],
+      "model": {
+        "caption": "Finding d using next term − previous term",
+        "rows": [
+          ["Sequence", "Next − previous", "Common difference (d)"],
+          ["8, 15, 22, 29, …", "15 − 8 = 7; 22 − 15 = 7", "7 (increasing)"],
+          ["50, 42, 34, 26, …", "42 − 50 = -8; 34 − 42 = -8", "-8 (decreasing)"],
+          ["-9, -5, -1, 3, …", "-5 − (-9) = 4; -1 − (-5) = 4", "4 (increasing through negatives)"]
+        ]
+      },
+      "example": {
+        "problem": "Find the common difference and the next two terms of 32, 25, 18, 11, ...",
+        "steps": [
+          {
+            "say": "Subtract the 1st term from the 2nd term: 25 - 32 = -7.",
+            "why": "Always do next − previous so decreasing sequences get a negative common difference."
+          },
+          {
+            "say": "Check the next pairs: 18 - 25 = -7 and 11 - 18 = -7.",
+            "why": "Confirming the same difference across the terms proves the sequence is arithmetic with d = -7."
+          },
+          {
+            "say": "Add -7 (subtract 7) from 11: 11 + (-7) = 4.",
+            "why": "Using the common difference gives the 5th term."
+          },
+          {
+            "say": "Add -7 again: 4 + (-7) = -3.",
+            "why": "Arithmetic sequences can keep decreasing past 0 into negative numbers."
+          }
+        ],
+        "answer": "d = -7; the next two terms are 4 and -3."
+      },
+      "try_it": [
+        {
+          "question": "What is the common difference of the arithmetic sequence 14, 23, 32, 41, ...?",
+          "kind": "numeric",
+          "answer": "9",
+          "hints": [
+            "Compute next term − previous term: 23 - 14.",
+            "Check 32 - 23 and 41 - 32 to be sure."
+          ],
+          "solution": [
+            "23 - 14 = 9, 32 - 23 = 9, and 41 - 32 = 9.",
+            "The common difference is 9."
+          ],
+          "wrong": [
+            {
+              "answer": "-9",
+              "feedback": "The sequence is increasing, so subtract next − previous (23 - 14), which gives a positive difference."
+            },
+            {
+              "answer": "7",
+              "feedback": "Check 23 - 14 again by counting up from 14 to 23."
+            }
+          ]
+        },
+        {
+          "question": "What is the common difference of the arithmetic sequence 60, 48, 36, 24, ...?",
+          "kind": "numeric",
+          "answer": "-12",
+          "hints": [
+            "Notice the numbers are going down, so d must be negative.",
+            "Compute 48 - 60."
+          ],
+          "solution": [
+            "48 - 60 = -12, 36 - 48 = -12, and 24 - 36 = -12.",
+            "The common difference is -12."
+          ],
+          "wrong": [
+            {
+              "answer": "12",
+              "feedback": "Because the sequence decreases from 60 to 48, the common difference is negative, not positive."
+            },
+            {
+              "answer": "-14",
+              "feedback": "Check 48 - 60 carefully: 60 - 12 = 48."
+            }
+          ]
+        }
+      ],
+      "mentor": "A quick gut check: if the numbers go up, d is positive; if they go down, d is negative. Always do next minus previous!"
+    },
+    {
+      "heading": "Writing a rule for the nth term",
+      "read": [
+        "Suppose you want the 25th term without listing 25 numbers. Look at how a sequence grows from the 1st term (**a1**): the 2nd term adds d once, the 3rd term adds d twice, and the **nth term** adds d a total of **(n - 1) times**.",
+        "That gives the formula **nth term = a1 + (n - 1)d**. You can also simplify it into **dn + b** form, where d multiplies n and b is the '0th term' right before the 1st term (**b = a1 - d**).",
+        "Both forms give the exact same terms! Let's check with the theater seats (18, 22, 26, 30, …): a1 = 18 and d = 4, so 18 + 4(n - 1) simplifies to 4n + 14. Test n = 1: 4(1) + 14 = 18!"
+      ],
+      "model": {
+        "caption": "Building the rule for 18, 22, 26, 30, … (d = 4)",
+        "rows": [
+          ["Position (n)", "Using a1 + (n - 1)d", "Using dn + b (4n + 14)", "Term"],
+          ["n = 1", "18 + 0(4)", "4(1) + 14", "18"],
+          ["n = 2", "18 + 1(4)", "4(2) + 14", "22"],
+          ["n = 3", "18 + 2(4)", "4(3) + 14", "26"],
+          ["n = 4", "18 + 3(4)", "4(4) + 14", "30"]
+        ]
+      },
+      "example": {
+        "problem": "Write a rule in dn + b form for the nth term of 7, 12, 17, 22, ...",
+        "steps": [
+          {
+            "say": "Find the common difference: 12 - 7 = 5, so d = 5.",
+            "why": "The common difference is the coefficient of n in the rule."
+          },
+          {
+            "say": "Start with 5n and test n = 1: 5(1) = 5.",
+            "why": "Comparing 5(1) to the 1st term tells us what constant b we need."
+          },
+          {
+            "say": "To get from 5 to the 1st term (7), add 2 (equivalently, b = 7 - 5 = 2). Write 5n + 2.",
+            "why": "Adding b adjusts the rule so n = 1 lands on the 1st term."
+          },
+          {
+            "say": "Check at n = 4: 5(4) + 2 = 20 + 2 = 22. ✓",
+            "why": "Testing a later term confirms the rule works for the whole sequence."
+          }
+        ],
+        "answer": "5n + 2"
+      },
+      "try_it": [
+        {
+          "question": "Which rule gives the nth term of the arithmetic sequence 11, 17, 23, 29, ...?",
+          "kind": "multiple_choice",
+          "choices": ["6n + 5", "6n + 11", "11n + 6", "5n + 6"],
+          "answer": "6n + 5",
+          "hints": [
+            "Find the common difference d = 17 - 11 first.",
+            "Put d in front of n, then test n = 1 to see what number must be added to reach 11."
+          ],
+          "solution": [
+            "Common difference: 17 - 11 = 6, so the rule starts with 6n.",
+            "At n = 1, 6(1) = 6. To reach 11, add 5: 6n + 5.",
+            "Check n = 3: 6(3) + 5 = 23. ✓"
+          ],
+          "wrong": [
+            {
+              "answer": "6n + 11",
+              "feedback": "Test n = 1 in 6n + 11: 6(1) + 11 = 17, which is the 2nd term instead of the 1st! Subtract d from a1 (11 - 6) for the constant."
+            },
+            {
+              "answer": "11n + 6",
+              "feedback": "The common difference (6) multiplies n, not the 1st term (11)."
+            },
+            {
+              "answer": "5n + 6",
+              "feedback": "Test n = 2 in 5n + 6: 5(2) + 6 = 16, not 17. The common difference is 6."
+            }
+          ]
+        },
+        {
+          "question": "Which rule gives the nth term of the decreasing sequence 50, 46, 42, 38, ...?",
+          "kind": "multiple_choice",
+          "choices": ["-4n + 54", "-4n + 50", "4n + 46", "-4n + 46"],
+          "answer": "-4n + 54",
+          "hints": [
+            "Find d = 46 - 50 first.",
+            "Since d = -4, test -4(1) = -4. What must you add to -4 to get 50? (Or compute b = 50 - (-4).)"
+          ],
+          "solution": [
+            "d = 46 - 50 = -4, so the rule starts with -4n.",
+            "At n = 1, -4(1) = -4. Since -4 + 54 = 50, the rule is -4n + 54.",
+            "Check n = 3: -4(3) + 54 = -12 + 54 = 42. ✓"
+          ],
+          "wrong": [
+            {
+              "answer": "-4n + 50",
+              "feedback": "Test n = 1 in -4n + 50: -4(1) + 50 = 46, which is the 2nd term instead of 50."
+            },
+            {
+              "answer": "4n + 46",
+              "feedback": "The sequence is decreasing, so the coefficient of n must be -4, not +4."
+            },
+            {
+              "answer": "-4n + 46",
+              "feedback": "Test n = 1 in -4n + 46: -4 + 46 = 42, which is the 3rd term."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always test your rule with n = 1 and n = 2! If both match the first two terms, your rule is locked in."
+    },
+    {
+      "heading": "Jumping ahead to any term",
+      "read": [
+        "Once you know the rule, finding a far-off term takes two steps: **substitute n** and **evaluate** using the order of operations (multiply before adding or subtracting).",
+        "Remember you can use either form: **a1 + (n - 1)d** or **dn + b**. With a1 + (n - 1)d, you don't even need to find b—for the 25th term, multiply d by 24 and add a1.",
+        "When a sequence is decreasing, far-off terms often cross zero into **negative numbers**. Unless a word problem stops at 0, keep subtracting past 0."
+      ],
+      "model": {
+        "caption": "Using -4n + 54 to jump ahead (50, 46, 42, 38, …)",
+        "rows": [
+          ["Term wanted", "Substitute n into -4n + 54", "Value"],
+          ["10th term (n = 10)", "-4(10) + 54 = -40 + 54", "14"],
+          ["14th term (n = 14)", "-4(14) + 54 = -56 + 54", "-2"],
+          ["20th term (n = 20)", "-4(20) + 54 = -80 + 54", "-26"]
+        ]
+      },
+      "example": {
+        "problem": "Find the 18th term of the arithmetic sequence 95, 88, 81, 74, ...",
+        "steps": [
+          {
+            "say": "Identify the 1st term and common difference: a1 = 95 and d = 88 - 95 = -7.",
+            "why": "We need both the starting term and the steady step."
+          },
+          {
+            "say": "Use nth term = a1 + (n - 1)d with n = 18: 95 + (18 - 1)(-7) = 95 + 17(-7).",
+            "why": "To reach the 18th term from the 1st term, you take 17 steps of -7."
+          },
+          {
+            "say": "Multiply first: 17 × (-7) = -119.",
+            "why": "Order of operations does multiplication before addition."
+          },
+          {
+            "say": "Add: 95 + (-119) = -24.",
+            "why": "Check with the dn + b rule (-7n + 102): -7(18) + 102 = -126 + 102 = -24. ✓"
+          }
+        ],
+        "answer": "-24"
+      },
+      "try_it": [
+        {
+          "question": "In the community theater from the start (18, 22, 26, 30, ...), how many seats are in Row 25?",
+          "kind": "numeric",
+          "answer": "114",
+          "hints": [
+            "a1 = 18 and d = 4 (or use the rule 4n + 14).",
+            "Substitute n = 25 into 4n + 14, or compute 18 + 24 × 4."
+          ],
+          "solution": [
+            "Using 4n + 14 with n = 25: 4(25) + 14 = 100 + 14 = 114.",
+            "Row 25 has 114 seats."
+          ],
+          "wrong": [
+            {
+              "answer": "118",
+              "feedback": "To get from Row 1 to Row 25, you add 4 twenty-four times (n - 1 = 24), not twenty-five times."
+            },
+            {
+              "answer": "100",
+              "feedback": "4 × 25 = 100, and the rule 4n + 14 also adds 14."
+            }
+          ]
+        },
+        {
+          "question": "What is the 16th term of the decreasing sequence 80, 74, 68, 62, ...?",
+          "kind": "numeric",
+          "answer": "-10",
+          "hints": [
+            "Find d = 74 - 80 = -6.",
+            "From the 1st term (80), take 15 steps of -6: 80 + 15(-6)."
+          ],
+          "solution": [
+            "a1 = 80 and d = -6.",
+            "16th term = 80 + (16 - 1)(-6) = 80 + 15(-6) = 80 - 90 = -10."
+          ],
+          "wrong": [
+            {
+              "answer": "-16",
+              "feedback": "From the 1st term to the 16th term is 15 steps (16 - 1), not 16 steps."
+            },
+            {
+              "answer": "10",
+              "feedback": "Check 80 - 90 carefully: subtracting 90 from 80 goes below zero."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how 80 - 90 dropped below zero! Don't hesitate when a decreasing sequence lands on a negative number."
+    }
+  ],
+  "mistake": {
+    "problem": "Tessa wrote the rule 3n + 10 for the arithmetic sequence 10, 13, 16, 19, ...",
+    "work": [
+      "Common difference: 13 - 10 = 3",
+      "First term: 10",
+      "Rule: 3n + 10"
+    ],
+    "what_went_wrong": "Tessa put the 1st term (10) in place of the 0th term. When n = 1, her rule gives 3(1) + 10 = 13, which is the 2nd term instead of the 1st!",
+    "fix": "Subtract the common difference from the 1st term (10 - 3 = 7) to get 3n + 7, or write 10 + 3(n - 1). Check n = 1: 3(1) + 7 = 10."
+  },
+  "summary": [
+    "Find the common difference d by computing next term − previous term; d is positive for increasing sequences and negative for decreasing ones.",
+    "Write the nth-term rule as a1 + (n - 1)d or dn + b (where b = a1 - d), and always test it on n = 1 and n = 2.",
+    "To find any later term, substitute its position n into the rule and follow order of operations."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "What is the common difference of the arithmetic sequence 27, 19, 11, 3, ...?",
+      "kind": "numeric",
+      "answer": "-8",
+      "hints": [
+        "Subtract in order: next term − previous term.",
+        "Compute 19 - 27."
+      ],
+      "solution": [
+        "19 - 27 = -8, 11 - 19 = -8, and 3 - 11 = -8.",
+        "The common difference is -8."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "The sequence is decreasing, so next − previous (19 - 27) is negative."
+        },
+        {
+          "answer": "-6",
+          "feedback": "Check 27 - 8: 27 - 8 = 19."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which rule gives the nth term of the arithmetic sequence 9, 16, 23, 30, ...?",
+      "kind": "multiple_choice",
+      "choices": ["7n + 2", "7n + 9", "9n + 7", "2n + 7"],
+      "answer": "7n + 2",
+      "hints": [
+        "Find the common difference d = 16 - 9.",
+        "Test n = 1 in 7n + b to match the 1st term 9."
+      ],
+      "solution": [
+        "d = 16 - 9 = 7, so the rule starts with 7n.",
+        "At n = 1, 7(1) = 7, and 7 + 2 = 9, so the rule is 7n + 2."
+      ],
+      "wrong": [
+        {
+          "answer": "7n + 9",
+          "feedback": "At n = 1, 7(1) + 9 = 16 (the 2nd term). Subtract 7 from 9 to find the constant."
+        },
+        {
+          "answer": "9n + 7",
+          "feedback": "The common difference (7) multiplies n, not the 1st term (9)."
+        },
+        {
+          "answer": "2n + 7",
+          "feedback": "At n = 2, 2(2) + 7 = 11, not 16. The common difference is 7."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "What is the 15th term of the arithmetic sequence 4, 11, 18, 25, ...?",
+      "kind": "numeric",
+      "answer": "102",
+      "hints": [
+        "Find d = 11 - 4 = 7.",
+        "Use a1 + (n - 1)d = 4 + 14 × 7 (or 7n - 3 at n = 15)."
+      ],
+      "solution": [
+        "a1 = 4 and d = 7.",
+        "15th term = 4 + (15 - 1)(7) = 4 + 14(7) = 4 + 98 = 102."
+      ],
+      "wrong": [
+        {
+          "answer": "109",
+          "feedback": "From the 1st term to the 15th term is 14 steps (15 - 1), not 15 steps."
+        },
+        {
+          "answer": "105",
+          "feedback": "Check the rule 7n - 3: after multiplying 7 × 15 = 105, subtract 3."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "What is the 21st term of the decreasing arithmetic sequence 100, 93, 86, 79, ...?",
+      "kind": "numeric",
+      "answer": "-40",
+      "hints": [
+        "Find d = 93 - 100 = -7.",
+        "Compute 100 + (21 - 1)(-7) = 100 + 20(-7)."
+      ],
+      "solution": [
+        "a1 = 100 and d = -7.",
+        "21st term = 100 + 20(-7) = 100 - 140 = -40."
+      ],
+      "wrong": [
+        {
+          "answer": "-47",
+          "feedback": "From the 1st term to the 21st term is 20 steps (21 - 1), not 21 steps."
+        },
+        {
+          "answer": "40",
+          "feedback": "100 - 140 goes past zero into negative numbers."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A hiker starts at 1,250 feet elevation at Minute 1, reaches 1,295 feet at Minute 2, and 1,340 feet at Minute 3, climbing at the same steady rate each minute. What is the hiker's elevation in feet at Minute 15?",
+      "kind": "numeric",
+      "answer": "1880",
+      "hints": [
+        "Find the steady climb per minute: 1,295 - 1,250.",
+        "From Minute 1 to Minute 15 is 14 minutes of climbing: 1,250 + 14 × 45."
+      ],
+      "solution": [
+        "Common difference: 1,295 - 1,250 = 45 feet per minute.",
+        "At Minute 15: 1,250 + (15 - 1)(45) = 1,250 + 14(45) = 1,250 + 630 = 1,880 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "1925",
+          "feedback": "From Minute 1 to Minute 15 is 14 steps (15 - 1), not 15 steps."
+        },
+        {
+          "answer": "630",
+          "feedback": "630 feet is the climb over 14 minutes. Add the starting elevation of 1,250 feet."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A drone's battery reads 96% at Minute 1, 91% at Minute 2, 86% at Minute 3, and 81% at Minute 4. What number is shown on the battery display at Minute 12?",
+      "kind": "numeric",
+      "answer": "41",
+      "hints": [
+        "Find the common difference: 91 - 96 = -5.",
+        "From Minute 1 to Minute 12 is 11 steps of -5: 96 + 11(-5)."
+      ],
+      "solution": [
+        "Common difference: d = 91 - 96 = -5 per minute.",
+        "At Minute 12: 96 + (12 - 1)(-5) = 96 - 55 = 41."
+      ],
+      "wrong": [
+        {
+          "answer": "36",
+          "feedback": "From Minute 1 to Minute 12 is 11 steps (12 - 1), not 12 steps."
+        },
+        {
+          "answer": "151",
+          "feedback": "The battery is draining, so use d = -5 rather than +5."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A charity concert sells 35 tickets on Day 1, 43 on Day 2, and 51 on Day 3, continuing the same arithmetic sequence. If each ticket costs $12, how many dollars do Day 10's ticket sales bring in?",
+      "kind": "numeric",
+      "answer": "1284",
+      "hints": [
+        "First find the number of tickets sold on Day 10 (d = 43 - 35 = 8).",
+        "Day 10 sells 35 + 9 × 8 = 107 tickets. Now multiply by $12 per ticket."
+      ],
+      "solution": [
+        "Common difference: 43 - 35 = 8 tickets per day.",
+        "Tickets on Day 10: 35 + (10 - 1)(8) = 35 + 72 = 107 tickets.",
+        "Money earned on Day 10: 107 × 12 = 1,284 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "107",
+          "feedback": "107 is the number of tickets sold on Day 10. Multiply by $12 per ticket to find the dollars earned."
+        },
+        {
+          "answer": "1380",
+          "feedback": "From Day 1 to Day 10 is 9 steps (10 - 1), giving 107 tickets rather than 115 tickets."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does the arithmetic sequence formula a1 + (n - 1)d use (n - 1) instead of n?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Starting at the 1st term (a1), you take n - 1 steps of size d to reach the nth term.",
+        "Because the 1st term is always equal to 1.",
+        "Because arithmetic sequences never include the 1st term.",
+        "Because you always subtract 1 from the common difference d."
+      ],
+      "answer": "Starting at the 1st term (a1), you take n - 1 steps of size d to reach the nth term.",
+      "hints": [
+        "Count how many times you add d to get from the 1st term to the 2nd, 3rd, and 4th terms.",
+        "At n = 1, what should (n - 1)d equal?"
+      ],
+      "solution": [
+        "To reach the 2nd term from a1, you add d once (2 - 1 = 1 step).",
+        "To reach the nth term from a1, you take n - 1 steps of size d."
+      ],
+      "wrong": [
+        {
+          "answer": "Because the 1st term is always equal to 1.",
+          "feedback": "a1 can be any number (like 18 or 95)—(n - 1) counts the steps after a1."
+        },
+        {
+          "answer": "Because arithmetic sequences never include the 1st term.",
+          "feedback": "a1 IS the 1st term, and (n - 1) is 0 when n = 1 so the formula gives a1 + 0 = a1."
+        },
+        {
+          "answer": "Because you always subtract 1 from the common difference d.",
+          "feedback": "(n - 1) is subtracted from the position n, not from d."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which sequence is NOT an arithmetic sequence?",
+      "kind": "multiple_choice",
+      "choices": [
+        "2, 6, 18, 54, ...",
+        "12, 9, 6, 3, ...",
+        "-8, -3, 2, 7, ...",
+        "15, 15, 15, 15, ..."
+      ],
+      "answer": "2, 6, 18, 54, ...",
+      "hints": [
+        "Check next − previous for each sequence.",
+        "In an arithmetic sequence, the difference stays constant rather than multiplying by the same factor."
+      ],
+      "solution": [
+        "For 2, 6, 18, 54, ..., the differences are 4, 12, and 36 (not constant—each term is multiplied by 3, making it geometric).",
+        "The other three have constant differences of -3, 5, and 0."
+      ],
+      "wrong": [
+        {
+          "answer": "12, 9, 6, 3, ...",
+          "feedback": "Check the differences: 9 - 12 = -3, 6 - 9 = -3, 3 - 6 = -3. That is arithmetic with d = -3."
+        },
+        {
+          "answer": "-8, -3, 2, 7, ...",
+          "feedback": "Each term increases by +5 every step, so it is arithmetic with d = 5."
+        },
+        {
+          "answer": "15, 15, 15, 15, ...",
+          "feedback": "The difference is 0 every single step, so it counts as arithmetic with d = 0."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "In a geometric pattern, each term is multiplied by 3: 2, 6, 18, 54, ... What is the 6th term?",
+      "kind": "numeric",
+      "answer": "486",
+      "hints": [
+        "54 is the 4th term. Multiply by 3 to find the 5th term.",
+        "Multiply the 5th term (162) by 3 to find the 6th term."
+      ],
+      "solution": [
+        "5th term: 54 × 3 = 162.",
+        "6th term: 162 × 3 = 486."
+      ],
+      "wrong": [
+        {
+          "answer": "162",
+          "feedback": "162 is the 5th term. Multiply by 3 one more time for the 6th term."
+        },
+        {
+          "answer": "1458",
+          "feedback": "1,458 is the 7th term; check the position count starting at 2 as the 1st term."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A number pattern has the rule 5n - 3, where n is the term position. What is the 12th term?",
+      "kind": "numeric",
+      "answer": "57",
+      "hints": [
+        "Substitute n = 12 into 5n - 3.",
+        "Multiply 5 × 12 first, then subtract 3."
+      ],
+      "solution": [
+        "5(12) - 3 = 60 - 3 = 57."
+      ],
+      "wrong": [
+        {
+          "answer": "63",
+          "feedback": "The rule says - 3, so subtract 3 from 60 instead of adding 3."
+        },
+        {
+          "answer": "60",
+          "feedback": "Don't forget to subtract 3 after multiplying 5 × 12."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "In an arithmetic sequence, the 1st term is 120 and the common difference is -9. Which term position n is the FIRST term that becomes negative?",
+      "kind": "numeric",
+      "answer": "15",
+      "hints": [
+        "Write the nth-term rule: 120 - 9(n - 1), or -9n + 129.",
+        "Find where -9n + 129 < 0 (or divide 120 by 9 to see how many steps of 9 fit before passing 0)."
+      ],
+      "solution": [
+        "Rule: -9n + 129.",
+        "Test n = 14: -9(14) + 129 = -126 + 129 = 3 (still positive).",
+        "Test n = 15: -9(15) + 129 = -135 + 129 = -6 (first negative term).",
+        "So n = 15."
+      ],
+      "wrong": [
+        {
+          "answer": "14",
+          "feedback": "Check the 14th term: 120 + 13(-9) = 120 - 117 = 3, which is still positive. Go one term further."
+        },
+        {
+          "answer": "13",
+          "feedback": "At n = 13, the term is 120 + 12(-9) = 12, which is still positive."
+        }
+      ]
+    }
+  ]
+}
