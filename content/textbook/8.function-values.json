@@ -1,0 +1,747 @@
+{
+  "version": 2,
+  "skill_id": "8.function-values",
+  "title": "Inputs and Outputs of Functions",
+  "hook": "Imagine a ticket kiosk where typing in the number of riders prints out the total price—and when you know your budget, you can also work backward to see how many riders can go! Functions work in both directions: given an input, you can find the output; given an output, you can find the input that produced it. How do you find missing inputs and outputs from a list of pairs, a table, or an equation rule?",
+  "goal": "I can find the output for a given input—and find the input that produces a given output—from a function's rule, table, or list of ordered pairs.",
+  "vocabulary": [
+    {
+      "term": "ordered pair",
+      "meaning": "a pair (x, y) written in order where the first number x is the input and the second number y is the output",
+      "example": "In (-3, 14), the input is -3 and the output is 14."
+    },
+    {
+      "term": "evaluate",
+      "meaning": "to substitute a given input x into a function rule and compute its output y",
+      "example": "Evaluating y = 4x - 3 at x = 5 gives y = 4(5) - 3 = 17."
+    },
+    {
+      "term": "solve for the input",
+      "meaning": "to substitute a known output y into a function rule and work backward to find the input x",
+      "example": "To find the input giving y = 17 in y = 4x - 3, solve 17 = 4x - 3 to get x = 5."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Which set of ordered pairs is NOT a function?",
+      "kind": "multiple_choice",
+      "choices": [
+        "{(-1, 6), (2, 4), (-1, 9), (5, 4)}",
+        "{(0, 7), (1, 7), (2, 7), (3, 7)}",
+        "{(-4, 8), (-2, 4), (0, 0), (2, -4)}",
+        "{(1, -3), (3, 5), (5, -3), (7, 9)}"
+      ],
+      "answer": "{(-1, 6), (2, 4), (-1, 9), (5, 4)}",
+      "hints": [
+        "Scan the first number (input x) of each pair.",
+        "If the same input appears twice with two different outputs, the relation is not a function."
+      ],
+      "solution": [
+        "In {(-1, 6), (2, 4), (-1, 9), (5, 4)}, the input -1 has two different outputs: 6 and 9.",
+        "Every other set gives each input exactly one output."
+      ],
+      "wrong": [
+        {
+          "answer": "{(0, 7), (1, 7), (2, 7), (3, 7)}",
+          "feedback": "Different inputs (0, 1, 2, 3) are allowed to share the same output 7."
+        },
+        {
+          "answer": "{(-4, 8), (-2, 4), (0, 0), (2, -4)}",
+          "feedback": "All four inputs (-4, -2, 0, 2) are different, so each has one output."
+        },
+        {
+          "answer": "{(1, -3), (3, 5), (5, -3), (7, 9)}",
+          "feedback": "Inputs 1 and 5 share output -3, which is allowed in a function because each input has only one output."
+        }
+      ]
+    },
+    {
+      "question": "For the function y = 6x - 5, what is the output y when x = 4?",
+      "kind": "numeric",
+      "answer": "19",
+      "hints": [
+        "Replace x with 4 in y = 6x - 5.",
+        "Multiply 6 × 4 first, then subtract 5."
+      ],
+      "solution": [
+        "y = 6(4) - 5 = 24 - 5 = 19."
+      ],
+      "wrong": [
+        {
+          "answer": "29",
+          "feedback": "Notice the minus sign before 5: subtract 5 from 24 rather than adding 5."
+        },
+        {
+          "answer": "-19",
+          "feedback": "6 × 4 = 24 is positive and larger than 5, so 24 - 5 is positive."
+        },
+        {
+          "answer": "5",
+          "feedback": "6x means 6 multiplied by x, rather than 6 plus x."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Finding outputs from pairs, tables, and rules",
+      "read": [
+        "A function can be written in three common ways: as a **list of ordered pairs**, a **table**, or an **equation rule**.",
+        "To find the **output** for a given **input**: in ordered pairs `(x, y)`, locate the input in the **first** spot and read the **second** number. In a table, locate the input in the `x` row or column and read across to `y`. In a rule, plug the input in for `x` and simplify.",
+        "Take extra care with **negative inputs** and **fractional slopes**: put negative numbers in parentheses (like `(-8)`), multiply first, and then add or subtract."
+      ],
+      "model": {
+        "caption": "Finding the output when input x = 6 across three representations",
+        "rows": [
+          ["Representation", "What you are given", "Where to look for input 6", "Output y"],
+          ["Ordered pairs", "{(-2, 1), (0, 5), (4, 13), (6, 17)}", "Find the pair starting with 6: (6, 17)", "17"],
+          ["Table", "Rows (2, 9), (6, 17), (10, 25)", "Find 6 in the x column and read y", "17"],
+          ["Rule", "y = 2x + 5", "Plug x = 6 in: y = 2(6) + 5", "17"]
+        ]
+      },
+      "example": {
+        "problem": "For the function y = (3/4)x - 5, find the output y when the input is x = -8.",
+        "steps": [
+          {
+            "say": "Substitute x = -8 into the rule using parentheses: y = (3/4)(-8) - 5.",
+            "why": "Parentheses keep the multiplication and negative sign clear."
+          },
+          {
+            "say": "Multiply the fraction first: (3/4)(-8) = -24 / 4 = -6.",
+            "why": "Order of operations does multiplication before subtraction."
+          },
+          {
+            "say": "Subtract 5: y = -6 - 5 = -11.",
+            "why": "Starting at -6 and subtracting 5 moves 5 units farther negative."
+          }
+        ],
+        "answer": "y = -11"
+      },
+      "try_it": [
+        {
+          "question": "A function is given by the list of ordered pairs {(-5, 14), (-2, 5), (1, -4), (5, -16), (8, -25)}. What is the output when the input is -2?",
+          "kind": "numeric",
+          "answer": "5",
+          "hints": [
+            "In each ordered pair (input, output), the input is the first number.",
+            "Find the pair whose first number is -2 and read its second number."
+          ],
+          "solution": [
+            "Locate the pair (-2, 5).",
+            "Its first coordinate (input) is -2, so its second coordinate (output) is 5."
+          ],
+          "wrong": [
+            {
+              "answer": "-16",
+              "feedback": "Wait—you looked up 5 as an input! First find the pair whose first number is -2."
+            },
+            {
+              "answer": "-2",
+              "feedback": "-2 is the input (x-coordinate). Read the second number in that pair for the output."
+            },
+            {
+              "answer": "14",
+              "feedback": "14 is the output for input -5. Look at the pair starting with -2."
+            }
+          ]
+        },
+        {
+          "question": "For the function y = (-1/2)x + 9, what is the output y when x = -12?",
+          "kind": "numeric",
+          "answer": "15",
+          "hints": [
+            "Substitute -12 in parentheses: y = (-1/2)(-12) + 9.",
+            "A negative times a negative is positive: (-1/2)(-12) = +6."
+          ],
+          "solution": [
+            "y = (-1/2)(-12) + 9 = 6 + 9 = 15."
+          ],
+          "wrong": [
+            {
+              "answer": "3",
+              "feedback": "Watch the two negative signs: (-1/2) × (-12) gives positive 6, not -6."
+            },
+            {
+              "answer": "-3",
+              "feedback": "Check both signs: (-1/2)(-12) is +6, and then you add +9."
+            },
+            {
+              "answer": "-15",
+              "feedback": "Both (-1/2)(-12) = +6 and +9 are positive, so the result is positive."
+            }
+          ]
+        }
+      ],
+      "mentor": "Remember the order in (x, y): input comes first, output comes second. And with negative inputs, parentheses protect your signs!"
+    },
+    {
+      "heading": "Working backward: finding the input for a given output",
+      "read": [
+        "What if a problem gives you the **output** `y` and asks for the **input** `x` that made it?",
+        "In a **list of ordered pairs** or a **table**, scan the **second** coordinate (`y`) for the given output, then read back to its matching `x`.",
+        "In an **equation rule** like `y = -2x + 15`, substitute the known number for **`y`** (NOT `x`!), then solve the equation step by step to uncover `x`."
+      ],
+      "model": {
+        "caption": "Going forward vs. going backward with y = 3x - 4",
+        "rows": [
+          ["Direction", "What you know", "What to substitute", "Solve", "Result"],
+          ["Forward", "Input x = 5", "Plug 5 into x", "y = 3(5) - 4 = 11", "Output y = 11"],
+          ["Backward", "Output y = 14", "Plug 14 into y", "14 = 3x - 4 → 18 = 3x", "Input x = 6"]
+        ]
+      },
+      "example": {
+        "problem": "For the function y = -2x + 15, find the input x that gives an output of 23.",
+        "steps": [
+          {
+            "say": "Substitute 23 for y (since 23 is the output): 23 = -2x + 15.",
+            "why": "An output replaces y on the left, leaving x as the unknown to solve for."
+          },
+          {
+            "say": "Subtract 15 from both sides: 23 - 15 = -2x, so 8 = -2x.",
+            "why": "Undo + 15 first to isolate the -2x term."
+          },
+          {
+            "say": "Divide both sides by -2: x = 8 / (-2) = -4.",
+            "why": "Dividing by -2 isolates x."
+          },
+          {
+            "say": "Check by plugging x = -4 back in: -2(-4) + 15 = 8 + 15 = 23. ✓",
+            "why": "Plugging your input back into the rule proves it gives the target output."
+          }
+        ],
+        "answer": "x = -4"
+      },
+      "try_it": [
+        {
+          "question": "A function is given by {(-4, 11), (-1, 5), (2, -1), (5, -7), (8, -13)}. What input x gives an output of -7?",
+          "kind": "numeric",
+          "answer": "5",
+          "hints": [
+            "Because -7 is the output, look at the SECOND number in each ordered pair.",
+            "Find the pair ending in -7 and read its first number."
+          ],
+          "solution": [
+            "Look at the second coordinates: (5, -7) has output -7.",
+            "The matching input is the first coordinate, 5."
+          ],
+          "wrong": [
+            {
+              "answer": "-7",
+              "feedback": "-7 is the output you were given. Read the FIRST coordinate in that ordered pair for the input."
+            },
+            {
+              "answer": "-1",
+              "feedback": "-1 is the input for output 5, not output -7."
+            }
+          ]
+        },
+        {
+          "question": "For the function y = 4x + 7, what input x gives an output of -13?",
+          "kind": "numeric",
+          "answer": "-5",
+          "hints": [
+            "-13 is the output, so substitute -13 for y: -13 = 4x + 7.",
+            "Subtract 7 from both sides to get -20 = 4x, then divide by 4."
+          ],
+          "solution": [
+            "-13 = 4x + 7",
+            "Subtract 7: -20 = 4x",
+            "Divide by 4: x = -5. Check: 4(-5) + 7 = -20 + 7 = -13. ✓"
+          ],
+          "wrong": [
+            {
+              "answer": "-45",
+              "feedback": "It looks like you plugged -13 into x instead of y! Set -13 = 4x + 7 and solve for x."
+            },
+            {
+              "answer": "-1.5",
+              "feedback": "Undo + 7 by subtracting 7 from -13 (-13 - 7 = -20), rather than adding 7."
+            },
+            {
+              "answer": "5",
+              "feedback": "Check the sign: -20 divided by +4 is negative."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever a question gives you the output and asks for the input, pause and check where that number goes—it replaces y, never x!"
+    },
+    {
+      "heading": "Multiple inputs for one output and testing pairs",
+      "read": [
+        "Here is a cool twist about functions: while one input can never give two outputs, **two different inputs CAN share the same output**—especially in tables or rules with `x^2`!",
+        "For instance, in `y = x^2 - 5`, both `x = 4` and `x = -4` give `11`, because `4^2 = 16` AND `(-4)^2 = 16`. So when solving `x^2 = 16` backward, **both** positive and negative roots are valid inputs unless a word problem rules out negatives.",
+        "You can also test whether any ordered pair `(x, y)` **belongs to a rule**: plug `x` into the rule and check if the result equals `y`."
+      ],
+      "model": {
+        "caption": "Testing ordered pairs against the rule y = 2x^2 - 3",
+        "rows": [
+          ["Test pair (x, y)", "Plug x into 2x^2 - 3", "Compare with y", "Belongs to function?"],
+          ["(-2, 5)", "2(-2)^2 - 3 = 8 - 3 = 5", "5 = 5", "Yes"],
+          ["(2, 5)", "2(2)^2 - 3 = 8 - 3 = 5", "5 = 5 (two inputs, same output!)", "Yes"],
+          ["(-3, -21)", "2(-3)^2 - 3 = 18 - 3 = 15", "15 ≠ -21", "No"]
+        ]
+      },
+      "example": {
+        "problem": "For the function y = x^2 - 5, find all inputs x that produce an output of 11.",
+        "steps": [
+          {
+            "say": "Substitute y = 11 into the rule: 11 = x^2 - 5.",
+            "why": "11 is the output, so it replaces y."
+          },
+          {
+            "say": "Add 5 to both sides: 16 = x^2.",
+            "why": "Isolate x^2 before taking square roots."
+          },
+          {
+            "say": "Find every number whose square is 16: x = 4 and x = -4.",
+            "why": "Both 4^2 = 16 and (-4)^2 = 16."
+          },
+          {
+            "say": "Check both inputs: 4^2 - 5 = 11 and (-4)^2 - 5 = 11. ✓",
+            "why": "Confirming both values ensures no input is missed."
+          }
+        ],
+        "answer": "x = -4 and x = 4"
+      },
+      "try_it": [
+        {
+          "question": "For the function y = x^2 + 2, which choice lists ALL inputs x that produce an output of 27?",
+          "kind": "multiple_choice",
+          "choices": [
+            "x = -5 and x = 5",
+            "x = 5 only",
+            "x = -25 and x = 25",
+            "x = 29 only"
+          ],
+          "answer": "x = -5 and x = 5",
+          "hints": [
+            "Set 27 = x^2 + 2 and subtract 2 from both sides.",
+            "Once you have x^2 = 25, remember that both a positive number and its opposite square to 25."
+          ],
+          "solution": [
+            "27 = x^2 + 2 → x^2 = 25.",
+            "Both 5^2 = 25 and (-5)^2 = 25, so the inputs are x = -5 and x = 5."
+          ],
+          "wrong": [
+            {
+              "answer": "x = 5 only",
+              "feedback": "Don't forget the negative root! Test (-5)^2 + 2 as well."
+            },
+            {
+              "answer": "x = -25 and x = 25",
+              "feedback": "25 equals x^2, not x. Take the square root of 25."
+            },
+            {
+              "answer": "x = 29 only",
+              "feedback": "Subtract 2 from 27 (rather than adding 2), and then take both square roots."
+            }
+          ]
+        },
+        {
+          "question": "Which ordered pair (x, y) satisfies the function rule y = -3x + 8?",
+          "kind": "multiple_choice",
+          "choices": [
+            "(-4, 20)",
+            "(-4, -4)",
+            "(4, 20)",
+            "(2, 14)"
+          ],
+          "answer": "(-4, 20)",
+          "hints": [
+            "Test each pair by plugging its x-value into -3x + 8.",
+            "Watch the signs when multiplying -3 by -4."
+          ],
+          "solution": [
+            "For (-4, 20): y = -3(-4) + 8 = 12 + 8 = 20. Matches!",
+            "The other pairs fail: at x = 4, y = -4; at x = 2, y = 2."
+          ],
+          "wrong": [
+            {
+              "answer": "(-4, -4)",
+              "feedback": "Check -3(-4): a negative times a negative is +12, not -12."
+            },
+            {
+              "answer": "(4, 20)",
+              "feedback": "For x = 4, y = -3(4) + 8 = -12 + 8 = -4, not 20."
+            },
+            {
+              "answer": "(2, 14)",
+              "feedback": "For x = 2, y = -3(2) + 8 = -6 + 8 = 2, not 14."
+            }
+          ]
+        }
+      ],
+      "mentor": "Squaring is a two-way street: 5 and -5 both square to 25! Always check whether a negative input works too."
+    }
+  ],
+  "mistake": {
+    "problem": "Priya needed to find the input x that gives an output of 17 for the function y = 3x + 2.",
+    "work": [
+      "y = 3x + 2",
+      "y = 3(17) + 2",
+      "y = 51 + 2 = 53"
+    ],
+    "what_went_wrong": "Priya plugged the given output (17) in for the input variable x instead of the output variable y. That found the output for input 17 rather than the input for output 17!",
+    "fix": "Replace y with 17 and solve backward for x: 17 = 3x + 2 → 15 = 3x → x = 5. Check: 3(5) + 2 = 17."
+  },
+  "summary": [
+    "In an ordered pair (x, y), table, or rule, x is the input and y is the output; to find an output from a rule, plug in x and follow order of operations.",
+    "To find the input for a given output, look in the second coordinate (y) of pairs/tables, or substitute the value into y in a rule and solve for x.",
+    "Two different inputs can produce the same output (especially in x^2 functions), so check both positive and negative solutions when solving x^2 = k."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A function is given by the ordered pairs {(-6, 15), (-3, 9), (0, 3), (4, -5), (9, -15)}. What is the output when the input is 4?",
+      "kind": "numeric",
+      "answer": "-5",
+      "hints": [
+        "Look for the ordered pair whose first number (input) is 4.",
+        "Read the second number in that pair."
+      ],
+      "solution": [
+        "In the pair (4, -5), the input is 4 and the output is -5."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "4 is the input you were given; locate the pair starting with 4 and read its second number for the output."
+        },
+        {
+          "answer": "9",
+          "feedback": "9 is the output for input -3, not input 4."
+        },
+        {
+          "answer": "-15",
+          "feedback": "-15 is the output for input 9, not input 4."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "For the function y = (-2/3)x + 7, what is the output y when x = 12?",
+      "kind": "numeric",
+      "answer": "-1",
+      "hints": [
+        "Substitute 12 for x: y = (-2/3)(12) + 7.",
+        "Compute (-2/3)(12) = -24 / 3 = -8, then add 7."
+      ],
+      "solution": [
+        "y = (-2/3)(12) + 7 = -8 + 7 = -1."
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "Keep the minus sign in (-2/3)(12) = -8 before adding 7."
+        },
+        {
+          "answer": "1",
+          "feedback": "When adding -8 + 7, the negative number has the larger absolute value, so the result is negative."
+        },
+        {
+          "answer": "-15",
+          "feedback": "You are adding +7 to -8, which moves toward 0 rather than subtracting 7."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A function is given by {(-5, 19), (-2, 10), (1, 1), (4, -8), (7, -17)}. What input x produces an output of 10?",
+      "kind": "numeric",
+      "answer": "-2",
+      "hints": [
+        "10 is the output, so look at the second coordinate in each pair.",
+        "Which pair ends with 10?"
+      ],
+      "solution": [
+        "The pair (-2, 10) has output 10, so the input is -2."
+      ],
+      "wrong": [
+        {
+          "answer": "10",
+          "feedback": "10 is the output. Read the first coordinate of that pair for the input."
+        },
+        {
+          "answer": "-5",
+          "feedback": "-5 gives output 19, not output 10."
+        },
+        {
+          "answer": "-8",
+          "feedback": "-8 is the output for input 4. Look for 10 in the second spot."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "For the function y = -5x + 11, what input x gives an output of -24?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "Substitute -24 for y (not x): -24 = -5x + 11.",
+        "Subtract 11 from both sides to get -35 = -5x, then divide by -5."
+      ],
+      "solution": [
+        "-24 = -5x + 11",
+        "Subtract 11: -35 = -5x",
+        "Divide by -5: x = 7. Check: -5(7) + 11 = -35 + 11 = -24. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "131",
+          "feedback": "You plugged -24 into x instead of y. Put -24 on the left side for y and solve for x."
+        },
+        {
+          "answer": "-7",
+          "feedback": "Check the sign when dividing: -35 divided by -5 is positive, because negative ÷ negative = positive."
+        },
+        {
+          "answer": "2.6",
+          "feedback": "Undo +11 by subtracting 11 from -24 (-24 - 11 = -35), rather than adding 11."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school drama club sells play tickets according to R = 8.5t - 170, where t is tickets sold and R is net money raised in dollars. How many tickets t must the club sell to raise R = 255 dollars?",
+      "kind": "numeric",
+      "answer": "50",
+      "hints": [
+        "Substitute 255 for R: 255 = 8.5t - 170.",
+        "Add 170 to both sides, then divide by 8.5."
+      ],
+      "solution": [
+        "255 = 8.5t - 170",
+        "Add 170: 425 = 8.5t",
+        "Divide by 8.5: t = 50 tickets."
+      ],
+      "wrong": [
+        {
+          "answer": "10",
+          "feedback": "Undo - 170 by adding 170 to 255 rather than subtracting 170."
+        },
+        {
+          "answer": "30",
+          "feedback": "Remember to include the -170 term: add 170 to 255 before dividing by 8.5."
+        },
+        {
+          "answer": "20",
+          "feedback": "20 tickets gives R = $0 (break-even). Keep selling to reach R = $255."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A weather station converts Celsius temperature C to Fahrenheit temperature F using F = 1.8C + 32. What input Celsius temperature C gives an output of 59 degrees Fahrenheit?",
+      "kind": "numeric",
+      "answer": "15",
+      "hints": [
+        "59 is a Fahrenheit output F, so substitute 59 for F: 59 = 1.8C + 32.",
+        "Subtract 32 from 59, then divide by 1.8."
+      ],
+      "solution": [
+        "59 = 1.8C + 32",
+        "Subtract 32: 27 = 1.8C",
+        "Divide by 1.8: C = 15 degrees Celsius."
+      ],
+      "wrong": [
+        {
+          "answer": "138.2",
+          "feedback": "It looks like you plugged 59 into C instead of F! Solve 59 = 1.8C + 32 backward for C."
+        },
+        {
+          "answer": "27",
+          "feedback": "27 is 1.8C. Divide 27 by 1.8 to isolate C."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A baker's dough mixer warms dough at a steady rate, shown by these (minutes, °F) pairs: (0, 68), (2, 73), (4, 78), (6, 83). Following this same linear function, what input (in minutes) produces an output temperature of 93 °F?",
+      "kind": "numeric",
+      "answer": "10",
+      "hints": [
+        "Notice how much the temperature rises every 2 minutes (+5 °F).",
+        "Keep extending the pattern by +2 minutes and +5 °F from (6, 83) until you reach 93 °F."
+      ],
+      "solution": [
+        "Each 2 minutes, temperature increases by 5 °F (rule: y = 2.5x + 68).",
+        "Extend from (6, 83): (8, 88), then (10, 93).",
+        "Or solve 93 = 2.5x + 68 → 25 = 2.5x → x = 10 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "At 8 minutes the temperature is 88 °F. Take one more 2-minute step to reach 93 °F."
+        },
+        {
+          "answer": "25",
+          "feedback": "25 °F is the total temperature rise from 68 °F to 93 °F. Divide 25 by 2.5 °F per minute."
+        },
+        {
+          "answer": "12",
+          "feedback": "At 12 minutes the temperature would already be 98 °F. Count carefully from 83 °F."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "For the function y = x^2 - 3, both input x = -4 and input x = 4 produce the output 13. Does that mean y = x^2 - 3 is NOT a function?",
+      "kind": "multiple_choice",
+      "choices": [
+        "No—it IS a function, because each individual input (-4 and 4) still has only one output (13).",
+        "Yes—it is NOT a function, because two different inputs can never share the same output.",
+        "Yes—it is NOT a function, because squaring a negative number is not allowed.",
+        "No—it IS a function only if we remove all negative x-values."
+      ],
+      "answer": "No—it IS a function, because each individual input (-4 and 4) still has only one output (13).",
+      "hints": [
+        "Check the definition of a function: each input has one output.",
+        "If you plug in x = -4 by itself, how many y-values come out?"
+      ],
+      "solution": [
+        "When you plug in x = -4, you get only 13. When you plug in x = 4, you get only 13.",
+        "Two different inputs sharing the same output is completely allowed in a function."
+      ],
+      "wrong": [
+        {
+          "answer": "Yes—it is NOT a function, because two different inputs can never share the same output.",
+          "feedback": "Sharing outputs across different inputs is allowed; only ONE input producing two different outputs breaks the rule."
+        },
+        {
+          "answer": "Yes—it is NOT a function, because squaring a negative number is not allowed.",
+          "feedback": "Squaring negative numbers works fine: (-4)^2 = (-4)(-4) = 16."
+        },
+        {
+          "answer": "No—it IS a function only if we remove all negative x-values.",
+          "feedback": "Negative x-values are valid inputs here and still give one output each."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Jordan needed to find the input x that gives an output of 26 for y = 4x - 6, and wrote: y = 4(26) - 6 = 98. Which explains Jordan's mistake?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Jordan substituted 26 for the input x instead of the output y; the correct equation to solve is 26 = 4x - 6.",
+        "Jordan forgot to multiply -6 by 26.",
+        "Jordan should have added 6 to 4(26) instead of subtracting 6.",
+        "You can only find outputs from a rule, never inputs."
+      ],
+      "answer": "Jordan substituted 26 for the input x instead of the output y; the correct equation to solve is 26 = 4x - 6.",
+      "hints": [
+        "Ask what 26 stands for in the problem: is 26 an input x or an output y?",
+        "Which variable should 26 replace in y = 4x - 6?"
+      ],
+      "solution": [
+        "26 is the output (y), not the input (x).",
+        "Replacing y with 26 gives 26 = 4x - 6, which solves to x = 8."
+      ],
+      "wrong": [
+        {
+          "answer": "Jordan forgot to multiply -6 by 26.",
+          "feedback": "There are no parentheses around x - 6; the real error was plugging 26 into the wrong variable."
+        },
+        {
+          "answer": "Jordan should have added 6 to 4(26) instead of subtracting 6.",
+          "feedback": "Plugging 26 into x finds an output, whereas the question gave the output (26) and asked for x."
+        },
+        {
+          "answer": "You can only find outputs from a rule, never inputs.",
+          "feedback": "You can find inputs from a rule by replacing y with the known output and solving for x."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which set of ordered pairs is NOT a function?",
+      "kind": "multiple_choice",
+      "choices": [
+        "{(2, 5), (4, 9), (2, 7), (6, 13)}",
+        "{(2, 5), (4, 5), (6, 5), (8, 5)}",
+        "{(-3, 9), (-1, 1), (1, 1), (3, 9)}",
+        "{(0, -2), (3, 1), (6, 4), (9, 7)}"
+      ],
+      "answer": "{(2, 5), (4, 9), (2, 7), (6, 13)}",
+      "hints": [
+        "Look at the x-coordinates (first numbers) in each choice.",
+        "Find the set where one input x has two different outputs y."
+      ],
+      "solution": [
+        "In {(2, 5), (4, 9), (2, 7), (6, 13)}, input 2 maps to both 5 and 7, so it is NOT a function.",
+        "In every other choice, all x-values are distinct."
+      ],
+      "wrong": [
+        {
+          "answer": "{(2, 5), (4, 5), (6, 5), (8, 5)}",
+          "feedback": "All four inputs (2, 4, 6, 8) are different; sharing output 5 still forms a function."
+        },
+        {
+          "answer": "{(-3, 9), (-1, 1), (1, 1), (3, 9)}",
+          "feedback": "The inputs -3, -1, 1, and 3 are all different, so each input has one output."
+        },
+        {
+          "answer": "{(0, -2), (3, 1), (6, 4), (9, 7)}",
+          "feedback": "Each input (0, 3, 6, 9) appears once with one output, so it IS a function."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "For the function y = -2x^2 + 5x, what is the output y when x = -3?",
+      "kind": "numeric",
+      "answer": "-33",
+      "hints": [
+        "Substitute -3 in parentheses: y = -2(-3)^2 + 5(-3).",
+        "Compute the exponent first: (-3)^2 = 9, then multiply -2(9) and 5(-3)."
+      ],
+      "solution": [
+        "(-3)^2 = 9, so y = -2(9) + 5(-3) = -18 + (-15) = -33."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "Check -2(-3)^2: (-3)^2 is +9, and multiplying by -2 gives -18, not +18."
+        },
+        {
+          "answer": "-3",
+          "feedback": "Watch 5(-3): multiplying a positive by -3 gives -15, not +15."
+        },
+        {
+          "answer": "33",
+          "feedback": "Both -2(9) = -18 and 5(-3) = -15 are negative, so their sum is negative."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Function A is y = 5x - 9, and Function B is y = 2x^2 - 1. Let a be the input that gives output 21 in Function A, and let b be the positive input that gives output 31 in Function B. What is a + b?",
+      "kind": "numeric",
+      "answer": "10",
+      "hints": [
+        "First solve 21 = 5a - 9 to find a.",
+        "Next solve 31 = 2b^2 - 1 for the positive value of b, then add a + b."
+      ],
+      "solution": [
+        "In Function A: 21 = 5a - 9 → 30 = 5a → a = 6.",
+        "In Function B: 31 = 2b^2 - 1 → 32 = 2b^2 → b^2 = 16 → positive b = 4.",
+        "Sum: a + b = 6 + 4 = 10."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "The problem asks for the POSITIVE input b in Function B (4 rather than -4), added to a."
+        },
+        {
+          "answer": "22",
+          "feedback": "In Function B, 16 equals b^2, not b. Take the positive square root of 16 before adding."
+        },
+        {
+          "answer": "6.4",
+          "feedback": "In 21 = 5a - 9, undo - 9 by adding 9 to 21 rather than subtracting 9."
+        }
+      ]
+    }
+  ]
+}

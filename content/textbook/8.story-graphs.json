@@ -1,0 +1,810 @@
+{
+  "version": 2,
+  "skill_id": "8.story-graphs",
+  "title": "Match Graphs and Stories",
+  "hook": "Maya hops on her bike, rides to the library, stops inside to check out a book, and pedals back home faster than she left. Every stop, turn-around, and burst of speed leaves a clear footprint on a graph—and reading the coordinates in reverse lets you tell Maya's entire story back. How do you match a real story to a graph, and translate a graph's segments back into the story it tells?",
+  "goal": "I can match a multi-stage story (speeding up, stopping, turning around) to a graph description, and tell the complete story from a graph.",
+  "vocabulary": [
+    {
+      "term": "story graph",
+      "meaning": "a graph showing how a quantity (such as distance from start or speed) changes over time as a story unfolds",
+      "example": "A bike trip to a park, a pause on a bench, and a ride back forms a rising, flat, then falling story graph."
+    },
+    {
+      "term": "vertical axis quantity",
+      "meaning": "what the y-axis measures—such as distance from start versus speed—which determines what rising, flat, and falling segments mean",
+      "example": "A flat segment means 'stopped' on a distance-from-home graph, whereas it means 'steady speed' on a speed graph."
+    },
+    {
+      "term": "return segment",
+      "meaning": "a decreasing section on a distance-from-start graph showing movement back toward the starting point",
+      "example": "Going from (18, 3) down to (26, 0) means returning 3 miles back home in 8 minutes."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A water tank starts with 200 gallons, drains steadily for 20 minutes until 80 gallons remain, and then sits untouched for 10 minutes. How does the graph of water volume over time behave?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Decreasing linearly, then constant",
+        "Increasing linearly, then constant",
+        "Decreasing nonlinearly, then increasing",
+        "Constant, then decreasing linearly"
+      ],
+      "answer": "Decreasing linearly, then constant",
+      "hints": [
+        "Draining at a steady rate lowers the volume along a straight downward segment.",
+        "Sitting untouched leaves the volume unchanged (a horizontal segment)."
+      ],
+      "solution": [
+        "Draining steadily makes a decreasing linear segment.",
+        "Sitting untouched makes a flat constant segment."
+      ],
+      "wrong": [
+        {
+          "answer": "Increasing linearly, then constant",
+          "feedback": "Draining removes water from the tank, so the first segment goes down (decreasing) rather than up."
+        },
+        {
+          "answer": "Decreasing nonlinearly, then increasing",
+          "feedback": "A steady drain rate is linear, and sitting untouched keeps the graph flat (constant) rather than rising."
+        },
+        {
+          "answer": "Constant, then decreasing linearly",
+          "feedback": "The tank drains first and sits untouched second."
+        }
+      ]
+    },
+    {
+      "question": "A pebble is dropped from a bridge and speeds up faster and faster until it splashes into the river. How does the graph of the pebble's height above the river over time behave?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Decreasing and nonlinear, curving steeper downward",
+        "Decreasing and linear, slanting straight down",
+        "Increasing and nonlinear, curving steeper upward",
+        "Decreasing and nonlinear, curving flatter over time"
+      ],
+      "answer": "Decreasing and nonlinear, curving steeper downward",
+      "hints": [
+        "As the pebble falls, its height above the river goes down (decreasing).",
+        "Speeding up faster and faster means the height drops slowly at first and much faster near the river—curving steeper."
+      ],
+      "solution": [
+        "Height drops toward the river, so the graph is decreasing.",
+        "Because gravity speeds the pebble up every second, the curve bends steeper downward (nonlinear)."
+      ],
+      "wrong": [
+        {
+          "answer": "Decreasing and linear, slanting straight down",
+          "feedback": "Speeding up means the rate is changing, so the graph is curved (nonlinear) rather than straight."
+        },
+        {
+          "answer": "Increasing and nonlinear, curving steeper upward",
+          "feedback": "Dropping from a bridge lowers the pebble's height above the river, so the graph goes down."
+        },
+        {
+          "answer": "Decreasing and nonlinear, curving flatter over time",
+          "feedback": "The pebble is speeding up as it falls, so the drop gets steeper over time rather than flatter."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Distance-from-start stories: going out, stopping, coming back",
+      "read": [
+        "On a **distance-from-start vs. time** graph, the horizontal axis (`x`) is **time**, and the vertical axis (`y`) is **how far away** you are from the starting point.",
+        "Moving **away** from the start makes distance grow, so the graph goes **up**. **Stopping** in one place keeps your distance unchanged, so the graph goes **flat (horizontal)**. **Coming back** toward the start makes distance shrink back toward `0`, so the graph goes **down**.",
+        "Also watch **steepness**: a steeper line means covering more distance in less time—moving **faster**!"
+      ],
+      "model": {
+        "caption": "Maya's bike ride: distance from home (miles) vs. time (minutes)",
+        "rows": [
+          ["Graph segment", "Direction", "What Maya is doing", "Speed"],
+          ["(0, 0) to (12, 3)", "Going up (linear)", "Riding 3 miles away from home in 12 min", "3 ÷ 12 = 0.25 mi/min"],
+          ["(12, 3) to (18, 3)", "Flat (constant)", "Stopped at the library for 6 min", "0 mi/min (stopped)"],
+          ["(18, 3) to (26, 0)", "Going down (linear)", "Riding 3 miles back home in 8 min", "3 ÷ 8 = 0.375 mi/min (faster!)"]
+        ]
+      },
+      "example": {
+        "problem": "Trace Maya's distance-from-home graph (0, 0) -> (12, 3) -> (18, 3) -> (26, 0), where x is minutes and y is miles. Tell the story and compare her speed going out and coming back.",
+        "steps": [
+          {
+            "say": "From (0, 0) to (12, 3): Maya rides 3 miles away from home in 12 minutes (0.25 miles per minute).",
+            "why": "Distance goes from 0 up to 3 miles over 12 minutes."
+          },
+          {
+            "say": "From (12, 3) to (18, 3): Maya stops for 18 - 12 = 6 minutes at 3 miles from home.",
+            "why": "y stays at 3 while time goes from 12 to 18 minutes."
+          },
+          {
+            "say": "From (18, 3) to (26, 0): Maya rides the 3 miles back home in 26 - 18 = 8 minutes (0.375 miles per minute).",
+            "why": "Distance drops from 3 back to 0 in less time (8 min vs. 12 min), so she rode faster on the way back."
+          }
+        ],
+        "answer": "Rode 3 miles out in 12 min, stopped for 6 min, and rode 3 miles back home faster in 8 min."
+      },
+      "try_it": [
+        {
+          "question": "Ethan walks steadily from home to a corner store, waits in line to buy a snack, and then jogs steadily back home faster than he walked. Which graph description of DISTANCE FROM HOME vs. TIME matches Ethan's story?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Starts at (0, 0), rises linearly to a peak, stays flat at that height, then drops linearly back to 0 more steeply than it rose.",
+            "Starts at (0, 0), rises linearly, drops to 0 while waiting in line, then rises again on the way home.",
+            "Starts at (0, 0), rises linearly, stays flat, then drops linearly more gently than it rose.",
+            "Starts high, drops linearly to 0, stays flat at 0, then rises back up."
+          ],
+          "answer": "Starts at (0, 0), rises linearly to a peak, stays flat at that height, then drops linearly back to 0 more steeply than it rose.",
+          "hints": [
+            "Match each part to distance from home: walking away (goes up), waiting (flat), jogging back faster (goes down steeply).",
+            "Because jogging back is faster than walking out, the return line is steeper than the first line."
+          ],
+          "solution": [
+            "Walking away from home: rises linearly from (0, 0).",
+            "Waiting in line at the store: stays flat (distance unchanged).",
+            "Jogging back faster: drops linearly back to 0 with a steeper slope."
+          ],
+          "wrong": [
+            {
+              "answer": "Starts at (0, 0), rises linearly, drops to 0 while waiting in line, then rises again on the way home.",
+              "feedback": "Waiting in line keeps your distance from home constant (flat), rather than dropping to 0."
+            },
+            {
+              "answer": "Starts at (0, 0), rises linearly, stays flat, then drops linearly more gently than it rose.",
+              "feedback": "Jogging is faster than walking, so the return segment should be steeper, not gentler."
+            },
+            {
+              "answer": "Starts high, drops linearly to 0, stays flat at 0, then rises back up.",
+              "feedback": "Ethan starts at home (distance 0), moves away first, and ends back at home (distance 0)."
+            }
+          ]
+        },
+        {
+          "question": "A graph of distance from camp (in miles) vs. time (in minutes) connects (0, 0) -> (18, 2) -> (30, 2) -> (42, 0). How many minutes was the camper stopped?",
+          "kind": "numeric",
+          "answer": "12",
+          "hints": [
+            "Look for the segment where distance stays flat (the y-value does not change).",
+            "Subtract the starting time of that flat segment (18) from its ending time (30)."
+          ],
+          "solution": [
+            "From (18, 2) to (30, 2), the distance stays constant at 2 miles.",
+            "Time stopped: 30 - 18 = 12 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "18",
+              "feedback": "18 minutes is how long the camper walked out from camp, not the time spent stopped."
+            },
+            {
+              "answer": "2",
+              "feedback": "2 is the distance in miles from camp during the stop, rather than the time in minutes."
+            },
+            {
+              "answer": "42",
+              "feedback": "42 minutes is the total length of the entire trip. Find only the flat middle segment from 18 to 30."
+            }
+          ]
+        }
+      ],
+      "mentor": "On a distance-from-home graph, flat means 'stopped at that spot'—NOT 'at home'! Always check the y-value of a flat segment to see how far away they stopped."
+    },
+    {
+      "heading": "Speeding up, slowing down, and checking the y-axis",
+      "read": [
+        "Stories don't always graph distance—sometimes the vertical axis (`y`) measures **speed** instead! Always check what the `y`-axis stands for before choosing a graph.",
+        "On a **distance vs. time** graph, **speeding up** bends the curve **steeper**, **slowing down** bends the curve **flatter**, and **cruising at a steady speed** makes a **slanted straight line**.",
+        "On a **speed vs. time** graph, **speeding up** goes **up**, **slowing down** goes **down**, and **cruising at a steady speed** makes a **flat horizontal line** above `0`! Only hitting `y = 0` means stopped."
+      ],
+      "model": {
+        "caption": "Same story action, two different y-axes: Distance vs. Time vs. Speed vs. Time",
+        "rows": [
+          ["Story action", "Distance vs. time graph", "Speed vs. time graph"],
+          ["Cruising at a steady 30 mph", "Straight line slanting UP", "Flat horizontal line at y = 30"],
+          ["Stopped completely", "Flat horizontal line (at current distance)", "Flat horizontal line at y = 0"],
+          ["Speeding up from rest", "Upward curve bending steeper", "Line or curve rising UP from 0"],
+          ["Slowing down to a stop", "Upward curve flattening out", "Line or curve dropping DOWN to 0"]
+        ]
+      },
+      "example": {
+        "problem": "A city bus leaves a stop, speeds up steadily for 10 seconds to 30 mph, cruises at 30 mph for 40 seconds, and then brakes steadily for 10 seconds to a stop at a red light. Describe its SPEED vs. TIME graph.",
+        "steps": [
+          {
+            "say": "First 10 seconds: speed rises steadily from 0 mph to 30 mph—an increasing linear segment from (0, 0) to (10, 30).",
+            "why": "Steady acceleration means speed climbs at a constant rate."
+          },
+          {
+            "say": "Next 40 seconds: cruising at 30 mph keeps speed unchanged—a constant horizontal segment at y = 30 from t = 10 to t = 50.",
+            "why": "On a speed graph, constant speed means a flat line at that speed."
+          },
+          {
+            "say": "Last 10 seconds: braking steadily drops speed back to 0—a decreasing linear segment from (50, 30) to (60, 0).",
+            "why": "Slowing down reduces speed toward 0 mph."
+          }
+        ],
+        "answer": "Increases linearly from 0 to 30, stays constant at 30, then decreases linearly back to 0."
+      },
+      "try_it": [
+        {
+          "question": "A sprinter starts from rest, accelerates faster and faster for 6 seconds, and then jogs at a steady pace for 20 seconds. How does the sprinter's DISTANCE FROM START vs. TIME graph behave?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Curves steeper upward during the 6-second sprint, then continues upward as a straight line during the steady jog.",
+            "Rises as a straight line for 6 seconds, then turns into a flat horizontal line for 20 seconds.",
+            "Curves upward for 6 seconds, then drops back to 0 during the steady jog.",
+            "Stays flat at 0 for 6 seconds, then curves upward."
+          ],
+          "answer": "Curves steeper upward during the 6-second sprint, then continues upward as a straight line during the steady jog.",
+          "hints": [
+            "Notice the y-axis is DISTANCE FROM START, not speed.",
+            "When jogging at a steady pace, distance still goes up steadily (straight upward line), NOT flat!"
+          ],
+          "solution": [
+            "Accelerating for 6 seconds: distance increases faster each second, so the curve bends steeper upward.",
+            "Steady jog for 20 seconds: distance increases at a constant rate, forming a straight upward line."
+          ],
+          "wrong": [
+            {
+              "answer": "Rises as a straight line for 6 seconds, then turns into a flat horizontal line for 20 seconds.",
+              "feedback": "Careful: a flat line on a distance graph means STOPPED, whereas the runner keeps jogging at a steady pace."
+            },
+            {
+              "answer": "Curves upward for 6 seconds, then drops back to 0 during the steady jog.",
+              "feedback": "Jogging forward keeps adding distance from the start rather than returning to 0."
+            },
+            {
+              "answer": "Stays flat at 0 for 6 seconds, then curves upward.",
+              "feedback": "The sprinter is moving forward during the 6-second acceleration, so distance rises right away."
+            }
+          ]
+        },
+        {
+          "question": "A SPEED vs. TIME graph starts at (0, 0), rises steadily to 45 mph, stays flat at 45 mph for 10 minutes, and drops steadily back to 0 mph. Which story matches this graph?",
+          "kind": "multiple_choice",
+          "choices": [
+            "A train leaves a station, speeds up to 45 mph, cruises at 45 mph for 10 minutes, and brakes to a stop at the next station.",
+            "A train travels 45 miles away, stops at a station for 10 minutes, and drives 45 miles back home.",
+            "A train climbs 45 feet uphill, crosses a flat bridge for 10 minutes, and goes back downhill.",
+            "A train starts at 45 mph and slows down for 10 minutes without ever stopping."
+          ],
+          "answer": "A train leaves a station, speeds up to 45 mph, cruises at 45 mph for 10 minutes, and brakes to a stop at the next station.",
+          "hints": [
+            "The vertical axis is SPEED, so 45 is 45 mph and a flat segment at 45 means cruising at 45 mph.",
+            "Dropping back to 0 on a speed graph means slowing to a stop (not returning home)."
+          ],
+          "solution": [
+            "Rising from 0 to 45 = speeding up to 45 mph.",
+            "Flat at 45 for 10 minutes = cruising at steady 45 mph.",
+            "Dropping to 0 = braking to a complete stop."
+          ],
+          "wrong": [
+            {
+              "answer": "A train travels 45 miles away, stops at a station for 10 minutes, and drives 45 miles back home.",
+              "feedback": "That story matches a DISTANCE graph, not a SPEED graph—on a speed graph, a flat line at 45 means moving at 45 mph!"
+            },
+            {
+              "answer": "A train climbs 45 feet uphill, crosses a flat bridge for 10 minutes, and goes back downhill.",
+              "feedback": "The graph shows speed over time, not the height or shape of the train track."
+            },
+            {
+              "answer": "A train starts at 45 mph and slows down for 10 minutes without ever stopping.",
+              "feedback": "This graph starts at 0 mph (stopped), stays steady at 45 mph, and drops all the way back to 0 mph."
+            }
+          ]
+        }
+      ],
+      "mentor": "Before reading a single point, circle the label on the vertical axis in your head! 'Distance' and 'Speed' completely flip what a flat line means."
+    },
+    {
+      "heading": "Telling the story and finding rates from key points",
+      "read": [
+        "When a graph hands you a chain of key points `(x1, y1) -> (x2, y2) -> ...`, you can translate the graph straight into a detailed story with exact numbers.",
+        "For **each leg** from one point to the next, check three numbers: **how much time passed** (`x2 - x1`), **how much the output changed** (`y2 - y1`), and the **rate** (`(y2 - y1) / (x2 - x1)`).",
+        "One big difference to watch: **total distance traveled** adds every forward and backward trip together, whereas **final distance from start** is the last `y`-value on the graph (which is `0` if they returned home)."
+      ],
+      "model": {
+        "caption": "Reading a canoe trip from points (hours, km from dock)",
+        "rows": [
+          ["Leg", "Time elapsed", "Change in distance", "Speed", "Story"],
+          ["(0, 0) to (2, 6)", "2 hours", "+6 km (away)", "6 ÷ 2 = 3 km/hr", "Paddles 6 km upstream from dock"],
+          ["(2, 6) to (3, 6)", "1 hour", "0 km", "0 km/hr", "Rests on shore 6 km from dock"],
+          ["(3, 6) to (5, 0)", "2 hours", "-6 km (back)", "6 ÷ 2 = 3 km/hr", "Paddles 6 km back to dock (12 km total)"]
+        ]
+      },
+      "example": {
+        "problem": "A camera drone's height (in feet) above a park bench over time (in seconds) connects (0, 0) -> (10, 120) -> (18, 120) -> (30, 0). Tell the story and find both its climbing speed and its landing speed.",
+        "steps": [
+          {
+            "say": "Leg 1, (0, 0) to (10, 120): the drone climbs 120 feet in 10 seconds, at 120 ÷ 10 = 12 feet per second.",
+            "why": "Divide change in height by change in time."
+          },
+          {
+            "say": "Leg 2, (10, 120) to (18, 120): the drone hovers steadily at 120 feet for 18 - 10 = 8 seconds.",
+            "why": "Height stays constant while 8 seconds pass."
+          },
+          {
+            "say": "Leg 3, (18, 120) to (30, 0): the drone descends 120 feet back to the bench in 30 - 18 = 12 seconds, at 120 ÷ 12 = 10 feet per second.",
+            "why": "Taking 12 seconds instead of 10 seconds means it descended slightly slower than it climbed."
+          }
+        ],
+        "answer": "Climbs 120 ft at 12 ft/s, hovers 8 s at 120 ft, then lands 120 ft down at 10 ft/s."
+      },
+      "try_it": [
+        {
+          "question": "A graph of distance from school (in blocks) vs. time (in minutes) connects (0, 0) -> (8, 6) -> (12, 6) -> (16, 0). Which story matches this graph?",
+          "kind": "multiple_choice",
+          "choices": [
+            "A student walks 6 blocks away from school in 8 minutes, stops for 4 minutes, and runs back the 6 blocks to school in 4 minutes.",
+            "A student walks 6 blocks away in 8 minutes, walks another 6 blocks in 4 minutes, and stays 16 blocks away.",
+            "A student walks 8 blocks in 6 minutes, rests for 12 minutes, and walks 16 blocks home.",
+            "A student walks 6 blocks away in 8 minutes, stops for 4 minutes, and walks back more slowly than walking out."
+          ],
+          "answer": "A student walks 6 blocks away from school in 8 minutes, stops for 4 minutes, and runs back the 6 blocks to school in 4 minutes.",
+          "hints": [
+            "Check each segment's time (x-difference) and distance (y-difference): 0 to 8 min, 8 to 12 min, 12 to 16 min.",
+            "From minute 12 to minute 16 is only 4 minutes to cover the same 6 blocks back to 0."
+          ],
+          "solution": [
+            "(0, 0) to (8, 6): 6 blocks away in 8 minutes.",
+            "(8, 6) to (12, 6): stopped for 12 - 8 = 4 minutes.",
+            "(12, 6) to (16, 0): 6 blocks back to school in 16 - 12 = 4 minutes (faster return!)."
+          ],
+          "wrong": [
+            {
+              "answer": "A student walks 6 blocks away in 8 minutes, walks another 6 blocks in 4 minutes, and stays 16 blocks away.",
+              "feedback": "From (8, 6) to (12, 6), y stays at 6 (stopped), and at t = 16, distance returns to 0."
+            },
+            {
+              "answer": "A student walks 8 blocks in 6 minutes, rests for 12 minutes, and walks 16 blocks home.",
+              "feedback": "You swapped x (minutes) and y (blocks), and used endpoint coordinates instead of segment differences."
+            },
+            {
+              "answer": "A student walks 6 blocks away in 8 minutes, stops for 4 minutes, and walks back more slowly than walking out.",
+              "feedback": "Going out took 8 minutes while coming back took only 4 minutes, so the return trip was twice as fast."
+            }
+          ]
+        },
+        {
+          "question": "A graph of distance from a trailhead (in miles) vs. time (in hours) connects (0, 0) -> (1.5, 4.5) -> (2.5, 4.5) -> (4.5, 0). What is the hiker's speed (in miles per hour) during the first leg from t = 0 to t = 1.5?",
+          "kind": "numeric",
+          "answer": "3",
+          "hints": [
+            "Speed equals change in distance divided by change in time.",
+            "Compute 4.5 miles ÷ 1.5 hours."
+          ],
+          "solution": [
+            "From (0, 0) to (1.5, 4.5), distance goes up 4.5 miles in 1.5 hours.",
+            "Speed = 4.5 ÷ 1.5 = 3 miles per hour."
+          ],
+          "wrong": [
+            {
+              "answer": "4.5",
+              "feedback": "4.5 miles is the distance walked, not the speed. Divide 4.5 miles by 1.5 hours."
+            },
+            {
+              "answer": "2.25",
+              "feedback": "2.25 mph (4.5 ÷ 2) is the return speed from 2.5 to 4.5 hours. Check the first leg from 0 to 1.5 hours."
+            },
+            {
+              "answer": "1",
+              "feedback": "The hiker covered 4.5 miles in 1.5 hours (not 4.5 hours). Divide 4.5 by 1.5."
+            }
+          ]
+        }
+      ],
+      "mentor": "To read any leg cleanly, subtract the two x-values for time elapsed and the two y-values for change in distance—never use the endpoint x alone unless the leg started at 0!"
+    }
+  ],
+  "mistake": {
+    "problem": "Liam read a distance-from-home vs. time graph connecting (0, 0) -> (10, 2) -> (15, 2) -> (25, 0), where x is minutes and y is miles.",
+    "work": [
+      "From (0, 0) to (10, 2): she walked uphill.",
+      "From (10, 2) to (15, 2): she walked along flat level ground.",
+      "From (15, 2) to (25, 0): she walked downhill."
+    ],
+    "what_went_wrong": "Liam treated a distance-from-home graph like a side-view picture of hills! The vertical axis measures distance from home, not elevation.",
+    "fix": "From (0, 0) to (10, 2), she walked 2 miles away from home. From (10, 2) to (15, 2), her distance stayed at 2 miles, so she was STOPPED for 5 minutes. From (15, 2) to (25, 0), she walked 2 miles back home."
+  },
+  "summary": [
+    "On a distance-from-start graph, moving away goes up, stopping goes flat, coming back goes down, and steeper segments mean faster speeds.",
+    "Always check the vertical axis: on a speed-vs-time graph, a flat line above 0 means cruising at a steady speed, and hitting 0 means stopped.",
+    "To read exact details from key points (x, y), subtract neighboring x-values for time spent, subtract neighboring y-values for change, and divide to find speed."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A swimmer swims steadily from the beach out to a floating raft, rests on the raft for a few minutes, and swims steadily back to the beach at the exact same speed. Which description matches her DISTANCE FROM BEACH vs. TIME graph?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Starts at (0, 0), rises linearly, stays flat, then drops linearly back to 0 at the same steepness.",
+        "Starts at (0, 0), rises linearly, stays flat, then drops linearly back to 0 twice as steeply.",
+        "Starts at (0, 0), stays flat, rises linearly, then stays flat at the top.",
+        "Starts high, drops to 0 while resting on the raft, then rises back up."
+      ],
+      "answer": "Starts at (0, 0), rises linearly, stays flat, then drops linearly back to 0 at the same steepness.",
+      "hints": [
+        "Swimming out at a steady speed rises linearly; resting stays flat; swimming back at the same speed drops at the same steepness.",
+        "Where does the swimmer start and end relative to the beach? Distance 0!"
+      ],
+      "solution": [
+        "Swimming out = increasing linear segment from (0, 0).",
+        "Resting on the raft = constant horizontal segment.",
+        "Swimming back at the same speed = decreasing linear segment back to 0 with the same steepness."
+      ],
+      "wrong": [
+        {
+          "answer": "Starts at (0, 0), rises linearly, stays flat, then drops linearly back to 0 twice as steeply.",
+          "feedback": "Because she swims back at the exact same speed, the return slope has the same steepness as the outgoing slope."
+        },
+        {
+          "answer": "Starts at (0, 0), stays flat, rises linearly, then stays flat at the top.",
+          "feedback": "She swims out first, rests in the middle, and returns to distance 0 at the end."
+        },
+        {
+          "answer": "Starts high, drops to 0 while resting on the raft, then rises back up.",
+          "feedback": "Resting on the raft keeps her distance constant above 0; she starts and ends at distance 0 (the beach)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A dog-walker's distance from home (in miles) vs. time (in minutes) connects (0, 0) -> (15, 1.2) -> (22, 1.2) -> (34, 0). How many minutes was the dog-walker stopped?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "Find the segment where the distance stays unchanged at 1.2 miles.",
+        "Subtract the start time (15) from the end time (22)."
+      ],
+      "solution": [
+        "The flat segment runs from (15, 1.2) to (22, 1.2).",
+        "Time stopped: 22 - 15 = 7 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "15 minutes is the walking time before the stop, not how long the stop lasted."
+        },
+        {
+          "answer": "12",
+          "feedback": "12 minutes (34 - 22) is the return walk home. Check the flat segment from 15 to 22."
+        },
+        {
+          "answer": "1.2",
+          "feedback": "1.2 is the distance from home in miles during the stop, not the number of minutes."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A SPEED vs. TIME graph starts at (0, 0), rises steadily to 20 mph in 5 seconds, stays flat at 20 mph for 15 seconds, and drops steadily to 0 mph in 4 seconds. Which story fits this graph?",
+      "kind": "multiple_choice",
+      "choices": [
+        "A cyclist pedals from a stop up to 20 mph, cruises at 20 mph for 15 seconds, and then brakes to a stop.",
+        "A cyclist rides 20 miles away, stops to drink water for 15 seconds, and rides 20 miles back.",
+        "A cyclist climbs a 20-foot hill, rides on flat ground for 15 seconds, and coasts downhill.",
+        "A cyclist cruises at 20 mph from the very start and never stops."
+      ],
+      "answer": "A cyclist pedals from a stop up to 20 mph, cruises at 20 mph for 15 seconds, and then brakes to a stop.",
+      "hints": [
+        "Notice the y-axis measures SPEED (mph), not distance or hill height.",
+        "A flat line at 20 on a speed graph means riding at a steady 20 mph."
+      ],
+      "solution": [
+        "0 to 20 mph in 5 s = speeding up from a stop.",
+        "Flat at 20 mph for 15 s = cruising at a steady 20 mph.",
+        "20 down to 0 mph in 4 s = braking to a stop."
+      ],
+      "wrong": [
+        {
+          "answer": "A cyclist rides 20 miles away, stops to drink water for 15 seconds, and rides 20 miles back.",
+          "feedback": "That describes a distance-from-start graph. Here the y-axis is speed, so flat at 20 means cruising at 20 mph."
+        },
+        {
+          "answer": "A cyclist climbs a 20-foot hill, rides on flat ground for 15 seconds, and coasts downhill.",
+          "feedback": "The graph tracks speed over time, not the elevation of the road."
+        },
+        {
+          "answer": "A cyclist cruises at 20 mph from the very start and never stops.",
+          "feedback": "The graph starts at 0 mph and returns to 0 mph at the end."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A graph of water in a bathtub (in gallons) vs. time (in minutes) connects (0, 0) -> (6, 30) -> (16, 30) -> (21, 0). Which story does this graph tell?",
+      "kind": "multiple_choice",
+      "choices": [
+        "30 gallons fill the tub in 6 minutes, the water sits unchanged for 10 minutes, and then all 30 gallons drain out in 5 minutes.",
+        "6 gallons fill the tub in 30 minutes, the water sits for 16 minutes, and 21 gallons drain out.",
+        "30 gallons fill the tub in 6 minutes, the water sits unchanged for 16 minutes, and drains in 21 minutes.",
+        "The tub drains 30 gallons first, stays empty for 10 minutes, and refills in 5 minutes."
+      ],
+      "answer": "30 gallons fill the tub in 6 minutes, the water sits unchanged for 10 minutes, and then all 30 gallons drain out in 5 minutes.",
+      "hints": [
+        "Subtract neighboring x-values for each stage: 6 - 0, 16 - 6, and 21 - 16.",
+        "Remember y is gallons: it climbs from 0 to 30, stays at 30, and drops back to 0."
+      ],
+      "solution": [
+        "(0, 0) to (6, 30): fills to 30 gallons in 6 minutes.",
+        "(6, 30) to (16, 30): stays at 30 gallons for 16 - 6 = 10 minutes.",
+        "(16, 30) to (21, 0): drains 30 gallons in 21 - 16 = 5 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "6 gallons fill the tub in 30 minutes, the water sits for 16 minutes, and 21 gallons drain out.",
+          "feedback": "Check the coordinate order (minutes, gallons) and subtract times between points."
+        },
+        {
+          "answer": "30 gallons fill the tub in 6 minutes, the water sits unchanged for 16 minutes, and drains in 21 minutes.",
+          "feedback": "16 and 21 are the clock times on the x-axis—subtract 16 - 6 = 10 minutes for the middle stage and 21 - 16 = 5 minutes for draining."
+        },
+        {
+          "answer": "The tub drains 30 gallons first, stays empty for 10 minutes, and refills in 5 minutes.",
+          "feedback": "The graph starts at 0 gallons and rises to 30 gallons first, so it fills first and drains last."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A delivery van's distance from its warehouse (in miles) vs. time (in hours) connects (0, 0) -> (1, 45) -> (1.5, 45) -> (3, 120) -> (5, 0). What is the van's FASTEST speed (in miles per hour) during any moving leg?",
+      "kind": "numeric",
+      "answer": "60",
+      "hints": [
+        "Calculate the speed (distance change ÷ time change) on each of the three moving legs: 0 to 1, 1.5 to 3, and 3 to 5.",
+        "Don't skip the return leg from (3, 120) to (5, 0): 120 miles in 2 hours!"
+      ],
+      "solution": [
+        "Leg 1 (0 to 1 hr): 45 ÷ 1 = 45 mph.",
+        "Leg 2 (1 to 1.5 hr): 0 mph (stopped).",
+        "Leg 3 (1.5 to 3 hr): (120 - 45) ÷ (3 - 1.5) = 75 ÷ 1.5 = 50 mph.",
+        "Leg 4 (3 to 5 hr): 120 ÷ (5 - 3) = 120 ÷ 2 = 60 mph.",
+        "Fastest speed: 60 mph."
+      ],
+      "wrong": [
+        {
+          "answer": "45",
+          "feedback": "45 mph is the speed on the first leg. Check the speeds on the third leg (1.5 to 3 hr) and return leg (3 to 5 hr)."
+        },
+        {
+          "answer": "50",
+          "feedback": "50 mph is the speed from hour 1.5 to 3. Check the return trip from (3, 120) to (5, 0)."
+        },
+        {
+          "answer": "120",
+          "feedback": "120 miles is the furthest distance reached, not the speed. Divide 120 miles by the 2 hours it took to return."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A skateboarder starts from rest at the top of a ramp, rolls faster and faster down the ramp, and then glides across a flat sidewalk slowing down smoothly until stopping. How does the skateboarder's SPEED vs. TIME graph behave?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Starts at 0, increases down the ramp to a peak speed, then decreases smoothly back to 0 along the sidewalk.",
+        "Starts high, decreases down the ramp, then stays flat along the sidewalk.",
+        "Starts at 0, increases down the ramp, then stays flat at top speed when reaching the flat sidewalk.",
+        "Starts at 0, drops below 0 down the ramp, then rises back to 0."
+      ],
+      "answer": "Starts at 0, increases down the ramp to a peak speed, then decreases smoothly back to 0 along the sidewalk.",
+      "hints": [
+        "Follow SPEED (not height): starts at rest (0), speeds up down the ramp, slows down to a stop (0).",
+        "Slowing down on the sidewalk makes the speed graph go downward toward 0."
+      ],
+      "solution": [
+        "Starts at rest: speed = 0.",
+        "Rolls faster down the ramp: speed increases to a peak.",
+        "Slows down to a stop on the sidewalk: speed decreases back to 0."
+      ],
+      "wrong": [
+        {
+          "answer": "Starts high, decreases down the ramp, then stays flat along the sidewalk.",
+          "feedback": "That mixes up height with speed: the graph asks for SPEED, which starts at 0 and rises down the ramp."
+        },
+        {
+          "answer": "Starts at 0, increases down the ramp, then stays flat at top speed when reaching the flat sidewalk.",
+          "feedback": "Because the skateboarder slows down until stopping on the sidewalk, speed drops to 0 rather than staying flat."
+        },
+        {
+          "answer": "Starts at 0, drops below 0 down the ramp, then rises back to 0.",
+          "feedback": "Rolling faster down a ramp increases speed above 0 rather than making speed negative."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A bike courier's distance from her shop (in miles) vs. time (in minutes) connects (0, 0) -> (10, 2) -> (15, 2) -> (25, 5) -> (30, 5) -> (50, 0). What is the TOTAL distance (in miles) the courier rode in all, going out and coming back?",
+      "kind": "numeric",
+      "answer": "10",
+      "hints": [
+        "Track how far she rides on each leg: from 0 to 2 miles, then from 2 to 5 miles, then from 5 miles back to 0.",
+        "Add the outgoing miles and the return miles together!"
+      ],
+      "solution": [
+        "From 0 to 2 miles: +2 miles.",
+        "From 2 to 5 miles: +3 miles (total outgoing = 5 miles).",
+        "From 5 miles back to 0: +5 miles.",
+        "Total distance ridden: 2 + 3 + 5 = 10 miles."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "5 miles is only how far she went out before turning back. Add the 5-mile return ride back to the shop."
+        },
+        {
+          "answer": "0",
+          "feedback": "0 is her ending distance from the shop, not the total miles her tires covered."
+        },
+        {
+          "answer": "7",
+          "feedback": "At (10, 2) she was on her way to mile 5—add the full outgoing trip to the return trip home."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Both Graph 1 (distance from home in miles vs. time) and Graph 2 (speed in mph vs. time) show a flat horizontal segment at y = 25. What does that flat segment mean on each graph?",
+      "kind": "multiple_choice",
+      "choices": [
+        "On Graph 1, the traveler is stopped 25 miles from home; on Graph 2, the traveler is moving steadily at 25 mph.",
+        "On both graphs, the traveler is completely stopped.",
+        "On Graph 1, the traveler is moving at 25 mph; on Graph 2, the traveler is stopped.",
+        "On both graphs, the traveler is driving on a flat, level road."
+      ],
+      "answer": "On Graph 1, the traveler is stopped 25 miles from home; on Graph 2, the traveler is moving steadily at 25 mph.",
+      "hints": [
+        "Ask what stays constant at 25 on each graph: constant distance vs. constant speed.",
+        "If your distance from home stays at 25 miles, are you moving? If your speed stays at 25 mph, are you moving?"
+      ],
+      "solution": [
+        "Constant distance (25 miles) means no motion—stopped 25 miles from home.",
+        "Constant speed (25 mph) means steady motion—cruising at 25 mph."
+      ],
+      "wrong": [
+        {
+          "answer": "On both graphs, the traveler is completely stopped.",
+          "feedback": "On a speed graph, y = 25 means moving at 25 mph! Only y = 0 on a speed graph means stopped."
+        },
+        {
+          "answer": "On Graph 1, the traveler is moving at 25 mph; on Graph 2, the traveler is stopped.",
+          "feedback": "You reversed the two graphs: Graph 1 measures distance (stopped at 25 miles), and Graph 2 measures speed (cruising at 25 mph)."
+        },
+        {
+          "answer": "On both graphs, the traveler is driving on a flat, level road.",
+          "feedback": "Neither graph shows road hills—one shows distance from home and the other shows speed."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A student sketches a distance-from-home vs. time graph that curves backward to the left so that time x drops from 10 minutes back to 6 minutes. Why is that impossible for a motion story graph?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Time (the x-axis) only moves forward, and curving left assigns multiple distances to the same moment in time (not a function).",
+        "Once someone leaves home, they can never return back toward home.",
+        "Motion graphs must always consist of straight segments with no curves.",
+        "Distance can never be smaller than the time value."
+      ],
+      "answer": "Time (the x-axis) only moves forward, and curving left assigns multiple distances to the same moment in time (not a function).",
+      "hints": [
+        "Can time run backward on a clock, or can a person be in two different places at the exact same minute?",
+        "Returning home makes y decrease, while time x still moves to the right."
+      ],
+      "solution": [
+        "Time moves strictly forward from left to right, and at any single moment x a traveler can have only one distance y.",
+        "Returning home makes the graph go DOWN (y decreases) while still moving RIGHT (x increases), never curving left."
+      ],
+      "wrong": [
+        {
+          "answer": "Once someone leaves home, they can never return back toward home.",
+          "feedback": "Returning home moves the graph downward (y decreases) while time keeps moving right—it does not curve left."
+        },
+        {
+          "answer": "Motion graphs must always consist of straight segments with no curves.",
+          "feedback": "Speeding up and slowing down make smooth curves! Curves are fine as long as x keeps moving right."
+        },
+        {
+          "answer": "Distance can never be smaller than the time value.",
+          "feedback": "Distance and time are different quantities and can have any sizes relative to each other."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A sunflower grows steadily at 2 inches per week for 4 weeks, pauses growth completely during a dry week, and then grows steadily at 2 inches per week again. How does the graph of sunflower height over time behave?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Increasing linearly, then constant, then increasing linearly at the same steepness",
+        "Increasing linearly, then decreasing linearly, then increasing linearly",
+        "Increasing nonlinearly, then constant, then decreasing nonlinearly",
+        "Constant, then increasing linearly, then constant"
+      ],
+      "answer": "Increasing linearly, then constant, then increasing linearly at the same steepness",
+      "hints": [
+        "2 inches per week is a steady (constant) growth rate, giving straight upward segments.",
+        "A pause in growth keeps the height unchanged (horizontal) rather than shrinking."
+      ],
+      "solution": [
+        "First 4 weeks: steady growth -> increasing linearly.",
+        "Dry week pause: height stays unchanged -> constant (horizontal).",
+        "Resumes at 2 inches per week -> increasing linearly with the same steepness."
+      ],
+      "wrong": [
+        {
+          "answer": "Increasing linearly, then decreasing linearly, then increasing linearly",
+          "feedback": "Pausing growth keeps the sunflower at the same height (constant) rather than shrinking."
+        },
+        {
+          "answer": "Increasing nonlinearly, then constant, then decreasing nonlinearly",
+          "feedback": "2 inches every week is a constant rate (linear), and the plant grows again at the end rather than shrinking."
+        },
+        {
+          "answer": "Constant, then increasing linearly, then constant",
+          "feedback": "The sunflower grows first, pauses in the middle, and grows again afterward."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which situation produces an INCREASING, NONLINEAR graph over time?",
+      "kind": "multiple_choice",
+      "choices": [
+        "A savings account earns 5% interest compounded each year, so the dollar gain grows larger every year.",
+        "A printer prints steadily at 24 pages every minute.",
+        "A candle melts steadily downward at 1.5 centimeters per hour.",
+        "A car stays parked in a garage all afternoon."
+      ],
+      "answer": "A savings account earns 5% interest compounded each year, so the dollar gain grows larger every year.",
+      "hints": [
+        "Look for a quantity that goes UP (increasing) AND changes by a growing amount each step rather than a steady amount (nonlinear).",
+        "Which option does NOT add or subtract the same fixed amount every minute/hour/year?"
+      ],
+      "solution": [
+        "Earning 5% on a growing balance adds more dollars each year than the year before, so the graph goes up and curves steeper upward (increasing, nonlinear)."
+      ],
+      "wrong": [
+        {
+          "answer": "A printer prints steadily at 24 pages every minute.",
+          "feedback": "24 pages every minute is a constant rate, which makes a straight line (linear)."
+        },
+        {
+          "answer": "A candle melts steadily downward at 1.5 centimeters per hour.",
+          "feedback": "Melting steadily goes downward at a constant rate (decreasing and linear)."
+        },
+        {
+          "answer": "A car stays parked in a garage all afternoon.",
+          "feedback": "Staying parked leaves distance unchanged, making a constant horizontal line (linear)."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Sam rides his bike along a straight trail. His distance from home (in miles) vs. time (in minutes) connects (0, 0) -> (20, 4) -> (30, 4) -> (45, 0). What is Sam's speed in MILES PER HOUR on his return trip (from minute 30 to minute 45)?",
+      "kind": "numeric",
+      "answer": "16",
+      "hints": [
+        "First find the distance and time in minutes for the return trip from (30, 4) to (45, 0).",
+        "Convert 15 minutes into hours (15/60 = 0.25 hours), then divide 4 miles by 0.25 hours."
+      ],
+      "solution": [
+        "From (30, 4) to (45, 0), Sam rides 4 miles back home in 45 - 30 = 15 minutes.",
+        "Convert 15 minutes to hours: 15 / 60 = 0.25 hours (1/4 hour).",
+        "Speed = 4 miles ÷ 0.25 hours = 16 miles per hour."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 mph is Sam's speed going OUT (4 miles in 20 minutes = 1/3 hour). Check the return leg from 30 to 45 minutes."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 is the distance in miles. Divide 4 miles by the time in HOURS (15 minutes = 0.25 hours)."
+        },
+        {
+          "answer": "60",
+          "feedback": "Divide distance (4 miles) by time in hours (0.25 hr) rather than multiplying 4 by 15 minutes."
+        }
+      ]
+    }
+  ]
+}

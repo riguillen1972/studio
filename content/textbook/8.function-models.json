@@ -1,0 +1,781 @@
+{
+  "version": 2,
+  "skill_id": "8.function-models",
+  "title": "Model with Linear Functions",
+  "hook": "At a neighborhood pottery studio, painting a mug costs a $14 glaze fee plus $9 for every mug you pick out. Meanwhile, an arcade game card starts with $20 on it and drops by $1.25 each time you swipe. How can you turn real-world stories like these into a linear function that predicts any future value—and explains what every number in the equation means?",
+  "goal": "I can write a linear function to model a real-world situation and interpret its rate of change and initial value.",
+  "vocabulary": [
+    {
+      "term": "linear function model",
+      "meaning": "an equation in the form y = mx + b that connects an input x and an output y in a real situation with a constant rate of change",
+      "example": "Total cost C for painting n mugs at $9 each plus a $14 fee is modeled by C = 9n + 14."
+    },
+    {
+      "term": "rate of change",
+      "meaning": "how much the output changes for every 1-unit increase in the input; it matches the slope m",
+      "example": "Spending $1.25 per arcade game gives a rate of change of -1.25 dollars per game."
+    },
+    {
+      "term": "initial value",
+      "meaning": "the starting output when the input is 0; it matches the y-intercept b",
+      "example": "Starting with $20 on an arcade card before playing 0 games gives an initial value of 20."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A line passes through (2, 7) and (6, 19). What is its y-intercept b?",
+      "kind": "numeric",
+      "answer": "1",
+      "hints": [
+        "First find the slope m = (19 - 7) / (6 - 2).",
+        "Plug m = 3 and the point (2, 7) into y = mx + b, then solve for b."
+      ],
+      "solution": [
+        "Find the slope: m = (19 - 7) / (6 - 2) = 12 / 4 = 3.",
+        "Substitute m = 3 and (2, 7) into y = mx + b: 7 = 3(2) + b.",
+        "7 = 6 + b, so b = 1."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "3 is the slope m, not the y-intercept b. Plug m = 3 and (2, 7) into y = mx + b to solve for b."
+        },
+        {
+          "answer": "7",
+          "feedback": "7 is the y-value when x = 2, not when x = 0. Use 7 = 3(2) + b to step back to x = 0."
+        },
+        {
+          "answer": "-1",
+          "feedback": "Check your subtraction when solving 7 = 6 + b: subtract 6 from 7."
+        }
+      ]
+    },
+    {
+      "question": "A line has the equation y = 18 - 4x. What is the slope m?",
+      "kind": "numeric",
+      "answer": "-4",
+      "hints": [
+        "In slope-intercept form y = mx + b, the slope m is the number multiplied by x.",
+        "Rewrite y = 18 - 4x with the x-term first and keep the minus sign with 4."
+      ],
+      "solution": [
+        "Rewrite y = 18 - 4x as y = -4x + 18.",
+        "The coefficient of x is -4, so the slope is m = -4."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "Include the minus sign in front of 4x: subtracting 4x gives a negative slope."
+        },
+        {
+          "answer": "18",
+          "feedback": "18 is the y-intercept b (the constant term), while the slope is the number multiplied by x."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Spotting the rate of change and initial value",
+      "read": [
+        "Every linear situation is built from two numbers: a **starting amount** and a **steady change**.",
+        "The **initial value** (`b`) is what you have at the very start, when the input is `0`—like a one-time fee, a starting balance, or an initial height. The **rate of change** (`m`) is what changes **every single time** the input goes up by `1`—look for words like *per*, *each*, or *every*.",
+        "Watch the **sign** of the rate of change! Adding, earning, climbing, or filling gives a **positive** rate. Spending, draining, descending, or cooling gives a **negative** rate."
+      ],
+      "model": {
+        "caption": "Finding initial value and rate of change in real situations",
+        "rows": [
+          ["Situation", "Initial value (at input 0)", "Rate of change", "Sign of rate"],
+          ["Skate park: $8 entry fee plus $4 per hour", "$8", "$4 per hour", "Positive (+4)"],
+          ["Bus pass: $30 loaded, $2.50 per ride", "$30", "-$2.50 per ride", "Negative (-2.5)"],
+          ["Bamboo shoot: 6 cm tall, grows 3.5 cm per day", "6 cm", "3.5 cm per day", "Positive (+3.5)"],
+          ["Camp cooler: 48 lb of ice, melts 2 lb per hour", "48 lb", "-2 lb per hour", "Negative (-2)"]
+        ]
+      },
+      "example": {
+        "problem": "A pottery studio charges a $14 glaze fee plus $9 per ceramic mug you paint. Identify the initial value and rate of change, then find the total cost for 5 mugs.",
+        "steps": [
+          {
+            "say": "Find the initial value (at 0 mugs): the one-time $14 glaze fee, so b = 14.",
+            "why": "You pay the glaze fee once regardless of how many mugs you paint."
+          },
+          {
+            "say": "Find the rate of change: each mug adds $9, so m = 9 dollars per mug.",
+            "why": "The cost goes up by the exact same amount (+9) for every 1 additional mug."
+          },
+          {
+            "say": "Multiply the rate by 5 mugs and add the initial fee: 9(5) + 14 = 45 + 14 = 59.",
+            "why": "Total cost equals (cost per mug × number of mugs) plus the starting fee."
+          }
+        ],
+        "answer": "Initial value: $14; rate of change: $9 per mug; total cost for 5 mugs: $59."
+      },
+      "try_it": [
+        {
+          "question": "An arcade card starts with $20 on it, and each game costs $1.25. Which choice correctly identifies the rate of change and initial value of the balance on the card?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Rate of change: -$1.25 per game; initial value: $20",
+            "Rate of change: $20 per game; initial value: -$1.25",
+            "Rate of change: $1.25 per game; initial value: $20",
+            "Rate of change: -$20 per game; initial value: $1.25"
+          ],
+          "answer": "Rate of change: -$1.25 per game; initial value: $20",
+          "hints": [
+            "Ask what the balance is before playing 0 games—that is the initial value.",
+            "Because each game takes money off the card, the rate of change is negative."
+          ],
+          "solution": [
+            "Before any games are played, the card holds $20, so the initial value is $20.",
+            "Each game lowers the balance by $1.25, so the rate of change is -$1.25 per game."
+          ],
+          "wrong": [
+            {
+              "answer": "Rate of change: $20 per game; initial value: -$1.25",
+              "feedback": "You swapped the two numbers: $20 is the starting balance, and $1.25 changes each game."
+            },
+            {
+              "answer": "Rate of change: $1.25 per game; initial value: $20",
+              "feedback": "Each game subtracts $1.25 from the card's balance, so the rate of change should be negative."
+            },
+            {
+              "answer": "Rate of change: -$20 per game; initial value: $1.25",
+              "feedback": "You swapped the starting balance ($20) with the per-game cost ($1.25)."
+            }
+          ]
+        },
+        {
+          "question": "A camping lantern starts with 36 ounces of fuel and burns 4.5 ounces per hour. How many ounces of fuel remain after 6 hours?",
+          "kind": "numeric",
+          "answer": "9",
+          "hints": [
+            "First find how many ounces burn in 6 hours: 4.5 × 6.",
+            "Subtract the fuel burned from the starting 36 ounces."
+          ],
+          "solution": [
+            "Fuel burned in 6 hours: 4.5 × 6 = 27 ounces.",
+            "Fuel remaining: 36 - 27 = 9 ounces."
+          ],
+          "wrong": [
+            {
+              "answer": "27",
+              "feedback": "27 is how many ounces burned, rather than how many ounces are left in the lantern."
+            },
+            {
+              "answer": "63",
+              "feedback": "Burning fuel decreases the amount left, so subtract 27 from 36 rather than adding."
+            },
+            {
+              "answer": "31.5",
+              "feedback": "31.5 is after 1 hour. Multiply the 4.5 ounces per hour by 6 hours first."
+            }
+          ]
+        }
+      ],
+      "mentor": "Before writing any math, ask yourself two questions: 'Where does it start at 0?' and 'What changes by the same amount each step—up or down?'"
+    },
+    {
+      "heading": "Writing a linear function from a story or data",
+      "read": [
+        "Once you name your input variable (like `x`, `t`, or `n`) and output variable (like `y`, `C`, or `h`), put your rate `m` and initial value `b` into **`y = mx + b`**.",
+        "Sometimes a story doesn't tell you the starting value `b` at `0`—instead it gives **two data snapshots** `(x1, y1)` and `(x2, y2)`, like the amount in a tank after `4` minutes and after `10` minutes.",
+        "When that happens, use the two-step routine: **Step 1**, find the rate of change **`m = (y2 - y1) / (x2 - x1)`**. **Step 2**, plug `m` and one snapshot `(x, y)` into `y = mx + b` to solve for the hidden starting value `b`!"
+      ],
+      "model": {
+        "caption": "Translating stories into linear function models",
+        "rows": [
+          ["Story", "Variables", "Model"],
+          ["$14 glaze fee plus $9 per mug", "n = mugs, C = cost ($)", "C = 9n + 14"],
+          ["Lantern holds 36 oz, burns 4.5 oz/hr", "h = hours, F = fuel (oz)", "F = -4.5h + 36"],
+          ["Savings starts at $50, adds $15/week", "w = weeks, S = savings ($)", "S = 15w + 50"]
+        ]
+      },
+      "example": {
+        "problem": "A community garden fills a rain cistern at a steady rate. After 4 minutes it holds 68 gallons, and after 10 minutes it holds 110 gallons. Write a linear function g = mt + b for gallons g after t minutes.",
+        "steps": [
+          {
+            "say": "Write the two snapshots as points (t, g): (4, 68) and (10, 110).",
+            "why": "Time t is the input and gallons g is the output."
+          },
+          {
+            "say": "Find the rate of change m: m = (110 - 68) / (10 - 4) = 42 / 6 = 7 gallons per minute.",
+            "why": "Divide the change in gallons by the change in minutes."
+          },
+          {
+            "say": "Plug m = 7 and (4, 68) into g = mt + b: 68 = 7(4) + b, so 68 = 28 + b and b = 40.",
+            "why": "Solving for b reveals that 40 gallons were already in the cistern at t = 0."
+          },
+          {
+            "say": "Write the model g = 7t + 40 and check with (10, 110): 7(10) + 40 = 110. ✓",
+            "why": "Checking with the second snapshot confirms both m and b."
+          }
+        ],
+        "answer": "g = 7t + 40"
+      },
+      "try_it": [
+        {
+          "question": "A mountain trail descends at a steady rate of 180 feet per mile from an overlook at 4,200 feet elevation. Which linear function models the elevation E (in feet) after hiking d miles down the trail?",
+          "kind": "multiple_choice",
+          "choices": [
+            "E = -180d + 4200",
+            "E = 180d + 4200",
+            "E = 4200d - 180",
+            "E = -180d - 4200"
+          ],
+          "answer": "E = -180d + 4200",
+          "hints": [
+            "At d = 0 miles, the hiker starts at 4,200 feet (the initial value).",
+            "Descending means elevation goes down by 180 feet each mile, so the rate is negative."
+          ],
+          "solution": [
+            "The starting elevation at d = 0 is 4,200 feet (b = 4200).",
+            "Descending 180 feet per mile gives m = -180.",
+            "So E = -180d + 4200."
+          ],
+          "wrong": [
+            {
+              "answer": "E = 180d + 4200",
+              "feedback": "Descending lowers the elevation, so the rate of change should be -180 rather than +180."
+            },
+            {
+              "answer": "E = 4200d - 180",
+              "feedback": "You swapped m and b: 4,200 feet is the starting height, while 180 feet per mile multiplies d."
+            },
+            {
+              "answer": "E = -180d - 4200",
+              "feedback": "The starting elevation is +4,200 feet above sea level, not -4,200 feet."
+            }
+          ]
+        },
+        {
+          "question": "A 3D-printing lab charges a one-time setup fee plus a flat rate per gram of filament. Printing a 20-gram keychain costs $11, and printing a 50-gram phone stand costs $20. Which equation models the total cost C (in dollars) for g grams?",
+          "kind": "multiple_choice",
+          "choices": [
+            "C = 0.3g + 5",
+            "C = 0.3g + 11",
+            "C = 3g + 5",
+            "C = 0.5g + 1"
+          ],
+          "answer": "C = 0.3g + 5",
+          "hints": [
+            "Find the rate per gram from (20, 11) and (50, 20): (20 - 11) / (50 - 20).",
+            "Plug m = 0.3 and (20, 11) into C = mg + b to find the one-time setup fee b."
+          ],
+          "solution": [
+            "Rate of change: m = (20 - 11) / (50 - 20) = 9 / 30 = 0.3 ($0.30 per gram).",
+            "Find b: 11 = 0.3(20) + b → 11 = 6 + b → b = 5.",
+            "Check with (50, 20): 0.3(50) + 5 = 15 + 5 = 20. ✓ Model: C = 0.3g + 5."
+          ],
+          "wrong": [
+            {
+              "answer": "C = 0.3g + 11",
+              "feedback": "11 is the cost for 20 grams, not for 0 grams. Solve 11 = 0.3(20) + b to find the setup fee."
+            },
+            {
+              "answer": "C = 3g + 5",
+              "feedback": "Check 9 ÷ 30 carefully: 9 / 30 is 0.3, not 3."
+            },
+            {
+              "answer": "C = 0.5g + 1",
+              "feedback": "Test the second point (50, 20): 0.5(50) + 1 = 26, not 20. Compute the slope from both points first."
+            }
+          ]
+        }
+      ],
+      "mentor": "When a problem gives two snapshots instead of a starting number, finding m first unlocks the hidden initial value b right away."
+    },
+    {
+      "heading": "Interpreting m and b and solving with your model",
+      "read": [
+        "Writing the model is half the job—the other half is **interpreting** it in plain words with **exact units**.",
+        "Always attach **output units per input unit** to the rate of change `m`, and **output units at input 0** to the initial value `b`. Saying 'the slope is -52' isn't enough; saying 'the distance from home decreases by 52 miles per hour' tells the whole story.",
+        "You can also use a linear model in **two directions**: plug in an **input** (`x`) to predict an output, or plug in a **target output** (`y`) and solve the equation backward to find the input!"
+      ],
+      "model": {
+        "caption": "Two ways to use the laptop battery model B = 84 - 12h (h = hours, B = % remaining)",
+        "rows": [
+          ["Question", "Plug into", "Solve", "Answer with units"],
+          ["What battery % is left after 4 hours?", "h = 4", "B = 84 - 12(4) = 36", "36% remaining"],
+          ["When does the battery hit 24%?", "B = 24", "24 = 84 - 12h → 12h = 60 → h = 5", "After 5 hours"]
+        ]
+      },
+      "example": {
+        "problem": "A family drives home from a cabin according to d = 260 - 52t, where t is driving time in hours and d is miles left from home. Interpret 260 and -52, and find after how many hours 78 miles remain.",
+        "steps": [
+          {
+            "say": "Interpret b = 260: at t = 0 hours, d = 260, so the cabin is 260 miles from home at the start.",
+            "why": "The initial value always describes the output at input 0 with output units."
+          },
+          {
+            "say": "Interpret m = -52: the distance from home decreases by 52 miles each hour.",
+            "why": "A negative rate means the output drops by 52 output units for each 1-unit increase in time."
+          },
+          {
+            "say": "Substitute d = 78 into the model: 78 = 260 - 52t.",
+            "why": "78 is a distance (d), so it replaces d on the left side."
+          },
+          {
+            "say": "Subtract 260 from both sides: -182 = -52t, then divide by -52 to get t = 3.5 hours.",
+            "why": "Check: 260 - 52(3.5) = 260 - 182 = 78 miles. ✓"
+          }
+        ],
+        "answer": "260 is the starting distance (260 miles from home); -52 means distance decreases by 52 miles per hour; 78 miles remain after 3.5 hours."
+      },
+      "try_it": [
+        {
+          "question": "A student's bake-sale stand models total profit P (in dollars) after selling n loaves of bread as P = 4.5n - 36. What does -36 represent?",
+          "kind": "multiple_choice",
+          "choices": [
+            "The stand spent $36 on supplies before selling any loaves, so profit starts at -$36 when n = 0.",
+            "The stand loses $36 for every loaf sold.",
+            "The stand must sell 36 loaves to break even.",
+            "Each loaf of bread sells for $36."
+          ],
+          "answer": "The stand spent $36 on supplies before selling any loaves, so profit starts at -$36 when n = 0.",
+          "hints": [
+            "Plug n = 0 loaves into P = 4.5n - 36.",
+            "The initial value b tells you the profit before any loaves are sold."
+          ],
+          "solution": [
+            "When n = 0, P = 4.5(0) - 36 = -36.",
+            "That means the stand started $36 in the negative (upfront supply costs) before selling a single loaf."
+          ],
+          "wrong": [
+            {
+              "answer": "The stand loses $36 for every loaf sold.",
+              "feedback": "The per-loaf rate is m = 4.5 (attached to n), whereas -36 is the fixed starting value."
+            },
+            {
+              "answer": "The stand must sell 36 loaves to break even.",
+              "feedback": "-36 is in dollars (part of P), not a number of loaves (n)."
+            },
+            {
+              "answer": "Each loaf of bread sells for $36.",
+              "feedback": "Each loaf adds $4.50 to profit; -36 is the upfront cost at 0 loaves."
+            }
+          ]
+        },
+        {
+          "question": "A tablet's battery follows B = 84 - 12h, where h is hours of streaming and B is battery percentage remaining. After how many hours h will the battery reach 18 percent?",
+          "kind": "numeric",
+          "answer": "5.5",
+          "hints": [
+            "18 is a battery percentage, so substitute 18 for B (not h): 18 = 84 - 12h.",
+            "Subtract 84 from both sides, then divide by -12."
+          ],
+          "solution": [
+            "18 = 84 - 12h",
+            "Subtract 84: -66 = -12h",
+            "Divide by -12: h = 5.5 hours."
+          ],
+          "wrong": [
+            {
+              "answer": "7",
+              "feedback": "7 hours is when the battery hits 0%, not 18%. Solve 18 = 84 - 12h."
+            },
+            {
+              "answer": "66",
+              "feedback": "66% is how much battery was used. Divide 66 by 12% per hour to find the hours."
+            },
+            {
+              "answer": "8.5",
+              "feedback": "Check the sign when isolating -12h: subtract 84 from 18 rather than adding 84 and 18."
+            }
+          ]
+        }
+      ],
+      "mentor": "Check the units of the number a question gives you! If it matches the output variable, plug it in for y and solve backward for x."
+    }
+  ],
+  "mistake": {
+    "problem": "Devon modeled the cost C (in dollars) of a bike tune-up that charges a $28 inspection fee plus $15 per hour h.",
+    "work": [
+      "The numbers in the problem are 28 and 15.",
+      "Model: C = 28h + 15"
+    ],
+    "what_went_wrong": "Devon swapped the rate of change and the initial value. Multiplying 28 by h would charge the $28 inspection fee every single hour instead of once!",
+    "fix": "Put the hourly rate ($15 per hour) in front of h and add the one-time $28 fee at the end: C = 15h + 28."
+  },
+  "summary": [
+    "In a linear function model y = mx + b, m is the steady rate of change per 1 unit of x (positive when increasing, negative when decreasing), and b is the initial value when x = 0.",
+    "When given two snapshots (x1, y1) and (x2, y2) instead of a starting amount, compute m = (y2 - y1) / (x2 - x1) first, then substitute m and one point into y = mx + b to solve for b.",
+    "To interpret m and b clearly, always include exact units; to solve a question, match the given unit to either the input variable or the output variable."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A school makerspace charges a $30 annual membership fee plus $6.50 per hour h to use the laser cutter. Which equation models the total cost C (in dollars)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "C = 6.5h + 30",
+        "C = 30h + 6.5",
+        "C = 6.5h - 30",
+        "C = 36.5h"
+      ],
+      "answer": "C = 6.5h + 30",
+      "hints": [
+        "Which fee is charged once at 0 hours (initial value), and which repeats every hour (rate of change)?",
+        "Multiply the hourly rate by h and add the one-time membership fee."
+      ],
+      "solution": [
+        "The hourly rate is $6.50 per hour (m = 6.5) and the one-time fee is $30 (b = 30).",
+        "Model: C = 6.5h + 30."
+      ],
+      "wrong": [
+        {
+          "answer": "C = 30h + 6.5",
+          "feedback": "You swapped m and b: $6.50 repeats every hour (multiplies h), while $30 is paid once."
+        },
+        {
+          "answer": "C = 6.5h - 30",
+          "feedback": "The $30 membership fee adds to your total cost rather than subtracting from it."
+        },
+        {
+          "answer": "C = 36.5h",
+          "feedback": "You cannot combine 6.5h and 30—the $30 membership fee is not charged every hour."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A bakery packs custom cookie boxes for a fixed box fee plus a steady price per cookie. A box of 6 cookies costs $14, and a box of 14 cookies costs $26. What is the fixed box fee (initial value) in dollars?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Find the price per cookie from (6, 14) and (14, 26): (26 - 14) / (14 - 6).",
+        "Plug the rate m = 1.5 and (6, 14) into C = mn + b to solve for the box fee b."
+      ],
+      "solution": [
+        "Price per cookie: m = (26 - 14) / (14 - 6) = 12 / 8 = 1.5 ($1.50 per cookie).",
+        "Plug (6, 14): 14 = 1.5(6) + b → 14 = 9 + b → b = 5 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "1.5",
+          "feedback": "1.5 is the price per cookie (the rate m). Now use 14 = 1.5(6) + b to find the fixed box fee."
+        },
+        {
+          "answer": "14",
+          "feedback": "14 is the cost of 6 cookies, not 0 cookies. Subtract the cost of 6 cookies to get the box fee."
+        },
+        {
+          "answer": "2",
+          "feedback": "Check the difference in cost divided by the difference in cookies: 12 ÷ 8 = 1.5, not 2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A camera drone hovers at 450 feet above the ground and descends steadily at 18 feet per second. Which linear function gives its height h (in feet) after t seconds?",
+      "kind": "multiple_choice",
+      "choices": [
+        "h = 450 - 18t",
+        "h = 450 + 18t",
+        "h = 18t - 450",
+        "h = 450t - 18"
+      ],
+      "answer": "h = 450 - 18t",
+      "hints": [
+        "At t = 0 seconds, the drone starts at 450 feet.",
+        "Descending lowers the height by 18 feet each second, so the rate is negative."
+      ],
+      "solution": [
+        "Starting height is 450 feet (b = 450) and descending at 18 ft/s gives m = -18.",
+        "Model: h = 450 - 18t (or h = -18t + 450)."
+      ],
+      "wrong": [
+        {
+          "answer": "h = 450 + 18t",
+          "feedback": "Descending means height goes down, so subtract 18t rather than adding 18t."
+        },
+        {
+          "answer": "h = 18t - 450",
+          "feedback": "The signs are flipped: the drone starts at +450 feet and goes down by 18t."
+        },
+        {
+          "answer": "h = 450t - 18",
+          "feedback": "You swapped the starting height (450) and the rate per second (-18)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A savings jar starts with $80 and grows by $25 each week, modeled by S = 25w + 80. After how many weeks w will the jar hold $380?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "Substitute 380 for S: 380 = 25w + 80.",
+        "Subtract the starting $80 from $380, then divide by $25 per week."
+      ],
+      "solution": [
+        "380 = 25w + 80",
+        "Subtract 80: 300 = 25w",
+        "Divide by 25: w = 12 weeks."
+      ],
+      "wrong": [
+        {
+          "answer": "300",
+          "feedback": "300 is the amount saved after the start. Divide 300 by $25 per week to find w."
+        },
+        {
+          "answer": "18.4",
+          "feedback": "Subtract the starting $80 from $380 rather than adding it before dividing by 25."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "The school band prints custom hoodies. Setup and screen fees cost $160 up front plus $14 per hoodie, and the band sells each hoodie for $24. How many hoodies must they sell to earn a profit of $290?",
+      "kind": "numeric",
+      "answer": "45",
+      "hints": [
+        "Find the profit earned per hoodie first: $24 selling price minus $14 printing cost.",
+        "Write the profit model P = 10n - 160, set P = 290, and solve for n."
+      ],
+      "solution": [
+        "Profit per hoodie: 24 - 14 = 10 dollars.",
+        "Linear profit model: P = 10n - 160.",
+        "Set P = 290: 290 = 10n - 160 → 450 = 10n → n = 45 hoodies."
+      ],
+      "wrong": [
+        {
+          "answer": "13",
+          "feedback": "Notice the $160 upfront cost is subtracted in P = 10n - 160. To cover that $160 AND clear $290, add 160 + 290 before dividing by 10."
+        },
+        {
+          "answer": "16",
+          "feedback": "16 hoodies only covers the $160 setup fee (break-even, $0 profit). Keep going to reach $290 profit."
+        },
+        {
+          "answer": "29",
+          "feedback": "You also need enough sales to cover the $160 upfront fee before reaching $290 in profit."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A science class measures a melting block of ice. At 3 minutes, its mass is 415 grams. At 9 minutes, its mass is 325 grams. Which linear function models the mass M (in grams) after t minutes?",
+      "kind": "multiple_choice",
+      "choices": [
+        "M = -15t + 460",
+        "M = -15t + 415",
+        "M = 15t + 370",
+        "M = -90t + 685"
+      ],
+      "answer": "M = -15t + 460",
+      "hints": [
+        "Find the rate of change m = (325 - 415) / (9 - 3).",
+        "Plug m = -15 and (3, 415) into M = mt + b to solve for the starting mass b at 0 minutes."
+      ],
+      "solution": [
+        "Rate of change: m = (325 - 415) / (9 - 3) = -90 / 6 = -15 grams per minute.",
+        "Solve for b using (3, 415): 415 = -15(3) + b → 415 = -45 + b → b = 460.",
+        "Check with (9, 325): -15(9) + 460 = -135 + 460 = 325. ✓ Model: M = -15t + 460."
+      ],
+      "wrong": [
+        {
+          "answer": "M = -15t + 415",
+          "feedback": "415 grams is the mass at 3 minutes, not at 0 minutes. Solve 415 = -15(3) + b for the starting mass."
+        },
+        {
+          "answer": "M = 15t + 370",
+          "feedback": "The ice is melting, so the mass decreases over time and the rate m must be negative."
+        },
+        {
+          "answer": "M = -90t + 685",
+          "feedback": "-90 grams is the change over 6 minutes. Divide -90 by 6 to get the rate per 1 minute."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A cross-country runner is 14 kilometers from the finish line and runs steadily toward it at 10 kilometers per hour, modeled by d = 14 - 10t (where t is hours). After 0.75 hours, how many kilometers from the finish line is the runner?",
+      "kind": "numeric",
+      "answer": "6.5",
+      "hints": [
+        "Substitute t = 0.75 into d = 14 - 10t.",
+        "Compute 10 × 0.75 = 7.5, then subtract from 14."
+      ],
+      "solution": [
+        "d = 14 - 10(0.75) = 14 - 7.5 = 6.5 kilometers."
+      ],
+      "wrong": [
+        {
+          "answer": "7.5",
+          "feedback": "7.5 kilometers is how far the runner already ran. Subtract that from 14 to find how far remains."
+        },
+        {
+          "answer": "21.5",
+          "feedback": "Running toward the finish line reduces the distance left, so subtract 7.5 from 14 rather than adding."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 kilometers is the distance left after 1 hour. Multiply 10 by 0.75 hours."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A water tank's volume in gallons after m minutes is modeled by V = 340 - 12m. Which statement correctly interprets the rate of change and initial value?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The tank starts with 340 gallons and loses 12 gallons each minute.",
+        "The tank starts with 12 gallons and loses 340 gallons each minute.",
+        "The tank starts with 340 gallons and gains 12 gallons each minute.",
+        "The tank starts empty and takes 340 minutes to drain 12 gallons."
+      ],
+      "answer": "The tank starts with 340 gallons and loses 12 gallons each minute.",
+      "hints": [
+        "Plug m = 0 into V = 340 - 12m to see the starting volume.",
+        "Look at the coefficient of m (-12) to see how V changes each minute."
+      ],
+      "solution": [
+        "At m = 0, V = 340 gallons (initial value).",
+        "The rate -12 means the volume decreases by 12 gallons per minute."
+      ],
+      "wrong": [
+        {
+          "answer": "The tank starts with 12 gallons and loses 340 gallons each minute.",
+          "feedback": "You swapped the rate of change (-12, multiplied by m) and the initial value (340)."
+        },
+        {
+          "answer": "The tank starts with 340 gallons and gains 12 gallons each minute.",
+          "feedback": "The minus sign in -12m means water is leaving the tank, not entering it."
+        },
+        {
+          "answer": "The tank starts empty and takes 340 minutes to drain 12 gallons.",
+          "feedback": "340 is in gallons (output V at m = 0), not minutes (input m)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Two music-lesson studios charge linearly for h hours of lessons. Studio A charges C = 28h + 25, and Studio B charges C = 32h + 15. Which comparison is true?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Studio A has a higher starting fee ($25 vs. $15), while Studio B has a higher hourly rate ($32/hr vs. $28/hr).",
+        "Studio A costs more per hour because 25 is greater than 15.",
+        "Studio B has both a higher starting fee and a higher hourly rate.",
+        "Studio A is always cheaper than Studio B for every number of hours."
+      ],
+      "answer": "Studio A has a higher starting fee ($25 vs. $15), while Studio B has a higher hourly rate ($32/hr vs. $28/hr).",
+      "hints": [
+        "Compare the coefficient of h (hourly rate) and the constant term (starting fee) in each model.",
+        "Test h = 1 hour to check whether Studio A is cheaper right away."
+      ],
+      "solution": [
+        "Studio A: rate = $28/hr, starting fee = $25.",
+        "Studio B: rate = $32/hr, starting fee = $15.",
+        "So Studio A has the higher starting fee, and Studio B has the higher hourly rate."
+      ],
+      "wrong": [
+        {
+          "answer": "Studio A costs more per hour because 25 is greater than 15.",
+          "feedback": "25 and 15 are the one-time starting fees (b), while 28 and 32 are the hourly rates (m)."
+        },
+        {
+          "answer": "Studio B has both a higher starting fee and a higher hourly rate.",
+          "feedback": "Studio B's hourly rate is higher ($32 > $28), yet its starting fee is lower ($15 < $25)."
+        },
+        {
+          "answer": "Studio A is always cheaper than Studio B for every number of hours.",
+          "feedback": "Test h = 1 hour: Studio A costs $53 while Studio B costs $47, so Studio A starts out more expensive."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which equation in slope-intercept form represents the line passing through (-2, 9) and (4, -3)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = -2x + 5",
+        "y = 2x + 5",
+        "y = -2x + 13",
+        "y = (-1/2)x + 8"
+      ],
+      "answer": "y = -2x + 5",
+      "hints": [
+        "Find the slope m = (-3 - 9) / (4 - (-2)).",
+        "Plug m = -2 and (4, -3) into y = mx + b to solve for b, then check with (-2, 9)."
+      ],
+      "solution": [
+        "m = (-3 - 9) / (4 - (-2)) = -12 / 6 = -2.",
+        "Plug (4, -3): -3 = -2(4) + b → -3 = -8 + b → b = 5.",
+        "Check (-2, 9): -2(-2) + 5 = 4 + 5 = 9. ✓ Equation: y = -2x + 5."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 2x + 5",
+          "feedback": "As x goes from -2 to 4, y drops from 9 to -3, so the slope is negative."
+        },
+        {
+          "answer": "y = -2x + 13",
+          "feedback": "Test (4, -3): -2(4) + 13 = 5, not -3. Check signs when solving -3 = -8 + b."
+        },
+        {
+          "answer": "y = (-1/2)x + 8",
+          "feedback": "Divide change in y (-12) by change in x (6), rather than 6 by -12."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A linear table contains the points (3, 19), (7, 39), and (10, 54). What is the y-intercept b of this line?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "First find the slope m from (3, 19) and (7, 39).",
+        "Substitute m = 5 and (3, 19) into y = mx + b and solve for b."
+      ],
+      "solution": [
+        "m = (39 - 19) / (7 - 3) = 20 / 4 = 5.",
+        "Plug (3, 19): 19 = 5(3) + b → 19 = 15 + b → b = 4.",
+        "Check (10, 54): 5(10) + 4 = 54. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "5 is the slope m. Plug m = 5 and (3, 19) into y = mx + b to solve for b."
+        },
+        {
+          "answer": "19",
+          "feedback": "19 is the y-value at x = 3, not at x = 0. Solve 19 = 5(3) + b for b."
+        },
+        {
+          "answer": "15",
+          "feedback": "15 is 5 × 3. Subtract 15 from 19 to find b."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A research submarine rises toward the ocean surface at a steady rate. At 4 minutes after starting its ascent, its elevation relative to sea level is -540 feet. At 12 minutes, its elevation is -300 feet. How many minutes after starting its ascent (at t = 0) will the submarine reach sea level (0 feet)?",
+      "kind": "numeric",
+      "answer": "22",
+      "hints": [
+        "Find the climb rate m in feet per minute from (4, -540) and (12, -300), then solve for the starting elevation b at t = 0.",
+        "Write y = mt + b, set y = 0 for sea level, and solve for t."
+      ],
+      "solution": [
+        "Rate of change: m = (-300 - (-540)) / (12 - 4) = 240 / 8 = 30 feet per minute.",
+        "Find initial value b: -540 = 30(4) + b → -540 = 120 + b → b = -660 feet.",
+        "Set y = 0: 0 = 30t - 660 → 30t = 660 → t = 22 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "10",
+          "feedback": "10 is how many MORE minutes it takes after minute 12. The question asks for total minutes from t = 0."
+        },
+        {
+          "answer": "18",
+          "feedback": "18 is how many MORE minutes it takes after minute 4, not total minutes from t = 0."
+        },
+        {
+          "answer": "660",
+          "feedback": "660 feet is how deep the submarine started at t = 0. Divide by 30 feet per minute to find the time."
+        }
+      ]
+    }
+  ]
+}
