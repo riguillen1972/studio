@@ -1,0 +1,792 @@
+{
+  "version": 2,
+  "skill_id": "8.irrational-expressions",
+  "title": "Estimate Expressions with Irrational Numbers",
+  "hook": "A robotics team is comparing two track lengths: one ramp measures 2√3 meters and another measures 3.4 meters. Someone rounds √3 ≈ 1.7, doubles it to get 3.4, and calls it a tie—yet when they measure, 2√3 is actually longer! Why can rounding too early trick you, and how can you estimate and compare expressions like √50, 2√3, and π^2 accurately to the nearest tenth?",
+  "goal": "I can estimate expressions with irrational numbers—like 2√3, π^2, and √50 − 2—to the nearest tenth, and compare them accurately without rounding too early.",
+  "vocabulary": [
+    {
+      "term": "irrational expression",
+      "meaning": "a math expression containing at least one irrational number",
+      "example": "2√3, π^2, and √50 − 2 are irrational expressions."
+    },
+    {
+      "term": "coefficient",
+      "meaning": "a number multiplying a square root or variable",
+      "example": "In 2√3, the coefficient is 2."
+    },
+    {
+      "term": "nearest tenth",
+      "meaning": "rounding a number to one digit after the decimal point",
+      "example": "3.464... rounds to 3.5 to the nearest tenth."
+    },
+    {
+      "term": "rounding error",
+      "meaning": "an inaccuracy caused by rounding a number before finishing all operations",
+      "example": "Rounding √3 ≈ 1.7 gives 2 × 1.7 = 3.4, whereas 2√3 = √12 ≈ 3.464 rounds to 3.5."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Estimate √75 to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "8.7",
+      "hints": [
+        "8^2 = 64 and 9^2 = 81, so √75 lies between 8 and 9 (closer to 9).",
+        "Trap 75 between two consecutive tenths' squares (73.96 and 75.69), then check the halfway square 8.65^2 = 74.8225."
+      ],
+      "solution": [
+        "8.6^2 = 73.96 and 8.7^2 = 75.69, so 8.6 < √75 < 8.7.",
+        "Check halfway: 8.65^2 = 74.8225 < 75, so √75 > 8.65.",
+        "To the nearest tenth, √75 rounds up to 8.7."
+      ],
+      "wrong": [
+        {
+          "answer": "8.6",
+          "feedback": "Check the halfway square 8.65^2 = 74.8225. Because 75 is greater than 74.8225, √75 rounds up."
+        },
+        {
+          "answer": "8.8",
+          "feedback": "8.8^2 = 77.44 is far above 75, and even the tenth below it squares to 75.69, which is still larger than 75."
+        },
+        {
+          "answer": "9",
+          "feedback": "The question asks for the nearest tenth (one decimal place), not the nearest whole number."
+        }
+      ]
+    },
+    {
+      "question": "Which list is ordered from least to greatest? (Use 3.14 for π.)",
+      "kind": "multiple_choice",
+      "choices": [
+        "π, 3 1/4, √11, 3.4",
+        "3 1/4, π, √11, 3.4",
+        "π, √11, 3 1/4, 3.4",
+        "3.4, √11, 3 1/4, π"
+      ],
+      "answer": "π, 3 1/4, √11, 3.4",
+      "hints": [
+        "Write π ≈ 3.14 and 3 1/4 = 3.25 as decimals.",
+        "Square 3.25 and 3.4 (or estimate √11) to place √11 accurately."
+      ],
+      "solution": [
+        "π ≈ 3.14 and 3 1/4 = 3.25.",
+        "For √11: 3.3^2 = 10.89 and 3.4^2 = 11.56, so 3.3 < √11 < 3.4.",
+        "Order from least to greatest: 3.14 < 3.25 < √11 < 3.4, so π, 3 1/4, √11, 3.4."
+      ],
+      "wrong": [
+        {
+          "answer": "3 1/4, π, √11, 3.4",
+          "feedback": "Compare 3 1/4 = 3.25 with π ≈ 3.14: 3.14 is smaller than 3.25."
+        },
+        {
+          "answer": "π, √11, 3 1/4, 3.4",
+          "feedback": "Check 3.25^2 = 10.5625: since 11 > 10.5625, √11 is greater than 3 1/4."
+        },
+        {
+          "answer": "3.4, √11, 3 1/4, π",
+          "feedback": "That list is ordered from greatest to least instead of least to greatest."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Comparing close expressions by squaring",
+      "read": [
+        "How do you compare `√50` and `7.1` when both sit near `7.1`? You do not need ten decimal places of `√50`—instead, **square both positive numbers**!",
+        "For positive numbers, squaring keeps the exact same order: if `a > b`, then `a^2 > b^2`. Squaring wipes out the square root right away: `(√50)^2 = 50`, while `7.1^2 = 50.41`. Since `50 < 50.41`, we know `√50 < 7.1`.",
+        "What about comparing `2√3` and `3.5`? Square both sides! Remember to square **both** factors of `2√3`: `(2√3)^2 = 2^2 × (√3)^2 = 4 × 3 = 12`, while `3.5^2 = 12.25`. Because `12 < 12.25`, `2√3 < 3.5`."
+      ],
+      "model": {
+        "caption": "Comparing positive expressions by squaring both sides",
+        "rows": [
+          ["Compare", "Square left side", "Square right side", "Comparison"],
+          ["√50 vs 7.1", "(√50)^2 = 50", "7.1^2 = 50.41", "50 < 50.41 → √50 < 7.1"],
+          ["2√3 vs 3.4", "(2√3)^2 = 4 × 3 = 12", "3.4^2 = 11.56", "12 > 11.56 → 2√3 > 3.4"],
+          ["3√2 vs 4.2", "(3√2)^2 = 9 × 2 = 18", "4.2^2 = 17.64", "18 > 17.64 → 3√2 > 4.2"]
+        ]
+      },
+      "example": {
+        "problem": "Which is greater: 2√5 or 4.5?",
+        "steps": [
+          {
+            "say": "Both numbers are positive, so square each side to remove the square root.",
+            "why": "Squaring preserves the order of positive numbers and turns square roots into whole numbers."
+          },
+          {
+            "say": "Square 2√5: (2√5)^2 = 2^2 × (√5)^2 = 4 × 5 = 20.",
+            "why": "Both the 2 outside and the √5 inside must be squared."
+          },
+          {
+            "say": "Square 4.5: 4.5 × 4.5 = 20.25.",
+            "why": "Now both sides are ordinary numbers we can compare directly."
+          },
+          {
+            "say": "Compare: 20 < 20.25, so 2√5 < 4.5.",
+            "why": "A smaller square means a smaller positive number."
+          }
+        ],
+        "answer": "4.5 is greater than 2√5."
+      },
+      "try_it": [
+        {
+          "question": "Which symbol makes the statement true: √50 ___ 7.1?",
+          "kind": "multiple_choice",
+          "choices": [
+            "<",
+            ">",
+            "="
+          ],
+          "answer": "<",
+          "hints": [
+            "Square both positive numbers: (√50)^2 and 7.1^2.",
+            "Compare 50 with 7.1 × 7.1 = 50.41."
+          ],
+          "solution": [
+            "(√50)^2 = 50 and 7.1^2 = 50.41.",
+            "Since 50 < 50.41, √50 < 7.1."
+          ],
+          "wrong": [
+            {
+              "answer": ">",
+              "feedback": "Check 7.1 × 7.1 = 50.41. Since 50 is smaller than 50.41, √50 cannot be greater than 7.1."
+            },
+            {
+              "answer": "=",
+              "feedback": "7.1 is a terminating rational number while √50 is irrational, so they cannot be equal (and 7.1^2 = 50.41 ≠ 50)."
+            }
+          ]
+        },
+        {
+          "question": "Which number is greater: 3√3 or 5.2?",
+          "kind": "multiple_choice",
+          "choices": [
+            "5.2, because 5.2^2 = 27.04 is greater than (3√3)^2 = 27",
+            "3√3, because (3√3)^2 = 27 is greater than 5.2^2 = 26.04",
+            "3√3, because 3 × 1.75 = 5.25",
+            "They are equal, because 3 × 1.733 = 5.2"
+          ],
+          "answer": "5.2, because 5.2^2 = 27.04 is greater than (3√3)^2 = 27",
+          "hints": [
+            "Square 3√3 by squaring both 3 and √3: 3^2 × 3.",
+            "Multiply 5.2 × 5.2 carefully and compare with 27."
+          ],
+          "solution": [
+            "(3√3)^2 = 3^2 × (√3)^2 = 9 × 3 = 27.",
+            "5.2^2 = 5.2 × 5.2 = 27.04.",
+            "Since 27.04 > 27, 5.2 is greater than 3√3."
+          ],
+          "wrong": [
+            {
+              "answer": "3√3, because (3√3)^2 = 27 is greater than 5.2^2 = 26.04",
+              "feedback": "Check 5.2 × 5.2 again: 5 × 5 = 25, plus 2 × 5 × 0.2 = 2.0, plus 0.04 = 27.04."
+            },
+            {
+              "answer": "3√3, because 3 × 1.75 = 5.25",
+              "feedback": "1.75^2 = 3.0625 > 3, so √3 is less than 1.75—squaring both sides avoids guessing."
+            },
+            {
+              "answer": "They are equal, because 3 × 1.733 = 5.2",
+              "feedback": "3√3 is irrational and 5.2 is rational, so they can never be equal."
+            }
+          ]
+        }
+      ],
+      "mentor": "When two positive numbers are neck and neck, squaring both sides turns a messy guess into an exact comparison!"
+    },
+    {
+      "heading": "Rewriting k√n as one root, and estimating π^2",
+      "read": [
+        "Why did rounding `√3 ≈ 1.7` first give the wrong tenth for `2√3` (`2 × 1.7 = 3.4`)? Because **multiplying a rounded number also multiplies its rounding error**!",
+        "The fix for **`k√n`** is to tuck the coefficient `k` inside the square root first using **`k√n = √(k^2 × n)`**. For `2√3`, that gives `√(2^2 × 3) = √(4 × 3) = √12`. Now narrow `√12` between tenth squares: `3.45^2 = 11.9025 < 12 < 3.5^2 = 12.25`, so `2√3` rounds to **`3.5`**!",
+        "For **`π^2`**, substitute **`3.14`** for `π` and square it: `3.14^2 = 3.14 × 3.14 = 9.8596`, which rounds to **`9.9`** to the nearest tenth."
+      ],
+      "model": {
+        "caption": "Estimating k√n and π^2 to the nearest tenth",
+        "rows": [
+          ["Expression", "Rewrite as one root (or use 3.14)", "Narrow between squares", "Nearest tenth"],
+          ["2√3", "√(2^2 × 3) = √12", "3.45^2 = 11.9025 < 12 < 3.5^2 = 12.25", "3.5"],
+          ["3√2", "√(3^2 × 2) = √18", "4.2^2 = 17.64 < 18 < 4.25^2 = 18.0625", "4.2"],
+          ["π^2 (π ≈ 3.14)", "3.14 × 3.14 = 9.8596", "9.85 < 9.8596 < 9.9", "9.9"]
+        ]
+      },
+      "example": {
+        "problem": "Estimate 2√7 to the nearest tenth.",
+        "steps": [
+          {
+            "say": "Tuck the coefficient 2 inside the square root as 2^2 = 4: 2√7 = √(4 × 7) = √28.",
+            "why": "Rewriting as one square root keeps us from multiplying a rounding error."
+          },
+          {
+            "say": "Trap 28 between whole-number squares: 5^2 = 25 and 6^2 = 36, so 5 < √28 < 6.",
+            "why": "Whole-number bounds tell us which tenths to test."
+          },
+          {
+            "say": "Test tenths: 5.2^2 = 27.04 and 5.3^2 = 28.09, so 5.2 < √28 < 5.3.",
+            "why": "28 lies between 27.04 and 28.09."
+          },
+          {
+            "say": "Check the halfway square: 5.25^2 = 27.5625. Since 28 > 27.5625, √28 > 5.25, so it rounds up to 5.3.",
+            "why": "Any value past the halfway mark rounds to the higher tenth."
+          }
+        ],
+        "answer": "To the nearest tenth, 2√7 ≈ 5.3."
+      },
+      "try_it": [
+        {
+          "question": "Estimate 2√6 to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "4.9",
+          "hints": [
+            "First rewrite 2√6 as one square root: √(2^2 × 6) = √24.",
+            "Trap 24 between two consecutive tenths' squares (23.04 and 24.01), then compare 24 with the halfway square 4.85^2 = 23.5225."
+          ],
+          "solution": [
+            "2√6 = √(4 × 6) = √24.",
+            "4.8^2 = 23.04 and 4.9^2 = 24.01, so 4.8 < √24 < 4.9.",
+            "Since 24 is much closer to 24.01 than to 23.04 (and 4.85^2 = 23.5225 < 24), √24 rounds up to 4.9."
+          ],
+          "wrong": [
+            {
+              "answer": "4.8",
+              "feedback": "Did you round √6 ≈ 2.4 first and then double it? Rewrite 2√6 as √24 first so you only round once at the end."
+            },
+            {
+              "answer": "5",
+              "feedback": "5^2 = 25 is above 24, and the tenth right below 5 already squares to 24.01 (also above 24)—round to the nearest tenth."
+            },
+            {
+              "answer": "4.95",
+              "feedback": "Round to the nearest tenth (one digit after the decimal point), not the nearest hundredth."
+            }
+          ]
+        },
+        {
+          "question": "Estimate π^2 to the nearest tenth. Use 3.14 for π.",
+          "kind": "numeric",
+          "answer": "9.9",
+          "hints": [
+            "Substitute 3.14 for π and compute 3.14 × 3.14.",
+            "Look at the hundredths digit of 9.8596 to round to the nearest tenth."
+          ],
+          "solution": [
+            "Substitute 3.14 for π: 3.14^2 = 3.14 × 3.14 = 9.8596.",
+            "The hundredths digit is 5 (followed by 96), so 9.8596 rounds up to 9.9."
+          ],
+          "wrong": [
+            {
+              "answer": "9.8",
+              "feedback": "Check the hundredths digit of 9.8596: because it is 5 or greater, round the tenths digit up."
+            },
+            {
+              "answer": "6.3",
+              "feedback": "π^2 means π × π, not 2 × π."
+            },
+            {
+              "answer": "9.4",
+              "feedback": "π^2 means π × π, not 3 × π."
+            }
+          ]
+        }
+      ],
+      "mentor": "Tucking the outside number inside the square root (k√n = √(k^2 × n)) is a powerhouse move—one square root, one round at the end, zero multiplied rounding error!"
+    },
+    {
+      "heading": "Sums, differences, and multi-step expressions",
+      "read": [
+        "What about an expression that adds or subtracts a rational number, like `√50 − 2` or `√18 + 2.4`? If you round the square root to tenths *before* adding, a small rounding error can tip a borderline answer the wrong way.",
+        "Instead, **narrow the root to hundredths** (two decimal places) first, then add or subtract the rational number, and **round to the nearest tenth at the very end**.",
+        "For example, in `√50 − 2`, checking `7.07^2 = 49.9849` and `7.08^2 = 50.1264` shows `√50 ≈ 7.07`. Subtracting `2` gives `5.07`, which rounds to **`5.1`**."
+      ],
+      "model": {
+        "caption": "Keep two decimal places while combining, then round at the end",
+        "rows": [
+          ["Expression", "Tight estimate", "Combine", "Nearest tenth"],
+          ["√50 − 2", "7.07^2 = 49.9849 < 50 < 7.08^2 = 50.1264 → √50 ≈ 7.07", "7.07 − 2 = 5.07", "5.1"],
+          ["π^2 − 3 (π ≈ 3.14)", "3.14^2 = 9.8596", "9.8596 − 3 = 6.8596", "6.9"],
+          ["2√3 + 1.2", "2√3 = √12; 3.46^2 = 11.9716 < 12 < 3.47^2 = 12.0409", "3.46 + 1.2 = 4.66", "4.7"]
+        ]
+      },
+      "example": {
+        "problem": "Estimate √18 + 2.4 to the nearest tenth.",
+        "steps": [
+          {
+            "say": "Start with tenths: 4.2^2 = 17.64 and 4.3^2 = 18.49, so 4.2 < √18 < 4.3.",
+            "why": "Tenths bracket where √18 sits."
+          },
+          {
+            "say": "Zoom to hundredths: 4.24^2 = 17.9776 and 4.245^2 = 18.020025, so 4.24 < √18 < 4.245.",
+            "why": "Keeping hundredths prevents a borderline rounding error when we add 2.4."
+          },
+          {
+            "say": "Add 2.4 to the bounds: 4.24 + 2.4 = 6.64 and 4.245 + 2.4 = 6.645.",
+            "why": "So √18 + 2.4 lies strictly between 6.64 and 6.645."
+          },
+          {
+            "say": "Since 6.64 < √18 + 2.4 < 6.645, round to the nearest tenth: 6.6.",
+            "why": "Anything less than 6.65 rounds down to 6.6."
+          }
+        ],
+        "answer": "To the nearest tenth, √18 + 2.4 ≈ 6.6."
+      },
+      "try_it": [
+        {
+          "question": "Estimate √50 − 2 to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "5.1",
+          "hints": [
+            "First narrow √50: compare 50 with 7.0^2 = 49, 7.1^2 = 50.41, and 7.05^2 = 49.7025.",
+            "Once you have √50 ≈ 7.07, subtract 2 and round to the nearest tenth."
+          ],
+          "solution": [
+            "7.05^2 = 49.7025 < 50 < 7.1^2 = 50.41 (and 7.07^2 = 49.9849 < 50), so √50 ≈ 7.07.",
+            "Subtract 2: 7.07 − 2 = 5.07.",
+            "Rounded to the nearest tenth, 5.07 → 5.1."
+          ],
+          "wrong": [
+            {
+              "answer": "5",
+              "feedback": "7.0^2 = 49 is too small, and 7.05^2 = 49.7025 is still less than 50, so √50 − 2 is past 5.05 and rounds up."
+            },
+            {
+              "answer": "4.9",
+              "feedback": "7^2 = 49 is less than 50, so √50 is greater than 7, making √50 − 2 greater than 5."
+            },
+            {
+              "answer": "5.2",
+              "feedback": "7.2^2 = 51.84 is far above 50, and even the tenth below it squares to 50.41 (already above 50), so step down one tenth."
+            }
+          ]
+        },
+        {
+          "question": "Estimate 2√5 + 1.5 to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "6.0",
+          "hints": [
+            "Rewrite 2√5 as √(4 × 5) = √20 first so you don't double a rounding error.",
+            "Narrow √20 to hundredths (check 4.47^2 = 19.9809), then add 1.5 and round at the end."
+          ],
+          "solution": [
+            "2√5 = √(4 × 5) = √20.",
+            "4.47^2 = 19.9809 < 20 < 4.48^2 = 20.0704, so 2√5 ≈ 4.47.",
+            "Add 1.5: 4.47 + 1.5 = 5.97.",
+            "Round to the nearest tenth: 5.97 rounds up to 6.0 (or 6)."
+          ],
+          "wrong": [
+            {
+              "answer": "5.9",
+              "feedback": "Did you estimate √5 ≈ 2.2 first? Rewrite 2√5 as √20 first—4.47 + 1.5 = 5.97 rounds up!"
+            },
+            {
+              "answer": "6.1",
+              "feedback": "Check √20 against 4.5^2 = 20.25: since 20 is less than 20.25, √20 is below 4.5—after adding 1.5, the sum rounds down one tenth."
+            },
+            {
+              "answer": "5.5",
+              "feedback": "Check 2√5 = √20: 4.4^2 = 19.36 < 20, so √20 is well above 4.0."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how 2√5 + 1.5 catches early rounders! Tuck the 2 inside the root first, keep hundredths while adding, and round only at the finish line."
+    }
+  ],
+  "mistake": {
+    "problem": "Taylor estimated 2√3 to the nearest tenth.",
+    "work": [
+      "√3 is between 1.7^2 = 2.89 and 1.8^2 = 3.24, closest to 1.7.",
+      "Multiply by 2: 2 × 1.7 = 3.4.",
+      "Answer: 3.4"
+    ],
+    "what_went_wrong": "Taylor rounded √3 ≈ 1.7 first, then doubled it. Doubling a rounded value doubles the rounding error (the missing 0.032 doubles to 0.064, pushing 3.464 past 3.45).",
+    "fix": "Rewrite 2√3 as one square root first: 2√3 = √(4 × 3) = √12. Since 3.45^2 = 11.9025 < 12 < 3.5^2 = 12.25, 2√3 rounds to 3.5."
+  },
+  "summary": [
+    "To compare two positive expressions like √50 vs 7.1 or 2√5 vs 4.5, square both sides so the square roots disappear.",
+    "To estimate k√n to the nearest tenth without compounding rounding error, rewrite k√n as √(k^2 × n) first, then narrow between tenth squares and check the halfway square.",
+    "For expressions with π^2 or sums and differences (like √50 − 2), use 3.14 for π or keep hundredths on the root before adding or subtracting, then round at the very end."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Which symbol makes the statement true: √75 ___ 8.65?",
+      "kind": "multiple_choice",
+      "choices": [
+        "<",
+        ">",
+        "="
+      ],
+      "answer": ">",
+      "hints": [
+        "Square both positive numbers: (√75)^2 and 8.65^2.",
+        "Multiply 8.65 × 8.65 = 74.8225 and compare with 75."
+      ],
+      "solution": [
+        "(√75)^2 = 75 and 8.65^2 = 74.8225.",
+        "Since 75 > 74.8225, √75 > 8.65."
+      ],
+      "wrong": [
+        {
+          "answer": "<",
+          "feedback": "Check 8.65 × 8.65 = 74.8225. Because 75 is larger than 74.8225, √75 is larger than 8.65."
+        },
+        {
+          "answer": "=",
+          "feedback": "8.65 is rational while √75 is irrational (and 8.65^2 = 74.8225 ≠ 75)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Estimate 3√3 to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "5.2",
+      "hints": [
+        "Rewrite 3√3 as a single square root: √(3^2 × 3) = √27.",
+        "Trap 27 between two consecutive tenths' squares (26.01 and 27.04), and compare 27 with the halfway square 5.15^2 = 26.5225."
+      ],
+      "solution": [
+        "3√3 = √(9 × 3) = √27.",
+        "5.15^2 = 26.5225 < 27 < 5.2^2 = 27.04.",
+        "So 3√3 rounds up to 5.2."
+      ],
+      "wrong": [
+        {
+          "answer": "5.1",
+          "feedback": "Did you round √3 ≈ 1.7 first and multiply 3 × 1.7? Rewrite 3√3 as √27 first so you don't triple the rounding error."
+        },
+        {
+          "answer": "5.3",
+          "feedback": "5.3^2 = 28.09 is too big, and even the tenth below it squares to 27.04, which is already larger than 27."
+        },
+        {
+          "answer": "9",
+          "feedback": "3 × 3 = 9 stays inside the square root with the 3: √(9 × 3) = √27."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Estimate π^2 − 4 to the nearest tenth. Use 3.14 for π.",
+      "kind": "numeric",
+      "answer": "5.9",
+      "hints": [
+        "First compute 3.14^2 = 3.14 × 3.14 = 9.8596.",
+        "Subtract 4 from 9.8596, then round to the nearest tenth."
+      ],
+      "solution": [
+        "3.14^2 = 9.8596.",
+        "9.8596 − 4 = 5.8596.",
+        "Rounded to the nearest tenth, 5.8596 → 5.9."
+      ],
+      "wrong": [
+        {
+          "answer": "5.8",
+          "feedback": "Check the hundredths digit of 5.8596: because it is 5 or greater, round the tenths digit up."
+        },
+        {
+          "answer": "2.3",
+          "feedback": "π^2 means 3.14 × 3.14, not 2 × 3.14."
+        },
+        {
+          "answer": "5.4",
+          "feedback": "π^2 means 3.14 × 3.14, not 3 × 3.14."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Estimate 2√2 + 3.1 to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "5.9",
+      "hints": [
+        "Rewrite 2√2 as √(4 × 2) = √8.",
+        "Narrow √8 to hundredths (check 2.82^2 = 7.9524 and 2.83^2 = 8.0089), add 3.1, and round at the end."
+      ],
+      "solution": [
+        "2√2 = √(4 × 2) = √8.",
+        "2.82^2 = 7.9524 < 8 < 2.83^2 = 8.0089, so 2√2 ≈ 2.83.",
+        "2.83 + 3.1 = 5.93, which rounds to 5.9."
+      ],
+      "wrong": [
+        {
+          "answer": "6.0",
+          "feedback": "2.84^2 = 8.0656 > 8, so √8 is less than 2.84, keeping √8 + 3.1 below 5.94."
+        },
+        {
+          "answer": "5.8",
+          "feedback": "2.8^2 = 7.84 < 8, and 2.82^2 = 7.9524 < 8, so √8 is slightly above 2.82."
+        },
+        {
+          "answer": "5.1",
+          "feedback": "Check 2√2 = √(4 × 2) = √8, not √4 = 2."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A skate park ramp has a diagonal brace of length √65 feet, while a safety rule requires any brace shorter than 8.05 feet to use a thicker bracket. Does the √65-foot brace need the thicker bracket?",
+      "kind": "multiple_choice",
+      "choices": [
+        "No, because (√65)^2 = 65 is greater than 8.05^2 = 64.8025",
+        "Yes, because √65 is less than 8.05",
+        "Yes, because 65 is close to 64 and √64 = 8",
+        "No, because √65 = 8.5 feet"
+      ],
+      "answer": "No, because (√65)^2 = 65 is greater than 8.05^2 = 64.8025",
+      "hints": [
+        "Compare √65 and 8.05 by squaring both positive numbers.",
+        "Compute 8.05 × 8.05 carefully and compare with 65."
+      ],
+      "solution": [
+        "(√65)^2 = 65 and 8.05^2 = 64.8025.",
+        "Since 65 > 64.8025, √65 > 8.05 feet—so the brace is NOT shorter than 8.05 feet and does not need the thicker bracket."
+      ],
+      "wrong": [
+        {
+          "answer": "Yes, because √65 is less than 8.05",
+          "feedback": "Check 8.05 × 8.05 = 64.8025. Since 65 is larger than 64.8025, √65 is greater than 8.05."
+        },
+        {
+          "answer": "Yes, because 65 is close to 64 and √64 = 8",
+          "feedback": "8.05 is also very close to 8, so test 8.05^2 to see which side 65 falls on."
+        },
+        {
+          "answer": "No, because √65 = 8.5 feet",
+          "feedback": "8.5^2 = 72.25, which is far above 65."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A square garden has a side length of 2√3 meters. How many meters of fencing are needed to go around all four sides of the garden? Round your answer to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "13.9",
+      "hints": [
+        "Perimeter of a square is 4 × side = 4 × 2√3 = 8√3.",
+        "Rewrite 8√3 as one square root: √(64 × 3) = √192, then trap 192 between two consecutive tenths' squares (190.44 and 193.21) and check the halfway square 13.85^2 = 191.8225."
+      ],
+      "solution": [
+        "Perimeter = 4 × (2√3) = 8√3.",
+        "Rewrite as one square root: 8√3 = √(64 × 3) = √192.",
+        "13.8^2 = 190.44, 13.85^2 = 191.8225, and 13.9^2 = 193.21.",
+        "Since 192 > 191.8225, √192 > 13.85, so it rounds up to 13.9 meters."
+      ],
+      "wrong": [
+        {
+          "answer": "14",
+          "feedback": "Did you round 2√3 ≈ 3.5 first and multiply by 4? Multiplying by 4 quadruples the rounding error—rewrite 8√3 as √192 first."
+        },
+        {
+          "answer": "13.6",
+          "feedback": "Did you round √3 ≈ 1.7 first and multiply by 8? Rewrite 8√3 as √192 first."
+        },
+        {
+          "answer": "3.5",
+          "feedback": "3.5 meters is the length of one side—multiply by 4 for the perimeter around the whole square."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A robotics course has two straight sections: one measures π^2 feet and the other measures √15 feet. Use 3.14 for π, keep at least two decimal places on √15 while adding, and round the total length to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "13.7",
+      "hints": [
+        "Compute π^2 ≈ 3.14^2 = 9.8596.",
+        "Narrow √15 to hundredths (check 3.87^2 = 14.9769 and 3.875^2 = 15.015625), add to 9.8596, then round at the end."
+      ],
+      "solution": [
+        "π^2 ≈ 3.14^2 = 9.8596.",
+        "3.87^2 = 14.9769 < 15 < 3.875^2 = 15.015625, so √15 ≈ 3.873.",
+        "Add: 9.8596 + 3.873 = 13.7326.",
+        "Round to the nearest tenth at the end: 13.7."
+      ],
+      "wrong": [
+        {
+          "answer": "13.8",
+          "feedback": "If you round both 9.8596 → 9.9 and 3.873 → 3.9 before adding, both round up and push the sum too high. Keep hundredths while adding."
+        },
+        {
+          "answer": "10.2",
+          "feedback": "Check π^2: it means 3.14 × 3.14, not 2 × 3.14."
+        },
+        {
+          "answer": "13.6",
+          "feedback": "Check √15: 3.8^2 = 14.44 is well below 15, and 3.87^2 = 14.9769."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does rewriting 2√6 as √24 help you estimate 2√6 to the nearest tenth more accurately than estimating √6 first and doubling?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Estimating √6 to the nearest tenth introduces a rounding error, and multiplying by 2 doubles that error; rewriting as √24 lets you round only once at the end.",
+        "Because 2√6 is rational while √24 is irrational.",
+        "Because doubling a square root changes the number inside from 6 to 12.",
+        "Because √24 is a perfect square."
+      ],
+      "answer": "Estimating √6 to the nearest tenth introduces a rounding error, and multiplying by 2 doubles that error; rewriting as √24 lets you round only once at the end.",
+      "hints": [
+        "Think about what happens to any leftover error when you multiply a rounded decimal by 2.",
+        "Does rewriting 2√6 as √24 change its value?"
+      ],
+      "solution": [
+        "2√6 and √24 have the exact same value because 2 = √4 and √4 × √6 = √24.",
+        "Rounding √6 first adds error that gets doubled when multiplied by 2; narrowing √24 directly avoids that error."
+      ],
+      "wrong": [
+        {
+          "answer": "Because 2√6 is rational while √24 is irrational.",
+          "feedback": "2√6 and √24 are the exact same irrational number."
+        },
+        {
+          "answer": "Because doubling a square root changes the number inside from 6 to 12.",
+          "feedback": "When 2 moves inside the square root, it becomes 2^2 = 4, giving 4 × 6 = 24, not 12."
+        },
+        {
+          "answer": "Because √24 is a perfect square.",
+          "feedback": "24 is not a perfect square—25 is."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Without using a calculator, how can you prove that 3√5 is less than 6.75?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Square both positive numbers: (3√5)^2 = 45 and 6.75^2 = 45.5625, and 45 < 45.5625.",
+        "Square both numbers: (3√5)^2 = 15 and 6.75^2 = 45.5625, and 15 < 45.5625.",
+        "Add 3 + 5 = 8 and compare with 6.75.",
+        "Round √5 down to 2 and check that 3 × 2 = 6 < 6.75."
+      ],
+      "answer": "Square both positive numbers: (3√5)^2 = 45 and 6.75^2 = 45.5625, and 45 < 45.5625.",
+      "hints": [
+        "When squaring 3√5, remember to square BOTH 3 and √5.",
+        "A proof needs an exact comparison, not a rough round-down."
+      ],
+      "solution": [
+        "(3√5)^2 = 3^2 × (√5)^2 = 9 × 5 = 45.",
+        "6.75^2 = 45.5625.",
+        "Because 45 < 45.5625 and both numbers are positive, 3√5 < 6.75."
+      ],
+      "wrong": [
+        {
+          "answer": "Square both numbers: (3√5)^2 = 15 and 6.75^2 = 45.5625, and 15 < 45.5625.",
+          "feedback": "Watch the coefficient 3: squaring 3√5 gives 3^2 × 5 = 45, not 3 × 5 = 15."
+        },
+        {
+          "answer": "Add 3 + 5 = 8 and compare with 6.75.",
+          "feedback": "3√5 means 3 × √5, not 3 + 5."
+        },
+        {
+          "answer": "Round √5 down to 2 and check that 3 × 2 = 6 < 6.75.",
+          "feedback": "Rounding down makes a number smaller, so 6 < 6.75 cannot prove the larger unrounded number is under 6.75."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Estimate √60 to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "7.7",
+      "hints": [
+        "7^2 = 49 and 8^2 = 64, so √60 lies between 7 and 8 (closer to 8).",
+        "Trap 60 between two consecutive tenths' squares (59.29 and 60.84), then check the halfway square 7.75^2 = 60.0625."
+      ],
+      "solution": [
+        "7.7^2 = 59.29 and 7.8^2 = 60.84, so 7.7 < √60 < 7.8.",
+        "Check halfway: 7.75^2 = 60.0625 > 60, so √60 < 7.75.",
+        "To the nearest tenth, √60 rounds down to 7.7."
+      ],
+      "wrong": [
+        {
+          "answer": "7.8",
+          "feedback": "Check the halfway square 7.75^2 = 60.0625. Because 60 is less than 60.0625, √60 rounds down."
+        },
+        {
+          "answer": "7.6",
+          "feedback": "7.6^2 = 57.76 is far below 60, and the next tenth up squares to 59.29 (still below 60)—keep moving up."
+        },
+        {
+          "answer": "8",
+          "feedback": "The question asks for the nearest tenth (one decimal place)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which number is closest to -√22 on a number line?",
+      "kind": "multiple_choice",
+      "choices": [
+        "-4.7",
+        "-4.6",
+        "-4.5",
+        "-5.2"
+      ],
+      "answer": "-4.7",
+      "hints": [
+        "First estimate positive √22 to the nearest tenth: compare 22 with 4.6^2 = 21.16, 4.65^2 = 21.6225, and 4.7^2 = 22.09.",
+        "Then place a negative sign in front."
+      ],
+      "solution": [
+        "4.65^2 = 21.6225 < 22 < 4.7^2 = 22.09, so √22 rounds to 4.7.",
+        "Therefore -√22 is closest to -4.7."
+      ],
+      "wrong": [
+        {
+          "answer": "-4.6",
+          "feedback": "22 is much closer to 4.7^2 = 22.09 than to 4.6^2 = 21.16."
+        },
+        {
+          "answer": "-4.5",
+          "feedback": "4.5^2 = 20.25 is far from 22."
+        },
+        {
+          "answer": "-5.2",
+          "feedback": "5^2 = 25 is already larger than 22, so -√22 is between -4 and -5."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Order these four expressions from LEAST to GREATEST: π^2, 3√11, √95, and 9.8. (Use 3.14 for π.)",
+      "kind": "multiple_choice",
+      "choices": [
+        "√95, 9.8, π^2, 3√11",
+        "9.8, √95, π^2, 3√11",
+        "√95, π^2, 9.8, 3√11",
+        "√95, 9.8, 3√11, π^2"
+      ],
+      "answer": "√95, 9.8, π^2, 3√11",
+      "hints": [
+        "Compute 3.14^2 for π^2, and rewrite 3√11 as √(9 × 11) = √99.",
+        "Square 9.8 and compare all the squares against 95, 99, and (π^2)^2."
+      ],
+      "solution": [
+        "π^2 ≈ 3.14^2 = 9.8596.",
+        "3√11 = √(9 × 11) = √99.",
+        "Compare squares of √95, 9.8, and 3√11: (√95)^2 = 95, 9.8^2 = 96.04, and (√99)^2 = 99.",
+        "Check π^2 ≈ 9.8596 against 9.8 and √99: 9.8596 > 9.8, and 9.8596^2 = 97.2117... < 99, so 9.8 < π^2 < 3√11.",
+        "Order from least to greatest: √95, 9.8, π^2, 3√11."
+      ],
+      "wrong": [
+        {
+          "answer": "9.8, √95, π^2, 3√11",
+          "feedback": "Compare 9.8^2 = 96.04 with (√95)^2 = 95: since 95 < 96.04, √95 is less than 9.8."
+        },
+        {
+          "answer": "√95, π^2, 9.8, 3√11",
+          "feedback": "3.14^2 = 9.8596, which is greater than 9.80."
+        },
+        {
+          "answer": "√95, 9.8, 3√11, π^2",
+          "feedback": "Rewrite 3√11 as √99: since 9.9^2 = 98.01 < 99, 3√11 is over 9.9, making it larger than 3.14^2 = 9.8596."
+        }
+      ]
+    }
+  ]
+}

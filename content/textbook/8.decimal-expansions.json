@@ -1,0 +1,789 @@
+{
+  "version": 2,
+  "skill_id": "8.decimal-expansions",
+  "title": "Decimal Expansions",
+  "hook": "On a calculator screen, 5/11 shows up as 0.454545... and √2 shows up as 1.41421356... If you only see a decimal expansion without knowing the fraction or root it came from, how can you tell whether the number is rational or irrational—and how could you find the 100th digit after the decimal point without writing out 100 digits?",
+  "goal": "I can decide from a decimal expansion whether a number is rational or irrational, and use remainders to find any digit far into a repeating decimal.",
+  "vocabulary": [
+    {
+      "term": "decimal expansion",
+      "meaning": "the digits of a number written in decimal form",
+      "example": "The decimal expansion of 3/8 is 0.375; for 1/3 it is 0.333..."
+    },
+    {
+      "term": "terminating decimal",
+      "meaning": "a decimal expansion that stops after a finite number of digits",
+      "example": "0.625 and 2.84 are terminating decimals, so they are rational."
+    },
+    {
+      "term": "repeating decimal",
+      "meaning": "a decimal expansion where a fixed block of digits repeats forever without changing",
+      "example": "0.148148148... repeats the 3-digit block 148 forever."
+    },
+    {
+      "term": "repeating block",
+      "meaning": "the shortest group of digits that repeats over and over in a repeating decimal",
+      "example": "In 0.272727..., the repeating block is 27, which has length 2."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Which number is rational?",
+      "kind": "multiple_choice",
+      "choices": [
+        "√30",
+        "0.636363... repeating",
+        "π + 1",
+        "√15"
+      ],
+      "answer": "0.636363... repeating",
+      "hints": [
+        "Remember that repeating decimals can be written as fractions of integers.",
+        "Check whether 30 or 15 is a perfect square."
+      ],
+      "solution": [
+        "0.636363... repeating = 63/99 = 7/11, so it is rational.",
+        "√30, π + 1, and √15 are all irrational."
+      ],
+      "wrong": [
+        {
+          "answer": "√30",
+          "feedback": "30 is not a perfect square, so √30 is irrational."
+        },
+        {
+          "answer": "π + 1",
+          "feedback": "π is irrational, and adding 1 leaves its endless non-repeating decimal tail unchanged."
+        },
+        {
+          "answer": "√15",
+          "feedback": "15 is not a perfect square, so √15 is irrational."
+        }
+      ]
+    },
+    {
+      "question": "Which number is irrational?",
+      "kind": "multiple_choice",
+      "choices": [
+        "-3/8",
+        "√64",
+        "√29",
+        "0.125"
+      ],
+      "answer": "√29",
+      "hints": [
+        "Fractions, terminating decimals, and square roots of perfect squares are rational.",
+        "Is 29 a perfect square?"
+      ],
+      "solution": [
+        "-3/8 is a fraction of integers, √64 = 8, and 0.125 = 1/8 are all rational.",
+        "29 is not a perfect square, so √29 is irrational."
+      ],
+      "wrong": [
+        {
+          "answer": "-3/8",
+          "feedback": "A fraction of two integers (even negative) is rational."
+        },
+        {
+          "answer": "√64",
+          "feedback": "64 = 8^2 is a perfect square, so √64 = 8 is rational."
+        },
+        {
+          "answer": "0.125",
+          "feedback": "0.125 stops after 3 decimal places (= 125/1,000 = 1/8), so it is rational."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Reading a decimal expansion",
+      "read": [
+        "Every real number has a **decimal expansion**, and looking closely at how its digits behave separates rational numbers from irrational numbers right away.",
+        "A number is **rational** if its decimal expansion either **terminates** (stops cleanly, like `0.375`) or **repeats** the **exact same block of digits** forever (like `0.454545...` or `0.8333...`). It is **irrational** if the digits go on forever (`...`) and **never repeat** a fixed block.",
+        "Watch out for decimals with a **growing pattern**, like `0.2020020002...` (one zero, then two zeros, then three zeros). Even though you can predict the next digit, no fixed block ever repeats over and over—so a growing-pattern decimal is **irrational**!"
+      ],
+      "model": {
+        "caption": "How decimal expansions classify numbers",
+        "rows": [
+          ["Decimal expansion", "What the digits do", "Rational or irrational?"],
+          ["0.375", "Stops after 3 digits (terminating)", "Rational (= 3/8)"],
+          ["0.454545...", "Fixed block 45 repeats forever", "Rational (= 5/11)"],
+          ["0.8333...", "After 8, digit 3 repeats forever", "Rational (= 5/6)"],
+          ["0.2020020002...", "Never stops; zeros keep growing (no fixed block)", "Irrational"],
+          ["1.7320508...", "Never stops and has no repeating block", "Irrational (√3)"]
+        ]
+      },
+      "example": {
+        "problem": "Classify each decimal expansion as rational or irrational: 0.4141141114... and 0.414141...",
+        "steps": [
+          {
+            "say": "Look at 0.4141141114...: after each 4 comes one 1, then two 1s, then three 1s.",
+            "why": "Check whether the exact same block repeats or if the pattern changes as it continues."
+          },
+          {
+            "say": "Because the number of 1s keeps growing, no fixed block repeats forever, so 0.4141141114... is irrational.",
+            "why": "A rational decimal must stop or repeat the exact same block forever."
+          },
+          {
+            "say": "Look at 0.414141...: the 2-digit block 41 repeats over and over without changing.",
+            "why": "A fixed repeating block guarantees the number equals a fraction (41/99)."
+          },
+          {
+            "say": "Therefore 0.414141... is rational.",
+            "why": "Every repeating decimal is rational."
+          }
+        ],
+        "answer": "0.4141141114... is irrational; 0.414141... is rational."
+      },
+      "try_it": [
+        {
+          "question": "How should the decimal 0.5050050005... be classified?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Irrational, because the number of zeros between 5s keeps increasing so no fixed block repeats",
+            "Rational, because it follows a clear pattern you can continue",
+            "Rational, because it only uses the digits 0 and 5",
+            "Irrational, because any decimal starting with 0 is irrational"
+          ],
+          "answer": "Irrational, because the number of zeros between 5s keeps increasing so no fixed block repeats",
+          "hints": [
+            "Check whether the same block of digits repeats identically forever.",
+            "Count the zeros after each 5: 50, then 500, then 5000..."
+          ],
+          "solution": [
+            "Between the 5s, there is 1 zero, then 2 zeros, then 3 zeros.",
+            "Because the gap keeps growing, no fixed block repeats forever—so 0.5050050005... is irrational."
+          ],
+          "wrong": [
+            {
+              "answer": "Rational, because it follows a clear pattern you can continue",
+              "feedback": "A rule you can predict is not enough—to be rational, the decimal must repeat one fixed block of digits identically."
+            },
+            {
+              "answer": "Rational, because it only uses the digits 0 and 5",
+              "feedback": "Using only two digits does not make a decimal repeat a fixed block."
+            },
+            {
+              "answer": "Irrational, because any decimal starting with 0 is irrational",
+              "feedback": "Decimals between 0 and 1 like 0.5 or 0.333... are rational when they end or repeat."
+            }
+          ]
+        },
+        {
+          "question": "Which decimal expansion represents a RATIONAL number?",
+          "kind": "multiple_choice",
+          "choices": [
+            "0.123123123...",
+            "0.121121112...",
+            "0.2468101214...",
+            "1.41421356..."
+          ],
+          "answer": "0.123123123...",
+          "hints": [
+            "Look for a decimal that either ends or repeats the exact same block forever.",
+            "Compare 0.123123123... with 0.121121112..."
+          ],
+          "solution": [
+            "0.123123123... repeats the fixed 3-digit block 123 forever (= 123/999 = 41/333), so it is rational.",
+            "0.121121112... (growing 1s), 0.2468101214... (even numbers in a row), and 1.41421356... (√2) never repeat a fixed block."
+          ],
+          "wrong": [
+            {
+              "answer": "0.121121112...",
+              "feedback": "The number of 1s keeps growing (one, two, three...), so no fixed block repeats."
+            },
+            {
+              "answer": "0.2468101214...",
+              "feedback": "Counting by twos forever never repeats the exact same block of digits."
+            },
+            {
+              "answer": "1.41421356...",
+              "feedback": "Those digits go on without repeating a fixed block (that is √2)."
+            }
+          ]
+        }
+      ],
+      "mentor": "A predictable rule isn't the same as a repeating block! Only a fixed block repeating identically over and over makes an infinite decimal rational."
+    },
+    {
+      "heading": "Finding a digit far into a repeating decimal",
+      "read": [
+        "Suppose a repeating decimal starts its repeating block right after the decimal point, like `0.384384384...` (block `384`, length **3**). What is the **50th digit** after the decimal point?",
+        "Instead of writing out 50 digits, **divide the position by the block length** and look at the **remainder**: `50 ÷ 3 = 16` full blocks, with **remainder 2**.",
+        "Here is how to read the remainder: remainder **1** lands on the **1st digit** of the block (`3`), remainder **2** lands on the **2nd digit** (`8`), and **remainder 0** (divides evenly!) lands on the **last digit** of the block (`4`). So the 50th digit of `0.384384384...` is `8`!"
+      ],
+      "model": {
+        "caption": "Using remainder to locate a digit in 0.384384384... (block length 3)",
+        "rows": [
+          ["Positions", "Position ÷ 3", "Remainder", "Digit in 384"],
+          ["1st, 4th, 7th, ...", "1 ÷ 3 = 0 R 1", "1", "3 (1st digit)"],
+          ["2nd, 5th, 8th, ...", "2 ÷ 3 = 0 R 2", "2", "8 (2nd digit)"],
+          ["3rd, 6th, 9th, ...", "3 ÷ 3 = 1 R 0", "0", "4 (last digit)"]
+        ]
+      },
+      "example": {
+        "problem": "Find the 45th digit after the decimal point in 0.296729672967...",
+        "steps": [
+          {
+            "say": "Find the repeating block and its length: 2967 starts right after the decimal point and has 4 digits.",
+            "why": "Dividing by the block length groups the digits into full repeating cycles."
+          },
+          {
+            "say": "Divide the target position by the block length: 45 ÷ 4 = 11 with remainder 1.",
+            "why": "11 full cycles of 4 digits cover the first 44 places, leaving 1 step into the 12th cycle."
+          },
+          {
+            "say": "A remainder of 1 lands on the 1st digit of 2967, which is 2.",
+            "why": "Remainder 1 → 1st digit, remainder 2 → 2nd digit, remainder 3 → 3rd digit, remainder 0 → 4th (last) digit."
+          }
+        ],
+        "answer": "The 45th digit after the decimal point is 2."
+      },
+      "try_it": [
+        {
+          "question": "In the repeating decimal 0.583583583..., what is the 28th digit after the decimal point?",
+          "kind": "numeric",
+          "answer": "5",
+          "hints": [
+            "Count how many digits are in the repeating block 583.",
+            "Divide 28 by the block length 3 and look at the remainder."
+          ],
+          "solution": [
+            "The repeating block 583 has length 3.",
+            "28 ÷ 3 = 9 with remainder 1.",
+            "Remainder 1 means the 1st digit of 583, which is 5."
+          ],
+          "wrong": [
+            {
+              "answer": "8",
+              "feedback": "8 is the 2nd digit of the block (remainder 2). Check 28 ÷ 3: 3 × 9 = 27, so the remainder is 1."
+            },
+            {
+              "answer": "3",
+              "feedback": "3 is the last digit of the block (remainder 0). 28 is not divisible by 3."
+            },
+            {
+              "answer": "9",
+              "feedback": "9 is the quotient (how many full blocks fit), not the digit! Use the remainder 1 to pick from 583."
+            }
+          ]
+        },
+        {
+          "question": "In the repeating decimal 0.142857142857..., what is the 30th digit after the decimal point?",
+          "kind": "numeric",
+          "answer": "7",
+          "hints": [
+            "Count the length of the repeating block 142857.",
+            "Divide 30 ÷ 6. What does remainder 0 tell you?"
+          ],
+          "solution": [
+            "The repeating block 142857 has length 6.",
+            "30 ÷ 6 = 5 with remainder 0.",
+            "Remainder 0 means the 30th digit finishes a complete block, so it is the last digit: 7."
+          ],
+          "wrong": [
+            {
+              "answer": "1",
+              "feedback": "Remainder 1 gives the 1st digit (1). When 30 divides evenly with remainder 0, it finishes the cycle on the last digit of the block."
+            },
+            {
+              "answer": "5",
+              "feedback": "5 is the quotient of 30 ÷ 6 (five full blocks), not the 30th digit."
+            },
+            {
+              "answer": "4",
+              "feedback": "4 is the 2nd digit (remainder 2). Since 30 ÷ 6 leaves remainder 0, pick the last digit of 142857."
+            }
+          ]
+        }
+      ],
+      "mentor": "Watch out for remainder 0! Remainder 0 doesn't mean the digit 0—it means you finished an exact number of blocks, so you land on the LAST digit of the block."
+    },
+    {
+      "heading": "When non-repeating digits come first",
+      "read": [
+        "Some repeating decimals—like `1/6 = 0.1666...` or `0.5274274274...`—have one or more **intro digits** that appear once at the front before the repeating block begins.",
+        "In `0.5274274274...`, the digit `5` appears only once in position 1, and **then** the 3-digit block `274` repeats forever starting at position 2.",
+        "To find the **40th digit** after the decimal point, **subtract the number of intro digits first!** Cross off the `1` intro digit (`5`) from `40`, leaving position `40 − 1 = 39` inside the repeating part `274274...`. Now divide `39 ÷ 3 = 13` with remainder `0`—so it lands on the last digit of `274`, which is `4`!"
+      ],
+      "model": {
+        "caption": "Finding the 40th digit of 0.5274274274...",
+        "rows": [
+          ["Split the decimal", "Intro digits", "Repeating block", "Find the 40th digit"],
+          ["0.5 | 274 274 274...", "1 digit (5)", "274 (length 3)", "40 − 1 = 39th digit of 274... → 39 ÷ 3 = 13 R 0 → 4"]
+        ]
+      },
+      "example": {
+        "problem": "Find the 50th digit after the decimal point in 0.83174174174...",
+        "steps": [
+          {
+            "say": "Separate the intro digits from the repeating block: 83 appears once (2 intro digits), followed by the repeating block 174 (length 3).",
+            "why": "Only the repeating part cycles, so the intro digits must be counted out first."
+          },
+          {
+            "say": "Subtract the 2 intro digits from 50: 50 − 2 = 48. We want the 48th digit of 174174...",
+            "why": "Positions 1 and 2 are taken by 8 and 3; position 3 starts the repeating block."
+          },
+          {
+            "say": "Divide 48 by the block length 3: 48 ÷ 3 = 16 with remainder 0.",
+            "why": "Remainder 0 means the 48th digit of the repeating part finishes a full block."
+          },
+          {
+            "say": "The last digit of 174 is 4, so the 50th digit after the decimal point is 4.",
+            "why": "Remainder 0 always lands on the final digit of the repeating block."
+          }
+        ],
+        "answer": "The 50th digit after the decimal point is 4."
+      },
+      "try_it": [
+        {
+          "question": "In 0.7292929..., what is the 20th digit after the decimal point?",
+          "kind": "numeric",
+          "answer": "2",
+          "hints": [
+            "Notice that 7 appears once at the start, and then 29 repeats forever.",
+            "Subtract 1 intro digit from 20 (leaving 19), then divide 19 by the block length 2."
+          ],
+          "solution": [
+            "There is 1 intro digit (7), and the repeating block 29 has length 2.",
+            "20 − 1 = 19th digit inside 292929...",
+            "19 ÷ 2 = 9 with remainder 1 → 1st digit of 29, which is 2."
+          ],
+          "wrong": [
+            {
+              "answer": "9",
+              "feedback": "Did you divide 20 ÷ 2 without subtracting the 1 intro digit (7) first? Subtract 1 from 20 before dividing by 2."
+            },
+            {
+              "answer": "7",
+              "feedback": "7 appears only once in the tenths place and is not part of the repeating block 29."
+            }
+          ]
+        },
+        {
+          "question": "In 0.14568568568..., what is the 35th digit after the decimal point?",
+          "kind": "numeric",
+          "answer": "8",
+          "hints": [
+            "How many intro digits come before 568 starts repeating?",
+            "Subtract those 2 intro digits (1 and 4) from 35, then divide by 3."
+          ],
+          "solution": [
+            "There are 2 intro digits (14), and the repeating block 568 has length 3.",
+            "35 − 2 = 33rd digit inside 568568...",
+            "33 ÷ 3 = 11 with remainder 0 → last digit of 568, which is 8."
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "It looks like you divided 35 ÷ 3 without subtracting the 2 intro digits (1 and 4) first."
+            },
+            {
+              "answer": "5",
+              "feedback": "When 33 ÷ 3 gives remainder 0, you land on the LAST digit of 568, not the 1st digit."
+            },
+            {
+              "answer": "4",
+              "feedback": "4 is only in the 2nd decimal place; after position 2, only the digits 5, 6, and 8 appear."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always check the very first few digits! Cross off any non-repeating intro digits from your target position before you divide."
+    }
+  ],
+  "mistake": {
+    "problem": "Marcus found the 30th digit after the decimal point in 0.4272727...",
+    "work": [
+      "The repeating block is 27, which has 2 digits.",
+      "30 ÷ 2 = 15 with remainder 0.",
+      "Remainder 0 means the last digit of 27, which is 7."
+    ],
+    "what_went_wrong": "Marcus forgot that the digit 4 at the start does NOT repeat! Because 4 occupies the 1st decimal place, the repeating block 27 starts at the 2nd decimal place.",
+    "fix": "Subtract the 1 non-repeating digit first: 30 − 1 = 29. Then divide 29 ÷ 2 = 14 with remainder 1. Remainder 1 gives the 1st digit of 27, which is 2."
+  },
+  "summary": [
+    "A decimal expansion is rational if it terminates or repeats a fixed block of digits forever; it is irrational if it goes on forever without repeating a fixed block (even with a growing pattern like 0.2020020002...).",
+    "To find a faraway digit in a pure repeating decimal, divide the position by the repeating block's length and use the remainder (remainder 0 means the last digit of the block).",
+    "If non-repeating intro digits appear before the repeating block, subtract their count from the position first, then divide by the block length."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Which decimal expansion is IRRATIONAL?",
+      "kind": "multiple_choice",
+      "choices": [
+        "0.875",
+        "0.3131131113...",
+        "0.626262...",
+        "1.2454545..."
+      ],
+      "answer": "0.3131131113...",
+      "hints": [
+        "A rational decimal either stops or repeats the exact same block forever.",
+        "Look closely at how many 1s follow each 3 in 0.3131131113..."
+      ],
+      "solution": [
+        "0.875 terminates (rational).",
+        "0.626262... repeats the block 62 forever (rational).",
+        "1.2454545... has intro digit 2 followed by the repeating block 45 forever (rational).",
+        "0.3131131113... adds an extra 1 each time (one 1, two 1s, three 1s...), so no fixed block repeats—it is irrational."
+      ],
+      "wrong": [
+        {
+          "answer": "0.875",
+          "feedback": "0.875 stops after three decimal places, so it is a terminating (rational) decimal (= 7/8)."
+        },
+        {
+          "answer": "0.626262...",
+          "feedback": "The fixed block 62 repeats over and over without changing, so it is rational."
+        },
+        {
+          "answer": "1.2454545...",
+          "feedback": "After the intro digit 2, the fixed block 45 repeats forever, so it is rational."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "In 0.491491491..., what is the 41st digit after the decimal point?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "The repeating block 491 starts right after the decimal point and has length 3.",
+        "Divide 41 by 3 and check the remainder."
+      ],
+      "solution": [
+        "Block 491 has length 3.",
+        "41 ÷ 3 = 13 with remainder 2.",
+        "Remainder 2 lands on the 2nd digit of 491, which is 9."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "4 is the 1st digit (remainder 1). Check 41 ÷ 3: 3 × 13 = 39, leaving remainder 2."
+        },
+        {
+          "answer": "1",
+          "feedback": "1 is the last digit (remainder 0). 41 is not a multiple of 3."
+        },
+        {
+          "answer": "13",
+          "feedback": "13 is the number of complete cycles (the quotient), not a digit in 491—use the remainder 2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "In 0.72857285..., what is the 64th digit after the decimal point?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Count the digits in the repeating block 7285.",
+        "Divide 64 by 4. Remember what remainder 0 tells you."
+      ],
+      "solution": [
+        "Block 7285 has length 4.",
+        "64 ÷ 4 = 16 with remainder 0.",
+        "Remainder 0 means the 64th digit finishes a full block, so it is the last digit: 5."
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "7 is the 1st digit (remainder 1). When 64 divides evenly by 4 (remainder 0), you land on the last digit of the block."
+        },
+        {
+          "answer": "2",
+          "feedback": "2 is the 2nd digit (remainder 2). Since 64 ÷ 4 = 16 with remainder 0, pick the last digit of 7285."
+        },
+        {
+          "answer": "8",
+          "feedback": "8 is the 3rd digit (remainder 3). Since 64 is a multiple of 4, pick the 4th digit."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "In 0.38146146146..., what is the 25th digit after the decimal point?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Look at the front: 38 appears once before 146 starts repeating.",
+        "Subtract the 2 intro digits from 25 first, then divide by the block length 3."
+      ],
+      "solution": [
+        "Intro digits: 38 (2 digits). Repeating block: 146 (length 3).",
+        "25 − 2 = 23rd digit inside 146146...",
+        "23 ÷ 3 = 7 with remainder 2 → 2nd digit of 146, which is 4."
+      ],
+      "wrong": [
+        {
+          "answer": "1",
+          "feedback": "It looks like you divided 25 ÷ 3 without subtracting the 2 intro digits (3 and 8) first."
+        },
+        {
+          "answer": "6",
+          "feedback": "Check the count of intro digits: both 3 and 8 appear before 146 repeats, so subtract 2 from 25."
+        },
+        {
+          "answer": "8",
+          "feedback": "8 is only in the 2nd decimal place; after position 2, only the digits 1, 4, and 6 repeat."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "When you divide 3 ÷ 7 on a calculator, you get 0.428571428571... A coding club uses the digits after the decimal point as a passcode sequence. What is the 50th digit after the decimal point of 3/7?",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "How many digits are in the repeating block 428571?",
+        "Divide 50 by 6 and look at the remainder."
+      ],
+      "solution": [
+        "The repeating block 428571 has length 6.",
+        "50 ÷ 6 = 8 with remainder 2.",
+        "Remainder 2 lands on the 2nd digit of 428571, which is 2."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "4 is the 1st digit (remainder 1). Check 50 ÷ 6: 6 × 8 = 48 leaves remainder 2."
+        },
+        {
+          "answer": "8",
+          "feedback": "8 is the 3rd digit (remainder 3). Check 50 − 48 = 2."
+        },
+        {
+          "answer": "1",
+          "feedback": "1 is the 6th digit (remainder 0). 50 is not divisible by 6."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A bakery timer displays the decimal expansion of 7/22, which is 0.3181818... If you add the 15th digit and the 20th digit after the decimal point, what sum do you get?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "Notice the 1 intro digit (3) before the 2-digit block 18 repeats. Subtract 1 from each position before dividing by 2.",
+        "Find the 15th digit and the 20th digit separately, then add them."
+      ],
+      "solution": [
+        "Intro digit: 3 (1 digit). Repeating block: 18 (length 2).",
+        "15th digit: 15 − 1 = 14, and 14 ÷ 2 = 7 R 0 → last digit of 18, which is 8.",
+        "20th digit: 20 − 1 = 19, and 19 ÷ 2 = 9 R 1 → 1st digit of 18, which is 1.",
+        "Sum: 8 + 1 = 9."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "One of those positions lands on 8 and the other on 1—check remainder 0 vs remainder 1 after subtracting 1."
+        },
+        {
+          "answer": "16",
+          "feedback": "15 − 1 = 14 (even, so R 0) and 20 − 1 = 19 (odd, so R 1); they do not both land on 8."
+        },
+        {
+          "answer": "11",
+          "feedback": "3 only appears in the 1st decimal place, not at the 15th or 20th place."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Four runners record their mile times in minutes. Which runner's time, if continued as written, is an IRRATIONAL number?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Maya: 7.454545... minutes",
+        "Liam: 7.525225222... minutes",
+        "Noah: 7.375 minutes",
+        "Zoe: 7.1666... minutes"
+      ],
+      "answer": "Liam: 7.525225222... minutes",
+      "hints": [
+        "Look for a time whose decimal neither terminates nor repeats a fixed block.",
+        "Count the 2s after each 5 in Liam's time."
+      ],
+      "solution": [
+        "Maya (7.454545... repeats 45), Noah (7.375 terminates), and Zoe (7.1666... repeats 6 after intro digit 1) are all rational.",
+        "Liam's time 7.525225222... has one 2, then two 2s, then three 2s, so no fixed block repeats—it is irrational."
+      ],
+      "wrong": [
+        {
+          "answer": "Maya: 7.454545... minutes",
+          "feedback": "45 repeats identically forever, making Maya's time rational."
+        },
+        {
+          "answer": "Noah: 7.375 minutes",
+          "feedback": "7.375 terminates (stops), so it is rational."
+        },
+        {
+          "answer": "Zoe: 7.1666... minutes",
+          "feedback": "After the 1, the digit 6 repeats identically forever, making Zoe's time rational."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which statement about decimal expansions is TRUE?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Any decimal that repeats a fixed block of digits forever is rational, even if the block is 6 digits long.",
+        "Any decimal that goes on forever without stopping is irrational.",
+        "A decimal like 0.7070070007... is rational because it follows a predictable rule.",
+        "A decimal with 10 digits before it stops is irrational because it is too long."
+      ],
+      "answer": "Any decimal that repeats a fixed block of digits forever is rational, even if the block is 6 digits long.",
+      "hints": [
+        "Think about 1/7 = 0.142857142857...—is it rational even though it never stops and has a 6-digit repeating block?",
+        "Test each false statement with a counterexample."
+      ],
+      "solution": [
+        "Whether a repeating block has 1 digit or 6 digits (like 1/7 = 0.142857...), any decimal with a fixed repeating block equals a fraction and is rational."
+      ],
+      "wrong": [
+        {
+          "answer": "Any decimal that goes on forever without stopping is irrational.",
+          "feedback": "1/3 = 0.333... goes on forever without stopping, yet it repeats 3 and is rational."
+        },
+        {
+          "answer": "A decimal like 0.7070070007... is rational because it follows a predictable rule.",
+          "feedback": "Growing patterns never repeat one fixed block, so they are irrational."
+        },
+        {
+          "answer": "A decimal with 10 digits before it stops is irrational because it is too long.",
+          "feedback": "Any decimal that stops—whether after 2 digits or 100 digits—is terminating and rational."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "To find the 75th digit after the decimal point of 0.1454545..., Priya divides 75 ÷ 2 and gets remainder 1, so she says the 75th digit is 4. What did Priya miss?",
+      "kind": "multiple_choice",
+      "choices": [
+        "She forgot to subtract the 1 non-repeating digit (1) first: 75 − 1 = 74, and 74 ÷ 2 has remainder 0, giving 5.",
+        "She should have divided by 3 because there are three different digits (1, 4, and 5).",
+        "Remainder 1 means the second digit of the block, not the first.",
+        "Repeating decimals do not have a 75th digit."
+      ],
+      "answer": "She forgot to subtract the 1 non-repeating digit (1) first: 75 − 1 = 74, and 74 ÷ 2 has remainder 0, giving 5.",
+      "hints": [
+        "Look at the very first digit after the decimal point in 0.1454545...",
+        "Since 1 does not repeat, which position starts the repeating block 45?"
+      ],
+      "solution": [
+        "1 is an intro digit in the 1st decimal place, so 45 starts at the 2nd place.",
+        "Subtracting 1 intro digit gives 75 − 1 = 74, and 74 ÷ 2 = 37 with remainder 0, which lands on 5."
+      ],
+      "wrong": [
+        {
+          "answer": "She should have divided by 3 because there are three different digits (1, 4, and 5).",
+          "feedback": "The digit 1 does not repeat—only the 2-digit block 45 repeats."
+        },
+        {
+          "answer": "Remainder 1 means the second digit of the block, not the first.",
+          "feedback": "Remainder 1 always means the 1st digit of the block; Priya's error was ignoring the intro digit 1."
+        },
+        {
+          "answer": "Repeating decimals do not have a 75th digit.",
+          "feedback": "Repeating decimals go on forever, so they have digits in every position."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which number is IRRATIONAL?",
+      "kind": "multiple_choice",
+      "choices": [
+        "√81",
+        "4/9",
+        "0.272727... repeating",
+        "√32"
+      ],
+      "answer": "√32",
+      "hints": [
+        "Check which square root has a number inside that is NOT a perfect square.",
+        "81 = 9^2, while 5^2 = 25 and 6^2 = 36."
+      ],
+      "solution": [
+        "√81 = 9 (rational), 4/9 (rational), and 0.272727... repeating = 3/11 (rational).",
+        "32 is not a perfect square, so √32 is irrational."
+      ],
+      "wrong": [
+        {
+          "answer": "√81",
+          "feedback": "81 = 9^2 is a perfect square, so √81 = 9 is rational."
+        },
+        {
+          "answer": "4/9",
+          "feedback": "4/9 is a fraction of two integers, so it is rational."
+        },
+        {
+          "answer": "0.272727... repeating",
+          "feedback": "Every repeating decimal can be written as a fraction (= 3/11), so it is rational."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "How many of these 5 numbers are RATIONAL: -11, √17, 5/8, 0.999... repeating, π?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Integers, fractions, and repeating decimals are all rational.",
+        "Check √17 and π—can either be written as a fraction of two integers?"
+      ],
+      "solution": [
+        "-11 (= -11/1), 5/8, and 0.999... repeating (= 1) are rational.",
+        "√17 (17 is not a perfect square) and π are irrational.",
+        "So 3 of the 5 numbers are rational."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "Don't overlook 0.999... repeating—every repeating decimal is rational!"
+        },
+        {
+          "answer": "4",
+          "feedback": "Neither √17 nor π is rational."
+        },
+        {
+          "answer": "1",
+          "feedback": "Remember that integers like -11, fractions like 5/8, and repeating decimals are all rational."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "In the repeating decimal 0.25814814814..., what is the 100th digit after the decimal point?",
+      "kind": "numeric",
+      "answer": "1",
+      "hints": [
+        "Look closely at the front digits: which digits appear only once before the 3-digit block 814 starts repeating?",
+        "Subtract the 2 intro digits (2 and 5) from 100 first, then divide 98 by 3."
+      ],
+      "solution": [
+        "Intro digits: 25 (2 digits). Repeating block: 814 (length 3).",
+        "100 − 2 = 98th digit inside the repeating part 814814...",
+        "98 ÷ 3 = 32 with remainder 2.",
+        "Remainder 2 lands on the 2nd digit of 814, which is 1."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "It looks like you divided 100 ÷ 3 without subtracting the 2 intro digits (2 and 5) first."
+        },
+        {
+          "answer": "4",
+          "feedback": "Check how many intro digits come before 814: both 2 and 5 appear once, so subtract 2 (not 1) from 100."
+        },
+        {
+          "answer": "2",
+          "feedback": "2 only appears in the tenths place and does not repeat."
+        }
+      ]
+    }
+  ]
+}
