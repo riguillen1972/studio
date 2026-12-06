@@ -1,0 +1,724 @@
+{
+  "version": 2,
+  "skill_id": "8.slope-two-points",
+  "title": "Slope from Two Points",
+  "hook": "On a mountain bike trail map, two checkpoints sit at (2, 5) and (8, 14), and another ridge trail runs between (-4, 7) and (2, -5). There is no grid drawn behind them to count squares on. How can you calculate the exact slope—including negative, zero, and undefined slopes—using only two coordinate pairs?",
+  "goal": "I can find the slope of a line from two points using (y2 − y1) / (x2 − x1), including negative, zero, and undefined slopes.",
+  "vocabulary": [
+    {
+      "term": "slope",
+      "meaning": "a number that measures how steep a line is and which way it slants, written as rise divided by run",
+      "example": "A line with slope 3/2 rises 3 units for every 2 units it moves right."
+    },
+    {
+      "term": "slope formula",
+      "meaning": "m = (y2 − y1) / (x2 − x1), used to find the slope between two points (x1, y1) and (x2, y2)",
+      "example": "For (1, 3) and (5, 11), m = (11 − 3) / (5 − 1) = 8 / 4 = 2."
+    },
+    {
+      "term": "zero slope",
+      "meaning": "the slope of a flat horizontal line where every point has the same y-coordinate (0 / run = 0)",
+      "example": "The line through (2, 6) and (9, 6) has slope (6 − 6) / (9 − 2) = 0."
+    },
+    {
+      "term": "undefined slope",
+      "meaning": "the slope of a straight vertical line where every point has the same x-coordinate, because dividing by 0 is impossible",
+      "example": "The line through (4, 1) and (4, 8) gives 7 / 0, so its slope is undefined."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "On a graph, a line rises 6 units vertically while running 4 units to the right. What is its slope? (Write as a fraction or decimal.)",
+      "kind": "numeric",
+      "answer": "3/2",
+      "hints": [
+        "Slope equals rise divided by run.",
+        "Divide 6 by 4 and simplify the fraction."
+      ],
+      "solution": [
+        "Slope = rise / run = 6 / 4.",
+        "Divide top and bottom by 2 to get 3/2 (or 1.5)."
+      ],
+      "wrong": [
+        {
+          "answer": "2/3",
+          "feedback": "Put rise (vertical change) on top and run (horizontal change) on the bottom, not run over rise."
+        },
+        {
+          "answer": "2",
+          "feedback": "Subtracting 6 − 4 gives 2, yet slope compares rise and run by dividing: rise ÷ run."
+        },
+        {
+          "answer": "24",
+          "feedback": "Divide rise by run rather than multiplying 6 × 4."
+        }
+      ]
+    },
+    {
+      "question": "A linear table contains the points (2, 9) and (5, 21). What is the slope of the line?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Find how much y changes and how much x changes between the two rows.",
+        "Compute (21 − 9) ÷ (5 − 2)."
+      ],
+      "solution": [
+        "Change in y = 21 − 9 = 12.",
+        "Change in x = 5 − 2 = 3.",
+        "Slope = 12 ÷ 3 = 4."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 is the total jump in y while x jumped by 3. Divide 12 by the change in x (3)."
+        },
+        {
+          "answer": "1/4",
+          "feedback": "Put the change in y on top and the change in x on the bottom: 12 ÷ 3."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Using the slope formula with two points",
+      "read": [
+        "When you don't have a graph to count squares on, the **slope formula** does the counting for you: **m = (y2 − y1) / (x2 − x1)**.",
+        "Label one point **(x1, y1)** and the other **(x2, y2)**. Notice that **y** (the vertical change) always goes in the numerator, and **x** (the horizontal change) always goes in the denominator.",
+        "Either point can be Point 1, as long as you **subtract in the exact same order** on top and bottom: Point 2 minus Point 1 on top, and Point 2 minus Point 1 on the bottom."
+      ],
+      "model": {
+        "caption": "Computing m = (y2 − y1) / (x2 − x1) step by step",
+        "rows": [
+          ["Point 1 (x1, y1)", "Point 2 (x2, y2)", "y2 − y1", "x2 − x1", "Slope m"],
+          ["(1, 3)", "(5, 11)", "11 − 3 = 8", "5 − 1 = 4", "8 / 4 = 2"],
+          ["(2, 5)", "(8, 14)", "14 − 5 = 9", "8 − 2 = 6", "9 / 6 = 3/2"],
+          ["(0, 4)", "(6, 6)", "6 − 4 = 2", "6 − 0 = 6", "2 / 6 = 1/3"]
+        ]
+      },
+      "example": {
+        "problem": "On the trail map, two checkpoints sit at (2, 5) and (8, 14). What is the slope of the trail between them?",
+        "steps": [
+          {
+            "say": "Label the points: (x1, y1) = (2, 5) and (x2, y2) = (8, 14).",
+            "why": "Labeling keeps the x-coordinates and y-coordinates in their proper places."
+          },
+          {
+            "say": "Subtract the y-coordinates for the numerator: y2 − y1 = 14 − 5 = 9.",
+            "why": "Change in y (rise) always belongs on top of the slope fraction."
+          },
+          {
+            "say": "Subtract the x-coordinates in the same order for the denominator: x2 − x1 = 8 − 2 = 6.",
+            "why": "Using the same subtraction order guarantees the right sign."
+          },
+          {
+            "say": "Divide and simplify: m = 9 / 6 = 3/2.",
+            "why": "Dividing numerator and denominator by 3 puts the slope in simplest form."
+          }
+        ],
+        "answer": "m = 3/2 (or 1.5)"
+      },
+      "try_it": [
+        {
+          "question": "Find the slope of the line passing through (3, 4) and (7, 16).",
+          "kind": "numeric",
+          "answer": "3",
+          "hints": [
+            "Use m = (y2 − y1) / (x2 − x1) with (3, 4) as Point 1 and (7, 16) as Point 2.",
+            "Compute (16 − 4) ÷ (7 − 3)."
+          ],
+          "solution": [
+            "y2 − y1 = 16 − 4 = 12.",
+            "x2 − x1 = 7 − 3 = 4.",
+            "m = 12 / 4 = 3."
+          ],
+          "wrong": [
+            {
+              "answer": "12",
+              "feedback": "12 is only the numerator (16 − 4). Divide by the change in x (7 − 3 = 4)."
+            },
+            {
+              "answer": "1/3",
+              "feedback": "You flipped the fraction: put the change in y (12) on top and the change in x (4) on the bottom."
+            }
+          ]
+        },
+        {
+          "question": "Find the slope of the line passing through (1, 6) and (9, 12). (Write as a fraction or decimal.)",
+          "kind": "numeric",
+          "answer": "3/4",
+          "hints": [
+            "Find y2 − y1 = 12 − 6 and x2 − x1 = 9 − 1.",
+            "Write the ratio (change in y) / (change in x) and simplify by dividing top and bottom by 2."
+          ],
+          "solution": [
+            "y2 − y1 = 12 − 6 = 6.",
+            "x2 − x1 = 9 − 1 = 8.",
+            "m = 6 / 8 = 3/4 (or 0.75)."
+          ],
+          "wrong": [
+            {
+              "answer": "4/3",
+              "feedback": "Put the difference in y (6) in the numerator and the difference in x (8) in the denominator."
+            },
+            {
+              "answer": "6",
+              "feedback": "6 is the change in y. Remember to divide by x2 − x1 = 8."
+            }
+          ]
+        }
+      ],
+      "mentor": "Two quick checks save points every time: y goes on top, and both subtractions start with the same point!"
+    },
+    {
+      "heading": "Negative slopes and subtracting negatives",
+      "read": [
+        "When **y** goes down as **x** goes up, the slope is **negative**. The slope formula handles negative slopes automatically—as long as you watch your minus signs.",
+        "The biggest trap in the slope formula is **subtracting a negative number**. Remember: subtracting a negative is the same as **adding the opposite**. So **2 − (-4) = 2 + 4 = 6**, and **-2 − (-8) = -2 + 8 = 6**.",
+        "Write out the parentheses around negative coordinates when you substitute them—like **(2 − (-4))**—so the two minus signs never blur together into one."
+      ],
+      "model": {
+        "caption": "Using parentheses to catch double negatives",
+        "rows": [
+          ["Point 1", "Point 2", "y2 − y1", "x2 − x1", "Slope m"],
+          ["(-4, 7)", "(2, -5)", "-5 − 7 = -12", "2 − (-4) = 2 + 4 = 6", "-12 / 6 = -2"],
+          ["(-6, -8)", "(2, -2)", "-2 − (-8) = -2 + 8 = 6", "2 − (-6) = 2 + 6 = 8", "6 / 8 = 3/4"],
+          ["(3, 5)", "(-5, 9)", "9 − 5 = 4", "-5 − 3 = -8", "4 / (-8) = -1/2"]
+        ]
+      },
+      "example": {
+        "problem": "A ridge trail connects (-4, 7) and (2, -5). Find the slope of this trail.",
+        "steps": [
+          {
+            "say": "Set up m = (y2 − y1) / (x2 − x1) using (-4, 7) as Point 1 and (2, -5) as Point 2.",
+            "why": "Substituting into the formula with parentheses keeps every negative sign visible."
+          },
+          {
+            "say": "Find the numerator: -5 − 7 = -12.",
+            "why": "Starting at -5 and going down 7 lands at -12."
+          },
+          {
+            "say": "Find the denominator: 2 − (-4) = 2 + 4 = 6.",
+            "why": "Subtracting -4 turns into adding +4."
+          },
+          {
+            "say": "Divide: m = -12 / 6 = -2.",
+            "why": "A negative divided by a positive is negative."
+          }
+        ],
+        "answer": "m = -2"
+      },
+      "try_it": [
+        {
+          "question": "Find the slope of the line passing through (-5, 9) and (1, -3).",
+          "kind": "numeric",
+          "answer": "-2",
+          "hints": [
+            "Compute y2 − y1 = -3 − 9 and x2 − x1 = 1 − (-5).",
+            "Remember that 1 − (-5) equals 1 + 5."
+          ],
+          "solution": [
+            "y2 − y1 = -3 − 9 = -12.",
+            "x2 − x1 = 1 − (-5) = 1 + 5 = 6.",
+            "m = -12 / 6 = -2."
+          ],
+          "wrong": [
+            {
+              "answer": "2",
+              "feedback": "Check the numerator: -3 − 9 = -12, and dividing a negative by a positive gives a negative slope."
+            },
+            {
+              "answer": "3",
+              "feedback": "Watch the denominator: 1 − (-5) means 1 + 5 = 6, not 1 − 5 = -4."
+            },
+            {
+              "answer": "-0.5",
+              "feedback": "Put the change in y (-12) in the numerator and the change in x (6) in the denominator."
+            }
+          ]
+        },
+        {
+          "question": "Find the slope of the line passing through (-6, -8) and (2, -2). (Write as a fraction or decimal.)",
+          "kind": "numeric",
+          "answer": "3/4",
+          "hints": [
+            "Write parentheses around the negative coordinates: (-2 − (-8)) / (2 − (-6)).",
+            "Rewrite both double negatives as addition: (-2 + 8) / (2 + 6)."
+          ],
+          "solution": [
+            "y2 − y1 = -2 − (-8) = -2 + 8 = 6.",
+            "x2 − x1 = 2 − (-6) = 2 + 6 = 8.",
+            "m = 6 / 8 = 3/4 (or 0.75)."
+          ],
+          "wrong": [
+            {
+              "answer": "-3/4",
+              "feedback": "Check -2 − (-8): subtracting -8 adds 8, giving +6 on top rather than -6."
+            },
+            {
+              "answer": "4/3",
+              "feedback": "Divide change in y (6) by change in x (8), not change in x by change in y."
+            },
+            {
+              "answer": "-5/2",
+              "feedback": "Watch both double negatives: -2 − (-8) = +6 and 2 − (-6) = +8."
+            }
+          ]
+        }
+      ],
+      "mentor": "Parentheses around negative numbers are your shield against sign slips—write (-5 − 7) / (2 − (-4)) before doing any arithmetic."
+    },
+    {
+      "heading": "Zero slope vs. undefined slope",
+      "read": [
+        "Sometimes two points share the **exact same y-coordinate**, like (-3, 4) and (5, 4). Then **y2 − y1 = 0**, so the formula gives **0 / 8 = 0**. That is a flat **horizontal line** with **zero slope**.",
+        "Other times two points share the **exact same x-coordinate**, like (6, -2) and (6, 7). Then **x2 − x1 = 0**, so the formula gives **9 / 0**. Because you **cannot divide by 0**, that straight **vertical line** has an **undefined slope**.",
+        "Here is a quick way to keep them apart: **0 on top** (0 / run) equals **0** (flat like a floor). **0 on the bottom** (rise / 0) is **undefined** (straight up like a wall)."
+      ],
+      "model": {
+        "caption": "Comparing zero slope and undefined slope",
+        "rows": [
+          ["Points", "What repeats?", "Slope formula", "Line direction", "Slope"],
+          ["(-3, 4) and (5, 4)", "Same y (both 4)", "(4 − 4) / (5 − (-3)) = 0 / 8", "Horizontal", "0"],
+          ["(6, -2) and (6, 7)", "Same x (both 6)", "(7 − (-2)) / (6 − 6) = 9 / 0", "Vertical", "Undefined"]
+        ]
+      },
+      "example": {
+        "problem": "Compare the slope of Line A through (-3, 4) and (5, 4) with the slope of Line B through (6, -2) and (6, 7).",
+        "steps": [
+          {
+            "say": "For Line A, compute m = (4 − 4) / (5 − (-3)) = 0 / 8.",
+            "why": "Both points have y = 4, so the vertical change is 0."
+          },
+          {
+            "say": "0 divided by 8 equals 0, so Line A has slope 0 (a horizontal line).",
+            "why": "Zero in the numerator divided by any nonzero number is 0."
+          },
+          {
+            "say": "For Line B, compute m = (7 − (-2)) / (6 − 6) = 9 / 0.",
+            "why": "Both points have x = 6, so the horizontal change is 0."
+          },
+          {
+            "say": "Because division by 0 is impossible, Line B has an undefined slope (a vertical line).",
+            "why": "Zero in the denominator makes the fraction undefined."
+          }
+        ],
+        "answer": "Line A has slope 0; Line B has an undefined slope."
+      },
+      "try_it": [
+        {
+          "question": "What is the slope of the line passing through (-7, 12) and (4, 12)?",
+          "kind": "numeric",
+          "answer": "0",
+          "hints": [
+            "Notice that both points have y = 12.",
+            "Compute (12 − 12) / (4 − (-7))."
+          ],
+          "solution": [
+            "m = (12 − 12) / (4 − (-7)) = 0 / 11 = 0.",
+            "Both points lie at height y = 12, making a horizontal line with slope 0."
+          ],
+          "wrong": [
+            {
+              "answer": "12",
+              "feedback": "12 is the y-coordinate of both points, not the slope. Ask how much y changes from one point to the other."
+            },
+            {
+              "answer": "11",
+              "feedback": "11 is the denominator (4 − (-7)). Divide the numerator (12 − 12) by 11."
+            }
+          ]
+        },
+        {
+          "question": "What is the slope of the line passing through (-3, 8) and (-3, -5)?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Undefined",
+            "0",
+            "-13",
+            "-13/6"
+          ],
+          "answer": "Undefined",
+          "hints": [
+            "Check the denominator x2 − x1 = -3 − (-3).",
+            "What does 0 in the denominator mean for a vertical line?"
+          ],
+          "solution": [
+            "m = (-5 − 8) / (-3 − (-3)) = -13 / 0.",
+            "Since dividing by 0 is impossible, the slope of this vertical line is undefined."
+          ],
+          "wrong": [
+            {
+              "answer": "0",
+              "feedback": "Slope 0 happens when the numerator is 0 (same y). Here both points have the same x (-3), so the 0 is in the denominator."
+            },
+            {
+              "answer": "-13",
+              "feedback": "-13 is only the numerator (-5 − 8). Check the denominator: -3 − (-3) = 0."
+            },
+            {
+              "answer": "-13/6",
+              "feedback": "Watch the denominator: -3 − (-3) = -3 + 3 = 0, not -6."
+            }
+          ]
+        }
+      ],
+      "mentor": "Before you even compute, glance at the two points: same y means slope 0; same x means undefined!"
+    }
+  ],
+  "mistake": {
+    "problem": "Maya found the slope of the line through (-5, 4) and (3, -12).",
+    "work": [
+      "m = (-12 − 4) / (3 − 5)",
+      "m = -16 / (-2)",
+      "m = 8"
+    ],
+    "what_went_wrong": "In the denominator, Maya wrote 3 − 5 instead of 3 − (-5). Dropping the negative sign on -5 turned the denominator from +8 into -2, flipping the sign and changing the size of the slope.",
+    "fix": "Keep parentheses around negative coordinates: m = (-12 − 4) / (3 − (-5)) = -16 / (3 + 5) = -16 / 8 = -2."
+  },
+  "summary": [
+    "To find the slope between (x1, y1) and (x2, y2), use m = (y2 − y1) / (x2 − x1) and keep the same subtraction order on top and bottom.",
+    "Wrap negative coordinates in parentheses when subtracting so a double negative becomes addition: a − (-b) = a + b.",
+    "Same y-values give 0 / run = 0 (horizontal line, zero slope); same x-values give rise / 0 = undefined (vertical line, undefined slope)."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Find the slope of the line passing through (2, -3) and (6, 13).",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Use m = (y2 − y1) / (x2 − x1).",
+        "In the numerator, 13 − (-3) = 13 + 3."
+      ],
+      "solution": [
+        "y2 − y1 = 13 − (-3) = 16.",
+        "x2 − x1 = 6 − 2 = 4.",
+        "m = 16 / 4 = 4."
+      ],
+      "wrong": [
+        {
+          "answer": "2.5",
+          "feedback": "Watch the numerator: 13 − (-3) equals 13 + 3 = 16, not 13 − 3 = 10."
+        },
+        {
+          "answer": "1/4",
+          "feedback": "Put the change in y (16) on top and the change in x (x2 − x1) on the bottom."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the slope of the line passing through (-4, 11) and (4, -5).",
+      "kind": "numeric",
+      "answer": "-2",
+      "hints": [
+        "Compute (-5 − 11) in the numerator and (4 − (-4)) in the denominator.",
+        "Remember 4 − (-4) = 4 + 4 = 8."
+      ],
+      "solution": [
+        "y2 − y1 = -5 − 11 = -16.",
+        "x2 − x1 = 4 − (-4) = 8.",
+        "m = -16 / 8 = -2."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "Check the numerator: -5 − 11 = -16, so the slope is negative."
+        },
+        {
+          "answer": "-0.5",
+          "feedback": "Divide change in y (-16) by change in x (8), not 8 by -16."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the slope of the line passing through (-3, -7) and (6, -1). (Write as a fraction.)",
+      "kind": "numeric",
+      "answer": "2/3",
+      "hints": [
+        "Write both double negatives carefully: (-1 − (-7)) / (6 − (-3)).",
+        "Simplify (-1 + 7) / (6 + 3)."
+      ],
+      "solution": [
+        "y2 − y1 = -1 − (-7) = -1 + 7 = 6.",
+        "x2 − x1 = 6 − (-3) = 6 + 3 = 9.",
+        "m = 6 / 9 = 2/3."
+      ],
+      "wrong": [
+        {
+          "answer": "-8/9",
+          "feedback": "Watch the numerator: -1 − (-7) turns into -1 + 7 = +6, not -8."
+        },
+        {
+          "answer": "3/2",
+          "feedback": "Put change in y (6) on top and change in x (9) on the bottom."
+        },
+        {
+          "answer": "2",
+          "feedback": "In the denominator, 6 − (-3) equals 6 + 3 = 9, not 6 − 3 = 3."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "What is the slope of the line passing through (9, -4) and (9, 10)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Undefined",
+        "0",
+        "14/18",
+        "-14"
+      ],
+      "answer": "Undefined",
+      "hints": [
+        "Check the denominator: x2 − x1 = 9 − 9.",
+        "Both points have x = 9, making a vertical line."
+      ],
+      "solution": [
+        "m = (10 − (-4)) / (9 − 9) = 14 / 0.",
+        "Dividing by 0 is impossible, so the slope is undefined."
+      ],
+      "wrong": [
+        {
+          "answer": "0",
+          "feedback": "Slope 0 means the numerator is 0 (same y). Here the denominator is 0 (same x = 9)."
+        },
+        {
+          "answer": "14/18",
+          "feedback": "Check the denominator: 9 − 9 = 0, not 9 + 9 = 18."
+        },
+        {
+          "answer": "-14",
+          "feedback": "Check the denominator: 9 − 9 = 0, and you cannot divide by 0."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A weather balloon rises at a steady rate. At 4 minutes, its altitude is 320 meters; at 10 minutes, its altitude is 650 meters. What is the slope of its altitude in meters per minute?",
+      "kind": "numeric",
+      "answer": "55",
+      "hints": [
+        "Write the two data points as (minutes, altitude): (4, 320) and (10, 650).",
+        "Use m = (650 − 320) / (10 − 4)."
+      ],
+      "solution": [
+        "Change in altitude = 650 − 320 = 330 meters.",
+        "Change in time = 10 − 4 = 6 minutes.",
+        "Slope = 330 ÷ 6 = 55 meters per minute."
+      ],
+      "wrong": [
+        {
+          "answer": "330",
+          "feedback": "330 meters is the total rise over 6 minutes. Divide by 6 minutes to get meters per minute."
+        },
+        {
+          "answer": "65",
+          "feedback": "Divide the change in altitude (650 − 320) by the change in time (10 − 4), rather than 650 ÷ 10."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A scuba diver descends steadily below the surface (negative elevation). At 3 seconds, her elevation is -12 meters; at 11 seconds, her elevation is -44 meters. What is the slope of her elevation in meters per second?",
+      "kind": "numeric",
+      "answer": "-4",
+      "hints": [
+        "Write the two points as (seconds, elevation): (3, -12) and (11, -44).",
+        "Compute (-44 − (-12)) / (11 − 3)."
+      ],
+      "solution": [
+        "Change in elevation = -44 − (-12) = -44 + 12 = -32 meters.",
+        "Change in time = 11 − 3 = 8 seconds.",
+        "Slope = -32 ÷ 8 = -4 meters per second."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "The diver is going deeper (from -12 m down to -44 m), so the slope is negative."
+        },
+        {
+          "answer": "-32",
+          "feedback": "-32 meters is the total descent over 8 seconds. Divide by 8 seconds."
+        },
+        {
+          "answer": "-7",
+          "feedback": "Watch the double negative: -44 − (-12) = -44 + 12 = -32, not -56."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A mountain road climbs at a constant slope from (2, 450) to (7, 1200), where x is miles along the road and y is elevation in feet. If it keeps climbing at the exact same slope, what is the elevation in feet at mile 11?",
+      "kind": "numeric",
+      "answer": "1800",
+      "hints": [
+        "First find the slope in feet per mile between (2, 450) and (7, 1200).",
+        "The slope is 150 feet per mile. From mile 7 to mile 11 is 4 more miles—multiply 4 by 150 and add to 1,200."
+      ],
+      "solution": [
+        "Slope = (1,200 − 450) / (7 − 2) = 750 / 5 = 150 feet per mile.",
+        "From mile 7 to mile 11 is 11 − 7 = 4 miles.",
+        "Additional climb = 4 × 150 = 600 feet.",
+        "Elevation at mile 11 = 1,200 + 600 = 1,800 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "150",
+          "feedback": "150 is the slope (feet per mile). Use it to find the elevation at mile 11."
+        },
+        {
+          "answer": "1950",
+          "feedback": "From mile 2 to mile 7 is 5 miles, whereas from mile 7 to mile 11 is 4 miles, not 5."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does (y1 − y2) / (x1 − x2) always give the exact same slope as (y2 − y1) / (x2 − x1)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Flipping the order on both top and bottom reverses both signs, and (-a) / (-b) equals a / b.",
+        "Subtraction gives the same answer in any order, similar to addition.",
+        "Only the x-coordinates affect the sign of the slope.",
+        "The denominator is always positive no matter which order you subtract."
+      ],
+      "answer": "Flipping the order on both top and bottom reverses both signs, and (-a) / (-b) equals a / b.",
+      "hints": [
+        "Try both orders on two points like (1, 2) and (4, 8): compare (8 − 2) / (4 − 1) with (2 − 8) / (1 − 4).",
+        "Notice what happens when both the numerator and denominator multiply by -1."
+      ],
+      "solution": [
+        "Swapping both subtractions turns numerator a into -a and denominator b into -b.",
+        "Because a negative divided by a negative is positive (or a positive divided by a negative equals a negative divided by a positive), (-a) / (-b) = a / b."
+      ],
+      "wrong": [
+        {
+          "answer": "Subtraction gives the same answer in any order, similar to addition.",
+          "feedback": "Wait—subtraction is NOT commutative (8 − 2 = 6 while 2 − 8 = -6). Both top and bottom switch signs together, which cancels out."
+        },
+        {
+          "answer": "Only the x-coordinates affect the sign of the slope.",
+          "feedback": "Both the change in y and the change in x determine the sign of the slope."
+        },
+        {
+          "answer": "The denominator is always positive no matter which order you subtract.",
+          "feedback": "x1 − x2 can be negative if x1 is smaller than x2; what keeps the slope equal is that both top and bottom switch signs."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Without doing any subtraction, how can you tell right away that the line through (-8, 5) and (-8, -11) has an undefined slope?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Both points have the same x-coordinate (-8), so the line is vertical and its run is 0.",
+        "One y-coordinate is positive and the other is negative.",
+        "Both points have the same y-coordinate, so the line is horizontal.",
+        "Negative coordinates always create an undefined slope."
+      ],
+      "answer": "Both points have the same x-coordinate (-8), so the line is vertical and its run is 0.",
+      "hints": [
+        "Look at the two x-coordinates (-8 and -8) versus the two y-coordinates (5 and -11).",
+        "Which difference becomes 0 in the slope formula?"
+      ],
+      "solution": [
+        "Both points share x = -8, so x2 − x1 = 0 (no horizontal run).",
+        "Every line with constant x is vertical, and dividing by run = 0 makes its slope undefined."
+      ],
+      "wrong": [
+        {
+          "answer": "One y-coordinate is positive and the other is negative.",
+          "feedback": "Many slanted lines cross the x-axis and have both positive and negative y-values."
+        },
+        {
+          "answer": "Both points have the same y-coordinate, so the line is horizontal.",
+          "feedback": "The y-coordinates are 5 and -11 (different); it is the x-coordinates (-8 and -8) that match."
+        },
+        {
+          "answer": "Negative coordinates always create an undefined slope.",
+          "feedback": "Negative coordinates can give positive, negative, zero, or undefined slopes."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "On a graph, a straight line passes through (0, 2) and (5, 6). What is the slope of the line? (Write as a fraction or decimal.)",
+      "kind": "numeric",
+      "answer": "4/5",
+      "hints": [
+        "Count the vertical rise from (0, 2) to (5, 6) and the horizontal run.",
+        "Divide rise (6 − 2) by run (5 − 0)."
+      ],
+      "solution": [
+        "Rise = 6 − 2 = 4.",
+        "Run = 5 − 0 = 5.",
+        "Slope = 4/5 (or 0.8)."
+      ],
+      "wrong": [
+        {
+          "answer": "5/4",
+          "feedback": "Divide rise (4) by run (5), not run by rise."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 is the rise over 5 horizontal units. Divide 4 by 5."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A linear table contains the pairs (1, 18), (4, 9), and (7, 0). What is the slope of the line?",
+      "kind": "numeric",
+      "answer": "-3",
+      "hints": [
+        "Find how much y changes and how much x changes between (1, 18) and (4, 9).",
+        "Divide (9 − 18) by (4 − 1)."
+      ],
+      "solution": [
+        "Change in y = 9 − 18 = -9.",
+        "Change in x = 4 − 1 = 3.",
+        "Slope = -9 / 3 = -3."
+      ],
+      "wrong": [
+        {
+          "answer": "-9",
+          "feedback": "-9 is the change in y over 3 units of x. Divide -9 by 3."
+        },
+        {
+          "answer": "3",
+          "feedback": "Because y decreases from 18 to 9 as x increases, the slope is negative."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A line with slope 3/2 passes through (-3, k) and (5, 19). What is the missing value k?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "Find the run from x = -3 to x = 5: 5 − (-3) = 8.",
+        "Set (19 − k) / 8 = 3/2, find 19 − k, and solve for k."
+      ],
+      "solution": [
+        "Run = 5 − (-3) = 8.",
+        "By the slope formula: (19 − k) / 8 = 3/2.",
+        "Multiply both sides by 8: 19 − k = 12.",
+        "Solve for k: k = 19 − 12 = 7. Check: (19 − 7) / (5 − (-3)) = 12 / 8 = 3/2."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 is the rise (19 − k), not k itself. Find what value k makes 19 − k = 12."
+        },
+        {
+          "answer": "31",
+          "feedback": "Since the slope is positive (3/2) and x goes up from -3 to 5, y must rise up to 19—so k is smaller than 19, not larger."
+        }
+      ]
+    }
+  ]
+}

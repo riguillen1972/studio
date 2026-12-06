@@ -1,0 +1,757 @@
+{
+  "version": 2,
+  "skill_id": "8.line-from-table",
+  "title": "Slope and Intercept from a Table",
+  "hook": "A school drama club logs ticket sales in a notebook whenever someone checks the cash box: 3 tickets sold gives $39 in the box, 7 tickets gives $71, and 12 tickets gives $111. The x-values skip around, and 0 tickets isn't even listed! How can you pull both the slope and the hidden y-intercept out of any table and write y = mx + b?",
+  "goal": "I can find the slope and y-intercept from a table of values, even when the x-values skip, and write the equation y = mx + b.",
+  "vocabulary": [
+    {
+      "term": "slope (m)",
+      "meaning": "the constant rate of change (change in y) / (change in x) between any two rows of a linear table",
+      "example": "From (3, 39) to (7, 71), m = (71 − 39) / (7 − 3) = 32 / 4 = 8."
+    },
+    {
+      "term": "y-intercept (b)",
+      "meaning": "the value of y when x = 0, even if the x = 0 row is missing from the table",
+      "example": "In y = 8x + 15, when x = 0, y = 15, so b = 15."
+    },
+    {
+      "term": "linear table",
+      "meaning": "a table of (x, y) pairs whose rate of change (change in y) / (change in x) stays constant for every pair of rows",
+      "example": "The pairs (2, 11), (5, 23), and (9, 39) all give slope 4, so the table is linear."
+    },
+    {
+      "term": "slope-intercept form",
+      "meaning": "a linear equation written as y = mx + b, where m is the slope and b is the y-intercept",
+      "example": "y = 8x + 15 has slope 8 and y-intercept 15."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "In the equation y = -6x + 19, what is the slope m?",
+      "kind": "numeric",
+      "answer": "-6",
+      "hints": [
+        "Compare y = -6x + 19 to slope-intercept form y = mx + b.",
+        "The slope m is the number multiplied by x, including its sign."
+      ],
+      "solution": [
+        "In y = mx + b, m is the coefficient of x.",
+        "Here m = -6."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "Keep the minus sign in front of 6: the slope is negative."
+        },
+        {
+          "answer": "19",
+          "feedback": "19 is the y-intercept b. The slope m is the number multiplied by x."
+        }
+      ]
+    },
+    {
+      "question": "What is the y-intercept b of the line y = 4x − 11?",
+      "kind": "numeric",
+      "answer": "-11",
+      "hints": [
+        "Rewrite subtracting a number as adding its opposite to match y = mx + b.",
+        "Compare with y = mx + b."
+      ],
+      "solution": [
+        "y = 4x − 11 is the same as y = 4x + (-11), so b = -11."
+      ],
+      "wrong": [
+        {
+          "answer": "11",
+          "feedback": "Include the minus sign in front of 11: subtracting 11 gives a negative y-intercept."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 is the slope m (attached to x), not the y-intercept b."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Finding slope when x-values skip",
+      "read": [
+        "In many tables, **x goes up by 1** in every row—so you can spot the slope right away. In real tables, though, **x often skips** by 2, 3, 5, or even different amounts from row to row.",
+        "The rule never changes: **slope = (change in y) / (change in x)**. Pick any two rows, subtract the y-values, subtract the x-values in the same order, and divide.",
+        "Checking a **second pair of rows** is also a smart habit: if you get the same slope both times, you know for sure the table represents a straight line."
+      ],
+      "model": {
+        "caption": "Drama club cash box when x skips unevenly",
+        "rows": [
+          ["Tickets sold (x)", "Cash in box (y)", "Change in y", "Change in x", "Slope = Δy / Δx"],
+          ["3", "39", "—", "—", "—"],
+          ["7", "71", "71 − 39 = 32", "7 − 3 = 4", "32 / 4 = 8"],
+          ["12", "111", "111 − 71 = 40", "12 − 7 = 5", "40 / 5 = 8"]
+        ]
+      },
+      "example": {
+        "problem": "A linear table lists (x, y) pairs: (3, 39), (7, 71), and (12, 111). Find the slope m and verify it with a second pair of rows.",
+        "steps": [
+          {
+            "say": "Use the first two rows, (3, 39) and (7, 71): change in y = 71 − 39 = 32.",
+            "why": "Finding how much y changed comes first."
+          },
+          {
+            "say": "Find the change in x between those same rows: 7 − 3 = 4.",
+            "why": "x jumped by 4, not by 1."
+          },
+          {
+            "say": "Divide to get the slope: m = 32 / 4 = 8.",
+            "why": "Dividing change in y by change in x gives the change per 1 unit of x."
+          },
+          {
+            "say": "Check with (7, 71) and (12, 111): (111 − 71) / (12 − 7) = 40 / 5 = 8.",
+            "why": "Getting the same value confirms the table is linear."
+          }
+        ],
+        "answer": "m = 8"
+      },
+      "try_it": [
+        {
+          "question": "A linear table shows the pairs (2, 15), (5, 27), and (10, 47). What is the slope m?",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "Find the change in y and the change in x between (2, 15) and (5, 27).",
+            "Divide (27 − 15) by (5 − 2)."
+          ],
+          "solution": [
+            "Change in y = 27 − 15 = 12.",
+            "Change in x = 5 − 2 = 3.",
+            "m = 12 / 3 = 4. Check with (5, 27) and (10, 47): (47 − 27) / (10 − 5) = 20 / 5 = 4."
+          ],
+          "wrong": [
+            {
+              "answer": "12",
+              "feedback": "12 is how much y rose while x went up by 3. Divide 12 by 3."
+            },
+            {
+              "answer": "20",
+              "feedback": "20 is the jump in y from x = 5 to x = 10. Divide 20 by the jump in x (5)."
+            },
+            {
+              "answer": "0.25",
+              "feedback": "Divide change in y (12) by change in x (3), not change in x by change in y."
+            }
+          ]
+        },
+        {
+          "question": "A linear table shows the pairs (1, 50), (4, 35), and (8, 15). What is the slope m?",
+          "kind": "numeric",
+          "answer": "-5",
+          "hints": [
+            "Look at how y changes from (1, 50) to (4, 35): 35 − 50.",
+            "Divide that change by (4 − 1)."
+          ],
+          "solution": [
+            "Change in y = 35 − 50 = -15.",
+            "Change in x = 4 − 1 = 3.",
+            "m = -15 / 3 = -5."
+          ],
+          "wrong": [
+            {
+              "answer": "5",
+              "feedback": "Because y decreases from 50 to 35 as x increases, the slope is negative."
+            },
+            {
+              "answer": "-15",
+              "feedback": "-15 is the drop in y across 3 units of x. Divide -15 by 3."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever x skips in a table, draw two little arrows—one for the jump in y, one for the jump in x—and divide y-jump by x-jump!"
+    },
+    {
+      "heading": "Finding the y-intercept when x = 0 isn't shown",
+      "read": [
+        "If the table has a row where **x = 0**, the y-value in that row is your **y-intercept b** right away.",
+        "When **x = 0 is missing**, you have two reliable ways to find **b**. First, you can **step backward (or forward) to x = 0** using your slope: if x = 3 and m = 8, stepping back 3 units subtracts 3 × 8 = 24 from y.",
+        "Second—and even cleaner when x is far from 0—**plug m and any row (x, y) into y = mx + b** and solve for **b**!"
+      ],
+      "model": {
+        "caption": "Two ways to find b for (3, 39), (7, 71), (12, 111) with m = 8",
+        "rows": [
+          ["Method", "Work", "Result"],
+          ["Step back to x = 0", "From x = 3 to x = 0 is -3 steps: 39 − 3(8) = 39 − 24", "b = 15 (the $15 starting cash)"],
+          ["Plug into y = mx + b", "39 = 8(3) + b → 39 = 24 + b → 39 − 24 = b", "b = 15"]
+        ]
+      },
+      "example": {
+        "problem": "Using m = 8 from the drama club table (3, 39), (7, 71), (12, 111), find the y-intercept b and write the equation y = mx + b.",
+        "steps": [
+          {
+            "say": "Pick the smallest positive row (3, 39) and plug x = 3, y = 39, and m = 8 into y = mx + b: 39 = 8(3) + b.",
+            "why": "Every row in the table satisfies y = mx + b, leaving b as the only unknown."
+          },
+          {
+            "say": "Multiply: 39 = 24 + b.",
+            "why": "Simplifying 8 × 3 sets up a one-step subtraction."
+          },
+          {
+            "say": "Subtract 24 from both sides: b = 15.",
+            "why": "That tells us the cash box started with $15 before any tickets were sold."
+          },
+          {
+            "say": "Write y = 8x + 15, and check with (12, 111): 8(12) + 15 = 96 + 15 = 111.",
+            "why": "Checking a different row confirms both m and b are right."
+          }
+        ],
+        "answer": "b = 15; equation: y = 8x + 15"
+      },
+      "try_it": [
+        {
+          "question": "A linear table contains (2, 11), (6, 31), and (10, 51). What is the y-intercept b?",
+          "kind": "numeric",
+          "answer": "1",
+          "hints": [
+            "First find the slope m from (2, 11) and (6, 31): (31 − 11) / (6 − 2).",
+            "Plug m = 5 and (2, 11) into y = mx + b: 11 = 5(2) + b."
+          ],
+          "solution": [
+            "m = (31 − 11) / (6 − 2) = 20 / 4 = 5.",
+            "Plug (2, 11) into y = 5x + b: 11 = 5(2) + b → 11 = 10 + b → b = 1.",
+            "Check with (10, 51): 5(10) + 1 = 51."
+          ],
+          "wrong": [
+            {
+              "answer": "11",
+              "feedback": "11 is the y-value at x = 2, not at x = 0. Step back 2 units (or solve 11 = 5(2) + b)."
+            },
+            {
+              "answer": "5",
+              "feedback": "5 is the slope m. Plug m = 5 and (2, 11) into y = mx + b to solve for b."
+            }
+          ]
+        },
+        {
+          "question": "A linear table contains (-2, 19), (1, 7), and (4, -5). What is the y-intercept b?",
+          "kind": "numeric",
+          "answer": "11",
+          "hints": [
+            "Find the slope m from (1, 7) and (4, -5): (-5 − 7) / (4 − 1).",
+            "Plug m = -4 and (1, 7) into y = mx + b and solve 7 = -4(1) + b for b."
+          ],
+          "solution": [
+            "m = (-5 − 7) / (4 − 1) = -12 / 3 = -4.",
+            "Plug (1, 7): 7 = -4(1) + b → 7 = -4 + b → add 4 to get b = 11.",
+            "Check with (-2, 19): -4(-2) + 11 = 8 + 11 = 19."
+          ],
+          "wrong": [
+            {
+              "answer": "3",
+              "feedback": "Watch the sign when solving 7 = -4 + b: add 4 to both sides rather than subtracting 4."
+            },
+            {
+              "answer": "-4",
+              "feedback": "-4 is the slope m. Use 7 = -4(1) + b to find the y-intercept b."
+            },
+            {
+              "answer": "7",
+              "feedback": "7 is y when x = 1, not when x = 0."
+            }
+          ]
+        }
+      ],
+      "mentor": "Never assume the first row of a table is b—always ask yourself, 'Where is x = 0?' If it isn't listed, plug m and one row into y = mx + b."
+    },
+    {
+      "heading": "Writing y = mx + b with fractional or negative slopes",
+      "read": [
+        "Not every table has a whole-number slope. Sometimes **m** is a **fraction** or a **negative fraction**, especially when **y** changes more slowly than **x**.",
+        "The steps stay identical: find **m = (y2 − y1) / (x2 − x1)** and simplify the fraction, then pick a row where **x** makes the multiplication clean (for example, a multiple of the denominator) to solve for **b**.",
+        "Always check your finished equation **y = mx + b** on a third row from the table before locking in your answer."
+      ],
+      "model": {
+        "caption": "Finding y = mx + b for (-4, 10), (2, 7), (6, 5)",
+        "rows": [
+          ["Step", "Calculation", "Result"],
+          ["1. Find slope m", "(7 − 10) / (2 − (-4)) = -3 / 6", "m = -1/2"],
+          ["2. Plug in (2, 7)", "7 = (-1/2)(2) + b → 7 = -1 + b", "b = 8"],
+          ["3. Check (-4, 10)", "(-1/2)(-4) + 8 = 2 + 8 = 10", "y = (-1/2)x + 8"]
+        ]
+      },
+      "example": {
+        "problem": "Write the equation y = mx + b for the linear table containing (-4, 10), (2, 7), and (6, 5).",
+        "steps": [
+          {
+            "say": "Find the slope from (-4, 10) and (2, 7): m = (7 − 10) / (2 − (-4)) = -3 / 6 = -1/2.",
+            "why": "Simplify the fraction right away so the next step stays clean."
+          },
+          {
+            "say": "Substitute m = -1/2 and (2, 7) into y = mx + b: 7 = (-1/2)(2) + b.",
+            "why": "Choosing x = 2 cancels the denominator 2 cleanly."
+          },
+          {
+            "say": "Simplify: 7 = -1 + b, so add 1 to both sides to get b = 8.",
+            "why": "Adding 1 isolates b."
+          },
+          {
+            "say": "Write y = (-1/2)x + 8, and check with (6, 5): (-1/2)(6) + 8 = -3 + 8 = 5.",
+            "why": "Testing the third row verifies the entire equation."
+          }
+        ],
+        "answer": "y = (-1/2)x + 8"
+      },
+      "try_it": [
+        {
+          "question": "Which equation in slope-intercept form represents the linear table (-3, -11), (0, -2), and (4, 10)?",
+          "kind": "multiple_choice",
+          "choices": [
+            "y = 3x − 2",
+            "y = 4x − 2",
+            "y = -2x + 3",
+            "y = 3x + 10"
+          ],
+          "answer": "y = 3x − 2",
+          "hints": [
+            "Look for the x = 0 row to read b directly: (0, -2).",
+            "Find m = (10 − (-2)) / (4 − 0)."
+          ],
+          "solution": [
+            "From (0, -2), the y-intercept is b = -2.",
+            "Slope m = (10 − (-2)) / (4 − 0) = 12 / 4 = 3.",
+            "Check (-3, -11): 3(-3) − 2 = -9 − 2 = -11. Equation: y = 3x − 2."
+          ],
+          "wrong": [
+            {
+              "answer": "y = 4x − 2",
+              "feedback": "x increases by 4 from (0, -2) to (4, 10), whereas slope is change in y divided by change in x: 12 ÷ 4."
+            },
+            {
+              "answer": "y = -2x + 3",
+              "feedback": "You swapped m and b: when x = 0, y = -2 is the y-intercept b, and the slope is +3."
+            },
+            {
+              "answer": "y = 3x + 10",
+              "feedback": "10 is y when x = 4, not when x = 0. Use the (0, -2) row for b."
+            }
+          ]
+        },
+        {
+          "question": "Which equation in slope-intercept form represents the linear table (3, -2), (6, 0), and (12, 4)?",
+          "kind": "multiple_choice",
+          "choices": [
+            "y = (2/3)x − 4",
+            "y = (3/2)x − 4",
+            "y = (2/3)x + 6",
+            "y = 2x − 8"
+          ],
+          "answer": "y = (2/3)x − 4",
+          "hints": [
+            "Find m = (0 − (-2)) / (6 − 3).",
+            "Plug m = 2/3 and (6, 0) into y = mx + b and solve 0 = (2/3)(6) + b for b."
+          ],
+          "solution": [
+            "m = (0 − (-2)) / (6 − 3) = 2 / 3.",
+            "Plug (6, 0): 0 = (2/3)(6) + b → 0 = 4 + b → b = -4.",
+            "Check (12, 4): (2/3)(12) − 4 = 8 − 4 = 4. Equation: y = (2/3)x − 4."
+          ],
+          "wrong": [
+            {
+              "answer": "y = (3/2)x − 4",
+              "feedback": "Put change in y (2) over change in x (3), not change in x over change in y."
+            },
+            {
+              "answer": "y = (2/3)x + 6",
+              "feedback": "6 is the x-intercept (where y = 0), not the y-intercept (where x = 0). Solve 0 = (2/3)(6) + b for b."
+            },
+            {
+              "answer": "y = 2x − 8",
+              "feedback": "y increases by 2 while x increases by 3, so divide 2 by 3 for the slope."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how plugging in (6, 0) made the fraction (2/3)(6) turn into a whole number! Picking a friendly row saves effort."
+    }
+  ],
+  "mistake": {
+    "problem": "Elena wrote the equation for the linear table (2, 14), (5, 26), and (9, 42).",
+    "work": [
+      "y goes from 14 to 26, so 26 − 14 = 12 → m = 12",
+      "The first y-value is 14 → b = 14",
+      "Equation: y = 12x + 14"
+    ],
+    "what_went_wrong": "Elena fell into two classic table traps: she took the jump in y without dividing by the jump in x (5 − 2 = 3), and she used the top row's y-value (at x = 2) as b instead of finding y at x = 0.",
+    "fix": "Divide the jumps: m = (26 − 14) / (5 − 2) = 12 / 3 = 4. Then plug m = 4 and (2, 14) into y = mx + b: 14 = 4(2) + b → b = 6. The equation is y = 4x + 6."
+  },
+  "summary": [
+    "Even when x-values skip unevenly in a table, find the slope with m = (y2 − y1) / (x2 − x1) and check another pair of rows to verify it is linear.",
+    "If x = 0 is in the table, read b directly; if not, substitute m and any row (x, y) into y = mx + b and solve for b.",
+    "Always test your finished equation y = mx + b with another row from the table."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A linear table contains (1, 13), (4, 28), and (7, 43). What is the slope m?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Find the change in y and the change in x between (1, 13) and (4, 28).",
+        "Divide (28 − 13) by (4 − 1)."
+      ],
+      "solution": [
+        "Change in y = 28 − 13 = 15.",
+        "Change in x = 4 − 1 = 3.",
+        "m = 15 / 3 = 5."
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "15 is the increase in y across 3 units of x. Divide 15 by 3."
+        },
+        {
+          "answer": "0.2",
+          "feedback": "Put change in y (15) on top and change in x (3) on the bottom."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A linear table contains (2, -1), (6, 15), and (9, 27). What is the y-intercept b?",
+      "kind": "numeric",
+      "answer": "-9",
+      "hints": [
+        "First find the slope m from (2, -1) and (6, 15): (15 − (-1)) / (6 − 2).",
+        "Plug m = 4 and (2, -1) into y = mx + b and solve -1 = 4(2) + b for b."
+      ],
+      "solution": [
+        "m = (15 − (-1)) / (6 − 2) = 16 / 4 = 4.",
+        "Plug (2, -1): -1 = 4(2) + b → -1 = 8 + b → b = -9.",
+        "Check (9, 27): 4(9) − 9 = 36 − 9 = 27."
+      ],
+      "wrong": [
+        {
+          "answer": "-1",
+          "feedback": "-1 is y when x = 2, not when x = 0. Plug m = 4 and (2, -1) into y = mx + b."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 is the slope m. Use -1 = 4(2) + b to solve for the y-intercept b."
+        },
+        {
+          "answer": "7",
+          "feedback": "Check the signs when solving -1 = 8 + b: subtract 8 from -1, giving a negative number."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which equation in slope-intercept form represents the linear table (-2, 13), (2, 5), and (6, -3)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = -2x + 9",
+        "y = 2x + 9",
+        "y = -2x + 17",
+        "y = -8x + 5"
+      ],
+      "answer": "y = -2x + 9",
+      "hints": [
+        "Find m = (5 − 13) / (2 − (-2)).",
+        "Plug m = -2 and (2, 5) into y = mx + b to solve for b."
+      ],
+      "solution": [
+        "m = (5 − 13) / (2 − (-2)) = -8 / 4 = -2.",
+        "Plug (2, 5): 5 = -2(2) + b → 5 = -4 + b → b = 9.",
+        "Check (6, -3): -2(6) + 9 = -12 + 9 = -3. Equation: y = -2x + 9."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 2x + 9",
+          "feedback": "As x goes from -2 to 2, y drops from 13 to 5, so the slope is negative."
+        },
+        {
+          "answer": "y = -2x + 17",
+          "feedback": "Test (2, 5): -2(2) + 17 = 13, not 5. Check the sign when solving 5 = -4 + b."
+        },
+        {
+          "answer": "y = -8x + 5",
+          "feedback": "y dropped by 8 over 4 units of x (from -2 to 2), so divide -8 by 4 for the slope."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which equation in slope-intercept form represents the linear table (4, 7), (8, 10), and (16, 16)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = (3/4)x + 4",
+        "y = (4/3)x + 4",
+        "y = (3/4)x + 7",
+        "y = 3x − 5"
+      ],
+      "answer": "y = (3/4)x + 4",
+      "hints": [
+        "Find m = (10 − 7) / (8 − 4).",
+        "Plug m = 3/4 and (4, 7) into y = mx + b and solve for b."
+      ],
+      "solution": [
+        "m = (10 − 7) / (8 − 4) = 3 / 4.",
+        "Plug (4, 7): 7 = (3/4)(4) + b → 7 = 3 + b → b = 4.",
+        "Check (16, 16): (3/4)(16) + 4 = 12 + 4 = 16. Equation: y = (3/4)x + 4."
+      ],
+      "wrong": [
+        {
+          "answer": "y = (4/3)x + 4",
+          "feedback": "Put change in y (3) on top and change in x (4) on the bottom."
+        },
+        {
+          "answer": "y = (3/4)x + 7",
+          "feedback": "7 is y when x = 4, not when x = 0. Solve 7 = (3/4)(4) + b for b."
+        },
+        {
+          "answer": "y = 3x − 5",
+          "feedback": "Divide the change in y (3) by the change in x (4) to get the slope."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A bike-repair shop lists total repair charges (y dollars) for x hours of labor: (2, 115), (5, 220), and (7, 290). What is the flat shop fee (y-intercept) charged at 0 hours?",
+      "kind": "numeric",
+      "answer": "45",
+      "hints": [
+        "First find the hourly rate m between (2, 115) and (5, 220): (220 − 115) / (5 − 2).",
+        "Subtract 2 hours of labor at that hourly rate from $115."
+      ],
+      "solution": [
+        "Hourly rate m = (220 − 115) / (5 − 2) = 105 / 3 = 35 dollars per hour.",
+        "Plug (2, 115): 115 = 35(2) + b → 115 = 70 + b → b = 45.",
+        "The flat shop fee is $45."
+      ],
+      "wrong": [
+        {
+          "answer": "35",
+          "feedback": "35 is the hourly rate (slope), not the flat starting fee at 0 hours."
+        },
+        {
+          "answer": "115",
+          "feedback": "115 is the cost for 2 hours of work, not 0 hours."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A phone-charging table tracks minutes plugged in (x) and battery percent (y): (10, 32), (25, 50), and (45, 74). Which equation models the battery percent y after x minutes?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = 1.2x + 20",
+        "y = 1.2x + 32",
+        "y = 18x + 20",
+        "y = 0.8x + 24"
+      ],
+      "answer": "y = 1.2x + 20",
+      "hints": [
+        "Find the slope m = (50 − 32) / (25 − 10).",
+        "Plug m = 1.2 and (10, 32) into y = mx + b to find the starting battery percent b."
+      ],
+      "solution": [
+        "m = (50 − 32) / (25 − 10) = 18 / 15 = 1.2% per minute.",
+        "Plug (10, 32): 32 = 1.2(10) + b → 32 = 12 + b → b = 20.",
+        "Check (45, 74): 1.2(45) + 20 = 54 + 20 = 74. Equation: y = 1.2x + 20."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 1.2x + 32",
+          "feedback": "32% is the charge at 10 minutes, not at 0 minutes. Subtract 10 × 1.2 from 32 to find b."
+        },
+        {
+          "answer": "y = 18x + 20",
+          "feedback": "18% is the gain over 15 minutes (from 10 to 25). Divide 18 by 15."
+        },
+        {
+          "answer": "y = 0.8x + 24",
+          "feedback": "Divide change in y (18) by change in x (15), not the other way around."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A catering company's table shows total cost (y dollars) for x guests: (15, 345), (25, 525), and (40, 795). How many dollars would it cost for 60 guests?",
+      "kind": "numeric",
+      "answer": "1155",
+      "hints": [
+        "Find the cost per guest m from (15, 345) and (25, 525), then find the fixed setup fee b.",
+        "Write y = 18x + b, find b, and substitute x = 60."
+      ],
+      "solution": [
+        "Slope m = (525 − 345) / (25 − 15) = 180 / 10 = 18 dollars per guest.",
+        "Find b: 345 = 18(15) + b → 345 = 270 + b → b = 75.",
+        "Equation: y = 18x + 75.",
+        "For 60 guests: y = 18(60) + 75 = 1,080 + 75 = 1,155 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "1080",
+          "feedback": "$1,080 is 18 × 60 for the guests alone—remember to add the $75 fixed setup fee (b)."
+        },
+        {
+          "answer": "1380",
+          "feedback": "Using 345 ÷ 15 = 23 assumes there is no fixed setup fee. Find m from the change between rows first."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why can't you assume the y-value in the very first row of a table is always the y-intercept b?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The y-intercept is the value of y only when x = 0, and tables often start at a nonzero x-value.",
+        "The y-intercept is always in the last row of a table.",
+        "The y-intercept is always equal to the slope.",
+        "Tables can only show whole-number slopes."
+      ],
+      "answer": "The y-intercept is the value of y only when x = 0, and tables often start at a nonzero x-value.",
+      "hints": [
+        "What x-value defines the y-intercept (0, b)?",
+        "Does the first row of a table always have x = 0?"
+      ],
+      "solution": [
+        "By definition, the y-intercept is where the line crosses the y-axis, at x = 0.",
+        "If the top row has x = 2 or x = -3 instead of x = 0, its y-value is not b."
+      ],
+      "wrong": [
+        {
+          "answer": "The y-intercept is always in the last row of a table.",
+          "feedback": "Any row can have x = 0 (or none of the rows might have x = 0). Only x = 0 gives b."
+        },
+        {
+          "answer": "The y-intercept is always equal to the slope.",
+          "feedback": "Slope m and y-intercept b are separate numbers in y = mx + b."
+        },
+        {
+          "answer": "Tables can only show whole-number slopes.",
+          "feedback": "Tables can have fractional, decimal, negative, or zero slopes."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A table shows the pairs (1, 5), (2, 8), (4, 14), and (7, 25). Does this table represent a linear equation y = mx + b?",
+      "kind": "multiple_choice",
+      "choices": [
+        "No, because the rate of change between (4, 14) and (7, 25) is 11/3 instead of 3.",
+        "Yes, because both x and y increase down the table.",
+        "Yes, because the rate of change between the first two pairs is 3.",
+        "No, because the x-values skip from 2 to 4 to 7."
+      ],
+      "answer": "No, because the rate of change between (4, 14) and (7, 25) is 11/3 instead of 3.",
+      "hints": [
+        "Compute (change in y) / (change in x) for all three steps in the table.",
+        "Compare (8 − 5) / (2 − 1), (14 − 8) / (4 − 2), and (25 − 14) / (7 − 4)."
+      ],
+      "solution": [
+        "From (1, 5) to (2, 8): (8 − 5) / (2 − 1) = 3.",
+        "From (2, 8) to (4, 14): (14 − 8) / (4 − 2) = 6 / 2 = 3.",
+        "From (4, 14) to (7, 25): (25 − 14) / (7 − 4) = 11 / 3, which is not 3.",
+        "Because the slope is not constant across every pair of rows, the table is not linear."
+      ],
+      "wrong": [
+        {
+          "answer": "Yes, because both x and y increase down the table.",
+          "feedback": "Increasing values are not enough for a line; the ratio (change in y) / (change in x) must stay constant."
+        },
+        {
+          "answer": "Yes, because the rate of change between the first two pairs is 3.",
+          "feedback": "Every pair of rows must share the same slope. Check the last step from (4, 14) to (7, 25)."
+        },
+        {
+          "answer": "No, because the x-values skip from 2 to 4 to 7.",
+          "feedback": "Linear tables are allowed to skip x-values—what breaks linearity here is that (25 − 14) / (7 − 4) = 11/3 does not match 3."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A ride-share charges y = 2.5x + 4 dollars for a trip of x miles. How many miles long was a trip that cost $29?",
+      "kind": "numeric",
+      "answer": "10",
+      "hints": [
+        "Substitute y = 29 into y = 2.5x + 4.",
+        "Subtract 4 from 29, then divide by 2.5."
+      ],
+      "solution": [
+        "29 = 2.5x + 4",
+        "Subtract 4: 25 = 2.5x",
+        "Divide by 2.5: x = 10 miles."
+      ],
+      "wrong": [
+        {
+          "answer": "25",
+          "feedback": "$25 is the mileage charge after subtracting the $4 base fee. Divide 25 by 2.5."
+        },
+        {
+          "answer": "13.2",
+          "feedback": "Subtract the $4 base fee from $29 instead of adding 4."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which equation in slope-intercept form has slope -3 and y-intercept 7?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = -3x + 7",
+        "y = 7x − 3",
+        "y = 3x + 7",
+        "y = -3x − 7"
+      ],
+      "answer": "y = -3x + 7",
+      "hints": [
+        "Use y = mx + b.",
+        "Replace m with -3 and b with 7."
+      ],
+      "solution": [
+        "Substituting m = -3 and b = 7 into y = mx + b gives y = -3x + 7."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 7x − 3",
+          "feedback": "m is the slope (-3, multiplied by x) and b is the y-intercept (+7), not swapped."
+        },
+        {
+          "answer": "y = 3x + 7",
+          "feedback": "Keep the minus sign on the slope -3."
+        },
+        {
+          "answer": "y = -3x − 7",
+          "feedback": "The y-intercept is positive 7, so write + 7."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A linear table has three rows, with one y-value missing: (-3, 23), (3, 5), and (7, k). What is the value of k?",
+      "kind": "numeric",
+      "answer": "-7",
+      "hints": [
+        "First find the slope m from the two complete rows (-3, 23) and (3, 5).",
+        "Use m = -3 to find b (or step 4 units right from (3, 5) to x = 7)."
+      ],
+      "solution": [
+        "Slope m = (5 − 23) / (3 − (-3)) = -18 / 6 = -3.",
+        "Find b using (3, 5): 5 = -3(3) + b → 5 = -9 + b → b = 14.",
+        "Equation: y = -3x + 14.",
+        "At x = 7: k = -3(7) + 14 = -21 + 14 = -7."
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "Because the slope is -3, y keeps dropping below 5 when x increases from 3 to 7—so k must be negative."
+        },
+        {
+          "answer": "-19",
+          "feedback": "From x = 3 to x = 7 is 4 units (not 8), and check the slope: (5 − 23) / (3 − (-3)) = -18 / 6 = -3."
+        }
+      ]
+    }
+  ]
+}
