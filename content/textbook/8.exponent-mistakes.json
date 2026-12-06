@@ -1,0 +1,774 @@
+{
+  "version": 2,
+  "skill_id": "8.exponent-mistakes",
+  "title": "Spot Exponent Mistakes",
+  "hook": "Four students in a math relay worked out exponent problems on the board—and three of their answers look super convincing at first glance: 2^3 × 2^4 = 4^7, (-2)^4 = -16, and 3^-2 = -9. Why do mistakes like these trap so many people, and how can a quick check catch and fix every one of them?",
+  "goal": "I can spot classic exponent mistakes with bases, parentheses, and negative exponents, explain what went wrong, and find the correct value.",
+  "vocabulary": [
+    {
+      "term": "base",
+      "meaning": "the factor being multiplied repeatedly in a power expression",
+      "example": "In (-2)^4, the base is -2; in -2^4, the base is 2 and the minus sign sits outside."
+    },
+    {
+      "term": "parentheses",
+      "meaning": "grouping symbols that decide whether a negative sign is included inside the base of an exponent",
+      "example": "(-3)^2 = (-3) × (-3) = 9, whereas -3^2 = -(3 × 3) = -9."
+    },
+    {
+      "term": "negative exponent",
+      "meaning": "an exponent telling you to take the reciprocal of the positive power (1 / a^n), never a negative sign in front",
+      "example": "3^-2 = 1 / 3^2 = 1/9, not -9."
+    },
+    {
+      "term": "counterexample",
+      "meaning": "a quick expanded calculation that proves a shortcut or claim is false",
+      "example": "Writing 2^3 × 2^4 = (2×2×2) × (2×2×2×2) = 128 disproves 4^7 = 16,384."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Simplify (2^3)^2 × 2^-4. Write your answer using only positive exponents.",
+      "kind": "multiple_choice",
+      "choices": [
+        "2^2",
+        "2^1",
+        "2^10",
+        "1 / 2^2"
+      ],
+      "answer": "2^2",
+      "hints": [
+        "Multiply the exponents in (2^3)^2 first using the power of a power rule.",
+        "Then add that exponent to -4."
+      ],
+      "solution": [
+        "(2^3)^2 = 2^(3 × 2) = 2^6.",
+        "2^6 × 2^-4 = 2^(6 + (-4)) = 2^2."
+      ],
+      "wrong": [
+        {
+          "answer": "2^1",
+          "feedback": "In (2^3)^2, multiply 3 × 2 = 6 rather than adding 3 + 2 = 5."
+        },
+        {
+          "answer": "2^10",
+          "feedback": "When multiplying 2^6 × 2^-4, add 6 + (-4) instead of subtracting -4."
+        },
+        {
+          "answer": "1 / 2^2",
+          "feedback": "Check the sign of 6 + (-4): it is positive 2, so the power stays in the numerator."
+        }
+      ]
+    },
+    {
+      "question": "Simplify (5^2 × 5^-5) ÷ 5^-1. Write your answer using only positive exponents.",
+      "kind": "multiple_choice",
+      "choices": [
+        "1 / 5^2",
+        "1 / 5^4",
+        "5^2",
+        "1 / 5^8"
+      ],
+      "answer": "1 / 5^2",
+      "hints": [
+        "Combine the numerator first: 5^2 × 5^-5 = 5^-3.",
+        "Apply the quotient rule with ÷ 5^-1: watch the double minus in -3 − (-1)."
+      ],
+      "solution": [
+        "5^2 × 5^-5 = 5^(2 + (-5)) = 5^-3.",
+        "5^-3 ÷ 5^-1 = 5^(-3 − (-1)) = 5^(-3 + 1) = 5^-2.",
+        "Write with a positive exponent: 1 / 5^2."
+      ],
+      "wrong": [
+        {
+          "answer": "1 / 5^4",
+          "feedback": "Watch the double negative when dividing by 5^-1: -3 − (-1) = -3 + 1 = -2, not -4."
+        },
+        {
+          "answer": "5^2",
+          "feedback": "-3 + 1 equals -2 (negative), so 5^2 belongs in the denominator."
+        },
+        {
+          "answer": "1 / 5^8",
+          "feedback": "In the numerator, add 2 + (-5) = -3 rather than subtracting 2 − 5 and combining incorrectly."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Mistake 1: Changing the base or mixing up the exponent operations",
+      "read": [
+        "One of the most common mistakes in exponent math is writing `2^3 × 2^4 = 4^7`. Why is that false? Expand the factors! `2^3 × 2^4 = (2 × 2 × 2) × (2 × 2 × 2 × 2)`—that is **seven 2s** multiplied together (`2^7 = 128`), NOT seven 4s (`4^7 = 16,384`)!",
+        "When powers share the **same base**, keep that base unchanged and add exponents for multiplication (`a^m × a^n = a^(m + n)`). And never combine exponents across **different bases** like `2^3 × 3^2`—there is no shortcut to make `6^5`!",
+        "Also keep side-by-side products separate from stacked powers: `2^3 × 2^4` **adds** exponents (`2^7`), while `(2^3)^4` **multiplies** exponents (`2^12`)."
+      ],
+      "model": {
+        "caption": "Catching base and rule mix-ups by expanding factors",
+        "rows": [
+          ["Wrong claim", "What went wrong", "Expanded check", "Correct result"],
+          ["2^3 × 2^4 = 4^7", "Multiplied the bases 2 × 2", "(2×2×2)×(2×2×2×2) = seven 2s", "2^7 = 128"],
+          ["2^3 × 2^4 = 2^12", "Multiplied exponents instead of adding", "3 + 4 = 7 factors of 2", "2^7 = 128"],
+          ["(4^2)^3 = 4^5", "Added exponents on a power of a power", "4^2 × 4^2 × 4^2 = six 4s", "4^6 = 4,096"]
+        ]
+      },
+      "example": {
+        "problem": "A student wrote 2^3 × 2^4 = 4^7. Explain the mistake and find the correct value.",
+        "steps": [
+          {
+            "say": "Spot what changed: the student multiplied the bases (2 × 2 = 4) and also added the exponents (3 + 4 = 7).",
+            "why": "Using the product rule keeps the shared base unchanged."
+          },
+          {
+            "say": "Check by expanding: (2 × 2 × 2) × (2 × 2 × 2 × 2) has 7 factors of 2, not 7 factors of 4.",
+            "why": "Every factor in both parts is a 2."
+          },
+          {
+            "say": "Keep base 2 and add the exponents: 2^(3 + 4) = 2^7 = 128.",
+            "why": "2 × 2 × 2 × 2 × 2 × 2 × 2 = 128."
+          }
+        ],
+        "answer": "The base stays 2, not 4. The correct value is 2^7 = 128."
+      },
+      "try_it": [
+        {
+          "question": "Noah simplified 3^2 × 3^3 and wrote 9^5. What is the correct value of 3^2 × 3^3?",
+          "kind": "numeric",
+          "answer": "243",
+          "hints": [
+            "Keep base 3 unchanged and add the exponents 2 + 3.",
+            "Evaluate 3^5 = 3 × 3 × 3 × 3 × 3."
+          ],
+          "solution": [
+            "Keep base 3 and add exponents: 3^2 × 3^3 = 3^(2 + 3) = 3^5.",
+            "3^5 = 9 × 9 × 3 = 243."
+          ],
+          "wrong": [
+            {
+              "answer": "59049",
+              "feedback": "59,049 is 9^5. Keep the shared base 3 unchanged when adding exponents."
+            },
+            {
+              "answer": "729",
+              "feedback": "729 is 3^6 (from multiplying exponents 2 × 3). Add 2 + 3 = 5 for 3^2 × 3^3."
+            },
+            {
+              "answer": "15",
+              "feedback": "3^5 means five 3s multiplied together, not 3 × 5."
+            }
+          ]
+        },
+        {
+          "question": "Which student simplified (4^2)^3 correctly?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Ava wrote 4^6 because a power of a power multiplies the exponents.",
+            "Ben wrote 4^5 because you add exponents whenever bases match.",
+            "Cam wrote 16^3 because 4^2 = 16 and 16^3 is different from 4^6.",
+            "Dan wrote 8^3 because 4 × 2 = 8."
+          ],
+          "answer": "Ava wrote 4^6 because a power of a power multiplies the exponents.",
+          "hints": [
+            "(4^2)^3 means 4^2 × 4^2 × 4^2.",
+            "Count how many factors of 4 are in 4^2 × 4^2 × 4^2."
+          ],
+          "solution": [
+            "(4^2)^3 = 4^2 × 4^2 × 4^2 = 4^(2 + 2 + 2) = 4^(2 × 3) = 4^6.",
+            "Ava is right!"
+          ],
+          "wrong": [
+            {
+              "answer": "Ben wrote 4^5 because you add exponents whenever bases match.",
+              "feedback": "Adding exponents is for 4^2 × 4^3. For a power of a power like (4^2)^3, multiply 2 × 3."
+            },
+            {
+              "answer": "Cam wrote 16^3 because 4^2 = 16 and 16^3 is different from 4^6.",
+              "feedback": "16^3 actually equals 4^6 (= 4,096), so Cam's claim that they are different is false."
+            },
+            {
+              "answer": "Dan wrote 8^3 because 4 × 2 = 8.",
+              "feedback": "4^2 means 4 × 4 = 16, never 4 × 2 = 8."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you're unsure about a base or an exponent rule, expand a small test out into multiplication—it shows the truth immediately!"
+    },
+    {
+      "heading": "Mistake 2: Ignoring parentheses on negative bases",
+      "read": [
+        "Why does `(-2)^4 = +16`, while `-2^4 = -16`? Look at the **parentheses**! In `(-2)^4`, the parentheses attach the minus sign to 2, so you multiply **four negative 2s**: `(-2) × (-2) × (-2) × (-2) = +16` (an even number of negative factors makes a positive product).",
+        "Without parentheses, `-2^4` follows the order of operations: **exponents come before negation**. It means `-(2 × 2 × 2 × 2) = -16`.",
+        "Also check **even vs. odd** exponents on a negative base: `(-2)^4 = +16` (4 negatives pair off to positive), whereas `(-2)^3 = -8` (3 negatives leave one minus sign)."
+      ],
+      "model": {
+        "caption": "Parentheses and even/odd exponents with negative signs",
+        "rows": [
+          ["Expression", "Base", "Expanded meaning", "Value"],
+          ["(-2)^4", "-2", "(-2) × (-2) × (-2) × (-2)", "16"],
+          ["-2^4", "2 (minus outside)", "-(2 × 2 × 2 × 2)", "-16"],
+          ["(-2)^3", "-2", "(-2) × (-2) × (-2)", "-8"],
+          ["-2^3", "2 (minus outside)", "-(2 × 2 × 2)", "-8"]
+        ]
+      },
+      "example": {
+        "problem": "Liam wrote (-3)^4 = -81 and -5^2 = 25. Spot both mistakes and give the correct values.",
+        "steps": [
+          {
+            "say": "Check (-3)^4: parentheses mean (-3) × (-3) × (-3) × (-3).",
+            "why": "Four negative factors pair into two positives: (+9) × (+9) = +81."
+          },
+          {
+            "say": "Fix the first value: (-3)^4 = 81 (positive, not -81).",
+            "why": "An even power of a negative base in parentheses is always positive."
+          },
+          {
+            "say": "Check -5^2: there are NO parentheses around -5, so apply the exponent 2 to 5 first: -(5 × 5).",
+            "why": "Exponents happen before the negative sign in order of operations."
+          },
+          {
+            "say": "Fix the second value: -5^2 = -25 (negative, not +25).",
+            "why": "Only (-5)^2 equals +25."
+          }
+        ],
+        "answer": "(-3)^4 = 81, and -5^2 = -25."
+      },
+      "try_it": [
+        {
+          "question": "A classmate wrote (-2)^4 = -16. What is the correct value of (-2)^4?",
+          "kind": "numeric",
+          "answer": "16",
+          "hints": [
+            "Because -2 is inside parentheses, expand (-2) × (-2) × (-2) × (-2).",
+            "Remember that multiplying an even number of negative numbers gives a positive product."
+          ],
+          "solution": [
+            "(-2)^4 = (-2) × (-2) × (-2) × (-2).",
+            "(-2) × (-2) = 4, and 4 × 4 = 16."
+          ],
+          "wrong": [
+            {
+              "answer": "-16",
+              "feedback": "-16 is the value of -2^4 (without parentheses). With parentheses, four negative factors multiply to a positive."
+            },
+            {
+              "answer": "-8",
+              "feedback": "(-2)^4 multiplies four factors of -2, rather than multiplying (-2) × 4."
+            },
+            {
+              "answer": "8",
+              "feedback": "2^4 means 2 × 2 × 2 × 2, not 2 × 4."
+            }
+          ]
+        },
+        {
+          "question": "Evaluate -4^2 + (-3)^2.",
+          "kind": "numeric",
+          "answer": "-7",
+          "hints": [
+            "Notice -4^2 has no parentheses, while (-3)^2 does have parentheses.",
+            "-4^2 = -(4 × 4) = -16, and (-3)^2 = (-3) × (-3) = 9. Now add them."
+          ],
+          "solution": [
+            "-4^2 = -(4^2) = -16.",
+            "(-3)^2 = (-3) × (-3) = 9.",
+            "-16 + 9 = -7."
+          ],
+          "wrong": [
+            {
+              "answer": "25",
+              "feedback": "Check -4^2: without parentheses around -4, the exponent applies only to 4, giving -16 rather than +16."
+            },
+            {
+              "answer": "-25",
+              "feedback": "Check (-3)^2: parentheses attach the minus sign to 3, so (-3) × (-3) = +9."
+            },
+            {
+              "answer": "7",
+              "feedback": "Check the sign of -16 + 9: 16 has the larger size, so the sum is negative."
+            }
+          ]
+        }
+      ],
+      "mentor": "Parentheses are the boss of the minus sign: inside parentheses means it multiplies every time; outside parentheses means it waits until the end!"
+    },
+    {
+      "heading": "Mistake 3: Confusing negative exponents with negative numbers",
+      "read": [
+        "When students see `3^-2`, the minus sign tempts them to write `-9` or `-6`. That mixes up two completely different ideas: a **negative exponent** means take the **reciprocal** (`a^-n = 1 / a^n`), NOT put a minus sign in front!",
+        "So `3^-2 = 1 / 3^2 = 1/9` (positive!). A negative exponent on a positive base ALWAYS gives a **positive** fraction!",
+        "Watch two more traps here: `7^0 = 1` (NOT `0`), and if a negative base ALSO has a negative exponent like `(-2)^-3`, take the reciprocal and keep the base `-2`: `1 / (-2)^3 = -1/8`."
+      ],
+      "model": {
+        "caption": "Negative sign in front vs. negative sign in the exponent",
+        "rows": [
+          ["Expression", "Meaning", "Correct value", "Classic mistake to avoid"],
+          ["-3^2", "Opposite of 3^2", "-9", "Thinking (-3)^2 = -9 (wrong sign)"],
+          ["3^-2", "Reciprocal of 3^2 (1 / 3^2)", "1/9", "Writing -9 or -6"],
+          ["-3^-2", "Opposite of 3^-2 (-(1 / 3^2))", "-1/9", "Writing +9 or -9"],
+          ["7^0", "Zero factors of 7 (empty product)", "1", "Writing 0"]
+        ]
+      },
+      "example": {
+        "problem": "Chloe evaluated 3^-2 + 5^0 and wrote -9 + 0 = -9. Spot both errors and find the correct value.",
+        "steps": [
+          {
+            "say": "Fix 3^-2: a negative exponent means the reciprocal, 1 / 3^2 = 1/9 (never -9).",
+            "why": "Negative exponents divide by powers of the base rather than making the number negative."
+          },
+          {
+            "say": "Fix 5^0: any nonzero number raised to the 0 power equals 1 (never 0).",
+            "why": "Dividing 5^1 = 5 by 5 drops the exponent to 0 and gives 5 ÷ 5 = 1."
+          },
+          {
+            "say": "Add the corrected values: 1/9 + 1 = 9/9 + 1/9 = 10/9.",
+            "why": "10/9 (or 1 1/9) is positive and slightly greater than 1."
+          }
+        ],
+        "answer": "10/9 (or 1 1/9)"
+      },
+      "try_it": [
+        {
+          "question": "Leo wrote 4^-2 = -16. What is the correct value of 4^-2? Write your answer as a fraction.",
+          "kind": "numeric",
+          "answer": "1/16",
+          "hints": [
+            "A negative exponent means reciprocal: 4^-2 = 1 / 4^2.",
+            "Evaluate 4^2 in the denominator."
+          ],
+          "solution": [
+            "4^-2 = 1 / 4^2 = 1/16."
+          ],
+          "wrong": [
+            {
+              "answer": "-16",
+              "feedback": "A negative exponent creates a reciprocal (1 over the positive power), never a negative whole number."
+            },
+            {
+              "answer": "-8",
+              "feedback": "4^-2 does not multiply 4 × (-2) or make the answer negative; rewrite it as 1 / 4^2."
+            },
+            {
+              "answer": "-1/16",
+              "feedback": "A negative exponent on a positive base (4) produces a positive fraction."
+            }
+          ]
+        },
+        {
+          "question": "Which equation is TRUE?",
+          "kind": "multiple_choice",
+          "choices": [
+            "2^-3 = 1/8",
+            "2^-3 = -8",
+            "2^-3 = -6",
+            "2^0 = 0"
+          ],
+          "answer": "2^-3 = 1/8",
+          "hints": [
+            "Remember a^-n = 1 / a^n and a^0 = 1 (for a ≠ 0).",
+            "Evaluate 2^3 = 8 in the denominator of 1 / 2^3."
+          ],
+          "solution": [
+            "2^-3 = 1 / 2^3 = 1/8, so the first equation is true."
+          ],
+          "wrong": [
+            {
+              "answer": "2^-3 = -8",
+              "feedback": "Negative exponents mean reciprocals (1 / 2^3), not negative values."
+            },
+            {
+              "answer": "2^-3 = -6",
+              "feedback": "2^-3 does not multiply 2 × (-3); it equals 1 / 2^3."
+            },
+            {
+              "answer": "2^0 = 0",
+              "feedback": "Any nonzero base raised to the 0 power equals 1, not 0."
+            }
+          ]
+        }
+      ],
+      "mentor": "Negative exponents NEVER create a negative sign in front—they flip the power across the fraction bar!"
+    }
+  ],
+  "mistake": {
+    "problem": "Owen evaluated (-2)^4 − 5^-2.",
+    "work": [
+      "(-2)^4 = -16",
+      "5^-2 = -25",
+      "-16 − (-25) = 9"
+    ],
+    "what_went_wrong": "Owen fell into two traps at once! First, parentheses around -2 mean (-2) × (-2) × (-2) × (-2) = +16 (not -16). Second, 5^-2 means the reciprocal 1 / 5^2 = 1/25 (not -25).",
+    "fix": "Compute both terms correctly: (-2)^4 = 16 and 5^-2 = 1/25. Then subtract: 16 − 1/25 = 15 24/25 (or 399/25)."
+  },
+  "summary": [
+    "Keep the base unchanged when multiplying or dividing same-base powers (2^3 × 2^4 = 2^7, never 4^7), and multiply exponents only on a power of a power.",
+    "Watch parentheses: (-2)^4 = 16 (four negative factors), while -2^4 = -16 (the minus sign sits outside the power).",
+    "Negative exponents mean reciprocals (3^-2 = 1 / 3^2 = 1/9), never negative products, and any nonzero base to the 0 power equals 1."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A student wrote 2^3 × 2^4 = 4^7. What is the correct value of 2^3 × 2^4?",
+      "kind": "numeric",
+      "answer": "128",
+      "hints": [
+        "Keep base 2 and add the exponents 3 + 4.",
+        "Evaluate 2^7."
+      ],
+      "solution": [
+        "2^3 × 2^4 = 2^(3 + 4) = 2^7.",
+        "2^7 = 128."
+      ],
+      "wrong": [
+        {
+          "answer": "16384",
+          "feedback": "16,384 is 4^7. Keep the shared base 2 unchanged when applying the product rule."
+        },
+        {
+          "answer": "4096",
+          "feedback": "4,096 is 2^12 (from multiplying 3 × 4). Add the exponents 3 + 4 = 7."
+        },
+        {
+          "answer": "14",
+          "feedback": "2^7 multiplies seven 2s together, not 2 × 7."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A student wrote (-5)^2 = -25. What is the correct value of (-5)^2?",
+      "kind": "numeric",
+      "answer": "25",
+      "hints": [
+        "The parentheses include the minus sign in the base: (-5) × (-5).",
+        "A negative times a negative gives a positive product."
+      ],
+      "solution": [
+        "(-5)^2 = (-5) × (-5) = 25."
+      ],
+      "wrong": [
+        {
+          "answer": "-25",
+          "feedback": "-25 is -5^2 (without parentheses). With parentheses, (-5) × (-5) is positive."
+        },
+        {
+          "answer": "-10",
+          "feedback": "(-5)^2 means (-5) × (-5), not (-5) × 2."
+        },
+        {
+          "answer": "10",
+          "feedback": "Raise -5 to the 2nd power by multiplying (-5) × (-5), not 5 × 2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A student wrote 3^-2 = -9. What is the correct value of 3^-2? Write your answer as a fraction.",
+      "kind": "numeric",
+      "answer": "1/9",
+      "hints": [
+        "Rewrite 3^-2 using the negative exponent rule: a^-n = 1 / a^n.",
+        "Evaluate 3^2 in the denominator."
+      ],
+      "solution": [
+        "3^-2 = 1 / 3^2 = 1/9."
+      ],
+      "wrong": [
+        {
+          "answer": "-9",
+          "feedback": "A negative exponent means a reciprocal (1 over the positive power), never a negative integer."
+        },
+        {
+          "answer": "-6",
+          "feedback": "3^-2 does not mean 3 × (-2); use 1 / 3^2."
+        },
+        {
+          "answer": "-1/9",
+          "feedback": "A negative exponent on a positive base gives a positive fraction."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A student wrote (-2)^5 ÷ (-2)^2 = 8. What is the correct value of (-2)^5 ÷ (-2)^2?",
+      "kind": "numeric",
+      "answer": "-8",
+      "hints": [
+        "Use the quotient rule with base (-2): subtract the exponents 5 − 2.",
+        "Evaluate (-2)^3 = (-2) × (-2) × (-2)."
+      ],
+      "solution": [
+        "(-2)^5 ÷ (-2)^2 = (-2)^(5 − 2) = (-2)^3.",
+        "(-2)^3 = (-2) × (-2) × (-2) = -8."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "Check the sign of (-2)^3: three negative factors multiply to a negative value, not positive."
+        },
+        {
+          "answer": "-6",
+          "feedback": "(-2)^3 means (-2) × (-2) × (-2), not (-2) × 3."
+        },
+        {
+          "answer": "-128",
+          "feedback": "For division, subtract the exponents (5 − 2 = 3) rather than adding 5 + 2 = 7."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "In a robotics test, a radio signal drops to 2^-4 of its starting strength after 1 minute. Sam claims 2^-4 = -16, so the signal strength becomes negative. What positive fraction of the starting strength remains after 1 minute?",
+      "kind": "numeric",
+      "answer": "1/16",
+      "hints": [
+        "Rewrite 2^-4 using the negative exponent rule: 1 / 2^4.",
+        "Compute 2^4 = 2 × 2 × 2 × 2."
+      ],
+      "solution": [
+        "2^-4 = 1 / 2^4.",
+        "2^4 = 16, so 1/16 of the starting strength remains."
+      ],
+      "wrong": [
+        {
+          "answer": "-16",
+          "feedback": "That was Sam's mistake—a negative exponent makes a small positive fraction (1 / 2^4), not a negative number."
+        },
+        {
+          "answer": "1/8",
+          "feedback": "Check 2^4: 2 × 2 × 2 × 2 = 16, not 8."
+        },
+        {
+          "answer": "16",
+          "feedback": "Because the exponent is -4, take the reciprocal 1 / 2^4 rather than 2^4."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "In a trivia app, a wrong answer changes a player's score by -3^2 points, and a bonus tile changes the score by (-3)^2 points. What is the combined score change -3^2 + (-3)^2?",
+      "kind": "numeric",
+      "answer": "0",
+      "hints": [
+        "Evaluate -3^2 carefully (no parentheses) and (-3)^2 (with parentheses).",
+        "-3^2 = -9 and (-3)^2 = 9. Now add them."
+      ],
+      "solution": [
+        "-3^2 = -(3 × 3) = -9.",
+        "(-3)^2 = (-3) × (-3) = 9.",
+        "-9 + 9 = 0 points."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "Watch the missing parentheses in -3^2: the exponent applies only to 3, giving -9 rather than +9."
+        },
+        {
+          "answer": "-18",
+          "feedback": "Check (-3)^2: parentheses include the minus sign, so (-3) × (-3) = +9."
+        },
+        {
+          "answer": "-12",
+          "feedback": "3^2 means 3 × 3 = 9, not 3 × 2 = 6."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Maya is debugging code meant to compute (4^3)^-1 × 4^5. Her code adds 3 + (-1) instead of multiplying, getting 4^7. What is the correct numeric value of (4^3)^-1 × 4^5?",
+      "kind": "numeric",
+      "answer": "16",
+      "hints": [
+        "Multiply the exponents in (4^3)^-1: 3 × (-1) = -3.",
+        "Now combine 4^-3 × 4^5 using the product rule, then evaluate."
+      ],
+      "solution": [
+        "(4^3)^-1 = 4^(3 × (-1)) = 4^-3.",
+        "4^-3 × 4^5 = 4^(-3 + 5) = 4^2.",
+        "4^2 = 16."
+      ],
+      "wrong": [
+        {
+          "answer": "16384",
+          "feedback": "16,384 is Maya's buggy answer 4^7. In (4^3)^-1, multiply 3 × (-1) = -3 instead of adding 3 + (-1)."
+        },
+        {
+          "answer": "256",
+          "feedback": "Check the sign of 3 × (-1): it is -3, so -3 + 5 = 2 (giving 4^2), not 4^4."
+        },
+        {
+          "answer": "2",
+          "feedback": "2 is the simplified exponent on 4. Evaluate 4^2."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does (-2)^4 = 16 while -2^4 = -16?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Parentheses in (-2)^4 make -2 the base (four negatives multiply to +16), while -2^4 applies the exponent to 2 first and negates after.",
+        "The exponent 4 only works on positive numbers when parentheses are missing.",
+        "-2^4 multiplies -2 by 4 instead of raising 2 to the 4th power.",
+        "Any expression starting with a minus sign is always negative, even with parentheses."
+      ],
+      "answer": "Parentheses in (-2)^4 make -2 the base (four negatives multiply to +16), while -2^4 applies the exponent to 2 first and negates after.",
+      "hints": [
+        "Compare the base of the exponent 4 in each expression.",
+        "Remember order of operations: parentheses first, then exponents, then negation."
+      ],
+      "solution": [
+        "In (-2)^4, the base is -2: (-2)(-2)(-2)(-2) = +16.",
+        "In -2^4, the exponent 4 applies only to 2, so -(2 × 2 × 2 × 2) = -16."
+      ],
+      "wrong": [
+        {
+          "answer": "The exponent 4 only works on positive numbers when parentheses are missing.",
+          "feedback": "Exponents work on any base; parentheses control whether the minus sign is part of the base."
+        },
+        {
+          "answer": "-2^4 multiplies -2 by 4 instead of raising 2 to the 4th power.",
+          "feedback": "If it multiplied -2 × 4, the value would be -8, not -16. Both expressions raise to the 4th power."
+        },
+        {
+          "answer": "Any expression starting with a minus sign is always negative, even with parentheses.",
+          "feedback": "When a negative base in parentheses is raised to an even power—like (-2)^4—the negative signs cancel in pairs to give a positive."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A classmate claims 2^3 × 3^2 = 6^5. Which counterexample proves this claim is wrong?",
+      "kind": "multiple_choice",
+      "choices": [
+        "2^3 × 3^2 = 8 × 9 = 72, while 6^5 = 7,776.",
+        "2^3 × 3^2 = 6 × 6 = 36, while 6^5 = 30.",
+        "Because 2 × 3 = 6, the product actually equals 6^6.",
+        "Because 2^3 = 6 and 3^2 = 6, so the product is 6^2."
+      ],
+      "answer": "2^3 × 3^2 = 8 × 9 = 72, while 6^5 = 7,776.",
+      "hints": [
+        "Evaluate the left side (2^3 × 3^2) and the right side (6^5) separately.",
+        "Notice 2^3 = 8 and 3^2 = 9."
+      ],
+      "solution": [
+        "Left side: 2^3 × 3^2 = 8 × 9 = 72.",
+        "Right side: 6^5 = 7,776.",
+        "Since 72 ≠ 7,776, you cannot combine exponents when the bases (2 and 3) are different."
+      ],
+      "wrong": [
+        {
+          "answer": "2^3 × 3^2 = 6 × 6 = 36, while 6^5 = 30.",
+          "feedback": "Exponents mean repeated multiplication (2^3 = 8 and 3^2 = 9), not 2 × 3 or 6 × 5."
+        },
+        {
+          "answer": "Because 2 × 3 = 6, the product actually equals 6^6.",
+          "feedback": "6^6 is 46,656, whereas 2^3 × 3^2 = 72! The product rule applies only when the bases match."
+        },
+        {
+          "answer": "Because 2^3 = 6 and 3^2 = 6, so the product is 6^2.",
+          "feedback": "2^3 is 2 × 2 × 2 = 8 (not 6) and 3^2 is 3 × 3 = 9 (not 6)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Simplify (3^2)^3 × 3^-4. Write your answer using only positive exponents.",
+      "kind": "multiple_choice",
+      "choices": [
+        "3^2",
+        "3^1",
+        "3^10",
+        "1 / 3^2"
+      ],
+      "answer": "3^2",
+      "hints": [
+        "Use the power of a power rule on (3^2)^3 first.",
+        "Then add that exponent to -4."
+      ],
+      "solution": [
+        "(3^2)^3 = 3^(2 × 3) = 3^6.",
+        "3^6 × 3^-4 = 3^(6 + (-4)) = 3^2."
+      ],
+      "wrong": [
+        {
+          "answer": "3^1",
+          "feedback": "In (3^2)^3, multiply 2 × 3 = 6 instead of adding 2 + 3 = 5."
+        },
+        {
+          "answer": "3^10",
+          "feedback": "When multiplying 3^6 × 3^-4, add 6 + (-4) rather than subtracting -4."
+        },
+        {
+          "answer": "1 / 3^2",
+          "feedback": "6 + (-4) equals +2 (positive), so the power stays in the numerator rather than flipping to the denominator."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Simplify (6^4 × 6^-7) ÷ 6^-1. Write your answer using only positive exponents.",
+      "kind": "multiple_choice",
+      "choices": [
+        "1 / 6^2",
+        "1 / 6^4",
+        "6^2",
+        "1 / 6^10"
+      ],
+      "answer": "1 / 6^2",
+      "hints": [
+        "First simplify the numerator: 6^4 × 6^-7 = 6^-3.",
+        "Apply the quotient rule with ÷ 6^-1: -3 − (-1) = -3 + 1."
+      ],
+      "solution": [
+        "6^4 × 6^-7 = 6^(4 + (-7)) = 6^-3.",
+        "6^-3 ÷ 6^-1 = 6^(-3 − (-1)) = 6^(-3 + 1) = 6^-2.",
+        "Write with a positive exponent: 1 / 6^2."
+      ],
+      "wrong": [
+        {
+          "answer": "1 / 6^4",
+          "feedback": "Watch the double negative when dividing by 6^-1: -3 − (-1) = -3 + 1 = -2, not -4."
+        },
+        {
+          "answer": "6^2",
+          "feedback": "-3 + 1 is negative (-2), so 6^2 belongs in the denominator."
+        },
+        {
+          "answer": "1 / 6^10",
+          "feedback": "In 6^4 × 6^-7, add 4 + (-7) = -3 rather than combining -4 and -7."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Three students simplify and evaluate (2^2 × 2^-5)^-2: Mia gets -1/64, Leo gets 1/64, and Zoe gets 64. What is the correct numeric value of (2^2 × 2^-5)^-2?",
+      "kind": "numeric",
+      "answer": "64",
+      "hints": [
+        "Simplify inside the parentheses first: 2^2 × 2^-5 = 2^(2 + (-5)).",
+        "Then apply the outer exponent -2: multiply (-3) × (-2) carefully."
+      ],
+      "solution": [
+        "Inside parentheses: 2^2 × 2^-5 = 2^(2 + (-5)) = 2^-3.",
+        "Outer power: (2^-3)^-2 = 2^(-3 × (-2)) = 2^6.",
+        "Evaluate: 2^6 = 64 (Zoe is right)."
+      ],
+      "wrong": [
+        {
+          "answer": "1/64",
+          "feedback": "Check the sign of (-3) × (-2): a negative times a negative is positive (+6), not -6."
+        },
+        {
+          "answer": "-1/64",
+          "feedback": "Negative exponents never make a positive base (2) negative, and (-3) × (-2) = +6."
+        },
+        {
+          "answer": "-64",
+          "feedback": "A negative exponent on a positive base cannot give a negative result, and (-3) × (-2) = +6."
+        }
+      ]
+    }
+  ]
+}

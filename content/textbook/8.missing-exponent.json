@@ -1,0 +1,705 @@
+{
+  "version": 2,
+  "skill_id": "8.missing-exponent",
+  "title": "Find the Missing Exponent",
+  "hook": "In a puzzle game, glowing crystals power up by multiplying powers of 2, so a gate asks you to complete 2^5 × 2^n = 2^12. Another lock asks for n in (5^n)^2 = 5^8. How do the exponent rules turn equations like these into quick arithmetic you can solve in seconds?",
+  "goal": "I can find a missing exponent n in multiplication, division, and power-of-a-power equations.",
+  "vocabulary": [
+    {
+      "term": "base",
+      "meaning": "the repeated factor in a power expression",
+      "example": "In 2^5 × 2^n = 2^12, every power has base 2."
+    },
+    {
+      "term": "exponent equation",
+      "meaning": "an equation where the unknown variable sits in an exponent",
+      "example": "7^n ÷ 7^3 = 7^2 and (5^n)^2 = 5^8 are exponent equations."
+    },
+    {
+      "term": "same-base property",
+      "meaning": "when two equal powers share the same positive base (not 1), their exponents must be equal",
+      "example": "If 2^(5 + n) = 2^12, then 5 + n = 12."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Evaluate 3^2 × 3^4 ÷ 3^3.",
+      "kind": "numeric",
+      "answer": "27",
+      "hints": [
+        "Keep base 3 and combine the exponents: add for multiplication, then subtract for division.",
+        "Compute 2 + 4 − 3 for the exponent on 3, then evaluate that power."
+      ],
+      "solution": [
+        "3^2 × 3^4 = 3^(2 + 4) = 3^6.",
+        "3^6 ÷ 3^3 = 3^(6 − 3) = 3^3.",
+        "3^3 = 3 × 3 × 3 = 27."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "Check the exponent arithmetic: 2 + 4 − 3 = 3, so evaluate 3^3 rather than 3^2."
+        },
+        {
+          "answer": "81",
+          "feedback": "Subtract 3 from 6 in the division step (6 − 3 = 3), giving 3^3 instead of 3^4."
+        },
+        {
+          "answer": "3",
+          "feedback": "The simplified exponent is 3, so evaluate 3^3 rather than leaving 3."
+        }
+      ]
+    },
+    {
+      "question": "Evaluate (2^3)^2.",
+      "kind": "numeric",
+      "answer": "64",
+      "hints": [
+        "Use the power of a power rule: keep base 2 and multiply the exponents.",
+        "Multiply 3 × 2 = 6, then compute 2^6."
+      ],
+      "solution": [
+        "(2^3)^2 = 2^(3 × 2) = 2^6.",
+        "2^6 = 2 × 2 × 2 × 2 × 2 × 2 = 64."
+      ],
+      "wrong": [
+        {
+          "answer": "32",
+          "feedback": "For a power of a power, multiply the exponents (3 × 2 = 6) instead of adding 3 + 2 = 5."
+        },
+        {
+          "answer": "12",
+          "feedback": "Keep base 2 and raise it to the 6th power rather than multiplying 2 × 6."
+        },
+        {
+          "answer": "16",
+          "feedback": "Check the power: (2^3)^2 equals 2^6, not 2^4."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Missing exponents in products and quotients",
+      "read": [
+        "When every power in an equation has the **same base** (other than 0, 1, or -1), the exponents on both sides must balance. That turns an exponent puzzle into a one-step equation!",
+        "For **multiplication**, the product rule says to add exponents: `2^5 × 2^n = 2^(5 + n)`. Setting that equal to `2^12` gives `5 + n = 12`, so `n = 7`.",
+        "For **division**, the quotient rule says to subtract the divisor's exponent from the dividend's exponent. Watch the order carefully! In `7^n ÷ 7^3 = 7^2`, you get `n − 3 = 2` (`n = 5`). In `8^11 ÷ 8^n = 8^3`, you get `11 − n = 3` (`n = 8`)."
+      ],
+      "model": {
+        "caption": "Turning same-base product and quotient equations into exponent equations",
+        "rows": [
+          ["Equation", "Rule applied", "Exponent equation", "Solution"],
+          ["2^5 × 2^n = 2^12", "Product rule: add exponents", "5 + n = 12", "n = 7"],
+          ["7^n ÷ 7^3 = 7^2", "Quotient rule: subtract exponents", "n − 3 = 2", "n = 5"],
+          ["8^11 ÷ 8^n = 8^3", "Quotient rule: subtract exponents", "11 − n = 3", "n = 8"]
+        ]
+      },
+      "example": {
+        "problem": "Find n in 3^n ÷ 3^4 = 3^5, and find n in 8^11 ÷ 8^n = 8^3.",
+        "steps": [
+          {
+            "say": "For 3^n ÷ 3^4 = 3^5, apply the quotient rule on the left: 3^(n − 4) = 3^5.",
+            "why": "Dividing powers with the same base subtracts the second exponent from the first."
+          },
+          {
+            "say": "Match the exponents: n − 4 = 5, so add 4 to both sides to get n = 9.",
+            "why": "Check: 3^9 ÷ 3^4 = 3^(9 − 4) = 3^5."
+          },
+          {
+            "say": "For 8^11 ÷ 8^n = 8^3, apply the quotient rule on the left: 8^(11 − n) = 8^3.",
+            "why": "Keep the order: first exponent minus second exponent."
+          },
+          {
+            "say": "Match the exponents: 11 − n = 3, so n = 11 − 3 = 8.",
+            "why": "Check: 8^11 ÷ 8^8 = 8^(11 − 8) = 8^3."
+          }
+        ],
+        "answer": "n = 9 for the first equation, and n = 8 for the second equation."
+      },
+      "try_it": [
+        {
+          "question": "In the equation 2^5 × 2^n = 2^12, what is n?",
+          "kind": "numeric",
+          "answer": "7",
+          "hints": [
+            "Use the product rule on the left side: 2^5 × 2^n = 2^(5 + n).",
+            "Solve 5 + n = 12."
+          ],
+          "solution": [
+            "By the product rule, 2^5 × 2^n = 2^(5 + n).",
+            "Since the bases are both 2, set the exponents equal: 5 + n = 12.",
+            "Subtract 5 from both sides: n = 7."
+          ],
+          "wrong": [
+            {
+              "answer": "17",
+              "feedback": "Notice 12 is the total exponent on the right side, so subtract 12 − 5 instead of adding 12 + 5."
+            },
+            {
+              "answer": "2.4",
+              "feedback": "Multiplying powers adds exponents (5 + n = 12), rather than multiplying 5 × n = 12."
+            }
+          ]
+        },
+        {
+          "question": "In the equation 9^10 ÷ 9^n = 9^4, what is n?",
+          "kind": "numeric",
+          "answer": "6",
+          "hints": [
+            "Use the quotient rule on the left side: 9^10 ÷ 9^n = 9^(10 − n).",
+            "Solve 10 − n = 4."
+          ],
+          "solution": [
+            "By the quotient rule, 9^10 ÷ 9^n = 9^(10 − n).",
+            "Set the exponents equal: 10 − n = 4.",
+            "n = 10 − 4 = 6."
+          ],
+          "wrong": [
+            {
+              "answer": "14",
+              "feedback": "Check the operation: dividing powers subtracts exponents (10 − n = 4), so n cannot be 14."
+            },
+            {
+              "answer": "2.5",
+              "feedback": "Dividing powers subtracts exponents (10 − n = 4) rather than dividing 10 ÷ n = 4."
+            }
+          ]
+        }
+      ],
+      "mentor": "Once the bases match on both sides, cover up the bases and solve the exponent equation by itself!"
+    },
+    {
+      "heading": "Power of a power and negative or zero exponents",
+      "read": [
+        "When an equation stacks one exponent outside parentheses, like `(5^n)^2 = 5^8`, apply the **power of a power rule**: multiply the exponents to get `5^(2n) = 5^8`. Then `2n = 8`, so dividing by 2 gives `n = 4`.",
+        "Exponent equations work with **negative exponents** and **zero exponents** too! For example, in `4^6 × 4^n = 4^2`, `6 + n = 2` gives a negative solution: `n = 2 − 6 = -4`.",
+        "Also watch for `1` or a fraction on the right side: since `6^0 = 1`, the equation `6^5 × 6^n = 1` becomes `6^(5 + n) = 6^0`, so `5 + n = 0` and `n = -5`."
+      ],
+      "model": {
+        "caption": "Power-of-a-power and integer-exponent equations",
+        "rows": [
+          ["Equation", "Rewrite both sides with same base", "Exponent equation", "Solution"],
+          ["(5^n)^2 = 5^8", "5^(2n) = 5^8", "2n = 8", "n = 4"],
+          ["(5^n)^3 = 5^-12", "5^(3n) = 5^-12", "3n = -12", "n = -4"],
+          ["6^5 × 6^n = 1", "6^(5 + n) = 6^0", "5 + n = 0", "n = -5"]
+        ]
+      },
+      "example": {
+        "problem": "Find n in (5^n)^3 = 5^-12.",
+        "steps": [
+          {
+            "say": "Use the power of a power rule on the left: (5^n)^3 = 5^(n × 3) = 5^(3n).",
+            "why": "Raising a power to a power multiplies the two exponents."
+          },
+          {
+            "say": "Set the exponents equal: 3n = -12.",
+            "why": "Both sides share base 5."
+          },
+          {
+            "say": "Divide both sides by 3: n = -12 ÷ 3 = -4.",
+            "why": "Check: (5^-4)^3 = 5^(-4 × 3) = 5^-12."
+          }
+        ],
+        "answer": "n = -4"
+      },
+      "try_it": [
+        {
+          "question": "In the equation (5^n)^2 = 5^8, what is n?",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "Multiply the exponents on the left side: (5^n)^2 = 5^(2n).",
+            "Solve 2n = 8."
+          ],
+          "solution": [
+            "By the power of a power rule, (5^n)^2 = 5^(2n).",
+            "Set exponents equal: 2n = 8.",
+            "Divide by 2: n = 4."
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "For (5^n)^2, multiply the exponents (2 × n = 8) instead of adding n + 2 = 8."
+            },
+            {
+              "answer": "16",
+              "feedback": "Divide 8 by 2 instead of multiplying 8 × 2."
+            }
+          ]
+        },
+        {
+          "question": "In the equation 4^6 × 4^n = 4^2, what is n?",
+          "kind": "numeric",
+          "answer": "-4",
+          "hints": [
+            "Use the product rule: 4^(6 + n) = 4^2.",
+            "Notice the exponent drops from 6 down to 2, so n must be negative. Solve 6 + n = 2."
+          ],
+          "solution": [
+            "4^6 × 4^n = 4^(6 + n).",
+            "Set exponents equal: 6 + n = 2.",
+            "Subtract 6 from both sides: n = 2 − 6 = -4."
+          ],
+          "wrong": [
+            {
+              "answer": "4",
+              "feedback": "Check the sign: 4^6 × 4^4 would be 4^10, not 4^2. Since 2 < 6, n is negative."
+            },
+            {
+              "answer": "8",
+              "feedback": "Solve 6 + n = 2 carefully by subtracting 6 from 2."
+            }
+          ]
+        }
+      ],
+      "mentor": "Don't let negative solutions surprise you! If multiplying powers makes the exponent shrink—like 4^6 down to 4^2—the missing exponent is negative."
+    },
+    {
+      "heading": "Rewriting numbers so the bases match",
+      "read": [
+        "Sometimes an equation shows a plain number on one side, like `2^n × 2^3 = 64`, or two different bases, like `9^4 = 3^n`. You cannot set the exponents equal until **both sides have the exact same base**!",
+        "Look for a smaller base you can write both sides with. Since `64 = 2^6`, the equation `2^n × 2^3 = 64` becomes `2^(n + 3) = 2^6`, giving `n + 3 = 6` and `n = 3`.",
+        "When the base itself is a power—like `9 = 3^2`—substitute parentheses first: `9^4 = (3^2)^4 = 3^8`. Then `3^8 = 3^n` immediately shows `n = 8`!"
+      ],
+      "model": {
+        "caption": "Handy power rewrites for matching bases",
+        "rows": [
+          ["Base 2", "Base 3", "Base 5"],
+          ["4 = 2^2", "9 = 3^2", "25 = 5^2"],
+          ["8 = 2^3", "27 = 3^3", "125 = 5^3"],
+          ["16 = 2^4, 32 = 2^5, 64 = 2^6", "81 = 3^4, 243 = 3^5", "625 = 5^4"]
+        ]
+      },
+      "example": {
+        "problem": "Find n in 3^n × 3^2 = 81.",
+        "steps": [
+          {
+            "say": "Combine the left side using the product rule: 3^(n + 2) = 81.",
+            "why": "Both powers on the left share base 3."
+          },
+          {
+            "say": "Rewrite 81 as a power of 3: 81 = 3 × 3 × 3 × 3 = 3^4.",
+            "why": "Now both sides use base 3."
+          },
+          {
+            "say": "Set the exponents equal: n + 2 = 4, so n = 2.",
+            "why": "Check: 3^2 × 3^2 = 9 × 9 = 81."
+          }
+        ],
+        "answer": "n = 2"
+      },
+      "try_it": [
+        {
+          "question": "In the equation 2^n × 2^3 = 64, what is n?",
+          "kind": "numeric",
+          "answer": "3",
+          "hints": [
+            "Rewrite 64 as a power of 2 (2 × 2 × 2 × 2 × 2 × 2).",
+            "64 = 2^6, so solve n + 3 = 6."
+          ],
+          "solution": [
+            "Rewrite 64 = 2^6.",
+            "Combine the left side: 2^(n + 3) = 2^6.",
+            "Set exponents equal: n + 3 = 6, so n = 3."
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "6 is the exponent for 64 (2^6), not n. Remember 2^n is also multiplied by 2^3."
+            },
+            {
+              "answer": "2",
+              "feedback": "Check 2^6 = 64 carefully (not 2^5 = 32), then solve n + 3 = 6."
+            }
+          ]
+        },
+        {
+          "question": "In the equation 9^4 = 3^n, what is n?",
+          "kind": "numeric",
+          "answer": "8",
+          "hints": [
+            "Rewrite 9 as 3^2 inside parentheses: (3^2)^4.",
+            "Apply the power of a power rule by multiplying 2 × 4."
+          ],
+          "solution": [
+            "Rewrite 9 as 3^2: 9^4 = (3^2)^4.",
+            "Multiply exponents: (3^2)^4 = 3^(2 × 4) = 3^8.",
+            "Since 3^8 = 3^n, n = 8."
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "In (3^2)^4, multiply 2 × 4 instead of adding 2 + 4."
+            },
+            {
+              "answer": "4",
+              "feedback": "The bases are 9 and 3, so they do not match yet. Rewrite 9 as 3^2 before reading the exponent."
+            },
+            {
+              "answer": "12",
+              "feedback": "9 is 3^2 (not 3^3), so multiply 2 × 4 rather than 3 × 4."
+            }
+          ]
+        }
+      ],
+      "mentor": "Never match exponents across different bases! Rewrite 9 as 3^2 or 64 as 2^6 first, and then the exponents line up cleanly."
+    }
+  ],
+  "mistake": {
+    "problem": "Marcus solved 5^n ÷ 5^3 = 5^6.",
+    "work": [
+      "Both sides have base 5",
+      "Divide the exponents: n ÷ 3 = 6",
+      "Multiply by 3: n = 18"
+    ],
+    "what_went_wrong": "Marcus divided the exponents (n ÷ 3) because the problem had a division sign. By the quotient rule, dividing powers with the same base SUBTRACTS exponents instead of dividing them!",
+    "fix": "Use the quotient rule: 5^n ÷ 5^3 = 5^(n − 3) = 5^6. So n − 3 = 6, which gives n = 9. Check: 5^9 ÷ 5^3 = 5^(9 − 3) = 5^6."
+  },
+  "summary": [
+    "When both sides of an equation are powers with the same base (other than 0, 1, or -1), set the simplified exponents equal and solve.",
+    "Match each exponent rule to its operation: add exponents for multiplication (a^m × a^n), subtract for division (a^m ÷ a^n), and multiply for a power of a power ((a^m)^n).",
+    "If one side is a plain number or uses a different base (like 64 or 9^4), rewrite it to share the same base before setting exponents equal."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "In the equation 6^4 × 6^n = 6^11, what is n?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "Use the product rule on 6^4 × 6^n by adding exponents.",
+        "Solve 4 + n = 11."
+      ],
+      "solution": [
+        "6^4 × 6^n = 6^(4 + n).",
+        "4 + n = 11, so n = 7."
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "Subtract 4 from 11 rather than adding 11 + 4."
+        },
+        {
+          "answer": "44",
+          "feedback": "Multiplying powers adds exponents (4 + n = 11); do not multiply 4 × 11."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "In the equation 7^n ÷ 7^3 = 7^2, what is n?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Use the quotient rule on 7^n ÷ 7^3.",
+        "Solve n − 3 = 2."
+      ],
+      "solution": [
+        "7^n ÷ 7^3 = 7^(n − 3).",
+        "n − 3 = 2, so n = 5."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "Dividing powers subtracts exponents (n − 3 = 2) rather than dividing them (n ÷ 3 = 2)."
+        },
+        {
+          "answer": "1",
+          "feedback": "To undo subtracting 3 in n − 3 = 2, add 3 to 2 instead of subtracting."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "In the equation (3^4)^n = 3^20, what is n?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Apply the power of a power rule by multiplying 4 × n.",
+        "Solve 4n = 20."
+      ],
+      "solution": [
+        "(3^4)^n = 3^(4n).",
+        "4n = 20, so n = 20 ÷ 4 = 5."
+      ],
+      "wrong": [
+        {
+          "answer": "16",
+          "feedback": "For a power of a power, multiply the exponents (4 × n = 20) instead of adding 4 + n = 20."
+        },
+        {
+          "answer": "80",
+          "feedback": "Solve 4n = 20 by dividing 20 by 4, not multiplying."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "In the equation 5^3 × 5^n = 5^-4, what is n?",
+      "kind": "numeric",
+      "answer": "-7",
+      "hints": [
+        "Use the product rule: 3 + n = -4.",
+        "Subtract 3 from -4."
+      ],
+      "solution": [
+        "5^3 × 5^n = 5^(3 + n).",
+        "3 + n = -4, so n = -4 − 3 = -7."
+      ],
+      "wrong": [
+        {
+          "answer": "-1",
+          "feedback": "Check -4 − 3: starting at -4 and subtracting 3 moves 3 steps left on the number line rather than toward 0."
+        },
+        {
+          "answer": "7",
+          "feedback": "Check the sign: 3 + 7 = +10, whereas the right side has exponent -4."
+        },
+        {
+          "answer": "1",
+          "feedback": "Solve 3 + n = -4 carefully with signed integers: subtract 3 from -4."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A biology dish starts with 2^3 bacteria and doubles every hour. After n hours, the dish contains 2^3 × 2^n = 2^11 bacteria. What is n?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "Combine the left side with the product rule: 2^(3 + n) = 2^11.",
+        "Solve 3 + n = 11."
+      ],
+      "solution": [
+        "2^3 × 2^n = 2^(3 + n).",
+        "3 + n = 11, so n = 8 hours."
+      ],
+      "wrong": [
+        {
+          "answer": "14",
+          "feedback": "2^11 is the final total after adding the starting 3 hours of doublings, so subtract 11 − 3."
+        },
+        {
+          "answer": "11",
+          "feedback": "11 is the final exponent on 2, not the number of hours n after 2^3."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A data center stores 8^4 gigabytes of video. Written with base 2, that capacity is 2^n gigabytes. What is n?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "Rewrite 8 as a power of 2: 8 = 2^3.",
+        "Apply the power of a power rule to (2^3)^4."
+      ],
+      "solution": [
+        "Rewrite 8 = 2^3, so 8^4 = (2^3)^4.",
+        "(2^3)^4 = 2^(3 × 4) = 2^12, so n = 12."
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "In (2^3)^4, multiply 3 × 4 instead of adding 3 + 4."
+        },
+        {
+          "answer": "4",
+          "feedback": "The bases 8 and 2 do not match yet. Rewrite 8 as 2^3 first."
+        },
+        {
+          "answer": "8",
+          "feedback": "Check 8 as a power of 2: 8 = 2 × 2 × 2 = 2^3 (not 2^2)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "An audio engineer starts with a 3^9-kilobyte studio file and compresses it by dividing by 3^n, leaving a 27-kilobyte file. What is n?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Write an equation: 3^9 ÷ 3^n = 27. Rewrite 27 as a power of 3.",
+        "27 = 3^3, so solve 9 − n = 3."
+      ],
+      "solution": [
+        "Rewrite 27 = 3^3, giving 3^9 ÷ 3^n = 3^3.",
+        "Use the quotient rule: 3^(9 − n) = 3^3.",
+        "9 − n = 3, so n = 6."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "3 is the exponent for 27 (3^3), not the divisor's exponent n. Solve 9 − n = 3."
+        },
+        {
+          "answer": "12",
+          "feedback": "Dividing by 3^n shrinks the file from 3^9 to 3^3, so subtract 9 − 3 instead of adding."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does 4^n = 16 have n = 2, while 4^n = 1/16 has n = -2?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because 4^2 = 16, and a negative exponent gives the reciprocal: 4^-2 = 1 / 4^2 = 1/16.",
+        "Because negative exponents always turn positive fractions into negative integers.",
+        "Because 4 × (-2) = -8 and dividing by 1/2 gives 1/16.",
+        "Because 4^0 = 0 and subtracting 2 goes below zero."
+      ],
+      "answer": "Because 4^2 = 16, and a negative exponent gives the reciprocal: 4^-2 = 1 / 4^2 = 1/16.",
+      "hints": [
+        "Recall what a negative exponent means: a^-k = 1 / a^k.",
+        "Compare 16 and 1/16—they are reciprocals of each other."
+      ],
+      "solution": [
+        "4^2 = 16.",
+        "By the negative exponent rule, 4^-2 = 1 / 4^2 = 1/16."
+      ],
+      "wrong": [
+        {
+          "answer": "Because negative exponents always turn positive fractions into negative integers.",
+          "feedback": "Negative exponents give positive reciprocals (like 1/16), not negative numbers."
+        },
+        {
+          "answer": "Because 4 × (-2) = -8 and dividing by 1/2 gives 1/16.",
+          "feedback": "An exponent means repeated multiplication or division by the base 4, not multiplying 4 × (-2)."
+        },
+        {
+          "answer": "Because 4^0 = 0 and subtracting 2 goes below zero.",
+          "feedback": "4^0 equals 1 (not 0), and dividing 1 by 4 twice gives 1/16."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which equation correctly represents the exponents in 10^7 ÷ 10^n = 10^2?",
+      "kind": "multiple_choice",
+      "choices": [
+        "7 − n = 2",
+        "n − 7 = 2",
+        "7 ÷ n = 2",
+        "7 + n = 2"
+      ],
+      "answer": "7 − n = 2",
+      "hints": [
+        "Apply the quotient rule to 10^7 ÷ 10^n.",
+        "Keep the order: dividend exponent minus divisor exponent."
+      ],
+      "solution": [
+        "By the quotient rule, 10^7 ÷ 10^n = 10^(7 − n).",
+        "Setting the exponents equal gives 7 − n = 2 (so n = 5)."
+      ],
+      "wrong": [
+        {
+          "answer": "n − 7 = 2",
+          "feedback": "Watch the subtraction order: subtract the divisor's exponent (n) from the dividend's exponent (7)."
+        },
+        {
+          "answer": "7 ÷ n = 2",
+          "feedback": "Dividing same-base powers subtracts the exponents rather than dividing them."
+        },
+        {
+          "answer": "7 + n = 2",
+          "feedback": "Adding exponents is the product rule (for multiplication), not the quotient rule."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Evaluate 5^7 ÷ 5^5 × 5^1.",
+      "kind": "numeric",
+      "answer": "125",
+      "hints": [
+        "Work left to right with base 5: subtract for ÷ and add for ×.",
+        "Compute 7 − 5 + 1 for the exponent on 5, then evaluate."
+      ],
+      "solution": [
+        "5^7 ÷ 5^5 = 5^(7 − 5) = 5^2.",
+        "5^2 × 5^1 = 5^(2 + 1) = 5^3.",
+        "5^3 = 5 × 5 × 5 = 125."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "Work left to right: 5^7 ÷ 5^5 = 5^2, then multiply by 5^1 to get 5^3 (rather than adding 5 + 1 first)."
+        },
+        {
+          "answer": "25",
+          "feedback": "After 5^7 ÷ 5^5 = 5^2, remember to multiply by 5^1 to get 5^3."
+        },
+        {
+          "answer": "15",
+          "feedback": "5^3 means 5 × 5 × 5, not 5 × 3."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which expression is equivalent to (4^3)^2 × 4^2?",
+      "kind": "multiple_choice",
+      "choices": [
+        "4^8",
+        "4^7",
+        "4^12",
+        "16^8"
+      ],
+      "answer": "4^8",
+      "hints": [
+        "Simplify (4^3)^2 first using the power of a power rule.",
+        "Then use the product rule to combine 4^6 × 4^2."
+      ],
+      "solution": [
+        "(4^3)^2 = 4^(3 × 2) = 4^6.",
+        "4^6 × 4^2 = 4^(6 + 2) = 4^8."
+      ],
+      "wrong": [
+        {
+          "answer": "4^7",
+          "feedback": "In (4^3)^2, multiply 3 × 2 = 6 rather than adding 3 + 2 = 5."
+        },
+        {
+          "answer": "4^12",
+          "feedback": "When multiplying 4^6 × 4^2, add the exponents (6 + 2) instead of multiplying 6 × 2."
+        },
+        {
+          "answer": "16^8",
+          "feedback": "Keep the common base 4 unchanged when combining powers of 4."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "In the equation (2^n × 2^3)^2 ÷ 2^4 = 2^10, what is n?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Work from the inside out: 2^n × 2^3 = 2^(n + 3), then multiply that exponent by 2 for the outer power.",
+        "You get 2^(2n + 6) ÷ 2^4 = 2^(2n + 2) = 2^10. Now solve 2n + 2 = 10."
+      ],
+      "solution": [
+        "Inside parentheses: 2^n × 2^3 = 2^(n + 3).",
+        "Outer power: (2^(n + 3))^2 = 2^(2n + 6).",
+        "Divide by 2^4: 2^(2n + 6 − 4) = 2^(2n + 2).",
+        "Set exponents equal: 2n + 2 = 10 → 2n = 8 → n = 4."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "Remember to divide 2n = 8 by 2 because the parentheses are raised to the 2nd power."
+        },
+        {
+          "answer": "1",
+          "feedback": "Check the outer power: (2^(n + 3))^2 multiplies the whole exponent by 2 (2n + 6), rather than only multiplying 3 by 2."
+        },
+        {
+          "answer": "11",
+          "feedback": "After (2^(n + 3))^2 = 2^(2n + 6), divide by 2^4 by subtracting 4, then solve 2n + 2 = 10."
+        }
+      ]
+    }
+  ]
+}
