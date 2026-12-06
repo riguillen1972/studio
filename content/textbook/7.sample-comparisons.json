@@ -1,0 +1,772 @@
+{
+  "version": 2,
+  "skill_id": "7.sample-comparisons",
+  "title": "Comparative Inferences from Samples",
+  "hook": "Does a science magazine use longer words than an adventure novel? You can't count every single word in both 300-page books! Instead, you can pick random samples of words from each book—but how do you know when a difference between two samples points to a real difference between the whole books, rather than random sample luck?",
+  "goal": "I can use random samples from two populations to decide whether one population is likely different from the other.",
+  "vocabulary": [
+    {
+      "term": "population",
+      "meaning": "the entire group you want to learn about, such as all words in a book or all students at a school",
+      "example": "All 50,000 words in an adventure novel make up that book's population of words."
+    },
+    {
+      "term": "random sample",
+      "meaning": "a smaller subset chosen by chance so every member of the population has an equal shot of being picked",
+      "example": "Choosing 20 random page numbers and 1 random word per page gives a random sample of a book."
+    },
+    {
+      "term": "comparative inference",
+      "meaning": "a conclusion comparing two whole populations based on random samples taken from each",
+      "example": "Using two random word samples to infer that Book A typically uses longer words than Book B."
+    },
+    {
+      "term": "sampling variability",
+      "meaning": "the natural differences you see from one random sample to another, even from the exact same population",
+      "example": "One random sample of 20 words might have a mean of 4.8 letters, and another from the same book might have 5.1 letters."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "In a random sample of 40 library books, 12 are graphic novels. If the library has 600 books in all, about how many graphic novels are in the library?",
+      "kind": "numeric",
+      "answer": "180",
+      "hints": [
+        "Set up the sample fraction: 12 out of 40 books are graphic novels.",
+        "Multiply 12/40 (or 3/10) by 600 total books."
+      ],
+      "solution": [
+        "Sample fraction: 12/40 = 3/10 = 0.30.",
+        "Prediction for 600 books: 0.30 × 600 = 180 graphic novels."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 is the count in the 40-book sample. Scale it up to all 600 books in the library."
+        },
+        {
+          "answer": "15",
+          "feedback": "600 ÷ 40 = 15 is how many times larger the population is than the sample. Multiply 15 by 12."
+        },
+        {
+          "answer": "200",
+          "feedback": "Check 12/40: that simplifies to 3/10 (30%), not 1/3."
+        }
+      ]
+    },
+    {
+      "question": "Sample A has values 4, 6, 7, 8, 10 and Sample B has values 6, 8, 9, 10, 12. How many units higher is Sample B's mean than Sample A's mean?",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "Add each 5-number list and divide by 5 to find both means.",
+        "Subtract Sample A's mean from Sample B's mean."
+      ],
+      "solution": [
+        "Sample A mean: (4 + 6 + 7 + 8 + 10) ÷ 5 = 35 ÷ 5 = 7.",
+        "Sample B mean: (6 + 8 + 9 + 10 + 12) ÷ 5 = 45 ÷ 5 = 9.",
+        "Difference: 9 − 7 = 2."
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "7 is Sample A's mean. Subtract 7 from Sample B's mean (9)."
+        },
+        {
+          "answer": "9",
+          "feedback": "9 is Sample B's mean. Subtract Sample A's mean (7) from 9."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Why both samples must be random and fair",
+      "read": [
+        "A **comparative inference** leaps from two small samples to a statement about two huge **populations**—like all words in two books, or all students in two schools.",
+        "That leap works **only** when both samples are **random and representative**. If one sample is **biased** (for instance, picking only bold glossary words from a science book, or surveying only students standing outside the gym), any difference you see might come from how you picked the sample—not from a real difference in the populations.",
+        "Before you crunch any numbers, check: did every member of each population have a fair, equal chance of ending up in its sample?"
+      ],
+      "model": {
+        "caption": "Sampling plans for comparing word lengths in two books",
+        "rows": [
+          ["Sampling plan", "Fair for comparing?", "Why"],
+          ["Pick 20 random page numbers in each book, then pick 1 random word on each page", "Yes", "Every page and word has a fair shot"],
+          ["Pick 20 bold vocabulary words from Book A and 20 random words from Book B", "No (biased)", "Bold glossary words are unusually long, skewing Book A up"],
+          ["Pick the first 20 words of Chapter 1 in each book", "No (convenience)", "One opening paragraph might not match the rest of the book"]
+        ]
+      },
+      "example": {
+        "problem": "Maya wants to compare the typical daily homework minutes of 7th graders and 8th graders at Ridgeview Middle School. Which sampling plan supports a fair comparative inference?",
+        "steps": [
+          {
+            "say": "Plan 1: Ask 25 eighth graders in the honors math club and 25 randomly chosen seventh graders.",
+            "why": "Biased—honors club students aren't representative of all eighth graders at the school."
+          },
+          {
+            "say": "Plan 2: Survey the first 25 seventh graders and first 25 eighth graders arriving at 7:15 AM.",
+            "why": "Convenience sample—early arrivals may share habits (like catching an early bus or tutoring) that skew homework times."
+          },
+          {
+            "say": "Plan 3: Use a random number generator on the school roster to select 25 seventh graders and 25 eighth graders.",
+            "why": "Every seventh grader and every eighth grader has an equal chance of being chosen."
+          }
+        ],
+        "answer": "Plan 3 supports a fair comparative inference because both samples are random and representative."
+      },
+      "try_it": [
+        {
+          "question": "A coach wants to compare daily step counts of all 7th graders and all 8th graders at Oak Middle School. Which sampling method supports a valid comparative inference?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Randomly select 30 seventh graders and 30 eighth graders from the complete school roster.",
+            "Survey 30 seventh graders in the library and 30 eighth graders at track practice.",
+            "Ask 30 seventh-grade friends and 30 eighth-grade siblings.",
+            "Survey the first 30 students of each grade who walk past the cafeteria."
+          ],
+          "answer": "Randomly select 30 seventh graders and 30 eighth graders from the complete school roster.",
+          "hints": [
+            "Look for a method where every student in each grade has an equal chance of being selected.",
+            "Track practice, friends, and cafeteria lines all introduce bias."
+          ],
+          "solution": [
+            "Selecting randomly from the complete school roster gives every 7th and 8th grader an equal chance.",
+            "Track athletes walk/run far more than typical students, and friends or cafeteria lines are convenience samples."
+          ],
+          "wrong": [
+            {
+              "answer": "Survey 30 seventh graders in the library and 30 eighth graders at track practice.",
+              "feedback": "Track practice students naturally take many more steps than typical 8th graders—that mixes activity bias with grade level."
+            },
+            {
+              "answer": "Ask 30 seventh-grade friends and 30 eighth-grade siblings.",
+              "feedback": "Friends and siblings are convenience samples and don't represent the entire grade."
+            },
+            {
+              "answer": "Survey the first 30 students of each grade who walk past the cafeteria.",
+              "feedback": "Standing by one doorway at one time is a convenience sample, not a random sample."
+            }
+          ]
+        },
+        {
+          "question": "A student newspaper asks 30 students standing outside the school snack store and 30 randomly chosen students from the school roster how much they spend on snacks each week. Why can't this comparison support an inference about all students?",
+          "kind": "multiple_choice",
+          "choices": [
+            "The snack-store sample is biased toward students who buy snacks frequently.",
+            "30 students is not divisible by 4.",
+            "You must always survey every single student in the school to compare groups.",
+            "Random roster samples never work for money questions."
+          ],
+          "answer": "The snack-store sample is biased toward students who buy snacks frequently.",
+          "hints": [
+            "Think about who is standing right outside the snack store.",
+            "Do students who rarely buy snacks show up there as often?"
+          ],
+          "solution": [
+            "Students outside the snack store are already there to buy snacks, so that group exaggerates typical snack spending.",
+            "Comparing a biased convenience sample against a random sample ruins the comparison."
+          ],
+          "wrong": [
+            {
+              "answer": "30 students is not divisible by 4.",
+              "feedback": "Sample size doesn't need to divide by 4—the problem is where the first sample was collected."
+            },
+            {
+              "answer": "You must always survey every single student in the school to compare groups.",
+              "feedback": "Random samples of 30 work well without surveying everyone—as long as BOTH samples are random."
+            },
+            {
+              "answer": "Random roster samples never work for money questions.",
+              "feedback": "The roster sample was fine; the snack-store sample was the biased one."
+            }
+          ]
+        }
+      ],
+      "mentor": "Garbage in, garbage out: if even one of your two samples is biased, no fancy calculation afterward can fix the comparison!"
+    },
+    {
+      "heading": "Real difference vs. sampling variability",
+      "read": [
+        "Suppose you take two completely fair random samples—and their means aren't equal. Does that automatically prove the two populations are different? **No!**",
+        "Even if you drew two random samples from the **exact same book**, their means wouldn't match identically. That natural bounce from sample to sample is called **sampling variability**.",
+        "To tell whether two populations are **likely different**, measure the gap between the sample means against the **MAD** (using `|Mean 1 − Mean 2| ÷ MAD`): if the means are **2 or more MADs apart**, the populations are **likely different**; if they are **less than 1 MAD apart**, the small gap could be normal sampling variability."
+      ],
+      "model": {
+        "caption": "Random 10-word samples from Book A (Science) and Book B (Novel)",
+        "rows": [
+          ["Book", "Random 10-word sample lengths (letters)", "Mean", "MAD", "MAD multiple"],
+          ["Book A (Science)", "6, 6, 7, 7, 8, 8, 9, 9, 10, 10", "8.0", "1.2", "Diff = 8.0 − 5.0 = 3.0"],
+          ["Book B (Novel)", "3, 3, 4, 4, 5, 5, 6, 6, 7, 7", "5.0", "1.2", "3.0 ÷ 1.2 = 2.5 MADs → Likely different!"]
+        ]
+      },
+      "example": {
+        "problem": "Look at the random 10-word samples from Book A (Science) and Book B (Novel) in the table. Do these samples give strong evidence that Book A's words are typically longer than Book B's words?",
+        "steps": [
+          {
+            "say": "Check how the samples were chosen: 10 words randomly chosen from each book.",
+            "why": "Random samples let us infer about the whole books."
+          },
+          {
+            "say": "Find the difference between the sample means: 8.0 − 5.0 = 3.0 letters.",
+            "why": "Book A's sample mean is 3.0 letters higher."
+          },
+          {
+            "say": "Compare that difference to the MAD (1.2 letters): 3.0 ÷ 1.2 = 2.5 MADs.",
+            "why": "Dividing tells us how large the gap is compared to natural spread inside each book."
+          },
+          {
+            "say": "Make the inference: 2.5 MADs is at least 2 MADs, so there is very little overlap.",
+            "why": "A gap this large is unlikely to happen by random luck alone, so Book A likely has longer words overall."
+          }
+        ],
+        "answer": "Yes—the sample means are 2.5 MADs apart, giving strong evidence that Book A typically uses longer words than Book B."
+      },
+      "try_it": [
+        {
+          "question": "Random samples of 20 seventh graders and 20 eighth graders weigh their backpacks. The 7th-grade sample has a mean of 9.5 lb and a MAD of 2.0 lb. The 8th-grade sample has a mean of 10.3 lb and a MAD of 2.0 lb. What comparative inference is supported?",
+          "kind": "multiple_choice",
+          "choices": [
+            "The means are only 0.4 MADs apart, so the small gap could be sampling variability—not strong evidence of a real difference.",
+            "Eighth graders definitely carry heavier backpacks because 10.3 is greater than 9.5.",
+            "Every eighth grader carries a heavier backpack than every seventh grader.",
+            "The two samples have very little overlap because 10.3 − 9.5 = 0.8."
+          ],
+          "answer": "The means are only 0.4 MADs apart, so the small gap could be sampling variability—not strong evidence of a real difference.",
+          "hints": [
+            "Find (10.3 − 9.5) ÷ 2.0 to see how many MADs apart the sample means are.",
+            "When sample means are less than 1 MAD apart, can we be sure the whole populations differ?"
+          ],
+          "solution": [
+            "Difference of means: 10.3 − 9.5 = 0.8 lb.",
+            "MAD multiple: 0.8 ÷ 2.0 = 0.4 MADs.",
+            "Because 0.4 MADs is much less than 1 MAD, the groups overlap heavily and the 0.8-lb difference could well come from sampling variability."
+          ],
+          "wrong": [
+            {
+              "answer": "Eighth graders definitely carry heavier backpacks because 10.3 is greater than 9.5.",
+              "feedback": "Samples bounce around naturally! A gap of 0.4 MADs is too small to conclude a definite population difference."
+            },
+            {
+              "answer": "Every eighth grader carries a heavier backpack than every seventh grader.",
+              "feedback": "Even large mean differences never prove \"every\" individual beats every individual in the other group."
+            },
+            {
+              "answer": "The two samples have very little overlap because 10.3 − 9.5 = 0.8.",
+              "feedback": "0.8 divided by a MAD of 2.0 is 0.4 MADs—meaning a lot of overlap, not very little."
+            }
+          ]
+        },
+        {
+          "question": "In random samples of apples from two orchards, Orchard X has a mean weight of 160 g and a MAD of 8 g, while Orchard Y has a mean weight of 180 g and a MAD of 8 g. Express the difference in sample means as a multiple of the MAD.",
+          "kind": "numeric",
+          "answer": "2.5",
+          "hints": [
+            "Subtract the two sample means: 180 − 160.",
+            "Divide that difference by the MAD (8)."
+          ],
+          "solution": [
+            "Difference of sample means: 180 − 160 = 20 g.",
+            "MAD multiple: 20 ÷ 8 = 2.5 MADs (strong evidence Orchard Y's apples are typically heavier)."
+          ],
+          "wrong": [
+            {
+              "answer": "20",
+              "feedback": "20 g is the difference between the sample means. Divide 20 by the MAD (8)."
+            },
+            {
+              "answer": "0.4",
+              "feedback": "Divide the difference of means (20) by the MAD (8), not 8 by 20."
+            }
+          ]
+        }
+      ],
+      "mentor": "Two sample means will almost never match on the dot. Measuring the gap in MADs keeps you from getting fooled by normal sampling bounce!"
+    },
+    {
+      "heading": "Repeated samples and scaling up to populations",
+      "read": [
+        "Another way to check whether two populations genuinely differ is to draw **multiple random samples** from each population. If every sample from Population B sits clearly above every sample from Population A, the populations likely differ; if the sample centers cross back and forth, they likely don't.",
+        "You can also compare two populations using **sample proportions**—like `15 out of 50` versus `35 out of 50`—and scale each proportion up to predict how many items in each whole population share that trait.",
+        "Always remember that scaled-up predictions are **estimates**, because a different random sample would shift slightly."
+      ],
+      "model": {
+        "caption": "Three random 20-word samples from Book X and Book Y",
+        "rows": [
+          ["Trial", "Book X sample mean", "Book Y sample mean"],
+          ["Sample 1", "4.8 letters", "6.5 letters"],
+          ["Sample 2", "5.1 letters", "6.8 letters"],
+          ["Sample 3", "4.9 letters", "6.4 letters"]
+        ]
+      },
+      "example": {
+        "problem": "A park ranger takes random samples of 50 pine trees in North Woods and 50 pine trees in South Woods. In North Woods, 15 of 50 trees have pine cones; in South Woods, 35 of 50 trees have pine cones. Each forest has 800 pine trees. Estimate how many more trees have cones in South Woods than in North Woods.",
+        "steps": [
+          {
+            "say": "Scale North Woods' sample fraction to 800 trees: (15/50) × 800 = 0.30 × 800 = 240 trees.",
+            "why": "Multiply the sample proportion by the population size to estimate the total."
+          },
+          {
+            "say": "Scale South Woods' sample fraction to 800 trees: (35/50) × 800 = 0.70 × 800 = 560 trees.",
+            "why": "Do the same for the second population."
+          },
+          {
+            "say": "Find the difference: 560 − 240 = 320 trees.",
+            "why": "Since 70% vs. 30% in 50-tree random samples is a huge 40-percentage-point gap, South Woods likely has noticeably more cone-bearing trees."
+          }
+        ],
+        "answer": "About 320 more pine trees have cones in South Woods than in North Woods."
+      },
+      "try_it": [
+        {
+          "question": "In random samples of 40 students from two middle schools, 14 of 40 at West Middle walk to school, and 24 of 40 at East Middle walk to school. Both schools have 600 students. Based on these samples, about how many more students walk to school at East Middle than at West Middle?",
+          "kind": "numeric",
+          "answer": "150",
+          "hints": [
+            "Scale each sample fraction (14/40 and 24/40) up to 600 students.",
+            "Or find the difference in the sample (24 − 14 = 10 out of 40) and multiply by 600 ÷ 40."
+          ],
+          "solution": [
+            "West Middle estimate: (14/40) × 600 = 210 walkers.",
+            "East Middle estimate: (24/40) × 600 = 360 walkers.",
+            "Difference: 360 − 210 = 150 more walkers at East Middle."
+          ],
+          "wrong": [
+            {
+              "answer": "10",
+              "feedback": "10 is the difference inside the 40-student samples. Scale that up to all 600 students."
+            },
+            {
+              "answer": "210",
+              "feedback": "210 is West Middle's estimate alone. Subtract it from East Middle's estimate (360)."
+            },
+            {
+              "answer": "360",
+              "feedback": "360 is East Middle's estimate alone. Subtract West Middle's estimate (210) to find how many more."
+            }
+          ]
+        },
+        {
+          "question": "Three random 25-student samples from School A have mean sleep hours of 8.1, 8.3, and 8.0. Three random 25-student samples from School B have mean sleep hours of 7.9, 8.2, and 8.4. What comparative inference is supported?",
+          "kind": "multiple_choice",
+          "choices": [
+            "The two schools likely have very similar typical sleep hours, since their sample means overlap completely.",
+            "School A students definitely sleep more than School B students.",
+            "School B students definitely sleep more because 8.4 is the highest sample mean.",
+            "Every student at School A sleeps between 8.0 and 8.3 hours."
+          ],
+          "answer": "The two schools likely have very similar typical sleep hours, since their sample means overlap completely.",
+          "hints": [
+            "Compare the range of School A's sample means (8.0 to 8.3) with School B's (7.9 to 8.4).",
+            "Does either school stay consistently above the other across all three samples?"
+          ],
+          "solution": [
+            "School A's sample means run from 8.0 to 8.3 hours, and School B's run from 7.9 to 8.4 hours.",
+            "Neither school consistently tops the other—all six sample means sit right around 8.1–8.2 hours, pointing to similar populations."
+          ],
+          "wrong": [
+            {
+              "answer": "School A students definitely sleep more than School B students.",
+              "feedback": "Two of School B's samples (8.2 and 8.4) actually beat two of School A's samples (8.0 and 8.1)."
+            },
+            {
+              "answer": "School B students definitely sleep more because 8.4 is the highest sample mean.",
+              "feedback": "School B also had the lowest sample mean (7.9)—both schools' sample means sit in the same zone."
+            },
+            {
+              "answer": "Every student at School A sleeps between 8.0 and 8.3 hours.",
+              "feedback": "8.0, 8.1, and 8.3 are sample means, not individual students' sleep hours."
+            }
+          ]
+        }
+      ],
+      "mentor": "Repeated random samples let you see sampling variability with your own eyes: when the two groups' sample averages weave through each other, don't claim a real difference!"
+    }
+  ],
+  "mistake": {
+    "problem": "Tyler takes a random sample of 15 songs from Playlist A (mean length 3.2 min, MAD 0.8 min) and a random sample of 15 songs from Playlist B (mean length 3.5 min, MAD 0.8 min). Tyler concludes: \"Because 3.5 > 3.2, Playlist B definitely has longer songs overall.\"",
+    "work": [
+      "Playlist A sample mean = 3.2 min",
+      "Playlist B sample mean = 3.5 min",
+      "3.5 > 3.2, so Playlist B definitely has longer songs."
+    ],
+    "what_went_wrong": "Tyler ignored the MAD and sampling variability! The difference between the sample means is only 3.5 − 3.2 = 0.3 minutes, which is 0.3 ÷ 0.8 = 0.375 MADs—less than half of one MAD.",
+    "fix": "Compare the gap to the MAD first: 0.375 MADs is small enough to be normal sampling variability, so these samples do NOT prove Playlist B has longer songs overall."
+  },
+  "summary": [
+    "To compare two populations using samples, both samples must be random and representative—never biased or convenience samples.",
+    "Check the difference between sample centers against the MAD (or IQR): 2 or more MADs apart gives strong evidence the populations differ; less than 1 MAD apart could be sampling variability.",
+    "Repeated random samples and scaled sample proportions help compare populations, while keeping in mind that sample estimates always vary slightly."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A botanist wants to compare leaf widths of maple trees in North Park and South Park. Which sampling plan supports a fair comparative inference?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Label all maple trees in each park on a map, randomly select 25 trees per park, and measure 1 randomly picked leaf on each.",
+        "Measure the 25 largest leaves near the entrance of North Park and 25 random leaves in South Park.",
+        "Measure 25 leaves from one tree in North Park and 25 leaves from one tree in South Park.",
+        "Measure only sun-facing leaves in North Park and only shade-facing leaves in South Park."
+      ],
+      "answer": "Label all maple trees in each park on a map, randomly select 25 trees per park, and measure 1 randomly picked leaf on each.",
+      "hints": [
+        "Look for the plan where trees and leaves in BOTH parks are chosen randomly in the same fair way.",
+        "Reject plans that pick the largest leaves, a single tree, or sun vs. shade differently."
+      ],
+      "solution": [
+        "Randomly selecting 25 trees across each entire park and 1 random leaf per tree avoids location, size, and single-tree bias."
+      ],
+      "wrong": [
+        {
+          "answer": "Measure the 25 largest leaves near the entrance of North Park and 25 random leaves in South Park.",
+          "feedback": "Picking the largest leaves near the entrance biases North Park toward wider leaves."
+        },
+        {
+          "answer": "Measure 25 leaves from one tree in North Park and 25 leaves from one tree in South Park.",
+          "feedback": "One tree doesn't represent an entire park full of maple trees."
+        },
+        {
+          "answer": "Measure only sun-facing leaves in North Park and only shade-facing leaves in South Park.",
+          "feedback": "Using sun leaves in one park and shade leaves in the other mixes light differences with park differences."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Two random samples of delivery times are collected. Company 1 has a mean of 24 minutes and a MAD of 4 minutes. Company 2 has a mean of 34 minutes and a MAD of 4 minutes. Express the difference in sample means as a multiple of the MAD.",
+      "kind": "numeric",
+      "answer": "2.5",
+      "hints": [
+        "Find the difference between 34 and 24.",
+        "Divide that difference by the MAD (4)."
+      ],
+      "solution": [
+        "Difference of sample means: 34 − 24 = 10 minutes.",
+        "MAD multiple: 10 ÷ 4 = 2.5 MADs."
+      ],
+      "wrong": [
+        {
+          "answer": "10",
+          "feedback": "10 minutes is the raw difference between the means. Divide 10 by the MAD (4)."
+        },
+        {
+          "answer": "0.4",
+          "feedback": "Divide the difference of means (10) by the MAD (4), not 4 by 10."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Random samples of 30 shoppers at Store A and 30 shoppers at Store B record purchase totals. Store A's sample has a mean of $52 and a MAD of $6. Store B's sample has a mean of $55 and a MAD of $6. What should you infer?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The means are 0.5 MADs apart, so there is not strong evidence that the two stores' shoppers spend different amounts.",
+        "The means are 3 MADs apart, so Store B shoppers definitely spend more.",
+        "Store B shoppers spend $3 more on every single shopping trip.",
+        "Store A shoppers never spend as much as Store B shoppers."
+      ],
+      "answer": "The means are 0.5 MADs apart, so there is not strong evidence that the two stores' shoppers spend different amounts.",
+      "hints": [
+        "Divide the difference ($55 − $52) by the MAD ($6).",
+        "A multiple below 1 MAD means the gap could well come from sampling variability."
+      ],
+      "solution": [
+        "Difference of means: 55 − 52 = $3.",
+        "MAD multiple: 3 ÷ 6 = 0.5 MADs.",
+        "Because 0.5 MADs is less than 1 MAD, the two samples overlap heavily and don't show strong evidence of a real population difference."
+      ],
+      "wrong": [
+        {
+          "answer": "The means are 3 MADs apart, so Store B shoppers definitely spend more.",
+          "feedback": "$3 is the dollar difference between the means—divide $3 by the $6 MAD first."
+        },
+        {
+          "answer": "Store B shoppers spend $3 more on every single shopping trip.",
+          "feedback": "Even if populations differed, a mean difference never applies to every single trip."
+        },
+        {
+          "answer": "Store A shoppers never spend as much as Store B shoppers.",
+          "feedback": "With a 0.5-MAD gap, the two stores' spending distributions overlap heavily."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A researcher takes three random samples of 30 fish from Lake 1 and finds median lengths of 14, 15, and 16 inches. Three random samples of 30 fish from Lake 2 give median lengths of 21, 22, and 23 inches. What inference is supported?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Fish in Lake 2 are likely longer on average than fish in Lake 1, because every Lake 2 sample median sits well above every Lake 1 sample median.",
+        "Every fish in Lake 2 is longer than every fish in Lake 1.",
+        "The difference is probably sampling variability because both lakes had 3 samples.",
+        "Lake 1 has more fish than Lake 2."
+      ],
+      "answer": "Fish in Lake 2 are likely longer on average than fish in Lake 1, because every Lake 2 sample median sits well above every Lake 1 sample median.",
+      "hints": [
+        "Compare Lake 1's sample medians (14, 15, 16) with Lake 2's (21, 22, 23).",
+        "Notice how all three Lake 2 medians sit 5 to 9 inches above Lake 1's."
+      ],
+      "solution": [
+        "Across all three random samples, Lake 2's medians (21–23 in.) stay consistently 6–7 inches above Lake 1's medians (14–16 in.).",
+        "That consistent separation supports inferring that Lake 2 fish are likely longer on average (without claiming \"every\" fish)."
+      ],
+      "wrong": [
+        {
+          "answer": "Every fish in Lake 2 is longer than every fish in Lake 1.",
+          "feedback": "Sample medians describe typical lengths, not every individual fish in the lakes."
+        },
+        {
+          "answer": "The difference is probably sampling variability because both lakes had 3 samples.",
+          "feedback": "Within each lake the sample medians only wobble by 1 inch (14–16 and 21–23), while the gap between lakes is around 7 inches."
+        },
+        {
+          "answer": "Lake 1 has more fish than Lake 2.",
+          "feedback": "Sample medians measure fish length, not total population size."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Random samples of 50 pages from two magazines are checked for printing errors. Magazine X has 6 errors in its 50-page sample, and Magazine Y has 14 errors in its 50-page sample. Both magazines are 250 pages long. Based on these samples, about how many more printing errors would you expect in Magazine Y than in Magazine X?",
+      "kind": "numeric",
+      "answer": "40",
+      "hints": [
+        "Scale each 50-page error count up to 250 pages (250 ÷ 50 = 5 times as many pages).",
+        "Subtract Magazine X's predicted errors from Magazine Y's predicted errors."
+      ],
+      "solution": [
+        "Magazine X prediction: (6/50) × 250 = 6 × 5 = 30 errors.",
+        "Magazine Y prediction: (14/50) × 250 = 14 × 5 = 70 errors.",
+        "Difference: 70 − 30 = 40 more errors in Magazine Y."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "8 is the difference in the 50-page samples. Scale up to the full 250-page magazines."
+        },
+        {
+          "answer": "30",
+          "feedback": "30 is Magazine X's predicted error total. Subtract 30 from Magazine Y's total (70)."
+        },
+        {
+          "answer": "70",
+          "feedback": "70 is Magazine Y's predicted error total. Subtract Magazine X's total (30) from 70."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A student picks 5 random words from Novel A (lengths: 3, 4, 5, 6, 7 letters) and 5 random words from Novel B (lengths: 6, 7, 8, 9, 10 letters). Compute the sample means and MADs, then choose the supported comparative inference.",
+      "kind": "multiple_choice",
+      "choices": [
+        "The sample means are 2.5 MADs apart (5 vs. 8 letters, MAD 1.2), giving evidence that Novel B likely uses longer words on average.",
+        "The sample means are 0.4 MADs apart, so there is no evidence of a difference.",
+        "Every word in Novel B has more letters than every word in Novel A.",
+        "Novel B's words are less consistent because its mean is larger."
+      ],
+      "answer": "The sample means are 2.5 MADs apart (5 vs. 8 letters, MAD 1.2), giving evidence that Novel B likely uses longer words on average.",
+      "hints": [
+        "Find each mean (5 and 8) and the common MAD for distances 2, 1, 0, 1, 2.",
+        "Divide (8 − 5) by the MAD."
+      ],
+      "solution": [
+        "Novel A mean = (3 + 4 + 5 + 6 + 7) ÷ 5 = 5; Novel B mean = (6 + 7 + 8 + 9 + 10) ÷ 5 = 8.",
+        "Both have distances 2, 1, 0, 1, 2 from their mean, so MAD = 6 ÷ 5 = 1.2.",
+        "MAD multiple: (8 − 5) ÷ 1.2 = 3 ÷ 1.2 = 2.5 MADs, suggesting Novel B likely uses longer words on average."
+      ],
+      "wrong": [
+        {
+          "answer": "The sample means are 0.4 MADs apart, so there is no evidence of a difference.",
+          "feedback": "Divide the difference (3) by the MAD (1.2), not 1.2 by 3."
+        },
+        {
+          "answer": "Every word in Novel B has more letters than every word in Novel A.",
+          "feedback": "Even in the samples, Novel B's 6 and 7 overlap Novel A's 6 and 7—never claim \"every.\""
+        },
+        {
+          "answer": "Novel B's words are less consistent because its mean is larger.",
+          "feedback": "Both samples have the exact same MAD (1.2 letters), so they have the same consistency."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Random samples of 25 pumpkins from two farms are weighed. Farm 1's sample has a mean of 12.4 lb and a MAD of 1.5 lb. Farm 2's sample has a mean of 16.0 lb and a MAD of 1.5 lb. Express the difference in sample means as a multiple of the MAD.",
+      "kind": "numeric",
+      "answer": "2.4",
+      "hints": [
+        "Subtract Farm 1's mean from Farm 2's mean: 16.0 − 12.4.",
+        "Divide that difference by the MAD (1.5)."
+      ],
+      "solution": [
+        "Difference of sample means: 16.0 − 12.4 = 3.6 lb.",
+        "MAD multiple: 3.6 ÷ 1.5 = 2.4 MADs."
+      ],
+      "wrong": [
+        {
+          "answer": "3.6",
+          "feedback": "3.6 lb is the raw difference between the sample means. Divide 3.6 by the MAD (1.5)."
+        },
+        {
+          "answer": "1.5",
+          "feedback": "1.5 is the MAD. Divide the difference (3.6) by 1.5."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Elena wants to compare the shoe sizes of 7th graders and 9th graders. She samples 30 students from the 7th-grade boys' basketball tryouts and 30 randomly selected 9th graders from the school roster. Why is her comparative inference flawed?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The 7th-grade sample is biased toward boys and taller athletes, so it does not represent all 7th graders.",
+        "She used 30 students in each group instead of 30 total students.",
+        "Shoe sizes are whole numbers, so you cannot compare two populations with them.",
+        "Using the school roster for 9th graders makes the 9th-grade sample biased."
+      ],
+      "answer": "The 7th-grade sample is biased toward boys and taller athletes, so it does not represent all 7th graders.",
+      "hints": [
+        "Compare how she chose the 7th graders with how she chose the 9th graders.",
+        "Do boys' basketball players have typical shoe sizes for all 7th-grade boys and girls?"
+      ],
+      "solution": [
+        "Boys' basketball tryouts exclude girls and tend to attract taller students with larger feet.",
+        "Because the 7th-grade sample isn't random or representative, it ruins any fair comparison with 9th graders."
+      ],
+      "wrong": [
+        {
+          "answer": "She used 30 students in each group instead of 30 total students.",
+          "feedback": "Equal random samples of 30 per group are actually great—the flaw is who she sampled for 7th grade."
+        },
+        {
+          "answer": "Shoe sizes are whole numbers, so you cannot compare two populations with them.",
+          "feedback": "Numerical measurements like shoe sizes work fine for comparing populations."
+        },
+        {
+          "answer": "Using the school roster for 9th graders makes the 9th-grade sample biased.",
+          "feedback": "Selecting randomly from the school roster is fair—it's the basketball tryouts sample that is biased."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "When comparing two populations, why are larger random samples (like 80 items each) usually better than tiny random samples (like 6 items each)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Larger random samples have less sampling variability, so sample means stay closer to the true population means.",
+        "Larger samples eliminate the need for random selection.",
+        "Tiny samples always have a MAD of 0.",
+        "Larger samples guarantee that both populations will have equal means."
+      ],
+      "answer": "Larger random samples have less sampling variability, so sample means stay closer to the true population means.",
+      "hints": [
+        "Think about flipping a coin 6 times vs. 80 times—which gives a proportion closer to the true 50%?",
+        "How does sample size affect how much a sample mean bounces from sample to sample?"
+      ],
+      "solution": [
+        "Larger random samples reduce sampling variability, so each sample mean is a steadier, more reliable estimate of its population mean.",
+        "Note that size alone can't fix bias—random selection is still required!"
+      ],
+      "wrong": [
+        {
+          "answer": "Larger samples eliminate the need for random selection.",
+          "feedback": "A huge biased sample is still biased! Random selection is always required."
+        },
+        {
+          "answer": "Tiny samples always have a MAD of 0.",
+          "feedback": "A sample only has MAD = 0 if every single value in it is identical."
+        },
+        {
+          "answer": "Larger samples guarantee that both populations will have equal means.",
+          "feedback": "Larger samples help reveal true differences (or true similarity)—they don't force two populations to be equal."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "In a random sample of 40 seventh graders, 14 ride bikes to school. Out of 500 seventh graders in the school district, about how many ride bikes to school?",
+      "kind": "numeric",
+      "answer": "175",
+      "hints": [
+        "Find the fraction or decimal of bike riders in the sample: 14 ÷ 40.",
+        "Multiply that fraction (14/40 = 7/20 = 0.35) by 500."
+      ],
+      "solution": [
+        "Sample proportion: 14/40 = 7/20 = 0.35.",
+        "Prediction for 500 students: 0.35 × 500 = 175 students."
+      ],
+      "wrong": [
+        {
+          "answer": "14",
+          "feedback": "14 is the number in the 40-student sample. Scale up to all 500 students."
+        },
+        {
+          "answer": "140",
+          "feedback": "14 × 10 = 140 uses 400 students instead of 500. Notice 500 ÷ 40 = 12.5, so multiply 14 × 12.5."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Data set 1 is 5, 7, 9, 12, 14, 16, 19. Data set 2 is 8, 10, 11, 13, 15, 16, 18. How much larger is Data set 1's IQR than Data set 2's IQR?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Each ordered set has 7 values. Leave out the 4th value (median) to get a 3-value lower half and 3-value upper half.",
+        "Compute IQR = Q3 − Q1 for both sets, then subtract."
+      ],
+      "solution": [
+        "Data set 1: lower half (5, 7, 9) gives Q1 = 7; upper half (14, 16, 19) gives Q3 = 16. IQR = 16 − 7 = 9.",
+        "Data set 2: lower half (8, 10, 11) gives Q1 = 10; upper half (15, 16, 18) gives Q3 = 16. IQR = 16 − 10 = 6.",
+        "Difference: 9 − 6 = 3."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "9 is Data set 1's IQR. Subtract Data set 2's IQR (6) from 9."
+        },
+        {
+          "answer": "6",
+          "feedback": "6 is Data set 2's IQR. Subtract 6 from Data set 1's IQR (9)."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 is the difference of the full ranges (14 − 10), not the difference of the IQRs."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A researcher tests two typing apps using random samples of 30 users each. In Trial 1, App A has median 46 wpm (Q1 = 42, Q3 = 50) and App B has median 48 wpm (Q1 = 41, Q3 = 55). In a second random sample of 30 users each (Trial 2), App A has median 47 wpm and App B has median 46 wpm. Which comparative inference is best supported?",
+      "kind": "multiple_choice",
+      "choices": [
+        "There is no strong evidence that either app produces faster typists overall, because the medians are close, their middle 50% boxes overlap completely, and they trade places across random samples.",
+        "App B is clearly faster overall because its Trial 1 median (48) and Q3 (55) were highest.",
+        "App A is clearly faster overall because its median beat App B's in Trial 2.",
+        "App B causes every typist's speed to spread out by 14 wpm."
+      ],
+      "answer": "There is no strong evidence that either app produces faster typists overall, because the medians are close, their middle 50% boxes overlap completely, and they trade places across random samples.",
+      "hints": [
+        "Look at all three clues: how close the medians are, whether 42–50 overlaps 41–55, and what happened between Trial 1 and Trial 2.",
+        "If App B led in Trial 1 and App A led in Trial 2, what caused that flip?"
+      ],
+      "solution": [
+        "In Trial 1, App A's middle 50% (42–50) sits completely inside App B's middle 50% (41–55), and the medians differ by only 2 wpm compared to IQRs of 8 and 14.",
+        "In Trial 2, the medians flip (App A 47 vs. App B 46), confirming the tiny gap is normal sampling variability rather than a real difference."
+      ],
+      "wrong": [
+        {
+          "answer": "App B is clearly faster overall because its Trial 1 median (48) and Q3 (55) were highest.",
+          "feedback": "Trial 1's boxes overlap completely, and in Trial 2 App B actually fell behind App A (46 vs. 47)."
+        },
+        {
+          "answer": "App A is clearly faster overall because its median beat App B's in Trial 2.",
+          "feedback": "A 1-wpm edge in Trial 2 doesn't outweigh a 2-wpm loss in Trial 1—both shifts look like sampling variability."
+        },
+        {
+          "answer": "App B causes every typist's speed to spread out by 14 wpm.",
+          "feedback": "14 wpm is the IQR of Trial 1's sample, not a guaranteed effect on every typist."
+        }
+      ]
+    }
+  ]
+}

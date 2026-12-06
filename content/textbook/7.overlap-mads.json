@@ -1,0 +1,762 @@
+{
+  "version": 2,
+  "skill_id": "7.overlap-mads",
+  "title": "Measure Overlap in MADs",
+  "hook": "A middle school girls' volleyball team has a mean height of 65 inches, while the gymnastics team has a mean height of 61 inches. Four inches might not sound huge—until you check the MAD and find it is only 1.6 inches! When you measure that 4-inch gap using the MAD as your ruler, do these two teams overlap a lot, or barely at all?",
+  "goal": "I can express the difference between two means as a multiple of the MAD, and use that number to tell whether two groups overlap a lot or a little.",
+  "vocabulary": [
+    {
+      "term": "difference of means",
+      "meaning": "how far apart two group averages are, found by subtracting the smaller mean from the larger mean",
+      "example": "If Team A's mean is 65 in. and Team B's mean is 61 in., the difference of means is 65 − 61 = 4 in."
+    },
+    {
+      "term": "MAD (mean absolute deviation)",
+      "meaning": "the average distance of each data value from its group's mean",
+      "example": "A MAD of 1.6 in. means heights typically sit about 1.6 in. from the team mean."
+    },
+    {
+      "term": "multiple of the MAD",
+      "meaning": "how many MADs fit between the two means, found by dividing the difference of means by the MAD",
+      "example": "A 4-in. gap divided by a 1.6-in. MAD is 4 ÷ 1.6 = 2.5 MADs."
+    },
+    {
+      "term": "visual overlap",
+      "meaning": "how much two data sets share the same range of values on a dot plot or number line",
+      "example": "Groups separated by 0.5 MADs overlap heavily; groups separated by 2.5 MADs have very little overlap."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Two mini-golf players record 5 scores. Leo's scores are 32, 34, 35, 36, 38. Maya's scores are 36, 38, 39, 40, 42. How many strokes higher is Maya's mean than Leo's mean?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Find Leo's mean and Maya's mean by adding each player's 5 scores and dividing by 5.",
+        "Leo's mean is 35 and Maya's mean is 39. Now subtract."
+      ],
+      "solution": [
+        "Leo's mean: (32 + 34 + 35 + 36 + 38) ÷ 5 = 175 ÷ 5 = 35.",
+        "Maya's mean: (36 + 38 + 39 + 40 + 42) ÷ 5 = 195 ÷ 5 = 39.",
+        "Difference: 39 − 35 = 4 strokes."
+      ],
+      "wrong": [
+        {
+          "answer": "35",
+          "feedback": "35 is Leo's mean. Subtract Leo's mean from Maya's mean."
+        },
+        {
+          "answer": "39",
+          "feedback": "39 is Maya's mean. Subtract Leo's mean from 39 to find the difference."
+        },
+        {
+          "answer": "6",
+          "feedback": "6 is the range of each player's scores, not the difference between their means."
+        }
+      ]
+    },
+    {
+      "question": "Two baking classes measure cookie weights. Class A has a mean of 28 g and a MAD of 1.5 g. Class B has a mean of 28 g and a MAD of 4.5 g. What does the MAD tell you?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Class A's cookies are more consistent in weight because their average distance from 28 g is smaller.",
+        "Class B's cookies are more consistent in weight because 4.5 is larger than 1.5.",
+        "Class B's cookies weigh more on average than Class A's cookies.",
+        "Every cookie in Class A weighs between 26.5 g and 29.5 g."
+      ],
+      "answer": "Class A's cookies are more consistent in weight because their average distance from 28 g is smaller.",
+      "hints": [
+        "Both classes have the same mean (28 g), so focus on the MAD.",
+        "A smaller MAD means values cluster closer to the mean."
+      ],
+      "solution": [
+        "Class A's MAD (1.5 g) is smaller than Class B's MAD (4.5 g).",
+        "That means Class A's cookie weights stay closer to 28 g on average, so Class A is more consistent."
+      ],
+      "wrong": [
+        {
+          "answer": "Class B's cookies are more consistent in weight because 4.5 is larger than 1.5.",
+          "feedback": "A larger MAD means values spread out farther from the mean, making Class B less consistent."
+        },
+        {
+          "answer": "Class B's cookies weigh more on average than Class A's cookies.",
+          "feedback": "Both classes have the exact same mean of 28 g."
+        },
+        {
+          "answer": "Every cookie in Class A weighs between 26.5 g and 29.5 g.",
+          "feedback": "1.5 g is the average distance from 28 g, not the maximum distance—some cookies can sit farther away."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Using the MAD as a ruler",
+      "read": [
+        "Suppose two teams have means that are `4` inches apart. Is a `4`-inch gap big or small? On its own, `4` doesn't tell you! You need to compare that gap to how much the values inside each team bounce around.",
+        "When both groups have the same (or very similar) **MAD**, we use the MAD as a **ruler** to measure the gap between the two means: **Multiple of the MAD = (Difference between the two means) ÷ MAD**.",
+        "Always put the **difference of means** on top and the **MAD** on the bottom. If the MAD is `8`, a `4`-inch gap is only `4 ÷ 8 = 0.5` MADs. If the MAD is `1.6`, that same `4`-inch gap is `4 ÷ 1.6 = 2.5` MADs!"
+      ],
+      "model": {
+        "caption": "Why spread decides whether a 4-unit gap is small or large",
+        "rows": [
+          ["Scenario", "Mean 1", "Mean 2", "Difference", "MAD", "Multiple of the MAD"],
+          ["Wide spread", "65", "61", "4", "8", "4 ÷ 8 = 0.5 MADs"],
+          ["Tight spread", "65", "61", "4", "1.6", "4 ÷ 1.6 = 2.5 MADs"]
+        ]
+      },
+      "example": {
+        "problem": "The volleyball team has a mean height of 65 inches and a MAD of 1.6 inches. The gymnastics team has a mean height of 61 inches and a MAD of 1.6 inches. Express the difference between the two means as a multiple of the MAD.",
+        "steps": [
+          {
+            "say": "Find the positive difference between the two means: 65 − 61 = 4 inches.",
+            "why": "Subtract the smaller mean from the larger mean to get the gap between centers."
+          },
+          {
+            "say": "Identify the common MAD: 1.6 inches.",
+            "why": "The MAD is the ruler we use to measure how big the 4-inch gap is."
+          },
+          {
+            "say": "Divide the difference of means by the MAD: 4 ÷ 1.6 = 2.5.",
+            "why": "Notice 4 ÷ 1.6 is the same as 40 ÷ 16 = 2.5."
+          }
+        ],
+        "answer": "The difference between the two means is 2.5 times the MAD."
+      },
+      "try_it": [
+        {
+          "question": "Two spelling bee groups take a 20-word quiz. Group A has a mean of 16 and a MAD of 2. Group B has a mean of 11 and a MAD of 2. Express the difference between the two means as a multiple of the MAD.",
+          "kind": "numeric",
+          "answer": "2.5",
+          "hints": [
+            "First subtract the two means: 16 − 11.",
+            "Divide that difference by the MAD (2)."
+          ],
+          "solution": [
+            "Difference of means: 16 − 11 = 5.",
+            "Divide by the MAD: 5 ÷ 2 = 2.5."
+          ],
+          "wrong": [
+            {
+              "answer": "5",
+              "feedback": "5 is the difference between the means. Now divide 5 by the MAD (2)."
+            },
+            {
+              "answer": "0.4",
+              "feedback": "Flip the division: divide the difference of means by the MAD, not the MAD by the difference."
+            }
+          ]
+        },
+        {
+          "question": "Two tomato patches are harvested. Patch X has a mean of 18 tomatoes per plant and a MAD of 4. Patch Y has a mean of 15 tomatoes per plant and a MAD of 4. Express the difference between the means as a multiple of the MAD.",
+          "kind": "numeric",
+          "answer": "0.75",
+          "hints": [
+            "Subtract the two means: 18 − 15.",
+            "Divide that difference by 4 (answers as a decimal or fraction like 3/4 both work)."
+          ],
+          "solution": [
+            "Difference of means: 18 − 15 = 3.",
+            "Divide by the MAD: 3 ÷ 4 = 0.75 (or 3/4)."
+          ],
+          "wrong": [
+            {
+              "answer": "3",
+              "feedback": "3 is the difference between the two means. Divide by the MAD (4) to turn it into a multiple of the MAD."
+            },
+            {
+              "answer": "1.33",
+              "feedback": "You divided 4 ÷ 3 instead of 3 ÷ 4. Put the difference of means first, then divide by the MAD."
+            }
+          ]
+        }
+      ],
+      "mentor": "Here's a quick order check: Difference ÷ MAD. If you divide MAD ÷ Difference by accident, you'll measure how many gaps fit inside one MAD instead of how many MADs fit in the gap!"
+    },
+    {
+      "heading": "Reading overlap from the MAD multiple",
+      "read": [
+        "Once you know how many MADs apart the two means are, you can picture how much the two distributions **overlap** on a dot plot.",
+        "When the means are **less than 1 MAD apart** (like `0.5` MADs), the two groups have **a lot of overlap**—their dots pile on top of each other, so it's hard to tell which group a single value came from.",
+        "When the means are **between 1 and 2 MADs apart** (like `1.5` MADs), there is **moderate overlap**. When the means are **2 or more MADs apart** (like `2.5` or `3` MADs), there is **very little overlap**—the two groups show a noticeable separation!"
+      ],
+      "model": {
+        "caption": "What the MAD multiple tells you about overlap",
+        "rows": [
+          ["Multiple of the MAD", "Amount of overlap", "What it looks like on a dot plot"],
+          ["Less than 1 MAD (e.g., 0.5)", "A lot of overlap", "Groups mix heavily; centers sit inside each other's spread"],
+          ["1 to 2 MADs (e.g., 1.5)", "Moderate overlap", "One group is shifted higher, with a shared middle zone"],
+          ["2 or more MADs (e.g., 2.5 or 3)", "Very little overlap", "Clear separation; few values cross over"]
+        ]
+      },
+      "example": {
+        "problem": "Two swim squads time their 50-meter freestyle. Squad 1 has a mean of 34 s and a MAD of 2.5 s. Squad 2 has a mean of 35.5 s and a MAD of 2.5 s. Find the MAD multiple and describe the overlap.",
+        "steps": [
+          {
+            "say": "Find the difference of means: 35.5 − 34 = 1.5 s.",
+            "why": "This gives the distance between the two centers."
+          },
+          {
+            "say": "Divide by the MAD: 1.5 ÷ 2.5 = 0.6 MADs.",
+            "why": "Multiply both by 10 to see 15 ÷ 25 = 3/5 = 0.6."
+          },
+          {
+            "say": "Compare 0.6 to the overlap guide: 0.6 is less than 1 MAD.",
+            "why": "Since the centers are separated by less than one typical deviation, the two squads mix heavily."
+          }
+        ],
+        "answer": "The difference of means is 0.6 times the MAD, so the two squads have a lot of overlap."
+      },
+      "try_it": [
+        {
+          "question": "Two drone-racing teams time their laps. Team Alpha has a mean of 48 s and a MAD of 1.5 s. Team Beta has a mean of 52.5 s and a MAD of 1.5 s. Which statement describes their overlap?",
+          "kind": "multiple_choice",
+          "choices": [
+            "The means are 3 MADs apart, so the two teams have very little overlap.",
+            "The means are 0.33 MADs apart, so the two teams have a lot of overlap.",
+            "The means are 4.5 MADs apart, so the two teams have very little overlap.",
+            "The means are 3 MADs apart, so the two teams have a lot of overlap."
+          ],
+          "answer": "The means are 3 MADs apart, so the two teams have very little overlap.",
+          "hints": [
+            "First compute (52.5 − 48) ÷ 1.5.",
+            "Check whether your MAD multiple is less than 1 or 2 or more."
+          ],
+          "solution": [
+            "Difference of means: 52.5 − 48 = 4.5 s.",
+            "MAD multiple: 4.5 ÷ 1.5 = 3 MADs.",
+            "Since 3 is at least 2 MADs, the two teams have very little overlap."
+          ],
+          "wrong": [
+            {
+              "answer": "The means are 0.33 MADs apart, so the two teams have a lot of overlap.",
+              "feedback": "Check the division order: divide the difference (4.5) by the MAD (1.5), not 1.5 ÷ 4.5."
+            },
+            {
+              "answer": "The means are 4.5 MADs apart, so the two teams have very little overlap.",
+              "feedback": "4.5 seconds is the raw difference between the means—remember to divide 4.5 by the MAD (1.5)."
+            },
+            {
+              "answer": "The means are 3 MADs apart, so the two teams have a lot of overlap.",
+              "feedback": "You got the 3 MADs right! Remember that a larger MAD multiple (2 or more) means very little overlap, not a lot."
+            }
+          ]
+        },
+        {
+          "question": "Class 1 and Class 2 take a science quiz. Class 1 has a mean of 80 and a MAD of 5. Class 2 has a mean of 83 and a MAD of 5. How much do the two classes overlap?",
+          "kind": "multiple_choice",
+          "choices": [
+            "They have a lot of overlap because the means are 0.6 MADs apart.",
+            "They have very little overlap because the means are 3 MADs apart.",
+            "They have very little overlap because the means are 0.6 MADs apart.",
+            "They have moderate overlap because the means are 1.67 MADs apart."
+          ],
+          "answer": "They have a lot of overlap because the means are 0.6 MADs apart.",
+          "hints": [
+            "Find the difference of means (83 − 80) and divide by the MAD (5).",
+            "A multiple less than 1 MAD means a lot of overlap."
+          ],
+          "solution": [
+            "Difference of means: 83 − 80 = 3.",
+            "MAD multiple: 3 ÷ 5 = 0.6 MADs.",
+            "Because 0.6 is less than 1 MAD, the two classes have a lot of overlap."
+          ],
+          "wrong": [
+            {
+              "answer": "They have very little overlap because the means are 3 MADs apart.",
+              "feedback": "3 is the difference of the means in points. Divide 3 by the MAD (5) first."
+            },
+            {
+              "answer": "They have very little overlap because the means are 0.6 MADs apart.",
+              "feedback": "0.6 MADs is less than 1 MAD—close centers mean a lot of overlap, not very little."
+            },
+            {
+              "answer": "They have moderate overlap because the means are 1.67 MADs apart.",
+              "feedback": "You divided 5 ÷ 3 instead of 3 ÷ 5. Always put the difference of means on top."
+            }
+          ]
+        }
+      ],
+      "mentor": "Think of 2 MADs as a rough dividing line: once two means sit 2 or more MADs apart, the two groups noticeably pull away from each other."
+    },
+    {
+      "heading": "Finding the MAD first (and handling similar MADs)",
+      "read": [
+        "In many problems, you start with raw data lists instead of pre-computed numbers. Then the path has three clear legs: find both **means**, find the **MAD**, and divide the difference of means by the MAD.",
+        "What if the two groups have **slightly different MADs** (for instance, `2.2` and `2.6`)? When variabilities are similar, average the two MADs (`(2.2 + 2.6) ÷ 2 = 2.4`) and divide the difference of means by that average MAD.",
+        "Take your time finding each deviation `|value − mean|` carefully—if every step stays neat, the final division clicks right into place."
+      ],
+      "model": {
+        "caption": "From raw data lists to MAD multiple (trail mix bag weights in oz)",
+        "rows": [
+          ["Group", "Values (oz)", "Mean", "Distances from mean", "MAD"],
+          ["Mix A", "8, 9, 10, 11, 12", "10", "2, 1, 0, 1, 2", "6 ÷ 5 = 1.2 oz"],
+          ["Mix B", "11, 12, 13, 14, 15", "13", "2, 1, 0, 1, 2", "6 ÷ 5 = 1.2 oz"],
+          ["Compare", "Diff = 13 − 10 = 3", "—", "MAD = 1.2", "3 ÷ 1.2 = 2.5 MADs (very little overlap)"]
+        ]
+      },
+      "example": {
+        "problem": "Two chess clubs record daily puzzle scores for 5 members: Knights (10, 12, 14, 16, 18) and Bishops (16, 18, 20, 22, 24). Find each mean, the common MAD, and express the difference between the means as a multiple of the MAD.",
+        "steps": [
+          {
+            "say": "Find both means: Knights = (10 + 12 + 14 + 16 + 18) ÷ 5 = 14; Bishops = (16 + 18 + 20 + 22 + 24) ÷ 5 = 20.",
+            "why": "Adding and dividing by 5 gives each group's center."
+          },
+          {
+            "say": "Find the difference of means: 20 − 14 = 6.",
+            "why": "This is the gap we want to measure in MADs."
+          },
+          {
+            "say": "Find the MAD for Knights (and check Bishops): distances from 14 are 4, 2, 0, 2, 4, summing to 12. MAD = 12 ÷ 5 = 2.4. Bishops have the same distances from 20, so MAD = 2.4 too.",
+            "why": "Averaging all 5 positive deviations gives the MAD."
+          },
+          {
+            "say": "Divide the difference by the MAD: 6 ÷ 2.4 = 2.5.",
+            "why": "6 ÷ 2.4 = 60 ÷ 24 = 2.5 MADs, showing very little overlap."
+          }
+        ],
+        "answer": "Means are 14 and 20, common MAD is 2.4, and the means are 2.5 MADs apart."
+      },
+      "try_it": [
+        {
+          "question": "Two groups of 4 seedlings grow for two weeks (heights in cm). Group 1: 6, 8, 10, 12. Group 2: 9, 11, 13, 15. Express the difference between the two means as a multiple of the MAD.",
+          "kind": "numeric",
+          "answer": "1.5",
+          "hints": [
+            "Find both means first (both sets have 4 numbers).",
+            "Next find each value's distance from its mean, average those 4 distances to get the MAD, and divide the difference of means by the MAD."
+          ],
+          "solution": [
+            "Group 1 mean: (6 + 8 + 10 + 12) ÷ 4 = 36 ÷ 4 = 9. Group 2 mean: (9 + 11 + 13 + 15) ÷ 4 = 48 ÷ 4 = 12.",
+            "Difference of means: 12 − 9 = 3.",
+            "Distances from 9 in Group 1: 3, 1, 1, 3 → MAD = 8 ÷ 4 = 2 (Group 2 also has MAD = 2).",
+            "MAD multiple: 3 ÷ 2 = 1.5."
+          ],
+          "wrong": [
+            {
+              "answer": "3",
+              "feedback": "3 is the difference between the two means. Remember to find the MAD (2) and divide 3 by 2."
+            },
+            {
+              "answer": "2",
+              "feedback": "2 is the MAD itself. Now divide the difference of means (3) by 2."
+            }
+          ]
+        },
+        {
+          "question": "Team Red has a mean of 50 points and a MAD of 2.2 points. Team Blue has a mean of 56 points and a MAD of 2.6 points. Using the average of the two MADs, express the difference between the means as a multiple of the MAD.",
+          "kind": "numeric",
+          "answer": "2.5",
+          "hints": [
+            "First average the two MADs: (2.2 + 2.6) ÷ 2.",
+            "Divide the difference between the means (56 − 50) by that average MAD."
+          ],
+          "solution": [
+            "Average MAD: (2.2 + 2.6) ÷ 2 = 4.8 ÷ 2 = 2.4.",
+            "Difference of means: 56 − 50 = 6.",
+            "MAD multiple: 6 ÷ 2.4 = 2.5."
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "6 is the raw difference between the means. Divide 6 by the average MAD."
+            },
+            {
+              "answer": "1.25",
+              "feedback": "Remember to divide the sum of the two MADs by 2 before dividing into 6 (average MAD is 2.4, not 4.8)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Check your arithmetic at each leg—mean, MAD, then divide—and the whole problem stays crystal clear."
+    }
+  ],
+  "mistake": {
+    "problem": "Devon compares two reading groups: Group A has a mean of 24 pages and a MAD of 3 pages. Group B has a mean of 30 pages and a MAD of 3 pages. Devon writes: \"3 ÷ 6 = 0.5, so the groups overlap a lot.\"",
+    "work": [
+      "Difference of means = 30 − 24 = 6",
+      "MAD = 3",
+      "3 ÷ 6 = 0.5 MADs → a lot of overlap"
+    ],
+    "what_went_wrong": "Devon divided the MAD by the difference of means (3 ÷ 6) instead of dividing the difference of means by the MAD (6 ÷ 3). That flipped the answer from greater than 1 to less than 1!",
+    "fix": "Divide the difference of means by the MAD: 6 ÷ 3 = 2 MADs. Because the means are 2 MADs apart, the two groups actually have very little overlap."
+  },
+  "summary": [
+    "To measure the gap between two means relative to spread, compute Multiple of the MAD = |Mean 1 − Mean 2| ÷ MAD.",
+    "Less than 1 MAD apart means a lot of overlap; 1 to 2 MADs means moderate overlap; 2 or more MADs apart means very little overlap (clear separation).",
+    "When two groups have slightly different MADs, average the two MADs to get the ruler for comparing their means."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Group 1 has a mean of 42 and a MAD of 4. Group 2 has a mean of 48 and a MAD of 4. Express the difference between the two means as a multiple of the MAD.",
+      "kind": "numeric",
+      "answer": "1.5",
+      "hints": [
+        "Subtract the two means: 48 − 42.",
+        "Divide the difference by the MAD (4)."
+      ],
+      "solution": [
+        "Difference of means: 48 − 42 = 6.",
+        "MAD multiple: 6 ÷ 4 = 1.5."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "6 is the difference between the means. Divide 6 by the MAD (4)."
+        },
+        {
+          "answer": "0.67",
+          "feedback": "Divide the difference (6) by the MAD (4), not 4 by 6."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Sample A has a mean of 75 and a MAD of 6. Sample B has a mean of 72 and a MAD of 6. Express the difference between the two means as a multiple of the MAD.",
+      "kind": "numeric",
+      "answer": "0.5",
+      "hints": [
+        "Find the positive difference between 75 and 72.",
+        "Divide that difference by 6."
+      ],
+      "solution": [
+        "Difference of means: 75 − 72 = 3.",
+        "MAD multiple: 3 ÷ 6 = 0.5 (or 1/2)."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "You divided 6 ÷ 3 instead of 3 ÷ 6. Put the difference of means on top."
+        },
+        {
+          "answer": "3",
+          "feedback": "3 is the difference between the means. Divide by the MAD (6)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Team Tigers has a mean of 19 points and a MAD of 2 points. Team Lions has a mean of 26 points and a MAD of 2 points. What is the MAD multiple, and how much do the teams overlap?",
+      "kind": "multiple_choice",
+      "choices": [
+        "3.5 MADs apart; very little overlap",
+        "3.5 MADs apart; a lot of overlap",
+        "7 MADs apart; very little overlap",
+        "0.29 MADs apart; a lot of overlap"
+      ],
+      "answer": "3.5 MADs apart; very little overlap",
+      "hints": [
+        "Compute (26 − 19) ÷ 2.",
+        "Is the result less than 1, or 2 or more?"
+      ],
+      "solution": [
+        "Difference of means: 26 − 19 = 7.",
+        "MAD multiple: 7 ÷ 2 = 3.5.",
+        "Since 3.5 is greater than 2 MADs, there is very little overlap."
+      ],
+      "wrong": [
+        {
+          "answer": "3.5 MADs apart; a lot of overlap",
+          "feedback": "Check the overlap rule: 2 or more MADs apart means very little overlap, not a lot."
+        },
+        {
+          "answer": "7 MADs apart; very little overlap",
+          "feedback": "7 is the raw difference between the means—divide 7 by the MAD (2)."
+        },
+        {
+          "answer": "0.29 MADs apart; a lot of overlap",
+          "feedback": "Divide the difference (7) by the MAD (2), not 2 ÷ 7."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Class X has a mean of 54 and a MAD of 4. Class Y has a mean of 56 and a MAD of 4. Which description of their overlap is accurate?",
+      "kind": "multiple_choice",
+      "choices": [
+        "A lot of overlap, because the means are 0.5 MADs apart.",
+        "Very little overlap, because the means are 2 MADs apart.",
+        "Very little overlap, because the means are 0.5 MADs apart.",
+        "No overlap at all, because their means are different."
+      ],
+      "answer": "A lot of overlap, because the means are 0.5 MADs apart.",
+      "hints": [
+        "Find (56 − 54) ÷ 4.",
+        "Less than 1 MAD apart means a lot of overlap."
+      ],
+      "solution": [
+        "Difference of means: 56 − 54 = 2.",
+        "MAD multiple: 2 ÷ 4 = 0.5 MADs.",
+        "Because 0.5 is less than 1 MAD, the two classes have a lot of overlap."
+      ],
+      "wrong": [
+        {
+          "answer": "Very little overlap, because the means are 2 MADs apart.",
+          "feedback": "2 is the difference between the means before dividing by the MAD (4)."
+        },
+        {
+          "answer": "Very little overlap, because the means are 0.5 MADs apart.",
+          "feedback": "0.5 MADs is small (less than 1), so the distributions sit mostly on top of each other."
+        },
+        {
+          "answer": "No overlap at all, because their means are different.",
+          "feedback": "Different means almost always still overlap when they are close compared to the MAD."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Four batteries from Brand A lasted 10, 12, 12, and 14 hours. Four batteries from Brand B lasted 14, 16, 16, and 18 hours. Express the difference between their means as a multiple of the MAD.",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Find Brand A's mean and Brand B's mean first.",
+        "Find the MAD of Brand A (it equals Brand B's MAD), then divide the difference of means by that MAD."
+      ],
+      "solution": [
+        "Brand A mean = (10 + 12 + 12 + 14) ÷ 4 = 12 hr. Brand B mean = (14 + 16 + 16 + 18) ÷ 4 = 16 hr.",
+        "Difference of means: 16 − 12 = 4 hr.",
+        "Brand A distances from 12: 2, 0, 0, 2 → MAD = (2 + 0 + 0 + 2) ÷ 4 = 1 hr (Brand B also has MAD = 1 hr).",
+        "MAD multiple: 4 ÷ 1 = 4."
+      ],
+      "wrong": [
+        {
+          "answer": "1",
+          "feedback": "1 is the MAD. Divide the difference between the two means by 1."
+        },
+        {
+          "answer": "2",
+          "feedback": "Check the MAD carefully: remember to include the two 0 distances and divide the sum of distances by all 4 batteries."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two archery squads shoot 5 arrows each. Squad 1 scores 7, 8, 9, 10, 11. Squad 2 scores 10, 11, 12, 13, 14. Find each mean and the MAD, then express the difference between the two means as a multiple of the MAD.",
+      "kind": "numeric",
+      "answer": "2.5",
+      "hints": [
+        "Squad 1's mean is 9 and Squad 2's mean is 12.",
+        "Distances from the mean in both squads are 2, 1, 0, 1, 2. Average those 5 distances to get the MAD, then divide 3 by the MAD."
+      ],
+      "solution": [
+        "Squad 1 mean = 45 ÷ 5 = 9; Squad 2 mean = 60 ÷ 5 = 12. Difference = 12 − 9 = 3.",
+        "Distances from the mean: 2, 1, 0, 1, 2 → sum = 6 → MAD = 6 ÷ 5 = 1.2.",
+        "MAD multiple: 3 ÷ 1.2 = 2.5."
+      ],
+      "wrong": [
+        {
+          "answer": "1.2",
+          "feedback": "1.2 is the MAD. Now divide the difference of means (3) by 1.2."
+        },
+        {
+          "answer": "3",
+          "feedback": "3 is the raw difference between the two means. Divide 3 by the MAD (1.2)."
+        },
+        {
+          "answer": "2",
+          "feedback": "Check the MAD: 6 ÷ 5 = 1.2 (don't drop the 0 distance to divide by 4)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A science class tests two plant foods. Plants with Food A have a mean height of 22 cm and a MAD of 3.6 cm. Plants with Food B have a mean height of 25.6 cm and a MAD of 4.4 cm. Using the average of the two MADs, what is the MAD multiple and what does it show?",
+      "kind": "multiple_choice",
+      "choices": [
+        "0.9 MADs; the two groups overlap a lot, so Food B doesn't clearly separate from Food A.",
+        "0.9 MADs; the two groups have very little overlap.",
+        "3.6 MADs; Food B clearly outperforms Food A with almost no overlap.",
+        "1.11 MADs; the two groups have no overlap."
+      ],
+      "answer": "0.9 MADs; the two groups overlap a lot, so Food B doesn't clearly separate from Food A.",
+      "hints": [
+        "First find the average MAD: (3.6 + 4.4) ÷ 2.",
+        "Divide the difference of means (25.6 − 22) by that average MAD."
+      ],
+      "solution": [
+        "Average MAD: (3.6 + 4.4) ÷ 2 = 8.0 ÷ 2 = 4.0 cm.",
+        "Difference of means: 25.6 − 22 = 3.6 cm.",
+        "MAD multiple: 3.6 ÷ 4.0 = 0.9 MADs.",
+        "Since 0.9 is less than 1 MAD, the two groups overlap a lot."
+      ],
+      "wrong": [
+        {
+          "answer": "0.9 MADs; the two groups have very little overlap.",
+          "feedback": "You got 0.9 MADs right! Since 0.9 is less than 1 MAD, the groups overlap a lot, not a little."
+        },
+        {
+          "answer": "3.6 MADs; Food B clearly outperforms Food A with almost no overlap.",
+          "feedback": "3.6 cm is the difference between the means before dividing by the average MAD (4.0 cm)."
+        },
+        {
+          "answer": "1.11 MADs; the two groups have no overlap.",
+          "feedback": "Divide the difference (3.6) by the average MAD (4.0), not 4.0 ÷ 3.6."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Zoe reads that Group X has a mean of 20 and Group Y has a mean of 25, and immediately says: \"These two groups have very little overlap because 5 is a big difference.\" What did Zoe forget to check?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The MAD (or spread) of the groups—if the MAD is 6, a gap of 5 is less than 1 MAD and the groups overlap a lot.",
+        "The mode of each group, because overlap depends only on the most frequent value.",
+        "Whether 25 minus 20 is an even number.",
+        "Nothing—a difference of 5 always means very little overlap in any data set."
+      ],
+      "answer": "The MAD (or spread) of the groups—if the MAD is 6, a gap of 5 is less than 1 MAD and the groups overlap a lot.",
+      "hints": [
+        "Can you tell if 5 units is big or small without knowing the spread?",
+        "Compare what happens if MAD = 1 versus if MAD = 8."
+      ],
+      "solution": [
+        "A difference between two means only tells part of the story.",
+        "Without dividing by the MAD (or checking spread), you cannot tell whether 5 units is a huge separation or smaller than typical variation."
+      ],
+      "wrong": [
+        {
+          "answer": "The mode of each group, because overlap depends only on the most frequent value.",
+          "feedback": "Overlap compares the gap between centers to the spread (MAD or IQR), not the mode."
+        },
+        {
+          "answer": "Whether 25 minus 20 is an even number.",
+          "feedback": "Whether a difference is odd or even has nothing to do with overlap."
+        },
+        {
+          "answer": "Nothing—a difference of 5 always means very little overlap in any data set.",
+          "feedback": "Think about test scores out of 100 with a MAD of 10: means of 80 and 85 differ by 5, yet they overlap heavily (0.5 MADs)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why do we DIVIDE the difference of means by the MAD instead of SUBTRACTING the MAD from the difference?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Dividing measures how many typical deviations fit between the two centers, which works for any units or scale.",
+        "Subtracting always gives a negative number.",
+        "Dividing always produces a whole number.",
+        "MAD and mean are measured in different units, so you can't subtract them."
+      ],
+      "answer": "Dividing measures how many typical deviations fit between the two centers, which works for any units or scale.",
+      "hints": [
+        "Think about measuring a table's length using a 10-cm stick—do you subtract 10 cm or divide by 10 cm?",
+        "What happens if you convert heights from inches to centimeters? Does the ratio stay the same?"
+      ],
+      "solution": [
+        "Dividing by the MAD turns the MAD into a unit of measure (a ruler), showing how many MADs separate the means.",
+        "That ratio stays identical whether you measure in inches, centimeters, seconds, or points."
+      ],
+      "wrong": [
+        {
+          "answer": "Subtracting always gives a negative number.",
+          "feedback": "When the gap is bigger than the MAD, subtracting gives a positive number—it still wouldn't tell you the scale-free ratio."
+        },
+        {
+          "answer": "Dividing always produces a whole number.",
+          "feedback": "Dividing often gives decimals like 0.6 or 2.5, which are still exact MAD multiples."
+        },
+        {
+          "answer": "MAD and mean are measured in different units, so you can't subtract them.",
+          "feedback": "Both the mean and the MAD actually use the exact same units as the data (inches, seconds, points)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the MAD (mean absolute deviation) of this data set: 12, 15, 16, 17, 20.",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "First find the mean of all 5 numbers.",
+        "Find each number's positive distance from the mean, add those 5 distances, and divide by 5."
+      ],
+      "solution": [
+        "Mean: (12 + 15 + 16 + 17 + 20) ÷ 5 = 80 ÷ 5 = 16.",
+        "Distances from 16: 4, 1, 0, 1, 4.",
+        "MAD = (4 + 1 + 0 + 1 + 4) ÷ 5 = 10 ÷ 5 = 2."
+      ],
+      "wrong": [
+        {
+          "answer": "16",
+          "feedback": "16 is the mean. Now find the average distance from 16."
+        },
+        {
+          "answer": "8",
+          "feedback": "8 is the range (20 − 12), not the MAD."
+        },
+        {
+          "answer": "10",
+          "feedback": "10 is the sum of the distances from the mean. Divide 10 by 5."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Two bus routes have the same median travel time of 22 minutes. Route A has an IQR of 2 minutes, and Route B has an IQR of 9 minutes. Which route is more consistent, and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Route A, because its smaller IQR shows its middle 50% of trips stay much closer together.",
+        "Route B, because its larger IQR covers more possible travel times.",
+        "Route B, because 9 minutes is faster than 2 minutes.",
+        "Neither—both routes are equally consistent because their medians are equal."
+      ],
+      "answer": "Route A, because its smaller IQR shows its middle 50% of trips stay much closer together.",
+      "hints": [
+        "Remember what IQR measures: spread of the middle half of trips.",
+        "Smaller spread means more predictable, consistent times."
+      ],
+      "solution": [
+        "Both routes have the same median (22 minutes), so their typical times match.",
+        "Route A's IQR (2 minutes) is much smaller than Route B's (9 minutes), so Route A's travel times stay tightly clustered."
+      ],
+      "wrong": [
+        {
+          "answer": "Route B, because its larger IQR covers more possible travel times.",
+          "feedback": "Covering a wider range of times means less predictable, not more consistent."
+        },
+        {
+          "answer": "Route B, because 9 minutes is faster than 2 minutes.",
+          "feedback": "IQR measures spread, not travel time! Both routes have a median travel time of 22 minutes."
+        },
+        {
+          "answer": "Neither—both routes are equally consistent because their medians are equal.",
+          "feedback": "Equal medians mean the same typical time, not the same consistency."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Two coding teams time 5 bug-fixes (in minutes). Team Byte: 14, 16, 18, 20, 22. Team Pixel: 21, 24, 27, 30, 33. Find each team's mean and MAD, then express the difference between the two means as a multiple of the AVERAGE of the two MADs.",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "First find the mean and MAD for each of the two 5-value lists.",
+        "Next average the two MADs together, then divide the difference between the two means by that average MAD."
+      ],
+      "solution": [
+        "Team Byte: mean = (14 + 16 + 18 + 20 + 22) ÷ 5 = 18. Distances: 4, 2, 0, 2, 4 → MAD = 12 ÷ 5 = 2.4.",
+        "Team Pixel: mean = (21 + 24 + 27 + 30 + 33) ÷ 5 = 27. Distances: 6, 3, 0, 3, 6 → MAD = 18 ÷ 5 = 3.6.",
+        "Average MAD: (2.4 + 3.6) ÷ 2 = 6.0 ÷ 2 = 3.0.",
+        "Difference of means: 27 − 18 = 9. MAD multiple: 9 ÷ 3.0 = 3."
+      ],
+      "wrong": [
+        {
+          "answer": "3.75",
+          "feedback": "It looks like you divided by Team Byte's MAD (2.4) alone instead of the average of both MADs (3.0)."
+        },
+        {
+          "answer": "2.5",
+          "feedback": "It looks like you divided by Team Pixel's MAD (3.6) alone instead of the average of both MADs (3.0)."
+        },
+        {
+          "answer": "1.5",
+          "feedback": "Remember to divide the sum of the two MADs (2.4 + 3.6 = 6.0) by 2 before dividing into 9."
+        }
+      ]
+    }
+  ]
+}
