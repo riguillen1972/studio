@@ -1,0 +1,735 @@
+{
+  "version": 2,
+  "skill_id": "7.compare-dot-plots",
+  "title": "Compare Dot Plots",
+  "hook": "Two middle school volleyball teams—the Aces and the Spikers—recorded how many serves out of 12 each of 9 players landed in during warm-ups. Instead of listing 18 separate scores, the coach stacked two dot plots over the same number line from 5 to 11. From the dot counts alone, how can you tell which team has the higher center, which is more spread out, and how much the two teams overlap?",
+  "goal": "I can compare two dot plots given as value counts by finding their centers, measuring their spreads, and describing how much they overlap.",
+  "vocabulary": [
+    {
+      "term": "dot plot",
+      "meaning": "a number-line graph where each dot stands for one data value stacked above its number",
+      "example": "7 (3 dots) means three players landed 7 serves."
+    },
+    {
+      "term": "cluster",
+      "meaning": "a group of data values packed close together on a dot plot",
+      "example": "Most Aces landed between 6 and 8 serves, forming a cluster around 7."
+    },
+    {
+      "term": "range (spread)",
+      "meaning": "the total span from the least value with a dot to the greatest value with a dot (greatest − least)",
+      "example": "Dots from 5 to 9 have a range of 9 − 5 = 4."
+    },
+    {
+      "term": "overlap",
+      "meaning": "the shared interval of values where both dot plots have data points",
+      "example": "If Group A runs from 5 to 9 and Group B runs from 7 to 11, their overlap is from 7 to 9."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A dot plot shows how many books 12 students checked out this month:\n• 1 book: 2 dots\n• 2 books: 4 dots\n• 3 books: 3 dots\n• 4 books: 2 dots\n• 5 books: 1 dot\nWhat **fraction** of the students checked out 3 or more books?",
+      "kind": "numeric",
+      "answer": "1/2",
+      "hints": [
+        "Count how many dots sit at 3, 4, and 5 books combined.",
+        "Divide that count by the total number of students (12), and simplify the fraction."
+      ],
+      "solution": [
+        "Students with 3 or more books: 3 + 2 + 1 = 6 students.",
+        "Total students: 2 + 4 + 3 + 2 + 1 = 12 students.",
+        "Fraction: 6/12 = 1/2."
+      ],
+      "wrong": [
+        {
+          "answer": "1/4",
+          "feedback": "1/4 (3/12) counts only students with 3 books. Include 4 and 5 books too for '3 or more'."
+        },
+        {
+          "answer": "3/5",
+          "feedback": "Count the number of DOTS (students), not the number of labels (3, 4, 5 out of 1, 2, 3, 4, 5)."
+        },
+        {
+          "answer": "6",
+          "feedback": "6 is the count of students with 3 or more books. Write it as a fraction out of 12."
+        }
+      ]
+    },
+    {
+      "question": "A dot plot records daily pull-ups for 9 gym students:\n• 3 pull-ups: 1 dot\n• 4 pull-ups: 2 dots\n• 5 pull-ups: 3 dots\n• 6 pull-ups: 2 dots\n• 7 pull-ups: 1 dot\nWhat is the **median** number of pull-ups?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "With 9 dots in order from left to right, which dot position is right in the middle?",
+        "Count 5 dots from the left: 1 dot at 3, 2 dots at 4 (that's 3 dots so far)—where do dots 4, 5, and 6 land?"
+      ],
+      "solution": [
+        "There are 9 dots, so the median is the 5th dot from the left.",
+        "Dots 1 is at 3; dots 2–3 are at 4; dots 4–6 are at 5.",
+        "The 5th dot sits at 5 pull-ups."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "Count the total dots from left to right, including every stacked dot: the 5th of 9 dots sits past 4."
+        },
+        {
+          "answer": "3",
+          "feedback": "3 is the highest stack height (3 dots), not the value on the number line where the middle dot sits."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Comparing centers of two dot plots",
+      "read": [
+        "When two dot plots are described as value counts, every dot counts as one data point. Before comparing anything, check how many dots each plot has in all.",
+        "To compare **centers**, find each plot's **median** (or **mean** when balanced). For the median, count dots from left to right: if there are `n` dots and `n` is odd, find the middle dot at position `(n + 1) ÷ 2`; if `n` is even, average the two middle dots at positions `n ÷ 2` and `n ÷ 2 + 1`.",
+        "A higher center means that group tends to have larger values—even if individual values from the two groups mix together."
+      ],
+      "model": {
+        "caption": "Volleyball serves landed out of 12 (9 players per team)",
+        "rows": [
+          ["Serves landed", "5", "6", "7", "8", "9", "10", "11"],
+          ["Aces (dots)", "1", "2", "3", "2", "1", "0", "0"],
+          ["Spikers (dots)", "0", "0", "1", "2", "3", "2", "1"]
+        ]
+      },
+      "example": {
+        "problem": "Compare the centers of the Aces and Spikers in the table above using their medians.",
+        "steps": [
+          {
+            "say": "Count total dots per team: Aces = 1 + 2 + 3 + 2 + 1 = 9 dots; Spikers = 1 + 2 + 3 + 2 + 1 = 9 dots.",
+            "why": "With 9 dots, the middle dot is the (9 + 1) ÷ 2 = 5th dot from the left."
+          },
+          {
+            "say": "Find Aces' 5th dot: 1 dot at 5, plus 2 dots at 6 (3 so far), plus 3 dots at 7 (dots 4, 5, and 6). So Aces' median is 7.",
+            "why": "Every dot in a stack counts toward the running total."
+          },
+          {
+            "say": "Find Spikers' 5th dot: 1 dot at 7, plus 2 dots at 8 (3 so far), plus 3 dots at 9 (dots 4, 5, and 6). So Spikers' median is 9.",
+            "why": "Count from the smallest value that actually has a dot."
+          },
+          {
+            "say": "Compare: Spikers have a higher center by 9 − 7 = 2 serves.",
+            "why": "Notice the whole Spikers distribution sits 2 units higher on the number line."
+          }
+        ],
+        "answer": "Spikers typically land 2 more serves than Aces (median 9 vs. 7)."
+      },
+      "try_it": [
+        {
+          "question": "Two gym classes count push-ups completed in 30 seconds (7 students per class):\n• Class A: 10 (1 dot), 11 (2 dots), 12 (2 dots), 13 (1 dot), 14 (1 dot)\n• Class B: 13 (1 dot), 14 (1 dot), 15 (2 dots), 16 (2 dots), 17 (1 dot)\nHow many more push-ups is Class B's **median** than Class A's **median**?",
+          "kind": "numeric",
+          "answer": "3",
+          "hints": [
+            "Each class has 7 dots, so look for the 4th dot from the left in each plot.",
+            "Subtract Class A's median from Class B's median."
+          ],
+          "solution": [
+            "Each class has 7 dots, so the median is the 4th dot.",
+            "Class A: 1 dot at 10, 2 dots at 11 (3 total), 4th dot sits at 12.",
+            "Class B: 1 dot at 13, 1 dot at 14 (2 total), 3rd and 4th dots sit at 15.",
+            "Difference: 15 − 12 = 3 more push-ups."
+          ],
+          "wrong": [
+            {
+              "answer": "15",
+              "feedback": "15 is Class B's median by itself. Subtract Class A's median to find how many more."
+            },
+            {
+              "answer": "12",
+              "feedback": "12 is Class A's median by itself. Subtract it from Class B's median."
+            }
+          ]
+        },
+        {
+          "question": "Two classes track hours of sleep last night (10 students per class):\n• Group 1: 6 (2 dots), 7 (3 dots), 8 (3 dots), 9 (2 dots)\n• Group 2: 7 (1 dot), 8 (3 dots), 9 (4 dots), 10 (2 dots)\nHow many more hours is Group 2's **median** than Group 1's **median**?",
+          "kind": "numeric",
+          "answer": "1.5",
+          "hints": [
+            "Each group has 10 dots (an even count), so average the 5th and 6th dots from the left!",
+            "In Group 1, dots 1–2 are at 6 and dots 3–5 are at 7—where is the 6th dot?"
+          ],
+          "solution": [
+            "With 10 dots, the median averages the 5th and 6th dots.",
+            "Group 1: dots 1–2 at 6, dots 3–5 at 7, dots 6–8 at 8 → (7 + 8) ÷ 2 = 7.5 hours.",
+            "Group 2: dot 1 at 7, dots 2–4 at 8, dots 5–8 at 9 → (9 + 9) ÷ 2 = 9 hours.",
+            "Difference: 9 − 7.5 = 1.5 hours."
+          ],
+          "wrong": [
+            {
+              "answer": "1",
+              "feedback": "Check Group 1's median again: with 10 dots, average the 5th dot (7) and 6th dot (8) instead of using 8 alone."
+            },
+            {
+              "answer": "2",
+              "feedback": "Check Group 1's median carefully: dots 3, 4, and 5 sit at 7, and dot 6 sits at 8, so the median is halfway between 7 and 8."
+            }
+          ]
+        }
+      ],
+      "mentor": "Counting dots from left to right keeps you from guessing the middle value by eye—especially when tall stacks sit off to one side."
+    },
+    {
+      "heading": "Comparing spread, clusters, and outliers",
+      "read": [
+        "Two dot plots can share the exact same center and still look completely different. One plot might pile most dots into a tight **cluster**, while the other stretches across the number line.",
+        "Measure overall spread with the **range** (`greatest value with a dot − least value with a dot`). A **smaller range** means the dots sit closer together and the group is **more consistent**.",
+        "Also look for **gaps** and **outliers**—a single dot far away from the main cluster stretches the range wide even when almost every other dot stays packed together."
+      ],
+      "model": {
+        "caption": "Seedling heights (cm) after 10 days (9 seedlings per group)",
+        "rows": [
+          ["Height (cm)", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+          ["Window Sill (dots)", "1", "1", "1", "1", "1", "1", "1", "1", "1"],
+          ["Grow Light (dots)", "0", "0", "1", "2", "3", "2", "1", "0", "0"]
+        ]
+      },
+      "example": {
+        "problem": "Compare the centers and spreads of the Window Sill and Grow Light seedlings in the table above.",
+        "steps": [
+          {
+            "say": "Check centers: both plots have 9 dots balanced around 8 cm, so both have a median (and mean) of 8 cm.",
+            "why": "Center alone makes the two growing spots look identical."
+          },
+          {
+            "say": "Find Window Sill's range: greatest = 12, least = 4 → 12 − 4 = 8 cm.",
+            "why": "Its 9 dots spread evenly across every value from 4 to 12."
+          },
+          {
+            "say": "Find Grow Light's range: greatest = 10, least = 6 → 10 − 6 = 4 cm.",
+            "why": "Every Grow Light seedling stayed between 6 and 10 cm."
+          },
+          {
+            "say": "Compare: both average 8 cm, yet Grow Light is twice as consistent because its range is half as wide (4 cm vs. 8 cm).",
+            "why": "Tighter clustering around the center means less variability."
+          }
+        ],
+        "answer": "Same median (8 cm), and Grow Light is more consistent (range 4 cm vs. 8 cm)."
+      },
+      "try_it": [
+        {
+          "question": "Two classrooms record quiz scores (out of 15) for 8 students each:\n• Room 101: 10 (1 dot), 11 (2 dots), 12 (3 dots), 13 (2 dots)\n• Room 102: 7 (1 dot), 9 (1 dot), 11 (2 dots), 12 (2 dots), 14 (1 dot), 15 (1 dot)\nHow many points larger is Room 102's **range** than Room 101's **range**?",
+          "kind": "numeric",
+          "answer": "5",
+          "hints": [
+            "Find greatest − least for Room 101, then greatest − least for Room 102.",
+            "Subtract Room 101's range from Room 102's range."
+          ],
+          "solution": [
+            "Room 101 range: 13 − 10 = 3 points.",
+            "Room 102 range: 15 − 7 = 8 points.",
+            "Difference: 8 − 3 = 5 points larger."
+          ],
+          "wrong": [
+            {
+              "answer": "8",
+              "feedback": "8 is Room 102's range by itself. Subtract Room 101's range."
+            },
+            {
+              "answer": "3",
+              "feedback": "3 is Room 101's range by itself. Subtract it from Room 102's range."
+            },
+            {
+              "answer": "2",
+              "feedback": "2 is the difference between the maximums (15 − 13). Compare the full ranges (max − min)."
+            }
+          ]
+        },
+        {
+          "question": "Two birdwatching teams count how many sparrows they saw each morning for 9 days:\n• Dawn Team: 5 (2 dots), 6 (4 dots), 7 (2 dots), 8 (1 dot)\n• Dusk Team: 5 (2 dots), 6 (3 dots), 7 (3 dots), 14 (1 dot)\nWhich statement best describes the spread and shape of these two dot plots?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Dusk Team has a much wider range (9 vs. 3) because of one outlier at 14, even though most days for both teams cluster tightly at 5 to 7.",
+            "Dusk Team has a smaller spread because it has dots at only 4 different numbers.",
+            "Dawn Team has a wider spread because its tallest stack at 6 has 4 dots.",
+            "Both teams have the exact same range."
+          ],
+          "answer": "Dusk Team has a much wider range (9 vs. 3) because of one outlier at 14, even though most days for both teams cluster tightly at 5 to 7.",
+          "hints": [
+            "Compute the range (greatest − least) for both teams.",
+            "Look at where 8 of the 9 dots sit in Dusk Team compared to the 9th dot at 14."
+          ],
+          "solution": [
+            "Dawn Team range: 8 − 5 = 3; Dusk Team range: 14 − 5 = 9.",
+            "Eight of Dusk Team's nine dots sit right alongside Dawn Team at 5–7, while the single outlier at 14 stretches Dusk Team's range to 9."
+          ],
+          "wrong": [
+            {
+              "answer": "Dusk Team has a smaller spread because it has dots at only 4 different numbers.",
+              "feedback": "Spread measures how far apart the least and greatest values are (14 − 5 = 9), not how many labels have dots."
+            },
+            {
+              "answer": "Dawn Team has a wider spread because its tallest stack at 6 has 4 dots.",
+              "feedback": "A tall stack at one number means values are tightly packed (smaller spread), not wider!"
+            },
+            {
+              "answer": "Both teams have the exact same range.",
+              "feedback": "Subtract least from greatest for each team: 8 − 5 = 3 vs. 14 − 5 = 9."
+            }
+          ]
+        }
+      ],
+      "mentor": "Remember: a tall stack means lots of values at the same spot (tight!), while a wide span from left to right means big spread."
+    },
+    {
+      "heading": "Measuring overlap between two dot plots",
+      "read": [
+        "When two dot plots sit on the same number line, **overlap** tells you how much the two groups share the same values. Look at where Group 1's dots end and Group 2's dots begin.",
+        "First find the **overlap interval**—the values from the **larger minimum** up to the **smaller maximum**. If one plot's maximum is less than the other plot's minimum, there is **no overlap** at all!",
+        "Next, count how many dots from **both plots** land inside that overlap interval. If few or no dots share the same interval, the two groups are clearly separated (**small overlap**). If most dots fall into the same values, the groups are quite similar (**large overlap**)."
+      ],
+      "model": {
+        "caption": "Three kinds of overlap between two dot plots",
+        "rows": [
+          ["Amount of overlap", "What the two dot plots look like", "What it tells us"],
+          ["No overlap", "Group A stops before Group B starts (example: 2–5 and 7–10)", "The two groups are completely separated"],
+          ["Small overlap", "Only the upper edge of A crosses the lower edge of B", "The groups clearly differ, with only a few shared values"],
+          ["Large overlap", "Most dots from both groups share the same middle values", "The groups behave similarly, even if centers differ slightly"]
+        ]
+      },
+      "example": {
+        "problem": "Two classes time how many minutes 10 students take to solve a tangram puzzle:\n• Class 1: 4 (2 dots), 5 (3 dots), 6 (3 dots), 7 (2 dots)\n• Class 2: 6 (1 dot), 7 (2 dots), 8 (4 dots), 9 (3 dots)\nFind the overlap interval and how many of the 20 total dots fall inside it.",
+        "steps": [
+          {
+            "say": "Find each plot's span: Class 1 runs from 4 to 7 minutes; Class 2 runs from 6 to 9 minutes.",
+            "why": "Overlap happens only where both classes have dots."
+          },
+          {
+            "say": "Identify the overlap interval: from 6 to 7 minutes.",
+            "why": "Class 2 starts at 6 and Class 1 ends at 7, so 6 and 7 are the shared values."
+          },
+          {
+            "say": "Count dots inside 6 to 7: Class 1 has 3 + 2 = 5 dots; Class 2 has 1 + 2 = 3 dots. Total = 5 + 3 = 8 out of 20 dots (40%).",
+            "why": "The remaining 12 dots sit completely outside the shared zone (Class 1 at 4–5 and Class 2 at 8–9)."
+          }
+        ],
+        "answer": "The overlap interval is 6 to 7 minutes, containing 8 of the 20 dots (moderate-to-small overlap)."
+      },
+      "try_it": [
+        {
+          "question": "Two trivia teams score points across 10 rounds each:\n• Team North: 12 (2 dots), 14 (3 dots), 15 (2 dots), 17 (2 dots), 18 (1 dot)\n• Team South: 17 (2 dots), 18 (3 dots), 19 (3 dots), 20 (2 dots)\nHow many of the **20 total dots** (both teams combined) sit inside the overlap interval?",
+          "kind": "numeric",
+          "answer": "8",
+          "hints": [
+            "Team North goes from 12 to 18, and Team South goes from 17 to 20. Which values belong to BOTH spans?",
+            "Count all dots at 17 and 18 in Team North, plus all dots at 17 and 18 in Team South."
+          ],
+          "solution": [
+            "The shared overlap interval is 17 to 18.",
+            "Team North dots at 17–18: 2 + 1 = 3 dots.",
+            "Team South dots at 17–18: 2 + 3 = 5 dots.",
+            "Total dots in the overlap: 3 + 5 = 8 dots."
+          ],
+          "wrong": [
+            {
+              "answer": "3",
+              "feedback": "3 is only Team North's dots inside the overlap. Add Team South's dots at 17 and 18 too."
+            },
+            {
+              "answer": "5",
+              "feedback": "5 is only Team South's dots inside the overlap. Add Team North's dots at 17 and 18 too."
+            },
+            {
+              "answer": "2",
+              "feedback": "2 is how many integer labels (17 and 18) overlap, not how many DOTS sit above them."
+            }
+          ]
+        },
+        {
+          "question": "Two fitness clubs track continuous jump-rope jumps (10 members each):\n• Club P: 15 (2 dots), 16 (3 dots), 17 (3 dots), 18 (2 dots)\n• Club Q: 20 (2 dots), 21 (3 dots), 22 (3 dots), 23 (2 dots)\nWhich comparison of centers, spreads, and overlap is accurate?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Club Q's center is 5 jumps higher (median 21.5 vs. 16.5), both clubs have the same spread (range 3), and there is no overlap at all.",
+            "Club Q's center is 5 jumps higher, and the two clubs have a large overlap.",
+            "Club P is more consistent because its values are smaller numbers.",
+            "Club Q's range is 8 jumps because its greatest value is 23."
+          ],
+          "answer": "Club Q's center is 5 jumps higher (median 21.5 vs. 16.5), both clubs have the same spread (range 3), and there is no overlap at all.",
+          "hints": [
+            "Check the maximum of Club P (18) and the minimum of Club Q (20)—do their number-line intervals touch?",
+            "Compute the median and range (greatest − least) for both clubs."
+          ],
+          "solution": [
+            "Club P: median = (16 + 17) ÷ 2 = 16.5, range = 18 − 15 = 3.",
+            "Club Q: median = (21 + 22) ÷ 2 = 21.5, range = 23 − 20 = 3.",
+            "Difference in medians: 21.5 − 16.5 = 5 jumps. Because Club P ends at 18 and Club Q starts at 20, there is zero overlap."
+          ],
+          "wrong": [
+            {
+              "answer": "Club Q's center is 5 jumps higher, and the two clubs have a large overlap.",
+              "feedback": "Club P stops at 18 and Club Q starts at 20—they don't share a single value!"
+            },
+            {
+              "answer": "Club P is more consistent because its values are smaller numbers.",
+              "feedback": "Consistency depends on spread (both have range 18 − 15 = 3 and 23 − 20 = 3), not whether the numbers are smaller."
+            },
+            {
+              "answer": "Club Q's range is 8 jumps because its greatest value is 23.",
+              "feedback": "Range is Club Q's greatest minus Club Q's OWN least (23 − 20 = 3), not minus Club P's least."
+            }
+          ]
+        }
+      ],
+      "mentor": "To check overlap fast, put one finger on the smaller group's top value and one finger on the larger group's bottom value. If they don't cross, there is zero overlap!"
+    }
+  ],
+  "mistake": {
+    "problem": "Nora found the median of this dot plot showing stickers earned by 11 students:\n• 2 stickers: 1 dot\n• 3 stickers: 1 dot\n• 4 stickers: 2 dots\n• 5 stickers: 4 dots\n• 6 stickers: 3 dots",
+    "work": [
+      "The numbers on the plot are 2, 3, 4, 5, 6.",
+      "The middle number of 2, 3, 4, 5, 6 is 4.",
+      "So the median is 4 stickers."
+    ],
+    "what_went_wrong": "Nora found the middle of the 5 number-line labels instead of the middle of all 11 dots! Each stacked dot represents a real student, so values with taller stacks count more times.",
+    "fix": "Count all 1 + 1 + 2 + 4 + 3 = 11 dots. The median is the 6th dot from the left: dot 1 is at 2, dot 2 is at 3, dots 3–4 are at 4, and dots 5–8 are at 5. So the median is **5 stickers**."
+  },
+  "summary": [
+    "To compare centers of dot plots, count all dots from left to right to locate the **median** (or compute the **mean** when balanced).",
+    "To compare spread, find the **range** (`greatest − least`) and look at where dots **cluster** or whether an outlier stretches one tail.",
+    "To judge **overlap**, find the shared interval where both plots have dots and count how many dots sit inside that zone."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Two reading groups log how many chapters 9 students read this weekend:\n• Group A: 1 (1 dot), 2 (2 dots), 3 (3 dots), 4 (2 dots), 5 (1 dot)\n• Group B: 4 (1 dot), 5 (2 dots), 6 (2 dots), 7 (3 dots), 8 (1 dot)\nHow many chapters higher is Group B's **median** than Group A's **median**?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Each group has 9 dots, so find the 5th dot from the left in each plot.",
+        "Subtract Group A's median from Group B's median."
+      ],
+      "solution": [
+        "Each group has 9 dots → median is the 5th dot.",
+        "Group A: 1 dot at 1, 2 dots at 2 (3 total), 3 dots at 3 (dots 4–6) → median = 3.",
+        "Group B: 1 dot at 4, 2 dots at 5 (3 total), 2 dots at 6 (dots 4–5) → median = 6.",
+        "Difference: 6 − 3 = 3 chapters higher."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "6 is Group B's median by itself. Subtract Group A's median."
+        },
+        {
+          "answer": "3.5",
+          "feedback": "Check Group B's 5th dot carefully: 1 + 2 = 3 dots sit at 4 and 5, so dots 4 and 5 both sit at 6."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Two classes time how many seconds 9 students balance on one foot:\n• Class 1: 20 (2 dots), 21 (3 dots), 22 (3 dots), 23 (1 dot)\n• Class 2: 17 (1 dot), 19 (2 dots), 21 (2 dots), 23 (2 dots), 25 (2 dots)\nHow many seconds greater is Class 2's **range** than Class 1's **range**?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Find greatest − least for Class 1 and greatest − least for Class 2.",
+        "Subtract Class 1's range from Class 2's range."
+      ],
+      "solution": [
+        "Class 1 range: 23 − 20 = 3 seconds.",
+        "Class 2 range: 25 − 17 = 8 seconds.",
+        "Difference: 8 − 3 = 5 seconds greater."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "8 is Class 2's range by itself. Subtract Class 1's range."
+        },
+        {
+          "answer": "3",
+          "feedback": "3 is Class 1's range by itself. Subtract it from Class 2's range."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Two symmetric dot plots show scores (out of 12) on a music rhythm check for 10 students per band:\n• Band X: 4 (1 dot), 5 (2 dots), 6 (4 dots), 7 (2 dots), 8 (1 dot)\n• Band Y: 7 (1 dot), 8 (3 dots), 9 (2 dots), 10 (3 dots), 11 (1 dot)\nHow many points higher is Band Y's **mean** score than Band X's **mean** score?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Both plots are symmetric! You can read the balancing center directly or multiply each value by its dot count and divide by 10.",
+        "Subtract Band X's mean from Band Y's mean."
+      ],
+      "solution": [
+        "Band X is symmetric around 6 (sum = 4 + 10 + 24 + 14 + 8 = 60 → mean = 60 ÷ 10 = 6).",
+        "Band Y is symmetric around 9 (sum = 7 + 24 + 18 + 30 + 11 = 90 → mean = 90 ÷ 10 = 9).",
+        "Difference: 9 − 6 = 3 points higher."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "9 is Band Y's mean by itself. Subtract Band X's mean."
+        },
+        {
+          "answer": "6",
+          "feedback": "6 is Band X's mean by itself. Subtract it from Band Y's mean."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Two robotics squads record how many trials (out of 20) their line-following bots completed:\n• Squad A: 10 (2 dots), 11 (3 dots), 12 (2 dots), 13 (2 dots), 14 (1 dot)\n• Squad B: 13 (2 dots), 14 (2 dots), 15 (3 dots), 16 (2 dots), 17 (1 dot)\nHow many dots in **Squad A** sit inside the overlap interval shared with Squad B?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Squad A goes up to 14 and Squad B starts at 13. Which values overlap?",
+        "Count only Squad A's dots at 13 and 14."
+      ],
+      "solution": [
+        "The overlap interval is 13 to 14.",
+        "In Squad A, there are 2 dots at 13 and 1 dot at 14.",
+        "Total Squad A dots in the overlap: 2 + 1 = 3 dots."
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "7 counts BOTH squads' dots in the overlap (Squad A and Squad B combined). The question asks only for Squad A's dots."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 is Squad B's dots in the overlap (2 + 2). Count Squad A's dots at 13 and 14."
+        },
+        {
+          "answer": "2",
+          "feedback": "2 is only Squad A's dots at 13. Include the dot at 14 too."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two soccer players record how many goals they scored each week over 10 weeks:\n• Mia: 1 (2 dots), 2 (3 dots), 3 (3 dots), 4 (1 dot), 5 (1 dot)\n• Kai: 2 (1 dot), 3 (2 dots), 4 (3 dots), 5 (2 dots), 6 (2 dots)\nHow many goals per week higher is Kai's **mean** than Mia's **mean**?",
+      "kind": "numeric",
+      "answer": "1.6",
+      "hints": [
+        "To find each mean from a dot plot, multiply each value by its number of dots, add those products, and divide by 10 weeks.",
+        "Subtract Mia's mean from Kai's mean."
+      ],
+      "solution": [
+        "Mia sum: (1×2) + (2×3) + (3×3) + (4×1) + (5×1) = 2 + 6 + 9 + 4 + 5 = 26 → mean = 26 ÷ 10 = 2.6.",
+        "Kai sum: (2×1) + (3×2) + (4×3) + (5×2) + (6×2) = 2 + 6 + 12 + 10 + 12 = 42 → mean = 42 ÷ 10 = 4.2.",
+        "Difference: 4.2 − 2.6 = 1.6 goals per week higher."
+      ],
+      "wrong": [
+        {
+          "answer": "16",
+          "feedback": "16 is the difference between the total goals (42 − 26). Divide each total by 10 weeks to compare means."
+        },
+        {
+          "answer": "1.5",
+          "feedback": "1.5 is the difference between their medians (4 − 2.5 = 1.5). The question asks for the difference between their MEANS."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two concert bands record daily practice minutes for 10 musicians each:\n• Band 1: 15 (3 dots), 16 (4 dots), 17 (2 dots), 18 (1 dot)\n• Band 2: 17 (1 dot), 18 (2 dots), 19 (4 dots), 20 (3 dots)\nWhat **fraction** of all **20 musicians** fall inside the overlap interval between the two dot plots?",
+      "kind": "numeric",
+      "answer": "3/10",
+      "hints": [
+        "Find the overlap interval where both bands have dots (17 to 18 minutes).",
+        "Add all dots at 17 and 18 from Band 1 and Band 2, then divide by 20 total musicians and simplify."
+      ],
+      "solution": [
+        "Overlap interval: 17 to 18 minutes.",
+        "Band 1 dots at 17–18: 2 + 1 = 3; Band 2 dots at 17–18: 1 + 2 = 3.",
+        "Total in overlap: 3 + 3 = 6 out of 20 musicians.",
+        "Fraction: 6/20 = 3/10."
+      ],
+      "wrong": [
+        {
+          "answer": "3/20",
+          "feedback": "3/20 counts only one band's dots inside the overlap. Include dots from both Band 1 and Band 2."
+        },
+        {
+          "answer": "1/3",
+          "feedback": "1/3 (2/6) compares number of labels (2 out of 6 labels) instead of total dots (6 out of 20 musicians)."
+        },
+        {
+          "answer": "6",
+          "feedback": "6 is the count of musicians in the overlap. Write it as a fraction out of 20."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two mini-golf groups record hole-in-one-to-six scores for 9 players on Hole 8:\n• Saturday Group: 2 (1 dot), 3 (3 dots), 4 (3 dots), 5 (2 dots)\n• Sunday Group: 3 (1 dot), 4 (2 dots), 5 (4 dots), 6 (2 dots)\nWhich comparison of center, spread, and overlap is true?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Sunday Group typically takes more strokes (median 5 vs. 4), both groups have the same range (3), and 15 of the 18 scores sit in the overlap (3 to 5).",
+        "Saturday Group has a higher median (4 vs. 3) and zero overlap with Sunday Group.",
+        "Sunday Group has a larger range (6 − 2 = 4) than Saturday Group.",
+        "Both groups have the exact same median because both ranges equal 3."
+      ],
+      "answer": "Sunday Group typically takes more strokes (median 5 vs. 4), both groups have the same range (3), and 15 of the 18 scores sit in the overlap (3 to 5).",
+      "hints": [
+        "Each group has 9 dots, so check the 5th dot for each median, and subtract least from greatest for each range.",
+        "The overlap interval is 3 to 5—count how many dots from both groups sit at 3, 4, and 5."
+      ],
+      "solution": [
+        "Saturday Group (9 dots): 5th dot = 4; range = 5 − 2 = 3.",
+        "Sunday Group (9 dots): 5th dot = 5; range = 6 − 3 = 3.",
+        "Overlap (3 to 5): Saturday has 3 + 3 + 2 = 8 dots and Sunday has 1 + 2 + 4 = 7 dots, making 8 + 7 = 15 of the 18 scores in the overlap."
+      ],
+      "wrong": [
+        {
+          "answer": "Saturday Group has a higher median (4 vs. 3) and zero overlap with Sunday Group.",
+          "feedback": "Both groups share scores 3, 4, and 5, and Sunday's 5th dot is at 5, not 3."
+        },
+        {
+          "answer": "Sunday Group has a larger range (6 − 2 = 4) than Saturday Group.",
+          "feedback": "Sunday Group's least score is 3 (not 2), so its range is 6 − 3 = 3."
+        },
+        {
+          "answer": "Both groups have the exact same median because both ranges equal 3.",
+          "feedback": "Range measures spread, not center—two groups can have equal ranges and different medians."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Two dot plots each have 12 dots. Plot A's dots sit at 8, 9, 10, 11 (3 dots each), while Plot B has 11 dots at 8–11 and 1 dot way out at 24. Why is **range** misleading when comparing their spreads?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Plot B's single outlier at 24 stretches its range from 3 to 16, hiding that 11 of its 12 dots pack as tightly as Plot A.",
+        "Because Plot B has a dot at 24, its median also jumps to 16.",
+        "Dot plots with outliers cannot have a range.",
+        "Plot A has a larger range because its stacks are taller."
+      ],
+      "answer": "Plot B's single outlier at 24 stretches its range from 3 to 16, hiding that 11 of its 12 dots pack as tightly as Plot A.",
+      "hints": [
+        "Compare Plot A's range (11 − 8 = 3) with Plot B's range (24 − 8 = 16).",
+        "Does that one dot at 24 change where the other 11 dots in Plot B sit?"
+      ],
+      "solution": [
+        "Range uses only the minimum and maximum values (24 − 8 = 16 for Plot B vs. 11 − 8 = 3 for Plot A).",
+        "One extreme outlier makes Plot B's range over 5 times wider even though 11 out of 12 dots sit in the exact same 8–11 span as Plot A."
+      ],
+      "wrong": [
+        {
+          "answer": "Because Plot B has a dot at 24, its median also jumps to 16.",
+          "feedback": "The median only checks the 6th and 7th dots, which are still near 9–10."
+        },
+        {
+          "answer": "Dot plots with outliers cannot have a range.",
+          "feedback": "You can always calculate max − min; the issue is that one outlier distorts it."
+        },
+        {
+          "answer": "Plot A has a larger range because its stacks are taller.",
+          "feedback": "Stack height shows frequency, not horizontal spread."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Two dot plots have centers that are **4 units apart** (Group X center = 10, Group Y center = 14). Which spread makes the two dot plots have **zero overlap**?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Every value in Group X is within 1 unit of 10 (9 to 11), and every value in Group Y is within 1 unit of 14 (13 to 15).",
+        "Both groups spread 6 units on each side of their centers (4–16 and 8–20).",
+        "Group X goes from 6 to 14 and Group Y goes from 10 to 18.",
+        "Both groups have a range of 10."
+      ],
+      "answer": "Every value in Group X is within 1 unit of 10 (9 to 11), and every value in Group Y is within 1 unit of 14 (13 to 15).",
+      "hints": [
+        "Check the maximum of Group X and the minimum of Group Y in each choice.",
+        "For zero overlap, Group X's greatest value must be strictly less than Group Y's least value."
+      ],
+      "solution": [
+        "When Group X spans 9 to 11 and Group Y spans 13 to 15, Group X stops at 11 before Group Y starts at 13—leaving a gap at 12 and zero overlap.",
+        "In every other choice, the two intervals cross over each other."
+      ],
+      "wrong": [
+        {
+          "answer": "Both groups spread 6 units on each side of their centers (4–16 and 8–20).",
+          "feedback": "4–16 and 8–20 overlap all the way from 8 to 16!"
+        },
+        {
+          "answer": "Group X goes from 6 to 14 and Group Y goes from 10 to 18.",
+          "feedback": "6–14 and 10–18 share values from 10 to 14."
+        },
+        {
+          "answer": "Both groups have a range of 10.",
+          "feedback": "If each group spans about 5 units on each side of 10 and 14 (like 5–15 and 9–19), they overlap heavily from 9 to 15."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A dot plot records how many laps 15 swimmers swam in 10 minutes:\n• 2 laps: 2 dots\n• 3 laps: 3 dots\n• 4 laps: 4 dots\n• 5 laps: 4 dots\n• 6 laps: 2 dots\nWhat **fraction** of the swimmers completed **4 or more** laps?",
+      "kind": "numeric",
+      "answer": "2/3",
+      "hints": [
+        "Add the dot counts at 4, 5, and 6 laps.",
+        "Divide by the total of 15 swimmers and simplify the fraction."
+      ],
+      "solution": [
+        "Swimmers with 4 or more laps: 4 + 4 + 2 = 10 swimmers.",
+        "Total swimmers: 2 + 3 + 4 + 4 + 2 = 15 swimmers.",
+        "Fraction: 10/15 = 2/3."
+      ],
+      "wrong": [
+        {
+          "answer": "4/15",
+          "feedback": "4/15 counts only swimmers with exactly 4 laps. Include 5 and 6 laps too."
+        },
+        {
+          "answer": "3/5",
+          "feedback": "Count the DOTS (swimmers), not the number of lap labels (3 out of 5 labels)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A dot plot records how many free throws 11 players made out of 15:\n• 11 made: 1 dot\n• 12 made: 2 dots\n• 13 made: 4 dots\n• 14 made: 3 dots\n• 15 made: 1 dot\nWhat is the **median** number of free throws made?",
+      "kind": "numeric",
+      "answer": "13",
+      "hints": [
+        "There are 11 dots in all. Which dot position is in the middle?",
+        "Count 6 dots from the left: 1 dot at 11, 2 dots at 12 (3 total)—where does the 6th dot land?"
+      ],
+      "solution": [
+        "With 11 dots, the median is the (11 + 1) ÷ 2 = 6th dot.",
+        "Dot 1 is at 11; dots 2–3 are at 12; dots 4–7 are at 13.",
+        "The 6th dot sits at 13."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "4 is how many dots sit in the tallest stack (its frequency), not the score on the number line."
+        },
+        {
+          "answer": "14",
+          "feedback": "Count carefully from the left: 1 + 2 = 3 dots sit at 11 and 12, and the next 4 dots reach up to the 7th dot—check where the 6th dot lands."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Two dot plots record points scored in 12 rounds of a card game:\n• Plot A: 8 (1 dot), 9 (2 dots), 10 (3 dots), 11 (3 dots), 12 (2 dots), 13 (1 dot)\n• Plot B: 6 (1 dot), 8 (2 dots), 10 (2 dots), 12 (1 dot), 14 (2 dots), 16 (2 dots), 18 (2 dots)\nFind the **IQR (Q3 − Q1)** for each dot plot, then find how many points larger Plot B's IQR is than Plot A's IQR.",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Each plot has 12 dots! Split the 12 ordered dots into dots 1–6 (lower half) and dots 7–12 (upper half).",
+        "Q1 is the average of the 3rd and 4th dots; Q3 is the average of the 9th and 10th dots. Compute IQR = Q3 − Q1 for both plots and subtract."
+      ],
+      "solution": [
+        "Plot A (12 dots): dots 1–6 are 8, 9, 9, 10, 10, 10 → Q1 = (9 + 10) ÷ 2 = 9.5. Dots 7–12 are 11, 11, 11, 12, 12, 13 → Q3 = (11 + 12) ÷ 2 = 11.5. Plot A IQR = 11.5 − 9.5 = 2.",
+        "Plot B (12 dots): dots 1–6 are 6, 8, 8, 10, 10, 12 → Q1 = (8 + 10) ÷ 2 = 9. Dots 7–12 are 14, 14, 16, 16, 18, 18 → Q3 = (16 + 16) ÷ 2 = 16. Plot B IQR = 16 − 9 = 7.",
+        "Difference: 7 − 2 = 5 points larger."
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "7 is Plot B's IQR by itself (and also the difference between the full ranges). Find both IQRs and subtract Plot A's IQR from Plot B's IQR."
+        },
+        {
+          "answer": "2",
+          "feedback": "2 is Plot A's IQR by itself. Subtract it from Plot B's IQR."
+        }
+      ]
+    }
+  ]
+}

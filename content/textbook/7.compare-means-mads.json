@@ -1,0 +1,736 @@
+{
+  "version": 2,
+  "skill_id": "7.compare-means-mads",
+  "title": "Compare Means and MADs",
+  "hook": "Two seventh-grade science teams built homemade catapults and measured 5 beanbag throws in meters. The Launchers threw 12, 13, 14, 15, 16 (mean = 14 m), while the Trebuchets threw 8, 11, 15, 19, 22 (mean = 15 m). The Trebuchets threw farther on average, yet their distances bounced wildly from 8 to 22 meters! How can we calculate both the mean and the MAD of two data sets to say which group is typically higher and which is more consistent?",
+  "goal": "I can find and compare the means and MADs of two small data sets, and say which group is typically higher and which is more consistent.",
+  "vocabulary": [
+    {
+      "term": "mean",
+      "meaning": "the arithmetic average, found by adding every value and dividing by the count of values",
+      "example": "For 12, 13, 14, 15, 16, the sum is 70 and the mean is 70 ÷ 5 = 14."
+    },
+    {
+      "term": "deviation from the mean",
+      "meaning": "the positive distance between a data value and the mean, written |value − mean|",
+      "example": "If the mean is 14, the deviation of 12 is |12 − 14| = 2."
+    },
+    {
+      "term": "MAD (mean absolute deviation)",
+      "meaning": "the average of all positive distances from the mean",
+      "example": "Distances 2, 1, 0, 1, 2 give MAD = (2 + 1 + 0 + 1 + 2) ÷ 5 = 1.2."
+    },
+    {
+      "term": "consistent",
+      "meaning": "having values that stay close together near the center, shown by a smaller MAD",
+      "example": "A team with MAD = 1.2 m is more consistent than a team with MAD = 4.4 m."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Find the **MAD** (mean absolute deviation) of this data set: 5, 7, 8, 9, 11.",
+      "kind": "numeric",
+      "answer": "1.6",
+      "hints": [
+        "First find the mean: add all 5 numbers and divide by 5.",
+        "Find each value's positive distance from 8, add those 5 distances, and divide by 5."
+      ],
+      "solution": [
+        "Mean = (5 + 7 + 8 + 9 + 11) ÷ 5 = 40 ÷ 5 = 8.",
+        "Positive distances from 8: |5 − 8| = 3, |7 − 8| = 1, |8 − 8| = 0, |9 − 8| = 1, |11 − 8| = 3.",
+        "MAD = (3 + 1 + 0 + 1 + 3) ÷ 5 = 8 ÷ 5 = 1.6."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "8 is the mean (and also the sum of distances), not the MAD. Divide the sum of distances by 5."
+        },
+        {
+          "answer": "6",
+          "feedback": "6 is the range (11 − 5). For MAD, average the positive distances from the mean."
+        },
+        {
+          "answer": "0",
+          "feedback": "Keep every distance from 8 positive so numbers below 8 and above 8 don't cancel out."
+        }
+      ]
+    },
+    {
+      "question": "Find the **IQR** (interquartile range) of this ordered data set: 11, 13, 15, 18, 21, 24, 27.",
+      "kind": "numeric",
+      "answer": "11",
+      "hints": [
+        "With 7 values, cross out the middle number (18) to form a 3-value lower half and a 3-value upper half.",
+        "Find Q1 (middle of 11, 13, 15) and Q3 (middle of 21, 24, 27), then compute Q3 − Q1."
+      ],
+      "solution": [
+        "Median (4th value) = 18.",
+        "Lower half (11, 13, 15) → Q1 = 13; upper half (21, 24, 27) → Q3 = 24.",
+        "IQR = 24 − 13 = 11."
+      ],
+      "wrong": [
+        {
+          "answer": "16",
+          "feedback": "16 is the full range (27 − 11), not the IQR (Q3 − Q1)."
+        },
+        {
+          "answer": "8.5",
+          "feedback": "Leave the median 18 out of both halves when finding Q1 and Q3."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Finding the mean and MAD step by step",
+      "read": [
+        "Every **MAD (mean absolute deviation)** problem follows three steady steps: **(1)** Find the **mean** by adding all values and dividing by `n`. **(2)** Find each value's positive distance from the mean (`|value − mean|`). **(3)** Find the mean of those distances by adding them up and dividing by `n`.",
+        "Here is a quick self-check after Step 2: before you drop minus signs, the amounts below the mean and the amounts above the mean must balance to `0`. Once you make every distance positive (or `0`), you are ready for Step 3.",
+        "Remember: even if one of the distances is `0` (because a value equals the mean), **still count it and divide by all `n` values** at the end!"
+      ],
+      "model": {
+        "caption": "Finding the MAD for Launchers' throws: 12, 13, 14, 15, 16 (mean = 14)",
+        "rows": [
+          ["Throw (m)", "Value − Mean", "Positive distance |Value − Mean|"],
+          ["12", "12 − 14 = −2", "2"],
+          ["13", "13 − 14 = −1", "1"],
+          ["14", "14 − 14 = 0", "0"],
+          ["15", "15 − 14 = +1", "1"],
+          ["16", "16 − 14 = +2", "2"],
+          ["Average (÷ 5)", "Sum = 0 (balances!)", "MAD = (2+1+0+1+2) ÷ 5 = 1.2 m"]
+        ]
+      },
+      "example": {
+        "problem": "Six students record how many seconds it took to fold an origami crane: 24, 26, 28, 30, 35, 37. Find the mean and MAD.",
+        "steps": [
+          {
+            "say": "Add all 6 times and divide by 6: 24 + 26 + 28 + 30 + 35 + 37 = 180 → Mean = 180 ÷ 6 = 30 seconds.",
+            "why": "Step 1 gives the balancing point of the data set."
+          },
+          {
+            "say": "Find each positive distance from 30: 6, 4, 2, 0, 5, 7.",
+            "why": "Check the balance: below 30 gives 6 + 4 + 2 = 12, and above 30 gives 5 + 7 = 12."
+          },
+          {
+            "say": "Add the 6 positive distances: 6 + 4 + 2 + 0 + 5 + 7 = 24.",
+            "why": "Include the 0 distance for 30 so all 6 students remain counted."
+          },
+          {
+            "say": "Divide by 6: MAD = 24 ÷ 6 = 4 seconds.",
+            "why": "On average, each folding time sits 4 seconds away from 30 seconds."
+          }
+        ],
+        "answer": "Mean = 30 seconds, MAD = 4 seconds."
+      },
+      "try_it": [
+        {
+          "question": "Five friends record their pancake-flipping streaks: 8, 10, 11, 14, 17. Find the **MAD** of their streaks.",
+          "kind": "numeric",
+          "answer": "2.8",
+          "hints": [
+            "First find the mean of 8, 10, 11, 14, 17.",
+            "The mean is 12. Find each positive distance from 12, add all 5 distances, and divide by 5."
+          ],
+          "solution": [
+            "Mean = (8 + 10 + 11 + 14 + 17) ÷ 5 = 60 ÷ 5 = 12.",
+            "Distances from 12: 4, 2, 1, 2, 5.",
+            "Sum of distances = 4 + 2 + 1 + 2 + 5 = 14 → MAD = 14 ÷ 5 = 2.8."
+          ],
+          "wrong": [
+            {
+              "answer": "14",
+              "feedback": "14 is the sum of the 5 distances from 12. Divide by 5 to find the mean distance."
+            },
+            {
+              "answer": "12",
+              "feedback": "12 is the mean of the streaks, not the MAD. Now average the positive distances from 12."
+            },
+            {
+              "answer": "9",
+              "feedback": "9 is the range (17 − 8), not the MAD."
+            }
+          ]
+        },
+        {
+          "question": "Six hikers log daily distances (in miles): 6, 7, 8, 9, 10, 14. Find the **MAD** of their distances.",
+          "kind": "numeric",
+          "answer": "2",
+          "hints": [
+            "Add all 6 numbers and divide by 6 to get the mean.",
+            "Find each value's positive distance from 9 (don't skip the 0 for 9!), add them up, and divide by 6."
+          ],
+          "solution": [
+            "Mean = (6 + 7 + 8 + 9 + 10 + 14) ÷ 6 = 54 ÷ 6 = 9 miles.",
+            "Distances from 9: 3, 2, 1, 0, 1, 5.",
+            "MAD = (3 + 2 + 1 + 0 + 1 + 5) ÷ 6 = 12 ÷ 6 = 2 miles."
+          ],
+          "wrong": [
+            {
+              "answer": "2.4",
+              "feedback": "It looks like you divided 12 by 5 instead of 6! Keep the 0 distance for 9 and divide by all 6 hikers."
+            },
+            {
+              "answer": "12",
+              "feedback": "12 is the sum of distances from 9. Divide by 6 hikers."
+            },
+            {
+              "answer": "9",
+              "feedback": "9 is the mean, not the MAD."
+            }
+          ]
+        }
+      ],
+      "mentor": "That balance check before dropping minus signs (below-mean sum = above-mean sum) catches addition slips before you ever divide!"
+    },
+    {
+      "heading": "Comparing which group is higher and which is more consistent",
+      "read": [
+        "Once you compute the **mean** and **MAD** for two groups, each number answers a different question.",
+        "Compare the **means** to say which group is **typically higher** (or lower). The group with the **larger mean** has higher values on average.",
+        "Compare the **MADs** to say which group is **more consistent**. Watch out: **smaller MAD = more consistent**, because values sit closer to the mean! A group can have a higher mean and still be much less consistent—or vice versa."
+      ],
+      "model": {
+        "caption": "Comparing the two catapult teams from the start of the lesson",
+        "rows": [
+          ["Team", "Throws (m)", "Mean (center)", "MAD (spread)", "What it tells us"],
+          ["Launchers", "12, 13, 14, 15, 16", "14 m", "1.2 m", "Slightly shorter average, much more consistent"],
+          ["Trebuchets", "8, 11, 15, 19, 22", "15 m", "4.4 m", "Slightly higher average, much less consistent"]
+        ]
+      },
+      "example": {
+        "problem": "Two bakers weigh 5 batches of oatmeal cookies (in grams):\n• Baker Mia: 48, 49, 50, 51, 52\n• Baker Leo: 42, 46, 52, 54, 56\nFind both means and MADs, and compare the two bakers.",
+        "steps": [
+          {
+            "say": "Mia's mean = (48 + 49 + 50 + 51 + 52) ÷ 5 = 250 ÷ 5 = 50 g. Leo's mean = (42 + 46 + 52 + 54 + 56) ÷ 5 = 250 ÷ 5 = 50 g.",
+            "why": "Both bakers average the exact same batch weight (50 g)."
+          },
+          {
+            "say": "Mia's distances from 50: 2, 1, 0, 1, 2 → sum = 6 → MAD = 6 ÷ 5 = 1.2 g.",
+            "why": "Every batch Mia made stayed within 2 grams of 50."
+          },
+          {
+            "say": "Leo's distances from 50: 8, 4, 2, 4, 6 → sum = 24 → MAD = 24 ÷ 5 = 4.8 g.",
+            "why": "Leo's batches bounced 4 to 8 grams away from 50."
+          },
+          {
+            "say": "Compare: Both have the same typical batch weight (50 g), and Mia is 4 times as consistent because 1.2 g is one-fourth of 4.8 g.",
+            "why": "Smaller MAD means tighter, more predictable batches."
+          }
+        ],
+        "answer": "Both average 50 g, and Mia is 4 times as consistent (MAD 1.2 g vs. 4.8 g)."
+      },
+      "try_it": [
+        {
+          "question": "Two drones record flight times (in minutes) across 5 battery tests:\n• Drone A: 18, 20, 21, 22, 24\n• Drone B: 14, 16, 18, 20, 22\nHow many minutes longer is Drone A's **mean** flight time than Drone B's **mean** flight time?",
+          "kind": "numeric",
+          "answer": "3",
+          "hints": [
+            "Find the mean of Drone A and the mean of Drone B.",
+            "Subtract Drone B's mean from Drone A's mean."
+          ],
+          "solution": [
+            "Drone A mean = (18 + 20 + 21 + 22 + 24) ÷ 5 = 105 ÷ 5 = 21 minutes.",
+            "Drone B mean = (14 + 16 + 18 + 20 + 22) ÷ 5 = 90 ÷ 5 = 18 minutes.",
+            "Difference: 21 − 18 = 3 minutes longer."
+          ],
+          "wrong": [
+            {
+              "answer": "15",
+              "feedback": "15 is the difference between the totals (105 − 90). Divide each total by 5 flights first."
+            },
+            {
+              "answer": "21",
+              "feedback": "21 is Drone A's mean by itself. Subtract Drone B's mean."
+            }
+          ]
+        },
+        {
+          "question": "Two basketball players record free throws made out of 25 across 4 practices:\n• Team Swish: 16, 17, 18, 21\n• Team Arc: 13, 17, 23, 27\nCompute both means and MADs. Which statement accurately compares the two players?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Team Arc is typically higher (mean 20 vs. 18), while Team Swish is more consistent (MAD 1.5 vs. 5).",
+            "Team Swish is typically higher (mean 18 vs. 16) and less consistent.",
+            "Team Arc is both typically higher (mean 20 vs. 18) and more consistent because its MAD is larger (5 vs. 1.5).",
+            "Both players have the same MAD because both have 4 practices."
+          ],
+          "answer": "Team Arc is typically higher (mean 20 vs. 18), while Team Swish is more consistent (MAD 1.5 vs. 5).",
+          "hints": [
+            "Compute the mean and MAD for Team Swish (mean = 18) and Team Arc (mean = 20).",
+            "Remember: a SMALLER MAD means values cluster tighter (more consistent)."
+          ],
+          "solution": [
+            "Team Swish: mean = (16 + 17 + 18 + 21) ÷ 4 = 72 ÷ 4 = 18. Distances from 18: 2, 1, 0, 3 → MAD = 6 ÷ 4 = 1.5.",
+            "Team Arc: mean = (13 + 17 + 23 + 27) ÷ 4 = 80 ÷ 4 = 20. Distances from 20: 7, 3, 3, 7 → MAD = 20 ÷ 4 = 5.",
+            "Team Arc has the higher mean (20 vs. 18), while Team Swish has the smaller MAD (1.5 vs. 5), making Team Swish more consistent."
+          ],
+          "wrong": [
+            {
+              "answer": "Team Swish is typically higher (mean 18 vs. 16) and less consistent.",
+              "feedback": "Check Team Arc's mean: (13 + 17 + 23 + 27) ÷ 4 = 20, which is higher than 18."
+            },
+            {
+              "answer": "Team Arc is both typically higher (mean 20 vs. 18) and more consistent because its MAD is larger (5 vs. 1.5).",
+              "feedback": "A larger MAD means MORE spread out (less consistent), not more consistent!"
+            },
+            {
+              "answer": "Both players have the same MAD because both have 4 practices.",
+              "feedback": "MAD depends on how far values lie from the mean, not only the number of values."
+            }
+          ]
+        }
+      ],
+      "mentor": "Think of MAD like scatter on a dartboard: the smaller the MAD, the tighter your darts land around your average!"
+    },
+    {
+      "heading": "Seeing how big the gap between means is compared to MAD",
+      "read": [
+        "Suppose Group B's mean is `6` points higher than Group A's mean. Is a `6`-point gap huge, or is it tiny?",
+        "Comparing the **difference in means** to the **MAD** tells you! Divide `difference in means ÷ MAD` to see how many MADs apart the two centers sit.",
+        "If the means are **less than 1 MAD apart**, the two groups overlap heavily. If the means are **2 or more MADs apart**, the groups are clearly separated with little overlap."
+      ],
+      "model": {
+        "caption": "Using the MAD as a ruler between two means",
+        "rows": [
+          ["Difference in means ÷ MAD", "What it means about overlap", "Interpretation"],
+          ["Less than 1 MAD apart", "Groups share most of the same values", "Difference is small compared to normal variation"],
+          ["1 to 2 MADs apart", "Moderate overlap", "One group tends higher, with some shared values"],
+          ["More than 2 MADs apart", "Very little overlap", "Clear difference between the two groups"]
+        ]
+      },
+      "example": {
+        "problem": "Two engineering teams test how many metal washers 5 paper bridges hold before bending:\n• Design X: 18, 19, 20, 21, 22\n• Design Y: 24, 25, 26, 27, 28\nFind both means and MADs, then find how many MADs apart the two means are.",
+        "steps": [
+          {
+            "say": "Find both means: Design X mean = 20 washers; Design Y mean = 26 washers.",
+            "why": "Design Y holds 26 − 20 = 6 more washers on average."
+          },
+          {
+            "say": "Find both MADs: Design X distances from 20 are 2, 1, 0, 1, 2 → MAD = 6 ÷ 5 = 1.2. Design Y distances from 26 are 2, 1, 0, 1, 2 → MAD = 1.2.",
+            "why": "Both designs have the same spread (MAD = 1.2 washers)."
+          },
+          {
+            "say": "Divide the difference in means by the MAD: 6 ÷ 1.2 = 5 MADs apart.",
+            "why": "5 MADs is well over 2 MADs, showing Design Y is clearly stronger with no overlap at all (X ends at 22, Y starts at 24)."
+          }
+        ],
+        "answer": "Design X (mean 20, MAD 1.2) and Design Y (mean 26, MAD 1.2) are 5 MADs apart."
+      },
+      "try_it": [
+        {
+          "question": "Group 1 has a mean of 32 and a MAD of 4. Group 2 has a mean of 42 and a MAD of 4. How many **MADs apart** are the two means?",
+          "kind": "numeric",
+          "answer": "2.5",
+          "hints": [
+            "First find the difference between the two means: 42 − 32.",
+            "Divide that difference by the shared MAD (4)."
+          ],
+          "solution": [
+            "Difference in means: 42 − 32 = 10.",
+            "Number of MADs apart: 10 ÷ 4 = 2.5 MADs."
+          ],
+          "wrong": [
+            {
+              "answer": "10",
+              "feedback": "10 is the raw difference between the means. Divide by the MAD (4) to express that gap in MADs."
+            },
+            {
+              "answer": "4",
+              "feedback": "4 is the MAD itself. Divide the difference between the means (10) by 4."
+            }
+          ]
+        },
+        {
+          "question": "Two garden plots track ripe tomatoes picked per plant across 4 plants:\n• Plot 1: 10, 12, 13, 13\n• Plot 2: 13, 15, 16, 20\nHow many times as large is Plot 2's **MAD** as Plot 1's **MAD**?",
+          "kind": "numeric",
+          "answer": "2",
+          "hints": [
+            "Find Plot 1's mean (12) and MAD, then find Plot 2's mean (16) and MAD.",
+            "Divide Plot 2's MAD by Plot 1's MAD."
+          ],
+          "solution": [
+            "Plot 1: mean = (10 + 12 + 13 + 13) ÷ 4 = 48 ÷ 4 = 12. Distances from 12: 2, 0, 1, 1 → MAD = 4 ÷ 4 = 1.",
+            "Plot 2: mean = (13 + 15 + 16 + 20) ÷ 4 = 64 ÷ 4 = 16. Distances from 16: 3, 1, 0, 4 → MAD = 8 ÷ 4 = 2.",
+            "Ratio: 2 ÷ 1 = 2 times as large."
+          ],
+          "wrong": [
+            {
+              "answer": "4",
+              "feedback": "4 is the difference between the two means (16 − 12), not the ratio of their MADs."
+            },
+            {
+              "answer": "1",
+              "feedback": "1 is the difference between the MADs (2 − 1). The question asks how many TIMES as large Plot 2's MAD is, so divide."
+            }
+          ]
+        }
+      ],
+      "mentor": "Measuring the gap between means in MADs is like measuring distance in steps—it tells you right away whether the difference stands out from the noise."
+    }
+  ],
+  "mistake": {
+    "problem": "Caleb found the MAD of these 4 quiz scores: 8, 10, 10, 12.",
+    "work": [
+      "Mean = (8 + 10 + 10 + 12) ÷ 4 = 40 ÷ 4 = 10.",
+      "Distances from 10: |8 − 10| = 2, |10 − 10| = 0, |10 − 10| = 0, |12 − 10| = 2.",
+      "Ignore the zeros: 2 + 2 = 4, and divide by 2 numbers → MAD = 4 ÷ 2 = 2."
+    ],
+    "what_went_wrong": "Caleb skipped the two scores equal to 10 (distance 0) and divided by 2 instead of all 4 scores! Values right on the mean are part of the data set and make the group MORE consistent, so leaving them out makes the MAD look twice as big as it really is.",
+    "fix": "Always divide by the total count of values in the set (`n = 4`): MAD = (2 + 0 + 0 + 2) ÷ 4 = 4 ÷ 4 = **1**."
+  },
+  "summary": [
+    "To find the **MAD**, compute the mean, find every positive distance `|value − mean|` (keeping any `0`s), and divide their sum by the total number of values.",
+    "Compare **means** to see which group is typically higher, and compare **MADs** to see which group is more consistent (**smaller MAD = more consistent**).",
+    "Divide `difference in means ÷ MAD` to see whether the gap between two groups is small or stands out clearly."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Find the **mean** of this data set: 14, 17, 19, 22, 28.",
+      "kind": "numeric",
+      "answer": "20",
+      "hints": [
+        "Add all 5 numbers together.",
+        "Divide the sum by 5."
+      ],
+      "solution": [
+        "Sum: 14 + 17 + 19 + 22 + 28 = 100.",
+        "Mean: 100 ÷ 5 = 20."
+      ],
+      "wrong": [
+        {
+          "answer": "19",
+          "feedback": "19 is the median (middle value), not the mean. Add all 5 values and divide by 5."
+        },
+        {
+          "answer": "100",
+          "feedback": "100 is the sum of the numbers. Divide by 5 to find the mean."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the **MAD** (mean absolute deviation) of this data set: 11, 13, 16, 17, 23.",
+      "kind": "numeric",
+      "answer": "3.2",
+      "hints": [
+        "First find the mean of 11, 13, 16, 17, 23.",
+        "The mean is 16. Find each value's positive distance from 16 (don't skip the 0 for 16!), add all 5 distances, and divide by 5."
+      ],
+      "solution": [
+        "Mean = (11 + 13 + 16 + 17 + 23) ÷ 5 = 80 ÷ 5 = 16.",
+        "Positive distances from 16: 5, 3, 0, 1, 7.",
+        "MAD = (5 + 3 + 0 + 1 + 7) ÷ 5 = 16 ÷ 5 = 3.2."
+      ],
+      "wrong": [
+        {
+          "answer": "16",
+          "feedback": "16 is the mean (and also the sum of the distances). Divide 16 by 5 values to get the MAD."
+        },
+        {
+          "answer": "4",
+          "feedback": "Make sure you divide by all 5 values in the set, not only the 4 nonzero distances."
+        },
+        {
+          "answer": "12",
+          "feedback": "12 is the range (23 − 11), not the MAD."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Two teams record points scored in 5 trivia matches:\n• Group A: 32, 27, 35, 29, 37\n• Group B: 24, 31, 26, 22, 27\nHow many points higher is Group A's **mean** than Group B's **mean**?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Add the 5 scores for Group A and divide by 5; do the same for Group B.",
+        "Subtract Group B's mean from Group A's mean."
+      ],
+      "solution": [
+        "Group A mean = (32 + 27 + 35 + 29 + 37) ÷ 5 = 160 ÷ 5 = 32.",
+        "Group B mean = (24 + 31 + 26 + 22 + 27) ÷ 5 = 130 ÷ 5 = 26.",
+        "Difference: 32 − 26 = 6 points higher."
+      ],
+      "wrong": [
+        {
+          "answer": "30",
+          "feedback": "30 is the difference between the total sums (160 − 130). Divide each sum by 5 matches first."
+        },
+        {
+          "answer": "32",
+          "feedback": "32 is Group A's mean by itself. Subtract Group B's mean."
+        },
+        {
+          "answer": "26",
+          "feedback": "26 is Group B's mean by itself. Subtract it from Group A's mean."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Two sets of 5 numbers both have a mean of 20:\n• Set 1: 18, 19, 20, 21, 22\n• Set 2: 12, 16, 21, 25, 26\nHow much greater is Set 2's **MAD** than Set 1's **MAD**?",
+      "kind": "numeric",
+      "answer": "3.6",
+      "hints": [
+        "Find the 5 positive distances from 20 for Set 1 and average them; do the same for Set 2.",
+        "Subtract Set 1's MAD from Set 2's MAD."
+      ],
+      "solution": [
+        "Set 1 distances from 20: 2, 1, 0, 1, 2 → sum = 6 → MAD = 6 ÷ 5 = 1.2.",
+        "Set 2 distances from 20: 8, 4, 1, 5, 6 → sum = 24 → MAD = 24 ÷ 5 = 4.8.",
+        "Difference: 4.8 − 1.2 = 3.6."
+      ],
+      "wrong": [
+        {
+          "answer": "4.8",
+          "feedback": "4.8 is Set 2's MAD by itself. Subtract Set 1's MAD from it."
+        },
+        {
+          "answer": "1.2",
+          "feedback": "1.2 is Set 1's MAD by itself. Subtract it from Set 2's MAD."
+        },
+        {
+          "answer": "18",
+          "feedback": "18 is the difference between the sums of distances (24 − 6). Divide each sum by 5 first."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two baking clubs record how many seconds it takes 4 members to frost a cupcake:\n• Club A: 35, 38, 40, 47\n• Club B: 32, 34, 36, 38\nCompute the MAD for each club. How many seconds **smaller** is Club B's MAD than Club A's MAD?",
+      "kind": "numeric",
+      "answer": "1.5",
+      "hints": [
+        "First find each club's mean (Club A = 40 s, Club B = 35 s).",
+        "Compute both MADs (divide each distance sum by 4 members), then subtract Club B's MAD from Club A's MAD."
+      ],
+      "solution": [
+        "Club A: mean = (35 + 38 + 40 + 47) ÷ 4 = 160 ÷ 4 = 40 s. Distances from 40: 5, 2, 0, 7 → MAD = 14 ÷ 4 = 3.5 s.",
+        "Club B: mean = (32 + 34 + 36 + 38) ÷ 4 = 140 ÷ 4 = 35 s. Distances from 35: 3, 1, 1, 3 → MAD = 8 ÷ 4 = 2 s.",
+        "Difference: 3.5 − 2 = 1.5 seconds smaller."
+      ],
+      "wrong": [
+        {
+          "answer": "3.5",
+          "feedback": "3.5 is Club A's MAD by itself. Subtract Club B's MAD from it."
+        },
+        {
+          "answer": "2",
+          "feedback": "2 is Club B's MAD by itself. Subtract it from Club A's MAD."
+        },
+        {
+          "answer": "5",
+          "feedback": "5 is the difference between the two means (40 − 35), not the difference between their MADs."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two science teams grow salt crystals for a week and weigh 5 crystals each (in grams):\n• Formula 1: 10, 12, 13, 14, 16\n• Formula 2: 18, 20, 21, 22, 24\nBoth formulas share the same MAD. How many **MADs apart** are the two means?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Find the mean and MAD of Formula 1, and the mean of Formula 2.",
+        "Subtract the two means (21 − 13), then divide by the shared MAD (1.6)."
+      ],
+      "solution": [
+        "Formula 1: mean = (10 + 12 + 13 + 14 + 16) ÷ 5 = 65 ÷ 5 = 13 g. Distances from 13: 3, 1, 0, 1, 3 → MAD = 8 ÷ 5 = 1.6 g.",
+        "Formula 2: mean = (18 + 20 + 21 + 22 + 24) ÷ 5 = 105 ÷ 5 = 21 g (and MAD is also 1.6 g).",
+        "Gap in means = 21 − 13 = 8 g → 8 ÷ 1.6 = 5 MADs apart."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "8 is the difference in means in grams (21 − 13). Divide by the MAD (1.6) to find how many MADs apart they are."
+        },
+        {
+          "answer": "1.6",
+          "feedback": "1.6 is the MAD itself. Divide the gap between the two means by 1.6."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two seventh-grade bowling pairs record 5 game scores:\n• Strikers: 20, 21, 22, 23, 24\n• Rollers: 16, 20, 26, 28, 30\nWhich comparison of their means and MADs is correct?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Rollers have a higher mean (24 vs. 22), while Strikers are more consistent (MAD 1.2 vs. 4.8).",
+        "Strikers have a higher mean (22 vs. 20) and are less consistent.",
+        "Rollers have both a higher mean (24 vs. 22) and are more consistent (MAD 4.8 vs. 1.2).",
+        "Both pairs have the same consistency because both have 5 scores."
+      ],
+      "answer": "Rollers have a higher mean (24 vs. 22), while Strikers are more consistent (MAD 1.2 vs. 4.8).",
+      "hints": [
+        "Find the mean and MAD of Strikers and of Rollers.",
+        "Check which pair has the higher mean and which pair has the SMALLER MAD."
+      ],
+      "solution": [
+        "Strikers: mean = 110 ÷ 5 = 22. Distances from 22: 2, 1, 0, 1, 2 → MAD = 6 ÷ 5 = 1.2.",
+        "Rollers: mean = 120 ÷ 5 = 24. Distances from 24: 8, 4, 2, 4, 6 → MAD = 24 ÷ 5 = 4.8.",
+        "Rollers average higher (24 vs. 22), while Strikers are 4 times as consistent (MAD 1.2 vs. 4.8)."
+      ],
+      "wrong": [
+        {
+          "answer": "Strikers have a higher mean (22 vs. 20) and are less consistent.",
+          "feedback": "Check Rollers' mean: (16 + 20 + 26 + 28 + 30) ÷ 5 = 120 ÷ 5 = 24."
+        },
+        {
+          "answer": "Rollers have both a higher mean (24 vs. 22) and are more consistent (MAD 4.8 vs. 1.2).",
+          "feedback": "A smaller MAD means more consistent, so Strikers (1.2) are more consistent than Rollers (4.8)."
+        },
+        {
+          "answer": "Both pairs have the same consistency because both have 5 scores.",
+          "feedback": "Consistency is measured by the MAD, not by how many scores are in the list."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Two delivery drivers have the exact same mean delivery time of 25 minutes. Driver 1 has a MAD of 1.4 minutes, and Driver 2 has a MAD of 6.2 minutes. Why does Driver 1's smaller MAD mean Driver 1 is **more consistent**?",
+      "kind": "multiple_choice",
+      "choices": [
+        "A smaller MAD means each delivery sits closer to 25 minutes on average, so times vary much less from trip to trip.",
+        "A smaller MAD means Driver 1 made fewer total deliveries.",
+        "A smaller MAD means Driver 1's fastest delivery took only 1.4 minutes.",
+        "A larger MAD always means the mean is inaccurate."
+      ],
+      "answer": "A smaller MAD means each delivery sits closer to 25 minutes on average, so times vary much less from trip to trip.",
+      "hints": [
+        "Remember what MAD stands for: Mean Absolute Deviation—the average distance from the mean.",
+        "If the average distance from 25 minutes is small, are the individual trips tightly grouped or widely scattered?"
+      ],
+      "solution": [
+        "MAD measures the average distance of each value from the mean.",
+        "With MAD = 1.4 minutes, Driver 1's deliveries stay tightly clustered near 25 minutes, whereas Driver 2's times swing much farther above and below 25."
+      ],
+      "wrong": [
+        {
+          "answer": "A smaller MAD means Driver 1 made fewer total deliveries.",
+          "feedback": "MAD measures average distance from the mean, not sample size."
+        },
+        {
+          "answer": "A smaller MAD means Driver 1's fastest delivery took only 1.4 minutes.",
+          "feedback": "1.4 minutes is the average distance FROM the mean (25), not the shortest delivery time."
+        },
+        {
+          "answer": "A larger MAD always means the mean is inaccurate.",
+          "feedback": "The mean can still be exact; a larger MAD shows that individual values spread out farther around that mean."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Two classes take the same math benchmark. Class 1 averages 72 points and Class 2 averages 82 points (10 points higher). Under which condition do the two classes overlap **the least**?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Both classes have a MAD of 2 points (so the means are 5 MADs apart).",
+        "Both classes have a MAD of 10 points (so the means are 1 MAD apart).",
+        "Both classes have a MAD of 15 points (so the means are less than 1 MAD apart).",
+        "The MAD does not affect how much two groups overlap."
+      ],
+      "answer": "Both classes have a MAD of 2 points (so the means are 5 MADs apart).",
+      "hints": [
+        "Compare the 10-point gap between means to each MAD.",
+        "When individual scores stay tightly clustered around each class's mean (smallest MAD), do the two classes cross over each other much?"
+      ],
+      "solution": [
+        "With MAD = 2 points, Class 1 clusters tightly near 72 and Class 2 clusters tightly near 82, putting the means 10 ÷ 2 = 5 MADs apart with almost no overlap.",
+        "Larger MADs (10 or 15) spread the scores wide enough that the two classes mix heavily."
+      ],
+      "wrong": [
+        {
+          "answer": "Both classes have a MAD of 10 points (so the means are 1 MAD apart).",
+          "feedback": "With MAD = 10, many Class 1 scores reach into the 80s and many Class 2 scores drop into the 70s, creating lots of overlap."
+        },
+        {
+          "answer": "Both classes have a MAD of 15 points (so the means are less than 1 MAD apart).",
+          "feedback": "A huge MAD of 15 makes the two classes overlap heavily."
+        },
+        {
+          "answer": "The MAD does not affect how much two groups overlap.",
+          "feedback": "Spread (MAD) directly controls how far values reach from each center toward the other group."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the **IQR** (interquartile range) of this unordered data set: 12, 25, 14, 19, 22, 16, 28, 18.",
+      "kind": "numeric",
+      "answer": "8.5",
+      "hints": [
+        "First put all 8 numbers in order from least to greatest, then split right down the middle into 4 numbers in each half.",
+        "Find Q1 (average of the 2nd and 3rd ordered values) and Q3 (average of the 6th and 7th ordered values), then compute Q3 − Q1."
+      ],
+      "solution": [
+        "Ordered list: 12, 14, 16, 18 | 19, 22, 25, 28.",
+        "Lower half (12, 14, 16, 18) → Q1 = (14 + 16) ÷ 2 = 15.",
+        "Upper half (19, 22, 25, 28) → Q3 = (22 + 25) ÷ 2 = 23.5.",
+        "IQR = 23.5 − 15 = 8.5."
+      ],
+      "wrong": [
+        {
+          "answer": "16",
+          "feedback": "16 is the full range (28 − 12), not the IQR (Q3 − Q1)."
+        },
+        {
+          "answer": "9",
+          "feedback": "Check Q3 carefully: in 19, 22, 25, 28, halfway between 22 and 25 is 23.5, not 24."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the **MAD** (mean absolute deviation) of this 6-value data set: 10, 12, 14, 15, 16, 17.",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "Add all 6 numbers and divide by 6 to get the mean.",
+        "Find each positive distance from 14, add all 6 distances (including 0 for 14), and divide by 6."
+      ],
+      "solution": [
+        "Mean = (10 + 12 + 14 + 15 + 16 + 17) ÷ 6 = 84 ÷ 6 = 14.",
+        "Positive distances from 14: 4, 2, 0, 1, 2, 3.",
+        "MAD = (4 + 2 + 0 + 1 + 2 + 3) ÷ 6 = 12 ÷ 6 = 2."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 is the sum of the distances from 14. Divide by 6 values."
+        },
+        {
+          "answer": "2.4",
+          "feedback": "Count all 6 values (including 14, whose distance is 0) and divide 12 by 6, not 5."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Two school rooftop solar arrays log daily energy output (in kWh) over 6 days (listed out of order):\n• Array A: 19, 14, 22, 16, 18, 19\n• Array B: 29, 13, 26, 17, 29, 18\nCompute the mean and MAD for each array. How many **times as large** is Array B's MAD as Array A's MAD?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "First find each array's mean (Array A sum = 108; Array B sum = 132).",
+        "Compute both MADs (divide each distance sum by 6 days), then divide Array B's MAD by Array A's MAD."
+      ],
+      "solution": [
+        "Array A: sum = 108 → mean = 108 ÷ 6 = 18 kWh. Distances from 18: 1, 4, 4, 2, 0, 1 → sum = 12 → MAD = 12 ÷ 6 = 2 kWh.",
+        "Array B: sum = 132 → mean = 132 ÷ 6 = 22 kWh. Distances from 22: 7, 9, 4, 5, 7, 4 → sum = 36 → MAD = 36 ÷ 6 = 6 kWh.",
+        "Ratio: 6 ÷ 2 = 3 times as large."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "4 is the difference between the MADs (6 − 2) or between the means (22 − 18). Divide Array B's MAD by Array A's MAD."
+        },
+        {
+          "answer": "6",
+          "feedback": "6 is Array B's MAD by itself. Divide it by Array A's MAD."
+        },
+        {
+          "answer": "2",
+          "feedback": "2 is Array A's MAD by itself. Divide Array B's MAD by Array A's MAD."
+        }
+      ]
+    }
+  ]
+}
