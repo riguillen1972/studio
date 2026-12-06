@@ -1,0 +1,724 @@
+{
+  "version": 2,
+  "skill_id": "8.systems-graphing",
+  "title": "Solve Systems by Graphing",
+  "hook": "Elena is saving for a $180 telescope: she starts with $30 and saves $15 each week (y = 15x + 30). Her brother Noah starts with $60 and saves $10 each week (y = 10x + 60). If we draw both lines on the same coordinate plane, how does the crossing point tell us when they have the exact same savings—and how do we find and check that point from equations or point lists?",
+  "goal": "I can find the solution of a system as the point where two lines meet, from their equations or points, and check it in both equations.",
+  "vocabulary": [
+    {
+      "term": "system of linear equations",
+      "meaning": "two or more linear equations with the same variables, considered together",
+      "example": "y = 15x + 30 and y = 10x + 60 form a system of two linear equations."
+    },
+    {
+      "term": "point of intersection",
+      "meaning": "the point (x, y) where two graphed lines cross",
+      "example": "The lines y = 2x + 1 and y = -x + 7 meet at (2, 5), so (2, 5) is their point of intersection."
+    },
+    {
+      "term": "slope-intercept form",
+      "meaning": "a linear equation written as y = mx + b, where m is the slope and b is the y-intercept",
+      "example": "In y = -2x + 7, the slope is -2 and the y-intercept is 7."
+    },
+    {
+      "term": "solution of a system",
+      "meaning": "an ordered pair (x, y) that makes every equation in the system true at the same time",
+      "example": "(2, 5) makes both y = 2x + 1 and y = -x + 7 true, because 5 = 2(2) + 1 and 5 = -(2) + 7."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Rewrite 2x + y = 7 in slope-intercept form (y = mx + b).",
+      "kind": "multiple_choice",
+      "choices": ["y = -2x + 7", "y = 2x + 7", "y = -2x - 7", "y = (1/2)x + 7"],
+      "answer": "y = -2x + 7",
+      "hints": [
+        "To isolate y, move the 2x term to the right side of the equals sign.",
+        "Subtract 2x from both sides of 2x + y = 7."
+      ],
+      "solution": [
+        "Start with 2x + y = 7.",
+        "Subtract 2x from both sides: y = -2x + 7."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 2x + 7",
+          "feedback": "When you move 2x across the equals sign, subtract 2x from both sides so its sign flips to negative."
+        },
+        {
+          "answer": "y = -2x - 7",
+          "feedback": "Only 2x moves to the other side; the 7 stays positive on the right."
+        },
+        {
+          "answer": "y = (1/2)x + 7",
+          "feedback": "There is no number multiplying y, so you do not need to divide by 2—subtract 2x from both sides."
+        }
+      ]
+    },
+    {
+      "question": "Which ordered pair lies on the line y = 3x - 4?",
+      "kind": "multiple_choice",
+      "choices": ["(3, 5)", "(2, 5)", "(4, 6)", "(1, 1)"],
+      "answer": "(3, 5)",
+      "hints": [
+        "Plug each point's x-value into 3x - 4 and see if you get its y-value.",
+        "Try x = 3: what is 3(3) - 4?"
+      ],
+      "solution": [
+        "Test (3, 5): 3(3) - 4 = 9 - 4 = 5. True!",
+        "Check the others: 3(2) - 4 = 2 ≠ 5, 3(4) - 4 = 8 ≠ 6, and 3(1) - 4 = -1 ≠ 1."
+      ],
+      "wrong": [
+        {
+          "answer": "(2, 5)",
+          "feedback": "When x = 2, 3(2) - 4 equals 2, not 5."
+        },
+        {
+          "answer": "(4, 6)",
+          "feedback": "When x = 4, 3(4) - 4 equals 8, not 6."
+        },
+        {
+          "answer": "(1, 1)",
+          "feedback": "When x = 1, 3(1) - 4 equals -1, not 1."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Where two graphed lines cross",
+      "read": [
+        "When you graph two linear equations on the same coordinate plane, every point on Line 1 makes Equation 1 true, and every point on Line 2 makes Equation 2 true.",
+        "That means the **point of intersection**—the spot `(x, y)` where the two lines cross—lies on **both** lines at once! Its coordinates `(x, y)` are the **solution of the system**.",
+        "To graph a line from `y = mx + b`, plot the **y-intercept** `(0, b)` first, then use the **slope** `m` (rise over run) to list and plot more points. Look for the exact `(x, y)` point that appears on **both** lines."
+      ],
+      "model": {
+        "caption": "Points on Elena's line (y = 15x + 30) and Noah's line (y = 10x + 60)",
+        "rows": [
+          ["Week x", "Elena's points (x, 15x + 30)", "Noah's points (x, 10x + 60)", "Same point?"],
+          ["0", "(0, 30)", "(0, 60)", "No"],
+          ["2", "(2, 60)", "(2, 80)", "No"],
+          ["4", "(4, 90)", "(4, 100)", "No"],
+          ["6", "(6, 120)", "(6, 120)", "Yes — lines cross at (6, 120)"],
+          ["8", "(8, 150)", "(8, 140)", "No"]
+        ]
+      },
+      "example": {
+        "problem": "Find the point where the lines y = 2x + 1 and y = -x + 7 cross.",
+        "steps": [
+          {
+            "say": "Start Line 1 (y = 2x + 1) at its y-intercept (0, 1). With slope 2 (up 2, right 1), plot (1, 3), (2, 5), and (3, 7).",
+            "why": "Plotting several grid points gives a straight line and shows exact coordinates."
+          },
+          {
+            "say": "Start Line 2 (y = -x + 7) at its y-intercept (0, 7). With slope -1 (down 1, right 1), plot (1, 6), (2, 5), and (3, 4).",
+            "why": "Negative slope steps downward as you move right."
+          },
+          {
+            "say": "Spot the shared point on both lines: (2, 5).",
+            "why": "The point that belongs to both lines is where they cross on the graph."
+          },
+          {
+            "say": "Check (2, 5) in both equations: 5 = 2(2) + 1 = 5 ✓ and 5 = -(2) + 7 = 5 ✓.",
+            "why": "Checking both equations confirms the crossing point is exact."
+          }
+        ],
+        "answer": "The lines cross at (2, 5)."
+      },
+      "try_it": [
+        {
+          "question": "Where do the lines y = x + 3 and y = -2x + 9 intersect?",
+          "kind": "multiple_choice",
+          "choices": ["(2, 5)", "(3, 6)", "(1, 4)", "(4, 7)"],
+          "answer": "(2, 5)",
+          "hints": [
+            "List a few points on y = x + 3 starting at (0, 3): (1, 4), (2, 5), (3, 6).",
+            "Now test which of those points also works in y = -2x + 9."
+          ],
+          "solution": [
+            "Points on y = x + 3: (0, 3), (1, 4), (2, 5), (3, 6).",
+            "Points on y = -2x + 9: (0, 9), (1, 7), (2, 5), (3, 3).",
+            "Both lines pass through (2, 5)."
+          ],
+          "wrong": [
+            {
+              "answer": "(3, 6)",
+              "feedback": "(3, 6) lies on y = x + 3, yet for y = -2x + 9, x = 3 gives y = -6 + 9 = 3, not 6."
+            },
+            {
+              "answer": "(1, 4)",
+              "feedback": "(1, 4) lies on y = x + 3, yet for y = -2x + 9, x = 1 gives y = -2 + 9 = 7, not 4."
+            },
+            {
+              "answer": "(4, 7)",
+              "feedback": "(4, 7) lies on y = x + 3, yet for y = -2x + 9, x = 4 gives y = 1, not 7."
+            }
+          ]
+        },
+        {
+          "question": "Line A passes through (0, -2), (2, 2), (4, 6), and (6, 10). Line B passes through (0, 8), (2, 7), (4, 6), and (6, 5). What is the x-coordinate of the point where Line A and Line B cross?",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "Look for the exact ordered pair (x, y) that appears in both point lists.",
+            "Both lines pass through the same point. Find the shared ordered pair and enter only its x-coordinate."
+          ],
+          "solution": [
+            "Compare the two point lists: (4, 6) is on Line A AND on Line B.",
+            "The x-coordinate of (4, 6) is 4."
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "6 is the y-coordinate of the crossing point. The question asks for the x-coordinate."
+            },
+            {
+              "answer": "2",
+              "feedback": "At x = 2, Line A is at (2, 2) while Line B is at (2, 7), so they have not met yet."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how making a short list of points for each line works like zooming in on the graph—the shared point jumps right out!"
+    },
+    {
+      "heading": "Graphing systems from standard form",
+      "read": [
+        "Sometimes one or both equations in a system are written in **standard form**, like `2x + y = 11` or `x - y = 1`, instead of `y = mx + b`.",
+        "Before graphing, you have two helpful choices: **rewrite each equation into slope-intercept form (`y = mx + b`)**, or **find the x- and y-intercepts** by plugging in `y = 0` and `x = 0`.",
+        "Rewriting into `y = mx + b` makes it quick to step out points with slope and y-intercept until you land on the exact point where both lines meet."
+      ],
+      "model": {
+        "caption": "Rewriting standard form into y = mx + b to graph and match points",
+        "rows": [
+          ["Standard form", "Solve for y", "Slope-intercept form", "Sample points (x, y)"],
+          ["x + y = 7", "Subtract x from both sides", "y = -x + 7", "(0, 7), (2, 5), (4, 3)"],
+          ["2x - y = 5", "Subtract 2x, then divide by -1", "y = 2x - 5", "(0, -5), (2, -1), (4, 3)"]
+        ]
+      },
+      "example": {
+        "problem": "Find the solution of the system x + y = 7 and 2x - y = 5 by rewriting each line to graph it.",
+        "steps": [
+          {
+            "say": "Rewrite x + y = 7 by subtracting x from both sides: y = -x + 7.",
+            "why": "Slope-intercept form gives a starting point (0, 7) and slope -1."
+          },
+          {
+            "say": "Rewrite 2x - y = 5: subtract 2x (-y = -2x + 5), then divide every term by -1 to get y = 2x - 5.",
+            "why": "Isolating positive y reveals starting point (0, -5) and slope 2."
+          },
+          {
+            "say": "Step along each line: y = -x + 7 passes through (0, 7), (1, 6), (2, 5), (3, 4), (4, 3); y = 2x - 5 passes through (0, -5), (2, -1), (3, 1), (4, 3).",
+            "why": "Both lines meet at (4, 3)."
+          },
+          {
+            "say": "Check (4, 3) in the original equations: 4 + 3 = 7 ✓ and 2(4) - 3 = 5 ✓.",
+            "why": "Always check in the original equations in case a sign flipped while rewriting."
+          }
+        ],
+        "answer": "The solution is (4, 3)."
+      },
+      "try_it": [
+        {
+          "question": "Rewrite 3x + y = 10 in slope-intercept form and graph it with y = x + 2. Where do the two lines intersect?",
+          "kind": "multiple_choice",
+          "choices": ["(2, 4)", "(3, 1)", "(4, 6)", "(1, 7)"],
+          "answer": "(2, 4)",
+          "hints": [
+            "Subtract 3x from both sides of 3x + y = 10 to get y = -3x + 10.",
+            "Find which (x, y) pair satisfies both y = -3x + 10 and y = x + 2."
+          ],
+          "solution": [
+            "Rewrite 3x + y = 10 as y = -3x + 10.",
+            "Points on y = -3x + 10: (0, 10), (1, 7), (2, 4), (3, 1).",
+            "Points on y = x + 2: (0, 2), (1, 3), (2, 4), (3, 5).",
+            "The lines cross at (2, 4)."
+          ],
+          "wrong": [
+            {
+              "answer": "(3, 1)",
+              "feedback": "(3, 1) is on 3x + y = 10, yet on y = x + 2, x = 3 gives y = 5, not 1."
+            },
+            {
+              "answer": "(4, 6)",
+              "feedback": "(4, 6) is on y = x + 2, yet 3(4) + 6 = 18, not 10."
+            },
+            {
+              "answer": "(1, 7)",
+              "feedback": "(1, 7) is on 3x + y = 10, yet on y = x + 2, x = 1 gives y = 3, not 7."
+            }
+          ]
+        },
+        {
+          "question": "The lines 2x + y = 11 and x - y = 1 intersect at (x, y). What is y?",
+          "kind": "numeric",
+          "answer": "3",
+          "hints": [
+            "Rewrite both equations for y: y = -2x + 11 and y = x - 1.",
+            "Test whole-number x-values starting from 0 until both lines give the same y-value, then report that matching y-value."
+          ],
+          "solution": [
+            "Rewrite: y = -2x + 11 and y = x - 1.",
+            "At x = 4: -2(4) + 11 = 3 and 4 - 1 = 3.",
+            "The crossing point is (4, 3), so y = 3."
+          ],
+          "wrong": [
+            {
+              "answer": "4",
+              "feedback": "4 is the x-coordinate of the crossing point. Plug x = 4 into x - y = 1 to find y."
+            },
+            {
+              "answer": "5",
+              "feedback": "Check (x, 5): on x - y = 1, x would be 6, and 2(6) + 5 = 17 ≠ 11."
+            }
+          ]
+        }
+      ],
+      "mentor": "Watch minus signs when rewriting standard form! Checking your crossing point in the original equations catches any sign slip right away."
+    },
+    {
+      "heading": "Checking solutions and catching near-misses",
+      "read": [
+        "When reading a graph, it is surprisingly common to flip `(x, y)` into `(y, x)` or to pick a point that sits on only **one** of the two lines.",
+        "A **near-miss** happens when a point works in Equation 1, so you stop early without testing Equation 2. To be 100% sure, substitute your `(x, y)` into **both** equations—both statements must come out true.",
+        "If an equation has a **fraction slope** like `(1/2)x`, pick `x`-values that are **multiples of the denominator** (`0, 2, 4, 6`) so your graph points land right on grid corners!"
+      ],
+      "model": {
+        "caption": "Why checking BOTH equations matters for y = x - 4 and 2x + y = 5",
+        "rows": [
+          ["Point tested", "Check Equation 1: y = x - 4", "Check Equation 2: 2x + y = 5", "Verdict"],
+          ["(5, 1)", "1 = 5 - 4 (True)", "2(5) + 1 = 11 ≠ 5 (False)", "Not a solution"],
+          ["(-1, 3)", "3 = -1 - 4 = -5 (False)", "2(-1) + 3 = 1 ≠ 5 (False)", "Not a solution"],
+          ["(3, -1)", "-1 = 3 - 4 (True)", "2(3) + (-1) = 5 (True)", "Solution!"]
+        ]
+      },
+      "example": {
+        "problem": "Priya thinks the lines y = (1/2)x + 3 and y = -x + 9 intersect at (2, 4). Check her point, and if it is wrong, find the true intersection point.",
+        "steps": [
+          {
+            "say": "Test (2, 4) in Equation 1: 4 = (1/2)(2) + 3 = 1 + 3 = 4. True!",
+            "why": "(2, 4) really is on the first line."
+          },
+          {
+            "say": "Test (2, 4) in Equation 2: 4 = -(2) + 9 = 7. Since 4 ≠ 7, (2, 4) is NOT on the second line.",
+            "why": "A solution must make BOTH equations true."
+          },
+          {
+            "say": "Try the next multiple of 2, x = 4: Line 1 gives (1/2)(4) + 3 = 5, and Line 2 gives -(4) + 9 = 5.",
+            "why": "Multiples of the denominator 2 keep the fraction output a whole number."
+          },
+          {
+            "say": "Since (4, 5) makes both equations true, (4, 5) is the true intersection point.",
+            "why": "Both lines meet at (4, 5)."
+          }
+        ],
+        "answer": "(2, 4) is not the solution; the lines intersect at (4, 5)."
+      },
+      "try_it": [
+        {
+          "question": "Which point is the true solution to the system y = -2x + 5 and x - 2y = 5?",
+          "kind": "multiple_choice",
+          "choices": ["(3, -1)", "(-1, 3)", "(2, 1)", "(1, 3)"],
+          "answer": "(3, -1)",
+          "hints": [
+            "Test each point in BOTH equations—several choices sit on the first line!",
+            "Check x = 3 and y = -1 in both y = -2x + 5 and x - 2y = 5."
+          ],
+          "solution": [
+            "Test (3, -1): -1 = -2(3) + 5 = -1 ✓, and 3 - 2(-1) = 3 + 2 = 5 ✓.",
+            "Notice (2, 1) and (1, 3) only satisfy the first equation, while (-1, 3) reverses x and y."
+          ],
+          "wrong": [
+            {
+              "answer": "(-1, 3)",
+              "feedback": "Those coordinates are swapped! Always write (x, y) with the horizontal coordinate first."
+            },
+            {
+              "answer": "(2, 1)",
+              "feedback": "(2, 1) works in y = -2x + 5, yet 2 - 2(1) = 0, not 5."
+            },
+            {
+              "answer": "(1, 3)",
+              "feedback": "(1, 3) works in y = -2x + 5, yet 1 - 2(3) = -5, not 5."
+            }
+          ]
+        },
+        {
+          "question": "The lines y = 4x - 5 and y = 2x + 3 intersect at a single point. What is the y-coordinate of that intersection point?",
+          "kind": "numeric",
+          "answer": "11",
+          "hints": [
+            "First find the x-value where 4x - 5 and 2x + 3 give the same y.",
+            "At x = 4, plug 4 into either equation to get y."
+          ],
+          "solution": [
+            "Set 4x - 5 = 2x + 3 → 2x = 8 → x = 4.",
+            "Plug x = 4 into y = 4(4) - 5 = 11 (and 2(4) + 3 = 11 ✓).",
+            "The crossing point is (4, 11), so the y-coordinate is 11."
+          ],
+          "wrong": [
+            {
+              "answer": "4",
+              "feedback": "4 is the x-coordinate where the lines meet. Plug x = 4 into either equation to find y."
+            },
+            {
+              "answer": "3",
+              "feedback": "3 is the y-intercept of y = 2x + 3, not where the two lines cross."
+            }
+          ]
+        }
+      ],
+      "mentor": "Never trust a visual crossing without a quick plug-in check in both equations—it takes ten seconds and saves whole-problem mistakes!"
+    }
+  ],
+  "mistake": {
+    "problem": "Diego claimed (2, 5) is the solution to the system y = 2x + 1 and y = -x + 10.",
+    "work": [
+      "Plug (2, 5) into y = 2x + 1: 5 = 2(2) + 1 = 5. True!",
+      "Stop here and write: Solution is (2, 5)."
+    ],
+    "what_went_wrong": "Diego checked (2, 5) in only the first equation. When you test (2, 5) in the second equation, you get 5 = -(2) + 10 = 8, which is false! That means (2, 5) sits on Line 1, not where Line 1 and Line 2 cross.",
+    "fix": "Always check both equations. Testing x = 3 gives y = 2(3) + 1 = 7 and y = -(3) + 10 = 7, so the real intersection point is (3, 7)."
+  },
+  "summary": [
+    "The solution of a system of two linear equations is the point (x, y) where their graphs cross, which makes both equations true at once.",
+    "If an equation is in standard form like 2x + y = 11, rewrite it in slope-intercept form y = mx + b (or find intercepts) to plot points cleanly.",
+    "Always verify your crossing point (x, y) by plugging both coordinates into both original equations."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Where do the lines y = 3x - 1 and y = x + 5 intersect?",
+      "kind": "multiple_choice",
+      "choices": ["(3, 8)", "(2, 5)", "(4, 9)", "(8, 3)"],
+      "answer": "(3, 8)",
+      "hints": [
+        "Plug each choice into y = 3x - 1 and y = x + 5.",
+        "Only one ordered pair makes both equations true."
+      ],
+      "solution": [
+        "Check (3, 8): 3(3) - 1 = 8 ✓ and 3 + 5 = 8 ✓.",
+        "The intersection point is (3, 8)."
+      ],
+      "wrong": [
+        {
+          "answer": "(2, 5)",
+          "feedback": "(2, 5) lies on y = 3x - 1, yet for y = x + 5, 2 + 5 = 7 ≠ 5."
+        },
+        {
+          "answer": "(4, 9)",
+          "feedback": "(4, 9) lies on y = x + 5, yet for y = 3x - 1, 3(4) - 1 = 11 ≠ 9."
+        },
+        {
+          "answer": "(8, 3)",
+          "feedback": "Those coordinates are swapped: test x = 8, y = 3 and neither equation holds."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "The lines y = -2x + 10 and y = 3x - 5 cross at one point. What is the x-coordinate of that point?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Find the x-value where both equations produce the same y-value.",
+        "Test x = 1, 2, 3, ... or solve -2x + 10 = 3x - 5."
+      ],
+      "solution": [
+        "At x = 3: -2(3) + 10 = 4 and 3(3) - 5 = 4.",
+        "The lines meet at (3, 4), so the x-coordinate is 3."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "4 is the y-coordinate of the crossing point. The question asks for the x-coordinate."
+        },
+        {
+          "answer": "15",
+          "feedback": "Check -2x + 10 = 3x - 5: adding 2x to both sides gives 15 = 5x—remember to divide by 5."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Where do the lines x + y = 6 and y = 2x intersect?",
+      "kind": "multiple_choice",
+      "choices": ["(2, 4)", "(4, 2)", "(3, 3)", "(1, 5)"],
+      "answer": "(2, 4)",
+      "hints": [
+        "Rewrite x + y = 6 as y = -x + 6, then compare with y = 2x.",
+        "Which pair adds to 6 AND has y equal to twice x?"
+      ],
+      "solution": [
+        "Check (2, 4): 2 + 4 = 6 ✓ and 4 = 2(2) ✓.",
+        "The lines cross at (2, 4)."
+      ],
+      "wrong": [
+        {
+          "answer": "(4, 2)",
+          "feedback": "4 + 2 = 6, yet 2 is not equal to 2(4) = 8. Check the order of x and y."
+        },
+        {
+          "answer": "(3, 3)",
+          "feedback": "3 + 3 = 6, yet 3 is not equal to 2(3) = 6."
+        },
+        {
+          "answer": "(1, 5)",
+          "feedback": "1 + 5 = 6, yet 5 is not equal to 2(1) = 2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "The lines 2x + 3y = 12 and y = -x + 5 cross at one point. What is the y-coordinate of that point?",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "List points on y = -x + 5 starting from (0, 5), (1, 4), (2, 3), ...",
+        "Test which of those points makes 2x + 3y = 12 true, then report its y-coordinate."
+      ],
+      "solution": [
+        "Test points on y = -x + 5 in 2x + 3y = 12:",
+        "At (3, 2): 2(3) + 3(2) = 6 + 6 = 12 ✓.",
+        "The lines intersect at (3, 2), so y = 2."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "3 is the x-coordinate of the crossing point. The question asks for the y-coordinate."
+        },
+        {
+          "answer": "4",
+          "feedback": "(0, 4) is the y-intercept of 2x + 3y = 12, not where the two lines cross."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Elena starts with $30 and saves $15 per week (y = 15x + 30). Noah starts with $60 and saves $10 per week (y = 10x + 60). After how many weeks x do their graphed lines cross?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Compare the savings for week 2, week 4, week 6, ...",
+        "Solve 15x + 30 = 10x + 60 for x."
+      ],
+      "solution": [
+        "Set 15x + 30 = 10x + 60.",
+        "Subtract 10x: 5x + 30 = 60 → 5x = 30 → x = 6 weeks.",
+        "Check: 15(6) + 30 = 120 and 10(6) + 60 = 120. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "120",
+          "feedback": "120 is the dollar amount they both have when the lines cross. The question asks for the number of weeks x."
+        },
+        {
+          "answer": "5",
+          "feedback": "At x = 5 weeks, Elena has $105 and Noah has $110. Keep going one more week."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "On a city map grid, two delivery drone flight paths follow y = (1/2)x + 2 and y = -x + 8. At which coordinates (x, y) do the paths cross?",
+      "kind": "multiple_choice",
+      "choices": ["(4, 4)", "(2, 3)", "(6, 2)", "(4, 6)"],
+      "answer": "(4, 4)",
+      "hints": [
+        "Pick even x-values like 0, 2, 4, 6 so (1/2)x is a whole number.",
+        "Test x = 4 in both equations."
+      ],
+      "solution": [
+        "At x = 4: y = (1/2)(4) + 2 = 2 + 2 = 4, and y = -(4) + 8 = 4.",
+        "Both flight paths pass through (4, 4)."
+      ],
+      "wrong": [
+        {
+          "answer": "(2, 3)",
+          "feedback": "(2, 3) is on y = (1/2)x + 2, yet on y = -x + 8, x = 2 gives y = 6."
+        },
+        {
+          "answer": "(6, 2)",
+          "feedback": "(6, 2) is on y = -x + 8, yet on y = (1/2)x + 2, x = 6 gives y = 5."
+        },
+        {
+          "answer": "(4, 6)",
+          "feedback": "When x = 4, neither (1/2)(4) + 2 nor -(4) + 8 equals 6."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Kayak Shop A charges a $12 gear fee plus $4 per hour (y = 4x + 12). Kayak Shop B charges $6 per hour with no gear fee (y = 6x). At the point where their graphs intersect, how many dollars does either shop cost?",
+      "kind": "numeric",
+      "answer": "36",
+      "hints": [
+        "First find the number of hours x where 4x + 12 = 6x.",
+        "Once you know x = 6 hours, find the y-coordinate (total cost in dollars)."
+      ],
+      "solution": [
+        "Set 4x + 12 = 6x → 12 = 2x → x = 6 hours.",
+        "Plug x = 6 into y = 6x: y = 6(6) = 36 (and 4(6) + 12 = 36 ✓).",
+        "Both shops cost $36 at the crossing point (6, 36)."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "6 is the number of hours x at the crossing point. The question asks for the cost y in dollars."
+        },
+        {
+          "answer": "24",
+          "feedback": "Check 6x = 4x + 12: first find x = 6 hours, then multiply 6 by 6 to get the total dollar cost."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Carlos checks (1, 5) in y = 2x + 3 and gets 5 = 5, so he says (1, 5) is the solution to the system y = 2x + 3 and y = -x + 9. Why is Carlos wrong?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(1, 5) makes only the first equation true; in the second equation, -(1) + 9 = 8, not 5.",
+        "(1, 5) should be written as (5, 1) to solve a system.",
+        "A system of equations never has an integer solution.",
+        "In y = 2x + 3, 2(1) + 3 equals 6, not 5."
+      ],
+      "answer": "(1, 5) makes only the first equation true; in the second equation, -(1) + 9 = 8, not 5.",
+      "hints": [
+        "Plug x = 1 and y = 5 into BOTH equations.",
+        "Does (1, 5) lie on the second line y = -x + 9?"
+      ],
+      "solution": [
+        "In y = 2x + 3, 2(1) + 3 = 5 (true), so (1, 5) lies on the first line.",
+        "In y = -x + 9, -(1) + 9 = 8 ≠ 5 (false), so (1, 5) is not on the second line and is not the solution."
+      ],
+      "wrong": [
+        {
+          "answer": "(1, 5) should be written as (5, 1) to solve a system.",
+          "feedback": "(5, 1) does not work in either equation: 2(5) + 3 = 13 ≠ 1."
+        },
+        {
+          "answer": "A system of equations never has an integer solution.",
+          "feedback": "Systems often cross at integer points—in fact, this system crosses at (2, 7)."
+        },
+        {
+          "answer": "In y = 2x + 3, 2(1) + 3 equals 6, not 5.",
+          "feedback": "2(1) + 3 = 2 + 3 = 5, so (1, 5) really is on the first line; it fails the second line."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which rewritten pair of equations helps you graph the system 4x + 2y = 10 and x - y = 1 in slope-intercept form?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = -2x + 5 and y = x - 1",
+        "y = 2x + 5 and y = x + 1",
+        "y = -4x + 10 and y = x - 1",
+        "y = -2x + 10 and y = -x + 1"
+      ],
+      "answer": "y = -2x + 5 and y = x - 1",
+      "hints": [
+        "In 4x + 2y = 10, subtract 4x and then divide every term by 2.",
+        "In x - y = 1, subtract x and divide by -1 (or add y to both sides and subtract 1)."
+      ],
+      "solution": [
+        "4x + 2y = 10 → 2y = -4x + 10 → y = -2x + 5.",
+        "x - y = 1 → -y = -x + 1 → y = x - 1."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 2x + 5 and y = x + 1",
+          "feedback": "Check both signs: moving 4x to the right gives -4x, and x - y = 1 gives y = x - 1."
+        },
+        {
+          "answer": "y = -4x + 10 and y = x - 1",
+          "feedback": "In 4x + 2y = 10, remember to divide every term by 2 to isolate y."
+        },
+        {
+          "answer": "y = -2x + 10 and y = -x + 1",
+          "feedback": "Divide the 10 by 2 as well in the first equation, and divide every term by -1 in the second."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Rewrite 3x + 2y = 12 in slope-intercept form (y = mx + b). What is its y-intercept b?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Either isolate y by dividing by 2, or set x = 0 to find where the line crosses the y-axis.",
+        "2y = -3x + 12 → divide every term by 2."
+      ],
+      "solution": [
+        "3x + 2y = 12 → 2y = -3x + 12 → y = (-3/2)x + 6.",
+        "The y-intercept b is 6 (at (0, 6))."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 is the constant in standard form before dividing by 2. Divide 12 by 2."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 is the x-intercept (when y = 0, 3x = 12 → x = 4). The question asks for the y-intercept."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which ordered pair is the solution to the system y = 4x - 3 and y = 2x + 5?",
+      "kind": "multiple_choice",
+      "choices": ["(4, 13)", "(3, 9)", "(2, 5)", "(5, 15)"],
+      "answer": "(4, 13)",
+      "hints": [
+        "Test each point in both y = 4x - 3 and y = 2x + 5.",
+        "Try x = 4 in both equations."
+      ],
+      "solution": [
+        "At x = 4: 4(4) - 3 = 13 and 2(4) + 5 = 13.",
+        "So (4, 13) satisfies both equations."
+      ],
+      "wrong": [
+        {
+          "answer": "(3, 9)",
+          "feedback": "(3, 9) works in y = 4x - 3, yet 2(3) + 5 = 11 ≠ 9."
+        },
+        {
+          "answer": "(2, 5)",
+          "feedback": "(2, 5) works in y = 4x - 3, yet 2(2) + 5 = 9 ≠ 5."
+        },
+        {
+          "answer": "(5, 15)",
+          "feedback": "(5, 15) works in y = 2x + 5, yet 4(5) - 3 = 17 ≠ 15."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Line 1 passes through (0, -3) and (2, 1). Line 2 has the equation 3x + 2y = 22. What is the x-coordinate of the point where Line 1 and Line 2 intersect?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "First find the slope and equation of Line 1 from (0, -3) and (2, 1).",
+        "Line 1 is y = 2x - 3. Step along Line 1 past (2, 1) and (3, 3) to find which point makes 3x + 2y = 22 true."
+      ],
+      "solution": [
+        "Slope of Line 1: (1 - (-3)) / (2 - 0) = 4 / 2 = 2, and y-intercept is -3, so Line 1 is y = 2x - 3.",
+        "Points on Line 1: (0, -3), (2, 1), (3, 3), (4, 5).",
+        "Test (4, 5) in Line 2: 3(4) + 2(5) = 12 + 10 = 22 ✓.",
+        "The intersection point is (4, 5), so the x-coordinate is 4."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "5 is the y-coordinate of the crossing point. The question asks for the x-coordinate."
+        },
+        {
+          "answer": "2",
+          "feedback": "(2, 1) is on Line 1, yet 3(2) + 2(1) = 8 ≠ 22."
+        }
+      ]
+    }
+  ]
+}
