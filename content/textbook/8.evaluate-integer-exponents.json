@@ -1,0 +1,707 @@
+{
+  "version": 2,
+  "skill_id": "8.evaluate-integer-exponents",
+  "title": "Evaluate integer exponents",
+  "hook": "An audio mixer boosts one channel by 2^3, cuts another by 2^-2, keeps a third at 5^0, and folds in a gain factor of (1/3)^-2. When an expression mixes positive, zero, and negative exponents with addition, multiplication, or decimals, how do you evaluate every piece cleanly as a fraction or decimal?",
+  "goal": "I can evaluate expressions that combine positive, zero, and negative integer exponents—including whole, negative, fraction, and decimal bases—and write the result as a fraction or decimal.",
+  "vocabulary": [
+    {
+      "term": "integer exponent",
+      "meaning": "any whole-number exponent or its opposite, such as -3, -2, -1, 0, 1, 2, 3",
+      "example": "2^-3, 5^0, and 4^2 all have integer exponents."
+    },
+    {
+      "term": "evaluate",
+      "meaning": "find the single numerical value of an expression",
+      "example": "Evaluating 2^-3 + 5^0 gives 1/8 + 1 = 9/8 (or 1.125)."
+    },
+    {
+      "term": "order of operations",
+      "meaning": "compute inside parentheses and evaluate exponents before multiplying/dividing, and multiply/divide before adding/subtracting",
+      "example": "In 2^-3 × 6 + 5^0, evaluate 2^-3 and 5^0 first, then multiply 1/8 × 6, then add 1."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Evaluate 3^-2. Write your answer as a fraction.",
+      "kind": "numeric",
+      "answer": "1/9",
+      "hints": [
+        "Rewrite 3^-2 as a reciprocal: 1 / 3^2.",
+        "Evaluate 3 × 3 in the denominator."
+      ],
+      "solution": [
+        "3^-2 = 1 / 3^2 = 1/9."
+      ],
+      "wrong": [
+        {
+          "answer": "-9",
+          "feedback": "A negative exponent means reciprocal (1 over the positive power), not a negative number."
+        },
+        {
+          "answer": "-1/9",
+          "feedback": "Because base 3 is positive, its reciprocal power stays positive."
+        },
+        {
+          "answer": "1/6",
+          "feedback": "3^2 means 3 × 3, not 3 × 2."
+        }
+      ]
+    },
+    {
+      "question": "Evaluate (1/4)^-2 + 8^0.",
+      "kind": "numeric",
+      "answer": "17",
+      "hints": [
+        "Flip 1/4 to its reciprocal 4/1 (= 4) and square it for (1/4)^-2.",
+        "Remember that 8^0 = 1, then add."
+      ],
+      "solution": [
+        "(1/4)^-2 = 4^2 = 16.",
+        "8^0 = 1.",
+        "16 + 1 = 17."
+      ],
+      "wrong": [
+        {
+          "answer": "16",
+          "feedback": "Check 8^0: any nonzero number to the 0 power equals 1, not 0."
+        },
+        {
+          "answer": "9",
+          "feedback": "In (1/4)^-2 = 4^2, multiply 4 × 4 = 16 rather than 4 × 2 = 8."
+        },
+        {
+          "answer": "17/16",
+          "feedback": "Because the exponent -2 is negative, flip 1/4 to 4 before squaring."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Adding and subtracting terms with integer exponents",
+      "read": [
+        "When powers are **added or subtracted**—like `2^-3 + (1/2)^-2 − 5^0`—you CANNOT combine their exponents! The product and quotient rules work only for multiplication and division.",
+        "Instead, follow the **order of operations**: evaluate each power by itself first (`a^0 = 1`, `a^-n = 1 / a^n`, `(a/b)^-n = (b/a)^n`), and only then add or subtract.",
+        "Write all terms as **fractions with a common denominator** (or convert clean halves, fourths, fifths, and eighths to **decimals**) so adding and subtracting stays tidy."
+      ],
+      "model": {
+        "caption": "Handy fraction and decimal values for common negative powers",
+        "rows": [
+          ["Power", "Fraction form", "Decimal form"],
+          ["2^-1", "1/2", "0.5"],
+          ["2^-2", "1/4", "0.25"],
+          ["2^-3", "1/8", "0.125"],
+          ["5^-1", "1/5", "0.2"],
+          ["5^-2", "1/25", "0.04"]
+        ]
+      },
+      "example": {
+        "problem": "Evaluate 2^-3 + (1/2)^-2 − 5^0 as a fraction.",
+        "steps": [
+          {
+            "say": "Evaluate each power separately: 2^-3 = 1/8, (1/2)^-2 = 2^2 = 4, and 5^0 = 1.",
+            "why": "Order of operations evaluates every exponent before adding or subtracting."
+          },
+          {
+            "say": "Substitute into the expression: 1/8 + 4 − 1.",
+            "why": "Now only addition and subtraction remain."
+          },
+          {
+            "say": "Subtract the whole numbers first: 4 − 1 = 3, leaving 3 + 1/8.",
+            "why": "Grouping whole numbers makes fraction addition cleaner."
+          },
+          {
+            "say": "Write 3 as 24/8 and add: 24/8 + 1/8 = 25/8 (or 3.125).",
+            "why": "Express the mixed value as a single improper fraction."
+          }
+        ],
+        "answer": "25/8"
+      },
+      "try_it": [
+        {
+          "question": "Evaluate 2^-2 + 4^-1 + 7^0. Write your answer as a fraction or decimal.",
+          "kind": "numeric",
+          "answer": "3/2",
+          "hints": [
+            "Evaluate each of the three powers separately first: 2^-2, 4^-1, and 7^0.",
+            "Add 1/4 + 1/4 + 1 (or 0.25 + 0.25 + 1)."
+          ],
+          "solution": [
+            "2^-2 = 1 / 2^2 = 1/4, 4^-1 = 1/4, and 7^0 = 1.",
+            "1/4 + 1/4 + 1 = 1/2 + 1 = 3/2 (or 1.5)."
+          ],
+          "wrong": [
+            {
+              "answer": "1/2",
+              "feedback": "Remember to include 7^0 = 1! Zero exponents equal 1 rather than 0."
+            },
+            {
+              "answer": "1/64",
+              "feedback": "Do not add exponents when terms are added—evaluate each power first."
+            },
+            {
+              "answer": "1",
+              "feedback": "1/4 + 1/4 equals 1/2, plus 7^0 = 1 gives more than 1."
+            }
+          ]
+        },
+        {
+          "question": "Evaluate (1/3)^-2 − 3^-1 − 9^0. Write your answer as a fraction.",
+          "kind": "numeric",
+          "answer": "23/3",
+          "hints": [
+            "Flip 1/3 to 3 and square it for (1/3)^-2; rewrite 3^-1 as 1/3 and 9^0 as 1.",
+            "Subtract 9 − 1 = 8 first, then subtract 1/3 using denominator 3."
+          ],
+          "solution": [
+            "(1/3)^-2 = 3^2 = 9, 3^-1 = 1/3, and 9^0 = 1.",
+            "9 − 1/3 − 1 = 8 − 1/3.",
+            "Write 8 as 24/3: 24/3 − 1/3 = 23/3."
+          ],
+          "wrong": [
+            {
+              "answer": "26/3",
+              "feedback": "Check 9^0: it equals 1, so subtract 1 along with 1/3."
+            },
+            {
+              "answer": "14/3",
+              "feedback": "Check (1/3)^-2: 3^2 = 9, rather than 3 × 2 = 6."
+            },
+            {
+              "answer": "-11/9",
+              "feedback": "Because the exponent -2 is negative, flip 1/3 to 3 before squaring."
+            }
+          ]
+        }
+      ],
+      "mentor": "Never merge exponents across a + or − sign! Evaluate each power first, then add or subtract."
+    },
+    {
+      "heading": "Simplifying same-base products before evaluating",
+      "read": [
+        "What if an expression has **multiplication or division** alongside addition, like `(4^3 × 4^-5) + 2^-3 × 6`? Look at each product or quotient chunk separately.",
+        "If factors share the **same base** (`4^3 × 4^-5`), combine them FIRST using the product or quotient rule: `4^(3 + (-5)) = 4^-2 = 1/16`. That avoids computing large powers like `4^3 = 64` and `4^-5 = 1/1024` only to reduce them later!",
+        "If factors have **different bases** (`2^-3 × 6`), evaluate the power first (`2^-3 = 1/8`), then multiply (`1/8 × 6 = 6/8 = 3/4`)."
+      ],
+      "model": {
+        "caption": "Same base vs. different bases when multiplying or dividing",
+        "rows": [
+          ["Expression", "Same base?", "Best move", "Value"],
+          ["4^3 × 4^-5", "Yes (base 4)", "Add exponents: 4^(3 + (-5)) = 4^-2", "1/16"],
+          ["2^-3 × 6", "No (bases 2 and 6)", "Evaluate 2^-3 = 1/8, then multiply by 6", "6/8 = 3/4"]
+        ]
+      },
+      "example": {
+        "problem": "Evaluate (4^3 × 4^-5) + 2^-3 × 6. Write your answer as a fraction.",
+        "steps": [
+          {
+            "say": "Simplify the same-base product 4^3 × 4^-5: 4^(3 + (-5)) = 4^-2 = 1/16.",
+            "why": "Combining same-base exponents first keeps the numbers small."
+          },
+          {
+            "say": "Evaluate 2^-3 × 6: since 2^-3 = 1/8, multiply 1/8 × 6 = 6/8 = 3/4.",
+            "why": "Order of operations multiplies 2^-3 × 6 before adding to 1/16."
+          },
+          {
+            "say": "Rewrite 3/4 with denominator 16: 3/4 = 12/16.",
+            "why": "Adding fractions requires a common denominator."
+          },
+          {
+            "say": "Add: 1/16 + 12/16 = 13/16.",
+            "why": "Add the numerators and keep denominator 16."
+          }
+        ],
+        "answer": "13/16"
+      },
+      "try_it": [
+        {
+          "question": "Evaluate 3^4 × 3^-6. Write your answer as a fraction.",
+          "kind": "numeric",
+          "answer": "1/9",
+          "hints": [
+            "Both powers have base 3, so add their exponents first: 4 + (-6).",
+            "Rewrite 3^-2 as a positive-exponent fraction."
+          ],
+          "solution": [
+            "3^4 × 3^-6 = 3^(4 + (-6)) = 3^-2.",
+            "3^-2 = 1 / 3^2 = 1/9."
+          ],
+          "wrong": [
+            {
+              "answer": "9",
+              "feedback": "4 + (-6) = -2, so a negative exponent puts 3^2 in the denominator."
+            },
+            {
+              "answer": "-1/9",
+              "feedback": "Base 3 is positive, so 3^-2 is a positive reciprocal fraction."
+            },
+            {
+              "answer": "1/6",
+              "feedback": "3^2 means 3 × 3 = 9, not 3 × 2 = 6."
+            }
+          ]
+        },
+        {
+          "question": "Evaluate (2^3 × 2^-6) × 12. Write your answer as a fraction or decimal.",
+          "kind": "numeric",
+          "answer": "3/2",
+          "hints": [
+            "Combine 2^3 × 2^-6 first using the product rule.",
+            "Rewrite 2^-3 as 1/8, then multiply 1/8 × 12 and simplify."
+          ],
+          "solution": [
+            "2^3 × 2^-6 = 2^(3 + (-6)) = 2^-3 = 1/8.",
+            "(1/8) × 12 = 12/8 = 3/2 (or 1.5)."
+          ],
+          "wrong": [
+            {
+              "answer": "96",
+              "feedback": "Check the exponent sum: 3 + (-6) = -3, so multiply 12 by 1/8 rather than 8."
+            },
+            {
+              "answer": "2/3",
+              "feedback": "Compute 12 ÷ 8 (not 8 ÷ 12): 12 is in the numerator."
+            },
+            {
+              "answer": "3/4",
+              "feedback": "Check 2^-3: 2^3 = 8, so divide 12 by 8 rather than 16."
+            }
+          ]
+        }
+      ],
+      "mentor": "Spot matching bases right away: simplifying 3^4 × 3^-6 into 3^-2 first turns a multi-step calculation into 1/9 in seconds."
+    },
+    {
+      "heading": "Negative bases and decimal bases",
+      "read": [
+        "Two kinds of bases need extra care when evaluating: **negative bases** and **decimal bases**.",
+        "With negative bases, **parentheses decide the sign**. In `(-2)^-2`, `-2` is squared in the denominator: `1 / (-2)^2 = 1/4` (positive). Without parentheses, `-2^-2` keeps the minus sign outside: `-(1 / 2^2) = -1/4` (negative). With an odd exponent like `(-2)^-3`, `1 / (-2)^3 = -1/8` is negative either way.",
+        "With **decimal bases** like `(0.5)^-3` or `(0.2)^-2`, rewrite the decimal as a **fraction** first! Since `0.5 = 1/2`, `(0.5)^-3 = (1/2)^-3 = 2^3 = 8`. Since `0.2 = 1/5`, `(0.2)^-2 = (1/5)^-2 = 5^2 = 25`."
+      ],
+      "model": {
+        "caption": "Handling parentheses and converting decimal bases to fractions",
+        "rows": [
+          ["Expression", "Rewrite", "Value"],
+          ["(-2)^-2", "1 / (-2)^2 = 1 / ((-2) × (-2))", "1/4"],
+          ["-2^-2", "-(1 / 2^2)", "-1/4"],
+          ["(0.5)^-3", "(1/2)^-3 = (2/1)^3", "8"],
+          ["(0.2)^-2", "(1/5)^-2 = (5/1)^2", "25"]
+        ]
+      },
+      "example": {
+        "problem": "Evaluate (0.5)^-3 − (-2)^-2 + (-3)^0. Write your answer as a fraction or decimal.",
+        "steps": [
+          {
+            "say": "Rewrite 0.5 as 1/2, so (0.5)^-3 = (1/2)^-3 = 2^3 = 8.",
+            "why": "Turning a decimal into a fraction makes flipping for a negative exponent straightforward."
+          },
+          {
+            "say": "Evaluate (-2)^-2 = 1 / (-2)^2 = 1/4, and (-3)^0 = 1.",
+            "why": "Parentheses include the negative sign in the base for both powers."
+          },
+          {
+            "say": "Substitute and compute: 8 − 1/4 + 1 = 9 − 1/4.",
+            "why": "Combine the whole numbers 8 + 1 = 9 first."
+          },
+          {
+            "say": "Write 9 as 36/4: 36/4 − 1/4 = 35/4 (or 8.75).",
+            "why": "Subtract the fraction from 9 to finish."
+          }
+        ],
+        "answer": "35/4 (or 8.75)"
+      },
+      "try_it": [
+        {
+          "question": "Evaluate (0.2)^-2 − 5^0.",
+          "kind": "numeric",
+          "answer": "24",
+          "hints": [
+            "Write 0.2 as the fraction 1/5 first.",
+            "Evaluate (1/5)^-2 = 5^2, then subtract 5^0 (= 1)."
+          ],
+          "solution": [
+            "0.2 = 1/5, so (0.2)^-2 = (1/5)^-2 = 5^2 = 25.",
+            "5^0 = 1.",
+            "25 − 1 = 24."
+          ],
+          "wrong": [
+            {
+              "answer": "25",
+              "feedback": "Remember to subtract 5^0 = 1 at the end."
+            },
+            {
+              "answer": "-0.04",
+              "feedback": "A negative exponent does not make the answer negative—convert 0.2 to 1/5 and take its reciprocal."
+            },
+            {
+              "answer": "9",
+              "feedback": "In (1/5)^-2 = 5^2, compute 5 × 5 = 25 rather than 5 × 2 = 10."
+            }
+          ]
+        },
+        {
+          "question": "Evaluate (-2)^-2 + (-2)^-3. Write your answer as a fraction or decimal.",
+          "kind": "numeric",
+          "answer": "1/8",
+          "hints": [
+            "Evaluate each power separately: (-2)^-2 has an even exponent, while (-2)^-3 has an odd exponent.",
+            "Add (-2)^-2 and (-2)^-3 using a common denominator."
+          ],
+          "solution": [
+            "(-2)^-2 = 1 / (-2)^2 = 1/4.",
+            "(-2)^-3 = 1 / (-2)^3 = -1/8.",
+            "1/4 + (-1/8) = 2/8 − 1/8 = 1/8 (or 0.125)."
+          ],
+          "wrong": [
+            {
+              "answer": "-1/32",
+              "feedback": "Do not add the exponents across a plus sign—evaluate (-2)^-2 and (-2)^-3 separately."
+            },
+            {
+              "answer": "3/8",
+              "feedback": "Check (-2)^-3: an odd power of a negative base stays negative."
+            },
+            {
+              "answer": "-3/8",
+              "feedback": "Check (-2)^-2: an even power of -2 in parentheses is positive (+1/4)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Decimals like 0.5, 0.25, and 0.2 look much friendlier as 1/2, 1/4, and 1/5—especially when a negative exponent asks you to flip them!"
+    }
+  ],
+  "mistake": {
+    "problem": "Devon evaluated 2^-2 + 2^-3.",
+    "work": [
+      "2^-2 + 2^-3 = 2^(-2 + (-3))",
+      "= 2^-5",
+      "= 1/32"
+    ],
+    "what_went_wrong": "Devon used the product rule—adding the exponents—on an addition problem. You can add exponents only when multiplying powers with the same base (2^-2 × 2^-3), never when adding them.",
+    "fix": "Evaluate each term first: 2^-2 = 1/4 and 2^-3 = 1/8. Then add with a common denominator: 2/8 + 1/8 = 3/8."
+  },
+  "summary": [
+    "When terms with integer exponents are added or subtracted, evaluate each power separately first, then combine using a common denominator or decimals.",
+    "When factors with the same base are multiplied or divided, simplify with exponent rules first and evaluate at the end.",
+    "Watch parentheses on negative bases ((-2)^-2 = 1/4 vs. -2^-2 = -1/4), and convert decimal bases like 0.5 or 0.2 to fractions before applying negative exponents."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Evaluate 3^-2 + 6^0. Write your answer as a fraction.",
+      "kind": "numeric",
+      "answer": "10/9",
+      "hints": [
+        "Evaluate 3^-2 as a fraction and 6^0 as a whole number.",
+        "Rewrite 1 as 9/9 before adding."
+      ],
+      "solution": [
+        "3^-2 = 1 / 3^2 = 1/9, and 6^0 = 1.",
+        "1/9 + 1 = 1/9 + 9/9 = 10/9."
+      ],
+      "wrong": [
+        {
+          "answer": "1/9",
+          "feedback": "Check 6^0: any nonzero number raised to the 0 power equals 1, not 0."
+        },
+        {
+          "answer": "8/9",
+          "feedback": "3^-2 is positive (+1/9), so add 1/9 + 1 rather than subtracting."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Evaluate (2/5)^-2 × 4^-1. Write your answer as a fraction or decimal.",
+      "kind": "numeric",
+      "answer": "25/16",
+      "hints": [
+        "Flip 2/5 to 5/2 and square it for (2/5)^-2, and write 4^-1 as 1/4.",
+        "Multiply the two fractions numerator times numerator, denominator times denominator."
+      ],
+      "solution": [
+        "(2/5)^-2 = (5/2)^2 = 25/4.",
+        "4^-1 = 1/4.",
+        "(25/4) × (1/4) = 25/16 (or 1.5625)."
+      ],
+      "wrong": [
+        {
+          "answer": "1/25",
+          "feedback": "Flip 2/5 to 5/2 before squaring because the exponent -2 is negative."
+        },
+        {
+          "answer": "25",
+          "feedback": "4^-1 is 1/4, not 4, so multiply 25/4 by 1/4."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Evaluate (0.25)^-2 − 2^3.",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "Write 0.25 as the fraction 1/4 before applying the negative exponent.",
+        "Evaluate (1/4)^-2 = 4^2 and 2^3 separately, then subtract."
+      ],
+      "solution": [
+        "0.25 = 1/4, so (0.25)^-2 = (1/4)^-2 = 4^2 = 16.",
+        "2^3 = 8.",
+        "16 − 8 = 8."
+      ],
+      "wrong": [
+        {
+          "answer": "0",
+          "feedback": "Check (1/4)^-2 = 4^2: square 4 instead of multiplying 4 × 2."
+        },
+        {
+          "answer": "2",
+          "feedback": "2^3 means 2 × 2 × 2, and (0.25)^-2 = 4^2 = 16."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Evaluate (5^3 × 5^-5) + (1/2)^-2. Write your answer as a fraction or decimal.",
+      "kind": "numeric",
+      "answer": "101/25",
+      "hints": [
+        "Simplify 5^3 × 5^-5 using the product rule first.",
+        "Evaluate 5^-2 = 1/25 and (1/2)^-2 = 4, then add."
+      ],
+      "solution": [
+        "5^3 × 5^-5 = 5^(3 + (-5)) = 5^-2 = 1/25.",
+        "(1/2)^-2 = 2^2 = 4.",
+        "1/25 + 4 = 1/25 + 100/25 = 101/25 (or 4.04)."
+      ],
+      "wrong": [
+        {
+          "answer": "29",
+          "feedback": "5^-2 is 1/25 (not 25) because the combined exponent 3 + (-5) is negative."
+        },
+        {
+          "answer": "2/25",
+          "feedback": "In (1/2)^-2, the negative exponent flips 1/2 to 2 before squaring."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A baker makes (1/2)^-2 batches of pumpkin muffins for a school fair, and each batch uses 3^-1 cup of honey. How many cups of honey does the baker use in all? Write your answer as a fraction.",
+      "kind": "numeric",
+      "answer": "4/3",
+      "hints": [
+        "First evaluate (1/2)^-2 to find how many batches the baker makes, and 3^-1 for the honey per batch.",
+        "Multiply the number of batches by the cups of honey per batch."
+      ],
+      "solution": [
+        "Batches: (1/2)^-2 = 2^2 = 4 batches.",
+        "Honey per batch: 3^-1 = 1/3 cup.",
+        "Total honey: 4 × (1/3) = 4/3 cups."
+      ],
+      "wrong": [
+        {
+          "answer": "1/12",
+          "feedback": "(1/2)^-2 has a negative exponent, so flip 1/2 to 2 before squaring."
+        },
+        {
+          "answer": "12",
+          "feedback": "3^-1 means 1/3 cup per batch rather than 3 cups."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A camera drone starts at a height of (1/3)^-3 meters, drops to 2^-2 of that height, and then climbs 5.25 meters. What is the drone's final height in meters?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "Find the starting height (1/3)^-3 = 3^3 and evaluate 2^-2 = 1/4.",
+        "Multiply the starting height by 1/4 (or 0.25), then add 5.25."
+      ],
+      "solution": [
+        "Starting height: (1/3)^-3 = 3^3 = 27 meters.",
+        "After dropping to 2^-2 (= 1/4) of 27: 27 × 0.25 = 6.75 meters.",
+        "After climbing 5.25 meters: 6.75 + 5.25 = 12 meters."
+      ],
+      "wrong": [
+        {
+          "answer": "6.75",
+          "feedback": "6.75 meters is the drone's height before it climbs 5.25 meters."
+        },
+        {
+          "answer": "7.5",
+          "feedback": "Check (1/3)^-3: 3^3 = 3 × 3 × 3 = 27, rather than 3 × 3 = 9."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A game designer sets a boss's shield to 10^2 × 2^-4 + 4^0 points. How many shield points does the boss have? Write your answer as a decimal or fraction.",
+      "kind": "numeric",
+      "answer": "7.25",
+      "hints": [
+        "Evaluate each power first: 10^2 = 100, 2^-4 = 1/16, and 4^0 = 1.",
+        "Multiply 100 × (1/16) before adding 1."
+      ],
+      "solution": [
+        "10^2 = 100, 2^-4 = 1/16, and 4^0 = 1.",
+        "100 × (1/16) = 100/16 = 25/4 = 6.25.",
+        "6.25 + 1 = 7.25 (or 29/4) points."
+      ],
+      "wrong": [
+        {
+          "answer": "6.25",
+          "feedback": "Remember to add 4^0 = 1 after multiplying 100 × (1/16)."
+        },
+        {
+          "answer": "13.5",
+          "feedback": "Check 2^-4: 2^4 = 16, rather than 8."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why is 3^-1 + 3^-2 NOT equal to 3^-3?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Exponents add only when multiplying powers with the same base (3^-1 × 3^-2 = 3^-3), not when adding.",
+        "3^-1 + 3^-2 equals 3^-(-1+2), which is 3^-1.",
+        "Negative exponents cannot be added unless the bases are different.",
+        "3^-1 + 3^-2 equals 6^-3 because you add the bases too."
+      ],
+      "answer": "Exponents add only when multiplying powers with the same base (3^-1 × 3^-2 = 3^-3), not when adding.",
+      "hints": [
+        "Compare 3^-1 + 3^-2 (= 1/3 + 1/9 = 4/9) with 3^-3 (= 1/27).",
+        "Which operation uses the product rule a^m × a^n = a^(m + n)?"
+      ],
+      "solution": [
+        "3^-1 + 3^-2 = 1/3 + 1/9 = 3/9 + 1/9 = 4/9.",
+        "Meanwhile, 3^-3 = 1/27, which equals 3^-1 × 3^-2 (multiplication, not addition)."
+      ],
+      "wrong": [
+        {
+          "answer": "3^-1 + 3^-2 equals 3^-(-1+2), which is 3^-1.",
+          "feedback": "You cannot combine exponents across a + sign at all; evaluate 1/3 + 1/9 = 4/9."
+        },
+        {
+          "answer": "Negative exponents cannot be added unless the bases are different.",
+          "feedback": "You can add any powers by evaluating each one first (1/3 + 1/9 = 4/9)—the product rule is what requires matching bases and multiplication."
+        },
+        {
+          "answer": "3^-1 + 3^-2 equals 6^-3 because you add the bases too.",
+          "feedback": "Neither bases nor exponents add together across a plus sign."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which expression has a negative value?",
+      "kind": "multiple_choice",
+      "choices": [
+        "-4^-2",
+        "(-4)^-2",
+        "(1/4)^-2",
+        "(-4)^0"
+      ],
+      "answer": "-4^-2",
+      "hints": [
+        "Check where parentheses appear around the minus sign.",
+        "Without parentheses, the exponent -2 applies only to 4, leaving the minus sign in front."
+      ],
+      "solution": [
+        "-4^-2 = -(1 / 4^2) = -1/16, which is negative.",
+        "(-4)^-2 = 1 / (-4)^2 = 1/16, (1/4)^-2 = 16, and (-4)^0 = 1 are all positive."
+      ],
+      "wrong": [
+        {
+          "answer": "(-4)^-2",
+          "feedback": "Parentheses make -4 the base, and squaring -4 in the denominator gives +16, so 1/16 is positive."
+        },
+        {
+          "answer": "(1/4)^-2",
+          "feedback": "A negative exponent on a positive fraction flips it to 4^2 = 16 (positive)."
+        },
+        {
+          "answer": "(-4)^0",
+          "feedback": "Parentheses put -4 as the base, and any nonzero base to the 0 power equals +1."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Evaluate 6^-2. Write your answer as a fraction.",
+      "kind": "numeric",
+      "answer": "1/36",
+      "hints": [
+        "Rewrite 6^-2 as 1 / 6^2.",
+        "Compute 6 × 6 in the denominator."
+      ],
+      "solution": [
+        "6^-2 = 1 / 6^2 = 1/36."
+      ],
+      "wrong": [
+        {
+          "answer": "-36",
+          "feedback": "A negative exponent means reciprocal (1 over 6^2), not a negative integer."
+        },
+        {
+          "answer": "1/12",
+          "feedback": "6^2 means 6 × 6 = 36, rather than 6 × 2 = 12."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Evaluate (3/2)^-3. Write your answer as a fraction.",
+      "kind": "numeric",
+      "answer": "8/27",
+      "hints": [
+        "Flip 3/2 upside down to its reciprocal 2/3 and make the exponent +3.",
+        "Cube both 2 and 3 in (2/3)^3."
+      ],
+      "solution": [
+        "(3/2)^-3 = (2/3)^3.",
+        "2^3 / 3^3 = 8/27."
+      ],
+      "wrong": [
+        {
+          "answer": "27/8",
+          "feedback": "27/8 is (3/2)^+3. Because the exponent is negative, flip 3/2 to 2/3 first."
+        },
+        {
+          "answer": "-8/27",
+          "feedback": "Flipping the fraction uses up the negative exponent—the result stays positive."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Evaluate ((1/2)^-3 − 3^0) ÷ (2^-2 + 5 × 2^-3). Write your answer as a whole number or fraction.",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "Evaluate the first parentheses first: flip 1/2 to 2 before cubing, then subtract 3^0 (= 1).",
+        "Evaluate the second parentheses using a common denominator, add the two fractions, and then divide."
+      ],
+      "solution": [
+        "Numerator: (1/2)^-3 − 3^0 = 2^3 − 1 = 8 − 1 = 7.",
+        "Denominator: 2^-2 + 5 × 2^-3 = 1/4 + 5/8 = 2/8 + 5/8 = 7/8.",
+        "Divide: 7 ÷ (7/8) = 7 × (8/7) = 8."
+      ],
+      "wrong": [
+        {
+          "answer": "49/8",
+          "feedback": "To divide by a fraction, multiply by the fraction's reciprocal rather than multiplying straight across."
+        },
+        {
+          "answer": "64/7",
+          "feedback": "Remember to subtract 3^0 = 1 from 2^3 in the first parentheses."
+        }
+      ]
+    }
+  ]
+}
