@@ -1,0 +1,747 @@
+{
+  "version": 2,
+  "skill_id": "8.parallel-slopes",
+  "title": "Parallel Lines and Slope",
+  "hook": "Two train tracks run side by side across a valley. Because the rails never drift closer together or farther apart, they keep the exact same slant mile after mile—one rail only starts a few feet over from the other. On a coordinate grid, how can we tell from their equations whether two lines are parallel, and how do we write the equation of a new parallel line passing through a specific point?",
+  "goal": "I can recognize parallel lines by comparing their slopes, and write the equation of a line parallel to a given line through a given point.",
+  "vocabulary": [
+    {
+      "term": "parallel lines",
+      "meaning": "lines in the same plane that never intersect because they have the exact same slope and different y-intercepts",
+      "example": "The lines y = 3x + 2 and y = 3x − 5 are parallel because both have slope 3 and different y-intercepts."
+    },
+    {
+      "term": "slope-intercept form",
+      "meaning": "a linear equation written as y = mx + b, where m is the slope and b is the y-intercept",
+      "example": "In y = -2x + 7, the slope is m = -2 and the y-intercept is b = 7."
+    },
+    {
+      "term": "standard form",
+      "meaning": "a linear equation written as Ax + By = C, which you can solve for y to read the slope",
+      "example": "Solving 2x + y = 5 for y gives y = -2x + 5, showing m = -2."
+    },
+    {
+      "term": "coincident lines",
+      "meaning": "two equations that represent the exact same line, having both the same slope and the same y-intercept",
+      "example": "y = 2x + 4 and 2y = 4x + 8 are the same line, not two separate parallel lines."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A line has slope -3 and passes through (2, 1). What is its y-intercept b?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "Substitute m = -3, x = 2, and y = 1 into y = mx + b.",
+        "Solve 1 = -3(2) + b for b."
+      ],
+      "solution": [
+        "Start with y = mx + b and plug in m = -3, x = 2, y = 1:",
+        "1 = -3(2) + b → 1 = -6 + b.",
+        "Add 6 to both sides: b = 7."
+      ],
+      "wrong": [
+        {
+          "answer": "-5",
+          "feedback": "In 1 = -6 + b, undo -6 by adding 6 to both sides (1 + 6), rather than subtracting 6."
+        },
+        {
+          "answer": "1",
+          "feedback": "1 is the y-value when x = 2. The y-intercept b is the y-value when x = 0."
+        }
+      ]
+    },
+    {
+      "question": "A community pool charges a $12 entry fee plus $4 per hour for locker and towel rental. Which equation in slope-intercept form gives the total cost y in dollars for x hours?",
+      "kind": "multiple_choice",
+      "choices": ["y = 4x + 12", "y = 12x + 4", "y = 4x − 12", "y = 16x"],
+      "answer": "y = 4x + 12",
+      "hints": [
+        "The hourly rate ($4 per hour) is the slope m, and the one-time entry fee ($12) is the y-intercept b.",
+        "Put m and b into y = mx + b."
+      ],
+      "solution": [
+        "The cost increases by $4 per hour, so m = 4.",
+        "The starting entry fee at 0 hours is $12, so b = 12.",
+        "Equation: y = 4x + 12."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 12x + 4",
+          "feedback": "12 is the one-time entry fee (b) and 4 is the cost per hour (m). Multiply m by x."
+        },
+        {
+          "answer": "y = 4x − 12",
+          "feedback": "You pay the $12 entry fee in addition to the hourly cost, so add 12 rather than subtracting it."
+        },
+        {
+          "answer": "y = 16x",
+          "feedback": "The $12 entry fee is paid once, not every hour, so it does not multiply by x."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Recognizing parallel lines by their slopes",
+      "read": [
+        "Two distinct lines in a coordinate plane are **parallel** if and only if they have the **same slope `m`** and **different y-intercepts `b`**. Because both lines have the same `rise / run`, they climb or drop at the exact same rate and can never meet.",
+        "Watch out for two traps! First, if two equations have the **same slope AND the same y-intercept**, they are the **exact same line** (coincident lines), not two separate parallel lines. Second, if an equation isn't in `y = mx + b` form yet—such as `3x + y = 7`—**solve for `y` first** before reading `m`!",
+        "What about **horizontal** and **vertical** lines? Any two distinct horizontal lines (like `y = 3` and `y = -4`) both have slope `0` and are parallel. Any two distinct vertical lines (like `x = 2` and `x = -5`) both have undefined slope and are also parallel."
+      ],
+      "model": {
+        "caption": "Comparing pairs of lines to decide whether they are parallel",
+        "rows": [
+          ["Line 1", "Line 2", "Slopes", "y-intercepts", "Parallel?"],
+          ["y = 2/3 x + 4", "y = 2/3 x − 1", "Both 2/3", "4 and -1 (different)", "Yes — parallel"],
+          ["2x + y = 5", "y = -2x + 9", "Solve Line 1: y = -2x + 5 → both -2", "5 and 9 (different)", "Yes — parallel"],
+          ["y = 4x − 3", "y = -4x − 3", "4 and -4 (different)", "Both -3", "No — they cross at (0, -3)"],
+          ["y = 3x + 6", "2y = 6x + 12", "Solve Line 2: y = 3x + 6 → both 3", "Both 6 (same!)", "No — same line"]
+        ]
+      },
+      "example": {
+        "problem": "Are the lines 4x − 2y = 10 and y = 2x + 3 parallel? Explain why or why not.",
+        "steps": [
+          {
+            "say": "Rewrite 4x − 2y = 10 in slope-intercept form by subtracting 4x from both sides: -2y = -4x + 10.",
+            "why": "You can only read m directly once y is isolated on one side."
+          },
+          {
+            "say": "Divide every term by -2: y = 2x − 5.",
+            "why": "Dividing -4x by -2 gives +2x, and dividing 10 by -2 gives -5."
+          },
+          {
+            "say": "Compare y = 2x − 5 and y = 2x + 3: both have slope m = 2, and their y-intercepts are -5 and 3 (different).",
+            "why": "Equal slopes with different y-intercepts guarantee the lines are parallel."
+          }
+        ],
+        "answer": "Yes, the lines are parallel because both have slope 2 and different y-intercepts (-5 and 3)."
+      },
+      "try_it": [
+        {
+          "question": "Which equation represents a line parallel to y = -3x + 5?",
+          "kind": "multiple_choice",
+          "choices": ["y = -3x − 2", "y = 3x + 5", "y = -1/3 x + 5", "y = 5x − 3"],
+          "answer": "y = -3x − 2",
+          "hints": [
+            "Parallel lines have the exact same slope m.",
+            "In y = -3x + 5, m = -3. Find the choice with slope -3 and a different y-intercept."
+          ],
+          "solution": [
+            "The given line has slope m = -3 and y-intercept b = 5.",
+            "y = -3x − 2 also has slope m = -3 and a different y-intercept (-2), so it is parallel."
+          ],
+          "wrong": [
+            {
+              "answer": "y = 3x + 5",
+              "feedback": "Watch the sign of the slope: 3 and -3 are different slopes, so these lines cross at (0, 5)."
+            },
+            {
+              "answer": "y = -1/3 x + 5",
+              "feedback": "Parallel lines keep the exact same slope, rather than flipping it to a reciprocal."
+            },
+            {
+              "answer": "y = 5x − 3",
+              "feedback": "In y = mx + b, m is the coefficient of x. Here m and b got swapped."
+            }
+          ]
+        },
+        {
+          "question": "How do the lines 6x + 2y = 8 and y = -3x + 4 compare?",
+          "kind": "multiple_choice",
+          "choices": [
+            "They are the exact same line (not two distinct parallel lines).",
+            "They are parallel because both have slope -3 and different y-intercepts.",
+            "They intersect at one point because their slopes are different.",
+            "They are parallel because 6 is a multiple of 2."
+          ],
+          "answer": "They are the exact same line (not two distinct parallel lines).",
+          "hints": [
+            "Solve 6x + 2y = 8 for y first.",
+            "Compare both the slope m and the y-intercept b of the two equations."
+          ],
+          "solution": [
+            "6x + 2y = 8 → 2y = -6x + 8 → y = -3x + 4.",
+            "Both equations simplify to y = -3x + 4 (same slope -3 AND same y-intercept 4), so they are the exact same line."
+          ],
+          "wrong": [
+            {
+              "answer": "They are parallel because both have slope -3 and different y-intercepts.",
+              "feedback": "Solve 6x + 2y = 8 for y carefully: 8 ÷ 2 = 4, so compare both y-intercepts again."
+            },
+            {
+              "answer": "They intersect at one point because their slopes are different.",
+              "feedback": "6 is the coefficient of x in standard form, not the slope. Solve for y first to see the true slope."
+            },
+            {
+              "answer": "They are parallel because 6 is a multiple of 2.",
+              "feedback": "To test for parallel lines, write both equations in slope-intercept form y = mx + b and compare m and b."
+            }
+          ]
+        }
+      ],
+      "mentor": "Never judge slope from standard form! Always solve for y first, and check BOTH m (must match) and b (must be different)."
+    },
+    {
+      "heading": "Writing a parallel line through a given point",
+      "read": [
+        "Suppose you are given a line like `y = 2x − 5` and asked to write the equation of a **parallel line** that passes through `(3, 10)`.",
+        "Since parallel lines share the same slope, **keep `m = 2`** and **drop the old `b`** (`-5`). That old y-intercept belongs to the first line, not your new line!",
+        "Next, plug `m = 2` and the given point `(x, y) = (3, 10)` into **`y = mx + b`** to solve for the new **`b`**. Once you have `m` and the new `b`, write the finished equation `y = mx + b`."
+      ],
+      "model": {
+        "caption": "Four steps to write a parallel line through a given point",
+        "rows": [
+          ["Step", "Action", "Example: parallel to y = 2x − 5 through (3, 10)"],
+          ["1. Keep m", "Read the slope m from the given line", "m = 2 (ignore the old -5)"],
+          ["2. Plug in (x, y)", "Substitute m, x, and y into y = mx + b", "10 = 2(3) + b → 10 = 6 + b"],
+          ["3. Solve for b", "Find the new y-intercept b", "b = 10 − 6 = 4"],
+          ["4. Write equation", "Put m and new b into y = mx + b", "y = 2x + 4"]
+        ]
+      },
+      "example": {
+        "problem": "Write the equation of the line parallel to y = -1/2 x + 7 that passes through (-6, 5).",
+        "steps": [
+          {
+            "say": "Read the slope of y = -1/2 x + 7: m = -1/2.",
+            "why": "Parallel lines keep the same slope m, and we drop the old y-intercept 7."
+          },
+          {
+            "say": "Substitute m = -1/2, x = -6, and y = 5 into y = mx + b: 5 = (-1/2)(-6) + b.",
+            "why": "The new line must make the equation true at (-6, 5)."
+          },
+          {
+            "say": "Simplify (-1/2)(-6) = 3, giving 5 = 3 + b, so b = 2.",
+            "why": "A negative times a negative is positive, and subtracting 3 from 5 gives 2."
+          },
+          {
+            "say": "Write the equation: y = -1/2 x + 2. Check at (-6, 5): (-1/2)(-6) + 2 = 3 + 2 = 5. ✓",
+            "why": "Checking the given point confirms both m and b are right."
+          }
+        ],
+        "answer": "y = -1/2 x + 2"
+      },
+      "try_it": [
+        {
+          "question": "A line is parallel to y = 4x − 9 and passes through (3, 7). What is the y-intercept b of the new line?",
+          "kind": "numeric",
+          "answer": "-5",
+          "hints": [
+            "Keep m = 4 and substitute (x, y) = (3, 7) into y = mx + b.",
+            "Solve 7 = 4(3) + b for b."
+          ],
+          "solution": [
+            "Parallel slope: m = 4.",
+            "Substitute (3, 7): 7 = 4(3) + b → 7 = 12 + b.",
+            "Subtract 12 from both sides: b = -5."
+          ],
+          "wrong": [
+            {
+              "answer": "-9",
+              "feedback": "-9 is the y-intercept of the original line. Your new line needs its own y-intercept so it passes through (3, 7)."
+            },
+            {
+              "answer": "5",
+              "feedback": "Watch the sign when subtracting 12 from 7: since 12 is bigger than 7, the difference is negative."
+            },
+            {
+              "answer": "19",
+              "feedback": "In 7 = 12 + b, subtract 12 from 7 rather than adding 12 + 7."
+            }
+          ]
+        },
+        {
+          "question": "Which equation is parallel to y = 3/4 x − 2 and passes through (-8, -1)?",
+          "kind": "multiple_choice",
+          "choices": ["y = 3/4 x + 5", "y = 3/4 x − 7", "y = 3/4 x − 2", "y = -4/3 x − 1"],
+          "answer": "y = 3/4 x + 5",
+          "hints": [
+            "Keep m = 3/4 and plug x = -8, y = -1 into y = mx + b.",
+            "Compute (3/4)(-8) = -6, then solve -1 = -6 + b."
+          ],
+          "solution": [
+            "Parallel slope: m = 3/4.",
+            "Plug in (-8, -1): -1 = (3/4)(-8) + b → -1 = -6 + b.",
+            "Add 6 to both sides: b = 5, so y = 3/4 x + 5."
+          ],
+          "wrong": [
+            {
+              "answer": "y = 3/4 x − 7",
+              "feedback": "Check the sign when solving -1 = -6 + b: add 6 to -1 rather than subtracting 6."
+            },
+            {
+              "answer": "y = 3/4 x − 2",
+              "feedback": "Keeping -2 gives the old line! Check at x = -8: (3/4)(-8) − 2 = -8, not -1."
+            },
+            {
+              "answer": "y = -4/3 x − 1",
+              "feedback": "Parallel lines keep the same slope 3/4, and -1 is the y-value at x = -8 rather than at x = 0."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always let go of the old y-intercept! Keeping m and solving for a fresh b guarantees your new line has the right slant AND passes through the target point."
+    },
+    {
+      "heading": "Finding the slope first from two points or standard form",
+      "read": [
+        "Sometimes the original line isn't written in `y = mx + b` form yet. It might be given in **standard form** (like `5x + 2y = 6`), or described by **two points** it passes through.",
+        "Your strategy stays the same—you only add one opening step: **find `m` first**! From standard form, solve for `y`. From two points, use `m = (y2 − y1) / (x2 − x1)`.",
+        "Once you have `m`, substitute `m` and the target point `(x, y)` into `y = mx + b` to solve for the new `b`."
+      ],
+      "model": {
+        "caption": "Finding the slope m before writing the parallel line",
+        "rows": [
+          ["If the original line is given as…", "First step to find m", "Example"],
+          ["Two points (x1, y1) and (x2, y2)", "Compute m = (y2 − y1) / (x2 − x1)", "Through (1, 4) and (5, 12) → m = (12 − 4)/(5 − 1) = 2"],
+          ["Standard form Ax + By = C", "Solve for y to read m", "2x + 5y = 10 → y = -2/5 x + 2 → m = -2/5"]
+        ]
+      },
+      "example": {
+        "problem": "Write the equation of the line passing through (4, -1) that is parallel to the line through (1, 3) and (3, 11).",
+        "steps": [
+          {
+            "say": "Find the slope of the line through (1, 3) and (3, 11): m = (11 − 3) / (3 − 1) = 8 / 2 = 4.",
+            "why": "You need the slope of the given line first so you know what slope the parallel line must have."
+          },
+          {
+            "say": "Use m = 4 and the target point (4, -1) in y = mx + b: -1 = 4(4) + b.",
+            "why": "The parallel line keeps m = 4 and passes through (4, -1)."
+          },
+          {
+            "say": "Simplify and solve for b: -1 = 16 + b → b = -17.",
+            "why": "Subtract 16 from both sides."
+          },
+          {
+            "say": "Write the equation: y = 4x − 17. Check at (4, -1): 4(4) − 17 = 16 − 17 = -1. ✓",
+            "why": "Checking the point confirms both m and b are right."
+          }
+        ],
+        "answer": "y = 4x − 17"
+      },
+      "try_it": [
+        {
+          "question": "Which equation is parallel to 5x + 2y = 6 and passes through (4, -3)?",
+          "kind": "multiple_choice",
+          "choices": ["y = -5/2 x + 7", "y = -5/2 x − 13", "y = 5/2 x − 13", "y = -5x + 17"],
+          "answer": "y = -5/2 x + 7",
+          "hints": [
+            "First solve 5x + 2y = 6 for y to find its slope m.",
+            "Substitute m = -5/2 and (4, -3) into y = mx + b to solve for b."
+          ],
+          "solution": [
+            "Solve 5x + 2y = 6 for y: 2y = -5x + 6 → y = -5/2 x + 3, so m = -5/2.",
+            "Substitute (4, -3): -3 = (-5/2)(4) + b → -3 = -10 + b → b = 7.",
+            "Equation: y = -5/2 x + 7."
+          ],
+          "wrong": [
+            {
+              "answer": "y = -5/2 x − 13",
+              "feedback": "Watch the sign when solving -3 = -10 + b: add 10 to both sides (-3 + 10 = 7)."
+            },
+            {
+              "answer": "y = 5/2 x − 13",
+              "feedback": "When moving 5x to the other side of 5x + 2y = 6, subtract 5x so the slope is negative."
+            },
+            {
+              "answer": "y = -5x + 17",
+              "feedback": "Divide every term by 2 when solving 2y = -5x + 6."
+            }
+          ]
+        },
+        {
+          "question": "Line p passes through (-2, 5) and (4, 2). Line q is parallel to line p and passes through (6, 4). What is the y-intercept b of line q?",
+          "kind": "numeric",
+          "answer": "7",
+          "hints": [
+            "Find the slope of line p using (2 − 5) / (4 − (-2)).",
+            "Use m = -1/2 and (6, 4) in y = mx + b to solve for b."
+          ],
+          "solution": [
+            "Slope of line p: m = (2 − 5) / (4 − (-2)) = -3 / 6 = -1/2.",
+            "Line q has m = -1/2 and passes through (6, 4): 4 = (-1/2)(6) + b → 4 = -3 + b.",
+            "Add 3 to both sides: b = 7."
+          ],
+          "wrong": [
+            {
+              "answer": "1",
+              "feedback": "Check (-1/2)(6) = -3: in 4 = -3 + b, add 3 to 4 rather than subtracting 3."
+            },
+            {
+              "answer": "4",
+              "feedback": "Line q passes through (6, 4), not (0, 4). Plug x = 6 and y = 4 into y = -1/2 x + b."
+            }
+          ]
+        }
+      ],
+      "mentor": "Two-step parallel line problems come down to order: find the slope `m` first, then ignore the old line and solve for your new `b`."
+    }
+  ],
+  "mistake": {
+    "problem": "Elena wrote the equation of a line parallel to 3x + y = 7 passing through (2, 4).",
+    "work": [
+      "The number in front of x is 3, so m = 3.",
+      "Substitute (2, 4): 4 = 3(2) + b",
+      "4 = 6 + b → b = -2",
+      "Answer: y = 3x − 2"
+    ],
+    "what_went_wrong": "Elena read the slope directly from standard form (3x + y = 7) without solving for y first! In 3x + y = 7, subtracting 3x from both sides gives y = -3x + 7, so the true slope is -3, not 3.",
+    "fix": "Use m = -3 and substitute (2, 4): 4 = -3(2) + b → 4 = -6 + b → b = 10. The parallel line is y = -3x + 10."
+  },
+  "summary": [
+    "Two distinct lines are parallel if and only if they have the same slope m and different y-intercepts b (same m and same b means the exact same line).",
+    "Before reading a line's slope, rewrite its equation in slope-intercept form y = mx + b (or compute m from two points).",
+    "To write a line parallel to a given line through (x, y), keep the slope m, substitute m, x, and y into y = mx + b to solve for the new b, and write the equation."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Which line is parallel to y = 5x − 8?",
+      "kind": "multiple_choice",
+      "choices": ["y = 5x + 3", "y = -5x − 8", "y = 1/5 x − 8", "y = -8x + 5"],
+      "answer": "y = 5x + 3",
+      "hints": [
+        "Identify the slope m in y = 5x − 8.",
+        "Parallel lines have the same slope m and a different y-intercept b."
+      ],
+      "solution": [
+        "In y = 5x − 8, the slope is m = 5.",
+        "y = 5x + 3 also has slope 5 and a different y-intercept (3), so it is parallel."
+      ],
+      "wrong": [
+        {
+          "answer": "y = -5x − 8",
+          "feedback": "5 and -5 are opposite slopes, so these lines cross at (0, -8)."
+        },
+        {
+          "answer": "y = 1/5 x − 8",
+          "feedback": "Parallel lines keep the exact same slope rather than taking the reciprocal."
+        },
+        {
+          "answer": "y = -8x + 5",
+          "feedback": "The slope is the number multiplying x, not the constant term."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which equation represents the line parallel to y = -2x + 1 that passes through (5, -4)?",
+      "kind": "multiple_choice",
+      "choices": ["y = -2x + 6", "y = -2x − 14", "y = -2x + 1", "y = 2x − 14"],
+      "answer": "y = -2x + 6",
+      "hints": [
+        "Keep m = -2 and substitute (5, -4) into y = mx + b.",
+        "Solve -4 = -2(5) + b for b."
+      ],
+      "solution": [
+        "Parallel slope: m = -2.",
+        "Substitute (5, -4): -4 = -2(5) + b → -4 = -10 + b.",
+        "Add 10 to both sides: b = 6, so y = -2x + 6."
+      ],
+      "wrong": [
+        {
+          "answer": "y = -2x − 14",
+          "feedback": "In -4 = -10 + b, add 10 to -4 (-4 + 10 = 6) rather than subtracting 10."
+        },
+        {
+          "answer": "y = -2x + 1",
+          "feedback": "That is the original line; test (5, -4) in it: -2(5) + 1 = -9, not -4."
+        },
+        {
+          "answer": "y = 2x − 14",
+          "feedback": "Keep the negative slope m = -2 from y = -2x + 1."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A line is parallel to 2x − 4y = 12 and passes through (8, 7). What is the y-intercept b of this parallel line?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "First solve 2x − 4y = 12 for y to find its slope m.",
+        "Use m = 1/2 and (8, 7) in y = mx + b to solve for b."
+      ],
+      "solution": [
+        "Solve 2x − 4y = 12 for y: -4y = -2x + 12 → y = 1/2 x − 3, so m = 1/2.",
+        "Substitute (8, 7): 7 = (1/2)(8) + b → 7 = 4 + b → b = 3."
+      ],
+      "wrong": [
+        {
+          "answer": "-3",
+          "feedback": "That is the y-intercept of the original line. Solve for the new b using (8, 7)."
+        },
+        {
+          "answer": "-9",
+          "feedback": "2 is the coefficient of x in standard form, not the slope. Solve 2x − 4y = 12 for y first."
+        },
+        {
+          "answer": "11",
+          "feedback": "In 7 = 4 + b, subtract 4 from 7 rather than adding 4 + 7."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which equation is parallel to the line passing through (-1, 5) and (2, -4) and goes through (3, -2)?",
+      "kind": "multiple_choice",
+      "choices": ["y = -3x + 7", "y = -3x − 11", "y = 3x − 11", "y = -1/3 x − 1"],
+      "answer": "y = -3x + 7",
+      "hints": [
+        "Find the slope of the line through (-1, 5) and (2, -4) first.",
+        "Use that slope and (3, -2) in y = mx + b to find b."
+      ],
+      "solution": [
+        "Slope = (-4 − 5) / (2 − (-1)) = -9 / 3 = -3.",
+        "Substitute m = -3 and (3, -2): -2 = -3(3) + b → -2 = -9 + b → b = 7.",
+        "Equation: y = -3x + 7."
+      ],
+      "wrong": [
+        {
+          "answer": "y = -3x − 11",
+          "feedback": "In -2 = -9 + b, add 9 to -2 rather than subtracting 9."
+        },
+        {
+          "answer": "y = 3x − 11",
+          "feedback": "Check the sign of the slope: (-4 − 5) / (2 − (-1)) = -9 / 3 = -3."
+        },
+        {
+          "answer": "y = -1/3 x − 1",
+          "feedback": "Put change in y (-9) on top and change in x (3) on the bottom when finding slope."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two hiking trails run parallel on a park coordinate grid (in kilometers). Trail A follows the equation y = 3/2 x − 4. Trail B is parallel to Trail A and passes through a ranger station at (6, 13). At what y-coordinate does Trail B cross the y-axis?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Where a line crosses the y-axis is its y-intercept b.",
+        "Keep m = 3/2 and plug (6, 13) into y = mx + b to solve for b."
+      ],
+      "solution": [
+        "Trail B is parallel to Trail A, so m = 3/2.",
+        "Plug in (6, 13): 13 = (3/2)(6) + b → 13 = 9 + b.",
+        "Subtract 9: b = 4. Trail B crosses the y-axis at (0, 4)."
+      ],
+      "wrong": [
+        {
+          "answer": "-4",
+          "feedback": "That is where Trail A crosses the y-axis. Solve for Trail B's own y-intercept using (6, 13)."
+        },
+        {
+          "answer": "22",
+          "feedback": "In 13 = 9 + b, subtract 9 from 13 rather than adding 9 + 13."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two siblings save money at the exact same weekly rate. Maya's savings after x weeks are modeled by y = 15x + 40. Noah starts with a different amount, and after 4 weeks he has $125. Which equation models Noah's savings y after x weeks?",
+      "kind": "multiple_choice",
+      "choices": ["y = 15x + 65", "y = 15x + 40", "y = 15x + 125", "y = 65x + 15"],
+      "answer": "y = 15x + 65",
+      "hints": [
+        "Saving at the same weekly rate means Noah's line is parallel to Maya's, so m = 15.",
+        "Use the point (4, 125) in y = 15x + b to find Noah's starting amount b."
+      ],
+      "solution": [
+        "Same weekly rate means both lines have slope m = 15.",
+        "Plug in x = 4, y = 125: 125 = 15(4) + b → 125 = 60 + b → b = 65.",
+        "Noah's equation: y = 15x + 65."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 15x + 40",
+          "feedback": "40 is Maya's starting amount; at week 4, 15(4) + 40 = 100, not 125."
+        },
+        {
+          "answer": "y = 15x + 125",
+          "feedback": "$125 is Noah's total after 4 weeks, not at week 0. Subtract the 4 weeks of saving (4 × $15)."
+        },
+        {
+          "answer": "y = 65x + 15",
+          "feedback": "Multiply the weekly rate ($15) by x, and add the starting amount ($65) as b."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "On an architect's grid, one straight hallway wall lies along 3x + 5y = 15. A parallel wall passes through (10, 2). What is the y-intercept b of the parallel wall's equation?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "Solve 3x + 5y = 15 for y first to find the slope of the first wall.",
+        "Use m = -3/5 and (10, 2) in y = mx + b to find b."
+      ],
+      "solution": [
+        "Solve 3x + 5y = 15 for y: 5y = -3x + 15 → y = -3/5 x + 3, so m = -3/5.",
+        "Plug in (10, 2): 2 = (-3/5)(10) + b → 2 = -6 + b.",
+        "Add 6 to both sides: b = 8."
+      ],
+      "wrong": [
+        {
+          "answer": "-4",
+          "feedback": "In 2 = -6 + b, undo -6 by adding 6 to both sides rather than subtracting 6."
+        },
+        {
+          "answer": "3",
+          "feedback": "3 is the y-intercept of the first wall. Solve for the parallel wall's y-intercept using (10, 2)."
+        },
+        {
+          "answer": "32",
+          "feedback": "Remember to divide 3x by 5 when solving 5y = -3x + 15, so the slope is -3/5 rather than -3."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Jordan says the lines y = -4x + 7 and 8x + 2y = 14 are parallel because both have slope -4. Is Jordan right?",
+      "kind": "multiple_choice",
+      "choices": [
+        "No; solving 8x + 2y = 14 for y gives y = -4x + 7, so they are the exact same line rather than two parallel lines.",
+        "Yes; any two equations with the same slope are always parallel.",
+        "No; 8x + 2y = 14 has slope 8, not -4.",
+        "No; parallel lines must have opposite slopes like -4 and 4."
+      ],
+      "answer": "No; solving 8x + 2y = 14 for y gives y = -4x + 7, so they are the exact same line rather than two parallel lines.",
+      "hints": [
+        "Solve 8x + 2y = 14 completely for y (both slope and y-intercept).",
+        "Compare both m and b of the two lines."
+      ],
+      "solution": [
+        "8x + 2y = 14 → 2y = -8x + 14 → y = -4x + 7.",
+        "Because both slope (-4) and y-intercept (7) are identical, the two equations describe the exact same line."
+      ],
+      "wrong": [
+        {
+          "answer": "Yes; any two equations with the same slope are always parallel.",
+          "feedback": "Parallel lines need the same slope AND different y-intercepts; if b is also equal, they are the same line."
+        },
+        {
+          "answer": "No; 8x + 2y = 14 has slope 8, not -4.",
+          "feedback": "Solve 8x + 2y = 14 for y by subtracting 8x and dividing by 2—Jordan got the slope (-4) right, so check the y-intercept!"
+        },
+        {
+          "answer": "No; parallel lines must have opposite slopes like -4 and 4.",
+          "feedback": "Lines with slopes -4 and 4 slant in opposite directions and intersect."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Line k has equation y = mx + b. If you create a new line with equation y = mx + (b + 5), how does the new line compare to line k?",
+      "kind": "multiple_choice",
+      "choices": [
+        "It is parallel to line k and shifted 5 units up.",
+        "It has a steeper slope than line k.",
+        "It crosses line k at (0, 5).",
+        "It is parallel to line k and shifted 5 units right."
+      ],
+      "answer": "It is parallel to line k and shifted 5 units up.",
+      "hints": [
+        "Compare the slope and the y-intercept of y = mx + (b + 5) with y = mx + b.",
+        "Adding 5 to the output y at every x moves every point vertically."
+      ],
+      "solution": [
+        "Both lines have the same slope m and different y-intercepts (b vs. b + 5), so they are parallel.",
+        "Because every y-value increases by 5, the new line is shifted 5 units up."
+      ],
+      "wrong": [
+        {
+          "answer": "It has a steeper slope than line k.",
+          "feedback": "Changing b changes where the line crosses the y-axis, while the slope m stays the same."
+        },
+        {
+          "answer": "It crosses line k at (0, 5).",
+          "feedback": "Lines with equal slopes and different y-intercepts never cross."
+        },
+        {
+          "answer": "It is parallel to line k and shifted 5 units right.",
+          "feedback": "Adding 5 to y raises every y-value by 5 (vertical shift), rather than shifting x."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A table shows the points (0, 9), (2, 15), (4, 21), and (6, 27). Which equation represents this line?",
+      "kind": "multiple_choice",
+      "choices": ["y = 3x + 9", "y = 6x + 9", "y = 9x + 3", "y = 3x + 6"],
+      "answer": "y = 3x + 9",
+      "hints": [
+        "Read the y-intercept b from the point where x = 0.",
+        "Find the slope m = (15 − 9) / (2 − 0)."
+      ],
+      "solution": [
+        "At x = 0, y = 9, so b = 9.",
+        "Slope m = (15 − 9) / (2 − 0) = 6 / 2 = 3.",
+        "Equation: y = 3x + 9."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 6x + 9",
+          "feedback": "6 is the change in y when x increases by 2. Divide 6 by 2 to get the slope per 1 unit of x."
+        },
+        {
+          "answer": "y = 9x + 3",
+          "feedback": "m = 3 goes with x and b = 9 is the starting value at x = 0."
+        },
+        {
+          "answer": "y = 3x + 6",
+          "feedback": "Read the y-intercept directly from (0, 9)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A line passes through (2, 11) and (5, 23). What is its y-intercept b?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "First find the slope m = (23 − 11) / (5 − 2).",
+        "Plug m = 4 and (2, 11) into y = mx + b to solve for b."
+      ],
+      "solution": [
+        "Slope m = (23 − 11) / (5 − 2) = 12 / 3 = 4.",
+        "Plug in (2, 11): 11 = 4(2) + b → 11 = 8 + b → b = 3."
+      ],
+      "wrong": [
+        {
+          "answer": "11",
+          "feedback": "11 is the y-value at x = 2, not at x = 0."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 is the slope m. Plug (2, 11) into y = 4x + b to find the y-intercept b."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "The line kx + 3y = 12 is parallel to the line passing through (-2, 5) and (4, -7). What is k?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Find the slope of the line through (-2, 5) and (4, -7) first.",
+        "Solve kx + 3y = 12 for y to express its slope in terms of k, then set the two slopes equal."
+      ],
+      "solution": [
+        "Slope through (-2, 5) and (4, -7): m = (-7 − 5) / (4 − (-2)) = -12 / 6 = -2.",
+        "Solve kx + 3y = 12 for y: 3y = -kx + 12 → y = (-k/3)x + 4, so its slope is -k/3.",
+        "Set the slopes equal: -k / 3 = -2 → k = 6."
+      ],
+      "wrong": [
+        {
+          "answer": "-6",
+          "feedback": "Check the sign when solving kx + 3y = 12 for y: subtracting kx gives 3y = -kx + 12, so -k / 3 = -2."
+        },
+        {
+          "answer": "-2",
+          "feedback": "-2 is the slope of the line, not k. Remember that when you solve kx + 3y = 12 for y, you divide by 3."
+        }
+      ]
+    }
+  ]
+}

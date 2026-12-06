@@ -1,0 +1,706 @@
+{
+  "version": 2,
+  "skill_id": "8.solution-types",
+  "title": "One, None, or Infinitely Many Solutions",
+  "hook": "You and a friend start a step-counting challenge at the exact same moment. You begin with 2,000 steps and walk 100 steps per minute; your friend begins with 1,500 steps and ALSO walks 100 steps per minute. Walking at the exact same pace, can your friend ever catch up to your total (100m + 2,000 = 100m + 1,500)? What if you both started with 2,000 steps and walked 100 steps per minute? Unlike equations with one single answer, some linear equations have no solution or infinitely many solutions—how can we tell which type an equation has?",
+  "goal": "I can decide whether a linear equation has one solution, no solution, or infinitely many solutions, and find missing numbers that make an equation fit a chosen solution type.",
+  "vocabulary": [
+    {
+      "term": "one solution",
+      "meaning": "an equation that is true for exactly one value of the variable, simplifying to x = a (such as x = 0 or x = 4)",
+      "example": "3x + 2 = x + 10 simplifies to 2x = 8, giving one solution: x = 4."
+    },
+    {
+      "term": "no solution",
+      "meaning": "an equation that is false for every value of the variable, simplifying to a false statement like 4 = 9",
+      "example": "2x + 4 = 2x + 9 simplifies to 4 = 9, which is never true, so there is no solution."
+    },
+    {
+      "term": "infinitely many solutions",
+      "meaning": "an equation that is true for every value of the variable, simplifying to an always-true identity like 7 = 7",
+      "example": "3(x + 2) = 3x + 6 simplifies to 6 = 6, so every value of x works."
+    },
+    {
+      "term": "identity",
+      "meaning": "an equation that is always true for every value of the variable",
+      "example": "5x − 1 = 5x − 1 is an identity."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Solve 5x − 8 = 2x + 13. What is x?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "Subtract 2x from both sides to collect the x-terms on the left.",
+        "Add 8 to both sides, then divide by 3."
+      ],
+      "solution": [
+        "Subtract 2x from both sides: 3x − 8 = 13.",
+        "Add 8 to both sides: 3x = 21.",
+        "Divide by 3: x = 7."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "When moving 2x across the equals sign, subtract 2x from 5x (5x − 2x = 3x), rather than adding 5x + 2x."
+        },
+        {
+          "answer": "1.67",
+          "feedback": "In 3x − 8 = 13, undo -8 by adding 8 to 13 (13 + 8 = 21), rather than subtracting 8."
+        }
+      ]
+    },
+    {
+      "question": "Solve 2(3x − 5) = 4x + 8. What is x?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "First distribute 2 across (3x − 5) on the left side.",
+        "Subtract 4x from both sides, add 10 to both sides, and divide by 2."
+      ],
+      "solution": [
+        "Distribute 2: 6x − 10 = 4x + 8.",
+        "Subtract 4x: 2x − 10 = 8.",
+        "Add 10: 2x = 18 → x = 9."
+      ],
+      "wrong": [
+        {
+          "answer": "6.5",
+          "feedback": "Remember to multiply 2 by -5 as well when distributing 2(3x − 5)."
+        },
+        {
+          "answer": "-1",
+          "feedback": "In 2x − 10 = 8, undo -10 by adding 10 to 8 (8 + 10 = 18), rather than subtracting 10."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "What happens when variables cancel out?",
+      "read": [
+        "Once a linear equation is simplified to `ax + b = cx + d`, look at the **variable coefficients** (`a` and `c`) and the **constants** (`b` and `d`).",
+        "If the variable coefficients are **different** (`a ≠ c`), the variable terms do NOT cancel out—you get **one solution** `x = a single number`. Watch out for `x = 0`! Getting `x = 0` (such as from `7x + 4 = 2x + 4 → 5x = 0 → x = 0`) IS **one solution**, because `0` is a real number.",
+        "If the variable coefficients are **equal** (`a = c`), subtracting the variable term cancels `x` from both sides, leaving only numbers: `b = d`. If those numbers are **different** (`b ≠ d`, like `5 = 9`), the statement is **never true**, so there is **no solution**. If those numbers are **equal** (`b = d`, like `5 = 5`), the statement is **always true**, so there are **infinitely many solutions**!"
+      ],
+      "model": {
+        "caption": "Comparing the three solution types in ax + b = cx + d form",
+        "rows": [
+          ["Coefficients & constants", "What happens when you solve", "Number of solutions", "Example"],
+          ["Different x-coefficients (a ≠ c)", "x equals one specific number", "One solution", "7x + 4 = 2x + 4 → 5x = 0 → x = 0"],
+          ["Same x-coefficients, different constants (a = c, b ≠ d)", "x cancels, leaving a false statement", "No solution", "4x + 7 = 4x − 1 → 7 = -1 (false!)"],
+          ["Same x-coefficients, same constants (a = c, b = d)", "x cancels, leaving an always-true statement", "Infinitely many solutions", "6x − 3 = 6x − 3 → -3 = -3 (always true!)"]
+        ]
+      },
+      "example": {
+        "problem": "Decide whether each equation has one solution, no solution, or infinitely many solutions: (A) 3x + 8 = 3x − 2, and (B) 7x + 4 = 2x + 4.",
+        "steps": [
+          {
+            "say": "For (A) 3x + 8 = 3x − 2, subtract 3x from both sides: 8 = -2.",
+            "why": "Both sides have the same variable term 3x, so the variables cancel out."
+          },
+          {
+            "say": "8 = -2 is a false statement, so equation (A) has no solution.",
+            "why": "No value of x can ever make 3x + 8 equal 3x − 2."
+          },
+          {
+            "say": "For (B) 7x + 4 = 2x + 4, subtract 2x from both sides: 5x + 4 = 4.",
+            "why": "The x-coefficients (7 and 2) are different, so x stays in the equation."
+          },
+          {
+            "say": "Subtract 4 (5x = 0), then divide by 5: x = 0. Equation (B) has one solution (x = 0).",
+            "why": "Zero is a valid number that makes both sides equal to 4, so there is one solution."
+          }
+        ],
+        "answer": "(A) has no solution; (B) has one solution (x = 0)."
+      },
+      "try_it": [
+        {
+          "question": "How many solutions does the equation 5x − 9 = 5x + 3 have?",
+          "kind": "multiple_choice",
+          "choices": ["No solution", "One solution", "Infinitely many solutions"],
+          "answer": "No solution",
+          "hints": [
+            "Subtract 5x from both sides to see what statement remains.",
+            "Check whether -9 equals +3."
+          ],
+          "solution": [
+            "Subtract 5x from both sides: -9 = 3.",
+            "Because -9 = 3 is always false, there is no solution."
+          ],
+          "wrong": [
+            {
+              "answer": "One solution",
+              "feedback": "Subtracting 5x from both sides cancels x completely, leaving -9 = 3."
+            },
+            {
+              "answer": "Infinitely many solutions",
+              "feedback": "Infinitely many solutions happen when both sides simplify to the exact same constant, whereas -9 and +3 are different."
+            }
+          ]
+        },
+        {
+          "question": "How many solutions does the equation 9x + 6 = 4x + 6 have?",
+          "kind": "multiple_choice",
+          "choices": ["One solution", "No solution", "Infinitely many solutions"],
+          "answer": "One solution",
+          "hints": [
+            "Compare the x-coefficients on both sides (9 and 4). Do the x-terms cancel out?",
+            "Solve 9x + 6 = 4x + 6 for x—remember that 0 is a valid number!"
+          ],
+          "solution": [
+            "Subtract 4x from both sides: 5x + 6 = 6.",
+            "Subtract 6 from both sides: 5x = 0, so x = 0.",
+            "Because x = 0 is one specific number, the equation has one solution."
+          ],
+          "wrong": [
+            {
+              "answer": "No solution",
+              "feedback": "9x and 4x do not cancel out! Subtracting 4x leaves 5x = 0, and 0 ÷ 5 is a real number."
+            },
+            {
+              "answer": "Infinitely many solutions",
+              "feedback": "Test x = 1: 9(1) + 6 = 15, while 4(1) + 6 = 10. It is not true for every x."
+            }
+          ]
+        }
+      ],
+      "mentor": "Watch out for `x = 0`! Zero is a number, so `5x = 0 → x = 0` means **one solution**. Only when `x` disappears completely do you get none or infinitely many."
+    },
+    {
+      "heading": "Spotting solution types after simplifying",
+      "read": [
+        "Most equations hide their solution type behind **parentheses**, **like terms**, or **fractions**. You cannot tell by glancing at the start—**simplify each side completely first**!",
+        "Distribute all parentheses (watching negative signs carefully) and combine like terms on each side until both sides are in `ax + b` form.",
+        "Once both sides are simplified, compare `a` vs. `c` and `b` vs. `d`—or collect variables to see whether you get `x = number`, a false statement, or an always-true identity."
+      ],
+      "model": {
+        "caption": "Simplify both sides first before deciding the solution type",
+        "rows": [
+          ["Original equation", "Simplified form", "Comparison", "Solution type"],
+          ["2(3x + 4) = 6x + 8", "6x + 8 = 6x + 8", "Same x-term, same constant (8 = 8)", "Infinitely many solutions"],
+          ["4(x − 2) + x = 5x + 1", "5x − 8 = 5x + 1", "Same x-term, different constants (-8 ≠ 1)", "No solution"],
+          ["3(2x − 1) = 4x − 3", "6x − 3 = 4x − 3", "Different x-terms (6 ≠ 4)", "One solution (x = 0)"]
+        ]
+      },
+      "example": {
+        "problem": "Decide whether 3(2x − 5) + 4x = 2(5x − 4) − 7 has one solution, no solution, or infinitely many solutions.",
+        "steps": [
+          {
+            "say": "Distribute on both sides: 6x − 15 + 4x = 10x − 8 − 7.",
+            "why": "Remove parentheses before comparing terms."
+          },
+          {
+            "say": "Combine like terms on each side: 10x − 15 = 10x − 15.",
+            "why": "On the left, 6x + 4x = 10x; on the right, -8 − 7 = -15."
+          },
+          {
+            "say": "Subtract 10x from both sides: -15 = -15.",
+            "why": "Both sides are identical, leaving a statement that is always true."
+          },
+          {
+            "say": "Conclude: the equation has infinitely many solutions.",
+            "why": "Every value of x makes both sides equal."
+          }
+        ],
+        "answer": "Infinitely many solutions."
+      },
+      "try_it": [
+        {
+          "question": "How many solutions does 4(2x − 3) − 2x = 3(2x + 1) have?",
+          "kind": "multiple_choice",
+          "choices": ["No solution", "One solution", "Infinitely many solutions"],
+          "answer": "No solution",
+          "hints": [
+            "Distribute and combine like terms on the left side, and distribute on the right side.",
+            "Compare the simplified sides: 6x − 12 = 6x + 3."
+          ],
+          "solution": [
+            "Left side: 8x − 12 − 2x = 6x − 12.",
+            "Right side: 6x + 3.",
+            "Subtract 6x: -12 = 3 (false), so there is no solution."
+          ],
+          "wrong": [
+            {
+              "answer": "One solution",
+              "feedback": "Combine 8x − 2x on the left side to get 6x—notice both sides have 6x, so x cancels out."
+            },
+            {
+              "answer": "Infinitely many solutions",
+              "feedback": "After simplifying, compare the constants: -12 on the left vs. +3 on the right."
+            }
+          ]
+        },
+        {
+          "question": "How many solutions does (1/2)(6x + 8) = 3x + 4 have?",
+          "kind": "multiple_choice",
+          "choices": ["Infinitely many solutions", "One solution", "No solution"],
+          "answer": "Infinitely many solutions",
+          "hints": [
+            "Distribute 1/2 across (6x + 8): multiply 1/2 by 6x and 1/2 by 8.",
+            "Compare the result to 3x + 4."
+          ],
+          "solution": [
+            "(1/2)(6x + 8) = 3x + 4.",
+            "The equation becomes 3x + 4 = 3x + 4, which simplifies to 4 = 4 (always true).",
+            "There are infinitely many solutions."
+          ],
+          "wrong": [
+            {
+              "answer": "No solution",
+              "feedback": "Check (1/2) × 8 = 4: both the x-term (3x) and the constant (+4) match the right side!"
+            },
+            {
+              "answer": "One solution",
+              "feedback": "When you distribute 1/2, both sides have 3x, so subtracting 3x cancels x from both sides."
+            }
+          ]
+        }
+      ],
+      "mentor": "Never guess a solution type from the unsimplified equation! Two different-looking sides often simplify to the exact same expression—or reveal a contradiction."
+    },
+    {
+      "heading": "Choosing a missing number for a solution type",
+      "read": [
+        "Now let's work backward! Suppose an equation has a missing number `k`, such as `5x + 12 = kx − 7` or `3(2x − 5) = 6x + k`, and you want to pick `k` so the equation has **no solution** or **infinitely many solutions**.",
+        "First **simplify both sides** into `ax + b = cx + d` form.",
+        "For **infinitely many solutions**, make BOTH sides match completely: **same `x`-coefficient AND same constant** (`a = c` and `b = d`). For **no solution**, make the **`x`-coefficients equal (`a = c`)** while the **constants are different (`b ≠ d`)**. For **one solution**, choose any value that keeps the **`x`-coefficients different (`a ≠ c`)**."
+      ],
+      "model": {
+        "caption": "Choosing k to produce each solution type",
+        "rows": [
+          ["Goal", "What must be true after simplifying", "Example"],
+          ["Infinitely many solutions", "Same x-coefficient AND same constant", "3(2x − 1) = 6x + k → 6x − 3 = 6x + k → k = -3"],
+          ["No solution", "Same x-coefficient, DIFFERENT constants", "4x + 10 = kx + 15 → match x-terms (4 = k), since 10 ≠ 15 → k = 4"],
+          ["One solution", "DIFFERENT x-coefficients", "4x + 10 = kx + 15 → any k ≠ 4 gives one solution"]
+        ]
+      },
+      "example": {
+        "problem": "Find the value of k so that 2(4x − 3) = kx − 6 has infinitely many solutions.",
+        "steps": [
+          {
+            "say": "Distribute on the left side: 8x − 6 = kx − 6.",
+            "why": "Simplify each side before matching coefficients and constants."
+          },
+          {
+            "say": "Check the constants: both sides already have -6.",
+            "why": "For infinitely many solutions, both the constants and the x-coefficients must match."
+          },
+          {
+            "say": "Match the x-coefficients: 8 = k, so k = 8.",
+            "why": "When k = 8, the equation is 8x − 6 = 8x − 6, which is true for every value of x."
+          }
+        ],
+        "answer": "k = 8"
+      },
+      "try_it": [
+        {
+          "question": "What value of k makes the equation 5x + 12 = kx − 7 have NO solution?",
+          "kind": "numeric",
+          "answer": "5",
+          "hints": [
+            "For no solution, the x-coefficients must be equal while the constants are different.",
+            "The constants 12 and -7 are already different. What must k equal so the x-terms cancel?"
+          ],
+          "solution": [
+            "The constants 12 and -7 are already different.",
+            "For no solution, match the x-coefficients so x cancels out: k = 5.",
+            "Check: 5x + 12 = 5x − 7 simplifies to 12 = -7 (false). ✓"
+          ],
+          "wrong": [
+            {
+              "answer": "-7",
+              "feedback": "-7 is already the constant on the right. To make x cancel out, k must match the x-coefficient on the left."
+            },
+            {
+              "answer": "12",
+              "feedback": "k multiplies x, so match k with the x-coefficient on the left rather than the constant 12."
+            }
+          ]
+        },
+        {
+          "question": "What value of k makes the equation 3(2x − 5) = 6x + k have INFINITELY MANY solutions?",
+          "kind": "numeric",
+          "answer": "-15",
+          "hints": [
+            "First distribute 3 to both terms inside (2x − 5) on the left side.",
+            "For infinitely many solutions, the simplified left side must match 6x + k term by term."
+          ],
+          "solution": [
+            "Distribute: 6x − 15 = 6x + k.",
+            "The x-terms (6x) already match. Match the constants: k = -15.",
+            "Check: 6x − 15 = 6x − 15 is true for every x. ✓"
+          ],
+          "wrong": [
+            {
+              "answer": "-5",
+              "feedback": "Remember to multiply 3 by -5 when distributing 3(2x − 5)."
+            },
+            {
+              "answer": "15",
+              "feedback": "Watch the minus sign after distributing 3 × (-5): subtracting a number is adding a negative, so k must be negative."
+            }
+          ]
+        }
+      ],
+      "mentor": "Think of `k` problems like matching puzzle pieces: simplify first, then match both pieces for infinitely many solutions, or match ONLY the `x`-piece (with mismatched constants) for no solution."
+    }
+  ],
+  "mistake": {
+    "problem": "Hannah decided how many solutions 7x + 4 = 2x + 4 has.",
+    "work": [
+      "7x + 4 = 2x + 4",
+      "Subtract 4 from both sides: 7x = 2x",
+      "Subtract 2x from both sides: 5x = 0",
+      "Zero is left on the right, so there is no solution!"
+    ],
+    "what_went_wrong": "Hannah saw 0 on the right side of 5x = 0 and thought it meant 'no solution.' Actually, x is still in the equation! Dividing 0 by 5 gives x = 0, which is a real number and a valid solution.",
+    "fix": "Divide both sides of 5x = 0 by 5 to get x = 0. Check: 7(0) + 4 = 4 and 2(0) + 4 = 4. So the equation has ONE solution (x = 0)."
+  },
+  "summary": [
+    "Simplify each side first by distributing and combining like terms into ax + b = cx + d form.",
+    "If the variable coefficients are different (a ≠ c), there is ONE solution—even if that solution turns out to be x = 0.",
+    "If the variable coefficients are equal (a = c) so the variable cancels out, different constants (b ≠ d) mean NO solution, while equal constants (b = d) mean INFINITELY MANY solutions."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "How many solutions does 8x − 5 = 8x + 2 have?",
+      "kind": "multiple_choice",
+      "choices": ["No solution", "One solution", "Infinitely many solutions"],
+      "answer": "No solution",
+      "hints": [
+        "Subtract 8x from both sides.",
+        "Look at the leftover statement: -5 = 2."
+      ],
+      "solution": [
+        "Subtract 8x from both sides: -5 = 2.",
+        "Because -5 = 2 is false, there is no solution."
+      ],
+      "wrong": [
+        {
+          "answer": "One solution",
+          "feedback": "Subtracting 8x removes x from both sides completely, leaving -5 = 2."
+        },
+        {
+          "answer": "Infinitely many solutions",
+          "feedback": "The constants -5 and +2 are different, so the two sides can never be equal."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "How many solutions does 4(x + 3) = 4x + 12 have?",
+      "kind": "multiple_choice",
+      "choices": ["Infinitely many solutions", "One solution", "No solution"],
+      "answer": "Infinitely many solutions",
+      "hints": [
+        "Distribute 4 across (x + 3) on the left side.",
+        "Compare the simplified left side to 4x + 12."
+      ],
+      "solution": [
+        "Distribute 4: 4x + 12 = 4x + 12.",
+        "Subtract 4x: 12 = 12, which is always true, so there are infinitely many solutions."
+      ],
+      "wrong": [
+        {
+          "answer": "One solution",
+          "feedback": "Both sides simplify to 4x + 12, so subtracting 4x leaves 12 = 12 for every x."
+        },
+        {
+          "answer": "No solution",
+          "feedback": "Multiply 4 by 3 as well when distributing 4(x + 3): 4 × 3 = 12, which matches the right side."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "How many solutions does 6x − 7 = 2x − 7 have?",
+      "kind": "multiple_choice",
+      "choices": ["One solution", "No solution", "Infinitely many solutions"],
+      "answer": "One solution",
+      "hints": [
+        "Check whether the x-coefficients (6 and 2) are equal or different.",
+        "Solve 6x − 7 = 2x − 7 for x—remember that x = 0 counts as one solution."
+      ],
+      "solution": [
+        "Add 7 to both sides: 6x = 2x.",
+        "Subtract 2x: 4x = 0 → x = 0.",
+        "Because x = 0 is one specific value that works, there is one solution."
+      ],
+      "wrong": [
+        {
+          "answer": "No solution",
+          "feedback": "6x and 2x have different coefficients, so x does not cancel out: 4x = 0 gives x = 0."
+        },
+        {
+          "answer": "Infinitely many solutions",
+          "feedback": "Test x = 1: 6(1) − 7 = -1, while 2(1) − 7 = -5, so not every number works."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "What value of k makes 4(3x + 2) = kx + 10 have NO solution?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "First distribute 4 to both terms inside (3x + 2) on the left side.",
+        "The constants 8 and 10 are already different. What must k equal so the x-terms cancel out?"
+      ],
+      "solution": [
+        "Distribute: 12x + 8 = kx + 10.",
+        "Because 8 ≠ 10, matching the x-coefficients (k = 12) leaves 8 = 10 (no solution)."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "Remember to distribute 4 to 3x first before matching the x-coefficient with k."
+        },
+        {
+          "answer": "8",
+          "feedback": "k multiplies x, so match k with the simplified x-coefficient on the left rather than the constant."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two bike rental shops post their rates. Shop A charges $10 plus $6 per hour, and Shop B charges $14 plus $6 per hour. The equation 6h + 10 = 6h + 14 models when the two shops cost the same after h hours. What does the solution tell you?",
+      "kind": "multiple_choice",
+      "choices": [
+        "There is no solution: the two shops will never cost the same for any number of hours.",
+        "They cost the same after 4 hours.",
+        "They cost the same for infinitely many numbers of hours.",
+        "They cost the same only at 0 hours."
+      ],
+      "answer": "There is no solution: the two shops will never cost the same for any number of hours.",
+      "hints": [
+        "Subtract 6h from both sides of 6h + 10 = 6h + 14.",
+        "What does the resulting statement 10 = 14 mean in the story?"
+      ],
+      "solution": [
+        "Subtracting 6h from both sides gives 10 = 14, which is false.",
+        "There is no solution—Shop B always costs $4 more than Shop A no matter how many hours you rent."
+      ],
+      "wrong": [
+        {
+          "answer": "They cost the same after 4 hours.",
+          "feedback": "4 dollars is the constant difference between Shop B and Shop A, not the number of hours when they tie."
+        },
+        {
+          "answer": "They cost the same for infinitely many numbers of hours.",
+          "feedback": "Because 10 ≠ 14, the two shops never charge the same total."
+        },
+        {
+          "answer": "They cost the same only at 0 hours.",
+          "feedback": "At 0 hours, Shop A costs $10 and Shop B costs $14."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Coach Lee writes a scoring expression 2(3t + 5) − t for Team A and 5(t + 2) for Team B, where t is the number of three-pointers. Setting them equal gives 2(3t + 5) − t = 5(t + 2). When do the two expressions give the same score?",
+      "kind": "multiple_choice",
+      "choices": [
+        "For every number of three-pointers t (infinitely many solutions).",
+        "Only when t = 0 (one solution).",
+        "Never (no solution).",
+        "Only when t = 2 (one solution)."
+      ],
+      "answer": "For every number of three-pointers t (infinitely many solutions).",
+      "hints": [
+        "Distribute and combine like terms on both sides of 2(3t + 5) − t = 5(t + 2).",
+        "Compare the simplified expressions on the left and right."
+      ],
+      "solution": [
+        "Left side: 6t + 10 − t = 5t + 10.",
+        "Right side: 5(t + 2) = 5t + 10.",
+        "Both expressions simplify to 5t + 10, so they are always equal for every value of t."
+      ],
+      "wrong": [
+        {
+          "answer": "Only when t = 0 (one solution).",
+          "feedback": "Test t = 1 or t = 2 as well: both sides simplify to 5t + 10, so every value of t works."
+        },
+        {
+          "answer": "Never (no solution).",
+          "feedback": "Combine 6t − t on the left side and distribute 5 × 2 on the right side—both sides give 5t + 10!"
+        },
+        {
+          "answer": "Only when t = 2 (one solution).",
+          "feedback": "Try plugging in t = 3 too: both sides give 25, because the two expressions are identical."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A theater compares two group ticket formulas for n tickets: Formula 1 is 12n − 18, and Formula 2 is 3(4n + k). What value of k makes Formula 1 and Formula 2 always give the exact same price for every number of tickets n?",
+      "kind": "numeric",
+      "answer": "-6",
+      "hints": [
+        "Distribute 3 on Formula 2: 3(4n + k) = 12n + 3k.",
+        "Set the constant 3k equal to -18 and solve for k."
+      ],
+      "solution": [
+        "Set equal: 12n − 18 = 3(4n + k) → 12n − 18 = 12n + 3k.",
+        "For infinitely many solutions, match the constants: 3k = -18.",
+        "Divide by 3: k = -6."
+      ],
+      "wrong": [
+        {
+          "answer": "-18",
+          "feedback": "Remember that 3 multiplies k inside 3(4n + k): solve 3k = -18 for k."
+        },
+        {
+          "answer": "6",
+          "feedback": "Watch the minus sign in 12n − 18: 3k = -18 makes k negative."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Carlos simplifies an equation to 9x = 0 and writes 'No solution.' Which feedback corrects Carlos's mistake?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Dividing both sides by 9 gives x = 0, which is one valid solution (zero is a number).",
+        "9x = 0 has infinitely many solutions because anything times 0 is 0.",
+        "You cannot divide 0 by 9, so the answer is undefined.",
+        "9x = 0 means x = 9."
+      ],
+      "answer": "Dividing both sides by 9 gives x = 0, which is one valid solution (zero is a number).",
+      "hints": [
+        "What number multiplied by 9 equals 0?",
+        "Is x still in the equation 9x = 0, or did x cancel out?"
+      ],
+      "solution": [
+        "In 9x = 0, x has NOT canceled out.",
+        "Dividing both sides by 9 gives x = 0 ÷ 9 = 0, which is one solution."
+      ],
+      "wrong": [
+        {
+          "answer": "9x = 0 has infinitely many solutions because anything times 0 is 0.",
+          "feedback": "Test x = 1: 9(1) = 9 ≠ 0, so only x = 0 makes 9x = 0 true."
+        },
+        {
+          "answer": "You cannot divide 0 by 9, so the answer is undefined.",
+          "feedback": "Dividing BY zero (9 ÷ 0) is undefined, while 0 ÷ 9 equals 0."
+        },
+        {
+          "answer": "9x = 0 means x = 9.",
+          "feedback": "9(9) = 81, not 0. Divide 0 by 9 to isolate x."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Without solving all the way, how can you tell that 0.5(8x − 6) = 4x + 5 has no solution?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Distributing the left side gives 4x − 3 = 4x + 5: both sides have 4x, while -3 and +5 are different.",
+        "Decimals and whole numbers can never be equal.",
+        "Because -6 and +5 have opposite signs, there is never a solution.",
+        "Distributing the left side gives 4x − 6 = 4x + 5, which has one solution x = 11."
+      ],
+      "answer": "Distributing the left side gives 4x − 3 = 4x + 5: both sides have 4x, while -3 and +5 are different.",
+      "hints": [
+        "Distribute 0.5 across (8x − 6) first.",
+        "Compare the x-terms and the constants on both sides."
+      ],
+      "solution": [
+        "0.5(8x − 6) = 4x − 3.",
+        "Comparing 4x − 3 = 4x + 5 shows identical x-terms (4x) and different constants (-3 ≠ 5), so there is no solution."
+      ],
+      "wrong": [
+        {
+          "answer": "Decimals and whole numbers can never be equal.",
+          "feedback": "0.5 × 8 = 4 and 0.5 × (-6) = -3 are whole numbers after multiplying!"
+        },
+        {
+          "answer": "Because -6 and +5 have opposite signs, there is never a solution.",
+          "feedback": "Opposite signs on constants do not decide the solution type—you must distribute and compare both x-terms and constants."
+        },
+        {
+          "answer": "Distributing the left side gives 4x − 6 = 4x + 5, which has one solution x = 11.",
+          "feedback": "Remember to multiply 0.5 by -6 as well (giving -3), and note that 4x cancels from both sides."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Solve 7x − 11 = 2x + 19. What is x?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Subtract 2x from both sides to collect x on the left.",
+        "Add 11 to both sides, then divide by 5."
+      ],
+      "solution": [
+        "Subtract 2x: 5x − 11 = 19.",
+        "Add 11: 5x = 30.",
+        "Divide by 5: x = 6."
+      ],
+      "wrong": [
+        {
+          "answer": "1.6",
+          "feedback": "In 5x − 11 = 19, undo -11 by adding 11 to 19 (19 + 11 = 30), rather than subtracting 11."
+        },
+        {
+          "answer": "-6",
+          "feedback": "Check the sign: 30 ÷ 5 is positive."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Solve (1/2)x + 5 = (3/4)x − 1. What is x?",
+      "kind": "numeric",
+      "answer": "24",
+      "hints": [
+        "Multiply every term on both sides by 4 to clear the fractions.",
+        "Remember to multiply +5 and -1 by 4 too: 2x + 20 = 3x − 4."
+      ],
+      "solution": [
+        "Multiply every term by 4: 2x + 20 = 3x − 4.",
+        "Subtract 2x: 20 = x − 4.",
+        "Add 4: x = 24. Check: (1/2)(24) + 5 = 17 and (3/4)(24) − 1 = 17. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "Remember to multiply the constants (+5 and -1) by 4 as well when clearing fractions."
+        },
+        {
+          "answer": "16",
+          "feedback": "In 20 = x − 4, undo -4 by adding 4 to 20 rather than subtracting 4."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Find the value of k so that the equation (1/3)(6x − 9) + kx = 5(x − 1) + 2 has INFINITELY MANY solutions.",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Simplify each side first: distribute 1/3 on the left and 5 on the right, then combine like terms.",
+        "After simplifying to (2 + k)x − 3 = 5x − 3, match the x-coefficients on both sides."
+      ],
+      "solution": [
+        "Left side: (1/3)(6x − 9) + kx = 2x − 3 + kx = (2 + k)x − 3.",
+        "Right side: 5(x − 1) + 2 = 5x − 5 + 2 = 5x − 3.",
+        "The constants (-3) already match. Match the x-coefficients: 2 + k = 5 → k = 3."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "Don't forget the 2x that comes from (1/3)(6x) on the left side! Together you have (2 + k)x = 5x."
+        },
+        {
+          "answer": "7",
+          "feedback": "In 2 + k = 5, subtract 2 from 5 (5 − 2) rather than adding 5 + 2."
+        }
+      ]
+    }
+  ]
+}

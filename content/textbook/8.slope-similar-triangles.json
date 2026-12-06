@@ -1,0 +1,716 @@
+{
+  "version": 2,
+  "skill_id": "8.slope-similar-triangles",
+  "title": "Slope and Similar Triangles",
+  "hook": "Imagine riding up a long, straight mountain bike trail that climbs steadily along a ridge. Whether you measure the climb over a short 20-foot stretch or a long 100-foot stretch, the trail has the exact same steepness. Why do any two points on the same straight line give the exact same slope, and how can right triangles help us find a missing coordinate along the line?",
+  "goal": "I can explain with similar right triangles why the slope between any two points on a line is the same, and use equal slope ratios to find a missing coordinate.",
+  "vocabulary": [
+    {
+      "term": "slope triangle",
+      "meaning": "a right triangle drawn on a coordinate grid whose longest side lies on a line, with a vertical leg for the rise and a horizontal leg for the run",
+      "example": "Moving from (1, 2) to (4, 8) forms a slope triangle with horizontal leg 3 and vertical leg 6."
+    },
+    {
+      "term": "similar triangles",
+      "meaning": "triangles that have the same shape because their corresponding angles are equal and their side lengths are in the same ratio",
+      "example": "A right triangle with legs 3 and 6 is similar to a right triangle with legs 5 and 10."
+    },
+    {
+      "term": "corresponding sides",
+      "meaning": "matching sides in two similar figures, such as the vertical leg of one slope triangle and the vertical leg of another",
+      "example": "In two slope triangles on the same line, the vertical legs correspond and the horizontal legs correspond."
+    },
+    {
+      "term": "proportion",
+      "meaning": "an equation stating that two ratios are equal",
+      "example": "rise1 / run1 = rise2 / run2, such as 6/3 = 10/5."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Find the slope of the line passing through (-2, 4) and (6, 16).",
+      "kind": "numeric",
+      "answer": "3/2",
+      "hints": [
+        "Slope equals rise divided by run: (y2 − y1) / (x2 − x1).",
+        "Compute (16 − 4) / (6 − (-2)), then simplify the fraction."
+      ],
+      "solution": [
+        "Rise = 16 − 4 = 12.",
+        "Run = 6 − (-2) = 8.",
+        "Slope = 12 / 8 = 3/2 (or 1.5)."
+      ],
+      "wrong": [
+        {
+          "answer": "2/3",
+          "feedback": "It looks like you put run over rise. Put the vertical change (change in y) on top and the horizontal change (change in x) on the bottom."
+        },
+        {
+          "answer": "3",
+          "feedback": "Check the run from x = -2 to x = 6: 6 − (-2) = 8, not 4."
+        },
+        {
+          "answer": "-3/2",
+          "feedback": "From (-2, 4) to (6, 16), both x and y increase, so the line rises from left to right and has a positive slope."
+        }
+      ]
+    },
+    {
+      "question": "Two right triangles are similar. The smaller triangle has vertical leg 4 cm and horizontal leg 6 cm. The larger triangle has horizontal leg 15 cm. What is the length of the larger triangle's vertical leg, in centimeters?",
+      "kind": "numeric",
+      "answer": "10",
+      "hints": [
+        "Set up a proportion comparing vertical leg to horizontal leg: 4 / 6 = v / 15.",
+        "Find the scale factor from 6 to 15 (15 ÷ 6 = 2.5), then multiply 4 by that scale factor."
+      ],
+      "solution": [
+        "Corresponding sides in similar triangles have the same ratio: 4 / 6 = v / 15.",
+        "Scale factor: 15 ÷ 6 = 2.5.",
+        "Vertical leg: 4 × 2.5 = 10 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "13",
+          "feedback": "Similar triangles have sides in the same ratio (by multiplying), rather than adding the same amount to each side."
+        },
+        {
+          "answer": "22.5",
+          "feedback": "Match corresponding legs: 15 cm is the horizontal leg, so pair 15 with 6, not 4."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Why any two points give the same slope",
+      "read": [
+        "Take any non-vertical straight line on a coordinate grid and pick two points on it, `A` and `B`. Draw a **horizontal segment** from `A` and a **vertical segment** from `B` until they meet at a corner `C`. Because horizontal and vertical grid lines are perpendicular, triangle `ABC` is a **right triangle**—we call it a **slope triangle**.",
+        "Now pick any other two points `D` and `E` on the same line, and draw a second slope triangle `DEF` the same way. Why are triangles `ABC` and `DEF` always **similar**? First, both have a `90°` angle at their grid corner. Second, the horizontal legs lie on parallel grid lines, so the straight line cuts across them at **equal corresponding angles**. By **Angle-Angle similarity**, two equal angle pairs guarantee that the triangles are similar.",
+        "In similar triangles, corresponding sides have the **same ratio**. That means `(vertical leg) / (horizontal leg)` is identical for both triangles—which is why **`rise / run` stays constant** no matter which two points on the line you pick!"
+      ],
+      "model": {
+        "caption": "Slope triangles on the line through (0, 1), (2, 4), (4, 7), and (10, 16)",
+        "rows": [
+          ["Slope triangle", "Points used", "Horizontal leg (run)", "Vertical leg (rise)", "Ratio rise / run"],
+          ["Small triangle ABC", "(0, 1) to (2, 4)", "2 − 0 = 2", "4 − 1 = 3", "3/2"],
+          ["Medium triangle ADE", "(0, 1) to (4, 7)", "4 − 0 = 4", "7 − 1 = 6", "6/4 = 3/2"],
+          ["Large triangle BDF", "(2, 4) to (10, 16)", "10 − 2 = 8", "16 − 4 = 12", "12/8 = 3/2"]
+        ]
+      },
+      "example": {
+        "problem": "A line passes through P(1, 2), Q(4, 6), and R(10, 14). Using slope triangle PQC (from P to Q) and slope triangle QRD (from Q to R), show why both triangles give the same slope.",
+        "steps": [
+          {
+            "say": "Find the legs of slope triangle PQC from P(1, 2) to Q(4, 6): horizontal leg (run) = 4 − 1 = 3, and vertical leg (rise) = 6 − 2 = 4.",
+            "why": "The horizontal leg measures the change in x, and the vertical leg measures the change in y."
+          },
+          {
+            "say": "Find the legs of slope triangle QRD from Q(4, 6) to R(10, 14): horizontal leg (run) = 10 − 4 = 6, and vertical leg (rise) = 14 − 6 = 8.",
+            "why": "Both triangles have right angles where the horizontal and vertical grid segments meet, at C(4, 2) and D(10, 6)."
+          },
+          {
+            "say": "Compare corresponding legs: 6 ÷ 3 = 2 and 8 ÷ 4 = 2. Both legs multiplied by the same scale factor of 2.",
+            "why": "Equal angle pairs make the right triangles similar, so corresponding sides scale by the exact same factor."
+          },
+          {
+            "say": "Compute rise / run for each triangle: 4/3 for PQC, and 8/6 = 4/3 for QRD.",
+            "why": "Because the triangles are similar, their rise-to-run ratios are equal."
+          }
+        ],
+        "answer": "Both slope triangles give a slope of 4/3."
+      },
+      "try_it": [
+        {
+          "question": "Triangle ABC is a slope triangle on a line with horizontal leg 5 and vertical leg 2. Triangle DEF is a larger slope triangle on the same line with horizontal leg 15. Why must triangle DEF have vertical leg 6?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Triangles ABC and DEF are similar by Angle-Angle similarity, so both legs scale by 15 ÷ 5 = 3, giving 2 × 3 = 6.",
+            "Triangles ABC and DEF are congruent, so their vertical legs are equal.",
+            "Adding 10 to the horizontal leg (5 + 10 = 15) means adding 10 to the vertical leg gives 12.",
+            "Every slope triangle on a line has the same perimeter."
+          ],
+          "answer": "Triangles ABC and DEF are similar by Angle-Angle similarity, so both legs scale by 15 ÷ 5 = 3, giving 2 × 3 = 6.",
+          "hints": [
+            "Think about how the angles of two slope triangles on the same line compare.",
+            "Because their angles match, the triangles are similar—meaning their sides multiply by the same scale factor, not add the same number."
+          ],
+          "solution": [
+            "Both triangles have a 90° angle and equal acute angles where the line crosses parallel horizontal grid lines, so they are similar.",
+            "The horizontal leg scales by 15 ÷ 5 = 3, so the vertical leg scales by 3 as well: 2 × 3 = 6."
+          ],
+          "wrong": [
+            {
+              "answer": "Triangles ABC and DEF are congruent, so their vertical legs are equal.",
+              "feedback": "Congruent triangles have the exact same size, whereas here the horizontal legs are 5 and 15. Look for similarity instead."
+            },
+            {
+              "answer": "Adding 10 to the horizontal leg (5 + 10 = 15) means adding 10 to the vertical leg gives 12.",
+              "feedback": "Similarity keeps ratios equal by multiplying by a scale factor, not by adding a fixed number to each side."
+            },
+            {
+              "answer": "Every slope triangle on a line has the same perimeter.",
+              "feedback": "A larger slope triangle has a larger perimeter; what stays the same is the ratio of its legs."
+            }
+          ]
+        },
+        {
+          "question": "A slope triangle between two points on a line has a horizontal leg of 4 units and a vertical leg of 7 units. A second slope triangle on the same line has a horizontal leg of 12 units. How many units long is the vertical leg of the second triangle?",
+          "kind": "numeric",
+          "answer": "21",
+          "hints": [
+            "Find the scale factor from horizontal leg 4 to horizontal leg 12.",
+            "12 ÷ 4 = 3, so multiply the vertical leg 7 by 3."
+          ],
+          "solution": [
+            "The two slope triangles are similar, so vertical / horizontal stays the same: 7 / 4 = v / 12.",
+            "Scale factor: 12 ÷ 4 = 3.",
+            "Vertical leg: 7 × 3 = 21."
+          ],
+          "wrong": [
+            {
+              "answer": "15",
+              "feedback": "Multiply by the scale factor (12 ÷ 4 = 3) rather than adding 8 to 7."
+            },
+            {
+              "answer": "6.86",
+              "feedback": "Match corresponding legs: 12 is the horizontal leg, so pair 12 with 4 rather than 7."
+            }
+          ]
+        }
+      ],
+      "mentor": "Every slope triangle on the same line is a zoomed-in or zoomed-out copy of the same right triangle. Zooming changes side lengths, never the ratio!"
+    },
+    {
+      "heading": "Testing points with slope ratios",
+      "read": [
+        "Because every slope triangle on a line is similar, a third point `(x, y)` lies on the same line as points `A` and `B` **if and only if** the slope triangle from `A` to `(x, y)` has the **exact same `rise / run` ratio** as the slope triangle from `A` to `B`.",
+        "Watch the **direction** too! If a line goes **down** from left to right, the vertical change is negative. Keep the signs consistent by subtracting `(second y − first y)` on top and `(second x − first x)` on the bottom.",
+        "Comparing simplified ratios works even when one triangle isn't a whole-number multiple of the other—for example, `6/8` and `9/12` both simplify to `3/4`."
+      ],
+      "model": {
+        "caption": "Checking whether a third point lies on the line through (1, 5) and (5, 3)",
+        "rows": [
+          ["Test point", "Rise from (1, 5)", "Run from (1, 5)", "Slope = rise / run", "On the line?"],
+          ["(5, 3)", "3 − 5 = -2", "5 − 1 = 4", "-2/4 = -1/2", "Reference triangle"],
+          ["(9, 1)", "1 − 5 = -4", "9 − 1 = 8", "-4/8 = -1/2", "Yes (same ratio -1/2)"],
+          ["(7, 2)", "2 − 5 = -3", "7 − 1 = 6", "-3/6 = -1/2", "Yes (same ratio -1/2)"],
+          ["(9, 2)", "2 − 5 = -3", "9 − 1 = 8", "-3/8", "No (-3/8 ≠ -1/2)"]
+        ]
+      },
+      "example": {
+        "problem": "A straight line goes through A(-2, 3) and B(2, -3). Does the point C(8, -12) lie on the same line?",
+        "steps": [
+          {
+            "say": "Find the rise and run from A(-2, 3) to B(2, -3): rise = -3 − 3 = -6, run = 2 − (-2) = 4.",
+            "why": "The vertical and horizontal changes from A to B form our reference slope triangle."
+          },
+          {
+            "say": "Simplify the slope ratio: -6 / 4 = -3/2.",
+            "why": "Simplifying makes it clear when two ratios are equal."
+          },
+          {
+            "say": "Find the rise and run from A(-2, 3) to C(8, -12): rise = -12 − 3 = -15, run = 8 − (-2) = 10.",
+            "why": "Build a second slope triangle using A and the test point C."
+          },
+          {
+            "say": "Simplify the second ratio: -15 / 10 = -3/2. Both ratios equal -3/2, so C is on the line.",
+            "why": "Equal rise / run ratios mean the right triangles are similar and share the same line."
+          }
+        ],
+        "answer": "Yes, (8, -12) lies on the line because both slope triangles give -3/2."
+      },
+      "try_it": [
+        {
+          "question": "A line passes through (0, -2) and (3, 4). Which of these points also lies on the line?",
+          "kind": "multiple_choice",
+          "choices": ["(5, 8)", "(5, 6)", "(4, 5)", "(6, 8)"],
+          "answer": "(5, 8)",
+          "hints": [
+            "First find the slope ratio from (0, -2) to (3, 4): rise = 4 − (-2) and run = 3 − 0.",
+            "Test each choice from (0, -2) to see which gives the exact same rise / run ratio."
+          ],
+          "solution": [
+            "Reference slope from (0, -2) to (3, 4): (4 − (-2)) / (3 − 0) = 6 / 3 = 2.",
+            "Test (5, 8): (8 − (-2)) / (5 − 0) = 10 / 5 = 2. ✓",
+            "The other points give 8/5, 7/4, and 10/6 = 5/3, none of which equal 2."
+          ],
+          "wrong": [
+            {
+              "answer": "(5, 6)",
+              "feedback": "Check (5, 6) from (0, -2): rise is 6 − (-2) = 8 and run is 5, giving 8/5 instead of 2."
+            },
+            {
+              "answer": "(4, 5)",
+              "feedback": "From (3, 4) to (4, 5), x goes up by 1 and y goes up by 1 (slope 1), which doesn't match the line's slope."
+            },
+            {
+              "answer": "(6, 8)",
+              "feedback": "From (0, -2) to (6, 8), rise is 10 and run is 6, giving 10/6 = 5/3 instead of 2."
+            }
+          ]
+        },
+        {
+          "question": "A line passes through (-1, 7) and (3, -1). Does (5, -5) lie on the same line, and why?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Yes, because the slope triangle from (-1, 7) to (5, -5) has rise -12 and run 6, and -12/6 = -2 matches -8/4 = -2.",
+            "No, because the horizontal leg is 6 while the first triangle's horizontal leg is 4.",
+            "No, because (5, -5) has a negative y-coordinate while (-1, 7) has a positive y-coordinate.",
+            "Yes, because 5 − 3 = 2 and -5 − (-1) = -4 give a ratio of 2 / (-4) = -1/2."
+          ],
+          "answer": "Yes, because the slope triangle from (-1, 7) to (5, -5) has rise -12 and run 6, and -12/6 = -2 matches -8/4 = -2.",
+          "hints": [
+            "Compute rise / run from (-1, 7) to (3, -1), then from (-1, 7) to (5, -5).",
+            "Check whether both ratios simplify to the same number."
+          ],
+          "solution": [
+            "From (-1, 7) to (3, -1): rise = -1 − 7 = -8, run = 3 − (-1) = 4, slope = -8/4 = -2.",
+            "From (-1, 7) to (5, -5): rise = -5 − 7 = -12, run = 5 − (-1) = 6, slope = -12/6 = -2.",
+            "Because -2 = -2, the triangles are similar and (5, -5) lies on the line."
+          ],
+          "wrong": [
+            {
+              "answer": "No, because the horizontal leg is 6 while the first triangle's horizontal leg is 4.",
+              "feedback": "Slope triangles on the same line do not need equal side lengths—they need equal rise-to-run ratios."
+            },
+            {
+              "answer": "Yes, because 5 − 3 = 2 and -5 − (-1) = -4 give a ratio of 2 / (-4) = -1/2.",
+              "feedback": "Watch the order: rise (change in y) goes on top and run (change in x) goes on the bottom."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always simplify each rise / run fraction—two triangles with different side lengths still lie on the same line whenever their fractions reduce to the same value."
+    },
+    {
+      "heading": "Finding a missing coordinate",
+      "read": [
+        "Now let's flip the problem around! Suppose you know two points on a line, and a third point on the same line has a missing `x`- or `y`-coordinate, such as `(13, y)` or `(x, -7)`.",
+        "Set up a **proportion** using the two similar slope triangles: **`(known rise) / (known run) = (new rise) / (new run)`**.",
+        "Solve the proportion for the missing coordinate—either by finding the scale factor or by cross-multiplying—and check your result by plugging it back into `rise / run`."
+      ],
+      "model": {
+        "caption": "Two ways to find y when (1, 2), (5, 5), and (13, y) are on the same line",
+        "rows": [
+          ["Method", "Setup", "Solve", "Result"],
+          ["Scale factor", "Run1 = 4, Rise1 = 3; Run2 = 13 − 1 = 12", "Run tripled (4 × 3 = 12), so Rise triples: 3 × 3 = 9", "y = 2 + 9 = 11"],
+          ["Proportion", "3 / 4 = (y − 2) / (13 − 1)", "3 / 4 = (y − 2) / 12 → 36 = 4(y − 2) → 9 = y − 2", "y = 11"]
+        ]
+      },
+      "example": {
+        "problem": "A line passes through (-3, 8), (1, 2), and (x, -7). What is x?",
+        "steps": [
+          {
+            "say": "Find the slope from the two known points (-3, 8) and (1, 2): rise = 2 − 8 = -6, run = 1 − (-3) = 4, so slope = -6/4 = -3/2.",
+            "why": "Every slope triangle on the line must have a rise / run ratio of -3/2."
+          },
+          {
+            "say": "Write rise and run from (1, 2) to (x, -7): rise = -7 − 2 = -9, run = x − 1.",
+            "why": "Using (1, 2) keeps the numbers small, though (-3, 8) works too."
+          },
+          {
+            "say": "Set the two slope ratios equal: -3 / 2 = -9 / (x − 1).",
+            "why": "Similar slope triangles have equal ratios of vertical leg to horizontal leg."
+          },
+          {
+            "say": "Solve: -3(x − 1) = 2(-9) = -18, so x − 1 = 6, and x = 7.",
+            "why": "Check: from (1, 2) to (7, -7), rise = -9 and run = 6, and -9/6 = -3/2. ✓"
+          }
+        ],
+        "answer": "x = 7"
+      },
+      "try_it": [
+        {
+          "question": "The points (2, 1), (6, 4), and (14, y) all lie on the same straight line. What is y?",
+          "kind": "numeric",
+          "answer": "10",
+          "hints": [
+            "First find the slope ratio from (2, 1) to (6, 4).",
+            "Set 3 / 4 equal to (y − 1) / (14 − 2) and solve for y."
+          ],
+          "solution": [
+            "Slope from (2, 1) to (6, 4): (4 − 1) / (6 − 2) = 3 / 4.",
+            "From (2, 1) to (14, y): rise = y − 1, run = 14 − 2 = 12.",
+            "Set equal: 3 / 4 = (y − 1) / 12. Since 4 × 3 = 12, y − 1 = 3 × 3 = 9, so y = 10."
+          ],
+          "wrong": [
+            {
+              "answer": "9",
+              "feedback": "9 is the vertical rise from y = 1, not the final y-coordinate. Add 1 to 9."
+            },
+            {
+              "answer": "7",
+              "feedback": "Notice 14 − 6 = 8 (run doubled from 4 to 8), so from (6, 4) the rise doubles from 3 to 6: add 6 to 4."
+            }
+          ]
+        },
+        {
+          "question": "The points (-4, 5), (2, 2), and (x, -4) all lie on the same straight line. What is x?",
+          "kind": "numeric",
+          "answer": "14",
+          "hints": [
+            "Find the slope from (-4, 5) to (2, 2): rise = 2 − 5 and run = 2 − (-4).",
+            "Set -1 / 2 equal to (-4 − 2) / (x − 2) and solve for x."
+          ],
+          "solution": [
+            "Slope from (-4, 5) to (2, 2): (2 − 5) / (2 − (-4)) = -3 / 6 = -1 / 2.",
+            "From (2, 2) to (x, -4): rise = -4 − 2 = -6, run = x − 2.",
+            "Set equal: -1 / 2 = -6 / (x − 2). Since -1 × 6 = -6, x − 2 = 2 × 6 = 12, so x = 14."
+          ],
+          "wrong": [
+            {
+              "answer": "12",
+              "feedback": "12 is the horizontal run starting from x = 2. Add 2 to find the x-coordinate."
+            },
+            {
+              "answer": "-10",
+              "feedback": "Watch the sign of the slope: the line goes down as x increases, so when y drops from 2 to -4, x increases past 2."
+            }
+          ]
+        }
+      ],
+      "mentor": "Careful! Solving the proportion gives you the *change* (the rise or run). Remember the last step: add that change to your starting coordinate to get the actual point."
+    }
+  ],
+  "mistake": {
+    "problem": "Toby needed to find y so that (1, 3), (4, 5), and (10, y) lie on the same line.",
+    "work": [
+      "From (1, 3) to (4, 5): horizontal leg = 4 − 1 = 3, vertical leg = 5 − 3 = 2.",
+      "From (4, 5) to (10, y): horizontal leg = 10 − 4 = 6.",
+      "6 − 3 = 3, so add 3 to the vertical leg: 2 + 3 = 5.",
+      "y = 5 + 5 = 10."
+    ],
+    "what_went_wrong": "Toby subtracted to compare the horizontal legs (6 − 3 = 3) and added 3 to the vertical leg. Similar triangles multiply side lengths by the same scale factor—they do not add the same number.",
+    "fix": "Divide to find the scale factor: 6 ÷ 3 = 2, so the second triangle's legs are twice as long. Multiply the vertical leg by 2: 2 × 2 = 4. Starting from (4, 5), y = 5 + 4 = 9. Check: (9 − 3) / (10 − 1) = 6/9 = 2/3. ✓"
+  },
+  "summary": [
+    "Any two slope triangles drawn along the same straight line are similar right triangles (by Angle-Angle similarity), so their rise-to-run ratios are always equal.",
+    "A third point lies on the same line if and only if its slope triangle with a known point gives the same simplified rise / run ratio (including the sign).",
+    "To find a missing coordinate on a line, set up a proportion (known rise) / (known run) = (new rise) / (new run) and solve for the unknown coordinate."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A slope triangle between two points on a line has horizontal leg 6 units and vertical leg 9 units. Another slope triangle on the same line has horizontal leg 10 units. How many units long is its vertical leg?",
+      "kind": "numeric",
+      "answer": "15",
+      "hints": [
+        "Write the ratio vertical / horizontal = 9 / 6 and simplify it.",
+        "Set 3 / 2 = v / 10 and solve for v."
+      ],
+      "solution": [
+        "Because the slope triangles are similar, 9 / 6 = v / 10.",
+        "Simplify 9 / 6 = 3 / 2.",
+        "3 / 2 = v / 10 → 2v = 30 → v = 15 units."
+      ],
+      "wrong": [
+        {
+          "answer": "13",
+          "feedback": "Similar triangles scale by multiplying, not by adding 4 to both legs."
+        },
+        {
+          "answer": "6.67",
+          "feedback": "Pair horizontal leg 10 with horizontal leg 6, rather than with vertical leg 9."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "The points (1, -1), (4, 5), and (9, y) all lie on the same line. What is y?",
+      "kind": "numeric",
+      "answer": "15",
+      "hints": [
+        "Find the slope from (1, -1) to (4, 5): rise = 5 − (-1) and run = 4 − 1.",
+        "Set 2 / 1 equal to (y − (-1)) / (9 − 1) and solve for y."
+      ],
+      "solution": [
+        "Slope from (1, -1) to (4, 5): (5 − (-1)) / (4 − 1) = 6 / 3 = 2.",
+        "From (1, -1) to (9, y): run = 9 − 1 = 8, so rise = 2 × 8 = 16.",
+        "y = -1 + 16 = 15."
+      ],
+      "wrong": [
+        {
+          "answer": "16",
+          "feedback": "16 is the vertical rise from y = -1. Add -1 + 16 to get the y-coordinate."
+        },
+        {
+          "answer": "17",
+          "feedback": "Check your starting y-coordinate: (1, -1) starts at -1, not +1."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "The points (-2, 9), (2, 3), and (x, -6) all lie on the same line. What is x?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "Find the slope from (-2, 9) to (2, 3): rise = 3 − 9 and run = 2 − (-2).",
+        "Set -3 / 2 equal to (-6 − 3) / (x − 2) and solve for x."
+      ],
+      "solution": [
+        "Slope from (-2, 9) to (2, 3): (3 − 9) / (2 − (-2)) = -6 / 4 = -3 / 2.",
+        "From (2, 3) to (x, -6): rise = -6 − 3 = -9, run = x − 2.",
+        "-3 / 2 = -9 / (x − 2) → x − 2 = 6 → x = 8."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "6 is the horizontal run from x = 2. Add 2 to find the x-coordinate."
+        },
+        {
+          "answer": "-4",
+          "feedback": "Watch the sign of the slope: the line goes down from left to right, so as y drops from 3 to -6, x must increase past 2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A line passes through (-3, -4) and (1, 2). Which point also lies on this line?",
+      "kind": "multiple_choice",
+      "choices": ["(5, 8)", "(5, 6)", "(7, 10)", "(3, 6)"],
+      "answer": "(5, 8)",
+      "hints": [
+        "First find the slope from (-3, -4) to (1, 2).",
+        "Test each point with (1, 2) to see which gives a rise / run ratio equal to 3/2."
+      ],
+      "solution": [
+        "Slope from (-3, -4) to (1, 2): (2 − (-4)) / (1 − (-3)) = 6 / 4 = 3/2.",
+        "Test (5, 8) from (1, 2): (8 − 2) / (5 − 1) = 6 / 4 = 3/2. ✓",
+        "The other choices give 4/4 = 1, 8/6 = 4/3, and 4/2 = 2."
+      ],
+      "wrong": [
+        {
+          "answer": "(5, 6)",
+          "feedback": "From (1, 2) to (5, 6), rise is 4 and run is 4, giving a slope of 1 instead of 3/2."
+        },
+        {
+          "answer": "(7, 10)",
+          "feedback": "From (1, 2) to (7, 10), rise is 8 and run is 6, giving 8/6 = 4/3 instead of 3/2."
+        },
+        {
+          "answer": "(3, 6)",
+          "feedback": "From (1, 2) to (3, 6), rise is 4 and run is 2, giving a slope of 2 instead of 3/2."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A ski lift cable rises steadily along a straight line. On a coordinate map (in meters), two support towers stand at (10, 12) and (35, 22). A third tower stands at (75, y). What is y?",
+      "kind": "numeric",
+      "answer": "38",
+      "hints": [
+        "Find the slope of the cable using the two known towers: (22 − 12) / (35 − 10).",
+        "From (35, 22) to (75, y), the run is 40 meters. Multiply 40 by the slope to find the rise."
+      ],
+      "solution": [
+        "Slope = (22 − 12) / (35 − 10) = 10 / 25 = 2/5.",
+        "From (35, 22) to (75, y): run = 75 − 35 = 40.",
+        "Rise = 40 × (2/5) = 16, so y = 22 + 16 = 38."
+      ],
+      "wrong": [
+        {
+          "answer": "26",
+          "feedback": "26 is the rise starting from (10, 12). Add the starting height of 12 meters."
+        },
+        {
+          "answer": "32",
+          "feedback": "Check the horizontal run from x = 35 to x = 75: 75 − 35 = 40, not 25."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A drone flies along a straight descending path. On a coordinate map (in feet), it passes through (4, 48) and (12, 36). At what x-coordinate does the drone reach a height y of 18 feet?",
+      "kind": "numeric",
+      "answer": "24",
+      "hints": [
+        "Find the slope from (4, 48) to (12, 36): rise = 36 − 48 and run = 12 − 4.",
+        "Set -3 / 2 equal to (18 − 36) / (x − 12) and solve for x."
+      ],
+      "solution": [
+        "Slope = (36 − 48) / (12 − 4) = -12 / 8 = -3/2.",
+        "From (12, 36) to (x, 18): rise = 18 − 36 = -18, run = x − 12.",
+        "-3 / 2 = -18 / (x − 12) → x − 12 = 12 → x = 24."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 is the horizontal distance traveled from x = 12. Add 12 to find the x-coordinate."
+        },
+        {
+          "answer": "20",
+          "feedback": "20 is the horizontal run from x = 4. Add 4 to find the x-coordinate."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A hose drains a backyard pool at a steady rate. After 6 minutes there are 54 gallons left, and after 14 minutes there are 30 gallons left. Using similar slope triangles (with time as x and gallons as y), how many gallons were in the pool at x = 0 minutes?",
+      "kind": "numeric",
+      "answer": "72",
+      "hints": [
+        "Find the rate of change (slope) from (6, 54) to (14, 30).",
+        "Set up a slope triangle from (0, y) to (6, 54) with that same slope."
+      ],
+      "solution": [
+        "Slope = (30 − 54) / (14 − 6) = -24 / 8 = -3 gallons per minute.",
+        "From (0, y) to (6, 54): (54 − y) / (6 − 0) = -3.",
+        "54 − y = -18 → y = 72 gallons."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "18 gallons is the amount that drained during the first 6 minutes. Add that to 54 gallons."
+        },
+        {
+          "answer": "36",
+          "feedback": "Going backward in time from 6 minutes to 0 minutes means the pool had MORE water, so add 18 to 54 instead of subtracting."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Triangle PQR and triangle RST are two slope triangles on the same non-vertical line, with horizontal legs PQ and RS and vertical legs QR and ST. Which statement proves that QR / PQ = ST / RS?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Both triangles have a 90° angle and equal corresponding acute angles where the line crosses parallel grid lines, so they are similar by Angle-Angle similarity.",
+        "Both triangles are congruent because they lie on the same line, so QR = ST and PQ = RS.",
+        "Every right triangle has legs in the same ratio.",
+        "The longest side of every slope triangle is equal to 1."
+      ],
+      "answer": "Both triangles have a 90° angle and equal corresponding acute angles where the line crosses parallel grid lines, so they are similar by Angle-Angle similarity.",
+      "hints": [
+        "Why do two slope triangles on the same straight line always have the same shape?",
+        "Compare their angles: both have a right angle, and what about the angles formed along the straight line?"
+      ],
+      "solution": [
+        "Horizontal grid lines are parallel, so the straight line creates equal corresponding angles with PQ and RS.",
+        "With two pairs of equal angles (a 90° angle and an acute angle), triangles PQR and RST are similar by Angle-Angle similarity, so QR / PQ = ST / RS."
+      ],
+      "wrong": [
+        {
+          "answer": "Both triangles are congruent because they lie on the same line, so QR = ST and PQ = RS.",
+          "feedback": "Slope triangles can have different sizes, so they are similar rather than congruent."
+        },
+        {
+          "answer": "Every right triangle has legs in the same ratio.",
+          "feedback": "Right triangles can be tall and skinny or short and wide; only similar right triangles share the same leg ratio."
+        },
+        {
+          "answer": "The longest side of every slope triangle is equal to 1.",
+          "feedback": "You can pick points on the line any distance apart, so the longest side can be any positive length."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Maya wants to check if (11, 14) lies on the line through (2, 2) and (5, 6). She computes (6 − 2) / (5 − 2) = 4/3 and (14 − 6) / (11 − 5) = 8/6. What should Maya conclude?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The point (11, 14) is on the line because 8/6 simplifies to 4/3, so the slope triangles are similar.",
+        "The point (11, 14) is not on the line because 8/6 uses larger numbers than 4/3.",
+        "The point (11, 14) is not on the line because 11 − 5 = 6 is different from 5 − 2 = 3.",
+        "There is not enough information without graphing the line."
+      ],
+      "answer": "The point (11, 14) is on the line because 8/6 simplifies to 4/3, so the slope triangles are similar.",
+      "hints": [
+        "Compare the fractions 4/3 and 8/6.",
+        "Simplify 8/6 by dividing numerator and denominator by 2."
+      ],
+      "solution": [
+        "8/6 simplifies to 4/3, which equals the slope 4/3 between (2, 2) and (5, 6).",
+        "Equal rise-to-run ratios mean the slope triangles are similar and all three points lie on the same line."
+      ],
+      "wrong": [
+        {
+          "answer": "The point (11, 14) is not on the line because 8/6 uses larger numbers than 4/3.",
+          "feedback": "Larger side lengths do not prevent similarity—check whether 8/6 and 4/3 are equivalent fractions."
+        },
+        {
+          "answer": "The point (11, 14) is not on the line because 11 − 5 = 6 is different from 5 − 2 = 3.",
+          "feedback": "Slope triangles on the same line do not need the same run; they need the same rise / run ratio."
+        },
+        {
+          "answer": "There is not enough information without graphing the line.",
+          "feedback": "Equal slope ratios from a shared point already prove that three points lie on the same line."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "What is the slope of the line passing through the table points (-2, 11), (1, 5), (4, -1), and (7, -7)?",
+      "kind": "numeric",
+      "answer": "-2",
+      "hints": [
+        "Pick any two points from the table, such as (-2, 11) and (1, 5).",
+        "Divide (5 − 11) by (1 − (-2))."
+      ],
+      "solution": [
+        "Using (-2, 11) and (1, 5): rise = 5 − 11 = -6, run = 1 − (-2) = 3.",
+        "Slope = -6 / 3 = -2."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "Watch the sign: as x increases from -2 to 1, y drops from 11 to 5, so the slope is negative."
+        },
+        {
+          "answer": "-1/2",
+          "feedback": "Put change in y (-6) on top and change in x (3) on the bottom."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Two triangles are similar. The smaller triangle has sides 6 cm, 8 cm, and 10 cm. The longest side of the larger triangle is 25 cm. What is the perimeter of the larger triangle, in centimeters?",
+      "kind": "numeric",
+      "answer": "60",
+      "hints": [
+        "Find the scale factor by comparing the two longest sides: 25 ÷ 10.",
+        "Multiply each side of the smaller triangle (or its perimeter 6 + 8 + 10) by 2.5."
+      ],
+      "solution": [
+        "Scale factor = 25 ÷ 10 = 2.5.",
+        "Perimeter of smaller triangle = 6 + 8 + 10 = 24 cm.",
+        "Perimeter of larger triangle = 24 × 2.5 = 60 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "24",
+          "feedback": "24 cm is the perimeter of the smaller triangle. Multiply by the scale factor 2.5."
+        },
+        {
+          "answer": "15",
+          "feedback": "15 cm is only the shortest side of the larger triangle. The question asks for the perimeter."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "The points (k, 3), (k + 4, 9), and (2k + 6, 18) all lie on the same straight line. What is k?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Find the slope between the first two points: notice that (k + 4) − k simplifies cleanly!",
+        "Set that slope (6/4 = 3/2) equal to the slope between (k + 4, 9) and (2k + 6, 18), and solve for k."
+      ],
+      "solution": [
+        "From (k, 3) to (k + 4, 9): rise = 9 − 3 = 6, run = (k + 4) − k = 4, so slope = 6/4 = 3/2.",
+        "From (k + 4, 9) to (2k + 6, 18): rise = 18 − 9 = 9, run = (2k + 6) − (k + 4) = k + 2.",
+        "Set equal: 3 / 2 = 9 / (k + 2) → 3(k + 2) = 18 → k + 2 = 6 → k = 4."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "6 is the horizontal run (k + 2) between the second and third points. Subtract 2 to solve for k."
+        },
+        {
+          "answer": "2",
+          "feedback": "Check the horizontal run from k + 4 to 2k + 6: (2k + 6) − (k + 4) = k + 2."
+        }
+      ]
+    }
+  ]
+}
