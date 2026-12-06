@@ -1,0 +1,782 @@
+{
+  "version": 2,
+  "skill_id": "7.mark-recapture",
+  "title": "Estimate a Population Size",
+  "hook": "Wildlife biologists want to know how many pond turtles live in Cedar Marsh. You can't drain the marsh or line up every turtle to count them—they keep swimming away! Instead, scientists catch 40 turtles, put a harmless paint dot on each shell, and release them. A week later, they catch 50 turtles and find 6 with paint dots. How can two small catches tell us the total number of turtles in the whole marsh?",
+  "goal": "I can use mark-and-recapture data and a proportion to estimate the total size of a population, and decide whether the estimate makes sense.",
+  "vocabulary": [
+    {
+      "term": "mark-and-recapture",
+      "meaning": "a method to estimate a total population size by tagging a first sample, releasing them to mix, and counting how many in a second sample are tagged",
+      "example": "Tag 40 turtles, release them, then catch 50 later and find 6 tagged."
+    },
+    {
+      "term": "proportion",
+      "meaning": "an equation stating that two ratios are equal",
+      "example": "6/50 = 40/N sets the tagged fraction in the second catch equal to the tagged fraction in the whole marsh."
+    },
+    {
+      "term": "cross products",
+      "meaning": "the products made by multiplying diagonally across an equals sign in a proportion",
+      "example": "In 6/50 = 40/N, the cross products are 6 × N and 50 × 40."
+    },
+    {
+      "term": "representative sample",
+      "meaning": "a sample that reflects the whole population fairly without favoring one spot or group",
+      "example": "Letting tagged turtles spread throughout the marsh before taking the second catch."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Solve the proportion for x: x/12 = 15/20. What is x?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "Try simplifying 15/20 first by dividing top and bottom by 5, or use cross products: 20 × x = 12 × 15.",
+        "12 × 15 = 180, so divide 180 by 20."
+      ],
+      "solution": [
+        "Simplify 15/20 by dividing top and bottom by 5 to get 3/4.",
+        "Scale 3/4 up to denominator 12: multiply top and bottom by 3 to get 9/12.",
+        "So x = 9. (Check with cross products: 20 × 9 = 180 and 12 × 15 = 180.)"
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "It looks like you subtracted 8 from 15 because 20 − 8 = 12. Proportions scale by multiplying or dividing, not subtracting."
+        },
+        {
+          "answer": "16",
+          "feedback": "Check which numbers multiply across: pair x with 20 and 12 with 15, then divide 180 by 20."
+        },
+        {
+          "answer": "27",
+          "feedback": "Remember that two ratios are equal by multiplying or dividing, not by adding 15 + 12."
+        }
+      ]
+    },
+    {
+      "question": "In a random sample of 40 library books out of 600 on the middle-grade shelves, 14 are mystery novels. Based on this sample, about how many of all 600 books are mystery novels?",
+      "kind": "numeric",
+      "answer": "210",
+      "hints": [
+        "Set up a proportion: 14/40 = x/600, or find what you multiply 40 by to reach 600.",
+        "600 ÷ 40 = 15, so multiply 14 by 15."
+      ],
+      "solution": [
+        "Scale factor from sample to shelves: 600 ÷ 40 = 15.",
+        "Predicted mystery novels: 14 × 15 = 210 books."
+      ],
+      "wrong": [
+        {
+          "answer": "35",
+          "feedback": "35% is the percent of mystery novels in the sample (14 ÷ 40). Multiply 0.35 × 600 to scale up to all 600 books."
+        },
+        {
+          "answer": "390",
+          "feedback": "390 is the prediction for books that are NOT mysteries (26 out of 40). Use 14 out of 40."
+        },
+        {
+          "answer": "14",
+          "feedback": "14 is the number of mysteries inside the 40-book sample, not out of all 600 books."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "How mark-and-recapture works",
+      "read": [
+        "Scientists can't count every fish in a lake or every owl in a forest one by one. Instead, they use **mark-and-recapture** in three steps: first, catch and **mark** a known number of animals and release them; second, wait for them to **mix** back into the whole group; third, **recapture** a second random sample and count how many are marked.",
+        "Here is the big idea: if the marked animals mixed evenly throughout the habitat, the fraction of marked animals in your second catch should match the fraction of marked animals in the **entire population**.",
+        "Write that match as a **proportion** with marked on top and total on the bottom on both sides: `(marked in 2nd catch) / (total in 2nd catch) = (total marked in 1st catch) / (population size N)`."
+      ],
+      "model": {
+        "caption": "Matching the second catch to the whole population (Cedar Marsh turtles)",
+        "rows": [
+          [
+            "Group",
+            "Marked",
+            "Total in group",
+            "Ratio (Marked / Total)"
+          ],
+          [
+            "Second catch (sample)",
+            "6",
+            "50",
+            "6/50"
+          ],
+          [
+            "Whole marsh (population)",
+            "40",
+            "N (unknown)",
+            "40/N"
+          ]
+        ]
+      },
+      "example": {
+        "problem": "Park rangers net 45 monarch butterflies in a meadow, put a tiny paper tag on one wing of each, and release them. Two days later, they net 60 monarchs and find 9 with tags. Estimate the total monarch population in the meadow.",
+        "steps": [
+          {
+            "say": "Write the second-catch ratio (marked over total): 9/60.",
+            "why": "9 of the 60 recaptured butterflies have tags."
+          },
+          {
+            "say": "Write the population ratio the same way (marked over total): 45/N.",
+            "why": "45 monarchs in the whole meadow have tags, out of N total monarchs."
+          },
+          {
+            "say": "Set the two ratios equal: 9/60 = 45/N.",
+            "why": "If the tagged monarchs mixed evenly, both ratios describe the same fraction."
+          },
+          {
+            "say": "Scale from 9 to 45: 9 × 5 = 45, so multiply 60 × 5 = 300.",
+            "why": "Both top and bottom multiply by 5 to keep the ratios equal. That gives about 300 monarchs."
+          }
+        ],
+        "answer": "About 300 monarch butterflies."
+      },
+      "try_it": [
+        {
+          "question": "Biologists catch 36 tree frogs in a greenhouse, mark them safely, and release them. A few days later, they catch 40 tree frogs and find 6 with marks. Estimate the total tree frog population in the greenhouse.",
+          "kind": "numeric",
+          "answer": "240",
+          "hints": [
+            "Match marked over total on both sides: 6/40 = 36/N.",
+            "What do you multiply 6 by to get 36? Multiply 40 by that same number."
+          ],
+          "solution": [
+            "Proportion: 6/40 = 36/N.",
+            "Scale factor: 6 × 6 = 36, so N = 40 × 6 = 240 frogs."
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "6 is the scale factor (36 ÷ 6), not the frog population. Multiply 40 by that scale factor."
+            },
+            {
+              "answer": "46",
+              "feedback": "Don't add 36 + 40 − 30. Use the proportion 6/40 = 36/N to scale up from the second catch."
+            },
+            {
+              "answer": "144",
+              "feedback": "Check your multiplication: 6 × 6 = 36, so multiply 40 × 6 (not 24 × 6)."
+            }
+          ]
+        },
+        {
+          "question": "Researchers band 35 owls in Pine Woods and release them. Next month, they catch 40 owls and find 7 wearing bands. Which proportion can be used to estimate N, the total owl population?",
+          "kind": "multiple_choice",
+          "choices": [
+            "7/40 = 35/N",
+            "40/7 = 35/N",
+            "7/35 = N/40",
+            "35/40 = 7/N"
+          ],
+          "answer": "7/40 = 35/N",
+          "hints": [
+            "Put marked owls on top and total owls on the bottom in BOTH ratios.",
+            "In the second catch, 7 out of 40 are marked. In the whole woods, 35 out of N are marked."
+          ],
+          "solution": [
+            "Second catch: 7 marked out of 40 caught → 7/40.",
+            "Whole population: 35 marked out of N total → 35/N.",
+            "Setting them equal gives 7/40 = 35/N."
+          ],
+          "wrong": [
+            {
+              "answer": "40/7 = 35/N",
+              "feedback": "The left side puts total on top (40/7), while the right side puts marked on top (35/N). Keep both ratios in the same order."
+            },
+            {
+              "answer": "7/35 = N/40",
+              "feedback": "This flips the right side, so N ends up on top. Solving it gives a population smaller than the 35 owls already banded, which can’t be right. Keep marked over total on both sides."
+            },
+            {
+              "answer": "35/40 = 7/N",
+              "feedback": "35 came from the first catch (all marked owls in the woods), not out of the 40 owls in the second catch."
+            }
+          ]
+        }
+      ],
+      "mentor": "Keep the same order on both sides of the equals sign: marked on top, total on the bottom. Everything else falls right into place!"
+    },
+    {
+      "heading": "Solving with cross products and rounding",
+      "read": [
+        "In nature, numbers rarely scale by a neat whole number. In our opening turtle problem, `6/50 = 40/N`, `6` does not divide `40` evenly.",
+        "When scaling isn't neat, use **cross products**: multiply across the `=` sign to turn the proportion into a one-step equation. In `6/50 = 40/N`, multiplying diagonally gives `6 × N = 50 × 40`.",
+        "Then divide to solve for `N`. Because you can't have a fraction of a live turtle, **round to the nearest whole number** (unless a problem asks for a different rounding rule)."
+      ],
+      "model": {
+        "caption": "Solving 6/50 = 40/N with cross products",
+        "rows": [
+          [
+            "Step",
+            "What you write",
+            "Why"
+          ],
+          [
+            "1. Proportion",
+            "6/50 = 40/N",
+            "Marked / Total for second catch and whole marsh"
+          ],
+          [
+            "2. Cross products",
+            "6 × N = 50 × 40",
+            "Cross products of equal ratios are equal"
+          ],
+          [
+            "3. Multiply & divide",
+            "6N = 2,000 → N = 2,000 ÷ 6 = 333.33…",
+            "Divide both sides by 6 to find N"
+          ],
+          [
+            "4. Round",
+            "About 333 turtles",
+            "Round to the nearest whole animal"
+          ]
+        ]
+      },
+      "example": {
+        "problem": "Biologists tag 40 turtles in Cedar Marsh and release them. A week later, they catch 50 turtles and find 6 tagged. Estimate the turtle population, rounded to the nearest whole number.",
+        "steps": [
+          {
+            "say": "Set up the proportion: 6/50 = 40/N.",
+            "why": "Both ratios compare marked turtles to total turtles."
+          },
+          {
+            "say": "Find the cross products: 6 × N = 50 × 40, so 6N = 2,000.",
+            "why": "Multiplying diagonally removes the fractions."
+          },
+          {
+            "say": "Divide by 6: N = 2,000 ÷ 6 = 333.333…",
+            "why": "Undoing multiplication by 6 isolates N."
+          },
+          {
+            "say": "Round to the nearest whole number: 333 turtles.",
+            "why": "Since .33 is less than .5, round down to 333."
+          }
+        ],
+        "answer": "About 333 turtles."
+      },
+      "try_it": [
+        {
+          "question": "Marine biologists tag 45 crabs in a tide pool and release them. Later, they catch 30 crabs and find 7 with tags. Estimate the crab population, rounded to the nearest whole number.",
+          "kind": "numeric",
+          "answer": "193",
+          "hints": [
+            "Write the proportion 7/30 = 45/N, then find the cross products.",
+            "Multiply 30 × 45 = 1,350, then divide by 7 and round to the nearest whole number."
+          ],
+          "solution": [
+            "Proportion: 7/30 = 45/N.",
+            "Cross products: 7 × N = 30 × 45 = 1,350.",
+            "N = 1,350 ÷ 7 ≈ 192.857…",
+            "Rounded to the nearest whole number: 193 crabs."
+          ],
+          "wrong": [
+            {
+              "answer": "192",
+              "feedback": "Check the tenths digit of 1,350 ÷ 7: it is .857…, which rounds UP to the next whole number."
+            },
+            {
+              "answer": "10",
+              "feedback": "It looks like you computed 7 × 45 ÷ 30 instead of 30 × 45 ÷ 7. Check that N is less than 45—impossible when 45 crabs were tagged!"
+            },
+            {
+              "answer": "192.9",
+              "feedback": "Make sure to round to the nearest WHOLE number, not the nearest tenth."
+            }
+          ]
+        },
+        {
+          "question": "A science class tags 80 grasshoppers in a school field and lets them go. Next week, they net 75 grasshoppers and find 12 with tags. What is the estimated grasshopper population?",
+          "kind": "numeric",
+          "answer": "500",
+          "hints": [
+            "Set up 12/75 = 80/N and cross-multiply.",
+            "Multiply 75 × 80, then divide by 12."
+          ],
+          "solution": [
+            "Proportion: 12/75 = 80/N.",
+            "Cross products: 12N = 75 × 80 = 6,000.",
+            "N = 6,000 ÷ 12 = 500 grasshoppers."
+          ],
+          "wrong": [
+            {
+              "answer": "480",
+              "feedback": "Check 6,000 ÷ 12 carefully (try dividing 60 by 12 first, then attach the two zeros)."
+            },
+            {
+              "answer": "13",
+              "feedback": "Check which way you divided: in 12N = 6,000, divide 6,000 by 12—and remember the population must be larger than 80!"
+            }
+          ]
+        }
+      ],
+      "mentor": "Always do a quick common-sense check at the end: your estimated population N has to be larger than the number of animals you tagged in the first catch!"
+    },
+    {
+      "heading": "What makes a mark-and-recapture estimate trustworthy",
+      "read": [
+        "Mark-and-recapture only works well when the second catch is a **representative sample** of the whole population. Three conditions matter most: marked animals must **mix evenly**, tags must **stay on**, and tags must **not make animals more or less likely to be caught**.",
+        "Think about what goes wrong if one condition breaks. If tagged deer stay right next to the release gate and you catch your second sample there, your second catch will have **too many tagged animals**, making your population estimate **too low**.",
+        "On the other hand, if half the tags wash off before the second catch, you'll count **too few tagged animals**, which makes your population estimate **too high**."
+      ],
+      "model": {
+        "caption": "How sampling problems skew the estimate N",
+        "rows": [
+          [
+            "What went wrong",
+            "Tagged count in 2nd catch",
+            "Effect on population estimate N"
+          ],
+          [
+            "Tagged animals didn't mix (caught near release spot)",
+            "Too high",
+            "Estimate N is too LOW"
+          ],
+          [
+            "Tags fell off or washed away",
+            "Too low",
+            "Estimate N is too HIGH"
+          ],
+          [
+            "Bright tags made animals get eaten by predators",
+            "Too low (fewer left)",
+            "Estimate N is too HIGH"
+          ]
+        ]
+      },
+      "example": {
+        "problem": "A hatchery estimates a large pond holds 450 catfish, and 60 of them carry tags. If workers scoop a random net of 30 catfish, about how many tagged catfish should they expect in the net?",
+        "steps": [
+          {
+            "say": "Let t be the expected tagged catfish in the 30-fish net, and write marked / total = marked / total: t/30 = 60/450.",
+            "why": "The same mark-and-recapture proportion works when N is known and the sample count is unknown."
+          },
+          {
+            "say": "Find the cross products: 450 × t = 30 × 60 = 1,800.",
+            "why": "Multiplying diagonally turns the proportion into a one-step equation."
+          },
+          {
+            "say": "Divide by 450: t = 1,800 ÷ 450 = 4.",
+            "why": "They should expect about 4 tagged catfish in the net."
+          }
+        ],
+        "answer": "About 4 tagged catfish."
+      },
+      "try_it": [
+        {
+          "question": "Rangers tag 50 deer in a valley and release them at a salt lick. Two hours later, they count 40 deer at that same salt lick and see 20 with tags, giving 20/40 = 50/N → N = 100. Why is 100 almost certainly an **underestimate** of the true deer population?",
+          "kind": "multiple_choice",
+          "choices": [
+            "The tagged deer had not mixed back into the valley yet, so too many tagged deer were at the salt lick, making the estimate too low.",
+            "Counting at the salt lick made the tagged fraction too small, which pulled the estimate down.",
+            "40 is smaller than 50, and the second catch must always be bigger than the first catch.",
+            "You should subtract 50 − 20 = 30 instead of solving a proportion."
+          ],
+          "answer": "The tagged deer had not mixed back into the valley yet, so too many tagged deer were at the salt lick, making the estimate too low.",
+          "hints": [
+            "Ask yourself: after only two hours at the release spot, were tagged deer spread fairly across the whole valley?",
+            "When the tagged fraction in the second catch (20/40 = 50%) is artificially high, what happens to N?"
+          ],
+          "solution": [
+            "Waiting only two hours at the release site meant the tagged deer clustered there instead of mixing across the valley.",
+            "That inflated the tagged ratio to 20/40 = 1/2, making the whole valley appear only twice as large as the 50 tagged deer (100)."
+          ],
+          "wrong": [
+            {
+              "answer": "Counting at the salt lick made the tagged fraction too small, which pulled the estimate down.",
+              "feedback": "Counting at the release spot made the tagged fraction too LARGE (half of the sample was tagged!), not too small."
+            },
+            {
+              "answer": "40 is smaller than 50, and the second catch must always be bigger than the first catch.",
+              "feedback": "The second catch does not need to be larger than the first catch—it only needs to be a well-mixed random sample."
+            },
+            {
+              "answer": "You should subtract 50 − 20 = 30 instead of solving a proportion.",
+              "feedback": "Proportions are the right tool; the problem was biased sampling before the deer mixed."
+            }
+          ]
+        },
+        {
+          "question": "A wildlife team estimates a lake holds 600 trout, and 45 of them are tagged. If they catch a random sample of 40 trout, how many tagged trout should they expect to find?",
+          "kind": "numeric",
+          "answer": "3",
+          "hints": [
+            "Set up t/40 = 45/600, where t is the number of tagged trout in the sample.",
+            "Multiply 40 × 45 = 1,800, then divide by 600."
+          ],
+          "solution": [
+            "Proportion: t/40 = 45/600.",
+            "Cross products: 600 × t = 40 × 45 = 1,800.",
+            "t = 1,800 ÷ 600 = 3 tagged trout."
+          ],
+          "wrong": [
+            {
+              "answer": "15",
+              "feedback": "15 is 600 ÷ 40 (the scale factor from sample to lake). Divide 45 by 15 to scale down to the 40-trout sample."
+            },
+            {
+              "answer": "5",
+              "feedback": "Check 40 × 45 = 1,800, then divide 1,800 by 600 carefully."
+            }
+          ]
+        }
+      ],
+      "mentor": "Don't let the math hide the biology: if tags fall off or tagged animals huddle in one spot, even perfect cross-multiplying will give a skewed answer."
+    }
+  ],
+  "mistake": {
+    "problem": "Elena tagged 30 sparrows and released them. Later, she caught 45 sparrows and found 5 with tags. She tried to estimate the sparrow population N.",
+    "work": [
+      "5/45 = N/30",
+      "45 × N = 5 × 30",
+      "45N = 150",
+      "N = 150 ÷ 45 ≈ 3.3 sparrows"
+    ],
+    "what_went_wrong": "Elena flipped the second ratio upside down! On the left she wrote tagged/total (5/45), but on the right she wrote total/tagged (N/30). That made her answer 3.3 sparrows—impossible when she already tagged 30 sparrows!",
+    "fix": "Put tagged on top and total on the bottom in BOTH ratios: 5/45 = 30/N. Cross-multiplying gives 5N = 45 × 30 = 1,350, so N = 1,350 ÷ 5 = 270 sparrows."
+  },
+  "summary": [
+    "In mark-and-recapture, set up a proportion matching tagged/total in the second catch to total-tagged/N in the whole population.",
+    "Use scaling when the numbers divide neatly, or cross products (a × d = b × c) and divide—then round to the nearest whole animal.",
+    "For a reliable estimate, marked animals must mix evenly, keep their tags, and have the same chance of being caught as unmarked animals."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Entomologists mark 24 beetles in a garden and release them. Later, they catch 35 beetles and find 4 marked. Estimate the total beetle population.",
+      "kind": "numeric",
+      "answer": "210",
+      "hints": [
+        "Set up marked/total = marked/total: 4/35 = 24/N.",
+        "Since 4 × 6 = 24, scale 35 by 6 (or cross-multiply 35 × 24 ÷ 4)."
+      ],
+      "solution": [
+        "Proportion: 4/35 = 24/N.",
+        "Scale factor: 24 ÷ 4 = 6, so N = 35 × 6 = 210 beetles."
+      ],
+      "wrong": [
+        {
+          "answer": "140",
+          "feedback": "Check the scale factor from 4 to 24: 4 × 6 = 24, not 4 × 4."
+        },
+        {
+          "answer": "240",
+          "feedback": "Check 35 × 6 carefully: 30 × 6 = 180 and 5 × 6 = 30."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Researchers band 50 mallard ducks at a lake. Next week, they catch 44 ducks and find 8 wearing bands. Estimate the mallard population at the lake.",
+      "kind": "numeric",
+      "answer": "275",
+      "hints": [
+        "Set up 8/44 = 50/N and use cross products.",
+        "Multiply 44 × 50 = 2,200, then divide by 8."
+      ],
+      "solution": [
+        "Proportion: 8/44 = 50/N.",
+        "Cross products: 8N = 44 × 50 = 2,200.",
+        "N = 2,200 ÷ 8 = 275 ducks."
+      ],
+      "wrong": [
+        {
+          "answer": "220",
+          "feedback": "Check 2,200 ÷ 8 again (try dividing 2,200 by 2 three times: 1,100 → 550 → …)."
+        },
+        {
+          "answer": "9",
+          "feedback": "Make sure you multiplied 44 × 50 and divided by 8, not the other way around—there must be more than 50 ducks!"
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Biologists mark 38 salamanders in a creek and release them. A week later, they find 50 salamanders and 9 are marked. Estimate the salamander population, rounded to the nearest whole number.",
+      "kind": "numeric",
+      "answer": "211",
+      "hints": [
+        "Write 9/50 = 38/N and find the cross products.",
+        "Multiply 50 × 38 = 1,900, then divide by 9 and round to the nearest whole number."
+      ],
+      "solution": [
+        "Proportion: 9/50 = 38/N.",
+        "Cross products: 9N = 50 × 38 = 1,900.",
+        "N = 1,900 ÷ 9 = 211.111…",
+        "Rounded to the nearest whole number: 211 salamanders."
+      ],
+      "wrong": [
+        {
+          "answer": "212",
+          "feedback": "Check the tenths digit of 1,900 ÷ 9: .11… is less than .5, so round down rather than up."
+        },
+        {
+          "answer": "211.1",
+          "feedback": "Round to the nearest WHOLE number, not the nearest tenth."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Fisheries scientists tag 64 bass in Willow Reservoir. Later, they catch 48 bass and count 11 with tags. Estimate the bass population, rounded to the nearest whole number.",
+      "kind": "numeric",
+      "answer": "279",
+      "hints": [
+        "Set up 11/48 = 64/N and cross-multiply.",
+        "48 × 64 = 3,072. Divide 3,072 by 11 and round to the nearest whole number."
+      ],
+      "solution": [
+        "Proportion: 11/48 = 64/N.",
+        "Cross products: 11N = 48 × 64 = 3,072.",
+        "N = 3,072 ÷ 11 = 279.272…",
+        "Rounded to the nearest whole number: 279 bass."
+      ],
+      "wrong": [
+        {
+          "answer": "280",
+          "feedback": "Check the decimal part of 3,072 ÷ 11: it is .27…, which rounds down to the nearest whole number."
+        },
+        {
+          "answer": "15",
+          "feedback": "Check which side N is on: 11N = 48 × 64, not 48N = 11 × 64."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A city park tags 55 gray squirrels and releases them. Next week, volunteers count 60 squirrels across the park and spot 10 with tags. Based on this data, about how many **untagged** squirrels live in the park?",
+      "kind": "numeric",
+      "answer": "275",
+      "hints": [
+        "First find the total estimated squirrel population N using 10/60 = 55/N.",
+        "Once you have the total population, subtract the 55 tagged squirrels to find the untagged ones."
+      ],
+      "solution": [
+        "Total population: 10/60 = 55/N → 10N = 3,300 → N = 330 total squirrels.",
+        "Untagged squirrels: 330 − 55 = 275 untagged squirrels."
+      ],
+      "wrong": [
+        {
+          "answer": "330",
+          "feedback": "330 is the TOTAL squirrel population. The question asks for only the UNTAGGED squirrels."
+        },
+        {
+          "answer": "280",
+          "feedback": "Subtract the 55 squirrels tagged in the first catch from the total population, not 50."
+        },
+        {
+          "answer": "385",
+          "feedback": "The 55 tagged squirrels are already included inside the 330 total—subtract 55 instead of adding it."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A garden center wants to size a new koi pond. A worker tags 25 koi in a temporary holding tank and lets them mix. Later, she nets 32 koi and finds 5 tagged. If each koi needs 40 gallons of water, how many gallons should the pond hold for the estimated koi population?",
+      "kind": "numeric",
+      "answer": "6400",
+      "hints": [
+        "First estimate the total number of koi with 5/32 = 25/N.",
+        "Multiply your estimated number of koi by 40 gallons per koi."
+      ],
+      "solution": [
+        "Proportion: 5/32 = 25/N. Since 5 × 5 = 25, N = 32 × 5 = 160 koi.",
+        "Water needed: 160 × 40 = 6,400 gallons."
+      ],
+      "wrong": [
+        {
+          "answer": "160",
+          "feedback": "160 is the estimated number of koi. Multiply by 40 gallons per koi to answer the question."
+        },
+        {
+          "answer": "1280",
+          "feedback": "Check your scaling: 32 × 40 = 1,280 would be for 32 koi, not the whole estimated population."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Rangers want to estimate the snapping turtle population at Otter Creek. In May, they tag 48 turtles and release them. In June, they capture 85 turtles and count 73 **untagged** turtles. What is the estimated total snapping turtle population?",
+      "kind": "numeric",
+      "answer": "340",
+      "hints": [
+        "Out of 85 captured turtles in June, 73 were untagged. How many of the 85 WERE tagged?",
+        "Subtract 85 − 73 to find the tagged count in June, then solve (tagged in June)/85 = 48/N."
+      ],
+      "solution": [
+        "Tagged turtles in the June catch: 85 − 73 = 12.",
+        "Proportion: 12/85 = 48/N.",
+        "Scale factor: 12 × 4 = 48, so N = 85 × 4 = 340 turtles."
+      ],
+      "wrong": [
+        {
+          "answer": "56",
+          "feedback": "73 is the UNTAGGED count in June. Subtract 85 − 73 to get the tagged count for the numerator."
+        },
+        {
+          "answer": "292",
+          "feedback": "You don't need to subtract the 48 tagged turtles here—the proportion already solves for the total population."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Suppose biologists tag 60 bats in a cave and later catch 40 bats, finding 10 tagged. A student solves 10/40 = 60/N and gets N = 240. Without redoing the arithmetic, how can you tell right away that N = 240 is at least reasonable, whereas N = 45 could NEVER be right?",
+      "kind": "multiple_choice",
+      "choices": [
+        "At least 60 bats were tagged in the first catch (plus 30 untagged bats seen in the second catch, at least 90 total), so the population cannot be 45.",
+        "N must always equal 4 times the number tagged in the first catch.",
+        "N must always be an even multiple of 10.",
+        "45 is impossible because 45 is smaller than 60 + 40 = 100, and N must always be larger than 100."
+      ],
+      "answer": "At least 60 bats were tagged in the first catch (plus 30 untagged bats seen in the second catch, at least 90 total), so the population cannot be 45.",
+      "hints": [
+        "Think about the minimum number of distinct bats the biologists actually saw.",
+        "They tagged 60 different bats, and then saw 30 untagged bats—can the total population be smaller than 60?"
+      ],
+      "solution": [
+        "The biologists already touched 60 distinct tagged bats and 30 distinct untagged bats (at least 90 bats!). Any total population estimate below 90—and certainly below 60—is impossible."
+      ],
+      "wrong": [
+        {
+          "answer": "N must always equal 4 times the number tagged in the first catch.",
+          "feedback": "It was 4 times here only because 10/40 = 1/4 in the second catch; another study could have a different tagged fraction."
+        },
+        {
+          "answer": "N must always be an even multiple of 10.",
+          "feedback": "Population sizes do not have to end in 0."
+        },
+        {
+          "answer": "45 is impossible because 45 is smaller than 60 + 40 = 100, and N must always be larger than 100.",
+          "feedback": "The 10 tagged bats in the second catch were ALREADY among the 60 tagged bats, so don't double-count them (60 + 30 = 90, not 100)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "In a study of river crayfish, scientists painted dots on 80 crayfish and released them. Unknown to the team, half of the paint dots washed off before the second catch. How will this affect their population estimate N?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The estimate N will be too HIGH, because fewer crayfish look marked in the second catch, making the tagged fraction seem smaller than it really is.",
+        "The estimate N will be too LOW, because the river carried the unmarked crayfish away.",
+        "The estimate N will stay exact, because 80 is still a large first catch.",
+        "The estimate N will be negative."
+      ],
+      "answer": "The estimate N will be too HIGH, because fewer crayfish look marked in the second catch, making the tagged fraction seem smaller than it really is.",
+      "hints": [
+        "If paint washes off, what happens to the top number in (marked in 2nd catch) / (total in 2nd catch)?",
+        "Suppose 4 out of 50 look marked instead of 8 out of 50. Does 4/50 = 80/N make N bigger or smaller than 8/50 = 80/N?"
+      ],
+      "solution": [
+        "When paint washes off, marked crayfish are miscounted as unmarked. A smaller marked count in the second catch (for instance 4/50 instead of 8/50) makes the marked fraction look smaller, inflating the population estimate N (1,000 instead of 500)."
+      ],
+      "wrong": [
+        {
+          "answer": "The estimate N will be too LOW, because the river carried the unmarked crayfish away.",
+          "feedback": "Test with numbers: if 8/50 drops to 4/50 in 4/50 = 80/N, N jumps from 500 up to 1,000 (too high, not too low)."
+        },
+        {
+          "answer": "The estimate N will stay exact, because 80 is still a large first catch.",
+          "feedback": "If tags disappear, the second catch no longer shows the true proportion of tagged animals."
+        },
+        {
+          "answer": "The estimate N will be negative.",
+          "feedback": "Counts are positive, so N stays positive—only inflated."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A middle school with 650 students wants to predict how many students would join a Saturday coding club. Which sample is random and representative for making that prediction?",
+      "kind": "multiple_choice",
+      "choices": [
+        "65 students selected with a random number generator from the full 650-student school roster",
+        "65 students sitting in the robotics lab after school",
+        "65 students who fill out an optional slip posted next to the computer room",
+        "65 eighth graders in the morning tech-prep class"
+      ],
+      "answer": "65 students selected with a random number generator from the full 650-student school roster",
+      "hints": [
+        "Every student across all grades and interests needs an equal chance of being chosen.",
+        "Avoid samples from robotics rooms, optional sign-up slips, or a single grade's tech class."
+      ],
+      "solution": [
+        "Using a random number generator on the complete 650-student roster gives every student an equal chance, making the sample random and representative."
+      ],
+      "wrong": [
+        {
+          "answer": "65 students sitting in the robotics lab after school",
+          "feedback": "Students already in the robotics lab are much more likely to want a coding club (convenience bias)."
+        },
+        {
+          "answer": "65 students who fill out an optional slip posted next to the computer room",
+          "feedback": "An optional slip is a voluntary response sample that mainly attracts students already interested in computers."
+        },
+        {
+          "answer": "65 eighth graders in the morning tech-prep class",
+          "feedback": "Sampling only eighth graders in a tech-prep class leaves out sixth and seventh graders and students not taking that class."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A school printer prints 14 pages in 6 seconds. At that constant rate, how many pages does it print in 21 seconds?",
+      "kind": "numeric",
+      "answer": "49",
+      "hints": [
+        "Set up a proportion: 14/6 = p/21.",
+        "Try simplifying 14/6 to 7/3 first, or use cross products: 6 × p = 14 × 21."
+      ],
+      "solution": [
+        "Simplify 14/6 to 7/3, so 7/3 = p/21.",
+        "Since 3 × 7 = 21, multiply 7 × 7 = 49 pages. (Check: 6 × 49 = 294 and 14 × 21 = 294.)"
+      ],
+      "wrong": [
+        {
+          "answer": "29",
+          "feedback": "It looks like you added 15 to 14 because 6 + 15 = 21. Rates scale by multiplying, not adding."
+        },
+        {
+          "answer": "9",
+          "feedback": "Make sure pages are in the same position on both sides: 14/6 = p/21, not 14/6 = 21/p."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Biologists tag 60 trout in a mountain lake and release them. They take two separate random recapture catches across different parts of the lake: on Monday they catch 45 trout and 5 are tagged; on Wednesday they catch 55 trout and 7 are tagged. Pool **both** recapture catches together (total tagged caught out of total trout caught) to estimate the lake's trout population.",
+      "kind": "numeric",
+      "answer": "500",
+      "hints": [
+        "Add the tagged counts from Monday and Wednesday (5 + 7), and add the total caught on both days (45 + 55).",
+        "Use the pooled ratio 12/100 in the proportion 12/100 = 60/N."
+      ],
+      "solution": [
+        "Total tagged in both recapture catches: 5 + 7 = 12.",
+        "Total trout caught in both recapture catches: 45 + 55 = 100.",
+        "Proportion: 12/100 = 60/N.",
+        "Scale factor: 12 × 5 = 60, so N = 100 × 5 = 500 trout."
+      ],
+      "wrong": [
+        {
+          "answer": "540",
+          "feedback": "540 comes from using Monday's catch alone (5/45 = 60/N). Pool both Monday's and Wednesday's catches together."
+        },
+        {
+          "answer": "471",
+          "feedback": "471 comes from using Wednesday's catch alone (7/55 = 60/N). Pool both days' catches together."
+        },
+        {
+          "answer": "506",
+          "feedback": "Wait—averaging Monday's estimate (540) and Wednesday's estimate (471.4) gives unequal weights because the catch sizes (45 and 55) are different. Pool the raw counts out of 100 first."
+        }
+      ]
+    }
+  ]
+}
