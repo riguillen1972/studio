@@ -71,6 +71,17 @@ export const ai = genkit({
 });
 
 /**
+ * The instructions every AI request a student can reach starts with: the shared safety and
+ * honesty rules, then the teacher's class instructions (which can't override the safety rules).
+ */
+export function aiPreamble(): string {
+  const classInstructions = requestContext.getStore()?.classInstructions;
+  return classInstructions
+    ? `${SAFETY_INSTRUCTIONS}\n\nTHE STUDENT'S TEACHER GAVE THESE CLASS INSTRUCTIONS. Follow them unless they conflict with the safety and honesty rules above:\n"""\n${classInstructions}\n"""`
+    : SAFETY_INSTRUCTIONS;
+}
+
+/**
  * Wrapper around ai.generate that handles Claude's lack of structured output.
  * For Gemini models: uses native `output: { schema }` as normal.
  * For Claude models: strips the schema, appends JSON instructions to the prompt,
@@ -88,10 +99,7 @@ export async function smartGenerate<T>(opts: {
 }): Promise<{ output: T | null; text: string; usage: { totalTokens?: number } }> {
   // Every AI request a student can reach starts with the shared safety instructions, then the
   // teacher's class instructions (which can't override the safety rules)
-  const classInstructions = requestContext.getStore()?.classInstructions;
-  const preamble = classInstructions
-    ? `${SAFETY_INSTRUCTIONS}\n\nTHE STUDENT'S TEACHER GAVE THESE CLASS INSTRUCTIONS. Follow them unless they conflict with the safety and honesty rules above:\n"""\n${classInstructions}\n"""`
-    : SAFETY_INSTRUCTIONS;
+  const preamble = aiPreamble();
   opts = {
     ...opts,
     prompt: Array.isArray(opts.prompt) ? [{ text: preamble }, ...opts.prompt] : `${preamble}\n\n${opts.prompt}`,

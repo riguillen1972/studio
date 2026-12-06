@@ -8,7 +8,8 @@
  * - GenerateExplanationOutput - The return type for the generateExplanation function.
  */
 
-import {ai, smartGenerate, getModel, recentTurns, safetySettings, SupportedModel} from '@/ai/genkit';
+import {ai, smartGenerate, getModel, isClaudeModel, aiPreamble, recentTurns, safetySettings, SupportedModel} from '@/ai/genkit';
+import { answerWithSearch, withSourceList, SEARCH_INSTRUCTIONS } from '@/lib/fact-search';
 import {z} from 'genkit';
 import { lessonMaterialSection } from '@/lib/class-material';
 
@@ -96,8 +97,20 @@ ${ACCURACY_RULES}${lessonMaterialSection(input.lessonMaterial)}
     `;
     }
 
+    // Claude Haiku 5.5 (paid plans) can look facts up on the web before answering
+    const modelStr = getModel(input.model);
+    if (isClaudeModel(modelStr)) {
+      const answer = await answerWithSearch({
+        system: `${aiPreamble()}\n\n${SEARCH_INSTRUCTIONS}`,
+        prompt,
+        maxTokens: 4000,
+      });
+      if (!answer.text) throw new Error('The tutor returned an empty answer.');
+      return { explanation: withSourceList(answer), totalTokens: answer.totalTokens };
+    }
+
     const response = await smartGenerate({
-        model: getModel(input.model),
+        model: modelStr,
         maxOutputTokens: 3000,
         effort: 'medium',
         prompt: prompt,

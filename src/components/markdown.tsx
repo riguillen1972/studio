@@ -2,12 +2,13 @@ import React from "react";
 import { cn } from "@/lib/utils";
 
 // Minimal Markdown renderer for AI answers: headings, bullet/numbered lists,
-// paragraphs, **bold**, *italic* and `code`. It builds React elements
+// paragraphs, **bold**, *italic*, `code` and [links](https://...). It builds React elements
 // (no raw HTML), so AI output can't inject markup.
 
 function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
-  const pattern = /(\*\*[^*]+\*\*|__[^_]+__|`[^`]+`|\*[^*\s][^*]*\*)/g;
+  // [text](https://...) links come first, so ** or * inside a title doesn't break them
+  const pattern = /(\[[^\]]+\]\(https?:\/\/[^\s)]+\)|\*\*[^*]+\*\*|__[^_]+__|`[^`]+`|\*[^*\s][^*]*\*)/g;
   let last = 0;
   let match: RegExpExecArray | null;
   let i = 0;
@@ -15,7 +16,15 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
     if (match.index > last) nodes.push(text.slice(last, match.index));
     const token = match[0];
     const key = `${keyPrefix}-${i++}`;
-    if (token.startsWith("**") || token.startsWith("__")) {
+    const link = /^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/.exec(token);
+    if (link) {
+      // Only http(s) addresses get here, so no javascript: links; they open in a new tab
+      nodes.push(
+        <a key={key} href={link[2]} target="_blank" rel="noopener noreferrer nofollow" className="font-medium text-primary underline underline-offset-2 break-words">
+          {link[1]}
+        </a>,
+      );
+    } else if (token.startsWith("**") || token.startsWith("__")) {
       nodes.push(<strong key={key}>{token.slice(2, -2)}</strong>);
     } else if (token.startsWith("`")) {
       nodes.push(<code key={key} className="rounded bg-muted px-1 py-0.5 font-mono text-[0.9em]">{token.slice(1, -1)}</code>);
