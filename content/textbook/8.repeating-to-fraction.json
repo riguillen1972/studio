@@ -1,0 +1,797 @@
+{
+  "version": 2,
+  "skill_id": "8.repeating-to-fraction",
+  "title": "Repeating Decimals to Fractions",
+  "hook": "At basketball practice, Jordan's tablet displays a free-throw rate of 0.454545... repeating. Every repeating decimal is a rational number, which means there is an exact fraction of shots made over shots taken hiding behind those endless digits! How can we turn a repeating decimal like 0.272727... or 0.1666... back into an exact fraction in lowest terms?",
+  "goal": "I can convert repeating decimals—including single-digit, multi-digit, and delayed repeating decimals—into fractions in lowest terms.",
+  "vocabulary": [
+    {
+      "term": "repeating decimal",
+      "meaning": "a decimal in which one digit or a fixed group of digits repeats forever without ending",
+      "example": "0.272727... repeating and 0.1666... repeating are repeating decimals."
+    },
+    {
+      "term": "repeating block",
+      "meaning": "the shortest group of digits that repeats over and over forever",
+      "example": "In 0.272727..., the repeating block is 27 (2 digits long)."
+    },
+    {
+      "term": "lowest terms",
+      "meaning": "a fraction whose numerator and denominator share no common factor greater than 1",
+      "example": "27/99 divides top and bottom by 9 to give 3/11 in lowest terms."
+    },
+    {
+      "term": "equivalent equations",
+      "meaning": "equations that stay true when both sides are multiplied by the same nonzero number",
+      "example": "If x = 0.777..., multiplying both sides by 10 gives 10x = 7.777...."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Divide to convert 3/8 to a decimal. Which description is right?",
+      "kind": "multiple_choice",
+      "choices": [
+        "0.375 terminating",
+        "0.375... repeating",
+        "0.3888... repeating",
+        "2.666... repeating"
+      ],
+      "answer": "0.375 terminating",
+      "hints": [
+        "Use long division to compute 3.000 ÷ 8.",
+        "8 × 3 = 24 leaves 6 → 60 ÷ 8 = 7 leaves 4 → 40 ÷ 8 = 5 with remainder 0."
+      ],
+      "solution": [
+        "3 ÷ 8 = 0.375 with a remainder of 0.",
+        "Because the division stops cleanly, it is 0.375 terminating."
+      ],
+      "wrong": [
+        {
+          "answer": "0.375... repeating",
+          "feedback": "Check the last division step: 40 ÷ 8 = 5 with remainder 0, so the decimal stops."
+        },
+        {
+          "answer": "0.3888... repeating",
+          "feedback": "After 30 − 24 = 6, bring down 0 to get 60, and 8 × 7 = 56 (not 8 × 8)."
+        },
+        {
+          "answer": "2.666... repeating",
+          "feedback": "2.666... is 8 ÷ 3. Divide the numerator 3 by the denominator 8."
+        }
+      ]
+    },
+    {
+      "question": "Which number is rational?",
+      "kind": "multiple_choice",
+      "choices": [
+        "0.515151... repeating",
+        "√15",
+        "π + 2",
+        "0.131131113..."
+      ],
+      "answer": "0.515151... repeating",
+      "hints": [
+        "Look for a number that either ends or repeats the exact same block of digits forever.",
+        "Remember that 15 is not a perfect square and π never repeats or ends."
+      ],
+      "solution": [
+        "0.515151... repeating repeats the fixed block '51' forever, so it can be written as a fraction and is rational.",
+        "√15, π + 2, and 0.131131113... (where the 1s keep increasing) are irrational."
+      ],
+      "wrong": [
+        {
+          "answer": "√15",
+          "feedback": "15 is not a perfect square, so √15 never ends or repeats—it is irrational."
+        },
+        {
+          "answer": "π + 2",
+          "feedback": "Adding 2 to π shifts the whole-number part without making the infinite decimal repeat."
+        },
+        {
+          "answer": "0.131131113...",
+          "feedback": "Notice 13, 113, 1113: the block keeps growing, so no fixed block repeats forever."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "When repeating starts right after the decimal point",
+      "read": [
+        "Suppose we want the exact fraction for `0.272727...`. Notice we cannot write `27/100` because `0.27` stops, while `0.272727...` keeps going forever! To wipe out that endless tail, we use algebra.",
+        "Set `x = 0.272727...`. Look at the **repeating block**: `27` has **2 digits**. Multiply both sides by `10^2 = 100` to slide one full repeating block across the decimal point: `100x = 27.272727...`.",
+        "Now look at the decimal parts of `100x` and `x`—both end in `.272727...`! When you subtract `100x − x`, the infinite repeating tails cancel completely, leaving `99x = 27`, so `x = 27/99`. Finally, divide top and bottom by `9` to write the fraction in **lowest terms**: `3/11`."
+      ],
+      "model": {
+        "caption": "Choosing the power of 10 when repeating starts right away",
+        "rows": [
+          ["Digits in repeating block", "Example", "Multiply x by", "Subtract x to get", "Unreduced fraction"],
+          ["1 digit", "0.777...", "10", "10x − x = 9x", "7/9"],
+          ["2 digits", "0.272727...", "100", "100x − x = 99x", "27/99 (= 3/11)"],
+          ["3 digits", "0.123123...", "1,000", "1,000x − x = 999x", "123/999 (= 41/333)"]
+        ]
+      },
+      "example": {
+        "problem": "Convert 0.272727... repeating to a fraction in lowest terms.",
+        "steps": [
+          {
+            "say": "Let x = 0.272727....",
+            "why": "Giving the repeating decimal a variable lets us use equations to cancel the endless tail."
+          },
+          {
+            "say": "Because 2 digits repeat (27), multiply both sides by 100: 100x = 27.272727....",
+            "why": "Multiplying by 100 shifts one full repeating block to the left of the decimal point."
+          },
+          {
+            "say": "Subtract the first equation from the second: 100x − x = 27.272727... − 0.272727..., so 99x = 27.",
+            "why": "Both numbers have the exact same infinite tail (.272727...), so the tails cancel to 0."
+          },
+          {
+            "say": "Divide by 99 to get x = 27/99, then divide numerator and denominator by 9: 27/99 = 3/11.",
+            "why": "3 and 11 share no common factor greater than 1, so 3/11 is in lowest terms. Check: 3 ÷ 11 = 0.272727...."
+          }
+        ],
+        "answer": "0.272727... repeating = 3/11"
+      },
+      "try_it": [
+        {
+          "question": "Convert 0.777... repeating to a fraction.",
+          "kind": "numeric",
+          "answer": "7/9",
+          "hints": [
+            "Set x = 0.777... and count how many digits are in the repeating block.",
+            "Because 1 digit repeats, multiply by 10 to get 10x = 7.777..., then subtract x."
+          ],
+          "solution": [
+            "Let x = 0.777....",
+            "Multiply by 10: 10x = 7.777....",
+            "Subtract: 10x − x = 7, so 9x = 7 and x = 7/9."
+          ],
+          "wrong": [
+            {
+              "answer": "7/10",
+              "feedback": "7/10 equals 0.7 terminating. Use 10x − x = 9x so the denominator is 9, not 10."
+            },
+            {
+              "answer": "77/100",
+              "feedback": "77/100 equals 0.77 terminating. Because the 7s never stop, use 10x − x = 7."
+            },
+            {
+              "answer": "7/99",
+              "feedback": "Only 1 digit repeats (7), so multiply by 10 (giving 9x), not 100 (which is for 2-digit blocks)."
+            }
+          ]
+        },
+        {
+          "question": "Convert 0.363636... repeating to a fraction in lowest terms.",
+          "kind": "multiple_choice",
+          "choices": [
+            "4/11",
+            "36/99",
+            "9/25",
+            "4/9"
+          ],
+          "answer": "4/11",
+          "hints": [
+            "Two digits repeat (36), so set x = 0.363636... and multiply by 100.",
+            "Subtract x to get 99x = 36, then divide both 36 and 99 by their greatest common factor (9)."
+          ],
+          "solution": [
+            "Let x = 0.363636..., so 100x = 36.363636....",
+            "Subtract: 99x = 36, so x = 36/99.",
+            "Divide top and bottom by 9: 36/99 = 4/11."
+          ],
+          "wrong": [
+            {
+              "answer": "36/99",
+              "feedback": "36/99 has the right value, yet it is not in lowest terms! Divide both 36 and 99 by 9."
+            },
+            {
+              "answer": "9/25",
+              "feedback": "9/25 equals 36/100 = 0.36 terminating, not 0.363636... repeating."
+            },
+            {
+              "answer": "4/9",
+              "feedback": "4/9 equals 0.444... repeating. Check the denominator from 100x − x = 99x."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice the pattern: when repeating starts right after the decimal point, the denominator before simplifying is always made of 9s—one 9 for each repeating digit!"
+    },
+    {
+      "heading": "When there is a non-repeating digit first",
+      "read": [
+        "What about a decimal like `0.1666...`, where `1` appears once and only `6` repeats? If you subtract `x` from `10x`, the decimal parts (`1.666...` and `0.1666...`) do not match cleanly!",
+        "Here is a clean trick: make **two equations** whose decimal parts match **after the non-repeating digit**.",
+        "First, multiply by `10` to push the non-repeating `1` past the decimal point: `10x = 1.666...`. Second, multiply the original `x` by `100` to push both `1` and one `6` past the decimal point: `100x = 16.666...`. Now both equations end in `.666...`! Subtract `100x − 10x = 16 − 1` to get `90x = 15`, so `x = 15/90 = 1/6`."
+      ],
+      "model": {
+        "caption": "Lining up the repeating tail when digits appear before the repeat",
+        "rows": [
+          ["Decimal", "Shift past non-repeating part", "Shift past one repeating block too", "Subtract to cancel tail", "Fraction"],
+          ["0.1666...", "10x = 1.666...", "100x = 16.666...", "100x − 10x = 15", "15/90 = 1/6"],
+          ["0.2454545...", "10x = 2.4545...", "1,000x = 245.4545...", "1,000x − 10x = 243", "243/990 = 27/110"]
+        ]
+      },
+      "example": {
+        "problem": "Convert 0.1666... repeating to a fraction in lowest terms.",
+        "steps": [
+          {
+            "say": "Let x = 0.1666.... Notice 1 digit (1) does not repeat, and 1 digit (6) repeats.",
+            "why": "We need both equations to have only .666... after the decimal point."
+          },
+          {
+            "say": "Multiply by 10 to move the non-repeating 1 past the decimal: 10x = 1.666....",
+            "why": "Now everything after the decimal point is the repeating 6s."
+          },
+          {
+            "say": "Multiply the original x by 100 to move one 6 past the decimal too: 100x = 16.666....",
+            "why": "100x also ends in .666..., matching 10x."
+          },
+          {
+            "say": "Subtract: 100x − 10x = 16.666... − 1.666..., giving 90x = 15.",
+            "why": "The .666... tails match identically and cancel out."
+          },
+          {
+            "say": "Divide and simplify: x = 15/90 = 1/6 (dividing top and bottom by 15).",
+            "why": "Check by dividing: 1 ÷ 6 = 0.1666.... ✓"
+          }
+        ],
+        "answer": "0.1666... repeating = 1/6"
+      },
+      "try_it": [
+        {
+          "question": "Convert 0.1333... repeating to a fraction in lowest terms.",
+          "kind": "multiple_choice",
+          "choices": [
+            "2/15",
+            "12/90",
+            "13/99",
+            "13/100"
+          ],
+          "answer": "2/15",
+          "hints": [
+            "Multiply x = 0.1333... by 10 (to get 1.333...) and by 100 (to get 13.333...).",
+            "Subtract 100x − 10x = 13 − 1 to get 90x = 12, then simplify 12/90 by dividing by 6."
+          ],
+          "solution": [
+            "Let x = 0.1333..., so 10x = 1.333... and 100x = 13.333....",
+            "Subtract: 90x = 12, so x = 12/90.",
+            "Divide top and bottom by 6: 12/90 = 2/15."
+          ],
+          "wrong": [
+            {
+              "answer": "12/90",
+              "feedback": "12/90 is the right value before reducing—divide both 12 and 90 by 6 to get lowest terms."
+            },
+            {
+              "answer": "13/99",
+              "feedback": "The 1 does not repeat (only the 3 repeats), so use 100x − 10x = 90x rather than 99x."
+            },
+            {
+              "answer": "13/100",
+              "feedback": "13/100 equals 0.13 terminating, not 0.1333... repeating."
+            }
+          ]
+        },
+        {
+          "question": "When 0.2888... repeating is written as a fraction in lowest terms, what is the denominator?",
+          "kind": "numeric",
+          "answer": "45",
+          "hints": [
+            "Set 10x = 2.888... and 100x = 28.888..., then subtract to find 90x = 26.",
+            "Simplify 26/90 to lowest terms, then read off the denominator (bottom number)."
+          ],
+          "solution": [
+            "Let x = 0.2888..., so 10x = 2.888... and 100x = 28.888....",
+            "Subtract: 90x = 26, so x = 26/90.",
+            "Divide top and bottom by 2: 26/90 = 13/45. The denominator is 45."
+          ],
+          "wrong": [
+            {
+              "answer": "90",
+              "feedback": "26/90 can still be simplified! Divide both 26 and 90 by 2 for lowest terms."
+            },
+            {
+              "answer": "99",
+              "feedback": "Only the 8 repeats (the 2 does not), so use 100x − 10x = 90x, then simplify."
+            },
+            {
+              "answer": "13",
+              "feedback": "13 is the numerator of the reduced fraction. The question asks for the denominator."
+            }
+          ]
+        }
+      ],
+      "mentor": "Think of the two powers of 10 like bookmarks: one sits right BEFORE the repeating block starts, and the next sits right AFTER one repeating block!"
+    },
+    {
+      "heading": "Numbers greater than 1 and negative decimals",
+      "read": [
+        "What if there is a nonzero whole number in front, like `2.444...` or `-2.1555...`? You have two great ways to handle the whole-number part—and both give the exact same result.",
+        "Way 1: **Split the whole number from the decimal**. Convert `0.444... = 4/9`, then put the `2` back on: `2 4/9 = 22/9`. Way 2: **Keep the whole number inside `x`** and use the same equations (`10x = 24.444...` minus `x = 2.444...` gives `9x = 22`, so `x = 22/9`).",
+        "For a **negative** repeating decimal like `-2.1555...`, ignore the minus sign while you convert the positive decimal to a fraction in lowest terms, and then attach the minus sign at the end!"
+      ],
+      "model": {
+        "caption": "Two ways to convert 2.444... repeating",
+        "rows": [
+          ["Method", "Steps", "Result"],
+          ["Split whole + decimal", "0.444... = 4/9, then 2 + 4/9 = 2 4/9", "22/9"],
+          ["Keep whole inside x", "10x − x = 24.444... − 2.444... → 9x = 22", "22/9"]
+        ]
+      },
+      "example": {
+        "problem": "Convert -2.1555... repeating to an improper fraction in lowest terms.",
+        "steps": [
+          {
+            "say": "Set the minus sign aside and let x = 2.1555....",
+            "why": "Converting the positive value first helps prevent sign mistakes during subtraction."
+          },
+          {
+            "say": "Shift past the non-repeating 1: 10x = 21.555.... Shift past one repeating 5 too: 100x = 215.555....",
+            "why": "Both equations now have only .555... after the decimal point."
+          },
+          {
+            "say": "Subtract: 100x − 10x = 215.555... − 21.555..., giving 90x = 194.",
+            "why": "The .555... tails cancel out cleanly."
+          },
+          {
+            "say": "Divide and simplify: 194/90 = 97/45 (dividing top and bottom by 2). Attach the minus sign: -97/45.",
+            "why": "97 is prime, so 97/45 is in lowest terms. Check: -97 ÷ 45 = -2.1555.... ✓"
+          }
+        ],
+        "answer": "-2.1555... repeating = -97/45"
+      },
+      "try_it": [
+        {
+          "question": "Convert 3.555... repeating to an improper fraction or mixed number.",
+          "kind": "numeric",
+          "answer": "32/9",
+          "hints": [
+            "Either split 3 + 0.555... (convert 0.555... to a fraction first) OR compute 10x − x = 35.555... − 3.555....",
+            "0.555... = 5/9, so combine 3 and 5/9 into one fraction."
+          ],
+          "solution": [
+            "0.555... = 5/9, so 3.555... = 3 5/9.",
+            "As an improper fraction: (3 × 9 + 5)/9 = 32/9."
+          ],
+          "wrong": [
+            {
+              "answer": "35/9",
+              "feedback": "Notice 35 − 3 = 32 (not 35) when you subtract 10x − x = 35.555... − 3.555...."
+            },
+            {
+              "answer": "35/10",
+              "feedback": "35/10 equals 3.5 terminating, not 3.555... repeating."
+            },
+            {
+              "answer": "32/99",
+              "feedback": "32/99 is less than 1! This number is greater than 3, and only 1 digit repeats so use 10x − x = 9x."
+            }
+          ]
+        },
+        {
+          "question": "Convert -1.272727... repeating to a fraction in lowest terms.",
+          "kind": "multiple_choice",
+          "choices": [
+            "-14/11",
+            "-127/99",
+            "-13/11",
+            "-127/100"
+          ],
+          "answer": "-14/11",
+          "hints": [
+            "Ignore the negative sign first: 1.272727... = 1 + 0.272727..., or compute 100x − x = 127.2727... − 1.2727....",
+            "126/99 simplifies when you divide top and bottom by 9. Then reattach the minus sign!"
+          ],
+          "solution": [
+            "Positive part: 0.272727... = 27/99 = 3/11, so 1.272727... = 1 3/11 = 14/11.",
+            "(Or 100x − x = 127 − 1 = 126 → 126/99 = 14/11.)",
+            "Reattach the negative sign: -14/11."
+          ],
+          "wrong": [
+            {
+              "answer": "-127/99",
+              "feedback": "Don't forget to subtract the whole number 1 in 127.2727... − 1.2727... = 126, then simplify!"
+            },
+            {
+              "answer": "-13/11",
+              "feedback": "Check the mixed-number conversion: 1 3/11 = (1 × 11 + 3)/11, not 13/11."
+            },
+            {
+              "answer": "-127/100",
+              "feedback": "-127/100 equals -1.27 terminating, not a repeating decimal."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whether you split off the whole number or keep it inside x, always do a quick division check at the end—you will hear right away if your fraction produces the original decimal!"
+    }
+  ],
+  "mistake": {
+    "problem": "Devon converted 0.454545... repeating to a fraction.",
+    "work": [
+      "Let x = 0.454545...",
+      "10x = 4.54545...",
+      "10x − x = 4",
+      "9x = 4, so x = 4/9"
+    ],
+    "what_went_wrong": "Devon multiplied by 10 even though 2 digits (45) repeat. Subtracting 4.54545... − 0.454545... does NOT cancel the decimal tails because 54545... and 45454... do not line up!",
+    "fix": "Multiply by 100 so one full 2-digit block moves past the decimal point: 100x = 45.454545.... Then 100x − x = 45 gives 99x = 45, and simplifying by 9 gives 5/11."
+  },
+  "summary": [
+    "Set x equal to the repeating decimal and multiply by powers of 10 so that two equations have the exact same repeating digits after the decimal point.",
+    "Subtract the two equations to cancel the infinite decimal tail, solve for x, and simplify the fraction to lowest terms.",
+    "For numbers greater than 1 or negative numbers, either split off the whole number (and reattach the minus sign at the end) or include the whole number in the subtraction."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Convert 0.555... repeating to a fraction.",
+      "kind": "numeric",
+      "answer": "5/9",
+      "hints": [
+        "Set x = 0.555... and multiply by 10 because 1 digit repeats.",
+        "Subtract 10x − x = 5.555... − 0.555...."
+      ],
+      "solution": [
+        "Let x = 0.555..., so 10x = 5.555....",
+        "10x − x = 5 → 9x = 5 → x = 5/9."
+      ],
+      "wrong": [
+        {
+          "answer": "5/10",
+          "feedback": "5/10 equals 0.5 terminating. Use 10x − x = 9x so the denominator is 9."
+        },
+        {
+          "answer": "55/100",
+          "feedback": "55/100 equals 0.55 terminating, not an endless repeating decimal."
+        },
+        {
+          "answer": "5/99",
+          "feedback": "Only 1 digit repeats (5), so multiply by 10 (giving 9x), not 100."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Convert 0.636363... repeating to a fraction in lowest terms.",
+      "kind": "multiple_choice",
+      "choices": [
+        "7/11",
+        "63/99",
+        "63/100",
+        "7/9"
+      ],
+      "answer": "7/11",
+      "hints": [
+        "Because 2 digits repeat (63), multiply x = 0.636363... by 100 and subtract x.",
+        "Simplify 63/99 by dividing top and bottom by 9."
+      ],
+      "solution": [
+        "100x − x = 63.6363... − 0.6363... → 99x = 63 → x = 63/99.",
+        "Divide numerator and denominator by 9: 63/99 = 7/11."
+      ],
+      "wrong": [
+        {
+          "answer": "63/99",
+          "feedback": "63/99 is not in lowest terms yet—both 63 and 99 are divisible by 9."
+        },
+        {
+          "answer": "63/100",
+          "feedback": "63/100 equals 0.63 terminating, not 0.636363... repeating."
+        },
+        {
+          "answer": "7/9",
+          "feedback": "7/9 equals 0.777... repeating. Check what 99 ÷ 9 equals!"
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Convert 0.41666... repeating to a fraction in lowest terms.",
+      "kind": "multiple_choice",
+      "choices": [
+        "5/12",
+        "375/900",
+        "41/99",
+        "416/999"
+      ],
+      "answer": "5/12",
+      "hints": [
+        "There are 2 non-repeating digits (41) before the repeating 6, so align the tails with 100x = 41.666... and 1,000x = 416.666....",
+        "Subtract to get 900x = 375, then divide both 375 and 900 by 75."
+      ],
+      "solution": [
+        "Let x = 0.41666..., so 100x = 41.666... and 1,000x = 416.666....",
+        "Subtract: 900x = 416 − 41 = 375, so x = 375/900.",
+        "Divide top and bottom by 75: 375/900 = 5/12."
+      ],
+      "wrong": [
+        {
+          "answer": "375/900",
+          "feedback": "375/900 still needs to be reduced to lowest terms—divide both numbers by 25 and then by 3 (or by 75)."
+        },
+        {
+          "answer": "41/99",
+          "feedback": "41/99 equals 0.414141... repeating; here 41 does not repeat, only 6 repeats."
+        },
+        {
+          "answer": "416/999",
+          "feedback": "416/999 would mean the 3-digit block 416 repeats forever."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Convert 2.818181... repeating to an improper fraction or mixed number.",
+      "kind": "numeric",
+      "answer": "31/11",
+      "hints": [
+        "Split off the whole number 2 and convert 0.818181... to a fraction first.",
+        "0.818181... = 81/99 = 9/11. Combine 2 and 9/11."
+      ],
+      "solution": [
+        "0.818181... = 81/99 = 9/11 (dividing by 9).",
+        "So 2.818181... = 2 9/11 = (2 × 11 + 9)/11 = 31/11."
+      ],
+      "wrong": [
+        {
+          "answer": "281/99",
+          "feedback": "Remember to subtract the whole number 2 when using 100x − x: 281.8181... − 2.8181... = 279, not 281."
+        },
+        {
+          "answer": "29/11",
+          "feedback": "Check 2 9/11 as an improper fraction: 2 × 11 + 9 = 31, not 29."
+        },
+        {
+          "answer": "28/11",
+          "feedback": "28/11 equals 2.545454... repeating. Convert 0.818181... = 81/99 = 9/11 first."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "In a basketball shooting drill, Mia's make rate appears on the tablet as 0.454545... repeating. If she took 33 shots, how many shots did she make?",
+      "kind": "numeric",
+      "answer": "15",
+      "hints": [
+        "First convert 0.454545... repeating to a fraction in lowest terms.",
+        "45/99 simplifies to 5/11. Multiply that fraction by 33 total shots."
+      ],
+      "solution": [
+        "Let x = 0.454545..., so 100x − x = 45 → 99x = 45 → x = 45/99 = 5/11.",
+        "Shots made = (5/11) × 33 = 5 × 3 = 15 shots."
+      ],
+      "wrong": [
+        {
+          "answer": "14",
+          "feedback": "Check (5/11) × 33: divide 33 by 11 first, then multiply by 5."
+        },
+        {
+          "answer": "16",
+          "feedback": "16/33 = 0.484848... repeating. Convert 0.454545... to 5/11 first."
+        },
+        {
+          "answer": "45",
+          "feedback": "45 is the numerator of 45/99, not out of 33 shots. Simplify 45/99 to 5/11, then multiply by 33."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "On a science lab balance, sample A weighs 1.1666... repeating ounces and sample B weighs 2.333... repeating ounces. Convert both to fractions and find their total weight, in ounces.",
+      "kind": "numeric",
+      "answer": "3.5",
+      "hints": [
+        "Convert 0.1666... and 0.333... to fractions in lowest terms first.",
+        "1.1666... = 1 1/6 and 2.333... = 2 1/3. Add the two fractions using a common denominator."
+      ],
+      "solution": [
+        "0.1666... = 15/90 = 1/6, so sample A = 1 1/6 = 7/6 ounces.",
+        "0.333... = 3/9 = 1/3, so sample B = 2 1/3 = 7/3 = 14/6 ounces.",
+        "Total weight = 7/6 + 14/6 = 21/6 = 7/2 = 3 1/2 (or 3.5) ounces."
+      ],
+      "wrong": [
+        {
+          "answer": "3.49",
+          "feedback": "Adding truncated decimals like 1.16 + 2.33 misses the endless repeating tails! Convert both to exact fractions."
+        },
+        {
+          "answer": "35/9",
+          "feedback": "0.1666... is 1/6, not 16/99 or 2/9. Convert the delayed repeating decimal using 100x − 10x."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A carpenter needs a metal shim of thickness 0.08333... repeating inches. Write this thickness as a fraction in lowest terms—what is the denominator?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "Notice 08 does not repeat and only 3 repeats! Multiply x = 0.08333... by 100 (8.333...) and by 1,000 (83.333...).",
+        "Subtract 1,000x − 100x = 83 − 8 to get 900x = 75, then reduce 75/900 to lowest terms."
+      ],
+      "solution": [
+        "Let x = 0.08333..., so 100x = 8.333... and 1,000x = 83.333....",
+        "Subtract: 900x = 83 − 8 = 75, so x = 75/900.",
+        "Divide top and bottom by 75: 75/900 = 1/12. The denominator is 12."
+      ],
+      "wrong": [
+        {
+          "answer": "900",
+          "feedback": "75/900 is not in lowest terms yet—divide both 75 and 900 by 75."
+        },
+        {
+          "answer": "99",
+          "feedback": "Only the 3 repeats after two non-repeating digits (0 and 8), so subtract 1,000x − 100x = 900x, then simplify."
+        },
+        {
+          "answer": "83",
+          "feedback": "83 is not the denominator—set up 1,000x − 100x = 75 and simplify 75/900."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "To convert x = 0.3121212... repeating to a fraction, which pair of equations makes the repeating tails cancel cleanly when subtracted?",
+      "kind": "multiple_choice",
+      "choices": [
+        "1,000x = 312.1212... and 10x = 3.1212...",
+        "100x = 31.2121... and x = 0.31212...",
+        "1,000x = 312.1212... and x = 0.31212...",
+        "100x = 31.2121... and 10x = 3.1212..."
+      ],
+      "answer": "1,000x = 312.1212... and 10x = 3.1212...",
+      "hints": [
+        "Look at the decimal part after the decimal point in each choice—both equations must have the exact same digits repeating in the same order.",
+        "In 0.3121212..., the 3 does not repeat and the block 12 repeats."
+      ],
+      "solution": [
+        "10x = 3.1212... puts the non-repeating 3 in front so the tail is .1212....",
+        "1,000x = 312.1212... puts 3 and one full block 12 in front so the tail is also .1212....",
+        "Subtracting gives 990x = 309, with zero leftover decimal tail."
+      ],
+      "wrong": [
+        {
+          "answer": "100x = 31.2121... and x = 0.31212...",
+          "feedback": "Their decimal parts are .2121... and .31212..., which do not match."
+        },
+        {
+          "answer": "1,000x = 312.1212... and x = 0.31212...",
+          "feedback": "The tails .1212... and .31212... differ in the tenths place, so they won't cancel."
+        },
+        {
+          "answer": "100x = 31.2121... and 10x = 3.1212...",
+          "feedback": "One ends in .2121... and the other ends in .1212..., so subtracting leaves a nonzero decimal."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "How does the algebra method prove that 0.999... repeating equals 1?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Let x = 0.999...; then 10x = 9.999..., so 10x − x = 9 gives 9x = 9 and x = 1.",
+        "Because 0.999... rounds to 1 at the thousandths place.",
+        "Let x = 0.999...; then 100x = 99.999..., so 100x − x = 100 gives x = 1.",
+        "Any decimal with more than three 9s is rounded up to 1 by definition."
+      ],
+      "answer": "Let x = 0.999...; then 10x = 9.999..., so 10x − x = 9 gives 9x = 9 and x = 1.",
+      "hints": [
+        "Apply the exact 1-digit repeating method to x = 0.999....",
+        "Check 10x − x carefully: what is 9.999... − 0.999...?"
+      ],
+      "solution": [
+        "Set x = 0.999.... Multiply by 10: 10x = 9.999....",
+        "Subtract: 10x − x = 9.999... − 0.999... = 9.",
+        "So 9x = 9, which means x = 9/9 = 1 exactly—no rounding needed!"
+      ],
+      "wrong": [
+        {
+          "answer": "Because 0.999... rounds to 1 at the thousandths place.",
+          "feedback": "Rounding gives an approximation, while 0.999... repeating actually equals 1 exactly."
+        },
+        {
+          "answer": "Let x = 0.999...; then 100x = 99.999..., so 100x − x = 100 gives x = 1.",
+          "feedback": "Check the subtraction: 99.999... − 0.999... = 99 (and 100x − x = 99x), not 100."
+        },
+        {
+          "answer": "Any decimal with more than three 9s is rounded up to 1 by definition.",
+          "feedback": "0.9999 terminating is slightly less than 1; only the infinite repeating 0.999... equals 1."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Divide to convert 7/12 to a decimal. Which description is right?",
+      "kind": "multiple_choice",
+      "choices": [
+        "0.58333... repeating",
+        "0.583 terminating",
+        "0.58383... repeating",
+        "1.714... repeating"
+      ],
+      "answer": "0.58333... repeating",
+      "hints": [
+        "Use long division to compute 7.000 ÷ 12.",
+        "70 ÷ 12 = 5 (remainder 10) → 100 ÷ 12 = 8 (remainder 4) → 40 ÷ 12 = 3 (remainder 4)..."
+      ],
+      "solution": [
+        "70 ÷ 12 = 5 R 10 → 100 ÷ 12 = 8 R 4 → 40 ÷ 12 = 3 R 4.",
+        "Because remainder 4 keeps repeating, the digit 3 repeats forever: 0.58333... repeating."
+      ],
+      "wrong": [
+        {
+          "answer": "0.583 terminating",
+          "feedback": "Look at the remainder in 40 ÷ 12: 12 × 3 = 36 leaves 4 again, so the 3 never stops."
+        },
+        {
+          "answer": "0.58383... repeating",
+          "feedback": "The remainder 4 appears after 8, giving 40 ÷ 12 = 3 R 4 over and over—so only 3 repeats."
+        },
+        {
+          "answer": "1.714... repeating",
+          "feedback": "Divide the numerator 7 by the denominator 12, not 12 by 7."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "How many of these 4 numbers are rational: 0.141414... repeating, √19, -5/8, 2π?",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "Check each number: can it be written as a fraction a/b of two integers?",
+        "Remember that repeating decimals and fractions are rational, while non-perfect-square roots and multiples of π are irrational."
+      ],
+      "solution": [
+        "0.141414... repeating (= 14/99) and -5/8 are rational.",
+        "√19 (19 is not a perfect square) and 2π are irrational.",
+        "So 2 of the 4 numbers are rational."
+      ],
+      "wrong": [
+        {
+          "answer": "1",
+          "feedback": "Remember that repeating decimals like 0.141414... repeating can be written as fractions, so they are rational too."
+        },
+        {
+          "answer": "3",
+          "feedback": "Check √19 and 2π: neither can be written as a fraction of two integers."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Compute 0.545454... repeating − 0.1666... repeating and write the difference as a fraction in lowest terms. What is the sum of its numerator and denominator?",
+      "kind": "numeric",
+      "answer": "91",
+      "hints": [
+        "Convert each repeating decimal to a fraction in lowest terms separately first.",
+        "0.545454... = 54/99 = 6/11 and 0.1666... = 1/6. Subtract using common denominator 66, then add the numerator and denominator."
+      ],
+      "solution": [
+        "0.545454... = 54/99 = 6/11.",
+        "0.1666... = 15/90 = 1/6.",
+        "Subtract: 6/11 − 1/6 = 36/66 − 11/66 = 25/66 (already in lowest terms since 25 and 66 share no common factor).",
+        "Sum of numerator and denominator: 25 + 66 = 91."
+      ],
+      "wrong": [
+        {
+          "answer": "63",
+          "feedback": "Did you subtract 54 − 16 = 38 to get 38/99? You must convert 0.1666... using 100x − 10x = 15 (giving 1/6), not 16/99."
+        },
+        {
+          "answer": "113",
+          "feedback": "Check the operation: subtract 1/6 from 6/11 instead of adding them (36/66 + 11/66 = 47/66)."
+        },
+        {
+          "answer": "25",
+          "feedback": "25 is the numerator of 25/66—remember to add the numerator and denominator together."
+        }
+      ]
+    }
+  ]
+}

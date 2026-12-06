@@ -1,0 +1,813 @@
+{
+  "version": 2,
+  "skill_id": "8.real-number-system",
+  "title": "The Real Number System",
+  "hook": "In your music app, a single track can belong to Pop, Study, and Favorites at the exact same time—smaller playlists sit inside larger libraries. Numbers work the same way! A number like 5 fits inside several nested number sets, while 0, -4, 3/8, and √7 each belong in their own places. How do all the sets of the real number system fit together, and how do we test whether statements about them are true?",
+  "goal": "I can classify numbers into natural, whole, integer, rational, and irrational sets, and decide whether statements about number sets are always, sometimes, or never true.",
+  "vocabulary": [
+    {
+      "term": "natural numbers",
+      "meaning": "the counting numbers starting at 1 (1, 2, 3, 4, ...)",
+      "example": "7 and √25 (= 5) are natural numbers; 0 and -3 are not."
+    },
+    {
+      "term": "whole numbers",
+      "meaning": "zero together with all the natural numbers (0, 1, 2, 3, ...)",
+      "example": "0, 1, and 12 are whole numbers."
+    },
+    {
+      "term": "integers",
+      "meaning": "all whole numbers and their negative opposites (..., -3, -2, -1, 0, 1, 2, 3, ...)",
+      "example": "-9, 0, and 15/3 (= 5) are integers."
+    },
+    {
+      "term": "real numbers",
+      "meaning": "every rational number and every irrational number combined",
+      "example": "-6, 0, 2/3, 0.444..., √11, and π are all real numbers."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Which number is irrational?",
+      "kind": "multiple_choice",
+      "choices": [
+        "√14",
+        "-√64",
+        "0.818181... repeating",
+        "-11/3"
+      ],
+      "answer": "√14",
+      "hints": [
+        "Simplify any square root whose inside number is a perfect square.",
+        "14 is not a perfect square, while 64 = 8^2."
+      ],
+      "solution": [
+        "-√64 = -8 (rational), 0.818181... repeating = 9/11 (rational), and -11/3 is a fraction of integers (rational).",
+        "14 is not a perfect square, so √14 is irrational."
+      ],
+      "wrong": [
+        {
+          "answer": "-√64",
+          "feedback": "64 is a perfect square (8 × 8), so -√64 simplifies to -8, which is rational."
+        },
+        {
+          "answer": "0.818181... repeating",
+          "feedback": "Repeating decimals can always be written as fractions (81/99 = 9/11), so they are rational."
+        },
+        {
+          "answer": "-11/3",
+          "feedback": "-11/3 is already a ratio of two integers (-11 and 3), making it rational."
+        }
+      ]
+    },
+    {
+      "question": "How many of these 4 numbers are rational: -9, √11, 4/7, √36?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Check each number one by one: can it be written as a fraction a/b of two integers?",
+        "Remember that √36 simplifies to a whole number, while 11 is not a perfect square."
+      ],
+      "solution": [
+        "-9 = -9/1 (rational), 4/7 (rational), and √36 = 6 = 6/1 (rational).",
+        "Only √11 is irrational.",
+        "So 3 of the 4 numbers are rational."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "Check √36 carefully! 36 is a perfect square (6^2 = 36), so √36 is rational."
+        },
+        {
+          "answer": "4",
+          "feedback": "11 is not a perfect square, so √11 cannot be written as a fraction of two integers."
+        },
+        {
+          "answer": "1",
+          "feedback": "Both integers like -9 and perfect-square roots like √36 can be written over 1 as fractions."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "The nested boxes of rational numbers",
+      "read": [
+        "Picture four boxes nested inside one another from smallest to largest. The innermost box holds the **natural numbers** (`1, 2, 3, ...`)—the counting numbers you first learned.",
+        "Put the natural-number box inside a slightly larger box that adds `0`: those are the **whole numbers** (`0, 1, 2, 3, ...`). Put that box inside the **integers** (`..., -2, -1, 0, 1, 2, ...`), which adds negative whole numbers. Finally, put the integers inside the **rational numbers**, which add fractions and decimals that terminate or repeat (`a/b` with `b ≠ 0`).",
+        "Because the boxes sit inside one another, a number belongs to its innermost box **and every larger box around it**! Watch out for disguises: simplify `√49` to `7` or `-15/3` to `-5` BEFORE you classify, because `√49` is secretly a natural number and `-15/3` is secretly an integer."
+      ],
+      "model": {
+        "caption": "Four nested boxes inside the rational numbers",
+        "rows": [
+          ["Set (smallest → largest)", "What it adds", "Examples", "Also belongs to"],
+          ["Natural numbers", "Counting numbers 1, 2, 3, ...", "1, 7, √25 (= 5)", "Whole, Integer, Rational, Real"],
+          ["Whole numbers", "Adds 0", "0, 12, 18/3 (= 6)", "Integer, Rational, Real"],
+          ["Integers", "Adds negatives (-1, -2, -3, ...)", "-8, -√16 (= -4), 0", "Rational, Real"],
+          ["Rational numbers", "Adds fractions & terminating/repeating decimals", "3/4, -0.6, 0.2727...", "Real"]
+        ]
+      },
+      "example": {
+        "problem": "List every subset of the real numbers that each number belongs to: √49, 0, -8, and 1.75.",
+        "steps": [
+          {
+            "say": "Simplify √49 = 7. Since 7 is a counting number, it starts in the natural numbers.",
+            "why": "Every set around natural numbers also contains 7: natural, whole, integer, rational, real."
+          },
+          {
+            "say": "Check 0: it is not a counting number, so its smallest box is whole numbers.",
+            "why": "0 belongs to whole, integer, rational, and real (not natural)."
+          },
+          {
+            "say": "Check -8: negative numbers are not whole numbers, so its smallest box is integers.",
+            "why": "-8 belongs to integer, rational, and real."
+          },
+          {
+            "say": "Check 1.75 = 7/4: it has a fractional part, so it is not an integer. Its smallest box is rational numbers.",
+            "why": "1.75 belongs to rational and real."
+          }
+        ],
+        "answer": "√49: natural, whole, integer, rational, real; 0: whole, integer, rational, real; -8: integer, rational, real; 1.75: rational, real."
+      },
+      "try_it": [
+        {
+          "question": "Which list names ALL the sets of real numbers that -15/3 belongs to?",
+          "kind": "multiple_choice",
+          "choices": [
+            "integer, rational, real",
+            "rational and real only",
+            "whole, integer, rational, real",
+            "natural, whole, integer, rational, real"
+          ],
+          "answer": "integer, rational, real",
+          "hints": [
+            "Simplify -15/3 by dividing -15 by 3 before classifying.",
+            "-15/3 = -5. Does a negative number belong to whole numbers or natural numbers?"
+          ],
+          "solution": [
+            "First simplify: -15/3 = -5.",
+            "-5 is a negative whole number, so its smallest box is integers.",
+            "Therefore -15/3 belongs to integer, rational, and real."
+          ],
+          "wrong": [
+            {
+              "answer": "rational and real only",
+              "feedback": "Look closer: -15/3 simplifies to -5, which is a whole-unit negative number—so it fits inside integers too!"
+            },
+            {
+              "answer": "whole, integer, rational, real",
+              "feedback": "Whole numbers are 0, 1, 2, 3, ... and never include negatives like -5."
+            },
+            {
+              "answer": "natural, whole, integer, rational, real",
+              "feedback": "Natural and whole numbers are never negative. Check the sign of -15/3."
+            }
+          ]
+        },
+        {
+          "question": "What is the SMALLEST (most specific) subset of real numbers that contains 0?",
+          "kind": "multiple_choice",
+          "choices": [
+            "whole numbers",
+            "natural numbers",
+            "integers",
+            "irrational numbers"
+          ],
+          "answer": "whole numbers",
+          "hints": [
+            "Remember the difference between natural numbers (1, 2, 3, ...) and whole numbers (0, 1, 2, 3, ...).",
+            "0 belongs to integers and rationals too, yet there is an even smaller box inside integers that includes 0."
+          ],
+          "solution": [
+            "Natural numbers start at 1 (they do not include 0).",
+            "Whole numbers are 0, 1, 2, 3, ..., which sits inside integers and rationals.",
+            "So whole numbers is the smallest subset containing 0."
+          ],
+          "wrong": [
+            {
+              "answer": "natural numbers",
+              "feedback": "Natural (counting) numbers start at 1, so 0 is outside the natural numbers."
+            },
+            {
+              "answer": "integers",
+              "feedback": "0 is an integer, yet there is a smaller set inside integers that still contains 0!"
+            },
+            {
+              "answer": "irrational numbers",
+              "feedback": "0 = 0/1 can be written as a fraction of integers, so it is rational, not irrational."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always simplify first! Fractions like -15/3 or roots like √49 are wearing costumes—once you simplify them, their real home pops right out."
+    },
+    {
+      "heading": "Rational vs. irrational: two separate rooms",
+      "read": [
+        "Together, the **rational numbers** and the **irrational numbers** form all the **real numbers**. Think of the real numbers as a building split down the middle into two completely separate rooms—no number can ever be in both rooms at once!",
+        "The left room holds the four nested boxes of rational numbers (natural → whole → integer → rational). The right room holds the **irrational numbers**: non-perfect-square roots (`√2`, `√18`), multiples or sums with `π` (`2π`, `π − 1`), and non-repeating infinite decimals (`0.1010010001...`).",
+        "Check every disguise carefully! `-√36` simplifies to `-6` (rational room: integer, rational, real). `0.333... repeating` equals `1/3` (rational room). `3.14` is a terminating decimal `314/100` (rational room), while `π` itself lives in the irrational room."
+      ],
+      "model": {
+        "caption": "The two separate sides of the real number system",
+        "rows": [
+          ["Side of Real Numbers", "Contains", "Subsets inside", "Watch out!"],
+          ["Rational side", "Any number equal to a/b (b ≠ 0)", "Natural ⊂ Whole ⊂ Integer ⊂ Rational", "√64 = 8, 3.14, 0.777... are all rational"],
+          ["Irrational side", "Non-terminating, non-repeating decimals", "Irrational only (no natural/whole/integer)", "2π, -√18, 0.121121112... stay irrational"]
+        ]
+      },
+      "example": {
+        "problem": "Classify each number into all subsets of the real numbers it belongs to: -√36, 0.625, √18, and 2π.",
+        "steps": [
+          {
+            "say": "Simplify -√36 = -6. It is a negative whole number, so it belongs to integer, rational, and real.",
+            "why": "Wait to classify until after evaluating the square root."
+          },
+          {
+            "say": "Check 0.625 = 625/1,000 = 5/8. It terminates, so it belongs to rational and real.",
+            "why": "Because it is between 0 and 1, it is not an integer."
+          },
+          {
+            "say": "Check √18: 18 is not a perfect square (16 < 18 < 25), so it belongs to irrational and real.",
+            "why": "Non-perfect-square roots cannot be written as fractions."
+          },
+          {
+            "say": "Check 2π: multiplying nonzero rational 2 by irrational π gives an irrational number, so it belongs to irrational and real.",
+            "why": "Any nonzero rational multiple of π never terminates or repeats."
+          }
+        ],
+        "answer": "-√36: integer, rational, real; 0.625: rational, real; √18: irrational, real; 2π: irrational, real."
+      },
+      "try_it": [
+        {
+          "question": "Which number belongs ONLY to irrational numbers and real numbers?",
+          "kind": "multiple_choice",
+          "choices": [
+            "√24",
+            "-√100",
+            "0.454545... repeating",
+            "22/7"
+          ],
+          "answer": "√24",
+          "hints": [
+            "Look for the number that cannot be written as a fraction of two integers.",
+            "Check -√100 (= -10), repeating decimals, and fractions—which one is left?"
+          ],
+          "solution": [
+            "-√100 = -10 (integer, rational, real), 0.454545... = 5/11 (rational, real), and 22/7 (rational, real).",
+            "24 is not a perfect square, so √24 is irrational and real only."
+          ],
+          "wrong": [
+            {
+              "answer": "-√100",
+              "feedback": "100 is a perfect square (10^2 = 100), so -√100 = -10 is an integer and rational."
+            },
+            {
+              "answer": "0.454545... repeating",
+              "feedback": "Repeating decimals equal fractions (45/99 = 5/11), so they live on the rational side."
+            },
+            {
+              "answer": "22/7",
+              "feedback": "22/7 is an approximation of π, yet 22/7 itself is a fraction of two integers—making it rational!"
+            }
+          ]
+        },
+        {
+          "question": "How many of these 5 numbers are integers: -12, 0, √49, 8/2, 3.5?",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "Simplify √49 and 8/2 first.",
+            "Integers are ..., -2, -1, 0, 1, 2, ... with no leftover decimal or fraction part."
+          ],
+          "solution": [
+            "-12 is an integer, 0 is an integer, √49 = 7 is an integer, and 8/2 = 4 is an integer.",
+            "3.5 has a decimal part (.5), so it is rational but not an integer.",
+            "In total, 4 of the 5 numbers are integers."
+          ],
+          "wrong": [
+            {
+              "answer": "3",
+              "feedback": "Did you skip 0, √49 (= 7), or 8/2 (= 4)? Simplify every expression and remember 0 is an integer!"
+            },
+            {
+              "answer": "2",
+              "feedback": "Remember to simplify √49 = 7 and 8/2 = 4 before checking whether they are integers."
+            },
+            {
+              "answer": "5",
+              "feedback": "Check 3.5—numbers with nonzero fractional parts like .5 are rational, not integers."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice 22/7 vs. π! Even though 22/7 is a popular estimate for π, 22/7 is a fraction of integers, so it belongs to the rational room."
+    },
+    {
+      "heading": "Always, sometimes, or never true?",
+      "read": [
+        "Once you see the real number diagram as nested boxes inside two separate rooms, you can decide whether general statements about number sets are **always true**, **sometimes true**, or **never true**.",
+        "Rule 1 (**Outward = Always true**): Every member of an inner box automatically sits inside every larger box around it. So \"Every integer is rational\" and \"Every whole number is real\" are **always true**.",
+        "Rule 2 (**Inward = Sometimes true**): Moving from a larger box to a smaller box works for some numbers and fails for others! \"Every rational number is an integer\" is false—it is only **sometimes true** (`6/2 = 3` is an integer, while `1/2` is a counterexample). Rule 3 (**Across rooms = Never true**): Rational and irrational sets never overlap, so \"An irrational number is an integer\" is **never true**."
+      ],
+      "model": {
+        "caption": "Three rules for testing statements about number sets",
+        "rows": [
+          ["Direction in the diagram", "Result", "Example statement", "Check"],
+          ["Inner box → Outer box", "Always true", "Every integer is rational.", "-4 = -4/1, 0 = 0/1 (no exceptions)"],
+          ["Outer box → Inner box", "Sometimes true", "A rational number is a whole number.", "5 works; 3/4 and -2 are counterexamples"],
+          ["Rational room ↔ Irrational room", "Never true", "An irrational number is a whole number.", "Zero overlap between rational and irrational"]
+        ]
+      },
+      "example": {
+        "problem": "Decide whether each statement is always true, sometimes true, or never true, and give an example or counterexample: (a) Every whole number is an integer. (b) A rational number is a whole number. (c) An irrational number can be written as a fraction of two integers.",
+        "steps": [
+          {
+            "say": "(a) Whole numbers (0, 1, 2, ...) sit completely inside the integers (..., -1, 0, 1, 2, ...).",
+            "why": "Moving outward from whole numbers to integers has zero exceptions → Always true."
+          },
+          {
+            "say": "(b) Compare rational numbers and whole numbers: 5 is rational and whole, while 3/4 and -2 are rational but NOT whole.",
+            "why": "Moving inward from a larger set to a smaller set works for some numbers and fails for others → Sometimes true."
+          },
+          {
+            "say": "(c) Any fraction a/b of two integers (b ≠ 0) is rational by definition, and no number is both rational and irrational.",
+            "why": "Crossing between the two separate rooms has zero exceptions → Never true."
+          }
+        ],
+        "answer": "(a) Always true, (b) Sometimes true, (c) Never true."
+      },
+      "try_it": [
+        {
+          "question": "Is the statement 'Every integer is a natural number' always, sometimes, or never true?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Sometimes true (for example, 4 is natural, while -4 and 0 are not)",
+            "Always true (all integers are counting numbers)",
+            "Never true (integers and natural numbers are separate sets)",
+            "Always true except when the integer is a fraction"
+          ],
+          "answer": "Sometimes true (for example, 4 is natural, while -4 and 0 are not)",
+          "hints": [
+            "Check which set is larger: integers or natural numbers?",
+            "Test positive integers like 4, then test 0 and negative integers like -4."
+          ],
+          "solution": [
+            "Natural numbers sit inside integers, so going from integers to natural numbers moves inward.",
+            "Positive integers like 4 ARE natural numbers, while 0 and negative integers like -4 are NOT.",
+            "Therefore the statement is sometimes true (not always true)."
+          ],
+          "wrong": [
+            {
+              "answer": "Always true (all integers are counting numbers)",
+              "feedback": "Test 0 and -4: both are integers, yet neither is a natural counting number."
+            },
+            {
+              "answer": "Never true (integers and natural numbers are separate sets)",
+              "feedback": "Test 4: 4 is both an integer and a natural number, so the sets do overlap!"
+            },
+            {
+              "answer": "Always true except when the integer is a fraction",
+              "feedback": "Integers never have fractional parts like 3/4—check 0 and negative integers like -4 instead."
+            }
+          ]
+        },
+        {
+          "question": "Which statement is ALWAYS true?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Every whole number is a rational number.",
+            "Every rational number is an integer.",
+            "Every square root is an irrational number.",
+            "Every integer is a whole number."
+          ],
+          "answer": "Every whole number is a rational number.",
+          "hints": [
+            "Look for the statement that moves OUTWARD from a smaller box to a larger box.",
+            "Try finding a counterexample (like 1/2, √9, or -3) to rule out the other three choices."
+          ],
+          "solution": [
+            "Whole numbers sit inside integers, which sit inside rational numbers (every whole number n = n/1), so 'Every whole number is a rational number' is always true.",
+            "Counterexamples rule out the others: 1/2 is rational but not an integer; √9 = 3 is rational; -3 is an integer but not a whole number."
+          ],
+          "wrong": [
+            {
+              "answer": "Every rational number is an integer.",
+              "feedback": "Counterexample: 1/2 (or 0.75) is rational, yet not an integer."
+            },
+            {
+              "answer": "Every square root is an irrational number.",
+              "feedback": "Counterexample: √9 = 3 and √25 = 5 are rational square roots."
+            },
+            {
+              "answer": "Every integer is a whole number.",
+              "feedback": "Counterexample: negative integers like -3 are integers, not whole numbers."
+            }
+          ]
+        }
+      ],
+      "mentor": "One single counterexample is enough to knock down an 'always' claim! Whenever you see 'every' or 'all,' try testing 0, a negative number, a fraction, and a perfect square."
+    }
+  ],
+  "mistake": {
+    "problem": "Mateo classified -√16 and 12/4 as 'rational only (not integers).'",
+    "work": [
+      "-√16 has a radical sign, and 12/4 is written as a fraction.",
+      "So neither is an integer—both belong only to rational and real numbers."
+    ],
+    "what_went_wrong": "Mateo classified both expressions by how they looked on the surface instead of simplifying them first! Evaluating them reveals that -√16 = -4 and 12/4 = 3.",
+    "fix": "Simplify before classifying: -√16 = -4 belongs to integers, rational numbers, and real numbers; 12/4 = 3 belongs to natural numbers, whole numbers, integers, rational numbers, and real numbers."
+  },
+  "summary": [
+    "Inside the rational numbers, four sets nest from smallest to largest: natural numbers (1, 2, 3...) ⊂ whole numbers (0, 1, 2...) ⊂ integers (...-2, -1, 0, 1, 2...) ⊂ rational numbers (a/b).",
+    "Rational numbers and irrational numbers form two completely separate sides of the real numbers; always simplify expressions like √49 or 12/4 before classifying.",
+    "Statements moving outward (inner box to outer box) are always true; statements moving inward are sometimes true (test with counterexamples); statements crossing between rational and irrational are never true."
+  ],
+  "faith": "Numbers fit into an orderly system—from counting numbers to irrational lengths—reflecting a world made with order rather than chaos (1 Corinthians 14:33).",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Which list names ALL the subsets of the real numbers that 0 belongs to?",
+      "kind": "multiple_choice",
+      "choices": [
+        "whole, integer, rational, real",
+        "natural, whole, integer, rational, real",
+        "integer, rational, real",
+        "whole and real only"
+      ],
+      "answer": "whole, integer, rational, real",
+      "hints": [
+        "Start by checking whether 0 is a natural (counting) number.",
+        "Once you find the smallest box containing 0, include every larger box around it."
+      ],
+      "solution": [
+        "Natural numbers start at 1, so 0 is not natural.",
+        "0 is the number that whole numbers add to natural numbers, so 0 belongs to whole, integer, rational (0 = 0/1), and real."
+      ],
+      "wrong": [
+        {
+          "answer": "natural, whole, integer, rational, real",
+          "feedback": "Natural numbers are the counting numbers 1, 2, 3, ..., so 0 is not a natural number."
+        },
+        {
+          "answer": "integer, rational, real",
+          "feedback": "0 is an integer, and it also belongs to the smaller set of whole numbers (0, 1, 2, ...)."
+        },
+        {
+          "answer": "whole and real only",
+          "feedback": "Because whole numbers sit inside integers and rationals, 0 belongs to integers and rational numbers too."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which number is an integer, a rational number, and a real number, but NOT a whole number?",
+      "kind": "multiple_choice",
+      "choices": [
+        "-√81",
+        "0",
+        "-3/4",
+        "√15"
+      ],
+      "answer": "-√81",
+      "hints": [
+        "To be an integer but NOT a whole number, the number must simplify to a negative whole value.",
+        "Evaluate -√81 first!"
+      ],
+      "solution": [
+        "-√81 = -9, which is an integer, rational (-9/1), and real, yet NOT a whole number because it is negative.",
+        "Meanwhile 0 is a whole number, -3/4 is not an integer, and √15 is irrational."
+      ],
+      "wrong": [
+        {
+          "answer": "0",
+          "feedback": "0 IS a whole number (whole numbers are 0, 1, 2, 3, ...)."
+        },
+        {
+          "answer": "-3/4",
+          "feedback": "-3/4 is rational and real, yet it has a fractional part so it is not an integer."
+        },
+        {
+          "answer": "√15",
+          "feedback": "15 is not a perfect square, so √15 is irrational rather than an integer or rational number."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Is the statement 'The square root of a positive whole number is irrational' always, sometimes, or never true?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Sometimes true",
+        "Always true",
+        "Never true"
+      ],
+      "answer": "Sometimes true",
+      "hints": [
+        "Test two examples: try a non-perfect square like √5, then try a perfect square like √9.",
+        "If some examples are true and others are false, what does that tell you?"
+      ],
+      "solution": [
+        "√5 is irrational (true for that example), while √9 = 3 is rational (false for that example).",
+        "Because it holds for some positive whole numbers and fails for others, the statement is sometimes true."
+      ],
+      "wrong": [
+        {
+          "answer": "Always true",
+          "feedback": "Test √9 or √16: both are square roots of positive whole numbers, and both equal whole numbers (rational)!"
+        },
+        {
+          "answer": "Never true",
+          "feedback": "Test √2 or √5: 2 and 5 are positive whole numbers whose square roots are irrational."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "How many of these 5 numbers belong to the set of whole numbers: -3, 0, √64, 10/2, 4.5?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Simplify √64 and 10/2 first.",
+        "Whole numbers are 0, 1, 2, 3, ... (no negatives and no fractional parts)."
+      ],
+      "solution": [
+        "0 is a whole number, √64 = 8 is a whole number, and 10/2 = 5 is a whole number.",
+        "-3 is negative (not whole) and 4.5 has a decimal part (not whole).",
+        "So 3 of the 5 numbers are whole numbers."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "Remember that 0 IS a whole number, and both √64 (= 8) and 10/2 (= 5) simplify to whole numbers!"
+        },
+        {
+          "answer": "4",
+          "feedback": "Check -3 and 4.5: whole numbers cannot be negative and cannot have a decimal part like .5."
+        },
+        {
+          "answer": "1",
+          "feedback": "Simplify √64 = 8 and 10/2 = 5 before deciding—and don't forget 0!"
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A weather app shows the low temperature in Fairbanks as -18°C, the snowfall as 3.25 inches, and a math model's wind-chill factor as -√20°C. Which measurement is an integer?",
+      "kind": "multiple_choice",
+      "choices": [
+        "-18°C",
+        "3.25 inches",
+        "-√20°C",
+        "None of them"
+      ],
+      "answer": "-18°C",
+      "hints": [
+        "Integers are ..., -3, -2, -1, 0, 1, 2, 3, ... with no fractional or irrational part.",
+        "Check whether 20 is a perfect square and whether 3.25 has a decimal part."
+      ],
+      "solution": [
+        "-18 is a negative whole number, so it is an integer.",
+        "3.25 is rational (not an integer), and -√20 is irrational (20 is not a perfect square)."
+      ],
+      "wrong": [
+        {
+          "answer": "3.25 inches",
+          "feedback": "3.25 has a fractional part (.25 = 1/4), so it is rational, not an integer."
+        },
+        {
+          "answer": "-√20°C",
+          "feedback": "20 is not a perfect square, so -√20 ≈ -4.47... is irrational, not an integer."
+        },
+        {
+          "answer": "None of them",
+          "feedback": "Negative whole numbers like -18 ARE integers!"
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A carpenter builds a square picture frame with area 36 square feet and a circular mirror with radius 2 feet (exact circumference 4π feet). Which statement classifies both exact measurements correctly?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The frame's side length (6 feet) is natural, whole, integer, rational, and real; the circumference (4π feet) is irrational and real.",
+        "The frame's side length (6 feet) is rational only; the circumference (4π feet) is rational and real.",
+        "The frame's side length (√36 feet) is irrational; the circumference (4π feet) is irrational.",
+        "Both measurements are rational and real because both can be approximated as decimals."
+      ],
+      "answer": "The frame's side length (6 feet) is natural, whole, integer, rational, and real; the circumference (4π feet) is irrational and real.",
+      "hints": [
+        "Find the square frame's side length first: √36 = ?",
+        "Remember that multiplying a nonzero whole number by π gives an irrational number."
+      ],
+      "solution": [
+        "The square's side length is √36 = 6 feet, which is a natural number—so it also belongs to whole, integer, rational, and real.",
+        "4π cannot be written as a fraction of integers, so it belongs to irrational and real."
+      ],
+      "wrong": [
+        {
+          "answer": "The frame's side length (6 feet) is rational only; the circumference (4π feet) is rational and real.",
+          "feedback": "6 is in the innermost box (natural, whole, integer, rational, real), while 4π is irrational."
+        },
+        {
+          "answer": "The frame's side length (√36 feet) is irrational; the circumference (4π feet) is irrational.",
+          "feedback": "Simplify √36 before classifying: 36 is a perfect square, so √36 = 6."
+        },
+        {
+          "answer": "Both measurements are rational and real because both can be approximated as decimals.",
+          "feedback": "Approximating 4π with 12.56 does not make the exact value 4π rational."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "In a math card game, you earn +1 point for each rational number in your hand and -1 point for each irrational number. Your hand has these 6 cards: 0, -7, √5, 0.444... repeating, π, and √16. How many points do you score?",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "Sort all 6 cards into rational (+1 each) and irrational (-1 each) first.",
+        "Remember that 0, 0.444... repeating, and √16 (= 4) are all rational!"
+      ],
+      "solution": [
+        "Rational cards (+1 each): 0, -7, 0.444... repeating (= 4/9), and √16 (= 4). That is 4 cards → +4 points.",
+        "Irrational cards (-1 each): √5 and π. That is 2 cards → -2 points.",
+        "Total score: 4 − 2 = 2 points."
+      ],
+      "wrong": [
+        {
+          "answer": "0",
+          "feedback": "Check 0.444... repeating and √16 (= 4)—both belong to the rational numbers (+1 each)."
+        },
+        {
+          "answer": "4",
+          "feedback": "+4 is the points from the rational cards alone. Don't forget to subtract 1 point for each irrational card!"
+        },
+        {
+          "answer": "6",
+          "feedback": "Not every card is rational—both √5 and π are irrational and subtract 1 point each."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Leo says 18/6 is NOT an integer because it is written as a fraction. Which response explains why Leo is wrong?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Simplifying 18/6 gives 3, and 3 is a natural number, whole number, integer, and rational number.",
+        "Every fraction with an even numerator and denominator is an integer.",
+        "18/6 is actually an irrational number because 18 is not a perfect square.",
+        "All fractions are integers because fractions are inside the rational numbers."
+      ],
+      "answer": "Simplifying 18/6 gives 3, and 3 is a natural number, whole number, integer, and rational number.",
+      "hints": [
+        "Evaluate 18 ÷ 6 first.",
+        "A number's sets depend on its true value after simplifying, not the way it happens to be written."
+      ],
+      "solution": [
+        "18 ÷ 6 = 3, which is a counting number with no leftover remainder.",
+        "Therefore 18/6 is natural, whole, integer, rational, and real."
+      ],
+      "wrong": [
+        {
+          "answer": "Every fraction with an even numerator and denominator is an integer.",
+          "feedback": "Test 2/4 (= 1/2): both 2 and 4 are even, yet 1/2 is NOT an integer."
+        },
+        {
+          "answer": "18/6 is actually an irrational number because 18 is not a perfect square.",
+          "feedback": "18/6 is division (18 ÷ 6), not a square root, and every fraction of integers is rational."
+        },
+        {
+          "answer": "All fractions are integers because fractions are inside the rational numbers.",
+          "feedback": "Integers sit inside rational numbers, not the other way around—fractions like 3/4 are not integers."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which counterexample proves the statement 'Every real number is either an integer or an irrational number' is FALSE?",
+      "kind": "multiple_choice",
+      "choices": [
+        "3/4, because it is a real and rational number that is neither an integer nor irrational.",
+        "-5, because it is negative.",
+        "π, because it is irrational.",
+        "√25, because it is a square root."
+      ],
+      "answer": "3/4, because it is a real and rational number that is neither an integer nor irrational.",
+      "hints": [
+        "To disprove the statement, find a real number that is NOT an integer and NOT irrational.",
+        "Which real numbers live inside the rational room outside the integer box?"
+      ],
+      "solution": [
+        "The statement skips rational numbers that are not integers—such as fractions and terminating or repeating decimals.",
+        "3/4 is real and rational, yet it is neither an integer nor irrational, proving the statement false."
+      ],
+      "wrong": [
+        {
+          "answer": "-5, because it is negative.",
+          "feedback": "-5 IS an integer, so it fits the claim instead of disproving it."
+        },
+        {
+          "answer": "π, because it is irrational.",
+          "feedback": "π IS irrational, so it fits the claim instead of disproving it."
+        },
+        {
+          "answer": "√25, because it is a square root.",
+          "feedback": "√25 simplifies to 5, which IS an integer!"
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which expression equals a rational number?",
+      "kind": "multiple_choice",
+      "choices": [
+        "√49 − 3",
+        "√5 + 2",
+        "3π",
+        "0.212212221..."
+      ],
+      "answer": "√49 − 3",
+      "hints": [
+        "Look for a square root of a perfect square so the radical disappears.",
+        "Evaluate √49 first, then subtract 3."
+      ],
+      "solution": [
+        "√49 − 3 = 7 − 3 = 4, which is a rational number (4/1).",
+        "√5 + 2, 3π, and 0.212212221... never terminate or repeat, so they are irrational."
+      ],
+      "wrong": [
+        {
+          "answer": "√5 + 2",
+          "feedback": "Adding 2 to irrational √5 shifts the whole-number part without stopping the non-repeating decimal."
+        },
+        {
+          "answer": "3π",
+          "feedback": "Multiplying irrational π by 3 still produces an irrational number."
+        },
+        {
+          "answer": "0.212212221...",
+          "feedback": "The blocks 21, 221, 2221 keep growing, so no fixed block repeats forever."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "How many of these 4 numbers are irrational: √30, -2/9, 0.777... repeating, π/2?",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "Check each number: can it be written as a fraction of two integers?",
+        "Remember that repeating decimals are rational, while non-perfect-square roots and π expressions are irrational."
+      ],
+      "solution": [
+        "-2/9 is a fraction of integers (rational) and 0.777... repeating = 7/9 (rational).",
+        "√30 (30 is not a perfect square) and π/2 are irrational.",
+        "So 2 of the 4 numbers are irrational."
+      ],
+      "wrong": [
+        {
+          "answer": "1",
+          "feedback": "Check both √30 and π/2—neither one can be written as a ratio of two integers."
+        },
+        {
+          "answer": "3",
+          "feedback": "Repeating decimals like 0.777... repeating equal fractions (7/9), so they are rational."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Suppose n is a positive integer that is NOT a perfect square. Which statement is ALWAYS true about -√n?",
+      "kind": "multiple_choice",
+      "choices": [
+        "It is an irrational real number.",
+        "It is an integer.",
+        "It is a rational number because it is negative.",
+        "It is a whole number."
+      ],
+      "answer": "It is an irrational real number.",
+      "hints": [
+        "Try a couple of examples for n, like n = 2 or n = 10, so -√n is -√2 or -√10.",
+        "Because n > 0, -√n is a real number—and since n is not a perfect square, can √n be written as a fraction?"
+      ],
+      "solution": [
+        "Because n is positive, √n is a real number, and putting a minus sign in front keeps -√n real.",
+        "Because n is a positive integer that is NOT a perfect square, √n is irrational, and its opposite -√n is also an irrational real number."
+      ],
+      "wrong": [
+        {
+          "answer": "It is an integer.",
+          "feedback": "Test n = 2: -√2 ≈ -1.414..., which is not an integer."
+        },
+        {
+          "answer": "It is a rational number because it is negative.",
+          "feedback": "Negative numbers can still be irrational—for example, -√2 and -π."
+        },
+        {
+          "answer": "It is a whole number.",
+          "feedback": "Whole numbers are 0, 1, 2, 3, ..., which are never negative and never non-perfect-square roots."
+        }
+      ]
+    }
+  ]
+}

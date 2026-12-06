@@ -1,0 +1,818 @@
+{
+  "version": 2,
+  "skill_id": "8.order-real-numbers",
+  "title": "Compare and Order Real Numbers",
+  "hook": "Four drone pilots on the school STEM team recorded their flight distances in completely different formats: √50 meters, 7.1 meters, 22/3 meters, and 2π meters. When a leaderboard mixes square roots, π, fractions, and decimals, you cannot sort it at a glance! How can you compare and order mixed real numbers accurately—even when two values sit right next to each other?",
+  "goal": "I can compare and order lists of real numbers that mix square roots, π, fractions, repeating decimals, and negative numbers.",
+  "vocabulary": [
+    {
+      "term": "benchmark",
+      "meaning": "a familiar number or decimal used as a reference point when comparing sizes",
+      "example": "Using 7 as a benchmark shows right away that √50 > 7 and 2π < 7."
+    },
+    {
+      "term": "inequality symbol",
+      "meaning": "a math symbol (<, >, ≤, ≥) that shows how two numbers compare in size",
+      "example": "√50 < 7.1 means √50 is less than 7.1."
+    },
+    {
+      "term": "ascending order",
+      "meaning": "arranging numbers from least to greatest (left to right on a number line)",
+      "example": "2π, √50, 7.1, 22/3 is in ascending order."
+    },
+    {
+      "term": "descending order",
+      "meaning": "arranging numbers from greatest to least (right to left on a number line)",
+      "example": "22/3, 7.1, √50, 2π is in descending order."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Estimate √28 to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "5.3",
+      "hints": [
+        "28 sits between 25 (5^2) and 36 (6^2), closer to 25. Start by squaring a low tenth like 5.2 (5.2^2 = 27.04) and move up.",
+        "Trap 28 between two consecutive tenths' squares (27.04 and 28.09), then compare 28 with the halfway square 27.5625 to decide whether to round up or down."
+      ],
+      "solution": [
+        "5.2^2 = 27.04 and 5.3^2 = 28.09, so 5.2 < √28 < 5.3.",
+        "5.25^2 = 27.5625 < 28, so √28 > 5.25.",
+        "To the nearest tenth, √28 rounds to 5.3."
+      ],
+      "wrong": [
+        {
+          "answer": "5.2",
+          "feedback": "Check 5.25^2 = 27.5625. Because 28 is greater than 27.5625, √28 is past 5.25 and rounds up."
+        },
+        {
+          "answer": "5.4",
+          "feedback": "Squaring the tenth right below 5.4 already gives 28.09, which is larger than 28—so √28 must be less than 5.4."
+        },
+        {
+          "answer": "14",
+          "feedback": "√28 is not 28 ÷ 2. Test decimals whose square is close to 28."
+        }
+      ]
+    },
+    {
+      "question": "Estimate 2π to the nearest tenth. Use 3.14 for π.",
+      "kind": "numeric",
+      "answer": "6.3",
+      "hints": [
+        "Multiply 2 × 3.14 first.",
+        "Look at the hundredths digit of 6.28 to round to the nearest tenth."
+      ],
+      "solution": [
+        "2 × 3.14 = 6.28.",
+        "Since the hundredths digit is 8 (5 or more), 6.28 rounds up to 6.3."
+      ],
+      "wrong": [
+        {
+          "answer": "6.2",
+          "feedback": "Look at the hundredths digit of 6.28—because 8 ≥ 5, round the tenths digit up."
+        },
+        {
+          "answer": "6.4",
+          "feedback": "Multiply 2 × 3.14 = 6.28 and check the hundredths digit (8 ≥ 5) to decide which way to round."
+        },
+        {
+          "answer": "3.1",
+          "feedback": "That is π alone—remember to multiply by 2 for 2π."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Convert every number onto one decimal yardstick",
+      "read": [
+        "To compare a mixed list like `√50`, `7.1`, `22/3`, and `2π`, put every number onto one common **decimal yardstick**.",
+        "Convert fractions by dividing (`22 ÷ 3 = 7.333...`), replace `π` with `3.14` (`2 × 3.14 = 6.28`), and estimate square roots beyond the tenths place whenever two numbers look close! Watch why: `√50 ≈ 7.07` and `7.1` BOTH round to `7.1` at the tenths place—stopping at tenths would create a false tie!",
+        "Going to the **hundredths place** (`7.07` vs. `7.10`) breaks the tie right away: `7.07 < 7.10`, so `√50 < 7.1`. Finally, write your sorted list using the **original numbers** from the question."
+      ],
+      "model": {
+        "caption": "Putting √50, 7.1, 22/3, and 2π onto one decimal yardstick (using π ≈ 3.14)",
+        "rows": [
+          ["Original number", "How to convert", "To hundredths", "Rank (least → greatest)"],
+          ["2π", "2 × 3.14", "≈ 6.28", "1st"],
+          ["√50", "7.07^2 = 49.9849 < 50 < 7.08^2 = 50.1264", "≈ 7.07", "2nd"],
+          ["7.1", "Pad with a zero", "7.10", "3rd"],
+          ["22/3", "22 ÷ 3 = 7.333...", "≈ 7.33", "4th"]
+        ]
+      },
+      "example": {
+        "problem": "Order √50, 7.1, 22/3, and 2π from least to greatest. (Use 3.14 for π.)",
+        "steps": [
+          {
+            "say": "Convert 2π and 22/3 to decimals: 2π ≈ 2 × 3.14 = 6.28, and 22/3 = 22 ÷ 3 = 7.333....",
+            "why": "Decimals let us line up ones, tenths, and hundredths directly."
+          },
+          {
+            "say": "Compare √50 to 7.10: since 7.07^2 = 49.9849 < 50 < 7.1^2 = 50.41, we see √50 ≈ 7.07.",
+            "why": "We needed hundredths because √50 rounds to 7.1 at the tenths place, which would tie with 7.1."
+          },
+          {
+            "say": "Compare the decimals from least to greatest: 6.28 < 7.07 < 7.10 < 7.333....",
+            "why": "Check each digit from left to right."
+          },
+          {
+            "say": "Rewrite using the original expressions: 2π, √50, 7.1, 22/3.",
+            "why": "Sorted lists should always display the original numbers given."
+          }
+        ],
+        "answer": "2π, √50, 7.1, 22/3"
+      },
+      "try_it": [
+        {
+          "question": "Order from least to greatest: √19, 4.3, 13/3, π + 1. (Use 3.14 for π.)",
+          "kind": "multiple_choice",
+          "choices": [
+            "π + 1, 4.3, 13/3, √19",
+            "π + 1, 4.3, √19, 13/3",
+            "4.3, π + 1, 13/3, √19",
+            "π + 1, 13/3, 4.3, √19"
+          ],
+          "answer": "π + 1, 4.3, 13/3, √19",
+          "hints": [
+            "Convert π + 1 (≈ 4.14) and 13/3 (13 ÷ 3 = 4.333...) to hundredths first.",
+            "Compare √19 to 13/3 ≈ 4.333... by checking 4.35^2 = 18.9225."
+          ],
+          "solution": [
+            "π + 1 ≈ 3.14 + 1 = 4.14.",
+            "4.3 = 4.30, and 13/3 = 4.333....",
+            "Check √19: 4.35^2 = 18.9225 < 19, so √19 > 4.35 (≈ 4.36).",
+            "Order from least to greatest: π + 1, 4.3, 13/3, √19."
+          ],
+          "wrong": [
+            {
+              "answer": "π + 1, 4.3, √19, 13/3",
+              "feedback": "Compare √19 and 13/3 ≈ 4.333... to hundredths: 4.35^2 = 18.9225 < 19, so √19 > 4.35 > 4.333...."
+            },
+            {
+              "answer": "4.3, π + 1, 13/3, √19",
+              "feedback": "Compute π + 1 ≈ 3.14 + 1 = 4.14, which is smaller than 4.30."
+            },
+            {
+              "answer": "π + 1, 13/3, 4.3, √19",
+              "feedback": "Divide 13 ÷ 3 = 4.333..., which is greater than 4.30 (4.3)."
+            }
+          ]
+        },
+        {
+          "question": "Which symbol makes the statement true: √65 ___ 8.05?",
+          "kind": "multiple_choice",
+          "choices": [
+            ">",
+            "<",
+            "="
+          ],
+          "answer": ">",
+          "hints": [
+            "Since both numbers round to 8.1 at the tenths place, look at the hundredths place by squaring 8.05.",
+            "Compute 8.05 × 8.05 and compare the result with 65."
+          ],
+          "solution": [
+            "8.05^2 = 64.8025.",
+            "Because 65 > 64.8025, √65 > 8.05 (√65 ≈ 8.062).",
+            "So the true symbol is >."
+          ],
+          "wrong": [
+            {
+              "answer": "<",
+              "feedback": "Check 8.05^2 = 64.8025. Since 65 is greater than 64.8025, √65 is greater than 8.05."
+            },
+            {
+              "answer": "=",
+              "feedback": "8.05 is a terminating rational decimal, while √65 is irrational—they cannot be equal (and 8.05^2 ≠ 65)."
+            }
+          ]
+        }
+      ],
+      "mentor": "When two numbers agree in the tenths place, push one digit farther to hundredths—or square the decimal—so you never get fooled by a rounding tie!"
+    },
+    {
+      "heading": "Breaking close ties by squaring",
+      "read": [
+        "Estimating square roots to hundredths takes extra work. Here is a shortcut whenever you compare a **positive** square root `√a` with another positive number `b`: **square both numbers**!",
+        "Why does that work? For positive numbers, a larger number always has a larger square. So comparing `√50` and `7.1` becomes comparing `(√50)^2 = 50` and `7.1^2 = 50.41`. Since `50 < 50.41`, we know `√50 < 7.1` in one multiplication!",
+        "The same trick works with fractions and mixed numbers! To compare `√38` and `6 1/6`, rewrite `6 1/6` as `37/6` and square both: `(√38)^2 = 38` and `(37/6)^2 = 1,369/36 = 38 1/36`. Even though the gap is tiny, squaring spots immediately that `38 < 38 1/36`, so `√38 < 6 1/6`."
+      ],
+      "model": {
+        "caption": "Comparing positive numbers quickly by squaring both sides",
+        "rows": [
+          ["Pair to compare", "Square the left side", "Square the right side", "Conclusion"],
+          ["√50 vs. 7.1", "(√50)^2 = 50", "7.1^2 = 50.41", "50 < 50.41 → √50 < 7.1"],
+          ["√20 vs. 9/2", "(√20)^2 = 20", "(9/2)^2 = 81/4 = 20.25", "20 < 20.25 → √20 < 9/2"],
+          ["√38 vs. 6.15", "(√38)^2 = 38", "6.15^2 = 37.8225", "38 > 37.8225 → √38 > 6.15"]
+        ]
+      },
+      "example": {
+        "problem": "Which is greater: √38 or 6 1/6?",
+        "steps": [
+          {
+            "say": "Rewrite the mixed number as an improper fraction: 6 1/6 = 37/6.",
+            "why": "An improper fraction is much cleaner to square than a mixed number."
+          },
+          {
+            "say": "Square both positive numbers: (√38)^2 = 38, and (37/6)^2 = 1,369/36.",
+            "why": "Squaring removes the square root so we can compare exact values."
+          },
+          {
+            "say": "Convert 1,369/36 to a mixed number: 36 × 38 = 1,368, so 1,369/36 = 38 1/36.",
+            "why": "Comparing 38 and 38 1/36 shows which square is larger."
+          },
+          {
+            "say": "Since 38 < 38 1/36, the original comparison keeps the same direction: √38 < 6 1/6.",
+            "why": "6 1/6 has the larger square, so 6 1/6 is greater."
+          }
+        ],
+        "answer": "6 1/6 is greater than √38."
+      },
+      "try_it": [
+        {
+          "question": "Which number is greater: √42 or 6.48?",
+          "kind": "multiple_choice",
+          "choices": [
+            "√42",
+            "6.48",
+            "They are equal"
+          ],
+          "answer": "√42",
+          "hints": [
+            "Square both positive numbers instead of estimating √42 to hundredths.",
+            "Compute 6.48 × 6.48 carefully and compare it with 42."
+          ],
+          "solution": [
+            "(√42)^2 = 42.",
+            "6.48^2 = 41.9904.",
+            "Since 42 > 41.9904, √42 is greater than 6.48."
+          ],
+          "wrong": [
+            {
+              "answer": "6.48",
+              "feedback": "Multiply 6.48 × 6.48 = 41.9904—since 41.9904 is slightly less than 42, 6.48 is the smaller number."
+            },
+            {
+              "answer": "They are equal",
+              "feedback": "6.48 is rational and √42 is irrational, so they cannot be equal (and 6.48^2 = 41.9904 ≠ 42)."
+            }
+          ]
+        },
+        {
+          "question": "Order from GREATEST to LEAST: √10, 3.16, 16/5, π. (Use 3.14 for π.)",
+          "kind": "multiple_choice",
+          "choices": [
+            "16/5, √10, 3.16, π",
+            "16/5, 3.16, √10, π",
+            "√10, 16/5, 3.16, π",
+            "16/5, √10, π, 3.16"
+          ],
+          "answer": "16/5, √10, 3.16, π",
+          "hints": [
+            "Convert 16/5 (= 3.20) and π (≈ 3.14) to decimals, and read carefully: this asks for GREATEST to LEAST!",
+            "Break the close tie between √10 and 3.16 by squaring 3.16: 3.16^2 = 9.9856."
+          ],
+          "solution": [
+            "16/5 = 3.20, and π ≈ 3.14.",
+            "Compare √10 and 3.16 by squaring: 3.16^2 = 9.9856 < 10 < 3.20^2 = 10.24, so 3.16 < √10 < 3.20.",
+            "From greatest to least: 16/5, √10, 3.16, π."
+          ],
+          "wrong": [
+            {
+              "answer": "16/5, 3.16, √10, π",
+              "feedback": "Check 3.16^2 = 9.9856. Since 10 > 9.9856, √10 is greater than 3.16."
+            },
+            {
+              "answer": "√10, 16/5, 3.16, π",
+              "feedback": "Check 16/5 = 3.20 and 3.20^2 = 10.24 > 10, so 16/5 is greater than √10."
+            },
+            {
+              "answer": "16/5, √10, π, 3.16",
+              "feedback": "Compare π ≈ 3.14 with 3.16—3.16 is larger than 3.14."
+            }
+          ]
+        }
+      ],
+      "mentor": "Squaring is a superpower for close comparisons—remember it only keeps the same order when BOTH numbers are positive!"
+    },
+    {
+      "heading": "Ordering negative real numbers",
+      "read": [
+        "When negative signs show up, the order on the number line **flips**! A negative number with a larger positive size sits **farther to the left**, making it **smaller** (`-7.5 < -7.1`).",
+        "To compare negative real numbers without getting tripped up, follow two steps: first compare their **positive sizes** (using decimals or squaring), and then **reverse the order** when you put the negative signs back.",
+        "Watch how that works with `-√50` and `-7.1`: we already know `7.07 < 7.10` (`√50 < 7.1`). Putting the negative signs back flips the inequality: `-7.07 > -7.10`, so `-√50 > -7.1` (`-7.1` is farther left and smaller)."
+      ],
+      "model": {
+        "caption": "How negative signs flip the order on a number line (using π ≈ 3.14)",
+        "rows": [
+          ["Positive sizes (least → greatest)", "Decimal approximations", "Negative numbers (least → greatest)"],
+          ["6.20 < 6.25 < 6.28", "6.2 < 25/4 < 2π", "-2π < -25/4 < -6.2"],
+          ["(Wait: check √38 ≈ 6.16)", "√38 < 6.2 < 25/4 < 2π", "-2π < -25/4 < -6.2 < -√38"]
+        ]
+      },
+      "example": {
+        "problem": "Order -√29, -5.4, -16/3, and -√28 from least to greatest.",
+        "steps": [
+          {
+            "say": "First compare the positive values: 16/3 = 5.333..., 5.4 = 5.40, √28 ≈ 5.29 (5.3^2 = 28.09), and √29 ≈ 5.39 (5.39^2 = 29.0521).",
+            "why": "Finding positive sizes first keeps decimals and squaring straightforward."
+          },
+          {
+            "say": "Check the close tie between √29 and 5.4: 5.4^2 = 29.16 > 29, so √29 < 5.4.",
+            "why": "Squaring positive 5.4 proves 5.4 is larger than √29."
+          },
+          {
+            "say": "Order the positive values from least to greatest: √28 < 16/3 < √29 < 5.4.",
+            "why": "5.29 < 5.333... < 5.385... < 5.40."
+          },
+          {
+            "say": "Flip the order when restoring the negative signs: -5.4, -√29, -16/3, -√28.",
+            "why": "The number with the largest positive size (-5.4) sits farthest left on the number line, so it is the least."
+          }
+        ],
+        "answer": "-5.4, -√29, -16/3, -√28"
+      },
+      "try_it": [
+        {
+          "question": "Which symbol makes the statement true: -√15 ___ -3.9?",
+          "kind": "multiple_choice",
+          "choices": [
+            ">",
+            "<",
+            "="
+          ],
+          "answer": ">",
+          "hints": [
+            "Compare the positive values √15 and 3.9 first by squaring 3.9.",
+            "3.9^2 = 15.21 > 15, so √15 < 3.9. What happens when you make both negative?"
+          ],
+          "solution": [
+            "Compare positives: 3.9^2 = 15.21 > 15, so √15 < 3.9 (√15 ≈ 3.87).",
+            "Flipping the signs reverses the inequality: -3.87 > -3.90, so -√15 > -3.9."
+          ],
+          "wrong": [
+            {
+              "answer": "<",
+              "feedback": "Because √15 ≈ 3.87 < 3.9, putting negative signs in front reverses the order: -3.87 is to the right of -3.9."
+            },
+            {
+              "answer": "=",
+              "feedback": "3.9^2 = 15.21 ≠ 15, so -√15 and -3.9 are not equal."
+            }
+          ]
+        },
+        {
+          "question": "Order from least to greatest: -π, -3.2, -√10, -13/4. (Use 3.14 for π.)",
+          "kind": "multiple_choice",
+          "choices": [
+            "-13/4, -3.2, -√10, -π",
+            "-π, -√10, -3.2, -13/4",
+            "-3.2, -13/4, -√10, -π",
+            "-13/4, -√10, -3.2, -π"
+          ],
+          "answer": "-13/4, -3.2, -√10, -π",
+          "hints": [
+            "Compare the positive sizes first: π ≈ 3.14, √10 ≈ 3.16, 3.2 = 3.20, and 13/4 = 3.25.",
+            "Remember that least to greatest for negatives means starting with the number farthest to the left of 0."
+          ],
+          "solution": [
+            "Positive values: π ≈ 3.14 < √10 ≈ 3.16 (3.2^2 = 10.24 > 10) < 3.20 < 13/4 = 3.25.",
+            "Reverse the order for negative numbers: -13/4, -3.2, -√10, -π."
+          ],
+          "wrong": [
+            {
+              "answer": "-π, -√10, -3.2, -13/4",
+              "feedback": "That order goes from greatest to least! For negative numbers, -3.25 is farther left (smaller) than -3.14."
+            },
+            {
+              "answer": "-3.2, -13/4, -√10, -π",
+              "feedback": "Convert 13/4 = 3.25. Since 3.25 > 3.20, -13/4 sits farther left than -3.2."
+            },
+            {
+              "answer": "-13/4, -√10, -3.2, -π",
+              "feedback": "Compare √10 and 3.2 by squaring: 3.2^2 = 10.24 > 10, so √10 < 3.2, which means -3.2 < -√10."
+            }
+          ]
+        }
+      ],
+      "mentor": "Never square negative numbers directly to compare them—compare their positive sizes first, then reverse the inequality when you put the minus signs back!"
+    }
+  ],
+  "mistake": {
+    "problem": "Tariq ordered -√17, -4.1, and -π from least to greatest (using 3.14 for π).",
+    "work": [
+      "π ≈ 3.14, 4.1 = 4.10, and √17 ≈ 4.12 (since 4.1^2 = 16.81 < 17).",
+      "3.14 < 4.10 < 4.12",
+      "Answer (least to greatest): -π, -4.1, -√17"
+    ],
+    "what_went_wrong": "Tariq compared the positive values correctly (3.14 < 4.10 < 4.12), then forgot that negative signs flip the order on a number line! His list actually goes from greatest to least.",
+    "fix": "Reverse the positive order when restoring the minus signs: -4.12... is farthest left, so least to greatest is -√17, -4.1, -π."
+  },
+  "summary": [
+    "To order mixed real numbers, convert fractions and π expressions to decimals and estimate square roots—using hundredths whenever tenths tie.",
+    "To break a close tie between a positive square root √a and a positive decimal or fraction b, square both numbers and compare a with b^2.",
+    "For negative numbers, compare their positive sizes first, then reverse the order because numbers farther from 0 to the left are smaller."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Order from least to greatest: √28, 5.25, 16/3, π + 2. (Use 3.14 for π.)",
+      "kind": "multiple_choice",
+      "choices": [
+        "π + 2, 5.25, √28, 16/3",
+        "π + 2, √28, 5.25, 16/3",
+        "5.25, π + 2, √28, 16/3",
+        "π + 2, 5.25, 16/3, √28"
+      ],
+      "answer": "π + 2, 5.25, √28, 16/3",
+      "hints": [
+        "Convert π + 2 (≈ 5.14) and 16/3 (5.333...) to decimals.",
+        "Square 5.25 (= 27.5625) and 5.333... (≈ 28.44) to place √28."
+      ],
+      "solution": [
+        "π + 2 ≈ 3.14 + 2 = 5.14, 5.25 = 5.25, and 16/3 = 5.333....",
+        "Since 5.25^2 = 27.5625 < 28 < 5.3^2 = 28.09, √28 ≈ 5.29 sits between 5.25 and 5.333....",
+        "Order from least to greatest: π + 2, 5.25, √28, 16/3."
+      ],
+      "wrong": [
+        {
+          "answer": "π + 2, √28, 5.25, 16/3",
+          "feedback": "Compare 5.25 and √28 by squaring: 5.25^2 = 27.5625 < 28, so 5.25 < √28."
+        },
+        {
+          "answer": "5.25, π + 2, √28, 16/3",
+          "feedback": "π + 2 ≈ 3.14 + 2 = 5.14, which is less than 5.25."
+        },
+        {
+          "answer": "π + 2, 5.25, 16/3, √28",
+          "feedback": "Check 5.3^2 = 28.09 > 28, so √28 < 5.3 < 5.333... = 16/3."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which inequality is true?",
+      "kind": "multiple_choice",
+      "choices": [
+        "√70 < 8.4",
+        "√70 > 8.4",
+        "√70 < 8.3",
+        "√70 = 8.4"
+      ],
+      "answer": "√70 < 8.4",
+      "hints": [
+        "Square 8.3 and 8.4 to compare them directly with 70.",
+        "8.3^2 = 68.89 and 8.4^2 = 70.56."
+      ],
+      "solution": [
+        "8.3^2 = 68.89 < 70 and 8.4^2 = 70.56 > 70.",
+        "Therefore 8.3 < √70 < 8.4, so √70 < 8.4 is true."
+      ],
+      "wrong": [
+        {
+          "answer": "√70 > 8.4",
+          "feedback": "Check 8.4^2 = 70.56. Because 70 < 70.56, √70 is less than 8.4."
+        },
+        {
+          "answer": "√70 < 8.3",
+          "feedback": "Check 8.3^2 = 68.89. Because 70 > 68.89, √70 is greater than 8.3."
+        },
+        {
+          "answer": "√70 = 8.4",
+          "feedback": "8.4^2 = 70.56 ≠ 70, and √70 is irrational while 8.4 is rational."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Order from least to greatest: -√45, -6.7, -2π, -20/3. (Use 3.14 for π.)",
+      "kind": "multiple_choice",
+      "choices": [
+        "-√45, -6.7, -20/3, -2π",
+        "-6.7, -√45, -20/3, -2π",
+        "-2π, -20/3, -6.7, -√45",
+        "-√45, -20/3, -6.7, -2π"
+      ],
+      "answer": "-√45, -6.7, -20/3, -2π",
+      "hints": [
+        "Compare the positive sizes first: 2π ≈ 6.28, 20/3 = 6.666..., 6.7 = 6.70, and check 6.7^2 = 44.89.",
+        "Reverse the positive order when you put the negative signs back!"
+      ],
+      "solution": [
+        "Positive values: 2π ≈ 6.28 < 20/3 = 6.666... < 6.70 < √45 (since 6.7^2 = 44.89 < 45).",
+        "Reverse for negative numbers (least to greatest): -√45, -6.7, -20/3, -2π."
+      ],
+      "wrong": [
+        {
+          "answer": "-6.7, -√45, -20/3, -2π",
+          "feedback": "Square 6.7 to compare with √45: 6.7^2 = 44.89 < 45, so √45 > 6.7, which makes -√45 < -6.7."
+        },
+        {
+          "answer": "-2π, -20/3, -6.7, -√45",
+          "feedback": "That order is greatest to least—for negative numbers, -√45 ≈ -6.71 sits farthest left."
+        },
+        {
+          "answer": "-√45, -20/3, -6.7, -2π",
+          "feedback": "Divide 20 ÷ 3 = 6.666..., which is less than 6.70, so -6.7 sits to the left of -20/3."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which list is ordered from GREATEST to LEAST? (Use 3.14 for π.)",
+      "kind": "multiple_choice",
+      "choices": [
+        "37/5, 2π + 1, √52, 7.2",
+        "37/5, √52, 2π + 1, 7.2",
+        "7.2, √52, 2π + 1, 37/5",
+        "2π + 1, 37/5, √52, 7.2"
+      ],
+      "answer": "37/5, 2π + 1, √52, 7.2",
+      "hints": [
+        "Convert 37/5 (= 7.40) and 2π + 1 (≈ 7.28) to decimals, and check 7.2^2 = 51.84.",
+        "Watch the direction: GREATEST to LEAST!"
+      ],
+      "solution": [
+        "37/5 = 7.40, 2π + 1 ≈ 6.28 + 1 = 7.28, and 7.2 = 7.20.",
+        "Check √52: 7.2^2 = 51.84 < 52 < 7.25^2 = 52.5625, so √52 ≈ 7.21.",
+        "From greatest to least: 37/5, 2π + 1, √52, 7.2."
+      ],
+      "wrong": [
+        {
+          "answer": "37/5, √52, 2π + 1, 7.2",
+          "feedback": "Check 7.25^2 = 52.5625 > 52, so √52 < 7.25 < 7.28 ≈ 2π + 1."
+        },
+        {
+          "answer": "7.2, √52, 2π + 1, 37/5",
+          "feedback": "That list goes from least to greatest, while the question asks for GREATEST to LEAST."
+        },
+        {
+          "answer": "2π + 1, 37/5, √52, 7.2",
+          "feedback": "Divide 37 ÷ 5 = 7.4, which is larger than 2π + 1 ≈ 7.28."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Four hikers compare their morning trail distances: √34 miles, 5.8 miles, 17/3 miles, and 2π − 0.5 miles. (Use 3.14 for π.) Which distance is the LONGEST?",
+      "kind": "multiple_choice",
+      "choices": [
+        "√34 miles",
+        "5.8 miles",
+        "17/3 miles",
+        "2π − 0.5 miles"
+      ],
+      "answer": "√34 miles",
+      "hints": [
+        "Convert 17/3 and 2π − 0.5 to decimals first.",
+        "Compare √34 with 5.8 by squaring 5.8: 5.8^2 = 33.64."
+      ],
+      "solution": [
+        "17/3 = 5.666... miles, 2π − 0.5 ≈ 6.28 − 0.5 = 5.78 miles, and 5.8 = 5.80 miles.",
+        "Check √34 vs. 5.8: 5.8^2 = 33.64 < 34, so √34 > 5.8 (≈ 5.83 miles).",
+        "The longest trail distance is √34 miles."
+      ],
+      "wrong": [
+        {
+          "answer": "5.8 miles",
+          "feedback": "Square 5.8 to compare with √34: 5.8^2 = 33.64, which is less than 34!"
+        },
+        {
+          "answer": "17/3 miles",
+          "feedback": "17 ÷ 3 = 5.666..., which is shorter than 5.8 miles."
+        },
+        {
+          "answer": "2π − 0.5 miles",
+          "feedback": "2(3.14) − 0.5 = 5.78 miles, which is shorter than 5.8 miles."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "In a science lab freeze test, four samples reached temperatures of -√12°C, -3.5°C, -π°C, and -10/3°C. (Use 3.14 for π.) Which sample was the COLDEST (lowest temperature)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "-3.5°C",
+        "-√12°C",
+        "-π°C",
+        "-10/3°C"
+      ],
+      "answer": "-3.5°C",
+      "hints": [
+        "The coldest temperature is the LEAST (most negative) number—the one with the LARGEST positive value.",
+        "Compare 3.5^2 = 12.25 with 12, and convert π ≈ 3.14 and 10/3 = 3.333...."
+      ],
+      "solution": [
+        "Compare positive sizes: π ≈ 3.14, 10/3 = 3.333..., √12 ≈ 3.46 (since 3.5^2 = 12.25 > 12), and 3.5 = 3.50.",
+        "3.5 is the largest positive size, so -3.5°C is the lowest (coldest) temperature."
+      ],
+      "wrong": [
+        {
+          "answer": "-√12°C",
+          "feedback": "Square 3.5: 3.5^2 = 12.25 > 12, so √12 < 3.5, meaning -√12°C is warmer than the coldest sample."
+        },
+        {
+          "answer": "-π°C",
+          "feedback": "-3.14°C is actually the warmest of the four temperatures!"
+        },
+        {
+          "answer": "-10/3°C",
+          "feedback": "-10/3 = -3.333...°C is higher (warmer) than the lowest temperature in the list."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A drone flies √60 meters north, then 2π meters east, and finally 3/4 meter south. Estimate √60 to the nearest tenth first, and use 3.14 for π. What is the total distance the drone flew, in meters?",
+      "kind": "numeric",
+      "answer": "14.73",
+      "hints": [
+        "Estimate √60 to the nearest tenth (7.7^2 = 59.29, 7.8^2 = 60.84, 7.75^2 = 60.0625).",
+        "Compute 2 × 3.14 and 3/4 = 0.75, then add all three leg distances together."
+      ],
+      "solution": [
+        "For √60: 7.7^2 = 59.29 and 7.8^2 = 60.84. Since 7.75^2 = 60.0625 > 60, √60 rounds to 7.7 meters.",
+        "East leg: 2 × 3.14 = 6.28 meters.",
+        "South leg: 3/4 = 0.75 meters.",
+        "Total distance: 7.7 + 6.28 + 0.75 = 14.73 meters."
+      ],
+      "wrong": [
+        {
+          "answer": "14.83",
+          "feedback": "Check √60: 7.75^2 = 60.0625 > 60, so √60 rounds to 7.7, not 7.8."
+        },
+        {
+          "answer": "13.98",
+          "feedback": "Don't forget to add the third leg (3/4 = 0.75 meter south)!"
+        },
+        {
+          "answer": "11.59",
+          "feedback": "Check the second leg: it is 2π ≈ 6.28 meters, not π ≈ 3.14 meters."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why is squaring both numbers a reliable way to compare √50 and 7.1?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Both numbers are positive, so the larger number always has the larger square: 50 < 50.41 proves √50 < 7.1.",
+        "Squaring turns irrational numbers into whole numbers.",
+        "Because 7.1 is positive, squaring works for any pair of numbers even if one is negative.",
+        "Squaring multiplies both numbers by 2, which keeps them in order."
+      ],
+      "answer": "Both numbers are positive, so the larger number always has the larger square: 50 < 50.41 proves √50 < 7.1.",
+      "hints": [
+        "Check what happens when you square two positive numbers vs. two negative numbers.",
+        "Verify (√50)^2 and 7.1^2."
+      ],
+      "solution": [
+        "For any two positive numbers, a < b if and only if a^2 < b^2.",
+        "Since (√50)^2 = 50 and 7.1^2 = 50.41, 50 < 50.41 proves √50 < 7.1 without needing more decimal places."
+      ],
+      "wrong": [
+        {
+          "answer": "Squaring turns irrational numbers into whole numbers.",
+          "feedback": "Squaring (√50) gives 50, yet squaring π gives π^2 (still irrational), and squaring 7.1 gives a decimal (50.41)."
+        },
+        {
+          "answer": "Because 7.1 is positive, squaring works for any pair of numbers even if one is negative.",
+          "feedback": "Watch out: -5 < 3, yet (-5)^2 = 25 > 3^2 = 9! Squaring only preserves order when both numbers are positive."
+        },
+        {
+          "answer": "Squaring multiplies both numbers by 2, which keeps them in order.",
+          "feedback": "Squaring multiplies a number by ITSELF (7.1 × 7.1), not by 2."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Maya says √39 is greater than 6.25 because 39 is 3 above 36. Which explanation checks her claim accurately?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Maya is wrong: 6.25^2 = 39.0625, which is greater than 39, so √39 < 6.25.",
+        "Maya is right: 6.25^2 = 38.75, which is less than 39, so √39 > 6.25.",
+        "Maya is right: 39 is closer to 36 than to 49, so √39 must be 6.25.",
+        "Maya is wrong because √39 is smaller than 6."
+      ],
+      "answer": "Maya is wrong: 6.25^2 = 39.0625, which is greater than 39, so √39 < 6.25.",
+      "hints": [
+        "Compute 6.25 × 6.25 carefully.",
+        "Compare 6.25^2 with (√39)^2 = 39."
+      ],
+      "solution": [
+        "6.25 × 6.25 = 39.0625.",
+        "Because 39 < 39.0625, taking square roots gives √39 < 6.25 (√39 ≈ 6.245), so Maya is wrong."
+      ],
+      "wrong": [
+        {
+          "answer": "Maya is right: 6.25^2 = 38.75, which is less than 39, so √39 > 6.25.",
+          "feedback": "Multiply 6.25 × 6.25 again: 625 × 625 = 390,625, so 6.25^2 = 39.0625."
+        },
+        {
+          "answer": "Maya is right: 39 is closer to 36 than to 49, so √39 must be 6.25.",
+          "feedback": "Being closer to 36 tells you √39 < 6.5, not that it exceeds 6.25—you must square 6.25 to check."
+        },
+        {
+          "answer": "Maya is wrong because √39 is smaller than 6.",
+          "feedback": "6^2 = 36 < 39, so √39 is greater than 6 (only slightly less than 6.25)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Estimate √88 to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "9.4",
+      "hints": [
+        "88 lies between 81 (9^2) and 100 (10^2). Start by squaring a low tenth like 9.3 (9.3^2 = 86.49) and test the next tenth.",
+        "Trap 88 between two consecutive tenths' squares (86.49 and 88.36), then compare 88 with the halfway square 87.4225 to decide how to round."
+      ],
+      "solution": [
+        "9.3^2 = 86.49 and 9.4^2 = 88.36, so 9.3 < √88 < 9.4.",
+        "9.35^2 = 87.4225 < 88, so √88 > 9.35.",
+        "To the nearest tenth, √88 rounds to 9.4."
+      ],
+      "wrong": [
+        {
+          "answer": "9.3",
+          "feedback": "Check 9.35^2 = 87.4225. Because 88 > 87.4225, √88 is past 9.35 and rounds up."
+        },
+        {
+          "answer": "9.5",
+          "feedback": "Squaring the tenth right below 9.5 already gives 88.36, which is greater than 88—so √88 must be less than 9.5."
+        },
+        {
+          "answer": "44",
+          "feedback": "√88 does not mean 88 ÷ 2. Test decimals near 9 whose square is close to 88."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "What is the closest whole number to √115?",
+      "kind": "numeric",
+      "answer": "11",
+      "hints": [
+        "Find the two perfect squares right below and above 115 (100 and 121).",
+        "Compare 115 to 100 and 121—which perfect square is 115 closer to?"
+      ],
+      "solution": [
+        "100 < 115 < 121, so 10 < √115 < 11.",
+        "115 − 100 = 15 and 121 − 115 = 6 (also 10.5^2 = 110.25 < 115).",
+        "Therefore √115 rounds to 11."
+      ],
+      "wrong": [
+        {
+          "answer": "10",
+          "feedback": "115 is 15 away from 100 and only 6 away from 121, so √115 is well past 10.5."
+        },
+        {
+          "answer": "12",
+          "feedback": "121 is already greater than 115, so √115 must be less than the square root of 121."
+        },
+        {
+          "answer": "57",
+          "feedback": "A square root is not half the number—find a whole number whose square is near 115."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Order these 5 real numbers from least to greatest: -√18, -4.25, -4 1/5, √17, 13/3.",
+      "kind": "multiple_choice",
+      "choices": [
+        "-4.25, -√18, -4 1/5, √17, 13/3",
+        "-√18, -4.25, -4 1/5, √17, 13/3",
+        "-4.25, -√18, -4 1/5, 13/3, √17",
+        "-4 1/5, -√18, -4.25, √17, 13/3"
+      ],
+      "answer": "-4.25, -√18, -4 1/5, √17, 13/3",
+      "hints": [
+        "Sort the three negative numbers separately from the two positive numbers.",
+        "Break the tight tie between 4.25 and √18 by squaring 4.25 (= 18.0625), and compare 13/3 = 4.333... with √17 by squaring 4.333... (or noticing 17 < 18 < 4.3^2)."
+      ],
+      "solution": [
+        "Negative sizes: 4 1/5 = 4.20, 4.25^2 = 18.0625 > 18 (so √18 ≈ 4.24 < 4.25). Reversing for negatives: -4.25 < -√18 < -4 1/5.",
+        "Positive numbers: √17 ≈ 4.12 (since 4.2^2 = 17.64 > 17), while 13/3 = 4.333.... So √17 < 13/3.",
+        "Full order from least to greatest: -4.25, -√18, -4 1/5, √17, 13/3."
+      ],
+      "wrong": [
+        {
+          "answer": "-√18, -4.25, -4 1/5, √17, 13/3",
+          "feedback": "Check 4.25^2 = 18.0625 > 18, so √18 < 4.25. With minus signs, -4.25 sits farther left than -√18."
+        },
+        {
+          "answer": "-4.25, -√18, -4 1/5, 13/3, √17",
+          "feedback": "Compare √17 and 13/3 = 4.333...: 4.2^2 = 17.64 > 17, so √17 < 4.2 < 4.333...."
+        },
+        {
+          "answer": "-4 1/5, -√18, -4.25, √17, 13/3",
+          "feedback": "Convert -4 1/5 = -4.20. On the number line, -4.25 sits to the left of -4.20, making -4.25 smaller."
+        }
+      ]
+    }
+  ]
+}
