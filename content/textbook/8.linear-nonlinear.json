@@ -1,0 +1,767 @@
+{
+  "version": 2,
+  "skill_id": "8.linear-nonlinear",
+  "title": "Linear and Nonlinear Functions",
+  "hook": "A music streaming plan charges $10 every single month—steady and predictable. Meanwhile, a viral video doubles its views every day: 1, 2, 4, 8, 16… Both follow a math rule, yet one grows at a steady pace and the other rockets upward! How can you tell from a table or an equation whether a function is linear or nonlinear?",
+  "goal": "I can decide whether a function given as a table or an equation is linear or nonlinear, and explain why.",
+  "vocabulary": [
+    {
+      "term": "linear function",
+      "meaning": "a function with a constant rate of change whose graph is a straight line, writable as y = mx + b",
+      "example": "y = 4x - 7 and y = 9 are linear functions."
+    },
+    {
+      "term": "nonlinear function",
+      "meaning": "a function whose rate of change is not constant, so its graph bends or curves",
+      "example": "y = x^2 and y = 2^x are nonlinear functions."
+    },
+    {
+      "term": "constant rate of change",
+      "meaning": "when the ratio (change in y) / (change in x) has the exact same value between every pair of points",
+      "example": "In (1, 5), (2, 8), (4, 14), the ratios 3/1 and 6/2 both equal 3."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "For the function y = x^2 + 5, what is the output y when x = -3?",
+      "kind": "numeric",
+      "answer": "14",
+      "hints": [
+        "Wrap -3 in parentheses before squaring: (-3)^2 = (-3)(-3).",
+        "Compute 9 + 5."
+      ],
+      "solution": [
+        "y = (-3)^2 + 5 = 9 + 5 = 14."
+      ],
+      "wrong": [
+        {
+          "answer": "-4",
+          "feedback": "Squaring -3 gives positive 9: (-3)(-3) = +9, not -9."
+        },
+        {
+          "answer": "-1",
+          "feedback": "(-3)^2 means (-3) × (-3) = 9, rather than 2 × (-3) = -6."
+        }
+      ]
+    },
+    {
+      "question": "What is the slope of the line passing through (2, -3) and (6, 9)?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Use m = (y2 - y1) / (x2 - x1).",
+        "Compute (9 - (-3)) / (6 - 2) = 12 / 4."
+      ],
+      "solution": [
+        "m = (9 - (-3)) / (6 - 2) = 12 / 4 = 3."
+      ],
+      "wrong": [
+        {
+          "answer": "1.5",
+          "feedback": "Watch the minus sign on -3: 9 - (-3) = 9 + 3 = 12, not 9 - 3."
+        },
+        {
+          "answer": "12",
+          "feedback": "12 is the rise (change in y). Divide by the run (6 - 2 = 4)."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Testing tables for a constant rate of change",
+      "read": [
+        "A function is **linear** if and only if its **rate of change `(change in y) / (change in x)` is constant** across the whole table. If that ratio changes even once, the function is **nonlinear**.",
+        "When the `x`-values go up by the same step (like `+1` each row), you can check whether the `y`-values go up or down by the same amount.",
+        "Watch out for **uneven `x`-steps**! If `x` jumps by `+1`, then `+2`, then `+3`, the `y`-jumps will look different even for a straight line—so always divide `(change in y) / (change in x)` for every interval."
+      ],
+      "model": {
+        "caption": "Checking tables with even and uneven x-steps",
+        "rows": [
+          ["Pairs (x, y)", "Ratios (change in y) / (change in x)", "Linear or nonlinear?"],
+          ["(1, 5), (2, 9), (3, 13), (4, 17)", "4/1 = 4, 4/1 = 4, 4/1 = 4", "Linear (constant rate 4)"],
+          ["(1, 1), (2, 4), (3, 9), (4, 16)", "3/1 = 3, 5/1 = 5, 7/1 = 7", "Nonlinear (rate keeps changing)"],
+          ["(1, 5), (2, 8), (4, 14), (7, 23)", "3/1 = 3, 6/2 = 3, 9/3 = 3", "Linear (every ratio equals 3!)"]
+        ]
+      },
+      "example": {
+        "problem": "Is the function shown by the points (0, 2), (2, 6), (5, 12), and (9, 20) linear or nonlinear?",
+        "steps": [
+          {
+            "say": "Check the first interval from (0, 2) to (2, 6): (6 - 2) / (2 - 0) = 4 / 2 = 2.",
+            "why": "Since the x-values jump by different amounts (2, 3, 4), compute the ratio for each step."
+          },
+          {
+            "say": "Check the second interval from (2, 6) to (5, 12): (12 - 6) / (5 - 2) = 6 / 3 = 2.",
+            "why": "Compare this ratio with the first ratio."
+          },
+          {
+            "say": "Check the third interval from (5, 12) to (9, 20): (20 - 12) / (9 - 5) = 8 / 4 = 2.",
+            "why": "Every interval must match before we conclude the function is linear."
+          },
+          {
+            "say": "Conclusion: Linear, because the rate of change is 2 for every interval.",
+            "why": "Even though the y-jumps were 4, 6, and 8, dividing by the x-jumps gave 2 every time."
+          }
+        ],
+        "answer": "Linear (constant rate of change of 2)."
+      },
+      "try_it": [
+        {
+          "question": "A function contains the pairs (1, 4), (2, 7), (3, 12), and (4, 19). Is it linear or nonlinear?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Nonlinear, because the rate of change increases from 3 to 5 to 7",
+            "Linear, because y increases every time x increases",
+            "Linear, because x increases by 1 each time",
+            "Nonlinear, because all outputs are positive"
+          ],
+          "answer": "Nonlinear, because the rate of change increases from 3 to 5 to 7",
+          "hints": [
+            "Find how much y changes each time x goes up by 1: 7 - 4, 12 - 7, 19 - 12.",
+            "Are those changes equal?"
+          ],
+          "solution": [
+            "For each +1 step in x, y increases by 3, then 5, then 7.",
+            "Because the rate of change is not constant, the function is nonlinear."
+          ],
+          "wrong": [
+            {
+              "answer": "Linear, because y increases every time x increases",
+              "feedback": "A linear function must increase by the exact same amount per unit of x, not merely go up."
+            },
+            {
+              "answer": "Linear, because x increases by 1 each time",
+              "feedback": "Even x-steps alone do not make a function linear—check the ratio (change in y) / (change in x)."
+            },
+            {
+              "answer": "Nonlinear, because all outputs are positive",
+              "feedback": "Linear functions can have all positive outputs too; what makes this nonlinear is the changing rate."
+            }
+          ]
+        },
+        {
+          "question": "A function contains the pairs (1, 10), (3, 18), (6, 30), and (10, 46). Is it linear or nonlinear?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Linear, because the ratio (change in y) / (change in x) is 4 for every interval",
+            "Nonlinear, because the y-values jump by 8, then 12, then 16",
+            "Nonlinear, because the x-values do not go up by 1",
+            "Linear, because every number is even"
+          ],
+          "answer": "Linear, because the ratio (change in y) / (change in x) is 4 for every interval",
+          "hints": [
+            "Notice that the x-values go up by 2, then 3, then 4.",
+            "Divide each change in y by its matching change in x: 8/2, 12/3, 16/4."
+          ],
+          "solution": [
+            "(18 - 10) / (3 - 1) = 8 / 2 = 4.",
+            "(30 - 18) / (6 - 3) = 12 / 3 = 4.",
+            "(46 - 30) / (10 - 6) = 16 / 4 = 4.",
+            "Every interval has rate of change 4, so the function is linear."
+          ],
+          "wrong": [
+            {
+              "answer": "Nonlinear, because the y-values jump by 8, then 12, then 16",
+              "feedback": "You must divide each change in y by its change in x, because the x-steps are 2, 3, and 4 instead of all 1."
+            },
+            {
+              "answer": "Nonlinear, because the x-values do not go up by 1",
+              "feedback": "A table of a linear function does not have to list x-values one by one—check the ratios."
+            },
+            {
+              "answer": "Linear, because every number is even",
+              "feedback": "Being even has nothing to do with linearity; it is linear because the rate of change is constant."
+            }
+          ]
+        }
+      ],
+      "mentor": "Uneven x-steps are the #1 trap in table questions! Always divide change in y by change in x before deciding."
+    },
+    {
+      "heading": "Spotting linear vs. nonlinear equations",
+      "read": [
+        "In equation form, a function is **linear** if and only if it can be rewritten in slope-intercept form **`y = mx + b`**—meaning `x` has an exponent of `1` (`x` itself, not `x^2` or `x^3`), `x` is not in a denominator, and `x` is not in an exponent.",
+        "Watch for disguised **linear** equations: `y = 9` (`y = 0x + 9`), `y = x / 4 + 3` (`y = (1/4)x + 3`), and `2x + 5y = 20` (`y = (-2/5)x + 4`) are all linear! Notice that `x` divided by a number (`x / 4`) is fine; `x` in the **denominator** (`4 / x`) is nonlinear.",
+        "Also watch for disguised **nonlinear** equations like `y = x(x + 4)`. When you distribute, it becomes `y = x^2 + 4x`, which has an `x^2` term!"
+      ],
+      "model": {
+        "caption": "Classifying equations as linear or nonlinear",
+        "rows": [
+          ["Equation", "Rewritten or clue", "Linear or nonlinear?"],
+          ["y = x / 4 + 3", "y = (1/4)x + 3 (matches y = mx + b)", "Linear"],
+          ["y = 9", "y = 0x + 9 (horizontal line)", "Linear"],
+          ["2x + 5y = 20", "y = (-2/5)x + 4", "Linear"],
+          ["y = x^2 - 5", "x has exponent 2", "Nonlinear"],
+          ["y = 2^x", "x is in the exponent", "Nonlinear"],
+          ["y = 12 / x", "x is in the denominator", "Nonlinear"]
+        ]
+      },
+      "example": {
+        "problem": "Classify each equation as linear or nonlinear: (a) y = (x / 5) - 7, (b) y = 5 / x, (c) y = 3(x - 4) + 1.",
+        "steps": [
+          {
+            "say": "(a) Rewrite x / 5 as (1/5)x: y = (1/5)x - 7 matches y = mx + b with m = 1/5 and b = -7.",
+            "why": "x is in the numerator with exponent 1, so (a) is linear."
+          },
+          {
+            "say": "(b) In y = 5 / x, the variable x is in the denominator.",
+            "why": "Dividing by x cannot be written as mx + b (the rate of change keeps changing), so (b) is nonlinear."
+          },
+          {
+            "say": "(c) Distribute 3: y = 3x - 12 + 1 = 3x - 11, which matches y = mx + b.",
+            "why": "Simplifying reveals a linear equation with m = 3 and b = -11."
+          }
+        ],
+        "answer": "(a) linear, (b) nonlinear, (c) linear."
+      },
+      "try_it": [
+        {
+          "question": "Which equation represents a nonlinear function?",
+          "kind": "multiple_choice",
+          "choices": ["y = x^2 - 4", "y = (3/4)x + 5", "y = 12", "3x + y = 9"],
+          "answer": "y = x^2 - 4",
+          "hints": [
+            "Look for an equation that cannot be written as y = mx + b.",
+            "Check the exponent on x in each equation."
+          ],
+          "solution": [
+            "In y = x^2 - 4, x is squared (exponent 2), so its rate of change is not constant—it is nonlinear.",
+            "The others all match y = mx + b: y = (3/4)x + 5, y = 0x + 12, and y = -3x + 9."
+          ],
+          "wrong": [
+            {
+              "answer": "y = (3/4)x + 5",
+              "feedback": "A fraction coefficient like 3/4 in front of x still gives a linear function in y = mx + b form."
+            },
+            {
+              "answer": "y = 12",
+              "feedback": "y = 12 is y = 0x + 12, a horizontal line with slope 0, which is linear."
+            },
+            {
+              "answer": "3x + y = 9",
+              "feedback": "Subtracting 3x gives y = -3x + 9, which is in y = mx + b form and therefore linear."
+            }
+          ]
+        },
+        {
+          "question": "Which equation represents a linear function?",
+          "kind": "multiple_choice",
+          "choices": ["y = x / 3 + 8", "y = 3 / x + 8", "y = 3^x + 8", "y = x(x + 3)"],
+          "answer": "y = x / 3 + 8",
+          "hints": [
+            "Remember the difference between x / 3 (dividing x by 3) and 3 / x (x in the denominator).",
+            "Distribute x(x + 3) to see what power of x appears."
+          ],
+          "solution": [
+            "y = x / 3 + 8 is the same as y = (1/3)x + 8, which fits y = mx + b.",
+            "The other three put x in a denominator (3 / x), in an exponent (3^x), or produce x^2 (x^2 + 3x)."
+          ],
+          "wrong": [
+            {
+              "answer": "y = 3 / x + 8",
+              "feedback": "Here x is in the denominator, which makes the rate of change vary (nonlinear)."
+            },
+            {
+              "answer": "y = 3^x + 8",
+              "feedback": "Putting x in the exponent makes the output multiply by 3 each step instead of adding a constant."
+            },
+            {
+              "answer": "y = x(x + 3)",
+              "feedback": "Distributing gives y = x^2 + 3x, which has an x^2 term and is nonlinear."
+            }
+          ]
+        }
+      ],
+      "mentor": "Here's a quick check: distribute parentheses and solve for y first. If you end up with y = mx + b (even if m = 0 or a fraction), it's linear!"
+    },
+    {
+      "heading": "How linear and nonlinear patterns grow",
+      "read": [
+        "Why do nonlinear functions like `y = x^2` and `y = 2^x` behave so differently from `y = mx + b`? Look at how their outputs change each time `x` goes up by `1`.",
+        "A **linear function** adds (or subtracts) the **same constant amount** each step. A **quadratic** function (`y = x^2`) increases by larger and larger amounts (`+3, +5, +7…`). An **exponential** function (`y = 2^x`) **multiplies** by a constant factor (`×2` each step), so it shoots up fast!",
+        "Real-world geometry and science use both: the **perimeter** of a square (`P = 4s`) is linear, while its **area** (`A = s^2`) is nonlinear."
+      ],
+      "model": {
+        "caption": "Comparing growth for x = 1, 2, 3, 4",
+        "rows": [
+          ["x", "Linear: y = 4x", "Quadratic: y = x^2", "Exponential: y = 2^x"],
+          ["1", "4", "1", "2"],
+          ["2", "8 (+4)", "4 (+3)", "4 (+2, ×2)"],
+          ["3", "12 (+4)", "9 (+5)", "8 (+4, ×2)"],
+          ["4", "16 (+4)", "16 (+7)", "16 (+8, ×2)"]
+        ]
+      },
+      "example": {
+        "problem": "A square garden has side length s feet. Its perimeter is P = 4s and its area is A = s^2. Test s = 1, 2, 3, 4 to see which formula is linear and which is nonlinear.",
+        "steps": [
+          {
+            "say": "Make pairs for P = 4s: (1, 4), (2, 8), (3, 12), (4, 16).",
+            "why": "Each +1 foot in side length adds 4 feet to the perimeter."
+          },
+          {
+            "say": "Make pairs for A = s^2: (1, 1), (2, 4), (3, 9), (4, 16).",
+            "why": "Check how much area increases for each +1 foot of side length."
+          },
+          {
+            "say": "P increases by a constant +4 every step (linear), whereas A increases by +3, then +5, then +7 (nonlinear).",
+            "why": "P = 4s fits y = mx + b, while A = s^2 has exponent 2 and a changing rate."
+          }
+        ],
+        "answer": "Perimeter P = 4s is linear; area A = s^2 is nonlinear."
+      },
+      "try_it": [
+        {
+          "question": "A bacteria sample starts with 1 cell at hour x = 0 and triples every hour, modeled by y = 3^x: (0, 1), (1, 3), (2, 9), (3, 27). Is y = 3^x linear or nonlinear?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Nonlinear, because the output triples instead of adding a constant amount each hour",
+            "Linear, because it multiplies by the same number 3 each hour",
+            "Linear, because x has no exponent shown on it",
+            "Nonlinear, because x = 0 gives y = 0"
+          ],
+          "answer": "Nonlinear, because the output triples instead of adding a constant amount each hour",
+          "hints": [
+            "Check the differences in y for each +1 hour: 3 - 1 = 2, 9 - 3 = 6, 27 - 9 = 18.",
+            "Linear functions add the same amount per step, rather than multiplying by the same factor."
+          ],
+          "solution": [
+            "From hour 0 to 1, y adds 2; from 1 to 2, y adds 6; from 2 to 3, y adds 18.",
+            "Multiplying by 3 each step gives a changing rate of change, so y = 3^x is nonlinear."
+          ],
+          "wrong": [
+            {
+              "answer": "Linear, because it multiplies by the same number 3 each hour",
+              "feedback": "Multiplying by a constant factor is exponential growth (nonlinear); linear functions ADD a constant amount each step."
+            },
+            {
+              "answer": "Linear, because x has no exponent shown on it",
+              "feedback": "Here x itself IS the exponent (3^x), which is a hallmark of a nonlinear exponential function."
+            },
+            {
+              "answer": "Nonlinear, because x = 0 gives y = 0",
+              "feedback": "3^0 = 1, not 0, and passing through (0, 0) happens for linear functions like y = 3x too."
+            }
+          ]
+        },
+        {
+          "question": "A table of a linear function has pairs (0, 5), (2, 11), (4, 17), and (6, k). What must k equal so the function stays linear?",
+          "kind": "numeric",
+          "answer": "23",
+          "hints": [
+            "Notice that x goes up by 2 each row: 0, 2, 4, 6.",
+            "How much does y go up each time x goes up by 2?"
+          ],
+          "solution": [
+            "Each time x increases by 2, y increases by 11 - 5 = 6 (and 17 - 11 = 6).",
+            "So from (4, 17) to (6, k), add 6: k = 17 + 6 = 23."
+          ],
+          "wrong": [
+            {
+              "answer": "20",
+              "feedback": "3 is the slope per 1 unit of x, whereas x jumps by 2 from 4 to 6. Add 2 × 3 = 6."
+            },
+            {
+              "answer": "29",
+              "feedback": "Check the jump from 5 to 11 and from 11 to 17: it is +6 each row, not +12."
+            }
+          ]
+        }
+      ],
+      "mentor": "Multiplying by the same number each step (×2 or ×3) feels steady, yet it is nonlinear! Linear means ADDING (or subtracting) the same amount each unit of x."
+    }
+  ],
+  "mistake": {
+    "problem": "Nadia tested whether the table (1, 6), (2, 10), (4, 18), (7, 30) is linear.",
+    "work": [
+      "Changes in y: 10 - 6 = 4, 18 - 10 = 8, 30 - 18 = 12.",
+      "4, 8, and 12 are different numbers, so the function is nonlinear."
+    ],
+    "what_went_wrong": "Nadia looked only at the changes in y and forgot that the x-values jumped by different amounts (+1, +2, +3).",
+    "fix": "Divide each change in y by its matching change in x: 4 / 1 = 4, 8 / 2 = 4, and 12 / 3 = 4. The rate of change is 4 everywhere, so the function IS linear."
+  },
+  "summary": [
+    "A function is linear if the ratio (change in y) / (change in x) is constant across every pair of points—check uneven x-steps by dividing.",
+    "In equation form, linear functions can be written as y = mx + b (including horizontal lines like y = 7 and terms like x / 4).",
+    "Equations with powers other than 1 on x (y = x^2), x in an exponent (y = 2^x), or x in a denominator (y = 10 / x) are nonlinear."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Which equation represents a linear function?",
+      "kind": "multiple_choice",
+      "choices": ["y = -5x + 12", "y = x^2 + 12", "y = 12 / x", "y = 5^x"],
+      "answer": "y = -5x + 12",
+      "hints": [
+        "Find the equation that fits y = mx + b.",
+        "Reject equations with x^2, x in a denominator, or x in an exponent."
+      ],
+      "solution": [
+        "y = -5x + 12 fits y = mx + b with m = -5 and b = 12.",
+        "The others have x^2, x in the denominator, or x in the exponent."
+      ],
+      "wrong": [
+        {
+          "answer": "y = x^2 + 12",
+          "feedback": "The exponent 2 on x makes this quadratic and nonlinear."
+        },
+        {
+          "answer": "y = 12 / x",
+          "feedback": "With x in the denominator, the rate of change varies, so it is nonlinear."
+        },
+        {
+          "answer": "y = 5^x",
+          "feedback": "With x in the exponent, the outputs multiply by 5 each step instead of adding a constant."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which equation represents a nonlinear function?",
+      "kind": "multiple_choice",
+      "choices": ["y = x(x - 6)", "y = 4(x - 6)", "y = x / 6 - 4", "2x + 3y = 18"],
+      "answer": "y = x(x - 6)",
+      "hints": [
+        "Distribute parentheses or rewrite each equation in y = mx + b form.",
+        "What happens when you multiply x by x in x(x - 6)?"
+      ],
+      "solution": [
+        "y = x(x - 6) = x^2 - 6x, which has an x^2 term and is nonlinear.",
+        "The others simplify to y = 4x - 24, y = (1/6)x - 4, and y = (-2/3)x + 6, all linear."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 4(x - 6)",
+          "feedback": "Distributing gives y = 4x - 24, which matches y = mx + b and is linear."
+        },
+        {
+          "answer": "y = x / 6 - 4",
+          "feedback": "x / 6 is (1/6)x, so y = (1/6)x - 4 is linear."
+        },
+        {
+          "answer": "2x + 3y = 18",
+          "feedback": "Solving for y gives y = (-2/3)x + 6, which is linear."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Does the set of ordered pairs {(0, 3), (1, 6), (2, 12), (3, 24)} represent a linear or nonlinear function?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Nonlinear, because the changes in y are 3, 6, and 12 while x goes up by 1 each time",
+        "Linear, because y doubles every time x increases by 1",
+        "Linear, because x goes up by 1 each time",
+        "Nonlinear, because (0, 3) is not at the origin"
+      ],
+      "answer": "Nonlinear, because the changes in y are 3, 6, and 12 while x goes up by 1 each time",
+      "hints": [
+        "Compute the change in y for each +1 step in x.",
+        "Compare 6 - 3, 12 - 6, and 24 - 12."
+      ],
+      "solution": [
+        "As x increases by 1, y changes by +3, +6, and +12.",
+        "Because the rate of change is not constant, the function is nonlinear."
+      ],
+      "wrong": [
+        {
+          "answer": "Linear, because y doubles every time x increases by 1",
+          "feedback": "Doubling each step is exponential (nonlinear); linear functions add the same amount each step."
+        },
+        {
+          "answer": "Linear, because x goes up by 1 each time",
+          "feedback": "To be linear, the ratio (change in y) / (change in x) must stay constant."
+        },
+        {
+          "answer": "Nonlinear, because (0, 3) is not at the origin",
+          "feedback": "Linear functions do not have to pass through (0, 0)—any line y = mx + b is linear."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Does the set of ordered pairs {(-2, 11), (0, 5), (3, -4), (7, -16)} represent a linear or nonlinear function?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Linear, because (change in y) / (change in x) is -3 for every interval",
+        "Nonlinear, because the y-values drop by 6, then 9, then 12",
+        "Nonlinear, because some coordinates are negative",
+        "Linear, because the slope is +3"
+      ],
+      "answer": "Linear, because (change in y) / (change in x) is -3 for every interval",
+      "hints": [
+        "Find (change in y) / (change in x) for all three intervals: (-2 to 0), (0 to 3), and (3 to 7).",
+        "Watch the signs: 5 - 11 = -6, -4 - 5 = -9, -16 - (-4) = -12."
+      ],
+      "solution": [
+        "Interval 1: (5 - 11) / (0 - (-2)) = -6 / 2 = -3.",
+        "Interval 2: (-4 - 5) / (3 - 0) = -9 / 3 = -3.",
+        "Interval 3: (-16 - (-4)) / (7 - 3) = -12 / 4 = -3.",
+        "Every interval gives -3, so the function is linear."
+      ],
+      "wrong": [
+        {
+          "answer": "Nonlinear, because the y-values drop by 6, then 9, then 12",
+          "feedback": "The x-values jump by 2, 3, and 4! Divide each y-change by its x-change first."
+        },
+        {
+          "answer": "Nonlinear, because some coordinates are negative",
+          "feedback": "Linear functions extend through negative x- and y-values without any problem."
+        },
+        {
+          "answer": "Linear, because the slope is +3",
+          "feedback": "As x increases, y decreases from 11 to -16, so the constant slope is negative (-3)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A pizza shop charges $14 per large pizza plus a $4 delivery fee, so total cost is C = 14p + 4. Meanwhile, the area A of a circular pizza with radius r is A = 3.14r^2. Which statement is correct?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Cost C is linear, and area A is nonlinear.",
+        "Both C and A are linear.",
+        "Area A is linear, and cost C is nonlinear.",
+        "Both C and A are nonlinear."
+      ],
+      "answer": "Cost C is linear, and area A is nonlinear.",
+      "hints": [
+        "Compare C = 14p + 4 to y = mx + b.",
+        "Look at the exponent on r in A = 3.14r^2."
+      ],
+      "solution": [
+        "C = 14p + 4 matches y = mx + b (adds $14 per pizza), so C is linear.",
+        "A = 3.14r^2 has r squared (exponent 2), so A is nonlinear."
+      ],
+      "wrong": [
+        {
+          "answer": "Both C and A are linear.",
+          "feedback": "In A = 3.14r^2, the radius r is squared, which creates a curve rather than a straight line."
+        },
+        {
+          "answer": "Area A is linear, and cost C is nonlinear.",
+          "feedback": "C = 14p + 4 has exponent 1 on p, whereas A = 3.14r^2 has exponent 2 on r."
+        },
+        {
+          "answer": "Both C and A are nonlinear.",
+          "feedback": "C = 14p + 4 has a constant rate of change of $14 per pizza, so C is linear."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A skateboard ramp's height follows a linear function containing the pairs (2, 10), (5, 22), and (9, h). What value of h keeps the function linear?",
+      "kind": "numeric",
+      "answer": "38",
+      "hints": [
+        "First find the constant rate of change from (2, 10) to (5, 22): (22 - 10) / (5 - 2).",
+        "From x = 5 to x = 9, x increases by 4. Multiply 4 by the slope 4, and add to 22."
+      ],
+      "solution": [
+        "Slope m = (22 - 10) / (5 - 2) = 12 / 3 = 4.",
+        "From x = 5 to x = 9 is +4 units in x, so y increases by 4 × 4 = 16.",
+        "h = 22 + 16 = 38. (Check: y = 4x + 2, and 4(9) + 2 = 38.)"
+      ],
+      "wrong": [
+        {
+          "answer": "34",
+          "feedback": "12 was the increase over 3 units of x (from 2 to 5), whereas from 5 to 9 is 4 units of x."
+        },
+        {
+          "answer": "26",
+          "feedback": "4 is the increase for 1 unit of x, whereas x increases by 4 from 5 to 9."
+        },
+        {
+          "answer": "40",
+          "feedback": "Find the equation y = 4x + 2 (don't forget the +2) or add 16 to 22."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "You fold a large sheet of paper in half repeatedly. After x folds, the number of layers is y = 2^x: (0, 1), (1, 2), (2, 4), (3, 8), (4, 16). Why is this relationship nonlinear?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Each fold multiplies the layers by 2 rather than adding a constant number of layers.",
+        "Because (0, 1) does not pass through (0, 0).",
+        "Because folding paper only works for whole numbers.",
+        "Because 2^x is always smaller than 2x."
+      ],
+      "answer": "Each fold multiplies the layers by 2 rather than adding a constant number of layers.",
+      "hints": [
+        "Look at the differences in layers per fold: +1, +2, +4, +8.",
+        "Does a linear function multiply by a constant or add a constant per unit of x?"
+      ],
+      "solution": [
+        "The layers increase by 1, then 2, then 4, then 8—the rate of change keeps doubling because each fold multiplies by 2."
+      ],
+      "wrong": [
+        {
+          "answer": "Because (0, 1) does not pass through (0, 0).",
+          "feedback": "Linear functions like y = 2x + 1 also pass through (0, 1); the intercept does not make a function nonlinear."
+        },
+        {
+          "answer": "Because folding paper only works for whole numbers.",
+          "feedback": "Even if a function uses only whole-number inputs, it is linear whenever its rate of change is constant."
+        },
+        {
+          "answer": "Because 2^x is always smaller than 2x.",
+          "feedback": "After 3 folds, 2^3 = 8 is already larger than 2(3) = 6, and it keeps pulling further ahead."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Jaden writes the equation y = 4(x + 2) - 4x and claims it is nonlinear because the x disappears when you simplify. Is Jaden right?",
+      "kind": "multiple_choice",
+      "choices": [
+        "No—it simplifies to y = 8, which is a linear function with slope 0 (a horizontal line).",
+        "Yes—if x disappears, the graph cannot be a straight line.",
+        "Yes—only equations with a nonzero slope are linear.",
+        "No—it simplifies to y = 8x, which has slope 8."
+      ],
+      "answer": "No—it simplifies to y = 8, which is a linear function with slope 0 (a horizontal line).",
+      "hints": [
+        "Distribute and combine like terms: 4x + 8 - 4x.",
+        "Is y = 8 a straight line with a constant rate of change (0)?"
+      ],
+      "solution": [
+        "y = 4x + 8 - 4x = 8.",
+        "y = 8 is the same as y = 0x + 8, whose graph is a horizontal straight line and whose rate of change is constantly 0—so it IS linear."
+      ],
+      "wrong": [
+        {
+          "answer": "Yes—if x disappears, the graph cannot be a straight line.",
+          "feedback": "When x drops out to leave y = 8, every point has y = 8, forming a horizontal straight line."
+        },
+        {
+          "answer": "Yes—only equations with a nonzero slope are linear.",
+          "feedback": "Slope 0 is still a constant rate of change, so y = 8 is linear."
+        },
+        {
+          "answer": "No—it simplifies to y = 8x, which has slope 8.",
+          "feedback": "Check combining like terms: 4x - 4x = 0, leaving only 8."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which feature ALWAYS means a function y of x is nonlinear?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The input variable x appears in the denominator of a fraction, as in y = 10 / x.",
+        "The equation contains a fraction, as in y = (2/3)x - 5.",
+        "The equation has a negative slope, as in y = -6x + 1.",
+        "The table lists unequal jumps in its x-values."
+      ],
+      "answer": "The input variable x appears in the denominator of a fraction, as in y = 10 / x.",
+      "hints": [
+        "Test each choice against y = mx + b and constant rate of change.",
+        "Can y = (2/3)x - 5 or y = -6x + 1 still form a straight line?"
+      ],
+      "solution": [
+        "When x is in the denominator (like y = 10 / x), the rate of change is never constant, so it is always nonlinear.",
+        "Fraction coefficients like 2/3, negative slopes, and tables with uneven x-steps can all describe linear functions."
+      ],
+      "wrong": [
+        {
+          "answer": "The equation contains a fraction, as in y = (2/3)x - 5.",
+          "feedback": "y = (2/3)x - 5 matches y = mx + b with m = 2/3, so it is linear."
+        },
+        {
+          "answer": "The equation has a negative slope, as in y = -6x + 1.",
+          "feedback": "A negative slope means the straight line slants downward—it is still linear."
+        },
+        {
+          "answer": "The table lists unequal jumps in its x-values.",
+          "feedback": "A table of a linear function can skip x-values unevenly and still have the same ratio (change in y) / (change in x)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "For the function y = -2x^2 + 7x, what is the output y when x = -3?",
+      "kind": "numeric",
+      "answer": "-39",
+      "hints": [
+        "Substitute -3 in parentheses: y = -2(-3)^2 + 7(-3).",
+        "Evaluate (-3)^2 = 9 first, then multiply -2(9) and 7(-3)."
+      ],
+      "solution": [
+        "y = -2(-3)^2 + 7(-3) = -2(9) - 21 = -18 - 21 = -39."
+      ],
+      "wrong": [
+        {
+          "answer": "-3",
+          "feedback": "Remember the minus sign in front of 2: (-3)^2 is +9, and then -2 × 9 = -18."
+        },
+        {
+          "answer": "-33",
+          "feedback": "(-3)^2 equals 9, not 6."
+        },
+        {
+          "answer": "39",
+          "feedback": "Both terms (-18 and -21) are negative, so their sum is negative."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "What is the slope of the line passing through (-4, 7) and (2, -11)?",
+      "kind": "numeric",
+      "answer": "-3",
+      "hints": [
+        "Use m = (y2 - y1) / (x2 - x1).",
+        "Compute (-11 - 7) / (2 - (-4)) = -18 / 6."
+      ],
+      "solution": [
+        "m = (-11 - 7) / (2 - (-4)) = -18 / 6 = -3."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "Check the sign: -18 divided by +6 is negative."
+        },
+        {
+          "answer": "-9",
+          "feedback": "Check the denominator: 2 - (-4) = 2 + 4 = 6, not 2."
+        },
+        {
+          "answer": "-1/3",
+          "feedback": "Put the change in y (-18) on top and the change in x (6) on the bottom."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A table of a function contains the points (-1, 1), (1, 5), (3, 9), and (k, 21). If this is a linear function, what is k?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "Find the slope from (-1, 1) to (1, 5), and find the equation y = mx + b.",
+        "Slope is 2 and b = 3 (since y = 2x + 3). Set 2k + 3 = 21 and solve for k."
+      ],
+      "solution": [
+        "Slope m = (5 - 1) / (1 - (-1)) = 4 / 2 = 2.",
+        "Check next pair: (9 - 5) / (3 - 1) = 4 / 2 = 2.",
+        "Find b using (1, 5): 5 = 2(1) + b -> b = 3, so y = 2x + 3.",
+        "Plug in y = 21 and x = k: 21 = 2k + 3 -> 18 = 2k -> k = 9."
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "Look at the jump in y from 9 to 21 (+12): since m = 2, x must jump by 12 / 2 = 6, not 4."
+        },
+        {
+          "answer": "6",
+          "feedback": "6 is how much x increases from x = 3 to reach y = 21. Add 6 to 3!"
+        },
+        {
+          "answer": "12",
+          "feedback": "12 is the increase in y from 9 to 21. Divide by the slope (2) and add to x = 3."
+        }
+      ]
+    }
+  ]
+}

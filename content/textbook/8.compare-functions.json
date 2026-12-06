@@ -1,0 +1,745 @@
+{
+  "version": 2,
+  "skill_id": "8.compare-functions",
+  "title": "Compare Functions",
+  "hook": "Two pet-sitting services want your business over summer break: Paws & Play charges according to y = 14x + 20, while Happy Tails lists prices of $51 for 2 days and $87 for 5 days. Which service charges more per day, and which one starts with a higher base fee? How can we compare two linear functions when they are written in completely different forms?",
+  "goal": "I can find and compare the rate of change and initial value of two linear functions given as equations, tables, or word descriptions.",
+  "vocabulary": [
+    {
+      "term": "rate of change",
+      "meaning": "how much the output y changes for each 1-unit increase in the input x (the slope m)",
+      "example": "In y = 14x + 20, the rate of change is 14 ($14 per day)."
+    },
+    {
+      "term": "initial value",
+      "meaning": "the starting output y when the input x = 0 (the y-intercept b)",
+      "example": "In y = 14x + 20, the initial value is 20 ($20 base fee)."
+    },
+    {
+      "term": "linear function",
+      "meaning": "a function with a constant rate of change that can be written in the form y = mx + b",
+      "example": "A candle starting at 10 inches and burning 1.5 inches per hour is modeled by y = -1.5x + 10."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "For the function y = 7x - 11, what is the output y when x = 4?",
+      "kind": "numeric",
+      "answer": "17",
+      "hints": [
+        "Substitute 4 for x: y = 7(4) - 11.",
+        "Compute 28 - 11."
+      ],
+      "solution": [
+        "y = 7(4) - 11 = 28 - 11 = 17."
+      ],
+      "wrong": [
+        {
+          "answer": "39",
+          "feedback": "Watch the minus sign: subtract 11 from 28 rather than adding 11."
+        },
+        {
+          "answer": "-17",
+          "feedback": "28 is larger than 11, so 28 - 11 is positive."
+        }
+      ]
+    },
+    {
+      "question": "A line passes through (0, 9) and (3, 21). What is the slope m of the line?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Use m = (y2 - y1) / (x2 - x1).",
+        "Divide (21 - 9) by (3 - 0)."
+      ],
+      "solution": [
+        "m = (21 - 9) / (3 - 0) = 12 / 3 = 4."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "9 is the y-intercept b (where x = 0). Compute (y2 - y1) / (x2 - x1) for the slope."
+        },
+        {
+          "answer": "12",
+          "feedback": "12 is the change in y (21 - 9). Divide by the change in x (3 - 0 = 3)."
+        },
+        {
+          "answer": "7",
+          "feedback": "Use both points to find the change in y (21 - 9), rather than dividing 21 by 3."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Finding rate of change and initial value in any form",
+      "read": [
+        "Before you can compare two linear functions, translate both into the same two numbers: **rate of change (`m`)** and **initial value (`b`)**.",
+        "From an **equation** in slope-intercept form (`y = mx + b`), read `m` (the coefficient of `x`) and `b` (the constant, keeping its sign). Watch for swapped order like `y = 40 - 3x`, where `m = -3` and `b = 40`.",
+        "From a **table** or **word problem**, find `m = (change in y) / (change in x)` between two pairs, and then find `b` at `x = 0` by plugging one pair into `y = mx + b`."
+      ],
+      "model": {
+        "caption": "Reading m and b from equations, tables, and words",
+        "rows": [
+          ["Form", "Example", "How to find m", "How to find b"],
+          ["Equation", "y = 14x + 20", "Coefficient of x: m = 14", "Constant term: b = 20"],
+          ["Table / Pairs", "(2, 51) and (5, 87)", "m = (87 - 51) / (5 - 2) = 36 / 3 = 12", "51 = 12(2) + b -> b = 27"],
+          ["Words", "$15 setup plus $11 per day", "Per-day amount: m = 11", "Starting fee (0 days): b = 15"]
+        ]
+      },
+      "example": {
+        "problem": "A drone battery drains at a steady rate. At t = 2 minutes it has 78% left; at t = 6 minutes it has 54% left. Find the rate of change and the initial value.",
+        "steps": [
+          {
+            "say": "Find the rate of change m: m = (54 - 78) / (6 - 2) = -24 / 4 = -6.",
+            "why": "Divide the change in battery percent by the change in minutes; negative means the battery is dropping."
+          },
+          {
+            "say": "Plug m = -6 and the pair (2, 78) into y = mt + b: 78 = -6(2) + b.",
+            "why": "Using a known point lets us solve for the starting value b at t = 0."
+          },
+          {
+            "say": "Solve for b: 78 = -12 + b, so add 12 to get b = 90.",
+            "why": "Adding back the 12% lost in the first 2 minutes gives the battery level at t = 0."
+          },
+          {
+            "say": "Check with (6, 54): -6(6) + 90 = -36 + 90 = 54.",
+            "why": "Testing the second pair confirms both m and b are right."
+          }
+        ],
+        "answer": "Rate of change: -6% per minute; initial value: 90%."
+      },
+      "try_it": [
+        {
+          "question": "A linear function passes through (2, 19), (4, 29), and (6, 39). What is its rate of change?",
+          "kind": "numeric",
+          "answer": "5",
+          "hints": [
+            "Compute (change in y) / (change in x) using the first two pairs.",
+            "Divide (29 - 19) by (4 - 2)."
+          ],
+          "solution": [
+            "m = (29 - 19) / (4 - 2) = 10 / 2 = 5."
+          ],
+          "wrong": [
+            {
+              "answer": "10",
+              "feedback": "10 is the change in y while x goes up by 2. Divide 10 by 2 to get the rate per 1 unit of x."
+            },
+            {
+              "answer": "9",
+              "feedback": "9 is the initial value b (when x = 0). The question asks for the rate of change m."
+            },
+            {
+              "answer": "0.2",
+              "feedback": "Put the change in y (10) on top and the change in x (2) on the bottom."
+            }
+          ]
+        },
+        {
+          "question": "Using that same linear function passing through (2, 19), (4, 29), and (6, 39), what is its initial value (when x = 0)?",
+          "kind": "numeric",
+          "answer": "9",
+          "hints": [
+            "The rate of change is m = 5, so plug m = 5 and (2, 19) into y = mx + b.",
+            "Solve 19 = 5(2) + b for b."
+          ],
+          "solution": [
+            "19 = 5(2) + b -> 19 = 10 + b -> b = 9.",
+            "Check with (4, 29): 5(4) + 9 = 29."
+          ],
+          "wrong": [
+            {
+              "answer": "19",
+              "feedback": "19 is the output when x = 2, whereas the initial value is the output when x = 0."
+            },
+            {
+              "answer": "14",
+              "feedback": "Subtracting 5 once steps back from x = 2 to x = 1. Step back two units of x to reach x = 0."
+            }
+          ]
+        }
+      ],
+      "mentor": "Never assume the first pair in a table is the initial value! Always check x: if the table starts at x = 2, step backward using the slope to reach x = 0."
+    },
+    {
+      "heading": "Comparing rates of change",
+      "read": [
+        "Once you find the rate of change `m` for each function, you can compare **which quantity changes faster** per `1` unit of `x`—even when one function is an equation and the other is a table or story.",
+        "Remember to keep **units** matching! If one plant grows `2.5` cm every `2` days, divide `2.5 / 2 = 1.25` cm per `1` day before comparing it with a daily equation.",
+        "When comparing **negative** rates of change, pay attention to what the question asks: `-3` is a **greater number** than `-8` (`-3 > -8`), while `-8` drops **faster** (a steeper decrease)."
+      ],
+      "model": {
+        "caption": "Comparing rates of change across representations",
+        "rows": [
+          ["Function", "Given information", "Rate of change m", "Comparison"],
+          ["Function A", "y = 6x + 15", "m = 6", "Increases 6 per 1 unit of x"],
+          ["Function B", "Pairs (1, 16), (3, 32), (5, 48)", "m = (32 - 16) / (3 - 1) = 8", "Increases 8 per 1 unit of x (faster by 2)"]
+        ]
+      },
+      "example": {
+        "problem": "Compare the growth rates of two tomato plants. Plant A's height in cm after x days is y = (3/4)x + 12. Plant B starts at 10 cm and grows 2.5 cm every 2 days. Which plant grows faster, and by how many cm per day?",
+        "steps": [
+          {
+            "say": "Read Plant A's rate of change from y = (3/4)x + 12: m = 3/4 = 0.75 cm per day.",
+            "why": "Converting 3/4 to 0.75 puts both rates in matching decimals."
+          },
+          {
+            "say": "Find Plant B's rate per 1 day: 2.5 / 2 = 1.25 cm per day.",
+            "why": "Rate of change is always per 1 unit of x (1 day), not per 2 days."
+          },
+          {
+            "say": "Compare: 1.25 - 0.75 = 0.50 cm per day.",
+            "why": "Subtracting the smaller rate from the larger rate gives the difference."
+          }
+        ],
+        "answer": "Plant B grows faster by 0.5 cm per day."
+      },
+      "try_it": [
+        {
+          "question": "Function A is y = 4.5x + 12. Function B passes through (2, 17), (5, 29), and (8, 41). Which function has the greater rate of change, and by how much?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Function A, by 0.5",
+            "Function B, by 0.5",
+            "Function B, by 7.5",
+            "They have the same rate of change"
+          ],
+          "answer": "Function A, by 0.5",
+          "hints": [
+            "Read m directly from Function A, then compute (29 - 17) / (5 - 2) for Function B.",
+            "Compare 4.5 and 4."
+          ],
+          "solution": [
+            "Function A: m = 4.5.",
+            "Function B: m = (29 - 17) / (5 - 2) = 12 / 3 = 4.",
+            "4.5 - 4 = 0.5, so Function A has the greater rate of change by 0.5."
+          ],
+          "wrong": [
+            {
+              "answer": "Function B, by 0.5",
+              "feedback": "Compute Function B's slope carefully: (29 - 17) / (5 - 2) = 12 / 3 = 4, which is less than 4.5."
+            },
+            {
+              "answer": "Function B, by 7.5",
+              "feedback": "12 is the change in y over 3 units of x. Divide 12 by 3 before comparing with 4.5."
+            },
+            {
+              "answer": "They have the same rate of change",
+              "feedback": "Function A increases by 4.5 per unit of x, while Function B increases by 4."
+            }
+          ]
+        },
+        {
+          "question": "Two hikers climb a trail. Hiker 1's elevation y (in feet) after x minutes is y = 18x + 420. Hiker 2 starts at 350 feet and climbs 110 feet every 5 minutes. How many feet per minute faster does Hiker 2 climb than Hiker 1?",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "Find Hiker 2's rate per 1 minute: divide 110 feet by 5 minutes.",
+            "Subtract Hiker 1's rate (18) from Hiker 2's rate."
+          ],
+          "solution": [
+            "Hiker 1 climbs 18 feet per minute.",
+            "Hiker 2 climbs 110 / 5 = 22 feet per minute.",
+            "22 - 18 = 4 feet per minute faster."
+          ],
+          "wrong": [
+            {
+              "answer": "92",
+              "feedback": "110 feet is for 5 minutes. Divide 110 by 5 to get Hiker 2's rate per 1 minute first."
+            },
+            {
+              "answer": "70",
+              "feedback": "420 - 350 compares starting elevations, whereas the question asks for climbing speed (rate of change)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Make sure both rates are measured per ONE unit of x! Dividing by 2 days or 5 minutes first puts both functions on a fair playing field."
+    },
+    {
+      "heading": "Comparing initial values and crossover points",
+      "read": [
+        "Comparing **initial values (`b`)** tells you who started ahead at `x = 0`—like a higher sign-up fee, a fuller tank, or a bigger starting balance.",
+        "Here is an important twist: a function with a **lower initial value** and a **faster rate of change** will eventually **catch up and pass** one with a higher initial value and a slower rate of change!",
+        "To find **when two linear functions are equal**, set their `mx + b` expressions equal to each other and solve for `x`."
+      ],
+      "model": {
+        "caption": "Two savings plans: lower start, faster rate catches up",
+        "rows": [
+          ["Plan", "Form given", "m ($/week)", "b (start at week 0)", "Balance at week 4"],
+          ["Plan 1", "y = 12x + 30", "12", "30", "12(4) + 30 = $78"],
+          ["Plan 2", "Pairs (2, 46) and (4, 78)", "(78 - 46) / (4 - 2) = 16", "46 - 16(2) = 14", "$78 (caught up!)"]
+        ]
+      },
+      "example": {
+        "problem": "Gym A charges according to y = 25x + 40, where x is months and y is total cost in dollars. Gym B's total cost is $125 for 3 months and $185 for 6 months. Which gym has the higher initial sign-up fee, and by how much?",
+        "steps": [
+          {
+            "say": "Read Gym A's initial value directly from y = 25x + 40: b = $40.",
+            "why": "The constant term b is the cost at 0 months (the sign-up fee)."
+          },
+          {
+            "say": "Find Gym B's monthly rate: m = (185 - 125) / (6 - 3) = 60 / 3 = $20 per month.",
+            "why": "You need the monthly rate before you can step back to month 0."
+          },
+          {
+            "say": "Plug (3, 125) and m = 20 into y = mx + b: 125 = 20(3) + b, so 125 = 60 + b, giving b = $65.",
+            "why": "Subtracting 3 months of fees ($60) from $125 leaves the one-time sign-up fee."
+          },
+          {
+            "say": "Compare: 65 - 40 = 25.",
+            "why": "Gym B's initial fee is $25 higher than Gym A's."
+          }
+        ],
+        "answer": "Gym B has the higher initial sign-up fee, by $25."
+      },
+      "try_it": [
+        {
+          "question": "Function A is y = 6x + 18. Function B is a linear function passing through (3, 35) and (7, 55). What is the initial value of Function B minus the initial value of Function A?",
+          "kind": "numeric",
+          "answer": "2",
+          "hints": [
+            "Find Function B's slope first: (55 - 35) / (7 - 3).",
+            "Once you have m = 5 for Function B, solve 35 = 5(3) + b to get Function B's initial value, then subtract 18."
+          ],
+          "solution": [
+            "Function A initial value: b_A = 18.",
+            "Function B slope: m_B = (55 - 35) / (7 - 3) = 20 / 4 = 5.",
+            "Function B initial value: 35 = 5(3) + b_B -> b_B = 20.",
+            "Difference: 20 - 18 = 2."
+          ],
+          "wrong": [
+            {
+              "answer": "17",
+              "feedback": "35 is Function B's output at x = 3, not its initial value at x = 0. Work backward using the slope 5."
+            },
+            {
+              "answer": "-2",
+              "feedback": "Subtract in the order asked: Function B's initial value (20) minus Function A's initial value (18)."
+            },
+            {
+              "answer": "1",
+              "feedback": "That compares the slopes (6 - 5). The question asks for the difference in initial values."
+            }
+          ]
+        },
+        {
+          "question": "Book Club 1 charges a $12 membership fee plus $7 per book. Book Club 2 has total cost y = 9x + 4 for x books. After how many books do both clubs cost the same amount?",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "Write Book Club 1 as an equation: y = 7x + 12.",
+            "Set the two total costs equal: 7x + 12 = 9x + 4, and solve for x."
+          ],
+          "solution": [
+            "Club 1: y = 7x + 12. Club 2: y = 9x + 4.",
+            "Set them equal: 7x + 12 = 9x + 4.",
+            "Subtract 7x: 12 = 2x + 4. Subtract 4: 8 = 2x. Divide by 2: x = 4 books.",
+            "Check: 7(4) + 12 = 40 and 9(4) + 4 = 40."
+          ],
+          "wrong": [
+            {
+              "answer": "8",
+              "feedback": "8 is the difference between the membership fees ($12 - $4). Divide by the $2 per-book difference."
+            },
+            {
+              "answer": "2",
+              "feedback": "2 is how much more Club 2 charges per book ($9 - $7). Find how many books make up the $8 fee gap."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how setting 7x + 12 = 9x + 4 turns a comparison problem into an equation with variables on both sides—skills you already mastered are doing double duty here!"
+    }
+  ],
+  "mistake": {
+    "problem": "Leo compared the initial values of Function 1 (y = 3x + 25) and Function 2 (pairs (2, 16), (4, 24), (6, 32)).",
+    "work": [
+      "Function 1 initial value = 25.",
+      "Function 2 starts at (2, 16), so its initial value = 16.",
+      "Difference: 25 - 16 = 9."
+    ],
+    "what_went_wrong": "Leo treated 16—the y-value in the first listed row (x = 2)—as the initial value, forgetting that initial value always means the output at x = 0.",
+    "fix": "Find Function 2's slope: m = (24 - 16) / (4 - 2) = 4. Then solve 16 = 4(2) + b to get b = 8. The true difference is 25 - 8 = 17."
+  },
+  "summary": [
+    "The rate of change m is how much y changes per 1 unit of x: read it in y = mx + b, or compute (y2 - y1) / (x2 - x1) from a table or word pairs.",
+    "The initial value b is always the output when x = 0—never mistake the first row of a table (like x = 2) for x = 0.",
+    "To compare two functions in different forms, express both in terms of m and b first so you compare matching numbers and units."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Function A is y = -3x + 14. Function B is a linear function passing through (1, 10), (3, 2), and (5, -6). Which function has the greater rate of change (the larger number m)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Function A, because -3 > -4",
+        "Function B, because -4 > -3",
+        "Function A, because 14 > 10",
+        "They have the same rate of change"
+      ],
+      "answer": "Function A, because -3 > -4",
+      "hints": [
+        "Function A has rate of change -3. Compute (2 - 10) / (3 - 1) for Function B.",
+        "On a number line, -3 is to the right of -4."
+      ],
+      "solution": [
+        "Function A: m = -3.",
+        "Function B: m = (2 - 10) / (3 - 1) = -8 / 2 = -4.",
+        "Since -3 > -4, Function A has the greater rate of change."
+      ],
+      "wrong": [
+        {
+          "answer": "Function B, because -4 > -3",
+          "feedback": "Check negative number order: -3 is warmer/larger than -4 on a number line."
+        },
+        {
+          "answer": "Function A, because 14 > 10",
+          "feedback": "14 and 10 are y-values, not rates of change. Compare the slopes m."
+        },
+        {
+          "answer": "They have the same rate of change",
+          "feedback": "Function B changes by (2 - 10) / (3 - 1) = -4 per unit of x, which differs from -3."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Linear Function P is y = 7x + 15. Linear Function Q passes through (2, 23), (5, 38), and (8, 53). What is Function P's initial value minus Function Q's initial value?",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "Find Function Q's rate of change: (38 - 23) / (5 - 2).",
+        "Use m = 5 and (2, 23) in y = mx + b to find Function Q's initial value at x = 0, then subtract it from 15."
+      ],
+      "solution": [
+        "Function P initial value: b_P = 15.",
+        "Function Q slope: m_Q = (38 - 23) / (5 - 2) = 15 / 3 = 5.",
+        "Function Q initial value: 23 = 5(2) + b_Q -> b_Q = 13.",
+        "Difference: 15 - 13 = 2."
+      ],
+      "wrong": [
+        {
+          "answer": "-8",
+          "feedback": "23 is the output at x = 2, not at x = 0. Step back to x = 0 using m = 5."
+        },
+        {
+          "answer": "13",
+          "feedback": "13 is Function Q's initial value. Now subtract it from Function P's initial value (15)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Function R is y = 18 + 2.5x. Function S is described in words: \"Start at 12 and add 10 every 4 units of x.\" Which statement is true?",
+      "kind": "multiple_choice",
+      "choices": [
+        "They have the same rate of change, and Function R has the greater initial value.",
+        "Function S has a greater rate of change than Function R.",
+        "Function R has a rate of change of 18 and Function S has a rate of change of 12.",
+        "They have the same initial value, and Function S has the greater rate of change."
+      ],
+      "answer": "They have the same rate of change, and Function R has the greater initial value.",
+      "hints": [
+        "In y = 18 + 2.5x, remember m multiplies x (2.5) and b is 18.",
+        "For Function S, divide 10 by 4 to find its rate per 1 unit of x."
+      ],
+      "solution": [
+        "Function R: m = 2.5 and b = 18.",
+        "Function S: m = 10 / 4 = 2.5 and b = 12.",
+        "Both have rate of change 2.5, and 18 > 12."
+      ],
+      "wrong": [
+        {
+          "answer": "Function S has a greater rate of change than Function R.",
+          "feedback": "Divide 10 by 4 for Function S's rate per 1 unit of x: 10 / 4 = 2.5, which matches Function R."
+        },
+        {
+          "answer": "Function R has a rate of change of 18 and Function S has a rate of change of 12.",
+          "feedback": "18 and 12 are the initial values (b), not the rates of change."
+        },
+        {
+          "answer": "They have the same initial value, and Function S has the greater rate of change.",
+          "feedback": "Check both numbers: 18 and 12 are different initial values, while 2.5 and 10/4 are equal rates."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Linear Function M is y = (3/2)x - 4. Linear Function N passes through (4, 11) and (10, 23). What is the sum of their two rates of change?",
+      "kind": "numeric",
+      "answer": "3.5",
+      "hints": [
+        "Function M's rate of change is 3/2 = 1.5.",
+        "Find Function N's rate of change using (23 - 11) / (10 - 4), then add the two rates."
+      ],
+      "solution": [
+        "Rate of change of M: 3/2 = 1.5.",
+        "Rate of change of N: (23 - 11) / (10 - 4) = 12 / 6 = 2.",
+        "Sum: 1.5 + 2 = 3.5 (or 7/2)."
+      ],
+      "wrong": [
+        {
+          "answer": "0.5",
+          "feedback": "The question asks for the sum of the two rates (add them) rather than the difference."
+        },
+        {
+          "answer": "13.5",
+          "feedback": "For Function N, remember to divide 23 - 11 = 12 by 10 - 4 = 6."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Plan A's total monthly phone bill in dollars is y = 8x + 35 for x extra gigabytes (GB) of data. Plan B costs $55 for 2 extra GB and $79 for 6 extra GB. Which plan charges less per extra GB, and by how much?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Plan B charges $2 less per extra GB.",
+        "Plan A charges $2 less per extra GB.",
+        "Plan B charges $20 less per extra GB.",
+        "Plan A charges $8 less per extra GB."
+      ],
+      "answer": "Plan B charges $2 less per extra GB.",
+      "hints": [
+        "Plan A's cost per extra GB is $8. Find Plan B's rate using (79 - 55) / (6 - 2).",
+        "Compare $8 per GB and $6 per GB."
+      ],
+      "solution": [
+        "Plan A rate: $8 per GB.",
+        "Plan B rate: (79 - 55) / (6 - 2) = 24 / 4 = $6 per GB.",
+        "Plan B charges $8 - $6 = $2 less per extra GB."
+      ],
+      "wrong": [
+        {
+          "answer": "Plan A charges $2 less per extra GB.",
+          "feedback": "Compare the two rates: Plan B is $6/GB and Plan A is $8/GB, so Plan B is cheaper per GB."
+        },
+        {
+          "answer": "Plan B charges $20 less per extra GB.",
+          "feedback": "Check Plan B's slope: divide $24 by 4 GB to get $6/GB; also compare rates, not base fees."
+        },
+        {
+          "answer": "Plan A charges $8 less per extra GB.",
+          "feedback": "$8 is Plan A's full rate per GB, not the difference between the two plans."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two water tanks are draining. Tank 1 has y = 240 - 15t gallons left after t minutes. Tank 2 had 180 gallons after 2 minutes and 120 gallons after 5 minutes. How many gallons did Tank 2 start with at t = 0?",
+      "kind": "numeric",
+      "answer": "220",
+      "hints": [
+        "Find Tank 2's draining rate per minute: (120 - 180) / (5 - 2).",
+        "With m = -20 gallons per minute, solve 180 = -20(2) + b for b."
+      ],
+      "solution": [
+        "Tank 2 rate: (120 - 180) / (5 - 2) = -60 / 3 = -20 gallons per minute.",
+        "Plug (2, 180) into y = -20t + b: 180 = -40 + b -> b = 220 gallons."
+      ],
+      "wrong": [
+        {
+          "answer": "180",
+          "feedback": "180 gallons was left after 2 minutes. Work back 2 minutes at 20 gallons per minute to find t = 0."
+        },
+        {
+          "answer": "200",
+          "feedback": "Adding 20 once gives the volume at t = 1 minute. Add 20 twice to reach t = 0."
+        },
+        {
+          "answer": "240",
+          "feedback": "240 gallons is Tank 1's starting amount, whereas the question asks for Tank 2's starting amount."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Scooter Company A charges $4 to unlock plus $0.40 per minute. Scooter Company B charges $6 for a 5-minute ride and $12 for a 15-minute ride (both linear). For a 20-minute ride, how many dollars cheaper is Company A than Company B?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Find Company A's cost for 20 minutes: 4 + 0.40(20).",
+        "Find Company B's per-minute rate (12 - 6) / (15 - 5) = $0.60/min, use (5, 6) to find its unlock fee, and then calculate Company B's 20-minute cost."
+      ],
+      "solution": [
+        "Company A for 20 min: 4 + 0.40(20) = 4 + 8 = $12.",
+        "Company B rate: (12 - 6) / (15 - 5) = 6 / 10 = $0.60 per minute.",
+        "Company B unlock fee: 6 = 0.60(5) + b -> b = $3.",
+        "Company B for 20 min: 3 + 0.60(20) = 3 + 12 = $15.",
+        "Difference: 15 - 12 = 3 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "1",
+          "feedback": "1 dollar is only the difference between the two unlock fees, before riding for 20 minutes."
+        },
+        {
+          "answer": "12",
+          "feedback": "12 is Company A's total cost. Find Company B's total cost and subtract."
+        },
+        {
+          "answer": "15",
+          "feedback": "15 is Company B's total cost. Subtract Company A's cost ($12) to find how much cheaper A is."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Function 1 is y = 10x + 25, and Function 2 passes through (3, 39) and (6, 63). Elena says Function 2 has the higher initial value because 39 > 25. What is wrong with Elena's reasoning?",
+      "kind": "multiple_choice",
+      "choices": [
+        "39 is the output when x = 3, not when x = 0; working back to x = 0 gives an initial value of 15, which is less than 25.",
+        "Initial value is the slope, and 8 is less than 10.",
+        "You must use the second point (6, 63) to find the initial value.",
+        "Linear functions cannot be compared when one is an equation and the other is points."
+      ],
+      "answer": "39 is the output when x = 3, not when x = 0; working back to x = 0 gives an initial value of 15, which is less than 25.",
+      "hints": [
+        "What input x goes with the initial value?",
+        "Find Function 2's slope (63 - 39) / (6 - 3) = 8, then step back from x = 3 to x = 0."
+      ],
+      "solution": [
+        "The initial value is always the output at x = 0.",
+        "Function 2 has slope m = (63 - 39) / (6 - 3) = 24 / 3 = 8, so b = 39 - 8(3) = 15, which is less than 25."
+      ],
+      "wrong": [
+        {
+          "answer": "Initial value is the slope, and 8 is less than 10.",
+          "feedback": "Initial value is the y-intercept b (when x = 0), not the slope."
+        },
+        {
+          "answer": "You must use the second point (6, 63) to find the initial value.",
+          "feedback": "Either point works to find b once you know the slope, because 63 - 8(6) = 15 too."
+        },
+        {
+          "answer": "Linear functions cannot be compared when one is an equation and the other is points.",
+          "feedback": "Any two linear functions can be compared by finding m and b for both."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Function X has rate of change 5 and initial value 20. Function Y has rate of change 8 and initial value 2. Which statement about their outputs for x >= 0 is true?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Function X has larger outputs for 0 <= x < 6, they are equal at x = 6, and Function Y has larger outputs for x > 6.",
+        "Function X always has larger outputs because 20 is much larger than 2.",
+        "Function Y always has larger outputs because its rate of change 8 is larger than 5.",
+        "They are equal at x = 2 because 20 - 18 = 2."
+      ],
+      "answer": "Function X has larger outputs for 0 <= x < 6, they are equal at x = 6, and Function Y has larger outputs for x > 6.",
+      "hints": [
+        "Write equations for both: X is y = 5x + 20, and Y is y = 8x + 2.",
+        "Solve 5x + 20 = 8x + 2 to find where Y catches up to X."
+      ],
+      "solution": [
+        "5x + 20 = 8x + 2 -> 18 = 3x -> x = 6 (both output 50).",
+        "Before x = 6, Function X's head start keeps it ahead; after x = 6, Function Y's faster rate puts it ahead."
+      ],
+      "wrong": [
+        {
+          "answer": "Function X always has larger outputs because 20 is much larger than 2.",
+          "feedback": "Since Function Y grows faster (8 per step vs. 5 per step), it eventually catches and passes Function X."
+        },
+        {
+          "answer": "Function Y always has larger outputs because its rate of change 8 is larger than 5.",
+          "feedback": "At x = 0, Function X is at 20 while Function Y is only at 2."
+        },
+        {
+          "answer": "They are equal at x = 2 because 20 - 18 = 2.",
+          "feedback": "Test x = 2: X gives 5(2) + 20 = 30, while Y gives 8(2) + 2 = 18."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which set of ordered pairs represents a function?",
+      "kind": "multiple_choice",
+      "choices": [
+        "{(-2, 4), (0, 4), (3, 7), (5, 7)}",
+        "{(1, 2), (1, 5), (2, 8), (3, 11)}",
+        "{(4, 0), (5, 1), (4, 2), (6, 3)}",
+        "{(0, 1), (0, -1), (2, 3), (2, -3)}"
+      ],
+      "answer": "{(-2, 4), (0, 4), (3, 7), (5, 7)}",
+      "hints": [
+        "Check whether any x-value appears twice with two different y-values.",
+        "Remember that different inputs are allowed to share the same output."
+      ],
+      "solution": [
+        "In {(-2, 4), (0, 4), (3, 7), (5, 7)}, the inputs -2, 0, 3, and 5 are all distinct, so every input has one output.",
+        "In the other sets, inputs 1, 4, and 0 repeat with different outputs."
+      ],
+      "wrong": [
+        {
+          "answer": "{(1, 2), (1, 5), (2, 8), (3, 11)}",
+          "feedback": "Input 1 gives two different outputs (2 and 5), so it is not a function."
+        },
+        {
+          "answer": "{(4, 0), (5, 1), (4, 2), (6, 3)}",
+          "feedback": "Input 4 gives two different outputs (0 and 2), so it is not a function."
+        },
+        {
+          "answer": "{(0, 1), (0, -1), (2, 3), (2, -3)}",
+          "feedback": "Both input 0 and input 2 have two different outputs."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A line has slope -3 and passes through the point (4, 5). What is its y-intercept b?",
+      "kind": "numeric",
+      "answer": "17",
+      "hints": [
+        "Substitute m = -3, x = 4, and y = 5 into y = mx + b.",
+        "Solve 5 = -12 + b for b."
+      ],
+      "solution": [
+        "5 = -3(4) + b -> 5 = -12 + b.",
+        "Add 12 to both sides: b = 17."
+      ],
+      "wrong": [
+        {
+          "answer": "-7",
+          "feedback": "To undo -12 on the right side of 5 = -12 + b, add 12 to 5 rather than subtracting 12."
+        },
+        {
+          "answer": "5",
+          "feedback": "5 is the y-value at x = 4, whereas b is the y-value when x = 0."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Two linear functions, f and g, are compared. Function f is given by 3x + 2y = 18. Function g passes through (-2, 11) and (4, -13). What is the rate of change of f minus the rate of change of g?",
+      "kind": "numeric",
+      "answer": "2.5",
+      "hints": [
+        "Rearrange 3x + 2y = 18 into y = mx + b form to find the rate of change of f.",
+        "Compute g's rate of change with (-13 - 11) / (4 - (-2)), then subtract m_g from m_f."
+      ],
+      "solution": [
+        "For f: 2y = -3x + 18 -> y = -1.5x + 9, so m_f = -1.5.",
+        "For g: m_g = (-13 - 11) / (4 - (-2)) = -24 / 6 = -4.",
+        "Difference: m_f - m_g = -1.5 - (-4) = -1.5 + 4 = 2.5 (or 5/2)."
+      ],
+      "wrong": [
+        {
+          "answer": "-5.5",
+          "feedback": "Subtracting a negative (-(-4)) is the same as adding +4: -1.5 - (-4) = -1.5 + 4."
+        },
+        {
+          "answer": "-2.5",
+          "feedback": "Subtract in the order asked: rate of change of f (-1.5) minus rate of change of g (-4)."
+        },
+        {
+          "answer": "5.5",
+          "feedback": "Check the sign of f's slope when solving 3x + 2y = 18 for y: subtracting 3x makes it -3x, so m_f = -1.5."
+        }
+      ]
+    }
+  ]
+}
