@@ -1,0 +1,727 @@
+{
+  "version": 2,
+  "skill_id": "8.systems",
+  "title": "Systems of Equations",
+  "hook": "Two friends are training for a charity bike ride. Maya already has 18 miles logged this month and rides 6 miles each day, while Jordan has 6 miles logged and rides 10 miles each day. On which day will they have the exact same total miles, and how do you find the one point that satisfies both equations at once?",
+  "goal": "I can solve systems of two linear equations using tables, graphs, or substitution, and interpret what the solution means.",
+  "vocabulary": [
+    {
+      "term": "system of equations",
+      "meaning": "two or more equations with the same variables considered together",
+      "example": "y = 6x + 18 and y = 10x + 6 form a system of two linear equations."
+    },
+    {
+      "term": "solution of a system",
+      "meaning": "an ordered pair (x, y) that makes every equation in the system true at the same time",
+      "example": "(3, 36) is the solution to y = 6x + 18 and y = 10x + 6 because 36 = 6(3) + 18 and 36 = 10(3) + 6."
+    },
+    {
+      "term": "point of intersection",
+      "meaning": "the point where two graphed lines cross, which represents the solution of the system",
+      "example": "The lines y = 2x + 1 and y = x + 4 cross at (3, 7), so (3, 7) is the solution."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A bike-share club charges a $12 membership fee plus $3 per ride. Which equation gives the total cost y (in dollars) for x rides?",
+      "kind": "multiple_choice",
+      "choices": ["y = 3x + 12", "y = 12x + 3", "y = 3x − 12", "y = 15x"],
+      "answer": "y = 3x + 12",
+      "hints": [
+        "In y = mx + b, m is the rate per ride and b is the one-time starting fee.",
+        "Put the $3 per ride in front of x and add the $12 fee."
+      ],
+      "solution": [
+        "Each ride adds $3, so the slope is m = 3.",
+        "The one-time membership fee is b = 12.",
+        "Equation: y = 3x + 12."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 12x + 3",
+          "feedback": "Those numbers are swapped: $3 repeats each ride (so it multiplies x), while $12 is paid once."
+        },
+        {
+          "answer": "y = 3x − 12",
+          "feedback": "The $12 fee adds to your cost rather than subtracting from it."
+        },
+        {
+          "answer": "y = 15x",
+          "feedback": "You only pay the $12 membership fee once, not on every single ride."
+        }
+      ]
+    },
+    {
+      "question": "Solve 7x − 5 = 3x + 19. What is x?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Subtract 3x from both sides to collect all x-terms on the left.",
+        "After getting 4x − 5 = 19, add 5 to both sides and divide by 4."
+      ],
+      "solution": [
+        "Subtract 3x from both sides: 4x − 5 = 19.",
+        "Add 5 to both sides: 4x = 24.",
+        "Divide by 4: x = 6. Check: 7(6) − 5 = 37 and 3(6) + 19 = 37. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "3.5",
+          "feedback": "Subtract 3x from 7x to get 4x, rather than subtracting 5 from 19 first or adding 3x + 7x."
+        },
+        {
+          "answer": "24",
+          "feedback": "4x = 24 is one step away—divide both sides by 4 to isolate x."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "What makes a point a solution",
+      "read": [
+        "A **system of equations** is a pair of equations that share the same variables, like `x` and `y`. On its own, each linear equation has infinitely many `(x, y)` pairs that make it true.",
+        "A **solution of a system** is an ordered pair `(x, y)` that makes **both** equations true at the same time. To check whether a point works, plug `x` and `y` into **Equation 1** and **Equation 2**—it must make both true!",
+        "In a table of values, the solution jumps right out: it is the input `x` where both equations give the exact **same output `y`**."
+      ],
+      "model": {
+        "caption": "Maya (y = 6x + 18) and Jordan (y = 10x + 6) miles by day",
+        "rows": [
+          ["Day x", "Maya: y = 6x + 18", "Jordan: y = 10x + 6", "Equal?"],
+          ["0", "18", "6", "No"],
+          ["1", "24", "16", "No"],
+          ["2", "30", "26", "No"],
+          ["3", "36", "36", "Yes — solution is (3, 36)"],
+          ["4", "42", "46", "No"]
+        ]
+      },
+      "example": {
+        "problem": "Is (4, 11) a solution to the system y = 2x + 3 and y = -x + 15?",
+        "steps": [
+          {
+            "say": "Plug x = 4 and y = 11 into the first equation: 11 = 2(4) + 3 = 8 + 3 = 11. True!",
+            "why": "Check the first equation before testing the second."
+          },
+          {
+            "say": "Plug x = 4 and y = 11 into the second equation: 11 = -(4) + 15 = 11. True!",
+            "why": "A solution of a system must work in BOTH equations."
+          },
+          {
+            "say": "Since (4, 11) makes both equations true, it is a solution to the system.",
+            "why": "One shared (x, y) pair satisfies the whole system."
+          }
+        ],
+        "answer": "Yes, (4, 11) is a solution to the system."
+      },
+      "try_it": [
+        {
+          "question": "Which ordered pair is the solution to the system y = 3x − 2 and y = x + 6?",
+          "kind": "multiple_choice",
+          "choices": ["(4, 10)", "(2, 4)", "(3, 7)", "(5, 13)"],
+          "answer": "(4, 10)",
+          "hints": [
+            "Test each (x, y) pair in BOTH equations.",
+            "Every choice works in y = 3x − 2, so check which one ALSO makes y = x + 6 true."
+          ],
+          "solution": [
+            "Test (4, 10) in y = 3x − 2: 3(4) − 2 = 10. ✓",
+            "Test (4, 10) in y = x + 6: 4 + 6 = 10. ✓",
+            "Both equations are true for (4, 10)."
+          ],
+          "wrong": [
+            {
+              "answer": "(2, 4)",
+              "feedback": "(2, 4) works in y = 3x − 2, yet in y = x + 6 it gives 2 + 6 = 8, not 4."
+            },
+            {
+              "answer": "(3, 7)",
+              "feedback": "(3, 7) works in y = 3x − 2, yet in y = x + 6 it gives 3 + 6 = 9, not 7."
+            },
+            {
+              "answer": "(5, 13)",
+              "feedback": "(5, 13) works in y = 3x − 2, yet in y = x + 6 it gives 5 + 6 = 11, not 13."
+            }
+          ]
+        },
+        {
+          "question": "In the system y = 4x + 5 and y = 2x + 13, what x-value gives the same y-value in both equations?",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "Try x = 1, 2, 3, ... in both equations until the two y-values match.",
+            "At x = 3, the first equation gives 17 and the second gives 19. Try one step higher."
+          ],
+          "solution": [
+            "Test x = 4 in y = 4x + 5: 4(4) + 5 = 21.",
+            "Test x = 4 in y = 2x + 13: 2(4) + 13 = 21.",
+            "Both equations give y = 21 when x = 4."
+          ],
+          "wrong": [
+            {
+              "answer": "21",
+              "feedback": "21 is the matching y-value. The question asks for the x-value that produces it."
+            },
+            {
+              "answer": "3",
+              "feedback": "At x = 3, y = 4(3) + 5 = 17 while y = 2(3) + 13 = 19. Those don't match yet."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always test a point in BOTH equations! Lots of points make the first equation true, so checking the second one proves you found the real solution."
+    },
+    {
+      "heading": "Solving by graphing where two lines meet",
+      "read": [
+        "Every point on a line makes that line's equation true. So when you graph two lines on the same coordinate plane, the **point of intersection**—the spot where the lines cross—lies on **both** lines at once!",
+        "To solve a system written in slope-intercept form (`y = mx + b`) by graphing: start at each line's **y-intercept** `(0, b)`, use the **slope** `m` (rise over run) to plot more points, and look for the point `(x, y)` where the two lines cross.",
+        "Always check the crossing point by plugging `(x, y)` back into both equations—that way, even if your sketch is slightly off, your math stays exact."
+      ],
+      "model": {
+        "caption": "Finding where y = x + 3 and y = -2x + 9 cross",
+        "rows": [
+          ["x", "Point on y = x + 3", "Point on y = -2x + 9", "On both lines?"],
+          ["0", "(0, 3)", "(0, 9)", "No"],
+          ["1", "(1, 4)", "(1, 7)", "No"],
+          ["2", "(2, 5)", "(2, 5)", "Yes — lines cross at (2, 5)"],
+          ["3", "(3, 6)", "(3, 3)", "No"]
+        ]
+      },
+      "example": {
+        "problem": "Find where the lines y = (1/2)x + 2 and y = 2x − 4 cross.",
+        "steps": [
+          {
+            "say": "Plot y = (1/2)x + 2 starting at (0, 2) with slope 1/2 (up 1, right 2): (0, 2), (2, 3), (4, 4), (6, 5).",
+            "why": "Use the y-intercept and slope to trace the first line accurately."
+          },
+          {
+            "say": "Plot y = 2x − 4 starting at (0, -4) with slope 2 (up 2, right 1): (0, -4), (1, -2), (2, 0), (3, 2), (4, 4).",
+            "why": "Trace the second line on the same grid."
+          },
+          {
+            "say": "Spot the shared point: both lines pass through (4, 4).",
+            "why": "The point where the two lines cross is the solution of the system."
+          },
+          {
+            "say": "Check (4, 4): (1/2)(4) + 2 = 2 + 2 = 4 ✓, and 2(4) − 4 = 8 − 4 = 4 ✓.",
+            "why": "Plugging back into both equations confirms the crossing point."
+          }
+        ],
+        "answer": "(4, 4)"
+      },
+      "try_it": [
+        {
+          "question": "Line A is y = 2x + 1 and Line B is y = -x + 7. At which point do the two lines intersect?",
+          "kind": "multiple_choice",
+          "choices": ["(2, 5)", "(1, 3)", "(3, 4)", "(6, 1)"],
+          "answer": "(2, 5)",
+          "hints": [
+            "Start Line A at (0, 1) and go up 2, right 1: (1, 3), ...",
+            "Start Line B at (0, 7) and go down 1, right 1: (1, 6), then keep stepping right until both lines hit the same point."
+          ],
+          "solution": [
+            "Points on y = 2x + 1: (0, 1), (1, 3), (2, 5), (3, 7).",
+            "Points on y = -x + 7: (0, 7), (1, 6), (2, 5), (3, 4).",
+            "Both lines pass through (2, 5), so they intersect at (2, 5)."
+          ],
+          "wrong": [
+            {
+              "answer": "(1, 3)",
+              "feedback": "(1, 3) is on Line A, yet on Line B at x = 1, y = -1 + 7 = 6."
+            },
+            {
+              "answer": "(3, 4)",
+              "feedback": "(3, 4) is on Line B, yet on Line A at x = 3, y = 2(3) + 1 = 7."
+            },
+            {
+              "answer": "(6, 1)",
+              "feedback": "(6, 1) is on Line B, yet on Line A at x = 6, y = 2(6) + 1 = 13."
+            }
+          ]
+        },
+        {
+          "question": "Line 1 has equation y = 2x − 1 (passing through (0, -1), (1, 1), and (2, 3)). Line 2 has equation y = -x + 8 (passing through (0, 8), (1, 7), and (2, 6)). What is the y-coordinate of their intersection point?",
+          "kind": "numeric",
+          "answer": "5",
+          "hints": [
+            "Follow each line one more step to the right, at x = 3.",
+            "Plug x = 3 into both equations to see if they meet there, then read the y-coordinate."
+          ],
+          "solution": [
+            "At x = 3 on Line 1: y = 2(3) − 1 = 5.",
+            "At x = 3 on Line 2: y = -(3) + 8 = 5.",
+            "The lines intersect at (3, 5), so the y-coordinate is 5."
+          ],
+          "wrong": [
+            {
+              "answer": "3",
+              "feedback": "3 is the x-coordinate of the intersection point. Plug x = 3 into either equation to find the y-coordinate."
+            },
+            {
+              "answer": "6",
+              "feedback": "(2, 6) is on Line 2, while Line 1 is at (2, 3) when x = 2. Keep moving right one step."
+            }
+          ]
+        }
+      ],
+      "mentor": "Graphing gives you a picture of the solution: where the two lines cross, both equations share the exact same x and y."
+    },
+    {
+      "heading": "Solving by substitution and interpreting the solution",
+      "read": [
+        "What if two lines cross at large numbers like `(12, 84)` or at a fraction that doesn't sit neatly on a grid line? Then **substitution** gives you the exact answer without guessing!",
+        "When both equations are written as `y = ...`, both right-hand sides equal `y`, so they must **equal each other**. Set the two expressions equal, solve for `x`, and then plug that `x`-value into either original equation to find `y`.",
+        "Finally, **interpret the solution in context**: `x` tells you *when* or *how many* until the two quantities match, and `y` tells you the matching *amount* (cost, distance, height, or points)."
+      ],
+      "model": null,
+      "example": {
+        "problem": "Club A charges a $20 setup fee plus $5 per month (y = 5x + 20). Club B charges an $8 setup fee plus $8 per month (y = 8x + 8). Solve the system and interpret the solution.",
+        "steps": [
+          {
+            "say": "Set the two y-expressions equal: 5x + 20 = 8x + 8.",
+            "why": "At the solution, both clubs have the exact same total cost y."
+          },
+          {
+            "say": "Subtract 5x from both sides: 20 = 3x + 8.",
+            "why": "Collect all x-terms on one side."
+          },
+          {
+            "say": "Subtract 8 from both sides (12 = 3x), then divide by 3: x = 4.",
+            "why": "Isolate x to find the number of months."
+          },
+          {
+            "say": "Plug x = 4 into y = 5x + 20: y = 5(4) + 20 = 40. Check Club B: 8(4) + 8 = 40. ✓",
+            "why": "Finding y and checking both equations completes the solution."
+          },
+          {
+            "say": "Interpret (4, 40): After 4 months, both clubs cost the exact same total of $40.",
+            "why": "Connect x (months) and y (dollars) back to the story."
+          }
+        ],
+        "answer": "(4, 40) — after 4 months, both clubs cost $40."
+      },
+      "try_it": [
+        {
+          "question": "Solve the system y = 4x − 3 and y = 2x + 9. What is y?",
+          "kind": "numeric",
+          "answer": "21",
+          "hints": [
+            "Set 4x − 3 equal to 2x + 9 and solve for x first.",
+            "Once you find x = 6, plug it into either equation to get y."
+          ],
+          "solution": [
+            "4x − 3 = 2x + 9",
+            "Subtract 2x and add 3: 2x = 12, so x = 6.",
+            "Plug x = 6 into y = 2x + 9: y = 2(6) + 9 = 21. Check: 4(6) − 3 = 21. ✓"
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "6 is the value of x. Substitute x into one of the equations to find y."
+            },
+            {
+              "answer": "15",
+              "feedback": "Check your algebra when solving 4x − 3 = 2x + 9: add 3 to 9 rather than subtracting 3."
+            }
+          ]
+        },
+        {
+          "question": "A dog-grooming shop offers Plan A (y = 15x + 30) and Plan B (y = 25x + 10), where x is the number of visits and y is total cost in dollars. What does the solution (2, 60) mean?",
+          "kind": "multiple_choice",
+          "choices": [
+            "After 2 visits, both plans cost $60.",
+            "After 60 visits, both plans cost $2.",
+            "Plan A costs $60 per visit and Plan B costs $2 per visit.",
+            "After 2 visits, Plan B costs $60 more than Plan A."
+          ],
+          "answer": "After 2 visits, both plans cost $60.",
+          "hints": [
+            "In (2, 60), the first number is x (visits) and the second number is y (total cost in dollars).",
+            "A solution of a system is where both plans give the exact same cost."
+          ],
+          "solution": [
+            "x = 2 means 2 visits, and y = 60 means $60 total cost.",
+            "So (2, 60) means after 2 visits, both plans cost the same total of $60."
+          ],
+          "wrong": [
+            {
+              "answer": "After 60 visits, both plans cost $2.",
+              "feedback": "The coordinates are in the order (x, y): x is visits and y is dollars, not the reverse."
+            },
+            {
+              "answer": "Plan A costs $60 per visit and Plan B costs $2 per visit.",
+              "feedback": "The per-visit rates are the slopes (15 and 25). The point (2, 60) gives a visit count and total cost."
+            },
+            {
+              "answer": "After 2 visits, Plan B costs $60 more than Plan A.",
+              "feedback": "At the solution point, both equations have the same y-value, meaning the two costs are equal."
+            }
+          ]
+        }
+      ],
+      "mentor": "Once you solve for x, pause and check what the question asks for—x, y, or both! And always plug your numbers into both equations to be 100% sure."
+    }
+  ],
+  "mistake": {
+    "problem": "Elena solved the system y = 3x + 2 and y = 5x − 6.",
+    "work": [
+      "Set them equal: 3x + 2 = 5x − 6",
+      "Subtract 3x: 2 = 2x − 6",
+      "Add 6: 8 = 2x, so x = 4",
+      "Solution: (4, 0)"
+    ],
+    "what_went_wrong": "Elena stopped after finding x = 4 and wrote 0 for y instead of substituting x = 4 back into one of the equations to find y.",
+    "fix": "Plug x = 4 into y = 3x + 2 to get y = 3(4) + 2 = 14 (check the second equation: 5(4) − 6 = 14). The solution is (4, 14)."
+  },
+  "summary": [
+    "A solution to a system of two linear equations is an ordered pair (x, y) that makes both equations true at the same time.",
+    "On a graph, the solution is the point where the two lines intersect; in a table, it is the x-value where both equations produce the same y.",
+    "When both equations are written as y = ..., set the expressions equal to solve for x, then substitute x back into either equation to find y and interpret what (x, y) means."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Which ordered pair is a solution to the system y = 2x − 5 and y = -x + 7?",
+      "kind": "multiple_choice",
+      "choices": ["(4, 3)", "(3, 1)", "(2, 5)", "(5, 5)"],
+      "answer": "(4, 3)",
+      "hints": [
+        "Plug each ordered pair into BOTH equations, or set 2x − 5 = -x + 7.",
+        "Solving 2x − 5 = -x + 7 gives 3x = 12, so find x and then y."
+      ],
+      "solution": [
+        "Set equal: 2x − 5 = -x + 7 → 3x = 12 → x = 4.",
+        "y = 2(4) − 5 = 3. Check second equation: -4 + 7 = 3. ✓",
+        "Solution: (4, 3)."
+      ],
+      "wrong": [
+        {
+          "answer": "(3, 1)",
+          "feedback": "(3, 1) works in y = 2x − 5, yet -3 + 7 = 4, not 1."
+        },
+        {
+          "answer": "(2, 5)",
+          "feedback": "(2, 5) works in y = -x + 7, yet 2(2) − 5 = -1, not 5."
+        },
+        {
+          "answer": "(5, 5)",
+          "feedback": "(5, 5) works in y = 2x − 5, yet -5 + 7 = 2, not 5."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Solve the system y = 5x − 7 and y = 2x + 8. What is x?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Set the two right-hand expressions equal: 5x − 7 = 2x + 8.",
+        "Subtract 2x from both sides, then add 7 to both sides."
+      ],
+      "solution": [
+        "5x − 7 = 2x + 8",
+        "Subtract 2x: 3x − 7 = 8.",
+        "Add 7: 3x = 15, so x = 5. (Check: y = 18 in both equations.)"
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "18 is the y-value when the two equations match. The question asks for x."
+        },
+        {
+          "answer": "1/3",
+          "feedback": "When you move -7 to the right side, add 7 to 8 instead of subtracting 7."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Solve the system y = -3x + 14 and y = x − 2. What is y?",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "Set -3x + 14 = x − 2 and add 3x to both sides to solve for x.",
+        "After finding x = 4, substitute it into y = x − 2."
+      ],
+      "solution": [
+        "-3x + 14 = x − 2",
+        "Add 3x: 14 = 4x − 2.",
+        "Add 2: 16 = 4x, so x = 4.",
+        "Plug into y = x − 2: y = 4 − 2 = 2. Check: -3(4) + 14 = 2. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "4 is the x-value. Plug x = 4 into one of the equations to find y."
+        },
+        {
+          "answer": "-6",
+          "feedback": "Watch your signs when moving -3x: add 3x to x to get 4x, rather than subtracting 3x."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "What is the solution to the system y = (1/2)x + 3 and y = -x + 9?",
+      "kind": "multiple_choice",
+      "choices": ["(4, 5)", "(2, 4)", "(6, 6)", "(4, 3)"],
+      "answer": "(4, 5)",
+      "hints": [
+        "Set (1/2)x + 3 = -x + 9, or test each point in both equations.",
+        "Adding x to both sides gives (3/2)x + 3 = 9, so (3/2)x = 6."
+      ],
+      "solution": [
+        "(1/2)x + 3 = -x + 9",
+        "Add x and subtract 3: (3/2)x = 6, so x = 4.",
+        "y = -4 + 9 = 5. Check first equation: (1/2)(4) + 3 = 5. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "(2, 4)",
+          "feedback": "(2, 4) is on y = (1/2)x + 3, yet -2 + 9 = 7, not 4."
+        },
+        {
+          "answer": "(6, 6)",
+          "feedback": "(6, 6) is on y = (1/2)x + 3, yet -6 + 9 = 3, not 6."
+        },
+        {
+          "answer": "(4, 3)",
+          "feedback": "Check y when x = 4: -4 + 9 = 5 and (1/2)(4) + 3 = 5."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two brothers are saving money for bicycles. Noah starts with $45 and saves $10 per week. Sam starts with $15 and saves $15 per week. After how many weeks will they have saved the same amount?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Write an equation for each brother: Noah is y = 10x + 45 and Sam is y = 15x + 15.",
+        "Set 10x + 45 = 15x + 15 and solve for x."
+      ],
+      "solution": [
+        "Noah: y = 10x + 45; Sam: y = 15x + 15.",
+        "Set equal: 10x + 45 = 15x + 15.",
+        "Subtract 10x and 15: 30 = 5x, so x = 6 weeks. (Both have $105.)"
+      ],
+      "wrong": [
+        {
+          "answer": "105",
+          "feedback": "105 is the dollar amount they both have when they tie. The question asks how many weeks."
+        },
+        {
+          "answer": "2.4",
+          "feedback": "Subtract 10x from 15x (giving 5x), rather than adding 10x + 15x."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A greenhouse tracks two bamboo plants. Plant A is 14 cm tall and grows 3 cm per day. Plant B is 2 cm tall and grows 5 cm per day. How tall, in centimeters, will both plants be when they reach the exact same height?",
+      "kind": "numeric",
+      "answer": "32",
+      "hints": [
+        "Write y = 3x + 14 and y = 5x + 2, then find the day x when they match.",
+        "After finding the day, plug it back into either equation to get the height y."
+      ],
+      "solution": [
+        "Plant A: y = 3x + 14; Plant B: y = 5x + 2.",
+        "Set equal: 3x + 14 = 5x + 2 → 12 = 2x → x = 6 days.",
+        "Height at day 6: y = 3(6) + 14 = 32 cm. Check: 5(6) + 2 = 32 cm. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "6 is the number of days until they tie. Plug 6 days back in to find their height in centimeters."
+        },
+        {
+          "answer": "16",
+          "feedback": "Check your subtraction: 14 − 2 = 12, and 12 ÷ 2 = 6 days, then find the height."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school band compares two T-shirt printers. Company A charges a $40 setup fee plus $6 per shirt (y = 6x + 40). Company B charges a $16 setup fee plus $9 per shirt (y = 9x + 16). What does the solution (8, 88) tell the band?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Ordering 8 shirts costs $88 at both companies.",
+        "Ordering 88 shirts costs $8 at both companies.",
+        "Company A is always $8 cheaper than Company B.",
+        "Company B charges $88 per shirt after 8 shirts."
+      ],
+      "answer": "Ordering 8 shirts costs $88 at both companies.",
+      "hints": [
+        "Check what x and y stand for in y = 6x + 40.",
+        "x is the number of shirts and y is the total cost in dollars."
+      ],
+      "solution": [
+        "Here x = 8 shirts and y = $88 total cost.",
+        "Because (8, 88) solves both equations, ordering 8 shirts costs $88 at both companies."
+      ],
+      "wrong": [
+        {
+          "answer": "Ordering 88 shirts costs $8 at both companies.",
+          "feedback": "x (the first coordinate) is the number of shirts, and y (the second) is the total cost."
+        },
+        {
+          "answer": "Company A is always $8 cheaper than Company B.",
+          "feedback": "The solution point shows where the two costs are equal, not a constant difference."
+        },
+        {
+          "answer": "Company B charges $88 per shirt after 8 shirts.",
+          "feedback": "Company B's per-shirt rate is $9 (the slope); $88 is the total cost for 8 shirts."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Marcus checks if (3, 10) is a solution to the system y = 4x − 2 and y = 2x + 5. He plugs x = 3 and y = 10 into the first equation, gets 10 = 4(3) − 2 = 10, and stops. What should he know?",
+      "kind": "multiple_choice",
+      "choices": [
+        "He must also check (3, 10) in the second equation; here 2(3) + 5 = 11, not 10, so (3, 10) is not a solution.",
+        "He is done because any point that works in one equation works in both.",
+        "He should swap the numbers to (10, 3) and check the second equation.",
+        "He should add the two slopes together to verify."
+      ],
+      "answer": "He must also check (3, 10) in the second equation; here 2(3) + 5 = 11, not 10, so (3, 10) is not a solution.",
+      "hints": [
+        "What does it take for an ordered pair to solve a whole system of two equations?",
+        "Plug x = 3 and y = 10 into y = 2x + 5 to see if it works there too."
+      ],
+      "solution": [
+        "A solution must make BOTH equations true.",
+        "In the second equation, 2(3) + 5 = 11, which is not equal to 10, so (3, 10) is not a solution."
+      ],
+      "wrong": [
+        {
+          "answer": "He is done because any point that works in one equation works in both.",
+          "feedback": "Each line has infinitely many points that don't lie on the other line—you must check both."
+        },
+        {
+          "answer": "He should swap the numbers to (10, 3) and check the second equation.",
+          "feedback": "x is always the first coordinate and y is always the second in both equations."
+        },
+        {
+          "answer": "He should add the two slopes together to verify.",
+          "feedback": "Adding slopes doesn't test whether a point satisfies an equation."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Two lines intersect at (-2, 5). Which statement MUST be true?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Substituting x = -2 and y = 5 makes both equations true.",
+        "Both lines have a y-intercept of 5.",
+        "Both lines have the same slope.",
+        "The x-value 5 makes both equations equal -2."
+      ],
+      "answer": "Substituting x = -2 and y = 5 makes both equations true.",
+      "hints": [
+        "Remember what it means for a point to lie on a line.",
+        "The intersection point lies on BOTH lines at the same time."
+      ],
+      "solution": [
+        "Because (-2, 5) is on both lines, plugging in x = -2 and y = 5 makes both equations true."
+      ],
+      "wrong": [
+        {
+          "answer": "Both lines have a y-intercept of 5.",
+          "feedback": "The y-intercept happens at x = 0, not x = -2."
+        },
+        {
+          "answer": "Both lines have the same slope.",
+          "feedback": "Lines with the same slope are parallel (or identical) and don't cross at a single point."
+        },
+        {
+          "answer": "The x-value 5 makes both equations equal -2.",
+          "feedback": "In (-2, 5), x = -2 and y = 5, not the other way around."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A water tank starts with 120 gallons and drains at 4 gallons per minute. Which equation models the gallons y left after x minutes?",
+      "kind": "multiple_choice",
+      "choices": ["y = -4x + 120", "y = 4x + 120", "y = 120x − 4", "y = -120x + 4"],
+      "answer": "y = -4x + 120",
+      "hints": [
+        "Draining means the amount decreases, so the slope m is negative.",
+        "The starting amount at x = 0 minutes is b = 120."
+      ],
+      "solution": [
+        "Rate of change: -4 gallons per minute (m = -4).",
+        "Initial value: 120 gallons (b = 120).",
+        "Equation: y = -4x + 120."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 4x + 120",
+          "feedback": "Because the tank is draining, the amount of water goes down by 4 each minute, making the slope negative."
+        },
+        {
+          "answer": "y = 120x − 4",
+          "feedback": "120 is the starting amount (y-intercept), and -4 is the rate per minute (slope)."
+        },
+        {
+          "answer": "y = -120x + 4",
+          "feedback": "Check which number is the starting gallons and which is the change per minute."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Solve 0.5x + 11 = 2.5x − 7. What is x?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "Subtract 0.5x from both sides to collect x on the right.",
+        "Then add 7 to both sides and divide by 2."
+      ],
+      "solution": [
+        "Subtract 0.5x: 11 = 2x − 7.",
+        "Add 7: 18 = 2x.",
+        "Divide by 2: x = 9. Check: 0.5(9) + 11 = 15.5 and 2.5(9) − 7 = 15.5. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "Add 7 to 11 when moving -7 across the equals sign (11 + 7 = 18), rather than subtracting 7."
+        },
+        {
+          "answer": "6",
+          "feedback": "Subtract 0.5x from 2.5x to get 2x, rather than adding 0.5x + 2.5x."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A drone flies along the line y = (3/4)x + 1 and a second drone flies along the line y = -(1/2)x + 11, where x is horizontal distance and y is height. At what height y do their paths cross?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "Set (3/4)x + 1 = -(1/2)x + 11. Remember 1/2 = 2/4.",
+        "Add (1/2)x to both sides and subtract 1 to get (5/4)x = 10, solve for x, then find y."
+      ],
+      "solution": [
+        "(3/4)x + 1 = -(1/2)x + 11",
+        "Add (2/4)x and subtract 1: (5/4)x = 10.",
+        "Multiply by 4/5: x = 8.",
+        "Height y = (3/4)(8) + 1 = 6 + 1 = 7. Check: -(1/2)(8) + 11 = -4 + 11 = 7. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "8 is the horizontal distance x where they cross. The question asks for the height y."
+        },
+        {
+          "answer": "40",
+          "feedback": "When adding (3/4)x + (1/2)x, rewrite 1/2 as 2/4 so you get (5/4)x, not (1/4)x."
+        }
+      ]
+    }
+  ]
+}
