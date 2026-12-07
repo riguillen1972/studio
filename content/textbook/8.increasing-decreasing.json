@@ -1,0 +1,782 @@
+{
+  "version": 2,
+  "skill_id": "8.increasing-decreasing",
+  "title": "Increasing, Decreasing, or Constant",
+  "hook": "During a school science test, a weather drone climbs above the soccer field, hovers over the bleachers for a class photo, and drops back down to land. Its flight log records five points—(0, 0), (4, 60), (7, 60), (9, 12), and (10, 0)—where x is seconds and y is height in feet. Where is the drone rising, hovering, or falling, and during which stretch does its height change the fastest?",
+  "goal": "I can name where a function given as points or a story is increasing, decreasing, or constant, and find the interval where it changes fastest.",
+  "vocabulary": [
+    {
+      "term": "interval",
+      "meaning": "a stretch of input values from one x-value to another where we describe how the function behaves",
+      "example": "From x = 0 to x = 4 covers the first 4 seconds of the drone flight."
+    },
+    {
+      "term": "increasing",
+      "meaning": "an interval where the output y goes up as you read input x from left to right",
+      "example": "Going from (0, 0) to (4, 60) is increasing because y rises from 0 to 60."
+    },
+    {
+      "term": "decreasing",
+      "meaning": "an interval where the output y goes down as you read input x from left to right",
+      "example": "Going from (7, 60) to (9, 12) is decreasing because y drops from 60 to 12."
+    },
+    {
+      "term": "constant",
+      "meaning": "an interval where the output y stays at the exact same value while input x increases",
+      "example": "Going from (4, 60) to (7, 60) is constant because y stays at 60."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A baker turns on an oven so its temperature rises steadily from 70°F to 350°F, and then holds steady at 350°F while cookies bake. How does the graph of oven temperature over time behave?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Increasing linearly, then constant",
+        "Constant, then increasing linearly",
+        "Decreasing linearly, then constant",
+        "Increasing nonlinearly, then decreasing"
+      ],
+      "answer": "Increasing linearly, then constant",
+      "hints": [
+        "Rising steadily at a constant pace makes a straight upward segment.",
+        "Holding at the exact same temperature (350°F) makes a flat horizontal segment."
+      ],
+      "solution": [
+        "Warming up steadily from 70°F to 350°F gives an increasing linear segment.",
+        "Holding at 350°F while baking gives a flat constant segment."
+      ],
+      "wrong": [
+        {
+          "answer": "Constant, then increasing linearly",
+          "feedback": "Check the order in the story: the oven warms up first and holds steady second."
+        },
+        {
+          "answer": "Decreasing linearly, then constant",
+          "feedback": "Going from 70°F up to 350°F means the temperature goes up, not down."
+        },
+        {
+          "answer": "Increasing nonlinearly, then decreasing",
+          "feedback": "Rising steadily means linear, and holding at 350°F means constant rather than decreasing."
+        }
+      ]
+    },
+    {
+      "question": "A campfire cools slowly at first, and then someone pours water on it so the temperature drops sharply in a few seconds. Which description fits the graph of temperature over time?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Decreasing slowly, then decreasing much more steeply",
+        "Increasing steadily, then constant",
+        "Constant, then decreasing linearly",
+        "Decreasing at one constant rate the whole time"
+      ],
+      "answer": "Decreasing slowly, then decreasing much more steeply",
+      "hints": [
+        "Both parts of the story show temperature going down.",
+        "A sharp drop in a few seconds looks much steeper downward than cooling slowly."
+      ],
+      "solution": [
+        "Cooling slowly gives a gentle downward section (decreasing).",
+        "Pouring water makes the temperature drop sharply, giving a much steeper decreasing section."
+      ],
+      "wrong": [
+        {
+          "answer": "Increasing steadily, then constant",
+          "feedback": "Cooling and pouring water on a fire both lower the temperature, so the graph goes down."
+        },
+        {
+          "answer": "Constant, then decreasing linearly",
+          "feedback": "The fire was already cooling slowly at the start, not holding at a single constant temperature."
+        },
+        {
+          "answer": "Decreasing at one constant rate the whole time",
+          "feedback": "The rate changes from slow cooling to a sharp drop, so it is not one constant rate."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Reading direction from a list of points",
+      "read": [
+        "Always list your points in order from **smallest `x` to largest `x`**—that matches reading a graph from left to right.",
+        "To classify each **interval** between two neighboring points `(x1, y1)` and `(x2, y2)`, look at what happens to `y` (`y2 − y1`).",
+        "If `y` goes up (`y2 > y1`), the function is **increasing**. If `y` goes down (`y2 < y1`), it is **decreasing**. If `y` stays the same (`y2 = y1`), it is **constant**."
+      ],
+      "model": {
+        "caption": "Drone flight log: x = time (seconds), y = height (feet)",
+        "rows": [
+          ["Interval", "Points", "Change in y", "Behavior"],
+          ["x = 0 to x = 4", "(0, 0) to (4, 60)", "+60 ft", "Increasing"],
+          ["x = 4 to x = 7", "(4, 60) to (7, 60)", "0 ft", "Constant"],
+          ["x = 7 to x = 9", "(7, 60) to (9, 12)", "-48 ft", "Decreasing"],
+          ["x = 9 to x = 10", "(9, 12) to (10, 0)", "-12 ft", "Decreasing"]
+        ]
+      },
+      "example": {
+        "problem": "A greenhouse thermometer logs `(1, 58)`, `(3, 72)`, `(6, 72)`, `(8, 64)`, and `(10, 76)`, where `x` is hours after sunrise and `y` is temperature in °F. Name whether the temperature is increasing, decreasing, or constant on each interval.",
+        "steps": [
+          {
+            "say": "Check from x = 1 to x = 3: y goes from 58 to 72 (+14).",
+            "why": "Since y goes up as x goes from 1 to 3, this interval is increasing."
+          },
+          {
+            "say": "Check from x = 3 to x = 6: y stays at 72 (0 change).",
+            "why": "When two consecutive points share the same y-value, the interval is constant."
+          },
+          {
+            "say": "Check from x = 6 to x = 8: y drops from 72 to 64 (-8).",
+            "why": "Since y goes down as x increases, this interval is decreasing."
+          },
+          {
+            "say": "Check from x = 8 to x = 10: y rises from 64 to 76 (+12).",
+            "why": "The output increases again, so this last interval is increasing."
+          }
+        ],
+        "answer": "Increasing on x = 1 to 3, constant on x = 3 to 6, decreasing on x = 6 to 8, and increasing on x = 8 to 10."
+      },
+      "try_it": [
+        {
+          "question": "A function passes through `(0, 5)`, `(2, 15)`, `(5, 15)`, and `(8, 3)`. On which interval is the function constant?",
+          "kind": "multiple_choice",
+          "choices": [
+            "From x = 2 to x = 5",
+            "From x = 0 to x = 2",
+            "From x = 5 to x = 8",
+            "From x = 0 to x = 8"
+          ],
+          "answer": "From x = 2 to x = 5",
+          "hints": [
+            "Look for two neighboring points that have the exact same y-value.",
+            "Compare the y-values at x = 2 and x = 5."
+          ],
+          "solution": [
+            "At x = 2, y = 15, and at x = 5, y = 15.",
+            "Because y stays at 15 while x goes from 2 to 5, the function is constant from x = 2 to x = 5."
+          ],
+          "wrong": [
+            {
+              "answer": "From x = 0 to x = 2",
+              "feedback": "From (0, 5) to (2, 15), y goes up from 5 to 15, so that interval is increasing."
+            },
+            {
+              "answer": "From x = 5 to x = 8",
+              "feedback": "From (5, 15) to (8, 3), y drops from 15 to 3, so that interval is decreasing."
+            },
+            {
+              "answer": "From x = 0 to x = 8",
+              "feedback": "Over the whole range from 0 to 8, y rises and falls rather than staying flat."
+            }
+          ]
+        },
+        {
+          "question": "A function goes through `(1, 40)`, `(3, 28)`, `(6, 28)`, and `(9, 34)`. Reading from x = 1 to x = 9, what is the order of its behavior?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Decreasing, then constant, then increasing",
+            "Increasing, then constant, then decreasing",
+            "Constant, then decreasing, then increasing",
+            "Decreasing, then increasing, then constant"
+          ],
+          "answer": "Decreasing, then constant, then increasing",
+          "hints": [
+            "Watch what y does at each step: 40 → 28 → 28 → 34.",
+            "Going down is decreasing, staying the same is constant, and going up is increasing."
+          ],
+          "solution": [
+            "From (1, 40) to (3, 28), y drops by 12 → decreasing.",
+            "From (3, 28) to (6, 28), y stays at 28 → constant.",
+            "From (6, 28) to (9, 34), y rises by 6 → increasing."
+          ],
+          "wrong": [
+            {
+              "answer": "Increasing, then constant, then decreasing",
+              "feedback": "Check the first pair (1, 40) to (3, 28): going from 40 to 28 goes down, not up."
+            },
+            {
+              "answer": "Constant, then decreasing, then increasing",
+              "feedback": "The flat part (28 to 28) is in the middle interval from x = 3 to x = 6, not at the start."
+            },
+            {
+              "answer": "Decreasing, then increasing, then constant",
+              "feedback": "Check the last interval (6, 28) to (9, 34): y changes from 28 to 34, so it ends by increasing."
+            }
+          ]
+        }
+      ],
+      "mentor": "Reading left to right keeps everything straight: check whether y goes up, goes down, or stays put between each pair of points."
+    },
+    {
+      "heading": "Finding where a function changes fastest",
+      "read": [
+        "Be careful with the word **fastest**! A bigger total jump in `y` does not always mean a faster change, because one interval might take much more `x`-time than another.",
+        "To compare speeds fairly, compute the **rate of change** `(y2 − y1) / (x2 − x1)` on every interval. That tells you how much `y` changes for **1 unit of `x`**.",
+        "Then compare the **size (absolute value)** of those rates. A steep drop like `-24 ft/s` has size `24`, which is faster than a climb of `+15 ft/s`!"
+      ],
+      "model": {
+        "caption": "Comparing rates of change on the drone flight",
+        "rows": [
+          ["Interval", "Change in y", "Change in x", "Rate of change", "Speed (size)"],
+          ["x = 0 to x = 4", "+60 ft", "4 s", "60 / 4 = +15 ft/s", "15 ft/s"],
+          ["x = 4 to x = 7", "0 ft", "3 s", "0 / 3 = 0 ft/s", "0 ft/s"],
+          ["x = 7 to x = 9", "-48 ft", "2 s", "-48 / 2 = -24 ft/s", "24 ft/s (fastest!)"],
+          ["x = 9 to x = 10", "-12 ft", "1 s", "-12 / 1 = -12 ft/s", "12 ft/s"]
+        ]
+      },
+      "example": {
+        "problem": "A trail elevation log records `(0, 400)`, `(2, 700)`, `(5, 700)`, `(6, 460)`, and `(8, 300)`, where `x` is hours and `y` is elevation in feet. During which interval does the elevation change fastest?",
+        "steps": [
+          {
+            "say": "Interval x = 0 to 2: rate = (700 − 400) / (2 − 0) = 300 / 2 = +150 ft/h.",
+            "why": "Divide the 300-foot climb by the 2 hours it took."
+          },
+          {
+            "say": "Interval x = 2 to 5: rate = (700 − 700) / (5 − 2) = 0 ft/h.",
+            "why": "The elevation stays constant during this stretch."
+          },
+          {
+            "say": "Interval x = 5 to 6: rate = (460 − 700) / (6 − 5) = -240 / 1 = -240 ft/h.",
+            "why": "The drop of 240 feet happened in 1 hour, giving a speed of 240 ft/h."
+          },
+          {
+            "say": "Interval x = 6 to 8: rate = (300 − 460) / (8 − 6) = -160 / 2 = -80 ft/h.",
+            "why": "Compare speeds: 150, 0, 240, and 80. The largest size is 240 ft/h."
+          }
+        ],
+        "answer": "From x = 5 to x = 6 (changing at 240 feet per hour downward)."
+      },
+      "try_it": [
+        {
+          "question": "A function passes through `(0, 4)`, `(4, 24)`, `(6, 24)`, and `(8, 8)`. On which interval does the function change fastest?",
+          "kind": "multiple_choice",
+          "choices": [
+            "From x = 6 to x = 8",
+            "From x = 0 to x = 4",
+            "From x = 4 to x = 6",
+            "From x = 0 to x = 8"
+          ],
+          "answer": "From x = 6 to x = 8",
+          "hints": [
+            "Find the rate of change (y2 − y1) / (x2 − x1) on each interval.",
+            "Compare |20 / 4| with |-16 / 2|."
+          ],
+          "solution": [
+            "From x = 0 to 4: (24 − 4) / (4 − 0) = 20 / 4 = 5 per unit.",
+            "From x = 4 to 6: (24 − 24) / (6 − 4) = 0 per unit.",
+            "From x = 6 to 8: (8 − 24) / (8 − 6) = -16 / 2 = -8 per unit.",
+            "Comparing sizes (5, 0, 8), x = 6 to x = 8 is fastest at 8 units per x."
+          ],
+          "wrong": [
+            {
+              "answer": "From x = 0 to x = 4",
+              "feedback": "The y-jump of 20 is bigger than 16, yet it takes 4 units of x (rate 5) instead of 2 units of x (rate 8)."
+            },
+            {
+              "answer": "From x = 4 to x = 6",
+              "feedback": "Between x = 4 and x = 6, y stays at 24, so the rate of change is 0."
+            },
+            {
+              "answer": "From x = 0 to x = 8",
+              "feedback": "We check each individual segment rather than averaging over the entire trip."
+            }
+          ]
+        },
+        {
+          "question": "A phone battery drops from `(0, 100)` to `(4, 84)` while idle, and then drops from `(4, 84)` to `(6, 54)` during a game (where `x` is hours and `y` is battery percent). What is the rate of change (in percent per hour, including the negative sign) during the faster interval?",
+          "kind": "numeric",
+          "answer": "-15",
+          "hints": [
+            "Compute (y2 − y1) / (x2 − x1) for both intervals.",
+            "Compare (84 − 100) / 4 with (54 − 84) / 2, and keep the negative sign."
+          ],
+          "solution": [
+            "From x = 0 to 4: (84 − 100) / (4 − 0) = -16 / 4 = -4 percent per hour.",
+            "From x = 4 to 6: (54 − 84) / (6 − 4) = -30 / 2 = -15 percent per hour.",
+            "The faster interval is x = 4 to x = 6, with a rate of change of -15."
+          ],
+          "wrong": [
+            {
+              "answer": "-4",
+              "feedback": "-4 percent per hour is the slower idle interval (x = 0 to 4). Check the gaming interval from x = 4 to 6."
+            },
+            {
+              "answer": "-30",
+              "feedback": "-30 is the total drop over 2 hours. Divide by (6 − 4) = 2 to get the rate per hour."
+            },
+            {
+              "answer": "15",
+              "feedback": "The battery is decreasing, so include the minus sign in the rate of change."
+            }
+          ]
+        }
+      ],
+      "mentor": "Here's the key check: divide every y-jump by its x-width, and compare the sizes of the rates—a steep drop can beat a gentle climb!"
+    },
+    {
+      "heading": "Connecting stories to intervals and rates",
+      "read": [
+        "Real stories give you intervals in words instead of coordinates. Break the story at each **turning point**—whenever a speed changes, a stop begins, or a direction reverses.",
+        "Write down `(time, value)` at the start and end of each stage. Remember that **stopped** or **holding steady** makes a constant interval (`rate = 0`), and **coming back** or **draining** makes a decreasing interval.",
+        "Once each stage has its `(time, value)` pair, divide the change in value by the time taken to see which stage is fastest."
+      ],
+      "model": {
+        "caption": "Scooter ride to a friend's house and back",
+        "rows": [
+          ["Story stage", "Start → End (min, blocks)", "Rate (blocks/min)", "Behavior"],
+          ["Rides 12 blocks out in 4 min", "(0, 0) → (4, 12)", "12 / 4 = +3", "Increasing"],
+          ["Waits at crosswalk for 2 min", "(4, 12) → (6, 12)", "0 / 2 = 0", "Constant"],
+          ["Rides 6 more blocks in 3 min", "(6, 12) → (9, 18)", "6 / 3 = +2", "Increasing"],
+          ["Rides all 18 blocks home in 3 min", "(9, 18) → (12, 0)", "-18 / 3 = -6", "Decreasing (fastest!)"]
+        ]
+      },
+      "example": {
+        "problem": "A rain barrel starts with 10 gallons at 1:00 PM (`x = 0`). Rain fills it steadily to 34 gallons by 3:00 PM (`x = 2`). No water enters or leaves from 3:00 PM to 4:00 PM (`x = 3`). Then a garden hose drains it to 4 gallons by 6:00 PM (`x = 5`). Describe each interval and find where the water level changes fastest.",
+        "steps": [
+          {
+            "say": "List the points: (0, 10), (2, 34), (3, 34), and (5, 4).",
+            "why": "Turning each stage into (hours, gallons) lets us compute every rate cleanly."
+          },
+          {
+            "say": "From x = 0 to 2: (34 − 10) / 2 = +12 gal/h (increasing).",
+            "why": "Rain adds 24 gallons over 2 hours."
+          },
+          {
+            "say": "From x = 2 to 3: (34 − 34) / 1 = 0 gal/h (constant).",
+            "why": "No water enters or leaves, so the level holds at 34 gallons."
+          },
+          {
+            "say": "From x = 3 to 5: (4 − 34) / 2 = -30 / 2 = -15 gal/h (decreasing, fastest!).",
+            "why": "Comparing sizes (12, 0, 15), draining at 15 gal/h is faster than filling at 12 gal/h."
+          }
+        ],
+        "answer": "Increasing (0 to 2), constant (2 to 3), decreasing (3 to 5); fastest from x = 3 to x = 5 at 15 gal/h."
+      },
+      "try_it": [
+        {
+          "question": "A canned-food drive box starts with 15 cans on Day 0, grows steadily to 45 cans by Day 3, receives zero cans on Day 4 (still 45 cans on Day 4), and drops to 21 cans by Day 6 as boxes are packed. During which interval does the number of cans in the box change fastest?",
+          "kind": "multiple_choice",
+          "choices": [
+            "From Day 4 to Day 6",
+            "From Day 0 to Day 3",
+            "From Day 3 to Day 4",
+            "From Day 0 to Day 6"
+          ],
+          "answer": "From Day 4 to Day 6",
+          "hints": [
+            "Write points for each turning point: (0, 15), (3, 45), (4, 45), (6, 21).",
+            "Compute the rate per day on Day 0–3 and on Day 4–6, then compare their sizes."
+          ],
+          "solution": [
+            "Day 0 to Day 3: (45 − 15) / (3 − 0) = 30 / 3 = +10 cans per day.",
+            "Day 3 to Day 4: (45 − 45) / 1 = 0 cans per day.",
+            "Day 4 to Day 6: (21 − 45) / (6 − 4) = -24 / 2 = -12 cans per day.",
+            "Since 12 > 10, the count changes fastest from Day 4 to Day 6."
+          ],
+          "wrong": [
+            {
+              "answer": "From Day 0 to Day 3",
+              "feedback": "Adding 30 cans takes 3 days (10 cans/day), whereas removing 24 cans takes 2 days (12 cans/day)."
+            },
+            {
+              "answer": "From Day 3 to Day 4",
+              "feedback": "No cans entered or left between Day 3 and Day 4, so the rate is 0."
+            },
+            {
+              "answer": "From Day 0 to Day 6",
+              "feedback": "Check each stage individually rather than looking only at Day 0 and Day 6."
+            }
+          ]
+        },
+        {
+          "question": "A kiddie pool starts with 200 gallons. A hose adds water steadily for 4 minutes until it reaches 320 gallons. Then the hose shuts off for 2 minutes. Finally, a drain removes 180 gallons in 3 minutes. What is the rate of change (in gallons per minute, with a negative sign if decreasing) during the fastest interval?",
+          "kind": "numeric",
+          "answer": "-60",
+          "hints": [
+            "Find the rate in gallons per minute for the filling stage (4 minutes) and the draining stage (3 minutes).",
+            "Compare |+120 / 4| and |-180 / 3|, and keep the sign of the faster stage."
+          ],
+          "solution": [
+            "Filling (0 to 4 min): (320 − 200) / 4 = +120 / 4 = +30 gal/min.",
+            "Paused (4 to 6 min): 0 gal/min.",
+            "Draining (6 to 9 min): -180 / 3 = -60 gal/min.",
+            "Comparing speeds (30, 0, 60), the fastest interval is draining, with rate -60."
+          ],
+          "wrong": [
+            {
+              "answer": "30",
+              "feedback": "30 gal/min is the filling stage. Check how fast the drain removes 180 gallons in 3 minutes."
+            },
+            {
+              "answer": "60",
+              "feedback": "60 is the right speed, and because the pool is draining (decreasing), include the negative sign."
+            },
+            {
+              "answer": "-180",
+              "feedback": "-180 is the total gallons drained in 3 minutes. Divide by 3 to get the rate per minute."
+            }
+          ]
+        }
+      ],
+      "mentor": "Turning every story stage into `(time, value)` points turns a word problem into the exact same table check you already know."
+    }
+  ],
+  "mistake": {
+    "problem": "Noah looked at the points `(0, 10)`, `(5, 40)`, `(7, 40)`, and `(8, 22)` and named which interval changed fastest.",
+    "work": [
+      "From x = 0 to x = 5, y goes up by 30.",
+      "From x = 5 to x = 7, y changes by 0.",
+      "From x = 7 to x = 8, y drops by 18.",
+      "Since 30 is bigger than 18, x = 0 to x = 5 is fastest."
+    ],
+    "what_went_wrong": "Noah compared the total y-changes (`30` vs. `18`) without dividing by how wide each x-interval is. The `+30` jump took `5` units of x, while the `-18` drop happened in only `1` unit of x.",
+    "fix": "Divide each y-change by its x-width and compare sizes: `30 / 5 = 6` per unit vs. `|-18 / 1| = 18` per unit. The function changes fastest from `x = 7` to `x = 8`."
+  },
+  "summary": [
+    "Read points or stories from left to right: y going up is **increasing**, y going down is **decreasing**, and y staying the same is **constant**.",
+    "Always compute the **rate of change** `(y2 − y1) / (x2 − x1)` on each interval instead of comparing raw y-jumps.",
+    "The **fastest** interval is the one whose rate of change has the largest size (absolute value), whether it is rising or falling."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A function passes through `(1, 8)`, `(3, 14)`, `(6, 14)`, and `(9, 2)`. On which interval is the function decreasing?",
+      "kind": "multiple_choice",
+      "choices": [
+        "From x = 6 to x = 9",
+        "From x = 1 to x = 3",
+        "From x = 3 to x = 6",
+        "From x = 1 to x = 6"
+      ],
+      "answer": "From x = 6 to x = 9",
+      "hints": [
+        "Decreasing means y goes down as x increases from left to right.",
+        "Check where y drops from 14 down to 2."
+      ],
+      "solution": [
+        "x = 1 to 3: y rises 8 → 14 (increasing).",
+        "x = 3 to 6: y stays at 14 (constant).",
+        "x = 6 to 9: y drops 14 → 2 (decreasing)."
+      ],
+      "wrong": [
+        {
+          "answer": "From x = 1 to x = 3",
+          "feedback": "From (1, 8) to (3, 14), y increases from 8 to 14."
+        },
+        {
+          "answer": "From x = 3 to x = 6",
+          "feedback": "From (3, 14) to (6, 14), y stays at 14, so it is constant."
+        },
+        {
+          "answer": "From x = 1 to x = 6",
+          "feedback": "Between x = 1 and x = 6, y rises and then holds steady."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A function includes the points `(0, 5)`, `(2, 17)`, `(5, 17)`, and `(6, 9)`. What is the rate of change on the interval from x = 0 to x = 2?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Use (y2 − y1) / (x2 − x1) with (0, 5) and (2, 17).",
+        "Divide 17 − 5 by 2 − 0."
+      ],
+      "solution": [
+        "Rate of change = (17 − 5) / (2 − 0) = 12 / 2 = 6."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 is the total change in y. Divide by the width of the interval (2 − 0 = 2)."
+        },
+        {
+          "answer": "-8",
+          "feedback": "-8 is the rate on the last interval from x = 5 to x = 6. Check x = 0 to x = 2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A function passes through `(0, 20)`, `(4, 44)`, `(7, 44)`, and `(9, 24)`. On which interval does the function change fastest?",
+      "kind": "multiple_choice",
+      "choices": [
+        "From x = 7 to x = 9",
+        "From x = 0 to x = 4",
+        "From x = 4 to x = 7",
+        "From x = 0 to x = 9"
+      ],
+      "answer": "From x = 7 to x = 9",
+      "hints": [
+        "Compute (y2 − y1) / (x2 − x1) on each segment.",
+        "Compare |24 / 4| with |-20 / 2|."
+      ],
+      "solution": [
+        "x = 0 to 4: (44 − 20) / 4 = 24 / 4 = +6 per unit.",
+        "x = 4 to 7: 0 per unit.",
+        "x = 7 to 9: (24 − 44) / 2 = -20 / 2 = -10 per unit.",
+        "Since 10 > 6, x = 7 to x = 9 changes fastest."
+      ],
+      "wrong": [
+        {
+          "answer": "From x = 0 to x = 4",
+          "feedback": "Even though y rises by 24, it takes 4 units of x (rate 6). Compare with the drop of 20 over 2 units of x."
+        },
+        {
+          "answer": "From x = 4 to x = 7",
+          "feedback": "y stays at 44 on this interval, so the rate of change is 0."
+        },
+        {
+          "answer": "From x = 0 to x = 9",
+          "feedback": "Compare each single segment rather than the overall start-to-end change."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "For the points `(2, 100)`, `(6, 80)`, `(9, 80)`, and `(11, 102)`, what is the rate of change on the fastest interval?",
+      "kind": "numeric",
+      "answer": "11",
+      "hints": [
+        "Compute the rate of change on x = 2 to 6 and on x = 9 to 11.",
+        "Compare |-20 / 4| with |22 / 2|."
+      ],
+      "solution": [
+        "x = 2 to 6: (80 − 100) / (6 − 2) = -20 / 4 = -5.",
+        "x = 6 to 9: 0.",
+        "x = 9 to 11: (102 − 80) / (11 − 9) = 22 / 2 = 11.",
+        "The fastest interval is x = 9 to 11, with a rate of 11."
+      ],
+      "wrong": [
+        {
+          "answer": "-5",
+          "feedback": "-5 is the rate on x = 2 to 6. Check the steeper interval from x = 9 to 11."
+        },
+        {
+          "answer": "22",
+          "feedback": "22 is the total rise from 80 to 102. Divide by (11 − 9) = 2."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A hot-air balloon launches at 120 meters (`t = 0`), rises steadily to 300 meters at `t = 6` minutes, hovers at 300 meters until `t = 9` minutes, and then descends steadily to 140 meters at `t = 13` minutes. Which statement accurately describes the flight?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The balloon is fastest while descending from t = 9 to t = 13 (40 m/min)",
+        "The balloon is fastest while rising from t = 0 to t = 6 (30 m/min)",
+        "The balloon climbs 180 meters, so climbing must be faster than descending 160 meters",
+        "The balloon stays constant from t = 0 to t = 6"
+      ],
+      "answer": "The balloon is fastest while descending from t = 9 to t = 13 (40 m/min)",
+      "hints": [
+        "Find the speed in meters per minute for climbing (6 min) and descending (4 min).",
+        "Divide 180 by 6 and divide 160 by 4."
+      ],
+      "solution": [
+        "Climbing (0 to 6 min): (300 − 120) / 6 = 180 / 6 = 30 m/min.",
+        "Hovering (6 to 9 min): 0 m/min.",
+        "Descending (9 to 13 min): (140 − 300) / 4 = -160 / 4 = -40 m/min (speed 40 m/min).",
+        "40 m/min is faster than 30 m/min."
+      ],
+      "wrong": [
+        {
+          "answer": "The balloon is fastest while rising from t = 0 to t = 6 (30 m/min)",
+          "feedback": "Check the descent speed: dropping 160 meters in 4 minutes is 40 m/min, which beats 30 m/min."
+        },
+        {
+          "answer": "The balloon climbs 180 meters, so climbing must be faster than descending 160 meters",
+          "feedback": "Total meters isn't speed—divide each distance by the number of minutes it took."
+        },
+        {
+          "answer": "The balloon stays constant from t = 0 to t = 6",
+          "feedback": "From t = 0 to t = 6, height climbs from 120 m to 300 m; hovering is from t = 6 to t = 9."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A bakery starts the morning with 48 bagels (`t = 0` hours). From `t = 0` to `t = 2`, customers buy 24 bagels (leaving 24). From `t = 2` to `t = 3`, bakers bring out a fresh tray of 36 bagels (bringing the shelf to 60). From `t = 3` to `t = 5`, 20 bagels are sold (leaving 40). What is the rate of change (in bagels per hour) during the interval when the bagel count changes fastest?",
+      "kind": "numeric",
+      "answer": "36",
+      "hints": [
+        "Write the four points: (0, 48), (2, 24), (3, 60), and (5, 40).",
+        "Find the rate per hour on each of the three intervals and compare their sizes."
+      ],
+      "solution": [
+        "t = 0 to 2: (24 − 48) / 2 = -24 / 2 = -12 bagels/hour.",
+        "t = 2 to 3: (60 − 24) / 1 = +36 bagels/hour.",
+        "t = 3 to 5: (40 − 60) / 2 = -20 / 2 = -10 bagels/hour.",
+        "The fastest interval is t = 2 to 3, with a rate of change of 36."
+      ],
+      "wrong": [
+        {
+          "answer": "-12",
+          "feedback": "-12 is the rate during t = 0 to 2. Check the refill interval from t = 2 to 3."
+        },
+        {
+          "answer": "60",
+          "feedback": "60 is the total number of bagels on the shelf at t = 3, not the rate of change."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A hiker starts at camp at 500 feet (`h = 0` hours), climbs steadily to a ridge at 1,400 feet after 3 hours (`h = 3`), rests for 1 hour (`h = 4`, still 1,400 feet), and hikes down a steep trail to 700 feet at `h = 6`. How many feet per hour faster is her downhill speed than her uphill speed?",
+      "kind": "numeric",
+      "answer": "50",
+      "hints": [
+        "First find her uphill speed in feet per hour from h = 0 to h = 3.",
+        "Next find her downhill speed from h = 4 to h = 6, then subtract the smaller speed from the larger speed."
+      ],
+      "solution": [
+        "Uphill (0 to 3 h): (1,400 − 500) / 3 = 900 / 3 = 300 ft/h.",
+        "Downhill (4 to 6 h): |700 − 1,400| / (6 − 4) = 700 / 2 = 350 ft/h.",
+        "Difference: 350 − 300 = 50 ft/h faster."
+      ],
+      "wrong": [
+        {
+          "answer": "350",
+          "feedback": "350 ft/h is the downhill speed itself. The question asks how much faster it is than the uphill speed."
+        },
+        {
+          "answer": "300",
+          "feedback": "300 ft/h is the uphill speed. Subtract it from the downhill speed to find the difference."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Can a decreasing interval ever be the fastest interval of a function? Why or why not?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Yes, because 'fastest' compares the size (absolute value) of each rate of change, and a steep drop can be larger in size than any climb",
+        "No, because a negative rate of change is always smaller than any positive rate",
+        "Yes, whenever the decreasing interval is the last segment on the right",
+        "No, because decreasing means the function is slowing down to zero"
+      ],
+      "answer": "Yes, because 'fastest' compares the size (absolute value) of each rate of change, and a steep drop can be larger in size than any climb",
+      "hints": [
+        "Think about driving a car: can you go faster heading back toward home than you went leaving home?",
+        "Compare |-25| with |+10|—which change per unit is bigger in size?"
+      ],
+      "solution": [
+        "A negative sign tells direction (going down), while the size |rate| tells speed.",
+        "If a function drops by 25 per unit while its steepest climb is 10 per unit, the decreasing interval is fastest."
+      ],
+      "wrong": [
+        {
+          "answer": "No, because a negative rate of change is always smaller than any positive rate",
+          "feedback": "Being negative shows direction (decreasing), not slowness—|-25| is a faster change than |+10|."
+        },
+        {
+          "answer": "Yes, whenever the decreasing interval is the last segment on the right",
+          "feedback": "Position on the graph doesn't decide speed; you always have to compute and compare the rates."
+        },
+        {
+          "answer": "No, because decreasing means the function is slowing down to zero",
+          "feedback": "Decreasing means the output y is going down, which can happen very rapidly."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Sam checked the points `(0, 4)`, `(4, 20)`, and `(6, 8)` and wrote: 'From x = 0 to x = 4 is faster because 20 − 4 = 16 is bigger than 20 − 8 = 12.' What is Sam's mistake?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Sam compared total y-changes instead of dividing by the x-widths: 16 / 4 = 4 is slower than |-12 / 2| = 6",
+        "Sam subtracted in the wrong order on the first interval",
+        "Sam forgot to include the constant interval between x = 4 and x = 6",
+        "Sam is right—the interval with the biggest y-jump is always fastest"
+      ],
+      "answer": "Sam compared total y-changes instead of dividing by the x-widths: 16 / 4 = 4 is slower than |-12 / 2| = 6",
+      "hints": [
+        "How wide is x = 0 to x = 4 compared with x = 4 to x = 6?",
+        "Divide each y-change by its x-width."
+      ],
+      "solution": [
+        "From x = 0 to 4 is 4 units wide: 16 / 4 = 4 per unit.",
+        "From x = 4 to 6 is only 2 units wide: (8 − 20) / 2 = -12 / 2 = -6 per unit (speed 6).",
+        "Sam forgot to divide by the x-widths, so he missed that x = 4 to 6 is faster."
+      ],
+      "wrong": [
+        {
+          "answer": "Sam subtracted in the wrong order on the first interval",
+          "feedback": "20 − 4 = 16 is the right y-change for (0, 4) to (4, 20); the missing step is dividing by (4 − 0)."
+        },
+        {
+          "answer": "Sam forgot to include the constant interval between x = 4 and x = 6",
+          "feedback": "Between (4, 20) and (6, 8), y drops from 20 to 8, so it is decreasing rather than constant."
+        },
+        {
+          "answer": "Sam is right—the interval with the biggest y-jump is always fastest",
+          "feedback": "A big jump spread over a long time can be much slower than a medium jump in a short time."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A phone is plugged into a charger that charges rapidly at first and then slows down as the battery nears 100%, never going down. How does the graph of battery percentage over time behave?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Increasing and nonlinear, curving flatter as time goes on",
+        "Increasing and linear, forming one straight line",
+        "Increasing at first, then decreasing toward 100%",
+        "Constant at first, then increasing linearly"
+      ],
+      "answer": "Increasing and nonlinear, curving flatter as time goes on",
+      "hints": [
+        "Because the battery percentage keeps rising toward 100%, is the graph increasing or decreasing?",
+        "Slowing down means the slope gets gentler (flatter) instead of staying straight."
+      ],
+      "solution": [
+        "Battery charge goes up the whole time, so the graph is increasing.",
+        "Because the charging speed slows down instead of staying constant, the graph curves flatter (nonlinear)."
+      ],
+      "wrong": [
+        {
+          "answer": "Increasing and linear, forming one straight line",
+          "feedback": "A straight line has a constant rate, whereas here the charging rate slows down over time."
+        },
+        {
+          "answer": "Increasing at first, then decreasing toward 100%",
+          "feedback": "Slowing down while charging still adds battery percent, so the graph keeps increasing rather than going down."
+        },
+        {
+          "answer": "Constant at first, then increasing linearly",
+          "feedback": "The story says charging starts rapidly at first, not constant."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A drone's battery log records `(0, 100)`, `(3, 82)`, `(5, 82)`, and `(8, 52)`, where `x` is minutes and `y` is battery percent. From `x = 8` to `x = 10` minutes, the drone flies home against strong wind, losing battery at **double** the rate (in percent per minute) of its fastest earlier interval. What battery percent is left at `x = 10`?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "First find the rate of change on each interval from x = 0 to x = 8 to see which earlier interval was fastest.",
+        "Double that fastest drop rate, multiply by the 2 minutes from x = 8 to x = 10, and subtract from 52."
+      ],
+      "solution": [
+        "x = 0 to 3: (82 − 100) / 3 = -18 / 3 = -6 percent/min.",
+        "x = 3 to 5: 0 percent/min.",
+        "x = 5 to 8: (52 − 82) / 3 = -30 / 3 = -10 percent/min (fastest earlier interval: 10 percent/min).",
+        "Double that rate is 2 × 10 = 20 percent/min. Over 2 minutes (x = 8 to 10), it drops 20 × 2 = 40 percent.",
+        "Battery left at x = 10: 52 − 40 = 12 percent."
+      ],
+      "wrong": [
+        {
+          "answer": "32",
+          "feedback": "32 comes from losing 20 percent total, or keeping the 10 percent/min rate instead of doubling it."
+        },
+        {
+          "answer": "28",
+          "feedback": "It looks like you doubled the slower 6 percent/min rate instead of doubling the fastest earlier interval."
+        },
+        {
+          "answer": "40",
+          "feedback": "40 is the percent used between x = 8 and x = 10. Subtract 40 from the 52 percent left at x = 8."
+        }
+      ]
+    }
+  ]
+}

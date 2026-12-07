@@ -1,0 +1,748 @@
+{
+  "version": 2,
+  "skill_id": "8.is-table-linear",
+  "title": "Is the Table Linear?",
+  "hook": "A swim club logs the pool heater's electric bill whenever the coach walks past the meter: Day 1 is $45, Day 3 is $61, Day 6 is $85, and Day 10 is $117. Because the days skip by different amounts (+2, +3, +4), the dollar jumps look uneven too! Does this table show a steady linear rate, or is the heater cost nonlinear?",
+  "goal": "I can decide whether a table shows a linear function by checking for a constant rate of change, even when the x-values change by different amounts.",
+  "vocabulary": [
+    {
+      "term": "rate of change",
+      "meaning": "the ratio (change in y) / (change in x) between two rows of a table",
+      "example": "Between (1, 45) and (3, 61), the rate of change is (61 − 45) / (3 − 1) = 16 / 2 = 8."
+    },
+    {
+      "term": "constant rate of change",
+      "meaning": "when the ratio (change in y) / (change in x) equals the exact same number for every pair of rows",
+      "example": "Ratios of 16/2 = 8, 24/3 = 8, and 32/4 = 8 are all equal to 8, so the rate is constant."
+    },
+    {
+      "term": "linear function",
+      "meaning": "a function with a constant rate of change whose points all lie on one straight line",
+      "example": "The table (1, 45), (3, 61), (6, 85), (10, 117) has constant rate 8, so it is linear."
+    },
+    {
+      "term": "nonlinear function",
+      "meaning": "a function whose rate of change varies from one interval of the table to another",
+      "example": "If one interval has rate 5 and another has rate 7, the table is nonlinear."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Which equation represents a **nonlinear** function?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = x^2 + 3",
+        "y = 4x − 9",
+        "y = -2x + 7",
+        "y = (1/2)x + 5"
+      ],
+      "answer": "y = x^2 + 3",
+      "hints": [
+        "A linear function can be written in the form y = mx + b, where x has exponent 1.",
+        "Look for an equation where x has an exponent other than 1."
+      ],
+      "solution": [
+        "y = 4x − 9, y = -2x + 7, and y = (1/2)x + 5 all match y = mx + b, so they are linear.",
+        "y = x^2 + 3 squares x, so its rate of change is not constant—it is nonlinear."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 4x − 9",
+          "feedback": "y = 4x − 9 has the form y = mx + b with m = 4 and b = -9, so it is linear."
+        },
+        {
+          "answer": "y = -2x + 7",
+          "feedback": "A negative slope (m = -2) still produces a straight line, so y = -2x + 7 is linear."
+        },
+        {
+          "answer": "y = (1/2)x + 5",
+          "feedback": "Fraction slopes like m = 1/2 are still constant rates, so y = (1/2)x + 5 is linear."
+        }
+      ]
+    },
+    {
+      "question": "Does the table `(1, 4)`, `(2, 8)`, `(3, 16)`, `(4, 32)` represent a linear or nonlinear function?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Nonlinear, because the y-differences are 4, 8, and 16 instead of staying constant",
+        "Linear, because y doubles every row",
+        "Linear, because x increases by 1 every row",
+        "Nonlinear, because x starts at 1 instead of 0"
+      ],
+      "answer": "Nonlinear, because the y-differences are 4, 8, and 16 instead of staying constant",
+      "hints": [
+        "When x goes up by 1 each row, check how much y goes up each row.",
+        "Compare 8 − 4, 16 − 8, and 32 − 16."
+      ],
+      "solution": [
+        "Here x goes up by 1 each step, while y changes by +4, +8, and +16.",
+        "Because the rate of change keeps changing (4, 8, 16), the table is nonlinear."
+      ],
+      "wrong": [
+        {
+          "answer": "Linear, because y doubles every row",
+          "feedback": "Linear functions add the same amount each step; multiplying by 2 each step is exponential (nonlinear)."
+        },
+        {
+          "answer": "Linear, because x increases by 1 every row",
+          "feedback": "Both x and y matter—check the ratio (change in y) / (change in x)."
+        },
+        {
+          "answer": "Nonlinear, because x starts at 1 instead of 0",
+          "feedback": "A linear table can start at any x-value; starting at 1 doesn't make a table nonlinear."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "When x-steps are equal, compare the y-steps",
+      "read": [
+        "A table shows a **linear function** if and only if its **rate of change** `(change in y) / (change in x)` stays the exact same for every pair of rows.",
+        "When the `x`-values increase by the exact same amount every row (such as `+1`, `+2`, or `+5`), the denominator `(change in x)` is already identical.",
+        "So with equal `x`-steps, you can check whether `y` changes by the exact same amount (same sign and same size) every single row."
+      ],
+      "model": {
+        "caption": "Two tables with equal x-steps (+2 each row)",
+        "rows": [
+          ["Pairs (x, y)", "x-steps", "y-steps", "Linear or nonlinear?"],
+          ["(2, 11), (4, 17), (6, 23), (8, 29)", "+2, +2, +2", "+6, +6, +6", "Linear (constant rate 6/2 = 3)"],
+          ["(2, 4), (4, 16), (6, 36), (8, 64)", "+2, +2, +2", "+12, +20, +28", "Nonlinear (y-steps grow)"]
+        ]
+      },
+      "example": {
+        "problem": "Decide whether the table `(0, 15)`, `(3, 9)`, `(6, 3)`, `(9, -3)` represents a linear function.",
+        "steps": [
+          {
+            "say": "Check the x-steps: 0 → 3 (+3), 3 → 6 (+3), 6 → 9 (+3).",
+            "why": "Every x-step is +3, so the x-values are evenly spaced."
+          },
+          {
+            "say": "Check the y-steps: 15 → 9 (-6), 9 → 3 (-6), 3 → -3 (-6).",
+            "why": "Watch the signs carefully: 3 − 9 = -6 and -3 − 3 = -6."
+          },
+          {
+            "say": "Compute the rate of change: -6 / 3 = -2 for every interval.",
+            "why": "Since the rate is -2 everywhere, the points all lie on one straight line."
+          }
+        ],
+        "answer": "Linear, with a constant rate of change of -2."
+      },
+      "try_it": [
+        {
+          "question": "Does the table `(-2, 10)`, `(0, 6)`, `(2, 2)`, `(4, -2)` represent a linear function?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Yes, it is linear with a constant rate of change of -2",
+            "Yes, it is linear with a constant rate of change of -4",
+            "No, it is nonlinear because the y-values switch from positive to negative",
+            "No, it is nonlinear because the x-values start at -2"
+          ],
+          "answer": "Yes, it is linear with a constant rate of change of -2",
+          "hints": [
+            "Find how much x changes and how much y changes between each row.",
+            "Divide each y-change by its x-change: (-4) / 2."
+          ],
+          "solution": [
+            "Each x-step is +2 (-2 → 0 → 2 → 4).",
+            "Each y-step is -4 (10 → 6 → 2 → -2).",
+            "Rate of change = -4 / 2 = -2 on every interval, so the table is linear."
+          ],
+          "wrong": [
+            {
+              "answer": "Yes, it is linear with a constant rate of change of -4",
+              "feedback": "-4 is the change in y per row, while x increases by 2. Divide -4 by 2 to get the rate of change."
+            },
+            {
+              "answer": "No, it is nonlinear because the y-values switch from positive to negative",
+              "feedback": "Straight lines with negative slope regularly cross from positive y-values to negative y-values."
+            },
+            {
+              "answer": "No, it is nonlinear because the x-values start at -2",
+              "feedback": "Tables can include negative x-values and still be completely linear."
+            }
+          ]
+        },
+        {
+          "question": "The table `(1, 5)`, `(3, 13)`, `(5, 21)`, `(7, ?)` represents a linear function. What missing y-value belongs at `x = 7`?",
+          "kind": "numeric",
+          "answer": "29",
+          "hints": [
+            "Check how much x and y increase from row to row.",
+            "Each +2 in x adds +8 to y. Add 8 to 21."
+          ],
+          "solution": [
+            "From x = 1 to 3 (+2), y goes up 13 − 5 = +8.",
+            "From x = 3 to 5 (+2), y goes up 21 − 13 = +8.",
+            "From x = 5 to 7 (+2), add 8 again: 21 + 8 = 29."
+          ],
+          "wrong": [
+            {
+              "answer": "25",
+              "feedback": "Adding 4 uses the rate per 1 unit of x, whereas x jumps by 2 from 5 to 7."
+            },
+            {
+              "answer": "27",
+              "feedback": "Check the y-step carefully: 13 − 5 = 8 and 21 − 13 = 8, not 6."
+            }
+          ]
+        }
+      ],
+      "mentor": "Equal x-steps make the check quick, yet don't forget to divide by the x-step when naming the actual rate of change!"
+    },
+    {
+      "heading": "When x-values skip unevenly, divide every step",
+      "read": [
+        "Most real tables do **not** have equal `x`-steps. Like the swim-club meter log (`Day 1, 3, 6, 10`), `x` might jump by `+2`, then `+3`, then `+4`.",
+        "When `x`-steps are uneven, the `y`-jumps **should** look different even on a straight line! A 4-day gap naturally changes more than a 2-day gap.",
+        "So always compute `(y2 − y1) / (x2 − x1)` for **every single interval** in the table. Do not stop after two intervals—a nonlinear table can match on the first two steps and break on the last one."
+      ],
+      "model": {
+        "caption": "Checking the swim-club meter log with uneven x-steps",
+        "rows": [
+          ["Interval (days, $)", "Change in y", "Change in x", "Rate (change in y) / (change in x)"],
+          ["(1, 45) to (3, 61)", "61 − 45 = 16", "3 − 1 = 2", "16 / 2 = 8"],
+          ["(3, 61) to (6, 85)", "85 − 61 = 24", "6 − 3 = 3", "24 / 3 = 8"],
+          ["(6, 85) to (10, 117)", "117 − 85 = 32", "10 − 6 = 4", "32 / 4 = 8 (constant!)"]
+        ]
+      },
+      "example": {
+        "problem": "Is the table `(1, 10)`, `(2, 15)`, `(4, 25)`, `(7, 45)` linear or nonlinear?",
+        "steps": [
+          {
+            "say": "First interval (1, 10) to (2, 15): (15 − 10) / (2 − 1) = 5 / 1 = 5.",
+            "why": "Start by computing the rate for the first pair of rows."
+          },
+          {
+            "say": "Second interval (2, 15) to (4, 25): (25 − 15) / (4 − 2) = 10 / 2 = 5.",
+            "why": "Both ratios equal 5 so far, yet we must check the remaining row."
+          },
+          {
+            "say": "Third interval (4, 25) to (7, 45): (45 − 25) / (7 − 4) = 20 / 3 = 6 2/3.",
+            "why": "6 2/3 is not equal to 5, so the rate of change broke on the last interval."
+          }
+        ],
+        "answer": "Nonlinear, because the rate changes from 5 to 6 2/3 on the last interval."
+      },
+      "try_it": [
+        {
+          "question": "Does the table `(-1, 8)`, `(1, 2)`, `(4, -7)`, `(6, -13)` represent a linear function?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Yes, every interval has a rate of change of -3",
+            "No, because the y-changes are -6, -9, and -6",
+            "No, because the rate changes on the last interval",
+            "Yes, every interval has a rate of change of 3"
+          ],
+          "answer": "Yes, every interval has a rate of change of -3",
+          "hints": [
+            "Compute (y2 − y1) / (x2 − x1) for all three intervals: -1 to 1, 1 to 4, and 4 to 6.",
+            "Check -6 / 2, -9 / 3, and -6 / 2."
+          ],
+          "solution": [
+            "(-1, 8) to (1, 2): (2 − 8) / (1 − (-1)) = -6 / 2 = -3.",
+            "(1, 2) to (4, -7): (-7 − 2) / (4 − 1) = -9 / 3 = -3.",
+            "(4, -7) to (6, -13): (-13 − (-7)) / (6 − 4) = -6 / 2 = -3.",
+            "Every ratio is -3, so the table is linear."
+          ],
+          "wrong": [
+            {
+              "answer": "No, because the y-changes are -6, -9, and -6",
+              "feedback": "The y-changes differ because the x-steps are 2, 3, and 2. Divide each y-change by its x-step."
+            },
+            {
+              "answer": "No, because the rate changes on the last interval",
+              "feedback": "Recheck (-13 − (-7)) / (6 − 4): -13 + 7 = -6, and -6 / 2 = -3."
+            },
+            {
+              "answer": "Yes, every interval has a rate of change of 3",
+              "feedback": "As x goes up, y goes down (8 → 2 → -7 → -13), so the rate is negative."
+            }
+          ]
+        },
+        {
+          "question": "Does the table `(0, 4)`, `(2, 10)`, `(5, 19)`, `(9, 30)` represent a linear function?",
+          "kind": "multiple_choice",
+          "choices": [
+            "No, the first two intervals have rate 3, while the last interval has rate 2.75",
+            "Yes, every interval has a constant rate of 3",
+            "No, the rate changes on every single interval",
+            "Yes, because y increases in every row"
+          ],
+          "answer": "No, the first two intervals have rate 3, while the last interval has rate 2.75",
+          "hints": [
+            "Compute (y2 − y1) / (x2 − x1) on all three intervals.",
+            "Watch the third interval: (30 − 19) / (9 − 5)."
+          ],
+          "solution": [
+            "(0, 4) to (2, 10): (10 − 4) / (2 − 0) = 6 / 2 = 3.",
+            "(2, 10) to (5, 19): (19 − 10) / (5 − 2) = 9 / 3 = 3.",
+            "(5, 19) to (9, 30): (30 − 19) / (9 − 5) = 11 / 4 = 2.75.",
+            "Because 2.75 ≠ 3, the table is nonlinear."
+          ],
+          "wrong": [
+            {
+              "answer": "Yes, every interval has a constant rate of 3",
+              "feedback": "Check the last interval (5, 19) to (9, 30): 30 − 19 = 11, and 11 / 4 is not 3."
+            },
+            {
+              "answer": "No, the rate changes on every single interval",
+              "feedback": "Check the first two intervals: 6 / 2 = 3 and 9 / 3 = 3 actually match."
+            },
+            {
+              "answer": "Yes, because y increases in every row",
+              "feedback": "Increasing in every row does not guarantee a constant rate of change."
+            }
+          ]
+        }
+      ],
+      "mentor": "Never trust raw y-differences when x skips unevenly, and never stop before checking the very last row!"
+    },
+    {
+      "heading": "Decimals, negatives, and finding a missing value",
+      "read": [
+        "The exact same rule works with **decimals** and **negative numbers**: compute `(y2 − y1) / (x2 − x1)` on every interval and check whether every ratio matches.",
+        "Sometimes a problem tells you a table **is linear** and leaves one `y`-value blank. To fill it in, find the constant rate `m` from two complete rows first.",
+        "Then multiply `m` by the `x`-jump to the blank row and add that change to the previous `y`-value: `new y = old y + m × (x_new − x_old)`."
+      ],
+      "model": {
+        "caption": "Finding a missing y-value in a linear table with uneven x-steps",
+        "rows": [
+          ["Step", "Calculation", "Result"],
+          ["1. Find rate m from (2, 7) and (5, 19)", "(19 − 7) / (5 − 2) = 12 / 3", "m = 4"],
+          ["2. Find x-jump from x = 5 to x = 9", "9 − 5", "+4 in x"],
+          ["3. Multiply rate × x-jump and add to 19", "19 + 4 × 4 = 19 + 16", "y = 35"]
+        ]
+      },
+      "example": {
+        "problem": "Check whether `(0, 1.5)`, `(2, 4.0)`, `(5, 7.75)`, `(9, 12.75)` is linear.",
+        "steps": [
+          {
+            "say": "Interval 1: (4.0 − 1.5) / (2 − 0) = 2.5 / 2 = 1.25.",
+            "why": "Find the rate of change across the first 2-unit x-step."
+          },
+          {
+            "say": "Interval 2: (7.75 − 4.0) / (5 − 2) = 3.75 / 3 = 1.25.",
+            "why": "Check the 3-unit x-step next."
+          },
+          {
+            "say": "Interval 3: (12.75 − 7.75) / (9 − 5) = 5.0 / 4 = 1.25.",
+            "why": "All three intervals equal 1.25, so the table is linear."
+          }
+        ],
+        "answer": "Linear, with a constant rate of change of 1.25."
+      },
+      "try_it": [
+        {
+          "question": "The table `(1, 9)`, `(4, 15)`, `(10, ?)` represents a linear function. What is the missing y-value when `x = 10`?",
+          "kind": "numeric",
+          "answer": "27",
+          "hints": [
+            "First find the constant rate of change from (1, 9) to (4, 15).",
+            "From x = 4 to x = 10 is +6 in x. Multiply the rate by 6 and add to 15."
+          ],
+          "solution": [
+            "Rate m = (15 − 9) / (4 − 1) = 6 / 3 = 2.",
+            "From x = 4 to x = 10, x increases by 6.",
+            "Multiply 2 × 6 = 12, then add: 15 + 12 = 27."
+          ],
+          "wrong": [
+            {
+              "answer": "21",
+              "feedback": "Adding 6 assumes x jumped by 3 again, yet from x = 4 to x = 10 is +6 (double the previous x-jump)."
+            },
+            {
+              "answer": "29",
+              "feedback": "Check the rate: (15 − 9) / (4 − 1) = 6 / 3 = 2, so 15 + 2 × 6 gives a slightly smaller result."
+            }
+          ]
+        },
+        {
+          "question": "The table `(2, 18)`, `(5, 9)`, `(8, 0)`, `(12, ?)` represents a linear function. What is the missing y-value when `x = 12`?",
+          "kind": "numeric",
+          "answer": "-12",
+          "hints": [
+            "Find the rate of change: (9 − 18) / (5 − 2).",
+            "From x = 8 to x = 12 is +4 in x. Multiply the negative rate by 4 and add to 0."
+          ],
+          "solution": [
+            "Rate m = (9 − 18) / (5 − 2) = -9 / 3 = -3.",
+            "From x = 8 to x = 12, x increases by 4.",
+            "y changes by (-3) × 4 = -12, so 0 + (-12) = -12."
+          ],
+          "wrong": [
+            {
+              "answer": "-9",
+              "feedback": "-9 would be right if x jumped by 3 to x = 11, yet from 8 to 12 is +4 in x."
+            },
+            {
+              "answer": "12",
+              "feedback": "Notice y is decreasing (18 → 9 → 0), so after 0 the output becomes negative."
+            }
+          ]
+        }
+      ],
+      "mentor": "Finding a missing value works in three clean moves: find the rate m, measure the x-jump, and add `m × x-jump` to y."
+    }
+  ],
+  "mistake": {
+    "problem": "Leo checked whether the table `(1, 4)`, `(3, 10)`, `(6, 19)`, `(10, 31)` is linear.",
+    "work": [
+      "From 4 to 10 is +6.",
+      "From 10 to 19 is +9.",
+      "From 19 to 31 is +12.",
+      "Since 6, 9, and 12 are all different, the table is nonlinear."
+    ],
+    "what_went_wrong": "Leo looked only at the y-changes and ignored that the x-values jumped by different amounts (+2, +3, and +4).",
+    "fix": "Divide each y-change by its x-change: `6 / 2 = 3`, `9 / 3 = 3`, and `12 / 4 = 3`. Because every ratio equals `3`, the table IS linear."
+  },
+  "summary": [
+    "A table shows a **linear function** if and only if `(y2 − y1) / (x2 − x1)` is the exact same number for every pair of rows.",
+    "When `x`-values skip by different amounts, uneven `y`-jumps can still be linear—always divide each `y`-change by its `x`-change.",
+    "Check **every** interval from top to bottom; a nonlinear table can match on the first two intervals and break on the last row."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Which table of points represents a linear function?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(0, 3), (2, 11), (5, 23), (8, 35)",
+        "(0, 3), (2, 7), (5, 19), (8, 35)",
+        "(1, 2), (2, 4), (4, 16), (5, 32)",
+        "(0, 1), (1, 2), (3, 10), (4, 17)"
+      ],
+      "answer": "(0, 3), (2, 11), (5, 23), (8, 35)",
+      "hints": [
+        "Compute (change in y) / (change in x) for every interval in each choice.",
+        "Check (11 − 3) / 2, (23 − 11) / 3, and (35 − 23) / 3."
+      ],
+      "solution": [
+        "In (0, 3), (2, 11), (5, 23), (8, 35): 8/2 = 4, 12/3 = 4, and 12/3 = 4.",
+        "Every interval has rate 4, so this table is linear."
+      ],
+      "wrong": [
+        {
+          "answer": "(0, 3), (2, 7), (5, 19), (8, 35)",
+          "feedback": "Check the rates: 4/2 = 2, 12/3 = 4, 16/3 = 5 1/3—not constant."
+        },
+        {
+          "answer": "(1, 2), (2, 4), (4, 16), (5, 32)",
+          "feedback": "Check the rates: 2/1 = 2, 12/2 = 6, 16/1 = 16—this grows much faster than linear."
+        },
+        {
+          "answer": "(0, 1), (1, 2), (3, 10), (4, 17)",
+          "feedback": "Check the rates: 1/1 = 1, 8/2 = 4, 7/1 = 7—not constant."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Does the table `(-2, 15)`, `(0, 9)`, `(3, 0)`, `(7, -12)` represent a linear function?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Yes, every interval has a constant rate of change of -3",
+        "No, because the y-changes are -6, -9, and -12",
+        "Yes, every interval has a constant rate of change of 3",
+        "No, because the last interval has a negative y-value"
+      ],
+      "answer": "Yes, every interval has a constant rate of change of -3",
+      "hints": [
+        "Find (y2 − y1) / (x2 − x1) for each of the three intervals.",
+        "Check -6 / 2, -9 / 3, and -12 / 4."
+      ],
+      "solution": [
+        "(-2, 15) to (0, 9): (9 − 15) / 2 = -6 / 2 = -3.",
+        "(0, 9) to (3, 0): (0 − 9) / 3 = -9 / 3 = -3.",
+        "(3, 0) to (7, -12): (-12 − 0) / 4 = -12 / 4 = -3.",
+        "All three ratios equal -3, so the table is linear."
+      ],
+      "wrong": [
+        {
+          "answer": "No, because the y-changes are -6, -9, and -12",
+          "feedback": "The x-steps are 2, 3, and 4, so divide each y-change by its x-step before deciding."
+        },
+        {
+          "answer": "Yes, every interval has a constant rate of change of 3",
+          "feedback": "The y-values go down from 15 to -12 as x goes up, so the rate is negative."
+        },
+        {
+          "answer": "No, because the last interval has a negative y-value",
+          "feedback": "Linear functions can have negative outputs as long as the rate of change stays constant."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "The table `(2, 5)`, `(6, 17)`, `(9, ?)` shows a linear function. What is the missing y-value at `x = 9`?",
+      "kind": "numeric",
+      "answer": "26",
+      "hints": [
+        "First find the rate of change from (2, 5) to (6, 17).",
+        "From x = 6 to x = 9 is +3 in x. Multiply the rate by 3 and add to 17."
+      ],
+      "solution": [
+        "Rate m = (17 − 5) / (6 − 2) = 12 / 4 = 3.",
+        "From x = 6 to x = 9, x goes up by 3, so y goes up by 3 × 3 = 9.",
+        "17 + 9 = 26."
+      ],
+      "wrong": [
+        {
+          "answer": "29",
+          "feedback": "Adding 12 uses the 4-unit x-step from 2 to 6, whereas 6 to 9 is only 3 units."
+        },
+        {
+          "answer": "20",
+          "feedback": "20 adds the rate once (for +1 in x), yet x jumps by 3 from 6 to 9."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which table of points is **nonlinear**?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(1, 4), (3, 10), (6, 19), (8, 27)",
+        "(1, 4), (3, 10), (6, 19), (8, 25)",
+        "(0, 20), (2, 15), (6, 5), (10, -5)",
+        "(-3, -7), (0, -1), (2, 3), (5, 9)"
+      ],
+      "answer": "(1, 4), (3, 10), (6, 19), (8, 27)",
+      "hints": [
+        "Compute (y2 − y1) / (x2 − x1) for EVERY interval—don't stop before the last row!",
+        "Check (27 − 19) / (8 − 6) in the first table."
+      ],
+      "solution": [
+        "In (1, 4), (3, 10), (6, 19), (8, 27): 6/2 = 3 and 9/3 = 3, then 8/2 = 4 ≠ 3, so it is nonlinear.",
+        "Every other table has a constant rate (3, -2.5, and 2)."
+      ],
+      "wrong": [
+        {
+          "answer": "(1, 4), (3, 10), (6, 19), (8, 25)",
+          "feedback": "Check all three intervals here: 6/2 = 3, 9/3 = 3, and 6/2 = 3—all match."
+        },
+        {
+          "answer": "(0, 20), (2, 15), (6, 5), (10, -5)",
+          "feedback": "Check the ratios: -5/2 = -2.5, -10/4 = -2.5, and -10/4 = -2.5—all match."
+        },
+        {
+          "answer": "(-3, -7), (0, -1), (2, 3), (5, 9)",
+          "feedback": "Check the ratios: 6/3 = 2, 4/2 = 2, and 6/3 = 2—all match."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A kayak rental log lists `(1 hour, $19)`, `(3 hours, $35)`, `(6 hours, $59)`, and `(8 hours, $75)`. Is the total cost a linear function of rental hours?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Yes, the rate of change is $8 per hour on every interval",
+        "No, because the price jumps by $16, $24, and $16",
+        "Yes, the rate of change is $16 per hour on every interval",
+        "No, because 19 ÷ 1 is not equal to 35 ÷ 3"
+      ],
+      "answer": "Yes, the rate of change is $8 per hour on every interval",
+      "hints": [
+        "Divide each dollar change by the change in hours: (35 − 19) / (3 − 1), and so on.",
+        "Check whether all three ratios match."
+      ],
+      "solution": [
+        "1 to 3 h: (35 − 19) / (3 − 1) = 16 / 2 = 8.",
+        "3 to 6 h: (59 − 35) / (6 − 3) = 24 / 3 = 8.",
+        "6 to 8 h: (75 − 59) / (8 − 6) = 16 / 2 = 8.",
+        "The rate stays constant at $8 per hour, so the table is linear."
+      ],
+      "wrong": [
+        {
+          "answer": "No, because the price jumps by $16, $24, and $16",
+          "feedback": "Those jumps cover 2 hours, 3 hours, and 2 hours—divide each by its hours."
+        },
+        {
+          "answer": "Yes, the rate of change is $16 per hour on every interval",
+          "feedback": "$16 is the cost for 2 hours, not 1 hour. Divide by 2 to get the hourly rate."
+        },
+        {
+          "answer": "No, because 19 ÷ 1 is not equal to 35 ÷ 3",
+          "feedback": "Dividing y/x tests for a proportional relationship (passing through 0,0), not a linear function (which can have a starting fee)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A trail crew builds boardwalk planks at a constant linear rate. Their log shows `(2 hours, 18 planks)` and `(5 hours, 39 planks)`. At that same rate, how many planks will they have built after 9 hours?",
+      "kind": "numeric",
+      "answer": "67",
+      "hints": [
+        "Find the crew's hourly rate from (2, 18) to (5, 39).",
+        "From 5 hours to 9 hours is 4 more hours. Multiply the hourly rate by 4 and add to 39."
+      ],
+      "solution": [
+        "Rate = (39 − 18) / (5 − 2) = 21 / 3 = 7 planks per hour.",
+        "From 5 hours to 9 hours is 4 more hours: 7 × 4 = 28 planks.",
+        "Total at 9 hours: 39 + 28 = 67 planks."
+      ],
+      "wrong": [
+        {
+          "answer": "60",
+          "feedback": "Adding 21 uses 3 hours instead of the 4 hours from 5 to 9."
+        },
+        {
+          "answer": "63",
+          "feedback": "63 equals 7 × 9, which ignores the 4 planks already built before time 0 (since 18 − 7 × 2 = 4)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A lab freezer cools a gel pack linearly. A sensor logs `(1 min, 42°C)`, `(4 min, 30°C)`, and `(9 min, 10°C)`. What is the constant rate of change in °C per minute?",
+      "kind": "numeric",
+      "answer": "-4",
+      "hints": [
+        "Use (y2 − y1) / (x2 − x1) on either interval.",
+        "Because the temperature drops, the rate of change is negative."
+      ],
+      "solution": [
+        "1 to 4 min: (30 − 42) / (4 − 1) = -12 / 3 = -4 °C/min.",
+        "Check 4 to 9 min: (10 − 30) / (9 − 4) = -20 / 5 = -4 °C/min."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "The temperature is dropping (42 → 30 → 10), so include the minus sign."
+        },
+        {
+          "answer": "-12",
+          "feedback": "-12 is the drop over 3 minutes. Divide by (4 − 1) = 3 minutes."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Maya checked the first two intervals of `(1, 2)`, `(2, 5)`, `(4, 11)`, `(7, 25)` and found rate `3` on both, so she wrote 'Linear.' Why is Maya wrong?",
+      "kind": "multiple_choice",
+      "choices": [
+        "She skipped the last interval (4, 11) to (7, 25), where the rate changes to 14 / 3",
+        "The first two intervals actually had rates 3 and 6, not 3 and 3",
+        "Uneven x-steps (1, 2, 3) mean a table can never be linear",
+        "A linear table must start at x = 0"
+      ],
+      "answer": "She skipped the last interval (4, 11) to (7, 25), where the rate changes to 14 / 3",
+      "hints": [
+        "Compute the rate on the third interval from (4, 11) to (7, 25).",
+        "Is (25 − 11) / (7 − 4) equal to 3?"
+      ],
+      "solution": [
+        "The first two intervals give (5 − 2)/1 = 3 and (11 − 5)/2 = 3.",
+        "However, the third interval gives (25 − 11)/(7 − 4) = 14 / 3 ≠ 3, so the table is nonlinear."
+      ],
+      "wrong": [
+        {
+          "answer": "The first two intervals actually had rates 3 and 6, not 3 and 3",
+          "feedback": "From (2, 5) to (4, 11), divide 6 by (4 − 2) = 2, which actually gives 3."
+        },
+        {
+          "answer": "Uneven x-steps (1, 2, 3) mean a table can never be linear",
+          "feedback": "Linear tables can have uneven x-steps as long as every ratio (change in y)/(change in x) matches."
+        },
+        {
+          "answer": "A linear table must start at x = 0",
+          "feedback": "Any subset of points from a line is linear, whether x = 0 is listed or not."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "In a linear table, the x-values are `2, 5, 9, 15` and the y-values are `10, 16, 24, 36`. Why do the y-values jump by `+6`, `+8`, and `+12` even though the function is linear?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because the x-values jump by +3, +4, and +6, and every interval keeps the same ratio 6/3 = 8/4 = 12/6 = 2",
+        "Because linear functions always have increasing y-differences",
+        "Because the slope is changing from 6 to 8 to 12",
+        "Because y-values must double on the last step of a linear table"
+      ],
+      "answer": "Because the x-values jump by +3, +4, and +6, and every interval keeps the same ratio 6/3 = 8/4 = 12/6 = 2",
+      "hints": [
+        "Look at the gaps between x-values: 5 − 2, 9 − 5, and 15 − 9.",
+        "Divide each y-jump by its matching x-jump."
+      ],
+      "solution": [
+        "The x-steps are +3, +4, and +6.",
+        "Dividing each y-jump by its x-step gives 6/3 = 2, 8/4 = 2, and 12/6 = 2, so the rate is constant at 2."
+      ],
+      "wrong": [
+        {
+          "answer": "Because linear functions always have increasing y-differences",
+          "feedback": "Only uneven x-steps cause different y-jumps; equal x-steps give equal y-jumps."
+        },
+        {
+          "answer": "Because the slope is changing from 6 to 8 to 12",
+          "feedback": "6, 8, and 12 are total y-changes, not slopes. Slope divides by the x-change."
+        },
+        {
+          "answer": "Because y-values must double on the last step of a linear table",
+          "feedback": "There is no rule that y doubles; the constant ratio 2 is what makes it linear."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which equation represents a **linear** function?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = 5 − 3x",
+        "y = 3 / x",
+        "y = x^2 − 1",
+        "y = 2^x"
+      ],
+      "answer": "y = 5 − 3x",
+      "hints": [
+        "Linear equations match y = mx + b.",
+        "Rewrite 5 − 3x with the x-term first: -3x + 5."
+      ],
+      "solution": [
+        "y = 5 − 3x is y = -3x + 5, which fits y = mx + b with m = -3 and b = 5.",
+        "Dividing by x, squaring x, or putting x in an exponent all produce nonlinear functions."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 3 / x",
+          "feedback": "Dividing by x does not match y = mx + b and produces a curved (nonlinear) graph."
+        },
+        {
+          "answer": "y = x^2 − 1",
+          "feedback": "Squaring x makes the rate of change vary, so y = x^2 − 1 is nonlinear."
+        },
+        {
+          "answer": "y = 2^x",
+          "feedback": "Having x as an exponent causes doubling each step, which is nonlinear."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "The table `(2, 11)`, `(5, k)`, `(11, 47)`, `(15, 63)` represents a linear function. What value of `k` makes the table linear?",
+      "kind": "numeric",
+      "answer": "23",
+      "hints": [
+        "Find the constant rate of change using two rows that have no missing numbers, such as (11, 47) and (15, 63).",
+        "Use that rate with the x-jump from x = 2 to x = 5 to compute k."
+      ],
+      "solution": [
+        "From (11, 47) to (15, 63): rate m = (63 − 47) / (15 − 11) = 16 / 4 = 4.",
+        "Check (2, 11) to (11, 47): (47 − 11) / (11 − 2) = 36 / 9 = 4.",
+        "From x = 2 to x = 5 is +3 in x, so k = 11 + 4 × 3 = 11 + 12 = 23."
+      ],
+      "wrong": [
+        {
+          "answer": "29",
+          "feedback": "29 is halfway between 11 and 47, which would only work if x = 5 were halfway between 2 and 11 (6.5, not 5)."
+        },
+        {
+          "answer": "15",
+          "feedback": "Adding 4 once moves x by 1 unit, whereas x goes from 2 to 5 (+3 units)."
+        }
+      ]
+    }
+  ]
+}

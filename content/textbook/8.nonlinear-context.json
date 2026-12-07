@@ -1,0 +1,724 @@
+{
+  "version": 2,
+  "skill_id": "8.nonlinear-context",
+  "title": "Nonlinear Functions in Context",
+  "hook": "A city offers two tree-planting plans: Plan A adds 50 trees every year, while Plan B starts with 2 trees and doubles the number every year. At Year 1, Plan A has 50 trees and Plan B has only 4—so when does Plan B ever catch up? And why does the area of a square tile (`A = s^2`) grow in a completely different way from its perimeter (`P = 4s`)?",
+  "goal": "I can recognize nonlinear patterns in real situations—like square areas and doubling populations—and compare them with linear growth using tables.",
+  "vocabulary": [
+    {
+      "term": "linear growth",
+      "meaning": "a pattern that adds the exact same constant amount for every equal step in the input",
+      "example": "Adding 50 trees per year gives 0, 50, 100, 150, 200."
+    },
+    {
+      "term": "exponential growth",
+      "meaning": "a nonlinear pattern that multiplies by the same constant factor (such as doubling × 2 or tripling × 3) for every equal step",
+      "example": "Starting at 2 trees and doubling each year gives 2, 4, 8, 16, 32."
+    },
+    {
+      "term": "quadratic pattern",
+      "meaning": "a nonlinear pattern involving the square of the input, such as square area A = s^2",
+      "example": "For sides 1, 2, 3, 4, square areas are 1, 4, 9, 16—jumps of +3, +5, +7."
+    },
+    {
+      "term": "nonlinear growth",
+      "meaning": "any relationship whose rate of change (change in y) / (change in x) is not constant",
+      "example": "Both squaring (A = s^2) and doubling (y = 2^x) are nonlinear."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "For the function `y = 3 × 2^x`, what is `y` when `x = 4`?",
+      "kind": "numeric",
+      "answer": "48",
+      "hints": [
+        "Compute the exponent 2^4 = 2 × 2 × 2 × 2 before multiplying by 3.",
+        "2^4 = 16, so multiply 3 × 16."
+      ],
+      "solution": [
+        "Evaluate the power first: 2^4 = 16.",
+        "Multiply by 3: y = 3 × 16 = 48."
+      ],
+      "wrong": [
+        {
+          "answer": "24",
+          "feedback": "Check 2^4: it means 2 × 2 × 2 × 2 = 16, not 2 × 4 = 8."
+        },
+        {
+          "answer": "1296",
+          "feedback": "Apply the exponent 4 only to the base 2, not to (3 × 2)."
+        }
+      ]
+    },
+    {
+      "question": "Which equation represents a **linear** function?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = 7x − 2",
+        "y = x^2 + 1",
+        "y = 5^x",
+        "y = 8 / x"
+      ],
+      "answer": "y = 7x − 2",
+      "hints": [
+        "Linear functions have the form y = mx + b.",
+        "Check which equation does not square x, divide by x, or put x in an exponent."
+      ],
+      "solution": [
+        "y = 7x − 2 matches y = mx + b with slope 7 and y-intercept -2, so it is linear.",
+        "The other three equations are all nonlinear."
+      ],
+      "wrong": [
+        {
+          "answer": "y = x^2 + 1",
+          "feedback": "Because x is squared, the rate of change increases as x grows (nonlinear)."
+        },
+        {
+          "answer": "y = 5^x",
+          "feedback": "Because x is in the exponent, y multiplies by 5 each step (nonlinear)."
+        },
+        {
+          "answer": "y = 8 / x",
+          "feedback": "Dividing by x gives a curved graph that is not linear."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Geometry in context: perimeter vs. area",
+      "read": [
+        "Geometry gives us one of the clearest ways to see linear and nonlinear patterns side by side. Compare the **perimeter** and **area** of a square with side length `s`.",
+        "The perimeter is `P = 4s`. Every time you add `1` foot to the side length, all `4` sides gain `1` foot—so perimeter always grows by `+4`, making it **linear**.",
+        "The area is `A = s^2`. Adding `1` foot to the side adds a whole strip along two edges plus a corner square! So the area jumps by `+3, +5, +7, +9…`—a **quadratic** pattern that is **nonlinear**."
+      ],
+      "model": {
+        "caption": "Square perimeter (linear) vs. square area (nonlinear)",
+        "rows": [
+          ["Side s", "Perimeter P = 4s", "Jump in P", "Area A = s^2", "Jump in A"],
+          ["1", "4", "—", "1", "—"],
+          ["2", "8", "+4", "4", "+3"],
+          ["3", "12", "+4", "9", "+5"],
+          ["4", "16", "+4", "16", "+7"],
+          ["5", "20", "+4", "25", "+9"]
+        ]
+      },
+      "example": {
+        "problem": "Edging a square garden costs `$6` per foot of perimeter (`F = 6 × 4s = 24s`). Sodding the square garden costs `$2` per square foot of area (`S = 2s^2`). Make a table for `s = 2, 4, 6` and show which cost is linear and which is nonlinear.",
+        "steps": [
+          {
+            "say": "Compute edging F = 24s: at s = 2 → $48, s = 4 → $96, s = 6 → $144.",
+            "why": "Check rates: (96 − 48)/2 = 24 and (144 − 96)/2 = 24. Constant rate $24/ft → linear."
+          },
+          {
+            "say": "Compute sodding S = 2s^2: at s = 2 → 2(4) = $8, s = 4 → 2(16) = $32, s = 6 → 2(36) = $72.",
+            "why": "Square s first, then multiply by 2."
+          },
+          {
+            "say": "Check sodding rates: (32 − 8)/2 = 12, then (72 − 32)/2 = 20.",
+            "why": "The rate climbs from $12/ft to $20/ft, proving sodding cost is nonlinear."
+          }
+        ],
+        "answer": "Edging (24s) is linear; sodding (2s^2) is nonlinear."
+      },
+      "try_it": [
+        {
+          "question": "A workshop builds square tabletops of side `s` feet. Which quantity is a **nonlinear** function of side length `s`?",
+          "kind": "multiple_choice",
+          "choices": [
+            "The area of the tabletop (A = s^2)",
+            "The perimeter of the tabletop (P = 4s)",
+            "The cost of metal trim at $3 per foot of perimeter (C = 12s)",
+            "The total width of the tabletop plus a 2-foot bench (W = s + 2)"
+          ],
+          "answer": "The area of the tabletop (A = s^2)",
+          "hints": [
+            "Check which formula multiplies s by itself (s^2) instead of matching y = mx + b.",
+            "Area grows faster and faster (+3, +5, +7…) each time s increases by 1."
+          ],
+          "solution": [
+            "P = 4s, C = 12s, and W = s + 2 all have the linear form y = mx + b.",
+            "A = s^2 squares the side length s, so its rate of change grows as s grows (nonlinear)."
+          ],
+          "wrong": [
+            {
+              "answer": "The perimeter of the tabletop (P = 4s)",
+              "feedback": "Every +1 in s adds a steady +4 to perimeter, so P = 4s is linear."
+            },
+            {
+              "answer": "The cost of metal trim at $3 per foot of perimeter (C = 12s)",
+              "feedback": "C = 12s adds a steady $12 per foot of side length, so it is linear."
+            },
+            {
+              "answer": "The total width of the tabletop plus a 2-foot bench (W = s + 2)",
+              "feedback": "W = s + 2 has a constant slope of 1 and y-intercept 2, so it is linear."
+            }
+          ]
+        },
+        {
+          "question": "A square tile has side length `s` inches and area `A = s^2` square inches. How much larger is the jump in area from `s = 4` to `s = 5` than the jump in area from `s = 1` to `s = 2`?",
+          "kind": "numeric",
+          "answer": "6",
+          "hints": [
+            "Find the jump from s = 1 to s = 2: 2^2 − 1^2.",
+            "Find the jump from s = 4 to s = 5: 5^2 − 4^2, then subtract the smaller jump."
+          ],
+          "solution": [
+            "From s = 1 to s = 2: 2^2 − 1^2 = 4 − 1 = 3 sq in.",
+            "From s = 4 to s = 5: 5^2 − 4^2 = 25 − 16 = 9 sq in.",
+            "Difference between the jumps: 9 − 3 = 6 sq in."
+          ],
+          "wrong": [
+            {
+              "answer": "9",
+              "feedback": "9 is the jump from s = 4 to s = 5 itself. Subtract the earlier jump of 3."
+            },
+            {
+              "answer": "21",
+              "feedback": "Compare the two jumps (9 and 3) rather than subtracting the areas 25 − 4."
+            }
+          ]
+        }
+      ],
+      "mentor": "Perimeter scales in a straight line (1 dimension), while area scales by squaring (2 dimensions)—that's why doubling a square's side quadruples its area!"
+    },
+    {
+      "heading": "Multiplying patterns: doubling, tripling, and halving",
+      "read": [
+        "Another common nonlinear pattern happens when a quantity **multiplies** by the same number at every step—like bacteria doubling, interest compounding, or a bouncing ball losing half its height each bounce.",
+        "Why is multiplying nonlinear? Because **half of a big number is big, and half of a small number is small**, and **double a big number adds way more than double a small number**!",
+        "Notice the difference: **linear** adds the same number (`+5`), while **exponential** multiplies by the same number (`× 2` or `× 1/2`)."
+      ],
+      "model": {
+        "caption": "Duckweed fronds doubling each week from 5 fronds",
+        "rows": [
+          ["Week w", "Fronds F", "Multiplier", "Jump from previous week"],
+          ["0", "5", "start", "—"],
+          ["1", "10", "× 2", "+5"],
+          ["2", "20", "× 2", "+10"],
+          ["3", "40", "× 2", "+20"],
+          ["4", "80", "× 2", "+40"]
+        ]
+      },
+      "example": {
+        "problem": "A yeast culture starts with `12` cells (`h = 0`) and triples (`× 3`) every hour. Build a table for `h = 0, 1, 2, 3`, prove it is nonlinear, and find how many cells are present at `h = 4`.",
+        "steps": [
+          {
+            "say": "Multiply by 3 each hour: h = 0 → 12, h = 1 → 36, h = 2 → 108, h = 3 → 324.",
+            "why": "Tripling means multiplying the previous hour's count by 3."
+          },
+          {
+            "say": "Find the hourly changes: +24, +72, +216.",
+            "why": "Because the rate of change grows (24, 72, 216), the pattern is nonlinear."
+          },
+          {
+            "say": "Compute h = 4: 324 × 3 = 972 cells.",
+            "why": "Multiply the hour 3 count by 3 one more time."
+          }
+        ],
+        "answer": "Nonlinear (exponential); 972 cells at h = 4."
+      },
+      "try_it": [
+        {
+          "question": "A lily pad patch covers `3` square meters on Day 0 and doubles in area every day. How many square meters does it cover on Day 5?",
+          "kind": "numeric",
+          "answer": "96",
+          "hints": [
+            "Start at 3 on Day 0 and multiply by 2 five times.",
+            "Day 1: 6, Day 2: 12, Day 3: 24, Day 4: 48…"
+          ],
+          "solution": [
+            "Day 0: 3, Day 1: 6, Day 2: 12, Day 3: 24, Day 4: 48, Day 5: 96.",
+            "Or using exponents: 3 × 2^5 = 3 × 32 = 96."
+          ],
+          "wrong": [
+            {
+              "answer": "48",
+              "feedback": "48 is Day 4 (four doublings). Double one more time for Day 5."
+            },
+            {
+              "answer": "30",
+              "feedback": "Multiplying 3 × 2 × 5 treats doubling like linear growth; multiply by 2 five times instead."
+            }
+          ]
+        },
+        {
+          "question": "A bouncy ball is dropped from `64` feet and rebounds to `1/2` of its previous height on each bounce: `(0, 64)`, `(1, 32)`, `(2, 16)`, `(3, 8)`, `(4, 4)`. Is bounce height a linear or nonlinear function of bounce number?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Nonlinear, because the height drops by 32, 16, 8, and 4 feet instead of a constant amount",
+            "Linear, because it multiplies by 1/2 every single bounce",
+            "Linear, because bounce number increases by 1 each row",
+            "Nonlinear, because the height decreases instead of increasing"
+          ],
+          "answer": "Nonlinear, because the height drops by 32, 16, 8, and 4 feet instead of a constant amount",
+          "hints": [
+            "Compute the change in height between each pair of consecutive bounces.",
+            "Compare -32, -16, -8, and -4."
+          ],
+          "solution": [
+            "Between bounces, the height drops by 32 ft, then 16 ft, then 8 ft, then 4 ft.",
+            "Because the rate of change gets smaller every bounce, the function is nonlinear."
+          ],
+          "wrong": [
+            {
+              "answer": "Linear, because it multiplies by 1/2 every single bounce",
+              "feedback": "Multiplying by a constant factor (1/2) gives changing differences, which is exponential (nonlinear)."
+            },
+            {
+              "answer": "Linear, because bounce number increases by 1 each row",
+              "feedback": "Check the height changes too—they are -32, -16, -8, -4, not constant."
+            },
+            {
+              "answer": "Nonlinear, because the height decreases instead of increasing",
+              "feedback": "Decreasing functions can be linear if they subtract the exact same amount every step."
+            }
+          ]
+        }
+      ],
+      "mentor": "Spot the clue word: 'adds 5 every step' means linear, while 'doubles', 'triples', or 'cuts in half' means multiplying—which is always exponential and nonlinear!"
+    },
+    {
+      "heading": "Comparing linear and nonlinear growth in tables",
+      "read": [
+        "When you put a **linear** plan and an **exponential** (or quadratic) plan side by side in a table, linear growth often starts far ahead if it adds a big steady chunk.",
+        "Yet linear growth keeps the **exact same** jump every step, while exponential growth's jumps **multiply** bigger and bigger every step.",
+        "Let's return to the city's tree-planting question from the start of the lesson: make a table for both plans to see the exact year when Plan B passes Plan A!"
+      ],
+      "model": {
+        "caption": "Plan A (+50 trees/year) vs. Plan B (starts at 2, doubles/year)",
+        "rows": [
+          ["Year", "Plan A (Linear: +50)", "Plan B (Exponential: × 2)", "Which is larger?"],
+          ["0", "0", "2", "Plan B"],
+          ["1", "50", "4", "Plan A"],
+          ["2", "100", "8", "Plan A"],
+          ["4", "200", "32", "Plan A"],
+          ["6", "300", "128", "Plan A"],
+          ["7", "350", "256", "Plan A"],
+          ["8", "400", "512", "Plan B passes Plan A!"]
+        ]
+      },
+      "example": {
+        "problem": "Maya starts a savings jar with `$20` and adds `$10` every week. Liam starts with `$2` and doubles his money every week. In which week does Liam's jar first hold **more** money than Maya's jar?",
+        "steps": [
+          {
+            "say": "List Maya's linear jar (w = 0 to 6): 20, 30, 40, 50, 60, 70, 80.",
+            "why": "Start at 20 and add 10 each week."
+          },
+          {
+            "say": "List Liam's doubling jar (w = 0 to 6): 2, 4, 8, 16, 32, 64, 128.",
+            "why": "Start at 2 and multiply by 2 each week."
+          },
+          {
+            "say": "Compare Week 5 (70 vs. 64) and Week 6 (80 vs. 128).",
+            "why": "At Week 5 Maya still leads, and at Week 6 Liam jumps ahead ($128 > $80)."
+          }
+        ],
+        "answer": "Week 6."
+      },
+      "try_it": [
+        {
+          "question": "Plan X starts with `$40` at Week 0 and adds `$20` each week. Plan Y starts with `$5` at Week 0 and doubles each week. At Week 5, how many more dollars does Plan Y have than Plan X?",
+          "kind": "numeric",
+          "answer": "20",
+          "hints": [
+            "Find Plan X at Week 5: 40 + 20 × 5.",
+            "Find Plan Y at Week 5 by doubling 5 five times (5, 10, 20, 40, 80, …), then subtract Plan X."
+          ],
+          "solution": [
+            "Plan X at Week 5: 40 + 20 × 5 = 40 + 100 = $140.",
+            "Plan Y at Week 5: 5 × 2^5 = 5 × 32 = $160.",
+            "Difference: 160 − 140 = $20."
+          ],
+          "wrong": [
+            {
+              "answer": "160",
+              "feedback": "160 is Plan Y's total at Week 5. Subtract Plan X's $140 to find how much more Plan Y has."
+            },
+            {
+              "answer": "40",
+              "feedback": "Check Plan X carefully: at Week 0 it starts with 40, so at Week 5 it has 40 + 100 = 140, not 100."
+            }
+          ]
+        },
+        {
+          "question": "For `x = 1, 2, 3, 4`, Function P has outputs `10, 16, 22, 28`, and Function Q has outputs `2, 6, 18, 54`. Which statement is true?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Function P is linear (adds 6 each step) while Function Q is nonlinear (multiplies by 3 each step)",
+            "Both Function P and Function Q are linear",
+            "Function Q is linear because multiplying by 3 stays constant",
+            "Function P will stay larger than Function Q for all larger values of x"
+          ],
+          "answer": "Function P is linear (adds 6 each step) while Function Q is nonlinear (multiplies by 3 each step)",
+          "hints": [
+            "Check how P grows from 10 to 16 to 22 to 28.",
+            "Check how Q grows from 2 to 6 to 18 to 54."
+          ],
+          "solution": [
+            "Function P adds +6 every time x increases by 1, so P is linear.",
+            "Function Q multiplies by 3 every step (jumps of +4, +12, +36), so Q is exponential (nonlinear) and already passes P at x = 4 (54 > 28)."
+          ],
+          "wrong": [
+            {
+              "answer": "Both Function P and Function Q are linear",
+              "feedback": "Check Function Q's differences: +4, +12, +36 are not constant."
+            },
+            {
+              "answer": "Function Q is linear because multiplying by 3 stays constant",
+              "feedback": "Linear functions have a constant amount added or subtracted, not a constant multiplier."
+            },
+            {
+              "answer": "Function P will stay larger than Function Q for all larger values of x",
+              "feedback": "Look at x = 4: Function Q is already 54 while Function P is 28."
+            }
+          ]
+        }
+      ],
+      "mentor": "Making a side-by-side table makes the tortoise-and-hare race crystal clear: linear starts strong, and exponential rockets past!"
+    }
+  ],
+  "mistake": {
+    "problem": "Priya checked a cell-growth table `(0, 5)`, `(1, 15)`, `(2, 45)`, `(3, 135)` and said it was linear.",
+    "work": [
+      "5 × 3 = 15",
+      "15 × 3 = 45",
+      "45 × 3 = 135",
+      "The pattern 'multiply by 3' stays the same in every row, so it is linear."
+    ],
+    "what_went_wrong": "Priya confused a **constant multiplier** (exponential growth, nonlinear) with a **constant rate of change** (adding the same amount each step, linear).",
+    "fix": "Check the differences `(y2 − y1) / (x2 − x1)`: `15 − 5 = 10`, `45 − 15 = 30`, and `135 − 45 = 90`. Because the rate of change grows each hour (`10, 30, 90`), the function is **nonlinear**."
+  },
+  "summary": [
+    "**Linear growth** adds or subtracts the same amount each equal step; its rate of change stays constant.",
+    "**Quadratic** patterns (like square area `A = s^2`) and **exponential** patterns (like doubling `× 2` or halving `× 1/2`) are **nonlinear** because their rates of change keep changing.",
+    "Comparing tables side by side shows why exponential and quadratic growth eventually overtake linear growth."
+  ],
+  "faith": "Tiny beginnings that double or multiply can grow far beyond expectations—like the mustard seed Jesus compared to a tiny seed that grows into a large tree (Matthew 13:31–32).",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A circle's circumference is `C = 2πr` and its area is `A = πr^2`. Which one is a **nonlinear** function of the radius `r`?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Area (A = πr^2), because r is squared so doubling r quadruples the area",
+        "Circumference (C = 2πr), because π is an irrational number",
+        "Both circumference and area are linear functions of r",
+        "Neither one is a function of r"
+      ],
+      "answer": "Area (A = πr^2), because r is squared so doubling r quadruples the area",
+      "hints": [
+        "Notice that 2π is a constant number, like m in y = mx.",
+        "Which formula has r^2 instead of r to the first power?"
+      ],
+      "solution": [
+        "C = (2π)r has the linear form y = mr with constant slope 2π.",
+        "A = πr^2 squares the radius r, so its rate of change grows as r increases (nonlinear)."
+      ],
+      "wrong": [
+        {
+          "answer": "Circumference (C = 2πr), because π is an irrational number",
+          "feedback": "A constant slope can be any real number, including 2π—C = (2π)r is still linear."
+        },
+        {
+          "answer": "Both circumference and area are linear functions of r",
+          "feedback": "Squaring r in A = πr^2 makes area nonlinear."
+        },
+        {
+          "answer": "Neither one is a function of r",
+          "feedback": "Each radius r produces exactly one circumference and one area, so both are functions."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A cube has side length `s` inches, and its surface area is `S = 6s^2` square inches. What is the rate of change in surface area (in square inches per inch) from `s = 2` to `s = 5`?",
+      "kind": "numeric",
+      "answer": "42",
+      "hints": [
+        "Find S when s = 2 and when s = 5 using S = 6s^2.",
+        "Compute (S(5) − S(2)) / (5 − 2)."
+      ],
+      "solution": [
+        "At s = 2: S = 6 × 2^2 = 6 × 4 = 24.",
+        "At s = 5: S = 6 × 5^2 = 6 × 25 = 150.",
+        "Rate of change = (150 − 24) / (5 − 2) = 126 / 3 = 42."
+      ],
+      "wrong": [
+        {
+          "answer": "126",
+          "feedback": "126 is the total jump in surface area. Divide by (5 − 2) = 3 to get the rate of change."
+        },
+        {
+          "answer": "7",
+          "feedback": "Check S = 6s^2 carefully: square s before multiplying by 6."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A coral colony starts with `6` polyps in Week 0 and doubles every week. How many polyps does it have in Week 6?",
+      "kind": "numeric",
+      "answer": "384",
+      "hints": [
+        "Start at 6 (Week 0) and multiply by 2 six times.",
+        "Compute 6 × 2^6 = 6 × 64."
+      ],
+      "solution": [
+        "Week 0: 6, Week 1: 12, Week 2: 24, Week 3: 48, Week 4: 96, Week 5: 192, Week 6: 384.",
+        "Check: 6 × 2^6 = 6 × 64 = 384."
+      ],
+      "wrong": [
+        {
+          "answer": "192",
+          "feedback": "192 is Week 5. Double one more time for Week 6."
+        },
+        {
+          "answer": "72",
+          "feedback": "72 comes from 6 × 2 × 6 (linear thinking) rather than multiplying by 2 six times."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which table for `x = 1, 2, 3, 4` shows **exponential** (multiplying) growth?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(1, 3), (2, 6), (3, 12), (4, 24)",
+        "(1, 3), (2, 6), (3, 9), (4, 12)",
+        "(1, 1), (2, 4), (3, 9), (4, 16)",
+        "(1, 10), (2, 15), (3, 20), (4, 25)"
+      ],
+      "answer": "(1, 3), (2, 6), (3, 12), (4, 24)",
+      "hints": [
+        "Exponential growth multiplies each y-value by the same constant factor when x goes up by 1.",
+        "Check which table multiplies y by 2 at every step."
+      ],
+      "solution": [
+        "In (1, 3), (2, 6), (3, 12), (4, 24), each y-value is multiplied by 2: 3 × 2 = 6, 6 × 2 = 12, 12 × 2 = 24."
+      ],
+      "wrong": [
+        {
+          "answer": "(1, 3), (2, 6), (3, 9), (4, 12)",
+          "feedback": "This table adds +3 each step (linear), even though the first step happens to double 3 to 6."
+        },
+        {
+          "answer": "(1, 1), (2, 4), (3, 9), (4, 16)",
+          "feedback": "This is quadratic (y = x^2), not a constant multiplier."
+        },
+        {
+          "answer": "(1, 10), (2, 15), (3, 20), (4, 25)",
+          "feedback": "Adding +5 every step is linear growth."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A square patio of side `s` feet needs concrete costing `$4` per square foot (`C = 4s^2`). How many more dollars does a `10`-foot square patio cost than a `6`-foot square patio?",
+      "kind": "numeric",
+      "answer": "256",
+      "hints": [
+        "Compute the cost for s = 10 and for s = 6 using C = 4s^2.",
+        "Subtract 4(6^2) from 4(10^2)."
+      ],
+      "solution": [
+        "Cost for 10-ft patio: 4 × 10^2 = 4 × 100 = $400.",
+        "Cost for 6-ft patio: 4 × 6^2 = 4 × 36 = $144.",
+        "Difference: 400 − 144 = $256."
+      ],
+      "wrong": [
+        {
+          "answer": "64",
+          "feedback": "64 is the cost of a 4-foot patio (4 × 4^2); you cannot subtract side lengths before squaring."
+        },
+        {
+          "answer": "400",
+          "feedback": "400 is the full cost of the 10-foot patio. Subtract the 6-foot patio's cost ($144)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "At Week 0, Channel A has `120` subscribers and gains `40` subscribers every week. Channel B starts with `10` subscribers at Week 0 and doubles its subscribers every week. At which week number do both channels have the exact same number of subscribers?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Make a table for both channels starting at Week 0: Channel A goes 120, 160, 200… and Channel B goes 10, 20, 40…",
+        "Keep going until the two rows match."
+      ],
+      "solution": [
+        "Channel A: w=0→120, w=1→160, w=2→200, w=3→240, w=4→280, w=5→320.",
+        "Channel B: w=0→10, w=1→20, w=2→40, w=3→80, w=4→160, w=5→320.",
+        "Both channels reach 320 subscribers at Week 5."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "At Week 4, Channel A has 280 and Channel B has 160—check one more week."
+        },
+        {
+          "answer": "6",
+          "feedback": "By Week 6, Channel B (640) has already passed Channel A (360)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A mug of hot tea cools in a `70°F` room so that the temperature **above room temperature** cuts in half every `10` minutes. At `0` minutes, the tea is `150°F` (that is `80°F` above `70°F`). What is the tea's temperature in °F after `30` minutes?",
+      "kind": "numeric",
+      "answer": "80",
+      "hints": [
+        "Halve the 80°F gap above room temperature once for each 10-minute step (3 steps total).",
+        "After finding the remaining gap at 30 minutes, add it back to the 70°F room temperature."
+      ],
+      "solution": [
+        "Start gap above 70°F: 150 − 70 = 80°F.",
+        "At 10 min: gap = 40°F (tea = 110°F).",
+        "At 20 min: gap = 20°F (tea = 90°F).",
+        "At 30 min: gap = 10°F, so tea temperature = 70 + 10 = 80°F."
+      ],
+      "wrong": [
+        {
+          "answer": "10",
+          "feedback": "10°F is how far above room temperature the tea is—add it to the 70°F room temperature."
+        },
+        {
+          "answer": "18.75",
+          "feedback": "Only the gap above 70°F halves each 10 minutes; the tea won't cool below room temperature!"
+        },
+        {
+          "answer": "90",
+          "feedback": "90°F is the temperature at 20 minutes. Halve the remaining gap one more time for 30 minutes."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A student doubles the side length of a square photo from `4` inches to `8` inches. Why does the area become `4` times as big instead of `2` times as big?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because area multiplies length by width (2s × 2s = 4s^2), so doubling both dimensions multiplies the area by 2 × 2 = 4",
+        "Because perimeter is 4s, so every square measurement multiplies by 4",
+        "Because 8 − 4 = 4, so the area always increases by 4",
+        "Because squaring 4 gives 16 and doubling 16 gives 32"
+      ],
+      "answer": "Because area multiplies length by width (2s × 2s = 4s^2), so doubling both dimensions multiplies the area by 2 × 2 = 4",
+      "hints": [
+        "Compare 4 × 4 with 8 × 8.",
+        "Both the height AND the width doubled."
+      ],
+      "solution": [
+        "Original area: 4 × 4 = 16 sq in. New area: 8 × 8 = 64 sq in.",
+        "Since 64 = 4 × 16, doubling both length and width scales area by 2 × 2 = 4."
+      ],
+      "wrong": [
+        {
+          "answer": "Because perimeter is 4s, so every square measurement multiplies by 4",
+          "feedback": "Doubling the side only doubles the perimeter (16 to 32); area quadruples because of 2 × 2."
+        },
+        {
+          "answer": "Because 8 − 4 = 4, so the area always increases by 4",
+          "feedback": "Area jumps from 16 to 64 (a factor of 4, not +4)."
+        },
+        {
+          "answer": "Because squaring 4 gives 16 and doubling 16 gives 32",
+          "feedback": "The new 8-by-8 square has area 64, not 32."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Plan 1 adds `$100` every day. Plan 2 starts at `$0.01` on Day 0 and doubles every day. Why does Plan 2 eventually pass Plan 1 even though `$0.01` looks tiny compared to `$100`?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Plan 1 adds a constant $100 each day, while Plan 2's daily jump doubles every day and eventually exceeds $100 per day",
+        "Plan 2 has a bigger initial value on Day 0",
+        "Plan 1 is nonlinear and slows down after Day 10",
+        "Doubling always passes linear growth by Day 3"
+      ],
+      "answer": "Plan 1 adds a constant $100 each day, while Plan 2's daily jump doubles every day and eventually exceeds $100 per day",
+      "hints": [
+        "Compare the daily rate of change of Plan 1 ($100/day forever) with Plan 2's daily increase.",
+        "What happens to Plan 2's daily jump once it reaches $64, $128, $256?"
+      ],
+      "solution": [
+        "Plan 1 always adds $100 per day (constant rate).",
+        "Plan 2's rate keeps doubling until it adds thousands of dollars per day, quickly overtaking Plan 1."
+      ],
+      "wrong": [
+        {
+          "answer": "Plan 2 has a bigger initial value on Day 0",
+          "feedback": "At Day 0, $0.01 is much smaller than Plan 1's $100 per day."
+        },
+        {
+          "answer": "Plan 1 is nonlinear and slows down after Day 10",
+          "feedback": "Adding $100 every day is linear and never slows down—it stays constant."
+        },
+        {
+          "answer": "Doubling always passes linear growth by Day 3",
+          "feedback": "When starting at $0.01, Plan 2 takes around two weeks to pass Plan 1, not 3 days."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which equation represents a **nonlinear** function?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = x^2 − 4x",
+        "y = -5x + 12",
+        "y = (2/3)x",
+        "y = 9"
+      ],
+      "answer": "y = x^2 − 4x",
+      "hints": [
+        "Every linear function can be written as y = mx + b.",
+        "Note that y = 9 is y = 0x + 9, a constant linear function."
+      ],
+      "solution": [
+        "y = -5x + 12, y = (2/3)x, and y = 9 (slope 0) are all linear.",
+        "y = x^2 − 4x includes x^2, so its rate of change is not constant (nonlinear)."
+      ],
+      "wrong": [
+        {
+          "answer": "y = -5x + 12",
+          "feedback": "This fits y = mx + b with m = -5 and b = 12, so it is linear."
+        },
+        {
+          "answer": "y = (2/3)x",
+          "feedback": "A fraction slope like 2/3 still gives a straight line through the origin."
+        },
+        {
+          "answer": "y = 9",
+          "feedback": "y = 9 is a horizontal straight line (y = 0x + 9), which is linear."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A sheet of paper is `0.1` mm thick at `0` folds and doubles in thickness with each fold (`f` folds). Meanwhile, a stack of cardstock starts at `2.0` mm (`0` sheets) and adds `0.4` mm per sheet (`n` sheets). At what whole number `k` (comparing `k` folds against `k` sheets) is the folded paper **first** thicker than the cardstock stack?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Make a table starting at k = 0 and compare both thicknesses step by step until the paper thickness is greater than the stack.",
+        "Paper doubles: 0.1, 0.2, 0.4, 0.8… Stack adds 0.4: 2.0, 2.4, 2.8, 3.2…"
+      ],
+      "solution": [
+        "Compare (paper, stack) for each k:",
+        "k=0: (0.1, 2.0); k=1: (0.2, 2.4); k=2: (0.4, 2.8); k=3: (0.8, 3.2);",
+        "k=4: (1.6, 3.6); k=5: (3.2, 4.0); k=6: (6.4, 4.4).",
+        "At k = 6, 6.4 mm > 4.4 mm, so the folded paper is first thicker at k = 6."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "Check k = 5 carefully: folded paper is 3.2 mm, while the stack is 2.0 + 0.4 × 5 = 4.0 mm."
+        },
+        {
+          "answer": "7",
+          "feedback": "At k = 7, the paper is already well past the stack—check one step earlier to see if it had already passed."
+        }
+      ]
+    }
+  ]
+}

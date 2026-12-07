@@ -1,0 +1,726 @@
+{
+  "version": 2,
+  "skill_id": "8.piecewise-situations",
+  "title": "Situations with Changing Rates",
+  "hook": "A downtown parking garage charges $6 for the first 2 hours, and then $3 for every extra hour after that. Meanwhile, a runner jogs 4 miles, pauses 15 minutes for water, and sprints home faster than she left. One linear equation can't describe either situation from start to finish—so how do we model situations whose rate changes in different intervals and compute values from them?",
+  "goal": "I can model situations that use different rates in different intervals, compute outputs for any input, and work backward to find an input from a given output.",
+  "vocabulary": [
+    {
+      "term": "piecewise situation",
+      "meaning": "a situation modeled by different linear rules or rates on different intervals of the input",
+      "example": "Parking costs $6 for 0 to 2 hours, and 6 + 3(h − 2) after 2 hours."
+    },
+    {
+      "term": "base tier",
+      "meaning": "a flat charge that covers an entire starting interval up to a cutoff",
+      "example": "Paying $6 covers the entire first 2 hours of parking."
+    },
+    {
+      "term": "extra-unit rate",
+      "meaning": "a rate applied only to the units beyond the cutoff, written with (x − cutoff)",
+      "example": "Parking for 5 hours has 5 − 2 = 3 extra hours billed at $3 each."
+    },
+    {
+      "term": "interval",
+      "meaning": "a range of input values (such as 2 < h ≤ 6) where one steady rate applies",
+      "example": "From t = 1.5 to t = 2.0 hours, a stopped train has a rate of 0 mph."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Priya walks away from home at a steady pace, stops at a mailbox for 3 minutes, and jogs back home faster than she walked out. How does her distance-from-home graph look from left to right?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Rises steadily, stays flat, then falls more steeply back to 0",
+        "Rises steadily, rises faster, then stays flat",
+        "Falls steadily, stays flat, then rises back up",
+        "Stays flat, rises steeply, then falls slowly"
+      ],
+      "answer": "Rises steadily, stays flat, then falls more steeply back to 0",
+      "hints": [
+        "Moving away from home increases distance; stopping keeps distance flat; returning drops distance back to 0.",
+        "Faster jogging back makes the downward segment steeper than the upward walk."
+      ],
+      "solution": [
+        "Walking away makes distance rise steadily.",
+        "Stopping at the mailbox makes a flat horizontal segment.",
+        "Jogging home faster drops distance back to 0 along a steeper downward line."
+      ],
+      "wrong": [
+        {
+          "answer": "Rises steadily, rises faster, then stays flat",
+          "feedback": "Jogging back home reduces her distance to 0 (falls), and the stop happens in the middle."
+        },
+        {
+          "answer": "Falls steadily, stays flat, then rises back up",
+          "feedback": "Starting at home means distance begins at 0 and goes up when she walks away."
+        },
+        {
+          "answer": "Stays flat, rises steeply, then falls slowly",
+          "feedback": "She walks first, stops in the middle, and jogs faster on the return."
+        }
+      ]
+    },
+    {
+      "question": "A kayak rental charges a `$15` life-jacket fee plus `$12` per hour. How much does a `4`-hour rental cost in dollars?",
+      "kind": "numeric",
+      "answer": "63",
+      "hints": [
+        "Use the linear model C = 12h + 15.",
+        "Compute 12 × 4, then add the $15 fee."
+      ],
+      "solution": [
+        "Hourly cost: 12 × 4 = $48.",
+        "Add the $15 fee: 48 + 15 = $63."
+      ],
+      "wrong": [
+        {
+          "answer": "48",
+          "feedback": "48 is the hourly charge alone—don't forget the $15 life-jacket fee."
+        },
+        {
+          "answer": "72",
+          "feedback": "Check 15 + 12 × 4: multiply 12 × 4 = 48 first, rather than adding 15 + 12 first."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Tiered pricing: base fee plus extra-unit rate",
+      "read": [
+        "Many real prices use **two intervals**: a flat **base tier** for the first chunk of units, and then a per-unit rate for anything **beyond** that cutoff.",
+        "Here is the trick that prevents the biggest mistake: if `$6` covers the first `2` hours, do **not** charge `$3` per hour on all `h` hours! Only the extra hours `(h − 2)` cost `$3` each.",
+        "So for `0 < h ≤ 2`, the cost is `$6`. For `h > 2`, the rule is `C = 6 + 3(h − 2)`."
+      ],
+      "model": {
+        "caption": "Downtown parking: $6 for up to 2 hours, then $3 per extra hour",
+        "rows": [
+          ["Hours h", "Interval rule", "Extra hours (h − 2)", "Total cost"],
+          ["1", "0 < h ≤ 2 (flat $6)", "0", "$6"],
+          ["2", "0 < h ≤ 2 (flat $6)", "0", "$6"],
+          ["3", "h > 2: 6 + 3(h − 2)", "3 − 2 = 1", "6 + 3(1) = $9"],
+          ["5", "h > 2: 6 + 3(h − 2)", "5 − 2 = 3", "6 + 3(3) = $15"]
+        ]
+      },
+      "example": {
+        "problem": "A print shop charges `$14` for the first `50` flyers, plus `$0.20` for each additional flyer over `50`. How much do `120` flyers cost?",
+        "steps": [
+          {
+            "say": "Check which interval 120 belongs to: 120 > 50, so use the extra-flyer rule.",
+            "why": "The first 50 flyers are already paid for by the $14 base fee."
+          },
+          {
+            "say": "Find the extra flyers beyond 50: 120 − 50 = 70 extra flyers.",
+            "why": "Subtract the 50 included flyers before multiplying by $0.20."
+          },
+          {
+            "say": "Compute total cost: 14 + 0.20 × 70 = 14 + 14 = $28.",
+            "why": "Add the extra-flyer charge to the $14 base fee."
+          }
+        ],
+        "answer": "$28"
+      },
+      "try_it": [
+        {
+          "question": "Using the parking rule (`$6` for up to `2` hours, plus `$3` for each additional hour after `2`), what is the cost in dollars to park for `7` hours?",
+          "kind": "numeric",
+          "answer": "21",
+          "hints": [
+            "How many extra hours beyond the first 2 hours is 7 hours?",
+            "Compute 6 + 3 × (7 − 2)."
+          ],
+          "solution": [
+            "Extra hours after 2: 7 − 2 = 5 hours.",
+            "Extra charge: 3 × 5 = $15.",
+            "Total cost: 6 + 15 = $21."
+          ],
+          "wrong": [
+            {
+              "answer": "27",
+              "feedback": "It looks like you computed 6 + 3 × 7, which charges $3 for the first 2 hours twice. Subtract 2 from 7 first."
+            },
+            {
+              "answer": "15",
+              "feedback": "15 is the extra-hour charge alone. Add the $6 fee for the first 2 hours."
+            }
+          ]
+        },
+        {
+          "question": "A mobile data plan costs `$25` per month for up to `5` GB of data, plus `$6` for each additional GB over `5` GB. What is the bill in dollars when a customer uses `9` GB?",
+          "kind": "numeric",
+          "answer": "49",
+          "hints": [
+            "Subtract the 5 included GB from 9 GB first.",
+            "Compute 25 + 6 × (9 − 5)."
+          ],
+          "solution": [
+            "Extra data beyond 5 GB: 9 − 5 = 4 GB.",
+            "Extra charge: 6 × 4 = $24.",
+            "Total bill: 25 + 24 = $49."
+          ],
+          "wrong": [
+            {
+              "answer": "79",
+              "feedback": "25 + 6 × 9 bills for the first 5 GB twice. Subtract 5 from 9 before multiplying by 6."
+            },
+            {
+              "answer": "54",
+              "feedback": "6 × 9 = 54 ignores the $25 base tier that already covers 5 GB."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever a flat fee covers the first `c` units, write `(x − c)` so you never charge twice for those starting units."
+    },
+    {
+      "heading": "Trips with stops and changing speeds",
+      "read": [
+        "Trips and tank-filling stories often switch speeds or pause across several intervals. To track the quantity (like distance from start) at any time `t`, follow the **chain from interval to interval**.",
+        "Find where the first interval **ends**, hold that value steady during any **stop** (`rate = 0`), and start the next moving interval **from that exact ending value**.",
+        "For an interval starting at `(t_start, d_start)` with rate `r`, the rule on that interval is `d = d_start + r(t − t_start)`."
+      ],
+      "model": {
+        "caption": "Delivery van trip: 45 mph out (2 h), 0.5 h stop, 40 mph back",
+        "rows": [
+          ["Time interval (h)", "Speed / direction", "Rule on this interval", "Ending distance"],
+          ["0 ≤ t ≤ 2", "+45 mph away", "d = 45t", "At t = 2: 90 miles"],
+          ["2 < t ≤ 2.5", "0 mph (unloading)", "d = 90", "At t = 2.5: 90 miles"],
+          ["2.5 < t ≤ 4.5", "-40 mph toward dock", "d = 90 − 40(t − 2.5)", "At t = 4: 90 − 40(1.5) = 30 miles"]
+        ]
+      },
+      "example": {
+        "problem": "A cyclist rides away from home at `0.25` miles/min for `20` minutes (`0 ≤ t ≤ 20`), stops for water for `10` minutes (`20 < t ≤ 30`), and rides home at `0.2` miles/min (`t > 30`). How far from home is she at `t = 40` minutes?",
+        "steps": [
+          {
+            "say": "End of Leg 1 (t = 20): d = 0.25 × 20 = 5 miles.",
+            "why": "Find how far from home she got during the first 20 minutes."
+          },
+          {
+            "say": "End of Stop (t = 30): d stays at 5 miles.",
+            "why": "Distance from home does not change while resting."
+          },
+          {
+            "say": "Return rule for t > 30: d = 5 − 0.2(t − 30).",
+            "why": "Start at 5 miles and subtract 0.2 miles for each minute past t = 30."
+          },
+          {
+            "say": "Plug in t = 40: d = 5 − 0.2(40 − 30) = 5 − 2 = 3 miles.",
+            "why": "She rode 2 miles closer during those 10 minutes, leaving 3 miles to home."
+          }
+        ],
+        "answer": "3 miles from home."
+      },
+      "try_it": [
+        {
+          "question": "A train leaves a station and travels at `60` mph for `1.5` hours, stops at a town for `0.5` hours, and then continues in the **same direction** at `80` mph for `2` hours. How many miles is the train from the starting station at `t = 3` hours?",
+          "kind": "numeric",
+          "answer": "170",
+          "hints": [
+            "Find how far the train went in the first 1.5 hours, and note when the 0.5-hour stop ends (t = 2.0).",
+            "From t = 2.0 to t = 3.0 is 1 hour at 80 mph. Add that to the distance at t = 2.0."
+          ],
+          "solution": [
+            "Leg 1 (0 to 1.5 h): 60 × 1.5 = 90 miles.",
+            "Stop (1.5 to 2.0 h): stays at 90 miles.",
+            "Leg 3 (from t = 2.0 to t = 3.0 is 1 hour): 90 + 80 × (3 − 2) = 90 + 80 = 170 miles."
+          ],
+          "wrong": [
+            {
+              "answer": "240",
+              "feedback": "80 × 3 = 240 pretends the train ran at 80 mph for all 3 hours without stopping."
+            },
+            {
+              "answer": "250",
+              "feedback": "250 is the total after 4 hours (2 full hours at 80 mph). At t = 3, only 1 hour has passed since the stop ended."
+            },
+            {
+              "answer": "210",
+              "feedback": "You counted 1.5 hours in Leg 3—remember the 0.5-hour stop lasted until t = 2.0."
+            }
+          ]
+        },
+        {
+          "question": "On a hike, Mia walks away from the trailhead at `2` mph for `2` hours (`0 ≤ t ≤ 2`), rests for `1` hour (`2 < t ≤ 3`), and walks back toward the trailhead at `3` mph (`t > 3`). Which equation gives her distance `d` from the trailhead during the return walk (`t > 3`)?",
+          "kind": "multiple_choice",
+          "choices": [
+            "d = 4 − 3(t − 3)",
+            "d = 4 − 3t",
+            "d = 3(t − 3)",
+            "d = 2t − 3"
+          ],
+          "answer": "d = 4 − 3(t − 3)",
+          "hints": [
+            "How far from the trailhead is Mia when the return walk begins at t = 3?",
+            "Start at that distance and subtract 3 mph times the hours elapsed after t = 3."
+          ],
+          "solution": [
+            "At t = 2, d = 2 × 2 = 4 miles. After resting until t = 3, d is still 4 miles.",
+            "Walking back at 3 mph subtracts 3(t − 3), giving d = 4 − 3(t − 3)."
+          ],
+          "wrong": [
+            {
+              "answer": "d = 4 − 3t",
+              "feedback": "At t = 3, 4 − 3(3) would give -5 miles instead of 4 miles. Use (t − 3) for time since t = 3."
+            },
+            {
+              "answer": "d = 3(t − 3)",
+              "feedback": "That starts at 0 miles and increases, rather than starting at 4 miles and returning toward 0."
+            },
+            {
+              "answer": "d = 2t − 3",
+              "feedback": "The return speed is 3 mph (decreasing), and time elapsed since t = 3 is (t − 3)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always check the starting time and starting value of each new leg: `d = d_start + rate × (t − t_start)`."
+    },
+    {
+      "heading": "Working backward: finding the input from an output",
+      "read": [
+        "What if you know the final bill or final distance and need to find the **input** (`hours`, `pounds`, or `time`)?",
+        "First check the **cutoff output**—the value at the boundary between intervals. That tells you right away which interval's rule your answer lives in!",
+        "Then subtract the base/starting output, divide by that interval's rate, and add the interval's starting input."
+      ],
+      "model": {
+        "caption": "Electric bill tiers: $12 + $0.10/kWh up to 200 kWh, then $0.15/kWh",
+        "rows": [
+          ["Step", "Bill = $44", "Why"],
+          ["1. Find cutoff bill at 200 kWh", "12 + 0.10(200) = $32", "Since $44 > $32, use Tier 2"],
+          ["2. Find extra dollars above $32", "44 − 32 = $12", "Paid at Tier 2 rate ($0.15/kWh)"],
+          ["3. Divide by $0.15 and add 200", "12 / 0.15 = 80 → 200 + 80 = 280 kWh", "Total = cutoff + extra"]
+        ]
+      },
+      "example": {
+        "problem": "A climbing gym charges `$18` for up to `2` hours, and `$7` for each extra hour after `2` hours. If Elena paid `$46`, how many total hours did she climb?",
+        "steps": [
+          {
+            "say": "Check the 2-hour cutoff cost: $18. Since $46 > $18, Elena climbed more than 2 hours.",
+            "why": "Confirm which interval applies before writing an equation."
+          },
+          {
+            "say": "Subtract the base $18: 46 − 18 = $28 spent on extra hours.",
+            "why": "Only the $28 above $18 was billed at $7 per hour."
+          },
+          {
+            "say": "Divide by $7 and add the first 2 hours: 28 / 7 = 4 extra hours → 2 + 4 = 6 hours.",
+            "why": "Check: 18 + 7(6 − 2) = 18 + 28 = $46. ✓"
+          }
+        ],
+        "answer": "6 hours."
+      },
+      "try_it": [
+        {
+          "question": "A parking lot charges `$8` for the first `3` hours and `$4` for each additional hour after `3` hours. If Mateo pays `$24`, for how many total hours did he park?",
+          "kind": "numeric",
+          "answer": "7",
+          "hints": [
+            "Since $24 > $8, Mateo parked more than 3 hours. Subtract $8 from $24 first.",
+            "Divide the remaining $16 by $4 per extra hour, then add the first 3 hours."
+          ],
+          "solution": [
+            "Extra cost above the $8 tier: 24 − 8 = $16.",
+            "Extra hours: 16 / 4 = 4 hours.",
+            "Total hours: 3 + 4 = 7 hours."
+          ],
+          "wrong": [
+            {
+              "answer": "4",
+              "feedback": "4 is only the number of extra hours after the first 3 hours. Add 3 to get total hours."
+            },
+            {
+              "answer": "6",
+              "feedback": "Check 6 hours: 8 + 4 × (6 − 3) = 8 + 12 = $20, not $24."
+            }
+          ]
+        },
+        {
+          "question": "A shipping company charges `$10` for packages up to `4` pounds, and `$2.50` for each additional pound over `4` pounds. If a package costs `$22.50` to ship, how many pounds does it weigh?",
+          "kind": "numeric",
+          "answer": "9",
+          "hints": [
+            "Subtract the $10 base fee from $22.50 to see how much went toward extra pounds.",
+            "Divide $12.50 by $2.50, then add the first 4 pounds."
+          ],
+          "solution": [
+            "Extra cost: 22.50 − 10 = $12.50.",
+            "Extra pounds: 12.50 / 2.50 = 5 pounds.",
+            "Total weight: 4 + 5 = 9 pounds."
+          ],
+          "wrong": [
+            {
+              "answer": "5",
+              "feedback": "5 is the extra pounds over 4 pounds. Add the first 4 pounds covered by the $10 fee."
+            },
+            {
+              "answer": "13",
+              "feedback": "13 comes from dividing the whole $22.50 by $2.50 and adding 4. Subtract the $10 base fee from $22.50 first."
+            }
+          ]
+        }
+      ],
+      "mentor": "Working backward is like peeling off the base tier first: subtract the cutoff fee, divide by the extra rate, and add the cutoff units back!"
+    }
+  ],
+  "mistake": {
+    "problem": "A scooter rental charges `$5` for the first `10` minutes, and `$0.40` per minute after `10` minutes. Jayden calculated the cost for `25` minutes.",
+    "work": [
+      "Base cost = $5.",
+      "Rate = $0.40 per minute.",
+      "Cost = 5 + 0.40 × 25 = 5 + 10 = $15."
+    ],
+    "what_went_wrong": "Jayden multiplied `$0.40` by all `25` minutes, charging twice for the first `10` minutes that were already included in the `$5` base fee.",
+    "fix": "Subtract the `10` included minutes first: `25 − 10 = 15` extra minutes. Then compute `5 + 0.40 × 15 = 5 + 6 = $11`."
+  },
+  "summary": [
+    "In a **piecewise situation**, different intervals follow different rules—always check which interval your input belongs to first.",
+    "When a base tier covers the first `c` units, apply the extra rate only to `(x − c)` additional units.",
+    "For multi-stage trips, start each new interval from the previous interval's ending output and use `(t − t_start)` for elapsed time."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A museum garage charges `$7` for the first `2` hours and `$4` for each additional hour beyond `2` hours. How much does it cost in dollars to park for `5` hours?",
+      "kind": "numeric",
+      "answer": "19",
+      "hints": [
+        "Find how many extra hours beyond 2 hours are in 5 hours.",
+        "Compute 7 + 4 × (5 − 2)."
+      ],
+      "solution": [
+        "Extra hours: 5 − 2 = 3 hours.",
+        "Cost: 7 + 4 × 3 = 7 + 12 = $19."
+      ],
+      "wrong": [
+        {
+          "answer": "27",
+          "feedback": "7 + 4 × 5 charges $4 for the first 2 hours as well as the $7 flat fee. Subtract 2 from 5 first."
+        },
+        {
+          "answer": "12",
+          "feedback": "12 is the extra-hour cost alone. Add the $7 base fee."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A sticker shop charges `$12` for the first `20` stickers and `$0.50` for each additional sticker over `20`. How much do `46` stickers cost in dollars?",
+      "kind": "numeric",
+      "answer": "25",
+      "hints": [
+        "Subtract the 20 included stickers from 46 first.",
+        "Multiply the extra stickers by 0.50, then add $12."
+      ],
+      "solution": [
+        "Extra stickers: 46 − 20 = 26 stickers.",
+        "Extra cost: 0.50 × 26 = $13.",
+        "Total cost: 12 + 13 = $25."
+      ],
+      "wrong": [
+        {
+          "answer": "35",
+          "feedback": "12 + 0.50 × 46 double-charges for the first 20 stickers. Multiply 0.50 only by (46 − 20)."
+        },
+        {
+          "answer": "13",
+          "feedback": "13 is the cost of the 26 extra stickers only. Add the $12 fee for the first 20."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A boat leaves a pier at `12` mph for `2` hours, drops anchor for `1` hour, and then heads back toward the pier at `16` mph. How many miles from the pier is the boat at `t = 4` hours?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "Find the distance at t = 2 (and t = 3 after the 1-hour stop).",
+        "From t = 3 to t = 4 is 1 hour heading back at 16 mph."
+      ],
+      "solution": [
+        "0 to 2 h: 12 × 2 = 24 miles from pier.",
+        "2 to 3 h: anchored, still 24 miles from pier.",
+        "3 to 4 h (1 hour returning at 16 mph): 24 − 16 × (4 − 3) = 24 − 16 = 8 miles."
+      ],
+      "wrong": [
+        {
+          "answer": "40",
+          "feedback": "The boat heads back toward the pier in the third leg, so subtract 16 miles instead of adding."
+        },
+        {
+          "answer": "16",
+          "feedback": "16 miles is how far the boat traveled back during that hour. Subtract 16 from 24 to find its distance from the pier."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "An internet café charges `$4` for the first `1` hour and `$2.50` for each additional hour. If Sam's bill is `$14`, how many total hours did he stay?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Subtract the $4 first-hour fee from $14.",
+        "Divide $10 by $2.50 to find the extra hours, then add the first hour."
+      ],
+      "solution": [
+        "Extra cost above $4: 14 − 4 = $10.",
+        "Extra hours: 10 / 2.50 = 4 hours.",
+        "Total hours: 1 + 4 = 5 hours."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "4 is only the number of extra hours after the first hour. Include the first hour too."
+        },
+        {
+          "answer": "6",
+          "feedback": "For 6 hours, the extra-hour charge alone is $12.50, making $16.50 total—try fewer hours."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A water tank starts with `100` gallons (`t = 0`). A pump adds water at `15` gallons/minute for `4` minutes (`0 ≤ t ≤ 4`), pauses for `2` minutes (`4 < t ≤ 6`), and then drains water at `20` gallons/minute starting at `t = 6`. How many gallons are in the tank at `t = 9` minutes?",
+      "kind": "numeric",
+      "answer": "100",
+      "hints": [
+        "Find the water volume at t = 4 (and t = 6 after the pause).",
+        "From t = 6 to t = 9 is 3 minutes of draining at 20 gallons/minute."
+      ],
+      "solution": [
+        "t = 0 to 4: 100 + 15 × 4 = 160 gallons.",
+        "t = 4 to 6: paused, stays at 160 gallons.",
+        "t = 6 to 9 (3 minutes draining): 160 − 20 × (9 − 6) = 160 − 60 = 100 gallons."
+      ],
+      "wrong": [
+        {
+          "answer": "160",
+          "feedback": "160 is the amount at t = 6 before draining starts. Subtract the water drained from t = 6 to t = 9."
+        },
+        {
+          "answer": "60",
+          "feedback": "60 is the number of gallons drained from t = 6 to t = 9 (or the amount added earlier), not the water remaining in the tank."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A tutor charges `$30` for the first hour, `$20` per hour for hours `2` and `3`, and `$15` per hour for any hours beyond `3`. How much does a `6`-hour tutoring session cost in dollars?",
+      "kind": "numeric",
+      "answer": "115",
+      "hints": [
+        "Break the 6 hours into the three tiers: Hour 1 (1 hour), Hours 2–3 (2 hours), and Hours 4–6 (3 hours).",
+        "Compute 30 + 20 × 2 + 15 × 3."
+      ],
+      "solution": [
+        "Hour 1: $30.",
+        "Hours 2 and 3 (2 hours at $20/h): 2 × 20 = $40.",
+        "Hours 4, 5, and 6 (3 hours at $15/h): 3 × 15 = $45.",
+        "Total: 30 + 40 + 45 = $115."
+      ],
+      "wrong": [
+        {
+          "answer": "90",
+          "feedback": "15 × 6 = 90 uses the third-tier rate for all 6 hours instead of billing each tier separately."
+        },
+        {
+          "answer": "95",
+          "feedback": "Check how many hours are in the $20 tier (both Hour 2 and Hour 3, which is 2 hours, not 1)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Dog Walker A charges `$10` for the first `15` minutes plus `$0.50` per extra minute beyond `15`. Dog Walker B charges `$14` for the first `20` minutes plus `$0.25` per extra minute beyond `20`. For a `40`-minute walk, which service is cheaper, and by how much?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Dog Walker B is cheaper by $3.50",
+        "Dog Walker A is cheaper by $3.50",
+        "Dog Walker B is cheaper by $1.00",
+        "Both cost the exact same amount ($22.50)"
+      ],
+      "answer": "Dog Walker B is cheaper by $3.50",
+      "hints": [
+        "For Walker A, 40 minutes has 40 − 15 = 25 extra minutes.",
+        "For Walker B, 40 minutes has 40 − 20 = 20 extra minutes. Compute both totals and compare."
+      ],
+      "solution": [
+        "Walker A: 10 + 0.50 × (40 − 15) = 10 + 0.50 × 25 = 10 + 12.50 = $22.50.",
+        "Walker B: 14 + 0.25 × (40 − 20) = 14 + 0.25 × 20 = 14 + 5 = $19.00.",
+        "Difference: 22.50 − 19.00 = $3.50, so Dog Walker B is cheaper by $3.50."
+      ],
+      "wrong": [
+        {
+          "answer": "Dog Walker A is cheaper by $3.50",
+          "feedback": "Compare the two totals carefully: $19.00 is less than $22.50."
+        },
+        {
+          "answer": "Dog Walker B is cheaper by $1.00",
+          "feedback": "Check whether you subtracted the included minutes (15 for A, 20 for B) before multiplying."
+        },
+        {
+          "answer": "Both cost the exact same amount ($22.50)",
+          "feedback": "Walker B only charges $0.25 per minute for 20 extra minutes ($5), making B $19.00 instead of $22.50."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A drone rises at `5` ft/s for `10` seconds (`0 ≤ t ≤ 10`), hovers for `6` seconds (`10 < t ≤ 16`), and descends at `4` ft/s (`16 < t ≤ 28`). Which equation gives its height `h` during the descent (`16 < t ≤ 28`)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "h = 50 − 4(t − 16)",
+        "h = 50 − 4t",
+        "h = 5t − 4(t − 16)",
+        "h = 50 + 4(t − 16)"
+      ],
+      "answer": "h = 50 − 4(t − 16)",
+      "hints": [
+        "What is the drone's height at t = 16 when the descent begins?",
+        "Subtract 4 ft/s times the seconds elapsed since t = 16."
+      ],
+      "solution": [
+        "At t = 10, height = 5 × 10 = 50 ft. After hovering until t = 16, height is still 50 ft.",
+        "Descending at 4 ft/s subtracts 4(t − 16), giving h = 50 − 4(t − 16)."
+      ],
+      "wrong": [
+        {
+          "answer": "h = 50 − 4t",
+          "feedback": "At t = 16, 50 − 4(16) = -14 ft, which is underground! Subtract 16 from t first."
+        },
+        {
+          "answer": "h = 5t − 4(t − 16)",
+          "feedback": "The drone stopped rising at t = 10 (height 50), so 5t shouldn't keep growing after t = 10."
+        },
+        {
+          "answer": "h = 50 + 4(t − 16)",
+          "feedback": "Descending lowers the height, so subtract 4(t − 16) rather than adding."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A garage charges `$9` for up to `2` hours, plus `$3` per extra hour. Why does the formula `C = 9 + 3h` give the wrong cost for `h = 5` hours?",
+      "kind": "multiple_choice",
+      "choices": [
+        "It charges $3 for all 5 hours instead of only the 5 − 2 = 3 extra hours after the first 2 hours",
+        "It forgets to multiply $9 by h",
+        "It should subtract 3 instead of adding 3",
+        "It only works when h is greater than 9"
+      ],
+      "answer": "It charges $3 for all 5 hours instead of only the 5 − 2 = 3 extra hours after the first 2 hours",
+      "hints": [
+        "How many hours are already covered by the $9 fee?",
+        "Should you multiply $3 by 5 or by (5 − 2)?"
+      ],
+      "solution": [
+        "The $9 flat fee already pays for Hours 1 and 2.",
+        "Only the remaining 5 − 2 = 3 hours cost $3 each, so the right formula is C = 9 + 3(h − 2)."
+      ],
+      "wrong": [
+        {
+          "answer": "It forgets to multiply $9 by h",
+          "feedback": "$9 is a flat one-time charge for the first 2 hours, not $9 per hour."
+        },
+        {
+          "answer": "It should subtract 3 instead of adding 3",
+          "feedback": "Extra parking hours add to the bill; the fix is changing h to (h − 2)."
+        },
+        {
+          "answer": "It only works when h is greater than 9",
+          "feedback": "The cutoff is 2 hours, not 9 hours, and the extra-hours rule needs (h − 2) for any h > 2."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A runner leaves the track start line, jogs `1` mile in `10` minutes, stops to tie a shoe for `2` minutes, and sprints `1` mile back to the start line in `6` minutes. Which description matches the distance-from-start graph?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Increasing linearly, then flat, then decreasing more steeply back to 0",
+        "Increasing linearly, then flat, then decreasing less steeply back to 0",
+        "Increasing, then increasing faster, then flat",
+        "Flat, then increasing, then decreasing to 0"
+      ],
+      "answer": "Increasing linearly, then flat, then decreasing more steeply back to 0",
+      "hints": [
+        "Compare the outward pace (1 mile in 10 min) with the return pace (1 mile in 6 min).",
+        "A faster return in less time gives a steeper downward segment."
+      ],
+      "solution": [
+        "Jogging 1 mile away rises linearly from 0 to 1 over 10 minutes.",
+        "Stopping for 2 minutes stays flat at 1.",
+        "Sprinting 1 mile back in 6 minutes falls back to 0 more steeply than the 10-minute jog out."
+      ],
+      "wrong": [
+        {
+          "answer": "Increasing linearly, then flat, then decreasing less steeply back to 0",
+          "feedback": "Covering 1 mile in 6 minutes is faster than 1 mile in 10 minutes, so the return line is steeper, not flatter."
+        },
+        {
+          "answer": "Increasing, then increasing faster, then flat",
+          "feedback": "Stopping in the middle creates a flat section, and returning to the start line makes the distance go down to 0."
+        },
+        {
+          "answer": "Flat, then increasing, then decreasing to 0",
+          "feedback": "The runner starts jogging first and pauses in the middle."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A community pool charges an `$18` pass plus `$4` per guest visit. What is the total cost (in dollars) for a pass and `7` guest visits?",
+      "kind": "numeric",
+      "answer": "46",
+      "hints": [
+        "Use C = 4g + 18 with g = 7.",
+        "Multiply 4 × 7, then add 18."
+      ],
+      "solution": [
+        "Guest cost: 4 × 7 = $28.",
+        "Add the $18 pass: 18 + 28 = $46."
+      ],
+      "wrong": [
+        {
+          "answer": "28",
+          "feedback": "28 is the cost of the 7 guest visits alone—add the $18 pass."
+        },
+        {
+          "answer": "130",
+          "feedback": "Multiply 4 × 7 first, then add 18 (do not add 18 + 4 first)."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A delivery robot leaves its dock at `t = 0` minutes and travels away at `30` meters/minute for `6` minutes (`0 ≤ t ≤ 6`). It waits at a door for `3` minutes (`6 < t ≤ 9`), and then returns toward the dock at `45` meters/minute (`t > 9`). At what time `t` (in minutes) is the robot `45` meters from the dock on its return trip?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "First find how far the robot got by t = 6 (and t = 9): 30 × 6 meters.",
+        "On the return trip (t > 9), solve 180 − 45(t − 9) = 45 for t."
+      ],
+      "solution": [
+        "At t = 6, distance from dock = 30 × 6 = 180 meters (and stays 180 m until t = 9).",
+        "On the return trip, the robot needs to travel 180 − 45 = 135 meters back to be 45 meters from the dock.",
+        "Return time needed: 135 / 45 = 3 minutes after t = 9.",
+        "Total time: t = 9 + 3 = 12 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "3 minutes is how long the return leg takes, not the clock time t. Add the 9 minutes before the return leg started."
+        },
+        {
+          "answer": "10",
+          "feedback": "At t = 10, the robot has only traveled 45 meters back (leaving 180 − 45 = 135 meters from the dock). Check how many minutes it takes to reach 45 meters from the dock."
+        },
+        {
+          "answer": "13",
+          "feedback": "At t = 13, 180 − 45(13 − 9) = 180 − 180 = 0 meters (back at the dock)."
+        }
+      ]
+    }
+  ]
+}
