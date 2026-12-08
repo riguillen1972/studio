@@ -1,0 +1,681 @@
+{
+  "version": 2,
+  "skill_id": "8.round-significant",
+  "title": "Round to significant digits",
+  "hook": "Your calculator says a rock sample's density is 2.74839 g/cm^3, and a lab timer records 0.004862 hours—way more digits than your measuring tools can actually support. How do you round whole numbers and tiny decimals to keep only the right number of significant digits?",
+  "goal": "I can round whole numbers and decimals to a given number of significant digits.",
+  "vocabulary": [
+    {
+      "term": "rounding digit",
+      "meaning": "the last significant digit you want to keep when rounding",
+      "example": "When rounding 0.004862 to 2 significant digits, the 2nd significant digit is 8, so 8 is the rounding digit."
+    },
+    {
+      "term": "deciding digit",
+      "meaning": "the digit immediately to the right of the rounding digit that tells you whether to round up or keep the same",
+      "example": "In 0.004862 rounded to 2 significant digits, 6 sits right after 8; since 6 is 5 or more, 8 rounds up to 9."
+    },
+    {
+      "term": "placeholder zero",
+      "meaning": "a zero that keeps digits in the right place value without adding significant digits",
+      "example": "When 48,620 rounds to 2 significant digits, the result is 49,000—the three zeros hold place value."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "How many significant digits are in 0.004862?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Leading zeros to the left of the first nonzero digit do not count.",
+        "Start counting at 4: 4, 8, 6, 2."
+      ],
+      "solution": [
+        "The three zeros in 0.00 are leading zeros and are not significant.",
+        "The digits 4, 8, 6, and 2 are all nonzero: 4 significant digits."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "Don't count the two zeros right after the decimal point—leading zeros before 4 are placeholders."
+        },
+        {
+          "answer": "7",
+          "feedback": "Skip all leading zeros to the left of the first nonzero digit."
+        }
+      ]
+    },
+    {
+      "question": "How many significant digits are in 30,500?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Check the middle zero and the two end zeros separately.",
+        "In-between zeros count; trailing zeros in a whole number with no decimal point do not."
+      ],
+      "solution": [
+        "3 and 5 are nonzero digits, and the 0 between them is an in-between zero (counts).",
+        "Because 30,500 has no decimal point, the two trailing zeros are placeholders (don't count).",
+        "Total: 3 significant digits."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "The 0 between 3 and 5 is an in-between zero, so it is significant."
+        },
+        {
+          "answer": "5",
+          "feedback": "Without a decimal point, the two trailing zeros at the end are placeholders, not significant."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Rounding decimals from the first nonzero digit",
+      "read": [
+        "You already know how to round to tenths or hundredths. Rounding to **significant digits** works the same way—the only change is how you find the **rounding digit**.",
+        "Start at the **first nonzero digit** on the left and count the number of significant digits you want to keep. That lands on your **rounding digit**. Next, look at the **deciding digit** immediately to its right: if it is **5 or more**, add 1 to the rounding digit; if it is **4 or less**, keep the rounding digit the same. Finally, drop any extra digits after the decimal point."
+      ],
+      "model": {
+        "caption": "Rounding 4.7382 to different numbers of significant digits",
+        "rows": [
+          ["Keep", "Rounding digit", "Deciding digit", "Rounded result"],
+          ["1 sig digit", "4", "7 (5 or more → round up)", "5"],
+          ["2 sig digits", "7", "3 (4 or less → stay)", "4.7"],
+          ["3 sig digits", "3", "8 (5 or more → round up)", "4.74"],
+          ["4 sig digits", "8", "2 (4 or less → stay)", "4.738"]
+        ]
+      },
+      "example": {
+        "problem": "Round 14.638 to 3 significant digits.",
+        "steps": [
+          {
+            "say": "Count 3 significant digits starting from the left: 1 (1st), 4 (2nd), 6 (3rd).",
+            "why": "Every digit here is nonzero, so the 3rd significant digit is 6."
+          },
+          {
+            "say": "Look at the deciding digit right after 6, which is 3.",
+            "why": "The digit immediately to the right decides whether 6 stays 6 or rounds up."
+          },
+          {
+            "say": "Because 3 is 4 or less, keep 6 and drop 38.",
+            "why": "Dropping digits after the rounding digit in the decimal part keeps the value accurate to 3 significant digits."
+          }
+        ],
+        "answer": "14.6"
+      },
+      "try_it": [
+        {
+          "question": "Round 28.74 to 3 significant digits.",
+          "kind": "numeric",
+          "answer": "28.7",
+          "hints": [
+            "Count 3 significant digits starting at 2: 2, 8, 7.",
+            "Look at the deciding digit (4). Does 7 round up or stay?"
+          ],
+          "solution": [
+            "The 3rd significant digit is 7.",
+            "The deciding digit is 4 (less than 5), so 7 stays 7 and the 4 drops: 28.7."
+          ],
+          "wrong": [
+            {
+              "answer": "28.8",
+              "feedback": "Check the deciding digit after 7: it is 4, which is less than 5, so keep 7 the same."
+            },
+            {
+              "answer": "29",
+              "feedback": "You rounded to 2 significant digits instead of 3. Start at 2 and count three digits: 2, 8, 7."
+            }
+          ]
+        },
+        {
+          "question": "Round 6.086 to 3 significant digits.",
+          "kind": "numeric",
+          "answer": "6.09",
+          "hints": [
+            "Remember that an in-between zero counts! Count 6, 0, 8.",
+            "The 3rd significant digit is 8, and the deciding digit is 6."
+          ],
+          "solution": [
+            "Count 3 significant digits: 6 (1st), 0 (2nd, in-between zero), 8 (3rd).",
+            "The deciding digit is 6 (5 or more), so 8 rounds up to 9: 6.09."
+          ],
+          "wrong": [
+            {
+              "answer": "6.08",
+              "feedback": "Check the deciding digit after 8: 6 is 5 or more, so round 8 up."
+            },
+            {
+              "answer": "6.1",
+              "feedback": "Don't skip the 0 between 6 and 8 when counting—in-between zeros are significant, so 8 is the 3rd significant digit."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how counting starts at the first nonzero digit—and don't forget that in-between zeros count as one of your digits!"
+    },
+    {
+      "heading": "Rounding small decimals with leading zeros",
+      "read": [
+        "When a decimal starts with **leading zeros** like `0.004862`, remember that leading zeros are NOT significant. **Keep those leading zeros in front**, then start counting significant digits at the **first nonzero digit**.",
+        "One special case to watch: what if rounding turns the last significant digit into a `0`, as in rounding `0.0498` to 2 significant digits? The `49` rounds up to `50`, giving `0.050`. Keep that trailing zero after the decimal point—without it, `0.05` would only have 1 significant digit!"
+      ],
+      "model": {
+        "caption": "Rounding small decimals with leading zeros",
+        "rows": [
+          ["Original", "Goal", "Leading zeros kept", "Significant digits counted", "Rounded"],
+          ["0.004862", "2 sig digits", "0.00", "4, 8 (next digit 6 → 9)", "0.0049"],
+          ["0.05038", "2 sig digits", "0.0", "5, 0 (next digit 3 → stay)", "0.050"],
+          ["0.0498", "2 sig digits", "0.0", "4, 9 (next digit 8 → 50)", "0.050"]
+        ]
+      },
+      "example": {
+        "problem": "Round 0.004862 to 2 significant digits.",
+        "steps": [
+          {
+            "say": "Skip the leading zeros in 0.00, and keep them in front for place value.",
+            "why": "Leading zeros are placeholders, not significant digits, yet dropping them would change the number's size."
+          },
+          {
+            "say": "Start counting at 4: 4 is the 1st significant digit, and 8 is the 2nd.",
+            "why": "We want 2 significant digits, so 8 is the rounding digit."
+          },
+          {
+            "say": "Check the deciding digit after 8, which is 6. Since 6 is 5 or more, round 8 up to 9.",
+            "why": "Drop the remaining digits 62 after the rounding digit."
+          }
+        ],
+        "answer": "0.0049"
+      },
+      "try_it": [
+        {
+          "question": "Round 0.00734 to 2 significant digits.",
+          "kind": "numeric",
+          "answer": "0.0073",
+          "hints": [
+            "Keep 0.00 in front, and start counting significant digits at 7.",
+            "The 2nd significant digit is 3, and the deciding digit is 4."
+          ],
+          "solution": [
+            "Skip the leading zeros 0.00, then count 7 (1st) and 3 (2nd).",
+            "The deciding digit is 4 (less than 5), so 3 stays 3: 0.0073."
+          ],
+          "wrong": [
+            {
+              "answer": "0.0",
+              "feedback": "Leading zeros don't count as significant digits! Start counting at 7, not at the zeros."
+            },
+            {
+              "answer": "0.01",
+              "feedback": "Skip the leading zeros before you start counting—keep 0.00 in front and round from 7 and 3."
+            },
+            {
+              "answer": "0.0074",
+              "feedback": "Check the deciding digit after 3: 4 is less than 5, so 3 stays the same."
+            }
+          ]
+        },
+        {
+          "question": "Round 0.0498 to 2 significant digits.",
+          "kind": "multiple_choice",
+          "choices": [
+            "0.050",
+            "0.05",
+            "0.049",
+            "0.04"
+          ],
+          "answer": "0.050",
+          "hints": [
+            "Skip 0.0 and count 4 and 9 as the first two significant digits.",
+            "The deciding digit is 8, so 49 rounds up to 50. Should you keep the trailing zero so the answer still has 2 significant digits?"
+          ],
+          "solution": [
+            "Skip the leading zeros 0.0. The first 2 significant digits are 4 and 9.",
+            "The deciding digit 8 rounds 49 up to 50, giving 0.050.",
+            "Keep the trailing zero after the decimal point so the result has 2 significant digits."
+          ],
+          "wrong": [
+            {
+              "answer": "0.05",
+              "feedback": "0.05 has the same numerical value, yet it only has 1 significant digit. Keep the trailing zero after the decimal point to show 2 significant digits."
+            },
+            {
+              "answer": "0.049",
+              "feedback": "Check the deciding digit after 9: 8 is 5 or more, so 9 must round up (which carries to the 4)."
+            },
+            {
+              "answer": "0.04",
+              "feedback": "We need 2 significant digits and must round up because the deciding digit 8 is 5 or more."
+            }
+          ]
+        }
+      ],
+      "mentor": "Leading zeros stay on the page to hold the decimal's size, even though they don't count toward your significant digits."
+    },
+    {
+      "heading": "Rounding whole numbers and keeping placeholder zeros",
+      "read": [
+        "Now suppose you want to round `4,862` to 2 significant digits. You count `4` and `8`, see `6`, and round `8` up to `9`. **Hold on!** You cannot write `49`—that turned four thousand into forty-nine!",
+        "When the rounding digit sits **to the left of the decimal point**, replace every dropped digit before the decimal point with a **placeholder zero**. So `4,862` becomes `4,900` (which has 2 significant digits: `4` and `9`).",
+        "And if a decimal number like `3.996` rounds up at the end to `4.00` for 3 significant digits, keep the trailing zeros **after the decimal point** so the significant-digit count stays at 3."
+      ],
+      "model": {
+        "caption": "Placeholder zeros before the decimal point vs. significant zeros after it",
+        "rows": [
+          ["Original", "Target sig digits", "Rounding step", "Result"],
+          ["4,862", "2", "4,8 → 4,9; replace 6 and 2 with zeros", "4,900"],
+          ["73,419", "3", "73,4 stays; replace 1 and 9 with zeros", "73,400"],
+          ["3.996", "3", "3.99 → 4.00; keep decimal zeros", "4.00"]
+        ]
+      },
+      "example": {
+        "problem": "Round 84,735 to 2 significant digits.",
+        "steps": [
+          {
+            "say": "Count 2 significant digits from the left: 8 (ten-thousands) and 4 (thousands).",
+            "why": "The 2nd significant digit is 4, so we are rounding to the nearest thousand."
+          },
+          {
+            "say": "Check the deciding digit next to 4, which is 7. Since 7 is 5 or more, round 4 up to 5.",
+            "why": "7 ≥ 5 means the rounding digit increases by 1."
+          },
+          {
+            "say": "Replace the three dropped digits (7, 3, 5) with placeholder zeros: 85,000.",
+            "why": "Those digits are before the decimal point, so placeholder zeros keep 8 and 5 in the ten-thousands and thousands places."
+          }
+        ],
+        "answer": "85,000"
+      },
+      "try_it": [
+        {
+          "question": "Round 4,862 to 2 significant digits. (Enter a plain number without commas.)",
+          "kind": "numeric",
+          "answer": "4900",
+          "hints": [
+            "The first two significant digits are 4 and 8. Look at 6 to decide whether 8 rounds up.",
+            "Replace the remaining whole-number digits with placeholder zeros so the value stays near four thousand."
+          ],
+          "solution": [
+            "The 2nd significant digit is 8, and the deciding digit is 6 (5 or more), so 8 rounds up to 9.",
+            "Replace 6 and 2 with placeholder zeros: 4900."
+          ],
+          "wrong": [
+            {
+              "answer": "49",
+              "feedback": "Don't drop whole-number digits! Replace the 6 and 2 with placeholder zeros so the answer stays near 4,862."
+            },
+            {
+              "answer": "4800",
+              "feedback": "Check the deciding digit after 8: 6 is 5 or more, so 8 rounds up to 9."
+            }
+          ]
+        },
+        {
+          "question": "Round 3.996 to 3 significant digits.",
+          "kind": "multiple_choice",
+          "choices": [
+            "4.00",
+            "4.0",
+            "4",
+            "3.99"
+          ],
+          "answer": "4.00",
+          "hints": [
+            "Count 3 significant digits from the left: 3, 9, 9.",
+            "The deciding digit is 6, which rounds 3.99 up to a whole number. Keep enough trailing zeros after the decimal point to show 3 significant digits."
+          ],
+          "solution": [
+            "The 3rd significant digit is the second 9 (hundredths place).",
+            "The deciding digit 6 rounds 3.99 up to 4.00.",
+            "Write 4.00 so all 3 significant digits (4, 0, 0) are shown."
+          ],
+          "wrong": [
+            {
+              "answer": "4",
+              "feedback": "4 only has 1 significant digit. Keep trailing zeros after the decimal point to show 3 significant digits."
+            },
+            {
+              "answer": "4.0",
+              "feedback": "4.0 only has 2 significant digits. Include one more trailing zero for 3 significant digits."
+            },
+            {
+              "answer": "3.99",
+              "feedback": "Check the deciding digit 6—it is 5 or more, so 3.99 rounds up."
+            }
+          ]
+        }
+      ],
+      "mentor": "Quick sanity check after rounding: is your rounded answer still about the same size as the original number? That check catches missing placeholder zeros every time!"
+    }
+  ],
+  "mistake": {
+    "problem": "Mia rounded 7,384 to 2 significant digits.",
+    "work": [
+      "Count 2 digits from the left: 7 and 3.",
+      "The next digit is 8, so round 3 up to 4.",
+      "Drop the rest → Answer: 74."
+    ],
+    "what_went_wrong": "Mia dropped the digits 8 and 4 completely instead of replacing them with placeholder zeros, turning seven thousand three hundred eighty-four into seventy-four.",
+    "fix": "When rounding before a decimal point, replace every dropped digit with a placeholder zero: 7,384 rounded to 2 significant digits is 7,400."
+  },
+  "summary": [
+    "Start counting significant digits at the first nonzero digit from the left (keep leading zeros in front of small decimals, without counting them).",
+    "Use the deciding digit right after the rounding digit: 5 or more rounds up; 4 or less stays the same.",
+    "Drop extra digits after a decimal point (keeping trailing zeros that are significant, like 4.00), and replace dropped whole-number digits with placeholder zeros (like 4,862 → 4,900)."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Round 52.38 to 3 significant digits.",
+      "kind": "numeric",
+      "answer": "52.4",
+      "hints": [
+        "Count 3 significant digits from the left: 5, 2, 3.",
+        "The deciding digit is 8 (5 or more), so round 3 up."
+      ],
+      "solution": [
+        "The 3rd significant digit is 3.",
+        "The deciding digit 8 rounds 3 up to 4: 52.4."
+      ],
+      "wrong": [
+        {
+          "answer": "52.3",
+          "feedback": "Check the deciding digit 8—since 8 is 5 or more, 3 rounds up."
+        },
+        {
+          "answer": "52",
+          "feedback": "52 only has 2 significant digits. Count three digits starting from 5."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Round 0.006429 to 2 significant digits.",
+      "kind": "numeric",
+      "answer": "0.0064",
+      "hints": [
+        "Skip the leading zeros 0.00 and start counting at 6.",
+        "The 2nd significant digit is 4, and the deciding digit is 2."
+      ],
+      "solution": [
+        "Keep 0.00 in front, then count 6 (1st) and 4 (2nd).",
+        "The deciding digit is 2 (less than 5), so 4 stays 4: 0.0064."
+      ],
+      "wrong": [
+        {
+          "answer": "0.0065",
+          "feedback": "Check the deciding digit right after 4: it is 2, which is less than 5, so keep 4."
+        },
+        {
+          "answer": "0.01",
+          "feedback": "Don't count leading zeros as significant digits! Start counting at 6."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Round 19,470 to 2 significant digits. (Enter a plain number without commas.)",
+      "kind": "numeric",
+      "answer": "19000",
+      "hints": [
+        "The first two significant digits are 1 and 9. Check the deciding digit 4.",
+        "Replace every dropped digit before the decimal point with a placeholder zero."
+      ],
+      "solution": [
+        "The 2nd significant digit is 9, and the deciding digit is 4 (less than 5), so 9 stays 9.",
+        "Replace 4, 7, and 0 with placeholder zeros: 19000."
+      ],
+      "wrong": [
+        {
+          "answer": "19",
+          "feedback": "Replace the dropped whole-number digits with placeholder zeros so the value stays near 19,470."
+        },
+        {
+          "answer": "20000",
+          "feedback": "Check the deciding digit right after 9: 4 is less than 5, so 9 does not round up (don't round from the 7!)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Round 0.0897 to 2 significant digits.",
+      "kind": "multiple_choice",
+      "choices": [
+        "0.090",
+        "0.09",
+        "0.089",
+        "0.10"
+      ],
+      "answer": "0.090",
+      "hints": [
+        "Skip 0.0 and count 8 and 9 as the first 2 significant digits.",
+        "The deciding digit 7 rounds 89 up to 90. Keep the trailing zero after the decimal point!"
+      ],
+      "solution": [
+        "Skip 0.0; the first two significant digits are 8 and 9.",
+        "The deciding digit 7 rounds 89 up to 90: 0.090 (2 significant digits: 9 and 0)."
+      ],
+      "wrong": [
+        {
+          "answer": "0.09",
+          "feedback": "0.09 only has 1 significant digit. Keep the trailing zero after the decimal point so there are 2 significant digits."
+        },
+        {
+          "answer": "0.089",
+          "feedback": "Check the deciding digit 7—it is 5 or more, so 9 rounds up."
+        },
+        {
+          "answer": "0.10",
+          "feedback": "89 rounds up to 90 in the hundredths and thousandths places, not the tenths place."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A trail runner's GPS records a distance of 12.648 km. Round this distance to 3 significant digits.",
+      "kind": "numeric",
+      "answer": "12.6",
+      "hints": [
+        "Count 3 significant digits starting at 1: 1, 2, 6.",
+        "Look at the digit right after 6 (which is 4)."
+      ],
+      "solution": [
+        "The 3rd significant digit is 6.",
+        "The deciding digit 4 is less than 5, so 6 stays 6: 12.6."
+      ],
+      "wrong": [
+        {
+          "answer": "12.7",
+          "feedback": "Only look at the digit right next to 6 (which is 4)—don't round twice from the 8 at the end."
+        },
+        {
+          "answer": "12.65",
+          "feedback": "12.65 has 4 significant digits. Count three digits starting from 1."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A biologist measures a cell's diameter as 0.000375 cm and divides it by 2 to find the radius. Round the radius to 2 significant digits.",
+      "kind": "numeric",
+      "answer": "0.00019",
+      "hints": [
+        "First divide 0.000375 by 2.",
+        "You get 0.0001875. Skip the leading zeros and round to 2 significant digits."
+      ],
+      "solution": [
+        "Radius = 0.000375 ÷ 2 = 0.0001875 cm.",
+        "Skip the four leading zeros 0.000, then count 1 and 8.",
+        "The deciding digit is 7 (5 or more), so 8 rounds up to 9: 0.00019."
+      ],
+      "wrong": [
+        {
+          "answer": "0.00018",
+          "feedback": "Check the deciding digit after 8 in 0.0001875: 7 is 5 or more, so 8 rounds up."
+        },
+        {
+          "answer": "0.00038",
+          "feedback": "Remember the first step: divide the diameter 0.000375 by 2 to get the radius before rounding."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A stadium holds 64,820 fans at Saturday's game. A reporter wants to write the attendance rounded to 2 significant digits. What number should the reporter write? (Enter a plain number without commas.)",
+      "kind": "numeric",
+      "answer": "65000",
+      "hints": [
+        "The first two significant digits are 6 and 4.",
+        "Round using the 8, then fill the remaining whole-number places with placeholder zeros."
+      ],
+      "solution": [
+        "The 2nd significant digit is 4, and the deciding digit 8 rounds it up to 5.",
+        "Replace 8, 2, and 0 with placeholder zeros: 65000."
+      ],
+      "wrong": [
+        {
+          "answer": "65",
+          "feedback": "Replace dropped whole-number digits with placeholder zeros so the attendance stays in the ten-thousands."
+        },
+        {
+          "answer": "64000",
+          "feedback": "Check the deciding digit after 4: 8 is 5 or more, so 4 rounds up to 5."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which number is 8.004 rounded to 3 significant digits?",
+      "kind": "multiple_choice",
+      "choices": [
+        "8.00",
+        "8.01",
+        "8",
+        "8.0"
+      ],
+      "answer": "8.00",
+      "hints": [
+        "Every zero in 8.004 is an in-between zero because 4 sits at the end.",
+        "Count 3 digits starting at 8: 8, 0, 0. Then check the 4."
+      ],
+      "solution": [
+        "In 8.004, the 3rd significant digit is the second 0.",
+        "The deciding digit is 4 (less than 5), so keep 8.00 (which has 3 significant digits)."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "8 only has 1 significant digit. Keep the trailing zeros after the decimal point to show 3 significant digits."
+        },
+        {
+          "answer": "8.0",
+          "feedback": "8.0 only has 2 significant digits. Include the second decimal zero for 3 significant digits."
+        },
+        {
+          "answer": "8.01",
+          "feedback": "The deciding digit 4 is less than 5, so do not round up."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why is 0.0052 NOT the right answer when rounding 0.00528 to 2 significant digits?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The deciding digit after 2 is 8 (which is 5 or more), so 2 must round up to 3, giving 0.0053.",
+        "Leading zeros count as significant digits, so it should round to 0.0.",
+        "You must replace 8 with a placeholder zero to get 0.00520.",
+        "Small decimals cannot be rounded to 2 significant digits."
+      ],
+      "answer": "The deciding digit after 2 is 8 (which is 5 or more), so 2 must round up to 3, giving 0.0053.",
+      "hints": [
+        "Look at the digit right after 2 in 0.00528.",
+        "Does 8 make the 2 stay the same or round up?"
+      ],
+      "solution": [
+        "In 0.00528, 5 is the 1st significant digit and 2 is the 2nd.",
+        "The deciding digit is 8 (5 or more), so 2 rounds up to 3, giving 0.0053."
+      ],
+      "wrong": [
+        {
+          "answer": "Leading zeros count as significant digits, so it should round to 0.0.",
+          "feedback": "Leading zeros are never significant—start counting at 5."
+        },
+        {
+          "answer": "You must replace 8 with a placeholder zero to get 0.00520.",
+          "feedback": "A trailing zero after a decimal point IS significant, so 0.00520 would have 3 significant digits (and still didn't round up for 8)."
+        },
+        {
+          "answer": "Small decimals cannot be rounded to 2 significant digits.",
+          "feedback": "Any decimal with nonzero digits can be rounded to 2 significant digits once you skip its leading zeros."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "How many significant digits are in 0.04050?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Skip the leading zeros before 4.",
+        "From 4 onward, check both zeros: one is between 4 and 5, and one is at the end after a decimal point."
+      ],
+      "solution": [
+        "Skip the two leading zeros (0.0) before 4.",
+        "Count 4, the in-between 0, 5, and the trailing 0 after the decimal point.",
+        "Total: 4 significant digits."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "Look at the last 0: because 0.04050 has a decimal point, that trailing zero is significant too."
+        },
+        {
+          "answer": "5",
+          "feedback": "Don't count the zero right after the decimal point—it comes before 4, so it is a leading zero."
+        },
+        {
+          "answer": "2",
+          "feedback": "Both the in-between zero (between 4 and 5) and the trailing zero after the decimal point are significant."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Round 0.09964 to 2 significant digits.",
+      "kind": "multiple_choice",
+      "choices": [
+        "0.10",
+        "0.1",
+        "0.099",
+        "0.100"
+      ],
+      "answer": "0.10",
+      "hints": [
+        "Skip the leading zeros 0.0, so the first 2 significant digits are 9 and 9.",
+        "The deciding digit is 6, which carries across both 9s into the tenths place. Keep one trailing zero after the decimal point so there are 2 significant digits."
+      ],
+      "solution": [
+        "Skip 0.0. The first two significant digits are 9 (hundredths) and 9 (thousandths).",
+        "The deciding digit 6 (5 or more) rounds 0.099 up by 0.001 to 0.100.",
+        "Keep 2 significant digits (1 and one trailing 0 after the decimal point): 0.10."
+      ],
+      "wrong": [
+        {
+          "answer": "0.1",
+          "feedback": "0.1 only has 1 significant digit. Keep one trailing zero after the decimal point to show 2 significant digits."
+        },
+        {
+          "answer": "0.099",
+          "feedback": "Check the deciding digit 6—it is 5 or more, so 0.099 must round up."
+        },
+        {
+          "answer": "0.100",
+          "feedback": "0.100 has 3 significant digits (1, 0, 0). The question asks for 2 significant digits."
+        }
+      ]
+    }
+  ]
+}
