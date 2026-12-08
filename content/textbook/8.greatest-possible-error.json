@@ -1,0 +1,744 @@
+{
+  "version": 2,
+  "skill_id": "8.greatest-possible-error",
+  "title": "Greatest possible error",
+  "hook": "You're building a wooden bookshelf and measure a board to the nearest centimeter as 84 cm. Your friend measures a metal shelf bracket to the nearest tenth of a centimeter as 12.4 cm. Even when both rulers are read carefully, how far off could each measurement be from its true length, and what range of true lengths could it represent?",
+  "goal": "I can find the greatest possible error of a measurement and the range of values its true measurement could fall in.",
+  "vocabulary": [
+    {
+      "term": "smallest unit (unit of precision)",
+      "meaning": "the smallest place value or marked division used in a measurement",
+      "example": "In 12.4 cm, the smallest unit is 0.1 cm; in 84 cm, it is 1 cm."
+    },
+    {
+      "term": "greatest possible error (GPE)",
+      "meaning": "half of the smallest unit of precision—the maximum distance a properly rounded measurement can be from the true value",
+      "example": "For 12.4 cm (unit 0.1 cm), the GPE is 1/2 × 0.1 cm = 0.05 cm."
+    },
+    {
+      "term": "range of true values",
+      "meaning": "the interval from (measurement − GPE) to (measurement + GPE) where the actual value could fall",
+      "example": "A board measured as 84 cm (GPE 0.5 cm) has a true length in the range 83.5 cm to 84.5 cm."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Which measurement is the most precise?",
+      "kind": "multiple_choice",
+      "choices": [
+        "6.805 L",
+        "6.82 L",
+        "6.8 L",
+        "7 L"
+      ],
+      "answer": "6.805 L",
+      "hints": [
+        "For a single measurement, precision depends on the smallest decimal place or unit.",
+        "Compare ones, tenths, hundredths, and thousandths."
+      ],
+      "solution": [
+        "7 L is measured to the nearest 1 L, 6.8 L to 0.1 L, 6.82 L to 0.01 L, and 6.805 L to 0.001 L (thousandths).",
+        "Thousandths is the finest unit, so 6.805 L is the most precise."
+      ],
+      "wrong": [
+        {
+          "answer": "6.82 L",
+          "feedback": "6.82 L goes to hundredths (0.01 L). Check if another choice goes to an even smaller place value."
+        },
+        {
+          "answer": "6.8 L",
+          "feedback": "6.8 L goes only to tenths (0.1 L). Look for the measurement with the smallest decimal place."
+        },
+        {
+          "answer": "7 L",
+          "feedback": "7 L is rounded to the nearest whole liter (1 L), which is the least precise of the four."
+        }
+      ]
+    },
+    {
+      "question": "A standard 250.0 g brass block is weighed three times on a kitchen scale, giving 241.2 g, 241.2 g, and 241.3 g. Which describes these readings?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Precise, but not accurate",
+        "Accurate, but not precise",
+        "Both accurate and precise",
+        "Neither accurate nor precise"
+      ],
+      "answer": "Precise, but not accurate",
+      "hints": [
+        "Check whether the three readings agree closely with each other (precision) and whether they are close to 250.0 g (accuracy).",
+        "241.2 g, 241.2 g, and 241.3 g are within 0.1 g of each other, yet almost 9 g below 250.0 g."
+      ],
+      "solution": [
+        "The three readings are tightly clustered within 0.1 g, so the scale is precise.",
+        "They are about 8.8 g away from the true mass of 250.0 g, so they are not accurate."
+      ],
+      "wrong": [
+        {
+          "answer": "Both accurate and precise",
+          "feedback": "The readings agree with each other, yet 241.2 g is nearly 9 g away from the true 250.0 g."
+        },
+        {
+          "answer": "Accurate, but not precise",
+          "feedback": "You swapped the terms: closeness to each other is precision, while closeness to 250.0 g is accuracy."
+        },
+        {
+          "answer": "Neither accurate nor precise",
+          "feedback": "Look at how close 241.2 g, 241.2 g, and 241.3 g are to one another—tight agreement means high precision."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Half the smallest unit",
+      "read": [
+        "Every measurement is rounded to the nearest mark on your tool. Suppose a ruler is marked in whole centimeters (`1 cm`) and you measure a pencil as `15 cm`. Any true length from `14.5 cm` up to `15.5 cm` rounds to `15 cm`.",
+        "Notice that `14.5 cm` and `15.5 cm` are each `0.5 cm` away from `15 cm`—exactly **half of 1 cm**. That maximum possible distance between a rounded measurement and its true value is called the **greatest possible error**, or **GPE**.",
+        "To find the GPE of any measurement, identify its **smallest unit** (the place value of its rightmost significant digit), then take half of it: **GPE = 1/2 × smallest unit** (or divide the smallest unit by `2`)."
+      ],
+      "model": {
+        "caption": "Finding the greatest possible error from the smallest unit",
+        "rows": [
+          ["Measurement", "Smallest unit (precision)", "GPE (half of smallest unit)"],
+          ["28 m", "1 m", "0.5 m"],
+          ["6.4 kg", "0.1 kg", "0.05 kg"],
+          ["3.15 s", "0.01 s", "0.005 s"],
+          ["12.400 g", "0.001 g", "0.0005 g"]
+        ]
+      },
+      "example": {
+        "problem": "Find the greatest possible error of 18.6 cm.",
+        "steps": [
+          {
+            "say": "Find the place value of the last digit: 6 is in the tenths place, so the smallest unit is 0.1 cm.",
+            "why": "The rightmost significant digit tells you the step size of the measuring tool."
+          },
+          {
+            "say": "Take half of the smallest unit: 0.1 ÷ 2 = 0.05.",
+            "why": "A rounded measurement can be off by at most half of one unit in either direction."
+          },
+          {
+            "say": "Attach the unit: 0.05 cm.",
+            "why": "GPE always has the same unit as the original measurement."
+          }
+        ],
+        "answer": "The greatest possible error of 18.6 cm is 0.05 cm."
+      },
+      "try_it": [
+        {
+          "question": "A bag of apples is weighed to the nearest gram as 42 g. What is the greatest possible error, in grams?",
+          "kind": "numeric",
+          "answer": "0.5",
+          "hints": [
+            "What is the smallest unit when measuring to the nearest gram?",
+            "Take half of 1 gram: 1 ÷ 2."
+          ],
+          "solution": [
+            "The measurement 42 g is to the nearest 1 g (the ones place).",
+            "GPE = 1/2 × 1 g = 0.5 g."
+          ],
+          "wrong": [
+            {
+              "answer": "1",
+              "feedback": "1 g is the whole smallest unit. Remember that GPE is HALF of the smallest unit."
+            },
+            {
+              "answer": "0.05",
+              "feedback": "0.05 g would be for a tenths measurement like 42.0 g. Here, 42 g is to the nearest whole gram (1 g)."
+            }
+          ]
+        },
+        {
+          "question": "A swim coach times a lap as 27.35 seconds. What is the greatest possible error, in seconds?",
+          "kind": "numeric",
+          "answer": "0.005",
+          "hints": [
+            "Check the place value of the 5 in 27.35.",
+            "The 5 is in the hundredths place (0.01 s). Divide 0.01 by 2."
+          ],
+          "solution": [
+            "The rightmost digit (5) is in the hundredths place, so the smallest unit is 0.01 s.",
+            "GPE = 1/2 × 0.01 s = 0.005 s."
+          ],
+          "wrong": [
+            {
+              "answer": "0.01",
+              "feedback": "0.01 s is the full smallest unit. Take half of 0.01 s for the GPE."
+            },
+            {
+              "answer": "0.05",
+              "feedback": "Check the decimal places: half of 0.1 is 0.05, whereas half of 0.01 has two zeros after the decimal point."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice the pattern: whole unit 1 gives 0.5, tenths (0.1) gives 0.05, and hundredths (0.01) gives 0.005. Every step finer adds another zero before the 5!"
+    },
+    {
+      "heading": "Fractional units and larger place values",
+      "read": [
+        "Measurements don't always use decimals. On a U.S. tape measure or in a recipe, lengths and weights often use fractions like `1/2 in.`, `1/4 in.`, or `1/8 in.`. On a trail sign or crowd estimate, numbers might be rounded to the nearest `10` or `100`.",
+        "The rule never changes: find the smallest unit used, then multiply by `1/2`. To take half of a fraction like `1/4`, **multiply the denominator by 2** (`1/2 × 1/4 = 1/8`). So a measurement to the nearest `1/4 inch` has a GPE of `1/8 inch`.",
+        "Watch out for trailing zeros too! A whole number like `320 km` rounded to the nearest `10 km` has smallest unit `10 km`, so its GPE is `5 km`. Meanwhile, `14.0 mL` has a decimal point, so its trailing zero is significant—the smallest unit is `0.1 mL`, and its GPE is `0.05 mL`."
+      ],
+      "model": {
+        "caption": "GPE for fractional units, rounded whole numbers, and decimal trailing zeros",
+        "rows": [
+          ["Measurement", "Smallest unit", "GPE (1/2 × smallest unit)"],
+          ["6 3/4 in. (nearest 1/4 in.)", "1/4 in.", "1/8 in."],
+          ["9 5/8 in. (nearest 1/8 in.)", "1/8 in.", "1/16 in."],
+          ["320 km (nearest 10 km)", "10 km", "5 km"],
+          ["14.0 mL", "0.1 mL", "0.05 mL"]
+        ]
+      },
+      "example": {
+        "problem": "A ribbon is measured to the nearest 1/4 inch as 7 3/4 inches. What is its greatest possible error?",
+        "steps": [
+          {
+            "say": "Identify the smallest unit: the measurement is to the nearest 1/4 inch.",
+            "why": "The denominator 4 shows the ruler is divided into quarter-inches."
+          },
+          {
+            "say": "Multiply the smallest unit by 1/2: 1/2 × 1/4 = 1/8.",
+            "why": "Taking half of a unit fraction doubles its denominator."
+          },
+          {
+            "say": "Write the answer with units: 1/8 inch.",
+            "why": "Notice you ignore the 7 and the 3 in the numerator—only the unit size (1/4) sets the GPE."
+          }
+        ],
+        "answer": "The greatest possible error is 1/8 inch."
+      },
+      "try_it": [
+        {
+          "question": "A carpenter cuts a piece of trim to 9 3/8 inches, measured to the nearest 1/8 inch. What is the greatest possible error, in inches? (Write your answer as a fraction.)",
+          "kind": "numeric",
+          "answer": "1/16",
+          "hints": [
+            "The smallest unit is 1/8 inch (ignore the 9 and the 3).",
+            "Multiply 1/2 × 1/8 by doubling the denominator 8."
+          ],
+          "solution": [
+            "The measurement is to the nearest 1/8 inch.",
+            "GPE = 1/2 × 1/8 = 1/16 inch."
+          ],
+          "wrong": [
+            {
+              "answer": "1/8",
+              "feedback": "1/8 inch is the smallest unit on the tape measure. Take half of 1/8 for the GPE."
+            },
+            {
+              "answer": "3/16",
+              "feedback": "Don't take half of 3/8! GPE depends on the unit size (1/8 inch), not on the numerator 3."
+            },
+            {
+              "answer": "1/4",
+              "feedback": "Half of 1/8 is smaller than 1/8, not larger. Multiply denominators: 2 × 8 = 16."
+            }
+          ]
+        },
+        {
+          "question": "A mountain trail sign rounds a hike distance to 4,200 meters (to the nearest 100 meters). What is the greatest possible error, in meters?",
+          "kind": "numeric",
+          "answer": "50",
+          "hints": [
+            "The smallest unit here is 100 meters.",
+            "What is half of 100 meters?"
+          ],
+          "solution": [
+            "The distance is rounded to the nearest 100 meters.",
+            "GPE = 1/2 × 100 m = 50 m."
+          ],
+          "wrong": [
+            {
+              "answer": "100",
+              "feedback": "100 meters is the rounding unit. Take half of 100 meters to get the GPE."
+            },
+            {
+              "answer": "0.5",
+              "feedback": "0.5 m would be for a measurement to the nearest 1 meter. Here, 4,200 is rounded to the nearest 100 meters."
+            },
+            {
+              "answer": "5",
+              "feedback": "Check the rounding unit: 4,200 is to the nearest 100 meters, not 10 meters."
+            }
+          ]
+        }
+      ],
+      "mentor": "With fractions, the whole number and numerator don't change the GPE—only the unit size (1/2, 1/4, 1/8) matters!"
+    },
+    {
+      "heading": "Finding the range of the true value",
+      "read": [
+        "Once you find the GPE, you can pin down where the **true measurement** actually lives. Because the measured value could be up to 1 GPE too low or up to 1 GPE too high, subtract the GPE for the **minimum** possible value and add the GPE for the **maximum** possible value.",
+        "**Minimum possible value = measurement − GPE**, and **Maximum possible value = measurement + GPE**. In middle-school math, we write the **range of true values** from the minimum to the maximum, such as `14.5 cm to 15.5 cm`.",
+        "Knowing the range helps you check real-world fits! For example, if you add two measured boards end-to-end, the **greatest** possible true total is the sum of their **maximum** values."
+      ],
+      "model": {
+        "caption": "Using GPE to find the minimum, maximum, and range of true values",
+        "rows": [
+          ["Measurement", "GPE", "Minimum (value − GPE)", "Maximum (value + GPE)", "Range of true values"],
+          ["15 cm", "0.5 cm", "14.5 cm", "15.5 cm", "14.5 cm to 15.5 cm"],
+          ["1.8 L", "0.05 L", "1.75 L", "1.85 L", "1.75 L to 1.85 L"],
+          ["5 1/4 in.", "1/8 in.", "5 1/8 in.", "5 3/8 in.", "5 1/8 in. to 5 3/8 in."]
+        ]
+      },
+      "example": {
+        "problem": "A reusable water bottle is labeled 1.8 L (measured to the nearest 0.1 L). Find the range of its true volume.",
+        "steps": [
+          {
+            "say": "Find the smallest unit and GPE: 1.8 L is to the nearest 0.1 L, so GPE = 0.1 ÷ 2 = 0.05 L.",
+            "why": "You need the GPE before you can build the interval around 1.8 L."
+          },
+          {
+            "say": "Subtract GPE to find the minimum: 1.8 − 0.05 = 1.75 L.",
+            "why": "Any true volume slightly below 1.75 L would round down to 1.7 L instead of 1.8 L."
+          },
+          {
+            "say": "Add GPE to find the maximum: 1.8 + 0.05 = 1.85 L.",
+            "why": "Any true volume above 1.85 L would round up to 1.9 L instead of 1.8 L."
+          },
+          {
+            "say": "Write the range: 1.75 L to 1.85 L.",
+            "why": "The true volume lies between 1.75 L and 1.85 L."
+          }
+        ],
+        "answer": "The true volume could be in the range 1.75 L to 1.85 L."
+      },
+      "try_it": [
+        {
+          "question": "A pet gecko has a measured length of 24.6 cm. Between which two lengths could its true length fall?",
+          "kind": "multiple_choice",
+          "choices": [
+            "24.55 cm to 24.65 cm",
+            "24.5 cm to 24.7 cm",
+            "24.1 cm to 25.1 cm",
+            "24.59 cm to 24.61 cm"
+          ],
+          "answer": "24.55 cm to 24.65 cm",
+          "hints": [
+            "First find the GPE of 24.6 cm (smallest unit is 0.1 cm).",
+            "Subtract and add 0.05 cm to 24.6 cm."
+          ],
+          "solution": [
+            "24.6 cm is measured to the nearest 0.1 cm, so GPE = 0.05 cm.",
+            "Minimum: 24.6 − 0.05 = 24.55 cm.",
+            "Maximum: 24.6 + 0.05 = 24.65 cm.",
+            "Range: 24.55 cm to 24.65 cm."
+          ],
+          "wrong": [
+            {
+              "answer": "24.5 cm to 24.7 cm",
+              "feedback": "You added and subtracted the full unit (0.1 cm) instead of half the unit (0.05 cm)."
+            },
+            {
+              "answer": "24.1 cm to 25.1 cm",
+              "feedback": "0.5 cm is the GPE for whole centimeters, whereas 24.6 cm is measured to tenths (0.1 cm)."
+            },
+            {
+              "answer": "24.59 cm to 24.61 cm",
+              "feedback": "Take half of 0.1 cm (which is 0.05 cm), not 0.01 cm."
+            }
+          ]
+        },
+        {
+          "question": "A shipping box is weighed as 14 kg (to the nearest kilogram). What is the least possible true weight of the box, in kilograms?",
+          "kind": "numeric",
+          "answer": "13.5",
+          "hints": [
+            "Find the GPE for a measurement to the nearest 1 kg.",
+            "Subtract the GPE (0.5 kg) from 14 kg."
+          ],
+          "solution": [
+            "14 kg is to the nearest 1 kg, so GPE = 0.5 kg.",
+            "Least possible true weight = 14 − 0.5 = 13.5 kg."
+          ],
+          "wrong": [
+            {
+              "answer": "14.5",
+              "feedback": "14.5 kg is the GREATEST possible true weight. Subtract the GPE to find the least possible weight."
+            },
+            {
+              "answer": "13",
+              "feedback": "You subtracted the full 1 kg instead of the GPE (0.5 kg). A 13.1 kg box would round to 13 kg, not 14 kg."
+            },
+            {
+              "answer": "13.95",
+              "feedback": "0.05 kg is the GPE for tenths (14.0 kg). Here, 14 kg is measured to the nearest whole kilogram."
+            }
+          ]
+        }
+      ],
+      "mentor": "A quick sanity check for any range: the measured value should sit right in the middle of your minimum and maximum, and the width of the whole range equals 1 full smallest unit!"
+    }
+  ],
+  "mistake": {
+    "problem": "Tessa found the range of true values for a pencil measured as 8.4 cm.",
+    "work": [
+      "The smallest unit of 8.4 cm is 0.1 cm.",
+      "Minimum: 8.4 − 0.1 = 8.3 cm.",
+      "Maximum: 8.4 + 0.1 = 8.5 cm.",
+      "Range: 8.3 cm to 8.5 cm."
+    ],
+    "what_went_wrong": "Tessa subtracted and added the entire smallest unit (0.1 cm) instead of half of it. Notice that 8.32 cm would round to 8.3 cm, not 8.4 cm!",
+    "fix": "Take half of 0.1 cm first: GPE = 0.05 cm. Then subtract and add 0.05 cm to get 8.35 cm to 8.45 cm."
+  },
+  "summary": [
+    "The greatest possible error (GPE) of a measurement is half of its smallest unit of precision: GPE = 1/2 × smallest unit.",
+    "The same rule works for decimals (0.1 → 0.05), fractions (1/4 → 1/8), and rounded whole numbers (nearest 100 → 50).",
+    "The true value falls in the range from (measurement − GPE) to (measurement + GPE)."
+  ],
+  "faith": "Careful, honest measurements matter when people rely on what we build, weigh, or trade (Proverbs 16:11).",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A beaker holds 19.2 mL of water (measured to the nearest 0.1 mL). What is the greatest possible error, in milliliters?",
+      "kind": "numeric",
+      "answer": "0.05",
+      "hints": [
+        "The last digit (2) is in the tenths place (0.1 mL).",
+        "Divide 0.1 by 2."
+      ],
+      "solution": [
+        "Smallest unit = 0.1 mL.",
+        "GPE = 1/2 × 0.1 mL = 0.05 mL."
+      ],
+      "wrong": [
+        {
+          "answer": "0.1",
+          "feedback": "0.1 mL is the full smallest unit. Take half of it for the GPE."
+        },
+        {
+          "answer": "0.5",
+          "feedback": "0.5 mL is for whole-milliliter measurements. Here, 19.2 mL goes to tenths (0.1 mL)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A sewing pattern calls for 5 1/2 inches of elastic, measured to the nearest 1/2 inch. What is the greatest possible error, in inches?",
+      "kind": "numeric",
+      "answer": "1/4",
+      "hints": [
+        "The smallest unit is 1/2 inch.",
+        "Multiply 1/2 × 1/2."
+      ],
+      "solution": [
+        "Smallest unit = 1/2 inch.",
+        "GPE = 1/2 × 1/2 = 1/4 inch (or 0.25 inch)."
+      ],
+      "wrong": [
+        {
+          "answer": "1/2",
+          "feedback": "1/2 inch is the smallest unit itself. Take half of 1/2 inch."
+        },
+        {
+          "answer": "1/8",
+          "feedback": "1/8 inch is too small—here the smallest unit is 1/2 inch, so take half of 1/2 inch."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A track timer records 6.25 s. What is the range of possible true times?",
+      "kind": "multiple_choice",
+      "choices": [
+        "6.245 s to 6.255 s",
+        "6.24 s to 6.26 s",
+        "6.20 s to 6.30 s",
+        "6.249 s to 6.251 s"
+      ],
+      "answer": "6.245 s to 6.255 s",
+      "hints": [
+        "6.25 s is measured to hundredths (0.01 s). Find half of 0.01 s.",
+        "Subtract and add 0.005 s to 6.25 s."
+      ],
+      "solution": [
+        "Smallest unit = 0.01 s, so GPE = 0.005 s.",
+        "6.25 − 0.005 = 6.245 s and 6.25 + 0.005 = 6.255 s."
+      ],
+      "wrong": [
+        {
+          "answer": "6.24 s to 6.26 s",
+          "feedback": "You used the full unit (0.01 s) instead of half the unit (0.005 s)."
+        },
+        {
+          "answer": "6.20 s to 6.30 s",
+          "feedback": "0.05 s is the GPE for tenths (6.2 s). Check the hundredths place in 6.25 s."
+        },
+        {
+          "answer": "6.249 s to 6.251 s",
+          "feedback": "Half of 0.01 s is 0.005 s, not 0.001 s."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A digital scale reads 3.40 kg (to the nearest 0.01 kg). What is the greatest possible true mass, in kilograms?",
+      "kind": "numeric",
+      "answer": "3.405",
+      "hints": [
+        "Because 3.40 has a decimal point, the trailing 0 is in the hundredths place (0.01 kg).",
+        "Find GPE = 1/2 × 0.01 kg, then add it to 3.40 kg."
+      ],
+      "solution": [
+        "Smallest unit = 0.01 kg, so GPE = 0.005 kg.",
+        "Greatest possible true mass = 3.40 + 0.005 = 3.405 kg."
+      ],
+      "wrong": [
+        {
+          "answer": "3.45",
+          "feedback": "Look at the trailing 0 in 3.40 kg—it shows hundredths precision (0.01 kg), so the GPE is 0.005 kg, not 0.05 kg."
+        },
+        {
+          "answer": "3.395",
+          "feedback": "3.395 kg is the LEAST possible true mass. Add the GPE for the greatest possible true mass."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A baker scoops out 450 g of flour, measured to the nearest 10 g. What is the greatest possible error, in grams?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "The measurement is rounded to the nearest 10 g.",
+        "Divide 10 g by 2."
+      ],
+      "solution": [
+        "Smallest unit = 10 g.",
+        "GPE = 1/2 × 10 g = 5 g."
+      ],
+      "wrong": [
+        {
+          "answer": "10",
+          "feedback": "10 g is the rounding step. Take half of 10 g for the GPE."
+        },
+        {
+          "answer": "0.5",
+          "feedback": "0.5 g applies when measuring to the nearest 1 g. Here, 450 g is to the nearest 10 g."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two wooden boards are measured to the nearest centimeter as 32 cm and 45 cm. What is the greatest possible true combined length when they are placed end-to-end, in centimeters?",
+      "kind": "numeric",
+      "answer": "78",
+      "hints": [
+        "First find the GPE for each board (measured to the nearest 1 cm), and find each board's maximum possible length.",
+        "Add the two maximum lengths: 32.5 cm + 45.5 cm."
+      ],
+      "solution": [
+        "Each board is measured to the nearest 1 cm, so each has GPE = 0.5 cm.",
+        "Max length of board 1 = 32 + 0.5 = 32.5 cm.",
+        "Max length of board 2 = 45 + 0.5 = 45.5 cm.",
+        "Greatest combined length = 32.5 + 45.5 = 78 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "77.5",
+          "feedback": "Both boards could be up to 0.5 cm longer than their readings, so add the GPE twice (once for each board)."
+        },
+        {
+          "answer": "77",
+          "feedback": "77 cm is the sum of the rounded measurements. Find each board's maximum true length first."
+        },
+        {
+          "answer": "79",
+          "feedback": "Check the GPE for 1 cm: half of 1 cm is 0.5 cm, not 1 cm."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A sprinter's 100-meter dash time is recorded as 13.8 s. What is the least possible true time, in seconds?",
+      "kind": "numeric",
+      "answer": "13.75",
+      "hints": [
+        "13.8 s is measured to the nearest 0.1 s. Find the GPE.",
+        "Subtract 0.05 s from 13.8 s."
+      ],
+      "solution": [
+        "Smallest unit = 0.1 s, so GPE = 0.05 s.",
+        "Least possible true time = 13.8 − 0.05 = 13.75 s."
+      ],
+      "wrong": [
+        {
+          "answer": "13.85",
+          "feedback": "13.85 s is the GREATEST possible true time. Subtract the GPE for the least possible time."
+        },
+        {
+          "answer": "13.7",
+          "feedback": "Subtract half of 0.1 s (0.05 s), not the full 0.1 s."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why is the greatest possible error of 12.0 cm smaller than the greatest possible error of 12 cm, even though both numbers equal twelve?",
+      "kind": "multiple_choice",
+      "choices": [
+        "12.0 cm shows precision to the nearest 0.1 cm (GPE 0.05 cm), whereas 12 cm shows precision to the nearest 1 cm (GPE 0.5 cm).",
+        "Adding .0 always divides a measurement's error by 2.",
+        "12 cm has more significant digits than 12.0 cm.",
+        "Decimals always have zero error, while whole numbers have error."
+      ],
+      "answer": "12.0 cm shows precision to the nearest 0.1 cm (GPE 0.05 cm), whereas 12 cm shows precision to the nearest 1 cm (GPE 0.5 cm).",
+      "hints": [
+        "Think about what the trailing zero after the decimal point in 12.0 cm tells you about the ruler.",
+        "Compare the smallest unit of 12.0 cm (tenths) with 12 cm (ones)."
+      ],
+      "solution": [
+        "A trailing zero after a decimal point is significant and shows the tool measured to tenths (0.1 cm), giving GPE = 0.05 cm.",
+        "Without the decimal zero, 12 cm is measured only to the nearest 1 cm, giving GPE = 0.5 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "Adding .0 always divides a measurement's error by 2.",
+          "feedback": "Each extra decimal place makes the unit 10 times smaller, so the GPE becomes 10 times smaller, not half as big."
+        },
+        {
+          "answer": "12 cm has more significant digits than 12.0 cm.",
+          "feedback": "12 cm has 2 significant digits, while 12.0 cm has 3 significant digits."
+        },
+        {
+          "answer": "Decimals always have zero error, while whole numbers have error.",
+          "feedback": "Every physical measurement—decimal or whole number—has a greatest possible error."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Nora says the greatest possible error of 5 3/4 inches is 3/8 inch because she multiplied 3/4 × 1/2. What mistake did Nora make?",
+      "kind": "multiple_choice",
+      "choices": [
+        "She took half of the fraction part 3/4 instead of taking half of the smallest unit (1/4 inch).",
+        "She should have doubled 3/4 to get 1 1/2 inches.",
+        "She forgot to multiply the whole number 5 by 1/2 as well.",
+        "Fractional measurements do not have a greatest possible error."
+      ],
+      "answer": "She took half of the fraction part 3/4 instead of taking half of the smallest unit (1/4 inch).",
+      "hints": [
+        "What does the ruler increment equal when a length is 5 3/4 inches?",
+        "GPE depends on the unit step size (1/4 inch), not on how many quarter-inches were counted (3)."
+      ],
+      "solution": [
+        "A measurement of 5 3/4 inches is measured to the nearest 1/4 inch.",
+        "GPE is half of the smallest unit: 1/2 × 1/4 = 1/8 inch, not half of 3/4."
+      ],
+      "wrong": [
+        {
+          "answer": "She should have doubled 3/4 to get 1 1/2 inches.",
+          "feedback": "GPE is half of the smallest unit, never double."
+        },
+        {
+          "answer": "She forgot to multiply the whole number 5 by 1/2 as well.",
+          "feedback": "The GPE depends only on the smallest unit (1/4 inch), never on the 5."
+        },
+        {
+          "answer": "Fractional measurements do not have a greatest possible error.",
+          "feedback": "Every measurement rounded to a mark on a tool has a GPE—for 1/4 inch marks, it is 1/8 inch."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which measuring tool gives the most precise length measurement for a small seed?",
+      "kind": "multiple_choice",
+      "choices": [
+        "A caliper marked in 0.1 mm",
+        "A ruler marked in 1 mm",
+        "A ruler marked in 1 cm",
+        "A meterstick marked in 10 cm"
+      ],
+      "answer": "A caliper marked in 0.1 mm",
+      "hints": [
+        "A more precise tool has smaller marked divisions.",
+        "Compare 0.1 mm, 1 mm, 1 cm (10 mm), and 10 cm (100 mm)."
+      ],
+      "solution": [
+        "0.1 mm is the smallest graduation among the four tools, so the caliper gives the most precise measurement."
+      ],
+      "wrong": [
+        {
+          "answer": "A ruler marked in 1 mm",
+          "feedback": "1 mm is small, yet 0.1 mm is ten times finer."
+        },
+        {
+          "answer": "A ruler marked in 1 cm",
+          "feedback": "1 cm equals 10 mm, which is much coarser than 1 mm or 0.1 mm."
+        },
+        {
+          "answer": "A meterstick marked in 10 cm",
+          "feedback": "10 cm is the largest graduation here, making it the least precise tool."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "The true mass of a lab weight is 50.0 g. Student A measures 49.9 g once; Student B measures 45.1 g, 45.1 g, and 45.2 g. Which statement is true?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Student A's reading is more accurate; Student B's repeated readings show high precision without accuracy.",
+        "Student B's readings are both accurate and precise.",
+        "Student A's reading is neither accurate nor precise.",
+        "Student B's readings are more accurate than Student A's."
+      ],
+      "answer": "Student A's reading is more accurate; Student B's repeated readings show high precision without accuracy.",
+      "hints": [
+        "Accuracy means closeness to the true 50.0 g.",
+        "Precision for repeated readings means how closely they match each other."
+      ],
+      "solution": [
+        "49.9 g is only 0.1 g away from 50.0 g, so Student A is accurate.",
+        "Student B's readings (45.1, 45.1, 45.2) stay within 0.1 g of each other (precise) yet are nearly 5 g off from 50.0 g (not accurate)."
+      ],
+      "wrong": [
+        {
+          "answer": "Student B's readings are both accurate and precise.",
+          "feedback": "45.1 g is nearly 5 g away from the true 50.0 g, so Student B's readings are not accurate."
+        },
+        {
+          "answer": "Student A's reading is neither accurate nor precise.",
+          "feedback": "49.9 g is 0.1 g from 50.0 g, making it very accurate."
+        },
+        {
+          "answer": "Student B's readings are more accurate than Student A's.",
+          "feedback": "Accuracy compares readings to the true 50.0 g—49.9 g is much closer than 45.1 g."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A rectangular sticker has a measured length of 8.4 cm and a measured width of 5.2 cm (each measured to the nearest 0.1 cm). What is the greatest possible true perimeter of the sticker, in centimeters?",
+      "kind": "numeric",
+      "answer": "27.4",
+      "hints": [
+        "Find the GPE for 0.1 cm, then find the maximum possible true length and maximum possible true width.",
+        "Use Perimeter = 2 × (length + width) with the maximum length (8.45 cm) and maximum width (5.25 cm)."
+      ],
+      "solution": [
+        "Smallest unit = 0.1 cm, so GPE = 0.05 cm for each side.",
+        "Maximum true length = 8.4 + 0.05 = 8.45 cm.",
+        "Maximum true width = 5.2 + 0.05 = 5.25 cm.",
+        "Greatest possible perimeter = 2 × (8.45 + 5.25) = 2 × 13.7 = 27.4 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "27.2",
+          "feedback": "27.2 cm is the perimeter using the rounded measurements. Add the 0.05 cm GPE to each of the four sides first."
+        },
+        {
+          "answer": "27.3",
+          "feedback": "Remember a rectangle has FOUR sides (two lengths and two widths), and each side can be up to 0.05 cm longer."
+        },
+        {
+          "answer": "27.6",
+          "feedback": "It looks like you added 0.1 cm instead of the GPE (0.05 cm) to each side."
+        }
+      ]
+    }
+  ]
+}

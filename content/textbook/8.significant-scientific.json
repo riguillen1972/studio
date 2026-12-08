@@ -1,0 +1,811 @@
+{
+  "version": 2,
+  "skill_id": "8.significant-scientific",
+  "title": "Significant digits in scientific notation",
+  "hook": "A city water tower holds 45,000 liters—measured to the nearest hundred liters, so it has 3 significant digits. In standard form, 45,000 looks like only 2 significant digits, while 45,000. looks like 5! How can you write 45,000 liters so everyone knows it has 3 significant digits?",
+  "goal": "I can write large and small measurements in scientific notation with a specific number of significant digits, and count significant digits in scientific notation.",
+  "vocabulary": [
+    {
+      "term": "scientific notation",
+      "meaning": "a number written as a × 10^n, where 1 ≤ |a| < 10 and n is an integer",
+      "example": "4.50 × 10^4 m and 3.2 × 10^-4 s are in scientific notation."
+    },
+    {
+      "term": "coefficient",
+      "meaning": "the front factor a in a × 10^n, which always has one nonzero digit before the decimal point",
+      "example": "In 4.50 × 10^4, the coefficient is 4.50, and every digit in 4.50 is significant."
+    },
+    {
+      "term": "significant trailing zero",
+      "meaning": "a zero written at the right end of the coefficient a to show an extra measured digit of precision",
+      "example": "In 4.50 × 10^4 m, the final 0 shows that the hundreds place was measured (3 significant digits)."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "How many significant digits are in 0.006040 kg?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Start at the first nonzero digit (6), skipping all leading zeros before it.",
+        "Because there is a decimal point, count every digit from 6 to the end."
+      ],
+      "solution": [
+        "The three leading zeros (0.00) do not count.",
+        "From 6 to the end: 6, in-between 0, 4, and trailing decimal 0 → 4 significant digits."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "Don't drop the trailing 0 at the end—because there is a decimal point, trailing zeros after a nonzero digit count."
+        },
+        {
+          "answer": "6",
+          "feedback": "Skip the two zeros right after the decimal point—any zero before 6 is a leading placeholder zero."
+        }
+      ]
+    },
+    {
+      "question": "How is 45,000 written in standard scientific notation (without adding extra trailing zeros)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "4.5 × 10^4",
+        "45 × 10^3",
+        "4.5 × 10^-4",
+        "0.45 × 10^5"
+      ],
+      "answer": "4.5 × 10^4",
+      "hints": [
+        "Move the decimal point left until one nonzero digit sits in front of it (between 4 and 5).",
+        "Count how many places the decimal point moved from 45,000. to 4.5, and use a positive exponent for a large number."
+      ],
+      "solution": [
+        "Move the decimal point 4 places left from 45,000 to get 4.5 (1 ≤ 4.5 < 10).",
+        "Since 45,000 is greater than 10, the exponent is positive: 4.5 × 10^4."
+      ],
+      "wrong": [
+        {
+          "answer": "45 × 10^3",
+          "feedback": "In scientific notation, the coefficient must be at least 1 and less than 10. 45 is too large."
+        },
+        {
+          "answer": "4.5 × 10^-4",
+          "feedback": "A negative exponent makes a tiny decimal (0.00045). Use a positive exponent for a large number like 45,000."
+        },
+        {
+          "answer": "0.45 × 10^5",
+          "feedback": "0.45 is less than 1. Move the decimal point so one nonzero digit is to the left of the decimal point."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Reading significant digits in scientific notation",
+      "read": [
+        "Scientific notation solves the ambiguity of trailing zeros! In `a × 10^n`, the power of `10` (`10^n`) only holds place value—it tells you how many places to shift the decimal point, not how carefully you measured.",
+        "Meanwhile, the coefficient `a` has no leading zeros (because `1 ≤ a < 10`), and any trailing zero in `a` sits after a decimal point. That means **every single digit in the coefficient `a` is significant**!",
+        "Look at how clear this is: `4.5 × 10^4 m` has **2** significant digits, `4.50 × 10^4 m` has **3**, and `4.500 × 10^4 m` has **4**. All three equal `45,000 m`, yet each tells you the exact precision."
+      ],
+      "model": {
+        "caption": "Every digit in the coefficient is significant",
+        "rows": [
+          ["Scientific notation", "Value in standard form", "Digits in coefficient", "Significant digits"],
+          ["4.5 × 10^4 m", "45,000 m (nearest 1,000 m)", "4, 5", "2"],
+          ["4.50 × 10^4 m", "45,000 m (nearest 100 m)", "4, 5, 0", "3"],
+          ["4.500 × 10^4 m", "45,000 m (nearest 10 m)", "4, 5, 0, 0", "4"],
+          ["3.020 × 10^-3 s", "0.003020 s", "3, 0, 2, 0", "4"]
+        ]
+      },
+      "example": {
+        "problem": "How many significant digits are in 6.020 × 10^23 atoms and in 3.0 × 10^-5 m?",
+        "steps": [
+          {
+            "say": "Ignore the power of 10 (10^23) when counting significant digits; look only at the coefficient 6.020.",
+            "why": "The power of 10 only sets the scale (place value), never the number of measured digits."
+          },
+          {
+            "say": "Count all digits in 6.020: 6, in-between 0, 2, and trailing decimal 0 → 4 significant digits.",
+            "why": "Every digit in the coefficient of proper scientific notation is significant."
+          },
+          {
+            "say": "Look at the coefficient of 3.0 × 10^-5, which is 3.0: count 3 and the trailing decimal 0 → 2 significant digits.",
+            "why": "The 0 after the decimal point in 3.0 shows that the tenths place of the coefficient was measured."
+          }
+        ],
+        "answer": "6.020 × 10^23 has 4 significant digits, and 3.0 × 10^-5 has 2 significant digits."
+      },
+      "try_it": [
+        {
+          "question": "How many significant digits are in 8.040 × 10^6 km?",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "Ignore 10^6 when counting significant digits and look only at 8.040.",
+            "Does every digit in the coefficient count?"
+          ],
+          "solution": [
+            "The coefficient is 8.040.",
+            "8, the in-between 0, 4, and the trailing 0 after the decimal point are all significant: 4 significant digits."
+          ],
+          "wrong": [
+            {
+              "answer": "3",
+              "feedback": "Count the trailing 0 at the end of 8.040 too—it sits after a decimal point in the coefficient, so it is significant."
+            },
+            {
+              "answer": "2",
+              "feedback": "Both zeros in 8.040 are significant (one in-between, one trailing after a decimal point)."
+            },
+            {
+              "answer": "7",
+              "feedback": "Don't add the exponent 6 to your count—10^6 only holds place value."
+            }
+          ]
+        },
+        {
+          "question": "Which measurement is properly written in scientific notation with 3 significant digits?",
+          "kind": "multiple_choice",
+          "choices": [
+            "2.50 × 10^5 g",
+            "2.5 × 10^5 g",
+            "2.500 × 10^5 g",
+            "25.0 × 10^4 g"
+          ],
+          "answer": "2.50 × 10^5 g",
+          "hints": [
+            "First check that the coefficient a satisfies 1 ≤ a < 10.",
+            "Then count the digits in the coefficient to find which one has 3."
+          ],
+          "solution": [
+            "25.0 × 10^4 is not proper scientific notation because 25.0 ≥ 10.",
+            "2.5 × 10^5 has 2 digits in its coefficient, and 2.500 × 10^5 has 4.",
+            "2.50 × 10^5 g is proper scientific notation with 3 digits in its coefficient (2, 5, 0)."
+          ],
+          "wrong": [
+            {
+              "answer": "2.5 × 10^5 g",
+              "feedback": "2.5 has only 2 significant digits. You need one trailing zero after 5 to show 3 significant digits."
+            },
+            {
+              "answer": "2.500 × 10^5 g",
+              "feedback": "Count the digits in 2.500—that gives 4 significant digits, not 3."
+            },
+            {
+              "answer": "25.0 × 10^4 g",
+              "feedback": "25.0 is greater than 10, so this is not proper scientific notation. Keep 1 ≤ a < 10."
+            }
+          ]
+        }
+      ],
+      "mentor": "Scientific notation takes all the guesswork out of counting: look at the front number, and count every digit you see!"
+    },
+    {
+      "heading": "Writing large measurements with exact significant digits",
+      "read": [
+        "Now let's go the other way: writing a measurement like `45,000 m` in scientific notation with a target number of significant digits—say, **3 significant digits**.",
+        "**Step 1:** Convert the number to scientific notation so `1 ≤ a < 10` (`45,000 m` → `4.5 × 10^4 m`). **Step 2:** Compare the digits you have in `a` with the number you need. If you need **more** significant digits, **add trailing zeros** to the right end of `a` (`4.50 × 10^4 m` for 3 significant digits). If you have **too many** digits in `a`, **round** `a` to the target number of significant digits (`6.284 × 10^4` → `6.3 × 10^4` for 2 significant digits).",
+        "Always check at the end that the exponent on `10` hasn't changed—adding trailing zeros after a decimal point changes precision, never value!"
+      ],
+      "model": {
+        "caption": "Writing 62,800 g and 45,000 m to different numbers of significant digits",
+        "rows": [
+          ["Standard measurement", "Target sig digits", "How to adjust coefficient", "Scientific notation"],
+          ["45,000 m", "2", "Keep 4 and 5", "4.5 × 10^4 m"],
+          ["45,000 m", "3", "Add one trailing zero to 4.5", "4.50 × 10^4 m"],
+          ["62,800 g", "2", "Round 6.28 to 2 digits (8 rounds 2 up)", "6.3 × 10^4 g"],
+          ["62,800 g", "4", "Keep 6, 2, 8 and add one trailing zero", "6.280 × 10^4 g"]
+        ]
+      },
+      "example": {
+        "problem": "Write 45,000 m in scientific notation with 3 significant digits, and write 724,000 kg with 2 significant digits.",
+        "steps": [
+          {
+            "say": "Convert 45,000 m to scientific notation: move the decimal point 4 places left to get 4.5 × 10^4 m.",
+            "why": "First get the value and the power of 10 right."
+          },
+          {
+            "say": "4.5 has 2 digits, and we need 3 significant digits, so add one trailing zero: 4.50 × 10^4 m.",
+            "why": "Adding a trailing zero after the decimal point gives 3 significant digits without changing the value 45,000."
+          },
+          {
+            "say": "Convert 724,000 kg: move the decimal point 5 places left to get 7.24 × 10^5 kg.",
+            "why": "Start with all nonzero digits in the coefficient."
+          },
+          {
+            "say": "Round 7.24 to 2 significant digits: the 4 is less than 5, so 7.24 rounds to 7.2 → 7.2 × 10^5 kg.",
+            "why": "Rounding the coefficient keeps the 2 most significant digits."
+          }
+        ],
+        "answer": "4.50 × 10^4 m (3 significant digits) and 7.2 × 10^5 kg (2 significant digits)."
+      },
+      "try_it": [
+        {
+          "question": "Write 38,000 m in scientific notation with 3 significant digits.",
+          "kind": "multiple_choice",
+          "choices": [
+            "3.80 × 10^4 m",
+            "3.8 × 10^4 m",
+            "3.800 × 10^4 m",
+            "38.0 × 10^3 m"
+          ],
+          "answer": "3.80 × 10^4 m",
+          "hints": [
+            "First write 38,000 as 3.8 × 10^4.",
+            "3.8 has 2 digits. How many trailing zeros should you add to reach 3 significant digits?"
+          ],
+          "solution": [
+            "38,000 = 3.8 × 10^4.",
+            "Add one trailing zero to 3.8 to show 3 significant digits: 3.80 × 10^4 m."
+          ],
+          "wrong": [
+            {
+              "answer": "3.8 × 10^4 m",
+              "feedback": "3.8 × 10^4 m has only 2 significant digits. Add one trailing zero to reach 3."
+            },
+            {
+              "answer": "3.800 × 10^4 m",
+              "feedback": "3.800 has 4 digits in its coefficient, which gives 4 significant digits instead of 3."
+            },
+            {
+              "answer": "38.0 × 10^3 m",
+              "feedback": "38.0 is not between 1 and 10. Move the decimal point one more place left and adjust the exponent."
+            }
+          ]
+        },
+        {
+          "question": "A stadium seats 64,820 people. Write this count in scientific notation with 2 significant digits.",
+          "kind": "multiple_choice",
+          "choices": [
+            "6.5 × 10^4",
+            "6.4 × 10^4",
+            "6.48 × 10^4",
+            "6.50 × 10^4"
+          ],
+          "answer": "6.5 × 10^4",
+          "hints": [
+            "First write 64,820 as 6.482 × 10^4.",
+            "Round 6.482 to 2 significant digits—look at the 8 right after 4."
+          ],
+          "solution": [
+            "Move the decimal point 4 places left: 6.482 × 10^4.",
+            "To round to 2 significant digits, look at the 3rd digit (8). Since 8 ≥ 5, round 4 up to 5: 6.5 × 10^4."
+          ],
+          "wrong": [
+            {
+              "answer": "6.4 × 10^4",
+              "feedback": "Check the deciding digit after 4: 8 is 5 or more, so round 4 up to 5."
+            },
+            {
+              "answer": "6.48 × 10^4",
+              "feedback": "6.48 has 3 significant digits. The question asks for 2 significant digits."
+            },
+            {
+              "answer": "6.50 × 10^4",
+              "feedback": "6.50 has 3 significant digits because of the trailing zero. Drop the trailing zero for 2 significant digits."
+            }
+          ]
+        }
+      ],
+      "mentor": "First get the decimal point and power of 10 right, THEN adjust the coefficient's length by rounding or adding trailing zeros!"
+    },
+    {
+      "heading": "Small decimals and rounding that carries over",
+      "read": [
+        "Tiny measurements like `0.00520 L` or `0.000487 s` use the exact same two steps, except the exponent on `10` is **negative** because the number is between `0` and `1`.",
+        "Move the decimal point right until one nonzero digit is in front (`5.20 × 10^-3 L` or `4.87 × 10^-4 s`). Notice how all leading zeros vanish, while any **significant trailing zero** stays right on the end of the coefficient!",
+        "Watch one tricky rounding case: what if rounding turns `4.98` (2 significant digits) into `5.0`, or turns `9.96 × 10^-2` (2 significant digits) into `10. × 10^-2`? For `4.98 → 5.0`, **keep the `.0`** so you still have 2 significant digits (`5.0 × 10^-3`). And if rounding gives `10.`, **re-normalize** `10. × 10^-2` to `1.0 × 10^-1` so `1 ≤ a < 10`!"
+      ],
+      "model": {
+        "caption": "Small decimals in scientific notation with target significant digits",
+        "rows": [
+          ["Measurement", "Target sig digits", "Coefficient step", "Scientific notation"],
+          ["0.0070 m", "2", "7.0 (keep trailing 0); exponent -3", "7.0 × 10^-3 m"],
+          ["0.000846 s", "2", "8.46 rounds to 8.5; exponent -4", "8.5 × 10^-4 s"],
+          ["0.00498 kg", "2", "4.98 rounds to 5.0 (keep .0!)", "5.0 × 10^-3 kg"],
+          ["0.0997 L", "2", "9.97 rounds to 10. → adjust to 1.0 × 10^-1", "1.0 × 10^-1 L"]
+        ]
+      },
+      "example": {
+        "problem": "Write 0.000360 g in scientific notation with 3 significant digits, and write 0.00996 m with 2 significant digits.",
+        "steps": [
+          {
+            "say": "For 0.000360 g, move the decimal point 4 places right to put it after 3: 3.60 × 10^-4 g.",
+            "why": "Leading zeros vanish, and the trailing zero stays to give 3 significant digits (3, 6, 0)."
+          },
+          {
+            "say": "For 0.00996 m, move the decimal point 3 places right: 9.96 × 10^-3 m.",
+            "why": "Start with 1 ≤ a < 10 and count 3 places right (two 0s and the 9)."
+          },
+          {
+            "say": "Round 9.96 to 2 significant digits: the 6 rounds 9.9 up to 10.0, giving 10. × 10^-3 m.",
+            "why": "Rounding 9 up carries into the ones place."
+          },
+          {
+            "say": "Re-normalize 10. × 10^-3 m by moving the decimal point 1 place left and adding 1 to the exponent: 1.0 × 10^-2 m.",
+            "why": "Check: 0.00996 m rounds to 0.010 m = 1.0 × 10^-2 m (2 significant digits)."
+          }
+        ],
+        "answer": "3.60 × 10^-4 g and 1.0 × 10^-2 m."
+      },
+      "try_it": [
+        {
+          "question": "Write 0.0080 L in scientific notation with 2 significant digits.",
+          "kind": "multiple_choice",
+          "choices": [
+            "8.0 × 10^-3 L",
+            "8 × 10^-3 L",
+            "8.00 × 10^-3 L",
+            "8.0 × 10^3 L"
+          ],
+          "answer": "8.0 × 10^-3 L",
+          "hints": [
+            "Move the decimal point 3 places right from 0.0080 to land after 8.",
+            "Keep the trailing zero in 8.0 so the coefficient has 2 significant digits, and use a negative exponent."
+          ],
+          "solution": [
+            "Move the decimal point 3 places right: 0.0080 → 8.0 × 10^-3.",
+            "8.0 has 2 significant digits (8 and 0)."
+          ],
+          "wrong": [
+            {
+              "answer": "8 × 10^-3 L",
+              "feedback": "Dropping the .0 leaves only 1 significant digit instead of 2."
+            },
+            {
+              "answer": "8.00 × 10^-3 L",
+              "feedback": "8.00 has 3 digits in its coefficient, giving 3 significant digits instead of 2."
+            },
+            {
+              "answer": "8.0 × 10^3 L",
+              "feedback": "0.0080 is less than 1, so the exponent on 10 must be negative."
+            }
+          ]
+        },
+        {
+          "question": "Write 0.00498 kg in scientific notation rounded to 2 significant digits.",
+          "kind": "multiple_choice",
+          "choices": [
+            "5.0 × 10^-3 kg",
+            "5 × 10^-3 kg",
+            "4.9 × 10^-3 kg",
+            "5.00 × 10^-3 kg"
+          ],
+          "answer": "5.0 × 10^-3 kg",
+          "hints": [
+            "Write 0.00498 as 4.98 × 10^-3 first.",
+            "Round 4.98 to 2 significant digits—don't drop the zero after the decimal point!"
+          ],
+          "solution": [
+            "0.00498 = 4.98 × 10^-3.",
+            "Rounding 4.98 to 2 significant digits (the 8 rounds 9 up) gives 5.0.",
+            "Keep the .0 to show 2 significant digits: 5.0 × 10^-3 kg."
+          ],
+          "wrong": [
+            {
+              "answer": "5 × 10^-3 kg",
+              "feedback": "5 × 10^-3 has only 1 significant digit. When 4.98 rounds to 5.0, keep the .0 to preserve 2 significant digits."
+            },
+            {
+              "answer": "4.9 × 10^-3 kg",
+              "feedback": "Check the deciding digit after 9: 8 is 5 or more, so round 4.9 up to 5.0."
+            },
+            {
+              "answer": "5.00 × 10^-3 kg",
+              "feedback": "5.00 has 3 significant digits, whereas the question asks for 2."
+            }
+          ]
+        }
+      ],
+      "mentor": "When rounding turns a 9 into a 0 (like 4.98 → 5.0), keep that zero! Dropping it erases a significant digit."
+    }
+  ],
+  "mistake": {
+    "problem": "Caleb wrote 56,000 m in scientific notation with 3 significant digits.",
+    "work": [
+      "Move the decimal point 4 places left: 56,000 → 5.6.",
+      "Drop the extra zeros.",
+      "Answer: 5.6 × 10^4 m."
+    ],
+    "what_went_wrong": "Caleb's coefficient 5.6 has only 2 digits, so 5.6 × 10^4 m shows 2 significant digits instead of 3.",
+    "fix": "Keep one trailing zero after 6 in the coefficient: 5.60 × 10^4 m. Now the coefficient has 3 digits (5, 6, 0), and the value is still 56,000 m."
+  },
+  "summary": [
+    "In proper scientific notation (a × 10^n with 1 ≤ |a| < 10), every digit in the coefficient a is significant—the power of 10 only sets place value.",
+    "To write a measurement with a target number of significant digits, convert to a × 10^n first, then either add trailing zeros after the decimal point in a or round a.",
+    "When rounding produces a trailing zero (like 4.98 → 5.0), keep the zero; if rounding gives 10., re-normalize to 1.0 and increase the exponent by 1."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "How many significant digits are in 3.050 × 10^-4 L?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Look only at the coefficient 3.050.",
+        "Every digit in the coefficient of scientific notation is significant."
+      ],
+      "solution": [
+        "Ignore 10^-4 when counting significant digits.",
+        "The coefficient 3.050 has 4 digits (3, 0, 5, 0), so there are 4 significant digits."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "Don't drop the final 0 in 3.050—trailing zeros after a decimal point in the coefficient are significant."
+        },
+        {
+          "answer": "2",
+          "feedback": "Both zeros in 3.050 are significant (one in-between, one trailing after a decimal point)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Write 72,000 g in scientific notation with 3 significant digits.",
+      "kind": "multiple_choice",
+      "choices": [
+        "7.20 × 10^4 g",
+        "7.2 × 10^4 g",
+        "7.200 × 10^4 g",
+        "72.0 × 10^3 g"
+      ],
+      "answer": "7.20 × 10^4 g",
+      "hints": [
+        "Write 72,000 as 7.2 × 10^4 first.",
+        "Add one trailing zero after 2 so the coefficient has 3 digits."
+      ],
+      "solution": [
+        "72,000 = 7.2 × 10^4.",
+        "Add one trailing zero to reach 3 significant digits: 7.20 × 10^4 g."
+      ],
+      "wrong": [
+        {
+          "answer": "7.2 × 10^4 g",
+          "feedback": "7.2 has only 2 significant digits. You need 3."
+        },
+        {
+          "answer": "7.200 × 10^4 g",
+          "feedback": "7.200 has 4 significant digits instead of 3."
+        },
+        {
+          "answer": "72.0 × 10^3 g",
+          "feedback": "72.0 is not less than 10, so this is not proper scientific notation."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Write 0.0006040 L in scientific notation, keeping all 4 significant digits.",
+      "kind": "multiple_choice",
+      "choices": [
+        "6.040 × 10^-4 L",
+        "6.04 × 10^-4 L",
+        "6.040 × 10^4 L",
+        "6.40 × 10^-4 L"
+      ],
+      "answer": "6.040 × 10^-4 L",
+      "hints": [
+        "Move the decimal point right until it sits right after 6.",
+        "Keep the in-between 0 AND the trailing 0 at the end."
+      ],
+      "solution": [
+        "Move the decimal point 4 places right: 0.0006040 → 6.040.",
+        "Because 0.0006040 is less than 1, use exponent -4: 6.040 × 10^-4 L."
+      ],
+      "wrong": [
+        {
+          "answer": "6.04 × 10^-4 L",
+          "feedback": "Dropping the trailing 0 reduces the significant digits from 4 to 3."
+        },
+        {
+          "answer": "6.040 × 10^4 L",
+          "feedback": "0.0006040 is a tiny decimal less than 1, so the exponent must be negative."
+        },
+        {
+          "answer": "6.40 × 10^-4 L",
+          "feedback": "Don't drop the in-between 0 between 6 and 4—6.40 is a different number!"
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Write 835,900 m in scientific notation rounded to 2 significant digits.",
+      "kind": "multiple_choice",
+      "choices": [
+        "8.4 × 10^5 m",
+        "8.3 × 10^5 m",
+        "8.36 × 10^5 m",
+        "8.40 × 10^5 m"
+      ],
+      "answer": "8.4 × 10^5 m",
+      "hints": [
+        "First write 835,900 as 8.359 × 10^5.",
+        "Round 8.359 to 2 significant digits—look at the 5 after 3."
+      ],
+      "solution": [
+        "Move the decimal point 5 places left: 8.359 × 10^5.",
+        "The 3rd digit is 5 (5 or more), so 3 rounds up to 4: 8.4 × 10^5 m."
+      ],
+      "wrong": [
+        {
+          "answer": "8.3 × 10^5 m",
+          "feedback": "Look at the digit after 3: 5 is 5 or more, so round 3 up to 4."
+        },
+        {
+          "answer": "8.36 × 10^5 m",
+          "feedback": "8.36 has 3 significant digits, whereas the question asks for 2."
+        },
+        {
+          "answer": "8.40 × 10^5 m",
+          "feedback": "8.40 has 3 significant digits because of the trailing zero."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A suspension bridge spans 40,000 m, measured to the nearest 100 m (so it has 3 significant digits). How should engineers write this length in scientific notation?",
+      "kind": "multiple_choice",
+      "choices": [
+        "4.00 × 10^4 m",
+        "4.0 × 10^4 m",
+        "4 × 10^4 m",
+        "4.000 × 10^4 m"
+      ],
+      "answer": "4.00 × 10^4 m",
+      "hints": [
+        "Convert 40,000 to scientific notation: 4 × 10^4.",
+        "How many digits must be in the coefficient to show 3 significant digits?"
+      ],
+      "solution": [
+        "40,000 = 4 × 10^4.",
+        "To show 3 significant digits (ten-thousands, thousands, and hundreds places), write 4.00 × 10^4 m."
+      ],
+      "wrong": [
+        {
+          "answer": "4.0 × 10^4 m",
+          "feedback": "4.0 shows only 2 significant digits (nearest 1,000 m), not 3."
+        },
+        {
+          "answer": "4 × 10^4 m",
+          "feedback": "4 shows only 1 significant digit."
+        },
+        {
+          "answer": "4.000 × 10^4 m",
+          "feedback": "4.000 shows 4 significant digits (nearest 10 m) instead of 3."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school district budgets $24,600 for each of 2 science labs. Write the total budget for both labs in scientific notation rounded to 2 significant digits.",
+      "kind": "multiple_choice",
+      "choices": [
+        "$4.9 × 10^4",
+        "$4.92 × 10^4",
+        "$5.0 × 10^4",
+        "$4.90 × 10^4"
+      ],
+      "answer": "$4.9 × 10^4",
+      "hints": [
+        "First multiply $24,600 × 2 to find the total budget.",
+        "Write the total in scientific notation, then round the coefficient to 2 significant digits."
+      ],
+      "solution": [
+        "Total budget: $24,600 × 2 = $49,200.",
+        "In scientific notation: $4.92 × 10^4.",
+        "Round 4.92 to 2 significant digits (2 < 5, so keep 9): $4.9 × 10^4."
+      ],
+      "wrong": [
+        {
+          "answer": "$4.92 × 10^4",
+          "feedback": "4.92 has 3 significant digits. Round to 2 significant digits as requested."
+        },
+        {
+          "answer": "$5.0 × 10^4",
+          "feedback": "Check the 3rd digit of 4.92: 2 is less than 5, so 4.92 does not round up to 5.0."
+        },
+        {
+          "answer": "$4.90 × 10^4",
+          "feedback": "Adding a trailing zero to 4.9 gives 3 significant digits instead of 2."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Under a microscope, a plant cell is measured as 0.0000250 m wide. Write this width in scientific notation keeping all significant digits.",
+      "kind": "multiple_choice",
+      "choices": [
+        "2.50 × 10^-5 m",
+        "2.5 × 10^-5 m",
+        "2.50 × 10^-4 m",
+        "2.50 × 10^5 m"
+      ],
+      "answer": "2.50 × 10^-5 m",
+      "hints": [
+        "Count how many places the decimal point moves right to land between 2 and 5.",
+        "Keep the trailing zero at the end of 0.0000250 because it is significant."
+      ],
+      "solution": [
+        "0.0000250 has 3 significant digits (2, 5, and the trailing 0).",
+        "Move the decimal point 5 places right (four 0s and the 2) → 2.50 × 10^-5 m."
+      ],
+      "wrong": [
+        {
+          "answer": "2.5 × 10^-5 m",
+          "feedback": "Don't drop the trailing 0 from 0.0000250—with a decimal point, that trailing zero is measured and significant."
+        },
+        {
+          "answer": "2.50 × 10^-4 m",
+          "feedback": "Count every jump of the decimal point: across four zeros after the decimal point AND past the 2 makes 5 places."
+        },
+        {
+          "answer": "2.50 × 10^5 m",
+          "feedback": "0.0000250 is much smaller than 1, so the exponent must be negative."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why can 4.50 × 10^4 m show 3 significant digits cleanly while standard form 45,000 m cannot?",
+      "kind": "multiple_choice",
+      "choices": [
+        "In 4.50 × 10^4, the decimal point in 4.50 marks that single trailing zero as significant while 10^4 holds the rest of the place value.",
+        "Standard form can never show more than 2 significant digits.",
+        "Multiplying by 10^4 adds 4 extra significant digits to 4.50.",
+        "Because 4.50 × 10^4 is a smaller number than 45,000."
+      ],
+      "answer": "In 4.50 × 10^4, the decimal point in 4.50 marks that single trailing zero as significant while 10^4 holds the rest of the place value.",
+      "hints": [
+        "Compare what 45,000 (2 sig digits) and 45,000. (5 sig digits) show in standard form.",
+        "How does separating the coefficient from 10^4 let you choose exactly which zeros are significant?"
+      ],
+      "solution": [
+        "In standard form, 45,000 has 2 significant digits and 45,000. has 5—there is no standard-form dot-free way to mark only 3 digits.",
+        "Scientific notation separates precision (4.50, 3 significant digits) from scale (10^4)."
+      ],
+      "wrong": [
+        {
+          "answer": "Standard form can never show more than 2 significant digits.",
+          "feedback": "Standard form can show many significant digits (like 45,200 with 3, or 45,000. with 5)—the problem is marking only SOME trailing zeros."
+        },
+        {
+          "answer": "Multiplying by 10^4 adds 4 extra significant digits to 4.50.",
+          "feedback": "The power of 10 never adds significant digits; only digits in the coefficient are significant."
+        },
+        {
+          "answer": "Because 4.50 × 10^4 is a smaller number than 45,000.",
+          "feedback": "4.50 × 10^4 equals 45,000—they have the exact same value."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Eli converted 0.000720 to scientific notation and wrote 7.2 × 10^-4. What went wrong?",
+      "kind": "multiple_choice",
+      "choices": [
+        "He dropped the significant trailing zero after 2, changing 3 significant digits into 2.",
+        "He should have used a positive exponent (+4) instead of -4.",
+        "He needed to keep the three leading zeros as 0.0072 × 10^-1.",
+        "He counted the decimal moves wrong; the exponent should be -3."
+      ],
+      "answer": "He dropped the significant trailing zero after 2, changing 3 significant digits into 2.",
+      "hints": [
+        "Count the significant digits in 0.000720 first.",
+        "Compare that count with the significant digits in 7.2 × 10^-4."
+      ],
+      "solution": [
+        "0.000720 has 3 significant digits: 7, 2, and the trailing 0 after the decimal point.",
+        "Writing 7.2 × 10^-4 drops that trailing zero, reducing the precision to 2 significant digits; it should be 7.20 × 10^-4."
+      ],
+      "wrong": [
+        {
+          "answer": "He should have used a positive exponent (+4) instead of -4.",
+          "feedback": "0.000720 is less than 1, so -4 is the right exponent."
+        },
+        {
+          "answer": "He needed to keep the three leading zeros as 0.0072 × 10^-1.",
+          "feedback": "0.0072 is less than 1, so it is not proper scientific notation, and leading zeros are never significant."
+        },
+        {
+          "answer": "He counted the decimal moves wrong; the exponent should be -3.",
+          "feedback": "Moving from 0.000720 to 7.20 crosses three zeros and the 7, which is 4 places (-4)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "How many significant digits are in 0.04090 s?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Start at the first nonzero digit (4).",
+        "With a decimal point, count from 4 all the way to the end."
+      ],
+      "solution": [
+        "Skip the two leading zeros (0.0).",
+        "Count 4, in-between 0, 9, and trailing decimal 0 → 4 significant digits."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "Count both the in-between 0 and the trailing 0 at the end of 0.04090."
+        },
+        {
+          "answer": "5",
+          "feedback": "Skip the zero right after the decimal point—it comes before 4, so it is a leading zero."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which number is 6.05 × 10^-3 in standard form?",
+      "kind": "multiple_choice",
+      "choices": [
+        "0.00605",
+        "0.0605",
+        "6,050",
+        "0.000605"
+      ],
+      "answer": "0.00605",
+      "hints": [
+        "A negative exponent (-3) means move the decimal point 3 places to the left.",
+        "Moving 1 place left puts it before 6; move 2 more places left and fill with zeros."
+      ],
+      "solution": [
+        "Start at 6.05 and move the decimal point 3 places left.",
+        "One place gives 0.605, two gives 0.0605, and three gives 0.00605."
+      ],
+      "wrong": [
+        {
+          "answer": "0.0605",
+          "feedback": "That moved the decimal point only 2 places left (6.05 × 10^-2). Move 3 places left for 10^-3."
+        },
+        {
+          "answer": "6,050",
+          "feedback": "A negative exponent makes a small decimal less than 1, not a large number."
+        },
+        {
+          "answer": "0.000605",
+          "feedback": "That moved the decimal point 4 places left instead of 3."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A grain of quartz sand has a mass of 0.000998 g. Write this mass in scientific notation rounded to 2 significant digits.",
+      "kind": "multiple_choice",
+      "choices": [
+        "1.0 × 10^-3 g",
+        "9.9 × 10^-4 g",
+        "10.0 × 10^-4 g",
+        "1.00 × 10^-3 g"
+      ],
+      "answer": "1.0 × 10^-3 g",
+      "hints": [
+        "First write 0.000998 in scientific notation: 9.98 × 10^-4.",
+        "Round 9.98 to 2 significant digits, then adjust if the coefficient reaches 10!"
+      ],
+      "solution": [
+        "0.000998 = 9.98 × 10^-4.",
+        "Rounding 9.98 to 2 significant digits (the 8 rounds 9.9 up) gives 10. × 10^-4.",
+        "Re-normalize so 1 ≤ a < 10: move the decimal point 1 place left to 1.0 and increase the exponent from -4 to -3 → 1.0 × 10^-3 g."
+      ],
+      "wrong": [
+        {
+          "answer": "9.9 × 10^-4 g",
+          "feedback": "Check the deciding digit (8) after 9.9—since 8 is 5 or more, round 9.9 up."
+        },
+        {
+          "answer": "10.0 × 10^-4 g",
+          "feedback": "10.0 is not less than 10. Move the decimal point one place left, increase the exponent by 1, and keep only 2 significant digits."
+        },
+        {
+          "answer": "1.00 × 10^-3 g",
+          "feedback": "1.00 has 3 significant digits, whereas the question asks for 2 significant digits."
+        }
+      ]
+    }
+  ]
+}

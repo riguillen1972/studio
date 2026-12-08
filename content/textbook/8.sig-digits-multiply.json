@@ -1,0 +1,724 @@
+{
+  "version": 2,
+  "skill_id": "8.sig-digits-multiply",
+  "title": "Significant digits when multiplying and dividing",
+  "hook": "You measure a rectangular garden bed as 4.25 m long and 1.3 m wide. Your calculator says the area is 4.25 × 1.3 = 5.525 m^2—claiming you know the area down to thousandths of a square meter, even though your width only had 2 digits! How many significant digits can you honestly keep when you multiply or divide measurements?",
+  "goal": "I can multiply and divide measurements and round the product or quotient to match the measurement with the fewest significant digits.",
+  "vocabulary": [
+    {
+      "term": "least precise measurement (for × and ÷)",
+      "meaning": "the measured value in a multiplication or division problem that has the fewest significant digits",
+      "example": "In 4.25 m × 1.3 m, 4.25 has 3 significant digits and 1.3 has 2, so 1.3 m is the least precise."
+    },
+    {
+      "term": "product",
+      "meaning": "the result of multiplying two or more numbers",
+      "example": "The raw product of 4.25 × 1.3 is 5.525, which rounds to 5.5 (2 significant digits)."
+    },
+    {
+      "term": "quotient",
+      "meaning": "the result of dividing one number by another",
+      "example": "The raw quotient of 46.8 ÷ 2.5 is 18.72, which rounds to 19 (2 significant digits)."
+    },
+    {
+      "term": "exact number",
+      "meaning": "a counted whole number or defined conversion factor with unlimited significant digits",
+      "example": "In 5 × 12.7 g, the count 5 is exact and does not limit the answer's significant digits."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Round 0.006483 to 2 significant digits.",
+      "kind": "numeric",
+      "answer": "0.0065",
+      "hints": [
+        "Leading zeros before 6 do not count. Start counting significant digits at 6.",
+        "The 2nd significant digit is 4, and the deciding digit after it is 8."
+      ],
+      "solution": [
+        "Start at 6: 6 (1st), 4 (2nd). Keep the leading 0.00 placeholders.",
+        "The deciding digit is 8 (5 or more), so 4 rounds up to 5 → 0.0065."
+      ],
+      "wrong": [
+        {
+          "answer": "0.0064",
+          "feedback": "Look at the deciding digit after 4: 8 is 5 or more, so round 4 up to 5."
+        },
+        {
+          "answer": "0.01",
+          "feedback": "Remember that leading zeros in 0.00 do not count as significant digits—start counting at 6."
+        }
+      ]
+    },
+    {
+      "question": "Round 74,390 to 2 significant digits.",
+      "kind": "numeric",
+      "answer": "74000",
+      "hints": [
+        "Count 2 significant digits from the left: 7 (1st), 4 (2nd).",
+        "Look at the 3 after 4, then replace the remaining digits with placeholder zeros."
+      ],
+      "solution": [
+        "The 2nd significant digit is 4, and the deciding digit is 3 (less than 5), so 4 stays 4.",
+        "Replace 3, 9, and 0 with placeholder zeros: 74000 (74,000)."
+      ],
+      "wrong": [
+        {
+          "answer": "74",
+          "feedback": "74 is a thousand times too small! Keep placeholder zeros so 7 stays in the ten-thousands place."
+        },
+        {
+          "answer": "75000",
+          "feedback": "Check the deciding digit after 4: 3 is less than 5, so 4 stays the same."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "The rule for multiplying measurements",
+      "read": [
+        "When you multiply measurements, your final answer can never claim more precision than the roughest measurement you used. Here is the **multiplication rule**: count the **significant digits** in each measured factor, multiply as usual, and **round the product to the fewest significant digits** among the factors.",
+        "Be careful! Unlike adding or subtracting decimals, multiplying does **not** match decimal places—it matches the **total number of significant digits**. For example, `12.5 cm` (3 significant digits) × `4.1 cm` (2 significant digits) gives `51.25 cm^2`, which rounds to `51 cm^2` (2 significant digits)."
+      ],
+      "model": {
+        "caption": "Rounding products to match the factor with the fewest significant digits",
+        "rows": [
+          ["Multiplication", "Sig digits in each factor", "Keep", "Raw product", "Rounded product"],
+          ["3.42 m × 1.8 m", "3 and 2", "2", "6.156 m^2", "6.2 m^2"],
+          ["12.5 cm × 4.1 cm", "3 and 2", "2", "51.25 cm^2", "51 cm^2"],
+          ["0.245 kg × 3.12 kg", "3 and 3", "3", "0.7644 kg^2", "0.764 kg^2"]
+        ]
+      },
+      "example": {
+        "problem": "A rectangular solar panel is 2.35 m long and 1.4 m wide. Find its area using the correct number of significant digits.",
+        "steps": [
+          {
+            "say": "Count significant digits in each factor: 2.35 m has 3, and 1.4 m has 2.",
+            "why": "The smaller count (2) limits how many significant digits the product can have."
+          },
+          {
+            "say": "Multiply the measurements: 2.35 × 1.4 = 3.29 m^2.",
+            "why": "Compute the full raw product before rounding."
+          },
+          {
+            "say": "Round 3.29 to 2 significant digits: the 9 rounds 2 up to 3, giving 3.3 m^2.",
+            "why": "The area is reported to 2 significant digits to match 1.4 m."
+          }
+        ],
+        "answer": "The area of the solar panel is 3.3 m^2."
+      },
+      "try_it": [
+        {
+          "question": "A rectangular sticker is 6.45 cm long and 2.3 cm wide. What is its area in square centimeters, rounded to the correct number of significant digits?",
+          "kind": "numeric",
+          "answer": "15",
+          "hints": [
+            "How many significant digits are in 6.45 cm and in 2.3 cm?",
+            "Multiply 6.45 × 2.3 = 14.835, then round to 2 significant digits."
+          ],
+          "solution": [
+            "6.45 has 3 significant digits; 2.3 has 2 significant digits → keep 2.",
+            "6.45 × 2.3 = 14.835.",
+            "Round 14.835 to 2 significant digits (8 ≥ 5 rounds 4 up): 15."
+          ],
+          "wrong": [
+            {
+              "answer": "14.835",
+              "feedback": "14.835 is the raw calculator product. Round it to 2 significant digits to match 2.3 cm."
+            },
+            {
+              "answer": "14.8",
+              "feedback": "14.8 has 3 significant digits, whereas 2.3 cm has only 2 significant digits."
+            },
+            {
+              "answer": "14",
+              "feedback": "Check the deciding digit after 4: 8 is 5 or more, so round the 4 up by 1."
+            }
+          ]
+        },
+        {
+          "question": "Multiply 0.42 m × 1.35 m and enter the product rounded to the correct number of significant digits.",
+          "kind": "numeric",
+          "answer": "0.57",
+          "hints": [
+            "Remember leading zeros don't count: 0.42 has 2 significant digits, and 1.35 has 3.",
+            "Compute 0.42 × 1.35 = 0.567, then round to 2 significant digits."
+          ],
+          "solution": [
+            "0.42 has 2 significant digits; 1.35 has 3 → keep 2.",
+            "0.42 × 1.35 = 0.567.",
+            "Start at 5 and keep 2 digits (5, 6); the 7 rounds 6 up → 0.57."
+          ],
+          "wrong": [
+            {
+              "answer": "0.567",
+              "feedback": "Round the raw product to 2 significant digits because 0.42 has only 2 significant digits."
+            },
+            {
+              "answer": "0.6",
+              "feedback": "The leading 0 before the decimal point is not significant, so 0.6 has only 1 significant digit instead of 2."
+            },
+            {
+              "answer": "0.56",
+              "feedback": "Look at the deciding digit after 6: 7 is 5 or more, so round 6 up."
+            }
+          ]
+        }
+      ],
+      "mentor": "Count significant digits in every factor BEFORE you even start multiplying—that tells you right away how many digits your final answer gets!"
+    },
+    {
+      "heading": "Dividing measurements and keeping trailing zeros",
+      "read": [
+        "Division follows the **exact same rule** as multiplication: count the significant digits in both measurements, divide, and **round the quotient to the smaller number of significant digits**.",
+        "Watch out for **trailing zeros** after dividing! For instance, `15.6 g ÷ 3.90 cm^3` divides cleanly to `4`, yet both `15.6` and `3.90` have **3** significant digits. Write `4.00 g/cm^3` (not `4 g/cm^3`) so the quotient still shows 3 significant digits!",
+        "When the quotient is a repeating or long decimal like `46.8 ÷ 2.5 = 18.72`, round it cleanly to match the least precise measurement (`2` significant digits → `19`)."
+      ],
+      "model": {
+        "caption": "Rounding quotients to the fewest significant digits",
+        "rows": [
+          ["Division", "Sig digits", "Keep", "Raw quotient", "Final quotient"],
+          ["28.5 m ÷ 4.2 s", "3 and 2", "2", "6.7857… m/s", "6.8 m/s"],
+          ["15.6 g ÷ 3.90 cm^3", "3 and 3", "3", "4 g/cm^3", "4.00 g/cm^3"],
+          ["0.168 kg ÷ 0.40 L", "3 and 2", "2", "0.42 kg/L", "0.42 kg/L"]
+        ]
+      },
+      "example": {
+        "problem": "A cyclist rides 46.8 km in 2.5 hours. Find the average speed in km/h with the correct number of significant digits.",
+        "steps": [
+          {
+            "say": "Count significant digits: 46.8 km has 3, and 2.5 hours has 2.",
+            "why": "2.5 has fewer significant digits, so the quotient must have 2 significant digits."
+          },
+          {
+            "say": "Divide: 46.8 ÷ 2.5 = 18.72 km/h.",
+            "why": "Find the exact quotient first before rounding."
+          },
+          {
+            "say": "Round 18.72 to 2 significant digits: the 7 rounds 8 up to 9, giving 19 km/h.",
+            "why": "19 has 2 significant digits, matching 2.5 hours."
+          }
+        ],
+        "answer": "The average speed is 19 km/h."
+      },
+      "try_it": [
+        {
+          "question": "A rock sample has a mass of 39.6 g and a volume of 6.4 cm^3. Find its density (mass ÷ volume) in g/cm^3 with the correct number of significant digits.",
+          "kind": "numeric",
+          "answer": "6.2",
+          "hints": [
+            "39.6 has 3 significant digits, and 6.4 has 2.",
+            "Compute 39.6 ÷ 6.4 = 6.1875, then round to 2 significant digits."
+          ],
+          "solution": [
+            "39.6 has 3 significant digits; 6.4 has 2 → keep 2.",
+            "39.6 ÷ 6.4 = 6.1875.",
+            "Round 6.1875 to 2 significant digits (8 ≥ 5 rounds 1 up): 6.2."
+          ],
+          "wrong": [
+            {
+              "answer": "6.1875",
+              "feedback": "Round the raw quotient to 2 significant digits to match 6.4 cm^3."
+            },
+            {
+              "answer": "6.19",
+              "feedback": "6.19 has 3 significant digits, whereas 6.4 cm^3 has only 2."
+            },
+            {
+              "answer": "6.1",
+              "feedback": "Check the deciding digit after 1: 8 is 5 or more, so round 1 up to 2."
+            }
+          ]
+        },
+        {
+          "question": "Divide 18.0 m ÷ 4.50 s and write the speed with the correct number of significant digits.",
+          "kind": "multiple_choice",
+          "choices": [
+            "4.00 m/s",
+            "4.0 m/s",
+            "4 m/s",
+            "4.000 m/s"
+          ],
+          "answer": "4.00 m/s",
+          "hints": [
+            "Count the significant digits in both 18.0 and 4.50 (trailing zeros after a decimal point count!).",
+            "18.0 ÷ 4.50 = 4, and you need 3 significant digits."
+          ],
+          "solution": [
+            "18.0 has 3 significant digits, and 4.50 has 3 significant digits → keep 3.",
+            "18.0 ÷ 4.50 = 4.",
+            "Add two trailing zeros after the decimal point to show 3 significant digits: 4.00 m/s."
+          ],
+          "wrong": [
+            {
+              "answer": "4 m/s",
+              "feedback": "4 shows only 1 significant digit, even though both 18.0 and 4.50 have 3 significant digits."
+            },
+            {
+              "answer": "4.0 m/s",
+              "feedback": "4.0 shows only 2 significant digits. Both measurements have 3 significant digits."
+            },
+            {
+              "answer": "4.000 m/s",
+              "feedback": "4.000 has 4 significant digits, which is more than the 3 significant digits in 18.0 and 4.50."
+            }
+          ]
+        }
+      ],
+      "mentor": "Calculators love to hide trailing zeros! If 18.0 ÷ 4.50 prints as 4 on your screen, put those significant zeros back."
+    },
+    {
+      "heading": "Multi-step calculations and exact numbers",
+      "read": [
+        "When a problem has **more than one multiplication or division step**, follow two extra habits:",
+        "**1. Don't round until the very end.** Keep all (or extra) digits during intermediate steps, and round for significant digits **only once** at the end. Rounding after every step can push your final digit off by 1!",
+        "**2. Never let exact numbers limit precision.** Counted items (like `5` lab weights or `4` sides) and defined conversions (like `100 cm = 1 m`) are **exact numbers** with unlimited significant digits. Only **measurements** limit the significant digits of your answer."
+      ],
+      "model": {
+        "caption": "Handling multi-step problems and exact counts",
+        "rows": [
+          ["Calculation", "What limits sig digits?", "Keep", "Result"],
+          ["2.44 m × 1.3 m × 1.4 m", "1.3 m and 1.4 m (2 each)", "2", "4.4408 → 4.4 m^3 (don't round 3.172 early!)"],
+          ["5 identical blocks × 12.7 g", "12.7 g (5 is an exact count!)", "3", "63.5 g (not 60 g)"]
+        ]
+      },
+      "example": {
+        "problem": "Find the volume of a box measuring 2.44 m by 1.3 m by 1.4 m, and find the total mass of 4 identical bricks each measured at 2.15 kg.",
+        "steps": [
+          {
+            "say": "For the box, multiply all three measurements without rounding early: 2.44 × 1.3 = 3.172, and 3.172 × 1.4 = 4.4408 m^3.",
+            "why": "Wait until the final step to round—rounding 3.172 early to 3.2 would give 3.2 × 1.4 = 4.48 → 4.5, which is off!"
+          },
+          {
+            "say": "1.3 and 1.4 each have 2 significant digits, so round 4.4408 to 2 significant digits: 4.4 m^3.",
+            "why": "Rounding once at the end gives the accurate result."
+          },
+          {
+            "say": "For the bricks, multiply 4 × 2.15 kg = 8.60 kg. Notice 4 is an exact count, so 2.15 kg (3 significant digits) sets the precision.",
+            "why": "Exact counts have unlimited significant digits; keep 3 significant digits (8.60 kg)."
+          }
+        ],
+        "answer": "The box volume is 4.4 m^3, and the total mass of the 4 bricks is 8.60 kg."
+      },
+      "try_it": [
+        {
+          "question": "A wooden block measures 3.18 cm by 1.4 cm by 1.6 cm. Multiply all three dimensions without rounding early, then round the volume to the correct number of significant digits (in cm^3).",
+          "kind": "numeric",
+          "answer": "7.1",
+          "hints": [
+            "First multiply 3.18 × 1.4 × 1.6 without rounding in between.",
+            "3.18 × 1.4 × 1.6 = 7.1232. How many significant digits should you keep?"
+          ],
+          "solution": [
+            "3.18 has 3 significant digits; 1.4 and 1.6 each have 2 → keep 2.",
+            "3.18 × 1.4 = 4.452, and 4.452 × 1.6 = 7.1232.",
+            "Round 7.1232 to 2 significant digits (2 < 5): 7.1."
+          ],
+          "wrong": [
+            {
+              "answer": "7.1232",
+              "feedback": "Round your final product to 2 significant digits to match 1.4 cm and 1.6 cm."
+            },
+            {
+              "answer": "7.12",
+              "feedback": "7.12 has 3 significant digits, whereas 1.4 cm and 1.6 cm have only 2."
+            },
+            {
+              "answer": "7.2",
+              "feedback": "It looks like you rounded 3.18 × 1.4 early to 4.5 before multiplying by 1.6. Keep all digits until the very end!"
+            }
+          ]
+        },
+        {
+          "question": "5 identical lab weights each have a measured mass of 12.7 g. What is their total mass in grams, rounded to the correct number of significant digits?",
+          "kind": "numeric",
+          "answer": "63.5",
+          "hints": [
+            "Is 5 an approximate measurement or an exact count of weights?",
+            "Exact counts have unlimited significant digits, so 12.7 g sets the precision."
+          ],
+          "solution": [
+            "5 is an exact count (unlimited significant digits); 12.7 g has 3 significant digits.",
+            "5 × 12.7 = 63.5 g, which already has 3 significant digits."
+          ],
+          "wrong": [
+            {
+              "answer": "60",
+              "feedback": "5 is an exact count of identical weights, not a 1-significant-digit measurement! Use 12.7 g's 3 significant digits."
+            },
+            {
+              "answer": "64",
+              "feedback": "Because 5 is exact and 12.7 has 3 significant digits, keep 3 significant digits rather than rounding to 2."
+            }
+          ]
+        }
+      ],
+      "mentor": "Two golden habits: keep every calculator digit until the finish line, and never let an exact count steal your significant digits!"
+    }
+  ],
+  "mistake": {
+    "problem": "Maya multiplied 8.42 cm × 2.3 cm to find the area of a card.",
+    "work": [
+      "8.42 × 2.3 = 19.366 cm^2.",
+      "8.42 has 3 significant digits, so keep 3 digits.",
+      "Answer: 19.4 cm^2."
+    ],
+    "what_went_wrong": "Maya kept the LARGER count of significant digits (3) instead of the FEWER count. Because 2.3 cm has only 2 significant digits, the product cannot have 3 significant digits.",
+    "fix": "Match the factor with the fewest significant digits (2.3 has 2). Round 19.366 to 2 significant digits: 19 cm^2."
+  },
+  "summary": [
+    "When multiplying or dividing measurements, round the final answer to the same number of significant digits as the measurement with the fewest significant digits.",
+    "Keep significant trailing zeros when a rounded decimal quotient or product lands cleanly (like 4.00 or 8.60).",
+    "Keep extra digits during intermediate steps and round only at the end; exact counts and defined conversions do not limit significant digits."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Multiply 4.18 m × 2.6 m and enter the answer rounded to the correct number of significant digits.",
+      "kind": "numeric",
+      "answer": "11",
+      "hints": [
+        "4.18 has 3 significant digits; 2.6 has 2.",
+        "4.18 × 2.6 = 10.868. Round to 2 significant digits."
+      ],
+      "solution": [
+        "Keep 2 significant digits (matching 2.6).",
+        "4.18 × 2.6 = 10.868.",
+        "The 3rd digit is 8 (≥ 5), so 10 rounds up to 11."
+      ],
+      "wrong": [
+        {
+          "answer": "10.868",
+          "feedback": "Round the raw product to 2 significant digits to match 2.6 m."
+        },
+        {
+          "answer": "10.9",
+          "feedback": "10.9 has 3 significant digits, whereas 2.6 m has only 2."
+        },
+        {
+          "answer": "10",
+          "feedback": "Check the 3rd digit of 10.868: 8 is 5 or more, so round 10 up."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Divide 32.4 ÷ 1.85 and enter the quotient rounded to the correct number of significant digits.",
+      "kind": "numeric",
+      "answer": "17.5",
+      "hints": [
+        "Count significant digits in both 32.4 and 1.85.",
+        "32.4 ÷ 1.85 ≈ 17.5135…. Round to 3 significant digits."
+      ],
+      "solution": [
+        "Both 32.4 and 1.85 have 3 significant digits → keep 3.",
+        "32.4 ÷ 1.85 = 17.5135….",
+        "The 4th digit is 1 (< 5), so 17.5135… rounds to 17.5."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "Both 32.4 and 1.85 have 3 significant digits, so keep 3 digits instead of rounding to 2."
+        },
+        {
+          "answer": "17.51",
+          "feedback": "17.51 has 4 significant digits; round to 3 significant digits."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Multiply 0.064 × 0.352 and enter the product rounded to the correct number of significant digits.",
+      "kind": "numeric",
+      "answer": "0.023",
+      "hints": [
+        "Leading zeros don't count: 0.064 has 2 significant digits, and 0.352 has 3.",
+        "0.064 × 0.352 = 0.022528. Start counting significant digits at the first 2."
+      ],
+      "solution": [
+        "0.064 has 2 significant digits; 0.352 has 3 → keep 2.",
+        "0.064 × 0.352 = 0.022528.",
+        "Start at the first 2: 2 (1st), 2 (2nd). The next digit is 5, so round up → 0.023."
+      ],
+      "wrong": [
+        {
+          "answer": "0.022528",
+          "feedback": "Round the raw product to 2 significant digits to match 0.064."
+        },
+        {
+          "answer": "0.022",
+          "feedback": "Look at the digit after the second 2 in 0.022528: it is 5, so round up."
+        },
+        {
+          "answer": "0.02",
+          "feedback": "Remember leading zeros (0.0) don't count, so 0.02 has only 1 significant digit instead of 2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Divide 14.4 g ÷ 2.40 cm^3 and choose the answer with the correct number of significant digits.",
+      "kind": "multiple_choice",
+      "choices": [
+        "6.00 g/cm^3",
+        "6.0 g/cm^3",
+        "6 g/cm^3",
+        "6.000 g/cm^3"
+      ],
+      "answer": "6.00 g/cm^3",
+      "hints": [
+        "Count significant digits in 14.4 and in 2.40 (remember trailing zeros after a decimal point count).",
+        "14.4 ÷ 2.40 = 6. Add trailing zeros after the decimal point to show 3 significant digits."
+      ],
+      "solution": [
+        "14.4 has 3 significant digits, and 2.40 has 3 significant digits → keep 3.",
+        "14.4 ÷ 2.40 = 6, written with 3 significant digits as 6.00 g/cm^3."
+      ],
+      "wrong": [
+        {
+          "answer": "6 g/cm^3",
+          "feedback": "6 has only 1 significant digit, whereas both 14.4 and 2.40 have 3."
+        },
+        {
+          "answer": "6.0 g/cm^3",
+          "feedback": "6.0 shows 2 significant digits. The trailing zero in 2.40 is significant, so both numbers have 3."
+        },
+        {
+          "answer": "6.000 g/cm^3",
+          "feedback": "6.000 has 4 significant digits, which is more than 3."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A rectangular science fair poster is 0.85 m wide and 1.42 m tall. What is its area in square meters, rounded to the correct number of significant digits?",
+      "kind": "numeric",
+      "answer": "1.2",
+      "hints": [
+        "0.85 has 2 significant digits, and 1.42 has 3.",
+        "Multiply 0.85 × 1.42 = 1.207, then round to 2 significant digits."
+      ],
+      "solution": [
+        "0.85 has 2 significant digits; 1.42 has 3 → keep 2.",
+        "0.85 × 1.42 = 1.207.",
+        "Round 1.207 to 2 significant digits (the 3rd digit 0 < 5): 1.2."
+      ],
+      "wrong": [
+        {
+          "answer": "1.207",
+          "feedback": "Round the raw product to 2 significant digits to match 0.85 m."
+        },
+        {
+          "answer": "1.21",
+          "feedback": "1.21 has 3 significant digits, whereas 0.85 m has only 2."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A wooden shipping crate measures 1.25 m long, 0.84 m wide, and 0.62 m tall. Find its volume (length × width × height) in cubic meters, keeping all digits until the end and rounding to the correct number of significant digits.",
+      "kind": "numeric",
+      "answer": "0.65",
+      "hints": [
+        "Multiply 1.25 × 0.84 × 0.62 without rounding after the first multiplication.",
+        "1.25 × 0.84 × 0.62 = 0.651. Round to match the factor with the fewest significant digits (0.84 and 0.62 each have 2)."
+      ],
+      "solution": [
+        "1.25 has 3 significant digits; 0.84 and 0.62 each have 2 → keep 2.",
+        "1.25 × 0.84 = 1.05, and 1.05 × 0.62 = 0.651.",
+        "Round 0.651 to 2 significant digits (1 < 5): 0.65."
+      ],
+      "wrong": [
+        {
+          "answer": "0.651",
+          "feedback": "Round the final volume to 2 significant digits to match 0.84 m and 0.62 m."
+        },
+        {
+          "answer": "0.68",
+          "feedback": "It looks like you rounded 1.05 early to 1.1 before multiplying by 0.62. Keep all digits until the very end!"
+        },
+        {
+          "answer": "0.7",
+          "feedback": "The leading 0 before the decimal point is not significant, so 0.7 has only 1 significant digit instead of 2."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A car travels 158.5 km using 11.2 L of fuel. What is its fuel efficiency (distance ÷ fuel) in km/L, rounded to the correct number of significant digits?",
+      "kind": "numeric",
+      "answer": "14.2",
+      "hints": [
+        "158.5 has 4 significant digits, and 11.2 has 3.",
+        "Divide 158.5 ÷ 11.2 ≈ 14.1517…, then round to 3 significant digits."
+      ],
+      "solution": [
+        "158.5 has 4 significant digits; 11.2 has 3 → keep 3.",
+        "158.5 ÷ 11.2 = 14.1517….",
+        "The 4th digit is 5 (≥ 5), so 14.1517… rounds to 14.2."
+      ],
+      "wrong": [
+        {
+          "answer": "14",
+          "feedback": "11.2 has 3 significant digits, so keep 3 significant digits instead of rounding to 2."
+        },
+        {
+          "answer": "14.15",
+          "feedback": "14.15 has 4 significant digits, which is more than 11.2 L's 3 significant digits."
+        },
+        {
+          "answer": "14.1",
+          "feedback": "Look at the 4th digit of 14.1517…: 5 is 5 or more, so round 1 up to 2."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why should the answer to 12.6 cm × 2.0 cm have 2 significant digits, while the answer to 12.6 cm × 2 (for 2 identical ribbon pieces) has 3 significant digits?",
+      "kind": "multiple_choice",
+      "choices": [
+        "2.0 cm is a measurement with 2 significant digits that limits precision, whereas 2 pieces is an exact count with unlimited significant digits.",
+        "Because 2 is a whole number and whole numbers always have 3 significant digits.",
+        "Because 2.0 has a decimal point, which always removes 1 significant digit.",
+        "Both answers should have 2 significant digits because 2 is smaller than 12.6."
+      ],
+      "answer": "2.0 cm is a measurement with 2 significant digits that limits precision, whereas 2 pieces is an exact count with unlimited significant digits.",
+      "hints": [
+        "Tell apart a measurement (with a unit like cm) and an exact count of items.",
+        "Which one limits significant digits when multiplying?"
+      ],
+      "solution": [
+        "2.0 cm is a measured length with 2 significant digits, so 12.6 cm × 2.0 cm rounds to 2 significant digits (25 cm^2).",
+        "2 identical pieces is an exact count (unlimited significant digits), so 12.6 cm (3 significant digits) controls the precision: 25.2 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "Because 2 is a whole number and whole numbers always have 3 significant digits.",
+          "feedback": "An exact count doesn't have 3 significant digits—it has UNLIMITED significant digits, so 12.6 cm sets the precision to 3."
+        },
+        {
+          "answer": "Because 2.0 has a decimal point, which always removes 1 significant digit.",
+          "feedback": "The decimal point in 2.0 actually gives it 2 significant digits instead of 1."
+        },
+        {
+          "answer": "Both answers should have 2 significant digits because 2 is smaller than 12.6.",
+          "feedback": "The size of a number doesn't set significant digits—its precision (measured vs. exact count) does."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Kai computed 4.25 m × 1.6 m = 6.8 m^2, then changed his answer to 6.80 m^2 \"to match the 3 significant digits in 4.25 m.\" Why was 6.8 m^2 already right?",
+      "kind": "multiple_choice",
+      "choices": [
+        "When multiplying, the product must match the FEWEST significant digits (1.6 m has 2), not the most (4.25 m has 3).",
+        "Zeros can never be written at the end of an area measurement.",
+        "Because 6.80 is a different numerical value from 6.8.",
+        "1.6 m has 1 decimal place, and products always match decimal places."
+      ],
+      "answer": "When multiplying, the product must match the FEWEST significant digits (1.6 m has 2), not the most (4.25 m has 3).",
+      "hints": [
+        "Count the significant digits in 4.25 m and in 1.6 m.",
+        "Does multiplication use the largest count or the smallest count of significant digits?"
+      ],
+      "solution": [
+        "4.25 m has 3 significant digits, and 1.6 m has 2 significant digits.",
+        "The product cannot be more precise than 1.6 m, so it must have 2 significant digits: 6.8 m^2."
+      ],
+      "wrong": [
+        {
+          "answer": "Zeros can never be written at the end of an area measurement.",
+          "feedback": "Trailing zeros ARE written when 3 significant digits are actually needed (for example, 4.25 m × 1.60 m = 6.80 m^2)."
+        },
+        {
+          "answer": "Because 6.80 is a different numerical value from 6.8.",
+          "feedback": "6.80 and 6.8 have the exact same numerical value—they differ in precision (3 vs. 2 significant digits)."
+        },
+        {
+          "answer": "1.6 m has 1 decimal place, and products always match decimal places.",
+          "feedback": "Decimal places control addition/subtraction, whereas multiplication/division always matches total significant digits."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Round 0.004738 to 2 significant digits.",
+      "kind": "numeric",
+      "answer": "0.0047",
+      "hints": [
+        "Skip the leading zeros before 4.",
+        "Count 4 (1st) and 7 (2nd); check the deciding digit 3."
+      ],
+      "solution": [
+        "Start at 4: 4 (1st), 7 (2nd).",
+        "The deciding digit is 3 (< 5), so keep 7 and drop 38 → 0.0047."
+      ],
+      "wrong": [
+        {
+          "answer": "0.0048",
+          "feedback": "Check the deciding digit after 7: 3 is less than 5, so 7 stays 7."
+        },
+        {
+          "answer": "0.0",
+          "feedback": "Leading zeros do not count as significant digits—start counting at 4."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Round 28,640 to 2 significant digits.",
+      "kind": "numeric",
+      "answer": "29000",
+      "hints": [
+        "Count 2 significant digits from the left: 2 (1st), 8 (2nd).",
+        "Check the deciding digit 6, round the thousands digit up, and replace the remaining digits with placeholder zeros."
+      ],
+      "solution": [
+        "The 2nd significant digit is 8, and the deciding digit is 6 (≥ 5), so 8 rounds up to 9.",
+        "Fill the remaining places with placeholder zeros: 29000 (29,000)."
+      ],
+      "wrong": [
+        {
+          "answer": "28000",
+          "feedback": "Look at the deciding digit after 8: 6 is 5 or more, so round 8 up to 9."
+        },
+        {
+          "answer": "29",
+          "feedback": "Don't drop the placeholder zeros! Keep the rounded digits in the ten-thousands and thousands places with zeros after them."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A rectangular aluminum block measures 3.42 cm by 2.50 cm by 1.8 cm and has a measured mass of 43.8 g. Find its density (mass ÷ volume) in g/cm^3, keeping all digits until the very end and rounding to the correct number of significant digits.",
+      "kind": "numeric",
+      "answer": "2.8",
+      "hints": [
+        "First find the exact volume: 3.42 × 2.50 × 1.8. Do NOT round the volume yet!",
+        "Divide 43.8 by the full volume (15.39), then round to match the measurement with the fewest significant digits (1.8 cm has 2)."
+      ],
+      "solution": [
+        "Count significant digits in all four measurements: 3.42 (3), 2.50 (3), 1.8 (2), 43.8 (3) → keep 2.",
+        "Volume without rounding: 3.42 × 2.50 × 1.8 = 15.39 cm^3.",
+        "Density = 43.8 ÷ 15.39 = 2.84600… g/cm^3.",
+        "Round 2.846… to 2 significant digits (4 < 5): 2.8."
+      ],
+      "wrong": [
+        {
+          "answer": "2.85",
+          "feedback": "2.85 has 3 significant digits, whereas 1.8 cm has only 2 significant digits."
+        },
+        {
+          "answer": "2.9",
+          "feedback": "It looks like you rounded the volume 15.39 early to 15 before dividing. Keep all digits of the volume until the final step!"
+        },
+        {
+          "answer": "0.35",
+          "feedback": "Density is mass ÷ volume (43.8 ÷ 15.39), not volume ÷ mass."
+        }
+      ]
+    }
+  ]
+}

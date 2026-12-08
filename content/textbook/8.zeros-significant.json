@@ -1,0 +1,704 @@
+{
+  "version": 2,
+  "skill_id": "8.zeros-significant",
+  "title": "Zeros and significant digits",
+  "hook": "At a robotics scrimmage, one team records a wheel gap as 0.00450 m, another measures the track length as 1,200 m, and a third logs a lap time as 3.040 s. Each measurement uses zeros in different places—some actually measured by a tool, and others acting as placeholders. How can you sort out every zero cleanly without guessing?",
+  "goal": "I can classify leading, in-between, and trailing zeros and accurately count significant digits in numbers like 0.00450, 1,200, and 3.040.",
+  "vocabulary": [
+    {
+      "term": "leading zero",
+      "meaning": "a zero to the left of the first nonzero digit, used only to hold decimal place value",
+      "example": "In 0.00450, the first three zeros (before 4) are leading zeros and are never significant."
+    },
+    {
+      "term": "in-between zero",
+      "meaning": "a zero located between two nonzero digits (or two significant digits)",
+      "example": "In 3.040 and 40,500, the zero between nonzero digits is an in-between zero and is always significant."
+    },
+    {
+      "term": "trailing zero",
+      "meaning": "a zero at the right end of a number after all nonzero digits",
+      "example": "In 3.040, the final 0 is after a decimal point (significant); in 1,200 with no decimal point, the two end zeros are placeholders (not significant)."
+    },
+    {
+      "term": "explicit decimal point",
+      "meaning": "a decimal point written at the end of a whole number to show that its trailing zeros were measured",
+      "example": "1,200 has 2 significant digits, while 1,200. has 4 significant digits."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "How many significant digits are in 5,048 meters?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Every nonzero digit (1–9) is significant.",
+        "What about the 0 trapped between 5 and 4?"
+      ],
+      "solution": [
+        "5, 4, and 8 are nonzero digits, so all three are significant.",
+        "The 0 sits between 5 and 4, so it is an in-between zero and also counts.",
+        "Total: 4 significant digits."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "Don't skip the 0 in the hundreds place—an in-between zero trapped between nonzero digits is always significant."
+        }
+      ]
+    },
+    {
+      "question": "How many significant digits are in 0.0083 liters?",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "Scan from left to right and find the first nonzero digit.",
+        "Leading zeros to the left of 8 only hold place value and do not count."
+      ],
+      "solution": [
+        "The three zeros in 0.00 are leading zeros before 8, so they are not significant.",
+        "Only 8 and 3 count: 2 significant digits."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "Zeros after the decimal point that come BEFORE the first nonzero digit (8) are still leading zeros and do not count."
+        },
+        {
+          "answer": "5",
+          "feedback": "Skip all leading zeros to the left of 8—only measured digits count."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Sorting zeros by position: leading, in-between, trailing",
+      "read": [
+        "When a measurement has zeros in two or three different spots—like `0.00450` or `3.040`—treat each zero by its **position** rather than trying to apply one rule to the whole number.",
+        "Scan from **left to right**: any zeros **before the first nonzero digit** are **leading zeros** (never significant). Any zeros **between nonzero digits** are **in-between zeros** (always significant). Any zeros **after the last nonzero digit** are **trailing zeros** (significant if there is a decimal point, not significant if there is no decimal point).",
+        "Notice how `3.040` has TWO different zeros: the first `0` is trapped between `3` and `4` (**in-between**, counts), and the final `0` is at the end of a decimal (**trailing with a decimal point**, counts). All four digits are significant!"
+      ],
+      "model": {
+        "caption": "Classifying every zero in a mixed-zero measurement",
+        "rows": [
+          ["Number", "Leading zeros (skip)", "In-between zeros (count)", "Trailing zeros", "Significant digits"],
+          ["0.05040", "0.0 (2 zeros)", "0 between 5 and 4 (1 zero)", "final 0 (decimal → counts)", "4 (5, 0, 4, 0)"],
+          ["40,700", "none", "0 between 4 and 7 (1 zero)", "00 at end (no decimal → skip)", "3 (4, 0, 7)"],
+          ["3.040", "none", "0 between 3 and 4 (1 zero)", "final 0 (decimal → counts)", "4 (3, 0, 4, 0)"]
+        ]
+      },
+      "example": {
+        "problem": "Count the significant digits in 0.00450 m and 3.040 s.",
+        "steps": [
+          {
+            "say": "In 0.00450 m, skip the three leading zeros (0.00) before 4.",
+            "why": "Leading zeros to the left of the first nonzero digit never count."
+          },
+          {
+            "say": "Count 4 and 5, plus the trailing 0 at the right end because 0.00450 has a decimal point.",
+            "why": "A trailing zero after a decimal point was measured, so it is significant: 3 significant digits."
+          },
+          {
+            "say": "In 3.040 s, count 3 and 4, the in-between 0 between them, and the trailing 0 at the end (decimal point present).",
+            "why": "Both the in-between zero and the trailing decimal zero count: 4 significant digits."
+          }
+        ],
+        "answer": "0.00450 m has 3 significant digits, and 3.040 s has 4 significant digits."
+      },
+      "try_it": [
+        {
+          "question": "How many significant digits are in 0.0306 kg?",
+          "kind": "numeric",
+          "answer": "3",
+          "hints": [
+            "Skip the leading zeros before 3.",
+            "Is the 0 between 3 and 6 a leading zero or an in-between zero?"
+          ],
+          "solution": [
+            "The first two zeros (0.0) are leading zeros and do not count.",
+            "Starting at 3: 3, the in-between 0, and 6 are all significant.",
+            "Total: 3 significant digits."
+          ],
+          "wrong": [
+            {
+              "answer": "2",
+              "feedback": "Don't skip the 0 between 3 and 6—that one is an in-between zero, so it is significant."
+            },
+            {
+              "answer": "4",
+              "feedback": "Ignore the zero right after the decimal point; it comes before 3, so it is a leading zero."
+            }
+          ]
+        },
+        {
+          "question": "How many significant digits are in 7.020 s?",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "There are no leading zeros here. Check both zeros separately.",
+            "The first 0 is between 7 and 2, and the second 0 is a trailing zero in a number with a decimal point."
+          ],
+          "solution": [
+            "7 and 2 are nonzero digits.",
+            "The first 0 is an in-between zero (counts), and the final 0 is a trailing zero with a decimal point (counts).",
+            "Total: 4 significant digits."
+          ],
+          "wrong": [
+            {
+              "answer": "2",
+              "feedback": "Check both zeros: one sits between 7 and 2, and the other is a trailing zero after a decimal point."
+            },
+            {
+              "answer": "3",
+              "feedback": "Be careful not to drop either zero—in-between zeros always count, and trailing zeros count when there is a decimal point."
+            }
+          ]
+        }
+      ],
+      "mentor": "Never lump all zeros together! Look at each zero's spot—before the first nonzero digit, between nonzero digits, or at the very end."
+    },
+    {
+      "heading": "Trailing zeros in whole numbers: 1,200 vs. 1,200.",
+      "read": [
+        "Whole numbers ending in zeros—like `1,200`—cause more confusion than any other type. Without a decimal point (`1,200`), those two trailing zeros are placeholders showing the `1` is in the thousands place and the `2` is in the hundreds place. So `1,200` has **2** significant digits.",
+        "What if a tool actually measured `1,200` to the nearest `1` unit? Scientists sometimes write an **explicit decimal point** at the end: `1,200.`. That dot tells you all trailing zeros up to the decimal point were measured, giving `1,200.` **4** significant digits!",
+        "Also keep your eye on **in-between zeros** inside big whole numbers: in `10,200`, the `0` between `1` and `2` **does** count (in-between zero), while the two trailing zeros at the end **do not** count—giving **3** significant digits."
+      ],
+      "model": {
+        "caption": "How a decimal point and in-between zeros affect whole numbers",
+        "rows": [
+          ["Number", "Decimal point?", "Which digits are significant?", "Count"],
+          ["1,200", "No", "1, 2 (trailing zeros are placeholders)", "2"],
+          ["1,200.", "Yes (explicit)", "1, 2, 0, 0 (all zeros up to decimal point count)", "4"],
+          ["1,200.0", "Yes", "1, 2, 0, 0, 0", "5"],
+          ["10,200", "No", "1, 0, 2 (middle 0 counts; end 00 do not)", "3"],
+          ["10,200.", "Yes (explicit)", "1, 0, 2, 0, 0", "5"]
+        ]
+      },
+      "example": {
+        "problem": "Compare the number of significant digits in 24,000, 20,400, and 24,000.",
+        "steps": [
+          {
+            "say": "24,000 has no decimal point, so drop the three trailing zeros: 2 and 4 give 2 significant digits.",
+            "why": "Without a decimal point, trailing zeros in a whole number are placeholders."
+          },
+          {
+            "say": "20,400 has no decimal point, so drop the two trailing zeros—yet keep the 0 between 2 and 4: 2, 0, 4 give 3 significant digits.",
+            "why": "In-between zeros always count, even in whole numbers without a decimal point."
+          },
+          {
+            "say": "24,000. has an explicit decimal point at the end, so all three trailing zeros count: 2, 4, 0, 0, 0 give 5 significant digits.",
+            "why": "Writing a decimal point at the end marks every trailing zero to its left as measured."
+          }
+        ],
+        "answer": "24,000 has 2 significant digits, 20,400 has 3, and 24,000. has 5."
+      },
+      "try_it": [
+        {
+          "question": "How many significant digits are in 1,200 meters?",
+          "kind": "numeric",
+          "answer": "2",
+          "hints": [
+            "Look for a decimal point in 1,200.",
+            "Without a decimal point, trailing zeros at the end of a whole number are placeholders."
+          ],
+          "solution": [
+            "1 and 2 are nonzero digits.",
+            "Because 1,200 has no decimal point, the two trailing zeros are not significant.",
+            "Total: 2 significant digits."
+          ],
+          "wrong": [
+            {
+              "answer": "4",
+              "feedback": "There is no decimal point in 1,200, so the trailing zeros hold place value rather than showing precision."
+            },
+            {
+              "answer": "3",
+              "feedback": "Without a decimal point or scientific notation, neither of the two trailing zeros counts."
+            }
+          ]
+        },
+        {
+          "question": "How many significant digits are in 5,400. grams? (Notice the decimal point at the end.)",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "Notice the explicit decimal point after the last zero.",
+            "When a decimal point is written, trailing zeros to its left are significant."
+          ],
+          "solution": [
+            "5 and 4 are nonzero digits.",
+            "The explicit decimal point makes both trailing zeros significant.",
+            "Total: 4 significant digits."
+          ],
+          "wrong": [
+            {
+              "answer": "2",
+              "feedback": "Look closely at the end of 5,400.—that explicit decimal point tells you the trailing zeros were measured."
+            }
+          ]
+        }
+      ],
+      "mentor": "Spot the dot! A single decimal point at the end of 1,200. turns two placeholder zeros into measured digits."
+    },
+    {
+      "heading": "The start-to-stop method for tricky numbers",
+      "read": [
+        "Here is a fast, reliable shortcut called the **start-to-stop method** that handles every kind of zero in one clean pass:",
+        "**Step 1 (Where to start):** Move from left to right and start at the **first nonzero digit**. (That skips every leading zero automatically!)",
+        "**Step 2 (Where to stop):** Look for a decimal point anywhere in the number. If there **IS** a decimal point, count **every digit all the way to the very end** (catching both in-between zeros and trailing zeros). If there is **NO** decimal point, stop at the **last nonzero digit** (catching in-between zeros and skipping trailing placeholder zeros)."
+      ],
+      "model": {
+        "caption": "Start-to-stop method on tricky mixed-zero numbers",
+        "rows": [
+          ["Number", "Start (1st nonzero)", "Decimal point?", "Stop at…", "Significant digits"],
+          ["0.00450", "4", "Yes", "the very end (final 0)", "4, 5, 0 → 3"],
+          ["0.05020", "5", "Yes", "the very end (final 0)", "5, 0, 2, 0 → 4"],
+          ["30,400", "3", "No", "last nonzero (4)", "3, 0, 4 → 3"],
+          ["30,400.", "3", "Yes", "the very end (final 0)", "3, 0, 4, 0, 0 → 5"]
+        ]
+      },
+      "example": {
+        "problem": "Use the start-to-stop method to count significant digits in 0.07050 and 805,000.",
+        "steps": [
+          {
+            "say": "For 0.07050, start at 7 (the first nonzero digit).",
+            "why": "Skipping 0.0 drops both leading zeros right away."
+          },
+          {
+            "say": "0.07050 has a decimal point, so count everything from 7 to the end: 7, 0, 5, 0.",
+            "why": "With a decimal point, every digit from the first nonzero digit onward is significant: 4 significant digits."
+          },
+          {
+            "say": "For 805,000, start at 8. There is no decimal point, so stop at the last nonzero digit (5): 8, 0, 5.",
+            "why": "Stopping at the last nonzero digit keeps the in-between 0 and drops the three trailing placeholder zeros: 3 significant digits."
+          }
+        ],
+        "answer": "0.07050 has 4 significant digits, and 805,000 has 3 significant digits."
+      },
+      "try_it": [
+        {
+          "question": "How many significant digits are in 0.00450 m?",
+          "kind": "numeric",
+          "answer": "3",
+          "hints": [
+            "Start at the first nonzero digit: 4.",
+            "There is a decimal point, so count from 4 all the way to the end."
+          ],
+          "solution": [
+            "Start at 4 (skipping the three leading zeros in 0.00).",
+            "Because there is a decimal point, count to the end: 4, 5, 0.",
+            "Total: 3 significant digits."
+          ],
+          "wrong": [
+            {
+              "answer": "2",
+              "feedback": "Don't drop the trailing 0 at the end—with a decimal point, trailing zeros after a nonzero digit count."
+            },
+            {
+              "answer": "5",
+              "feedback": "Start at the first nonzero digit (4), not after the decimal point—leading zeros before 4 never count."
+            },
+            {
+              "answer": "6",
+              "feedback": "Leading zeros before the first nonzero digit are placeholders and do not count."
+            }
+          ]
+        },
+        {
+          "question": "How many significant digits are in 602,000 km?",
+          "kind": "numeric",
+          "answer": "3",
+          "hints": [
+            "Start at 6. Is there a decimal point?",
+            "Without a decimal point, stop counting at the last nonzero digit (2)."
+          ],
+          "solution": [
+            "Start at 6. There is no decimal point, so stop at the last nonzero digit, 2.",
+            "Digits counted: 6, 0, 2 → 3 significant digits."
+          ],
+          "wrong": [
+            {
+              "answer": "2",
+              "feedback": "The 0 between 6 and 2 is an in-between zero, so it is part of the span from 6 to 2 and counts."
+            },
+            {
+              "answer": "6",
+              "feedback": "Without a decimal point, the three trailing zeros at the end are placeholders, so stop at 2."
+            }
+          ]
+        }
+      ],
+      "mentor": "Start at the first nonzero digit; if there's a decimal point go to the end, and if not stop at the last nonzero digit. That one rule solves every zero problem!"
+    }
+  ],
+  "mistake": {
+    "problem": "Leo counted the significant digits in 0.02050 g.",
+    "work": [
+      "Zeros don't count as significant digits—only 1 through 9 count.",
+      "The nonzero digits are 2 and 5.",
+      "Answer: 2 significant digits."
+    ],
+    "what_went_wrong": "Leo treated every zero as a placeholder. In fact, only leading zeros (0.0) are always placeholders. In-between zeros always count, and trailing zeros count whenever there is a decimal point.",
+    "fix": "Start at 2 (first nonzero digit) and count to the end because there is a decimal point: 2, 0, 5, 0 gives 4 significant digits."
+  },
+  "summary": [
+    "Leading zeros (before the first nonzero digit) are never significant; in-between zeros (between significant digits) are always significant.",
+    "Trailing zeros are significant when a number has a decimal point (including an explicit dot like 1,200.), and not significant in a whole number without a decimal point (like 1,200).",
+    "Start-to-stop shortcut: start at the first nonzero digit; go all the way to the end if there is a decimal point, or stop at the last nonzero digit if there isn't."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "How many significant digits are in 0.00805 cm?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Start at the first nonzero digit (8).",
+        "With a decimal point, count from 8 to the end: 8, 0, 5."
+      ],
+      "solution": [
+        "The three zeros in 0.00 are leading zeros (skip).",
+        "8, the in-between 0, and 5 all count: 3 significant digits."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "The zero between 8 and 5 is an in-between zero, so it counts."
+        },
+        {
+          "answer": "5",
+          "feedback": "Don't count the two zeros right after the decimal point—any zero before 8 is a leading zero."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "How many significant digits are in 4.080 L?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Start at 4. Does 4.080 have a decimal point?",
+        "Count every digit from 4 to the end."
+      ],
+      "solution": [
+        "4 and 8 are nonzero, the middle 0 is an in-between zero, and the final 0 is a trailing zero after a decimal point.",
+        "All 4 digits are significant."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "Both zeros here are significant: one is between 4 and 8, and one is a trailing zero with a decimal point."
+        },
+        {
+          "answer": "3",
+          "feedback": "Check the trailing zero at the end—because there is a decimal point, it counts too."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "How many significant digits are in 36,000 meters?",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "Is there a decimal point in 36,000?",
+        "Without a decimal point, stop at the last nonzero digit."
+      ],
+      "solution": [
+        "Start at 3 and stop at 6 (no decimal point).",
+        "The three trailing zeros are placeholders: 2 significant digits."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "Without a decimal point, trailing zeros in a whole number are placeholders, not significant."
+        },
+        {
+          "answer": "3",
+          "feedback": "Without a decimal point or scientific notation, none of the three trailing zeros count."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "How many significant digits are in 0.09040 kg?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Skip the leading zeros before 9.",
+        "From 9 to the end, there is a decimal point—count every digit from 9 onward."
+      ],
+      "solution": [
+        "Skip the two leading zeros (0.0).",
+        "Count from 9 to the end: 9, 0, 4, 0 → 4 significant digits."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "Remember that the trailing 0 at the right end of a decimal number is significant."
+        },
+        {
+          "answer": "5",
+          "feedback": "Don't include the zero right after the decimal point—it comes before 9, so it is a leading zero."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A drone's GPS logs three measurements: 0.050 km, 50.0 m, and 5,000 cm. Which measurement has the most significant digits?",
+      "kind": "multiple_choice",
+      "choices": [
+        "50.0 m",
+        "0.050 km",
+        "5,000 cm",
+        "All three have the same number of significant digits."
+      ],
+      "answer": "50.0 m",
+      "hints": [
+        "Count the significant digits in each measurement using the start-to-stop method.",
+        "0.050 starts at 5; 50.0 starts at 5; 5,000 has no decimal point."
+      ],
+      "solution": [
+        "0.050 km: leading zeros skip, 5 and trailing 0 count → 2 significant digits.",
+        "50.0 m: starts at 5 with a decimal point, so 5, 0, 0 → 3 significant digits.",
+        "5,000 cm: no decimal point, so only 5 counts → 1 significant digit.",
+        "50.0 m has the most significant digits (3)."
+      ],
+      "wrong": [
+        {
+          "answer": "0.050 km",
+          "feedback": "The first two zeros in 0.050 are leading zeros (they don't count), leaving only 2 significant digits."
+        },
+        {
+          "answer": "5,000 cm",
+          "feedback": "Without a decimal point, all three trailing zeros in 5,000 are placeholders, leaving only 1 significant digit."
+        },
+        {
+          "answer": "All three have the same number of significant digits.",
+          "feedback": "Even though all three represent the same distance, count the significant digits in each one separately—they do not all have the same count."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "In chemistry lab, a student records a salt mass as 0.0320 g and a water volume as 250. mL (with the decimal point). What is the sum of the significant digits in both measurements?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Find the significant digits in 0.0320 g first, then in 250. mL.",
+        "Remember the explicit decimal point in 250. mL makes its trailing 0 significant."
+      ],
+      "solution": [
+        "0.0320 g: skip leading 0.0, count 3, 2, 0 → 3 significant digits.",
+        "250. mL: explicit decimal point means 2, 5, 0 all count → 3 significant digits.",
+        "Sum: 3 + 3 = 6."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "Check both trailing zeros carefully: 0.0320 has a decimal point AND 250. has an explicit decimal point."
+        },
+        {
+          "answer": "8",
+          "feedback": "Don't count the two leading zeros in 0.0320—start at the first nonzero digit, 3."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "An electronic race gate displays a swimmer's time as 12.040 s, while a parent's stopwatch shows 12.0 s. How many significant digits are in each measurement?",
+      "kind": "multiple_choice",
+      "choices": [
+        "12.040 s has 5, and 12.0 s has 3.",
+        "12.040 s has 4, and 12.0 s has 2.",
+        "12.040 s has 3, and 12.0 s has 2.",
+        "12.040 s has 5, and 12.0 s has 2."
+      ],
+      "answer": "12.040 s has 5, and 12.0 s has 3.",
+      "hints": [
+        "Both numbers start with nonzero digits and have decimal points.",
+        "With a decimal point, count from the first nonzero digit all the way to the end."
+      ],
+      "solution": [
+        "12.040 s has no leading zeros and a decimal point, so all digits 1, 2, 0, 4, 0 count (5 significant digits).",
+        "12.0 s has a decimal point, so 1, 2, 0 count (3 significant digits)."
+      ],
+      "wrong": [
+        {
+          "answer": "12.040 s has 4, and 12.0 s has 2.",
+          "feedback": "Don't drop trailing zeros after a decimal point—they show how finely the timer measured."
+        },
+        {
+          "answer": "12.040 s has 3, and 12.0 s has 2.",
+          "feedback": "In-between zeros and decimal trailing zeros are both significant."
+        },
+        {
+          "answer": "12.040 s has 5, and 12.0 s has 2.",
+          "feedback": "Check 12.0 s again: the trailing 0 after the decimal point is significant."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does 0.00450 have 3 significant digits instead of 5 or 2?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The three zeros before 4 are leading placeholders (not significant), while 4, 5, and the trailing 0 after the decimal point are measured digits.",
+        "All zeros after a decimal point are significant, so only the first zero before the decimal point is skipped.",
+        "Only nonzero digits count in decimals, plus 1 bonus digit for the decimal point.",
+        "Trailing zeros never count, so only the middle zeros count."
+      ],
+      "answer": "The three zeros before 4 are leading placeholders (not significant), while 4, 5, and the trailing 0 after the decimal point are measured digits.",
+      "hints": [
+        "Separate the zeros in 0.00450 into leading zeros (before 4) and the trailing zero (after 5).",
+        "Leading zeros never count; trailing zeros count when there is a decimal point."
+      ],
+      "solution": [
+        "The three zeros in 0.00 sit before the first nonzero digit (4), so they are leading zeros and do not count.",
+        "The trailing 0 after 5 is at the right end of a decimal number, so it was measured and counts along with 4 and 5 (3 significant digits)."
+      ],
+      "wrong": [
+        {
+          "answer": "All zeros after a decimal point are significant, so only the first zero before the decimal point is skipped.",
+          "feedback": "Zeros after the decimal point that come BEFORE the first nonzero digit (like the two 0s in 0.00450) are still leading zeros."
+        },
+        {
+          "answer": "Only nonzero digits count in decimals, plus 1 bonus digit for the decimal point.",
+          "feedback": "There is no 'bonus digit' rule—each zero follows its position rule."
+        },
+        {
+          "answer": "Trailing zeros never count, so only the middle zeros count.",
+          "feedback": "Trailing zeros DO count when a number has a decimal point."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Mia says 40,500 has 2 significant digits because \"zeros in a whole number without a decimal point never count.\" What mistake did Mia make?",
+      "kind": "multiple_choice",
+      "choices": [
+        "She forgot that the 0 between 4 and 5 is an in-between zero, which always counts.",
+        "She forgot that all trailing zeros in whole numbers are always significant.",
+        "She should have counted only 1 significant digit.",
+        "She missed that 40,500 has a hidden decimal point at the end."
+      ],
+      "answer": "She forgot that the 0 between 4 and 5 is an in-between zero, which always counts.",
+      "hints": [
+        "Look at the two kinds of zeros in 40,500: one is between 4 and 5, and two are at the right end.",
+        "Stop at the last nonzero digit (5) when there is no decimal point."
+      ],
+      "solution": [
+        "In 40,500, the two trailing zeros at the end do not count because there is no decimal point.",
+        "However, the 0 between 4 and 5 is an in-between zero, which ALWAYS counts, giving 3 significant digits (4, 0, 5)."
+      ],
+      "wrong": [
+        {
+          "answer": "She forgot that all trailing zeros in whole numbers are always significant.",
+          "feedback": "Trailing zeros in a whole number without a decimal point are NOT significant—the issue is the middle zero."
+        },
+        {
+          "answer": "She should have counted only 1 significant digit.",
+          "feedback": "Both 4 and 5 are nonzero digits, and the 0 between them is also significant."
+        },
+        {
+          "answer": "She missed that 40,500 has a hidden decimal point at the end.",
+          "feedback": "An explicit decimal point is only there if it is actually written (like 40,500.)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which measurement has 4 significant digits?",
+      "kind": "multiple_choice",
+      "choices": [
+        "4.020 m",
+        "0.0420 m",
+        "4,200 m",
+        "0.420 m"
+      ],
+      "answer": "4.020 m",
+      "hints": [
+        "Count significant digits in each choice by starting at the first nonzero digit.",
+        "Remember: leading zeros before 4 never count."
+      ],
+      "solution": [
+        "4.020 m: starts at 4 with a decimal point → 4, 0, 2, 0 (4 significant digits).",
+        "0.0420 m and 0.420 m each have 3 significant digits; 4,200 m has 2."
+      ],
+      "wrong": [
+        {
+          "answer": "0.0420 m",
+          "feedback": "Skip the leading zeros before 4—only 4, 2, and the final 0 count (3 significant digits)."
+        },
+        {
+          "answer": "4,200 m",
+          "feedback": "Without a decimal point, the two trailing zeros in 4,200 are placeholders (2 significant digits)."
+        },
+        {
+          "answer": "0.420 m",
+          "feedback": "The leading 0 before the decimal point doesn't count, leaving 4, 2, 0 (3 significant digits)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "How many significant digits are in 90.07 grams?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "9 and 7 are nonzero digits.",
+        "Both zeros sit between 9 and 7."
+      ],
+      "solution": [
+        "9 and 7 are nonzero digits, and both zeros between them are in-between zeros.",
+        "Total: 4 significant digits."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "Both zeros are trapped between 9 and 7 (in-between zeros), so both of them count."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Which choice orders these four measurements from FEWEST to MOST significant digits: 0.0070, 70,200, 7.020, 70,200.?",
+      "kind": "multiple_choice",
+      "choices": [
+        "0.0070, 70,200, 7.020, 70,200.",
+        "70,200, 0.0070, 7.020, 70,200.",
+        "0.0070, 7.020, 70,200, 70,200.",
+        "7.020, 0.0070, 70,200, 70,200."
+      ],
+      "answer": "0.0070, 70,200, 7.020, 70,200.",
+      "hints": [
+        "Count the significant digits of each number separately using the start-to-stop method.",
+        "Compare 0.0070 (starts at 7), 70,200 (no decimal point), 7.020 (has decimal point), and 70,200. (explicit decimal point)."
+      ],
+      "solution": [
+        "0.0070 → 7 and trailing 0 = 2 significant digits.",
+        "70,200 → 7, in-between 0, 2 (stop at 2) = 3 significant digits.",
+        "7.020 → 7, 0, 2, 0 = 4 significant digits.",
+        "70,200. → explicit decimal point keeps all 5 digits = 5 significant digits.",
+        "Order from fewest to most: 0.0070 (2), 70,200 (3), 7.020 (4), 70,200. (5)."
+      ],
+      "wrong": [
+        {
+          "answer": "70,200, 0.0070, 7.020, 70,200.",
+          "feedback": "Check 70,200 carefully: the 0 between 7 and 2 is an in-between zero, so 70,200 has 3 significant digits, more than 0.0070 (2)."
+        },
+        {
+          "answer": "0.0070, 7.020, 70,200, 70,200.",
+          "feedback": "Without a decimal point, the last two zeros in 70,200 do not count (3 significant digits), whereas 7.020 has 4."
+        },
+        {
+          "answer": "7.020, 0.0070, 70,200, 70,200.",
+          "feedback": "Don't ignore the zeros in 7.020—both the in-between 0 and the trailing decimal 0 count (4 significant digits)."
+        }
+      ]
+    }
+  ]
+}
