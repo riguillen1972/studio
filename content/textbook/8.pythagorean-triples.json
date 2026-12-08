@@ -1,0 +1,747 @@
+{
+  "version": 2,
+  "skill_id": "8.pythagorean-triples",
+  "title": "Pythagorean triples",
+  "hook": "Need to find the hypotenuse of a right triangle with legs 24 cm and 32 cm without squaring huge numbers? Look closer: 24 is 3 × 8 and 32 is 4 × 8—so the third side must be 5 × 8 = 40 cm! Special whole-number sets called Pythagorean triples let you spot right-triangle sides in seconds.",
+  "goal": "I can recognize common Pythagorean triples (3-4-5, 5-12-13, 8-15-17, and 7-24-25) and their multiples, and use them to find missing sides quickly.",
+  "vocabulary": [
+    {
+      "term": "Pythagorean triple",
+      "meaning": "three positive whole numbers a, b, and c that satisfy a^2 + b^2 = c^2",
+      "example": "3-4-5 and 5-12-13 are Pythagorean triples because 3^2 + 4^2 = 5^2 and 5^2 + 12^2 = 13^2."
+    },
+    {
+      "term": "primitive triple",
+      "meaning": "a Pythagorean triple whose three numbers share no common factor greater than 1",
+      "example": "3-4-5 is primitive, whereas 6-8-10 is a multiple of 3-4-5 (2 times each side)."
+    },
+    {
+      "term": "scale factor",
+      "meaning": "the whole number you multiply every side of a triple by to form a larger right triangle",
+      "example": "Multiplying 3-4-5 by a scale factor of 4 gives the triple 12-16-20."
+    },
+    {
+      "term": "converse",
+      "meaning": "reversing an if-then rule to test whether three known side lengths form a right triangle",
+      "example": "Because 10^2 + 24^2 = 26^2, a 10-24-26 triangle has a 90° angle."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Do side lengths 9 cm, 12 cm, and 15 cm form a right triangle?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Yes, because 9^2 + 12^2 = 225 and 15^2 = 225",
+        "No, because 9^2 + 12^2 = 225 is not equal to 15^2",
+        "No, because 9 + 12 = 21 is greater than 15",
+        "Yes, because 9 + 12 = 21 is greater than 15"
+      ],
+      "answer": "Yes, because 9^2 + 12^2 = 225 and 15^2 = 225",
+      "hints": [
+        "Use the Converse of the Pythagorean theorem: put the longest side (15) in c and compare a^2 + b^2 with c^2.",
+        "Compute 9^2 + 12^2 = 81 + 144 and compare it with 15^2 = 225."
+      ],
+      "solution": [
+        "Put the longest side in c: a = 9, b = 12, c = 15.",
+        "a^2 + b^2 = 81 + 144 = 225.",
+        "c^2 = 15^2 = 225.",
+        "Since 225 = 225, the sides form a right triangle."
+      ],
+      "wrong": [
+        {
+          "answer": "No, because 9^2 + 12^2 = 225 is not equal to 15^2",
+          "feedback": "Check 15 × 15 carefully: 15^2 is 225, which matches 9^2 + 12^2."
+        },
+        {
+          "answer": "No, because 9 + 12 = 21 is greater than 15",
+          "feedback": "9 + 12 > 15 only confirms those lengths can form a triangle—to test for a 90° right angle, compare a^2 + b^2 with c^2."
+        },
+        {
+          "answer": "Yes, because 9 + 12 = 21 is greater than 15",
+          "feedback": "9 + 12 > 15 holds for every triangle (even acute or obtuse ones). To prove it is a RIGHT triangle, check a^2 + b^2 = c^2."
+        }
+      ]
+    },
+    {
+      "question": "A carpenter measures a triangular frame with sides 7 ft, 10 ft, and 12 ft. Is the largest corner a 90° right angle?",
+      "kind": "multiple_choice",
+      "choices": [
+        "No, because 7^2 + 10^2 = 149 while 12^2 = 144",
+        "Yes, because 7^2 + 10^2 = 144 = 12^2",
+        "No, because 7 + 10 = 17 is larger than 12",
+        "Yes, because 7, 10, and 12 can form a triangle"
+      ],
+      "answer": "No, because 7^2 + 10^2 = 149 while 12^2 = 144",
+      "hints": [
+        "Put the longest side (12) in the c spot.",
+        "Compute 7^2 + 10^2 = 49 + 100 and compare with 12^2 = 144."
+      ],
+      "solution": [
+        "a^2 + b^2 = 7^2 + 10^2 = 49 + 100 = 149.",
+        "c^2 = 12^2 = 144.",
+        "Since 149 ≠ 144, the largest corner is NOT a 90° right angle."
+      ],
+      "wrong": [
+        {
+          "answer": "Yes, because 7^2 + 10^2 = 144 = 12^2",
+          "feedback": "Recheck 7^2 + 10^2: 49 + 100 = 149, which does not equal 144."
+        },
+        {
+          "answer": "No, because 7 + 10 = 17 is larger than 12",
+          "feedback": "The two shorter sides adding up to more than the longest side allows a triangle to exist—it does not decide whether it is a right triangle. Compare squares!"
+        },
+        {
+          "answer": "Yes, because 7, 10, and 12 can form a triangle",
+          "feedback": "Most triangles are acute or obtuse rather than right triangles. Test a^2 + b^2 = c^2 to check for 90°."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "The four classic Pythagorean triples",
+      "read": [
+        "Most right triangles have irrational square roots for at least one side. A **Pythagorean triple** is a special trio of **three positive whole numbers** `(a, b, c)` where `a^2 + b^2 = c^2`.",
+        "Four core **primitive triples** show up everywhere in middle-school math, carpentry, and engineering: **`3-4-5`**, **`5-12-13`**, **`8-15-17`**, and **`7-24-25`**.",
+        "One rule never changes: the **largest number** in a triple is always the **hypotenuse `c`**, and the two smaller numbers are the **legs**. Also notice that `3-4-5` is the *only* triple made of consecutive whole numbers!"
+      ],
+      "model": {
+        "caption": "The four most common Pythagorean triples",
+        "rows": [
+          ["Triple (a-b-c)", "Check a^2 + b^2 = c^2", "Where you see it"],
+          ["3-4-5", "9 + 16 = 25 = 5^2", "Carpenters' 3-4-5 corner check"],
+          ["5-12-13", "25 + 144 = 169 = 13^2", "Roof trusses and ladders"],
+          ["8-15-17", "64 + 225 = 289 = 17^2", "Ramps and wall braces"],
+          ["7-24-25", "49 + 576 = 625 = 25^2", "Tall poles and flag cables"]
+        ]
+      },
+      "example": {
+        "problem": "Use a Pythagorean triple to find the missing leg of a right triangle with hypotenuse 17 m and one leg 15 m, without computing large squares.",
+        "steps": [
+          {
+            "say": "Match the known sides (leg 15, hypotenuse 17) to the four classic triples.",
+            "why": "Check which triple has 17 as its hypotenuse (largest number) and 15 as a leg."
+          },
+          {
+            "say": "8-15-17 has leg 15 and hypotenuse 17, so the missing leg is 8 m.",
+            "why": "The two smaller numbers in the triple are the two legs."
+          },
+          {
+            "say": "Verify quickly: 8^2 + 15^2 = 64 + 225 = 289 = 17^2. ✓",
+            "why": "Checking a^2 + b^2 = c^2 confirms the triple fits."
+          }
+        ],
+        "answer": "The missing leg is 8 m."
+      },
+      "try_it": [
+        {
+          "question": "Which set of three side lengths is a Pythagorean triple?",
+          "kind": "multiple_choice",
+          "choices": [
+            "7, 24, 25",
+            "4, 5, 6",
+            "5, 10, 13",
+            "8, 12, 17"
+          ],
+          "answer": "7, 24, 25",
+          "hints": [
+            "Check which set matches one of the four classic triples (or test a^2 + b^2 = c^2).",
+            "In 7-24-25, check 49 + 576 vs. 625."
+          ],
+          "solution": [
+            "7^2 + 24^2 = 49 + 576 = 625 = 25^2.",
+            "So 7, 24, 25 is a Pythagorean triple."
+          ],
+          "wrong": [
+            {
+              "answer": "4, 5, 6",
+              "feedback": "4^2 + 5^2 = 16 + 25 = 41, while 6^2 = 36. Only 3-4-5 works with consecutive numbers."
+            },
+            {
+              "answer": "5, 10, 13",
+              "feedback": "5^2 + 10^2 = 125, while 13^2 = 169. The triple with 5 and 13 has 12 as the middle side."
+            },
+            {
+              "answer": "8, 12, 17",
+              "feedback": "8^2 + 12^2 = 208, while 17^2 = 289. The triple with 8 and 17 has 15 as the middle side."
+            }
+          ]
+        },
+        {
+          "question": "A right triangle has a hypotenuse of 25 inches and one leg of 7 inches. Using a Pythagorean triple, what is the length of the other leg, in inches?",
+          "kind": "numeric",
+          "answer": "24",
+          "hints": [
+            "Look at the table of classic triples for one with leg 7 and hypotenuse 25.",
+            "7^2 + b^2 = 25^2 matches 7-?-25."
+          ],
+          "solution": [
+            "The 7-24-25 triple has legs 7 and 24 and hypotenuse 25.",
+            "Check: 7^2 + 24^2 = 49 + 576 = 625 = 25^2.",
+            "The other leg is 24 inches."
+          ],
+          "wrong": [
+            {
+              "answer": "18",
+              "feedback": "Square 25 and 7 before subtracting instead of computing 25 − 7."
+            },
+            {
+              "answer": "26",
+              "feedback": "A leg must be shorter than the 25-inch hypotenuse! Match 7 and 25 to the classic triple ending in 25."
+            },
+            {
+              "answer": "15",
+              "feedback": "Check 7^2 + 15^2 = 49 + 225 = 274 ≠ 625. Look at the triple with 7 and 25."
+            }
+          ]
+        }
+      ],
+      "mentor": "Knowing 3-4-5, 5-12-13, 8-15-17, and 7-24-25 by sight saves a lot of arithmetic—always check that the biggest number is the hypotenuse!"
+    },
+    {
+      "heading": "Scaling triples with multiples",
+      "read": [
+        "If you multiply **all three sides** of a Pythagorean triple by the **same positive whole number** (a **scale factor** `k`), you get another Pythagorean triple! Why? Because `(ka)^2 + (kb)^2 = k^2(a^2 + b^2) = k^2 c^2 = (kc)^2`.",
+        "For example, multiplying `3-4-5` by `2` gives `6-8-10`. Multiplying `3-4-5` by `10` gives `30-40-50`. Multiplying `5-12-13` by `2` gives `10-24-26`.",
+        "Watch out for a common trap: **adding** a constant to each side does **not** make a triple! Adding `1` to `3-4-5` gives `4-5-6`, and `4^2 + 5^2 = 41 ≠ 36`. Only **multiplying** (scaling) preserves the right triangle."
+      ],
+      "model": {
+        "caption": "Multiples of 3-4-5 and 5-12-13",
+        "rows": [
+          ["Base triple", "× 2", "× 3", "× 5", "× 10"],
+          ["3-4-5", "6-8-10", "9-12-15", "15-20-25", "30-40-50"],
+          ["5-12-13", "10-24-26", "15-36-39", "25-60-65", "50-120-130"]
+        ]
+      },
+      "example": {
+        "problem": "Find the hypotenuse of a right triangle with legs 24 cm and 32 cm by scaling a Pythagorean triple.",
+        "steps": [
+          {
+            "say": "Find a common factor of both legs: 24 and 32 are both divisible by 8.",
+            "why": "Dividing out the greatest common factor reveals the base primitive triple."
+          },
+          {
+            "say": "Rewrite each leg as a multiple of 8: 24 = 3 × 8 and 32 = 4 × 8.",
+            "why": "3 and 4 are the two legs of the 3-4-5 triple!"
+          },
+          {
+            "say": "Multiply the hypotenuse of 3-4-5 by the same scale factor 8: 5 × 8 = 40 cm.",
+            "why": "Scaling all three sides by 8 keeps a^2 + b^2 = c^2 true."
+          },
+          {
+            "say": "Check: 24^2 + 32^2 = 576 + 1,024 = 1,600 = 40^2. ✓",
+            "why": "That was much faster than computing √1,600 from scratch."
+          }
+        ],
+        "answer": "The hypotenuse is 40 cm."
+      },
+      "try_it": [
+        {
+          "question": "A right triangle has legs of 15 feet and 36 feet. Use a scaled Pythagorean triple to find the hypotenuse, in feet.",
+          "kind": "numeric",
+          "answer": "39",
+          "hints": [
+            "Divide 15 and 36 by their greatest common factor (3).",
+            "15 = 5 × 3 and 36 = 12 × 3, so this is the 5-12-13 triple scaled by 3."
+          ],
+          "solution": [
+            "15 = 5 × 3 and 36 = 12 × 3 (base triple: 5-12-13, scale factor: 3).",
+            "Hypotenuse = 13 × 3 = 39 feet.",
+            "Check: 15^2 + 36^2 = 225 + 1,296 = 1,521 = 39^2."
+          ],
+          "wrong": [
+            {
+              "answer": "51",
+              "feedback": "Square 15 and 36 (or scale 5-12-13 by 3) instead of adding 15 + 36."
+            },
+            {
+              "answer": "26",
+              "feedback": "26 is 13 × 2, which matches 10-24-26. Here the scale factor is 3, not 2."
+            },
+            {
+              "answer": "45",
+              "feedback": "15 = 3 × 5, so check whether 36 equals 4 × 5 (that would be 20, not 36). Try factoring out 3 to get 5 and 12."
+            }
+          ]
+        },
+        {
+          "question": "A right triangle has a hypotenuse of 51 meters and one leg of 24 meters. Use a scaled Pythagorean triple to find the other leg, in meters.",
+          "kind": "numeric",
+          "answer": "45",
+          "hints": [
+            "Divide 24 and 51 by 3.",
+            "24 = 8 × 3 and 51 = 17 × 3, matching the 8-15-17 triple scaled by 3."
+          ],
+          "solution": [
+            "24 = 8 × 3 and 51 = 17 × 3 (base triple: 8-15-17, scale factor: 3).",
+            "Missing leg = 15 × 3 = 45 meters.",
+            "Check: 24^2 + 45^2 = 576 + 2,025 = 2,601 = 51^2."
+          ],
+          "wrong": [
+            {
+              "answer": "27",
+              "feedback": "Square 51 and 24 (or scale 8-15-17 by 3) instead of subtracting 51 − 24."
+            },
+            {
+              "answer": "30",
+              "feedback": "30 is 15 × 2, which goes with 16-30-34. Here the scale factor is 3."
+            },
+            {
+              "answer": "56.4",
+              "feedback": "51 meters is the hypotenuse, so the missing leg must be shorter than 51 meters."
+            }
+          ]
+        }
+      ],
+      "mentor": "Divide the two given sides by their greatest common factor. Almost every time, one of the four classic triples pops right out!"
+    },
+    {
+      "heading": "Matching the right slot before you scale",
+      "read": [
+        "Before grabbing a triple, check **which sides are legs and which is the hypotenuse**! Seeing `12` and `15` does **not** automatically mean `9-12-15`.",
+        "If `12` is a leg and `15` is the **hypotenuse**, then `12 = 4 × 3` and `15 = 5 × 3` fit `3-4-5` scaled by `3`, so the missing leg is `3 × 3 = 9`.",
+        "If `12` and `15` are **both legs**, `15` is NOT the hypotenuse—so `9-12-15` does NOT fit, and the hypotenuse is `√(12^2 + 15^2) = √369 ≈ 19.2`! Always match **legs to the two smaller numbers** and the **hypotenuse to the largest number**."
+      ],
+      "model": {
+        "caption": "Same two numbers, two different triangles",
+        "rows": [
+          ["Given sides", "Role of 15", "Does 9-12-15 apply?", "Third side"],
+          ["Leg 12, hypotenuse 15", "Hypotenuse (largest)", "Yes (3-4-5 × 3)", "Missing leg = 9"],
+          ["Leg 12, leg 15", "Leg (not largest)", "No!", "Hypotenuse = √369 ≈ 19.2"]
+        ]
+      },
+      "example": {
+        "problem": "A right triangle has legs of 20 inches and 25 inches. Can you use the 15-20-25 triple (3-4-5 scaled by 5) to say the third side is 15 inches?",
+        "steps": [
+          {
+            "say": "Check the roles of the given sides: 20 and 25 are BOTH legs.",
+            "why": "Both 20 and 25 touch the 90° angle, so neither one is the hypotenuse."
+          },
+          {
+            "say": "In the 15-20-25 triple, 25 is the hypotenuse (the largest number), not a leg.",
+            "why": "A leg can never be longer than the hypotenuse."
+          },
+          {
+            "say": "Since 20 and 25 are legs, compute the true hypotenuse: √(20^2 + 25^2) = √(400 + 625) = √1,025 ≈ 32.0 inches.",
+            "why": "The 15-20-25 triple does not apply when 25 is a leg."
+          }
+        ],
+        "answer": "No, because 25 is a leg here, not the hypotenuse; the hypotenuse is √1,025 ≈ 32.0 inches."
+      },
+      "try_it": [
+        {
+          "question": "A right triangle has legs of 5 cm and 13 cm. What is the length of the hypotenuse, in centimeters? Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "13.9",
+          "hints": [
+            "Careful! Both 5 and 13 are legs, so 13 is NOT the hypotenuse.",
+            "Use 5^2 + 13^2 = c^2, then round √194 to the nearest tenth."
+          ],
+          "solution": [
+            "Both 5 and 13 are legs, so 5-12-13 does NOT fit (in 5-12-13, 13 must be the hypotenuse).",
+            "5^2 + 13^2 = c^2 → 25 + 169 = 194 = c^2.",
+            "c = √194 ≈ 13.928...",
+            "Rounded to the nearest tenth, the hypotenuse is 13.9 cm."
+          ],
+          "wrong": [
+            {
+              "answer": "12",
+              "feedback": "Watch out for the 5-12-13 trap! Here 13 cm is a leg, so the hypotenuse must be longer than 13 cm."
+            },
+            {
+              "answer": "18",
+              "feedback": "Square 5 and 13 before adding instead of computing 5 + 13."
+            },
+            {
+              "answer": "194",
+              "feedback": "194 is c^2. Take √194 and round to the nearest tenth."
+            }
+          ]
+        },
+        {
+          "question": "A right triangle has a hypotenuse of 65 feet and one leg of 25 feet. What is the length of the other leg, in feet?",
+          "kind": "numeric",
+          "answer": "60",
+          "hints": [
+            "Here 65 IS the hypotenuse and 25 is a leg. Divide both by 5.",
+            "25 = 5 × 5 and 65 = 13 × 5, matching 5-12-13 scaled by 5."
+          ],
+          "solution": [
+            "25 = 5 × 5 (leg) and 65 = 13 × 5 (hypotenuse).",
+            "This matches 5-12-13 scaled by 5, so the missing leg is 12 × 5 = 60 feet.",
+            "Check: 25^2 + 60^2 = 625 + 3,600 = 4,225 = 65^2."
+          ],
+          "wrong": [
+            {
+              "answer": "40",
+              "feedback": "Square 65 and 25 (or scale 5-12-13 by 5) instead of subtracting 65 − 25."
+            },
+            {
+              "answer": "69.6",
+              "feedback": "65 feet is the hypotenuse, so the missing leg must be shorter than 65 feet."
+            },
+            {
+              "answer": "12",
+              "feedback": "12 is the leg in the base 5-12-13 triple—remember to multiply by the scale factor 5."
+            }
+          ]
+        }
+      ],
+      "mentor": "That 5-12-13 trap catches people all the time. Always check whether the biggest number is actually the hypotenuse before grabbing a triple!"
+    }
+  ],
+  "mistake": {
+    "problem": "Jada needed the hypotenuse of a right triangle with legs of 3 inches and 5 inches.",
+    "work": [
+      "I see 3 and 5, which are part of a 3-4-5 triple!",
+      "So the missing side must be 4 inches."
+    ],
+    "what_went_wrong": "In a 3-4-5 triple, 5 is the hypotenuse (the longest side), not a leg. Here both 3 and 5 are legs, so the hypotenuse must be longer than 5 inches.",
+    "fix": "Use a^2 + b^2 = c^2: 3^2 + 5^2 = 9 + 25 = 34, so the hypotenuse is √34 ≈ 5.8 inches."
+  },
+  "summary": [
+    "The four classic Pythagorean triples are 3-4-5, 5-12-13, 8-15-17, and 7-24-25; the largest number is always the hypotenuse.",
+    "Multiplying all three sides of a triple by the same whole-number scale factor produces a new Pythagorean triple (adding a number does not).",
+    "Before using a triple, verify that the given numbers match the right roles—the largest number in the triple must be the hypotenuse."
+  ],
+  "faith": "Carpenters have used the 3-4-5 triple for thousands of years to lay out square, true corners—showing how dependable mathematical patterns support honest, careful craft (1 Corinthians 14:33).",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A right triangle has legs of 27 cm and 36 cm. Use a scaled Pythagorean triple to find the hypotenuse, in centimeters.",
+      "kind": "numeric",
+      "answer": "45",
+      "hints": [
+        "Divide 27 and 36 by their greatest common factor (9).",
+        "27 = 3 × 9 and 36 = 4 × 9, matching the 3-4-5 triple scaled by 9."
+      ],
+      "solution": [
+        "27 = 3 × 9 and 36 = 4 × 9 (3-4-5 scaled by 9).",
+        "Hypotenuse = 5 × 9 = 45 cm.",
+        "Check: 27^2 + 36^2 = 729 + 1,296 = 2,025 = 45^2."
+      ],
+      "wrong": [
+        {
+          "answer": "63",
+          "feedback": "Scale 3-4-5 by 9 (or square and add) instead of adding 27 + 36."
+        },
+        {
+          "answer": "35",
+          "feedback": "Check the scale factor: 27 ÷ 3 = 9 and 36 ÷ 4 = 9, so multiply 5 by 9."
+        },
+        {
+          "answer": "2025",
+          "feedback": "2,025 is c^2. Take the square root (or multiply 5 × 9)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A right triangle has a hypotenuse of 68 m and one leg of 32 m. Use a scaled Pythagorean triple to find the other leg, in meters.",
+      "kind": "numeric",
+      "answer": "60",
+      "hints": [
+        "Divide 32 and 68 by their greatest common factor (4).",
+        "32 = 8 × 4 and 68 = 17 × 4, matching 8-15-17 scaled by 4."
+      ],
+      "solution": [
+        "32 = 8 × 4 (leg) and 68 = 17 × 4 (hypotenuse).",
+        "Missing leg = 15 × 4 = 60 meters.",
+        "Check: 32^2 + 60^2 = 1,024 + 3,600 = 4,624 = 68^2."
+      ],
+      "wrong": [
+        {
+          "answer": "36",
+          "feedback": "Scale 8-15-17 by 4 (or square and subtract) instead of subtracting 68 − 32."
+        },
+        {
+          "answer": "45",
+          "feedback": "45 is 15 × 3, which goes with 24-45-51. Here the scale factor is 4."
+        },
+        {
+          "answer": "15",
+          "feedback": "15 is the leg in the base 8-15-17 triple—multiply by the scale factor 4."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A right triangle has a hypotenuse of 50 feet and one leg of 14 feet. Use a scaled Pythagorean triple to find the other leg, in feet.",
+      "kind": "numeric",
+      "answer": "48",
+      "hints": [
+        "Divide 14 and 50 by 2.",
+        "14 = 7 × 2 and 50 = 25 × 2, matching 7-24-25 scaled by 2."
+      ],
+      "solution": [
+        "14 = 7 × 2 (leg) and 50 = 25 × 2 (hypotenuse).",
+        "Missing leg = 24 × 2 = 48 feet.",
+        "Check: 14^2 + 48^2 = 196 + 2,304 = 2,500 = 50^2."
+      ],
+      "wrong": [
+        {
+          "answer": "36",
+          "feedback": "Scale 7-24-25 by 2 (or square and subtract) instead of subtracting 50 − 14."
+        },
+        {
+          "answer": "24",
+          "feedback": "24 is the leg in the base 7-24-25 triple—remember to multiply by the scale factor 2."
+        },
+        {
+          "answer": "51.9",
+          "feedback": "50 feet is the hypotenuse, so the missing leg must be shorter than 50 feet."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A right triangle has legs of 6 inches and 10 inches. What is the length of its hypotenuse, in inches? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "11.7",
+      "hints": [
+        "Be careful: 6 and 10 are BOTH legs, so 6-8-10 does not apply here.",
+        "Compute 6^2 + 10^2 = 136, then round √136 to one decimal place."
+      ],
+      "solution": [
+        "Because 10 is a leg rather than the hypotenuse, 6-8-10 does not fit.",
+        "6^2 + 10^2 = c^2 → 36 + 100 = 136 = c^2.",
+        "c = √136 ≈ 11.661...",
+        "Rounded to the nearest tenth, c = 11.7 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "Watch out for the 6-8-10 trap! Here 10 inches is a leg, so the hypotenuse must be longer than 10 inches."
+        },
+        {
+          "answer": "16",
+          "feedback": "Square 6 and 10 before adding instead of computing 6 + 10."
+        },
+        {
+          "answer": "11.6",
+          "feedback": "Check the hundredths digit of √136 ≈ 11.661: since 6 is 5 or greater, round up."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A construction crew lays out a 90° corner for a stage deck by stretching a 30-foot rope along one edge and a 40-foot rope along the second edge. How long must the diagonal rope be to confirm a square 90° corner, in feet?",
+      "kind": "numeric",
+      "answer": "50",
+      "hints": [
+        "30 and 40 are multiples of 3 and 4 (scale factor 10).",
+        "Multiply the hypotenuse of 3-4-5 by 10."
+      ],
+      "solution": [
+        "30 = 3 × 10 and 40 = 4 × 10 (3-4-5 scaled by 10).",
+        "Diagonal = 5 × 10 = 50 feet.",
+        "Check: 30^2 + 40^2 = 900 + 1,600 = 2,500 = 50^2."
+      ],
+      "wrong": [
+        {
+          "answer": "70",
+          "feedback": "Adding 30 + 40 follows the two edges rather than stretching diagonally across the corner."
+        },
+        {
+          "answer": "26.5",
+          "feedback": "The diagonal across the corner is the hypotenuse, so it must be longer than 40 feet."
+        },
+        {
+          "answer": "5",
+          "feedback": "5 is the hypotenuse of the base 3-4-5 triple—multiply by the scale factor 10."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A rectangular soccer training grid is 45 yards wide and 60 yards long. A player jogs around all four sides once, while a teammate runs straight from one corner to the opposite corner and straight back along the same diagonal. How many more yards does the player around the outside run than the teammate on the diagonal?",
+      "kind": "numeric",
+      "answer": "60",
+      "hints": [
+        "Find the perimeter (all four sides) and use a scaled 3-4-5 triple (45 = 3 × 15, 60 = 4 × 15) to find one diagonal.",
+        "Perimeter = 210 yards. One diagonal = 75 yards, so out and back = 150 yards. Subtract!"
+      ],
+      "solution": [
+        "Outside perimeter = 45 + 60 + 45 + 60 = 210 yards.",
+        "Diagonal: 45 = 3 × 15 and 60 = 4 × 15, so diagonal = 5 × 15 = 75 yards.",
+        "Teammate's round trip = 2 × 75 = 150 yards.",
+        "Difference = 210 − 150 = 60 yards."
+      ],
+      "wrong": [
+        {
+          "answer": "75",
+          "feedback": "75 yards is one diagonal across the grid. Find the full perimeter and compare it to TWO diagonals."
+        },
+        {
+          "answer": "135",
+          "feedback": "135 yards compares the full 4-side perimeter against only ONE diagonal—the teammate ran back along the diagonal too."
+        },
+        {
+          "answer": "30",
+          "feedback": "30 yards is the difference for half the trip (two edges minus one diagonal). Remember the outside player ran all four sides and the teammate ran out and back."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A 34-foot zipline cable connects the top of a vertical tower to a ground anchor 30 feet away from the tower's base. How tall is the tower, in feet?",
+      "kind": "numeric",
+      "answer": "16",
+      "hints": [
+        "The 34-foot cable is the hypotenuse and 30 feet is one leg. Divide both by 2.",
+        "30 = 15 × 2 and 34 = 17 × 2, matching 8-15-17 scaled by 2."
+      ],
+      "solution": [
+        "30 = 15 × 2 (leg) and 34 = 17 × 2 (hypotenuse).",
+        "Missing leg (tower height) = 8 × 2 = 16 feet.",
+        "Check: 16^2 + 30^2 = 256 + 900 = 1,156 = 34^2."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "Scale 8-15-17 by 2 (or square and subtract) instead of subtracting 34 − 30."
+        },
+        {
+          "answer": "8",
+          "feedback": "8 is the leg in the base 8-15-17 triple—remember to multiply by the scale factor 2."
+        },
+        {
+          "answer": "45.3",
+          "feedback": "The 34-foot cable is the hypotenuse, so the tower height must be shorter than 34 feet."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Adding 2 to every side of 3-4-5 gives 5-6-7. Is 5-6-7 a Pythagorean triple?",
+      "kind": "multiple_choice",
+      "choices": [
+        "No, because 5^2 + 6^2 = 61 while 7^2 = 49; only multiplying by a constant keeps a right triangle.",
+        "Yes, because adding the same number to all three sides keeps the angles unchanged.",
+        "Yes, because 5, 6, and 7 are three consecutive whole numbers like 3, 4, and 5.",
+        "No, because 5 + 6 = 11 is smaller than 7."
+      ],
+      "answer": "No, because 5^2 + 6^2 = 61 while 7^2 = 49; only multiplying by a constant keeps a right triangle.",
+      "hints": [
+        "Test 5, 6, and 7 in a^2 + b^2 = c^2.",
+        "Compute 5^2 + 6^2 and compare it with 7^2."
+      ],
+      "solution": [
+        "5^2 + 6^2 = 25 + 36 = 61, while 7^2 = 49.",
+        "Since 61 ≠ 49, 5-6-7 is not a Pythagorean triple (only multiplying all three sides by the same scale factor preserves a^2 + b^2 = c^2)."
+      ],
+      "wrong": [
+        {
+          "answer": "Yes, because adding the same number to all three sides keeps the angles unchanged.",
+          "feedback": "Scaling (multiplying) keeps angles unchanged, whereas adding a constant changes the side ratios and breaks the 90° angle."
+        },
+        {
+          "answer": "Yes, because 5, 6, and 7 are three consecutive whole numbers like 3, 4, and 5.",
+          "feedback": "3-4-5 is the only consecutive-whole-number Pythagorean triple. Check 5^2 + 6^2 vs. 7^2."
+        },
+        {
+          "answer": "No, because 5 + 6 = 11 is smaller than 7.",
+          "feedback": "11 is greater than 7, not smaller—test a^2 + b^2 vs. c^2 instead."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which set of side lengths is a multiple of the 8-15-17 Pythagorean triple?",
+      "kind": "multiple_choice",
+      "choices": [
+        "24, 45, 51",
+        "16, 30, 36",
+        "10, 17, 19",
+        "24, 40, 51"
+      ],
+      "answer": "24, 45, 51",
+      "hints": [
+        "To scale 8-15-17, multiply ALL THREE numbers by the same whole number.",
+        "Try multiplying 8, 15, and 17 by 2, then by 3."
+      ],
+      "solution": [
+        "Multiply 8-15-17 by 3: 8 × 3 = 24, 15 × 3 = 45, 17 × 3 = 51.",
+        "So 24, 45, 51 is a multiple of 8-15-17."
+      ],
+      "wrong": [
+        {
+          "answer": "16, 30, 36",
+          "feedback": "8 × 2 = 16 and 15 × 2 = 30, but 17 × 2 = 34, not 36."
+        },
+        {
+          "answer": "10, 17, 19",
+          "feedback": "This added 2 to each side of 8-15-17 instead of multiplying each side by a scale factor."
+        },
+        {
+          "answer": "24, 40, 51",
+          "feedback": "8 × 3 = 24 and 17 × 3 = 51, but 15 × 3 = 45, not 40."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Do side lengths 12 m, 16 m, and 21 m form a right triangle?",
+      "kind": "multiple_choice",
+      "choices": [
+        "No, because 12^2 + 16^2 = 400 while 21^2 = 441",
+        "Yes, because 12^2 + 16^2 = 441 = 21^2",
+        "Yes, because 12 and 16 come from a 3-4-5 triple",
+        "No, because 12 + 16 = 28 is greater than 21"
+      ],
+      "answer": "No, because 12^2 + 16^2 = 400 while 21^2 = 441",
+      "hints": [
+        "Put the longest side (21) in the c spot.",
+        "Compute 12^2 + 16^2 = 144 + 256 and compare with 21^2 = 441."
+      ],
+      "solution": [
+        "12^2 + 16^2 = 144 + 256 = 400.",
+        "21^2 = 441.",
+        "Since 400 ≠ 441, the sides do NOT form a right triangle."
+      ],
+      "wrong": [
+        {
+          "answer": "Yes, because 12^2 + 16^2 = 441 = 21^2",
+          "feedback": "Check 12^2 + 16^2 again: 144 + 256 = 400, not 441."
+        },
+        {
+          "answer": "Yes, because 12 and 16 come from a 3-4-5 triple",
+          "feedback": "12 and 16 pair with 20 to make a right triangle (12-16-20), not 21!"
+        },
+        {
+          "answer": "No, because 12 + 16 = 28 is greater than 21",
+          "feedback": "12 + 16 > 21 is required for ANY triangle to close—use a^2 + b^2 = c^2 to test for a 90° angle."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A Pythagorean triple has a hypotenuse of 100 cm and one leg of 28 cm. What is the perimeter of this right triangle, in centimeters?",
+      "kind": "numeric",
+      "answer": "224",
+      "hints": [
+        "Divide 28 and 100 by their greatest common factor (4) to spot the base triple.",
+        "28 = 7 × 4 and 100 = 25 × 4, which matches 7-24-25 scaled by 4. Find the missing leg first, then add all three sides."
+      ],
+      "solution": [
+        "28 = 7 × 4 (leg) and 100 = 25 × 4 (hypotenuse), matching 7-24-25 scaled by 4.",
+        "Other leg = 24 × 4 = 96 cm.",
+        "Perimeter = 28 + 96 + 100 = 224 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "96",
+          "feedback": "96 cm is the missing leg. Add all three sides (28 + 96 + 100) for the perimeter."
+        },
+        {
+          "answer": "128",
+          "feedback": "128 cm is only the two given sides (28 + 100). Find the third side first and include it."
+        },
+        {
+          "answer": "1344",
+          "feedback": "1,344 square cm is the area of the triangle ((1/2) × 28 × 96). The question asks for the perimeter."
+        }
+      ]
+    }
+  ]
+}

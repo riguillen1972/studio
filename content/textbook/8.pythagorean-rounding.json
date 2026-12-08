@@ -1,0 +1,778 @@
+{
+  "version": 2,
+  "skill_id": "8.pythagorean-rounding",
+  "title": "Sides that aren't whole numbers",
+  "hook": "You're building a diagonal brace across a 5-foot by 7-foot wooden garden gate, so you compute 5^2 + 7^2 = 25 + 49 = 74. The exact length is √74 feet—not a whole number! How do you go from an exact square root like √74 to a measurement rounded cleanly to the nearest tenth so you can mark your tape measure?",
+  "goal": "I can find a missing right-triangle side as an exact square root and round it accurately to the nearest tenth.",
+  "vocabulary": [
+    {
+      "term": "exact form",
+      "meaning": "a side length written with a square-root symbol before rounding",
+      "example": "√74 is the exact hypotenuse of a right triangle with legs 5 and 7."
+    },
+    {
+      "term": "approximate value",
+      "meaning": "a rounded decimal close to an irrational square root",
+      "example": "√74 ≈ 8.6 is an approximate value rounded to the nearest tenth."
+    },
+    {
+      "term": "perfect square",
+      "meaning": "a whole number formed by multiplying a whole number by itself",
+      "example": "64 and 81 are perfect squares because 8^2 = 64 and 9^2 = 81."
+    },
+    {
+      "term": "nearest tenth",
+      "meaning": "rounding a decimal to one digit after the decimal point by checking the hundredths digit",
+      "example": "8.602... has 0 in the hundredths place, so it rounds to 8.6."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "What is √53 rounded to the nearest tenth?",
+      "kind": "numeric",
+      "answer": "7.3",
+      "hints": [
+        "53 sits between 49 (7^2) and 64 (8^2), closer to 49.",
+        "Check 7.25^2 = 52.5625: since 53 is larger than 52.5625, √53 sits above 7.25."
+      ],
+      "solution": [
+        "7.2^2 = 51.84 and 7.3^2 = 53.29.",
+        "53 is only 0.29 away from 53.29 (and 7.25^2 = 52.5625 < 53).",
+        "So √53 ≈ 7.280..., which rounds to 7.3."
+      ],
+      "wrong": [
+        {
+          "answer": "7.2",
+          "feedback": "Compare 53 to 7.25^2 = 52.5625: since 53 is larger than 52.5625, √53 is past 7.25 and rounds up."
+        },
+        {
+          "answer": "7.4",
+          "feedback": "Square 7.4: 7.4^2 = 54.76 is too large for 53—look one tenth lower than 7.4."
+        },
+        {
+          "answer": "7",
+          "feedback": "The question asks to round to the nearest tenth (one decimal place), not the nearest whole number."
+        }
+      ]
+    },
+    {
+      "question": "A right triangle has legs of 15 cm and 20 cm. What is the length of its hypotenuse, in centimeters?",
+      "kind": "numeric",
+      "answer": "25",
+      "hints": [
+        "Substitute a = 15 and b = 20 into a^2 + b^2 = c^2.",
+        "225 + 400 = 625. Now take the positive square root."
+      ],
+      "solution": [
+        "15^2 + 20^2 = c^2",
+        "225 + 400 = 625 = c^2",
+        "c = √625 = 25 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "35",
+          "feedback": "Square 15 and 20 before adding instead of computing 15 + 20."
+        },
+        {
+          "answer": "625",
+          "feedback": "625 is c^2. Take the square root of 625."
+        },
+        {
+          "answer": "13.2",
+          "feedback": "Both 15 cm and 20 cm are legs, so add 225 + 400 instead of subtracting."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Writing the exact square root first",
+      "read": [
+        "Not every right triangle belongs to a whole-number triple. When `a^2 + b^2` (or `c^2 − a^2`) is **not a perfect square**, the side length is an **irrational number**—a decimal that goes on forever without repeating.",
+        "Before you reach for a decimal, write the **exact form** with a square-root sign: `c = √(a^2 + b^2)` for a hypotenuse, or `b = √(c^2 − a^2)` for a leg.",
+        "For example, legs `5` and `7` give `c^2 = 25 + 49 = 74`, so the exact hypotenuse is **`√74`**. Writing `√74` keeps the full value with zero rounding error—and bracketing `64 < 74 < 81` tells you right away that `√74` is between `8` and `9`."
+      ],
+      "model": {
+        "caption": "Exact square-root form vs. perfect squares",
+        "rows": [
+          ["Given sides", "Equation for missing side^2", "Exact side", "Between which whole numbers?"],
+          ["Legs 5 and 7", "c^2 = 25 + 49 = 74", "√74", "Between 8 and 9 (64 < 74 < 81)"],
+          ["Legs 6 and 8", "c^2 = 36 + 64 = 100", "√100 = 10", "Whole number (10^2 = 100)"],
+          ["Hypotenuse 10, leg 4", "b^2 = 100 − 16 = 84", "√84", "Between 9 and 10 (81 < 84 < 100)"]
+        ]
+      },
+      "example": {
+        "problem": "A right triangle has legs of 5 inches and 8 inches. Write the exact length of the hypotenuse as a square root, and find which two consecutive whole numbers it lies between.",
+        "steps": [
+          {
+            "say": "Substitute the two legs into a^2 + b^2 = c^2: 5^2 + 8^2 = c^2.",
+            "why": "Both 5 and 8 touch the 90° corner."
+          },
+          {
+            "say": "Square and add: 25 + 64 = 89 = c^2.",
+            "why": "89 is not a perfect square."
+          },
+          {
+            "say": "Write the exact form: c = √89 inches.",
+            "why": "Taking the positive square root gives the exact hypotenuse."
+          },
+          {
+            "say": "Bracket 89 between perfect squares: 81 < 89 < 100, so 9 < √89 < 10.",
+            "why": "9^2 = 81 and 10^2 = 100 are the closest whole-number squares."
+          }
+        ],
+        "answer": "The exact hypotenuse is √89 inches, which lies between 9 and 10."
+      },
+      "try_it": [
+        {
+          "question": "A right triangle has legs of 4 cm and 9 cm. Which expression gives the exact length of its hypotenuse, in centimeters?",
+          "kind": "multiple_choice",
+          "choices": [
+            "√97",
+            "√65",
+            "97",
+            "√13"
+          ],
+          "answer": "√97",
+          "hints": [
+            "Compute 4^2 + 9^2 first.",
+            "16 + 81 = 97, and remember to keep the square-root sign for c."
+          ],
+          "solution": [
+            "4^2 + 9^2 = 16 + 81 = 97 = c^2.",
+            "Taking the square root gives the exact hypotenuse √97 cm."
+          ],
+          "wrong": [
+            {
+              "answer": "√65",
+              "feedback": "Both 4 cm and 9 cm are legs, so add 16 + 81 instead of subtracting 81 − 16."
+            },
+            {
+              "answer": "97",
+              "feedback": "97 is c^2, not c. Include the square-root symbol for the side length."
+            },
+            {
+              "answer": "√13",
+              "feedback": "Square 4 and 9 before adding instead of computing 4 + 9."
+            }
+          ]
+        },
+        {
+          "question": "A right triangle has a hypotenuse of 12 m and one leg of 5 m. Which expression gives the exact length of the other leg, in meters?",
+          "kind": "multiple_choice",
+          "choices": [
+            "√119",
+            "√169",
+            "√7",
+            "119"
+          ],
+          "answer": "√119",
+          "hints": [
+            "Put 12 in the c spot: 5^2 + b^2 = 12^2.",
+            "Compute 144 − 25, then keep the square-root sign."
+          ],
+          "solution": [
+            "5^2 + b^2 = 12^2 → 25 + b^2 = 144.",
+            "b^2 = 144 − 25 = 119, so the exact missing leg is √119 meters."
+          ],
+          "wrong": [
+            {
+              "answer": "√169",
+              "feedback": "12 m is the hypotenuse, so subtract 25 from 144 instead of adding."
+            },
+            {
+              "answer": "√7",
+              "feedback": "Square 12 and 5 before subtracting instead of computing 12 − 5."
+            },
+            {
+              "answer": "119",
+              "feedback": "119 is b^2. Take the square root for the exact leg length."
+            }
+          ]
+        }
+      ],
+      "mentor": "Pause at the square root! Naming the exact root—and checking which two whole numbers surround it—catches huge mistakes before you ever round."
+    },
+    {
+      "heading": "Rounding a square root to the nearest tenth",
+      "read": [
+        "To round an exact root like **`√74`** to the **nearest tenth**, check the **hundredths digit** (the second digit after the decimal point): if it is `5` or greater, round the tenths digit **up**; if it is `4` or less, keep the tenths digit **the same**.",
+        "Without a calculator, you can pin down the tenth by squaring tenths! For `√74`, `8^2 = 64` and `9^2 = 81`, and `74` is a bit past halfway (`8.5^2 = 72.25`). Test `8.6^2 = 73.96` and `8.7^2 = 75.69`, then check the halfway mark `8.65^2 = 74.8225`. Since `74 < 74.8225`, `√74` is closer to `8.6` than `8.7`.",
+        "Always check the hundredths digit carefully, especially when the decimal sits near `.0` or `.9`—for instance, `√65 ≈ 8.062...` rounds up to **`8.1`**, and `√101 ≈ 10.049...` rounds down to **`10.0`** (or `10`)."
+      ],
+      "model": {
+        "caption": "Pinning down √74 to the nearest tenth",
+        "rows": [
+          ["Candidate", "Square it", "Compare to 74"],
+          ["8.5", "8.5^2 = 72.25", "Too small (72.25 < 74)"],
+          ["8.6", "8.6^2 = 73.96", "Very close (73.96 < 74)"],
+          ["8.7", "8.7^2 = 75.69", "Too big (75.69 > 74)"],
+          ["Halfway (8.65)", "8.65^2 = 74.8225", "74 < 74.8225, so √74 rounds to 8.6"]
+        ]
+      },
+      "example": {
+        "problem": "A right triangle has legs of 5 feet and 7 feet. Find the hypotenuse to the nearest tenth of a foot.",
+        "steps": [
+          {
+            "say": "Find the exact hypotenuse: 5^2 + 7^2 = 25 + 49 = 74, so c = √74.",
+            "why": "Write the exact square root before rounding."
+          },
+          {
+            "say": "Estimate between consecutive tenths: 8.6^2 = 73.96 and 8.7^2 = 75.69, so 8.6 < √74 < 8.7.",
+            "why": "74 sits between 73.96 and 75.69."
+          },
+          {
+            "say": "Check the hundredths digit (or halfway square 8.65^2 = 74.8225): √74 ≈ 8.602...",
+            "why": "The hundredths digit is 0 (less than 5), and 74 < 74.8225."
+          },
+          {
+            "say": "Round to the nearest tenth: c ≈ 8.6 feet.",
+            "why": "Keep 8.6 because the hundredths digit is less than 5."
+          }
+        ],
+        "answer": "The hypotenuse is 8.6 feet (rounded to the nearest tenth)."
+      },
+      "try_it": [
+        {
+          "question": "A right triangle has legs of 6 cm and 7 cm. What is the length of its hypotenuse, in centimeters? Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "9.2",
+          "hints": [
+            "Compute 6^2 + 7^2 = 36 + 49 = 85, so c = √85.",
+            "85 is in the lower half between 9^2 = 81 and 9.5^2 = 90.25. Compare 85 to 9.25^2 = 85.5625."
+          ],
+          "solution": [
+            "6^2 + 7^2 = 36 + 49 = 85 = c^2.",
+            "c = √85 ≈ 9.219...",
+            "Since the hundredths digit is 1 (< 5), round down to 9.2 cm."
+          ],
+          "wrong": [
+            {
+              "answer": "9.3",
+              "feedback": "Check 9.25^2 = 85.5625 (or √85 ≈ 9.219): since 85 is less than 85.5625, round down."
+            },
+            {
+              "answer": "85",
+              "feedback": "85 is c^2. Take √85 and round to one decimal place."
+            },
+            {
+              "answer": "13",
+              "feedback": "Square 6 and 7 before adding instead of computing 6 + 7."
+            }
+          ]
+        },
+        {
+          "question": "A right triangle has legs of 4 inches and 8 inches. What is the length of its hypotenuse, in inches? Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "8.9",
+          "hints": [
+            "Compute 4^2 + 8^2 = 16 + 64 = 80, so c = √80.",
+            "80 is right below 81 (9^2). Compare 80 with 8.95^2 = 80.1025 to see which side of 8.95 it falls on."
+          ],
+          "solution": [
+            "4^2 + 8^2 = 16 + 64 = 80 = c^2.",
+            "c = √80 ≈ 8.944...",
+            "Since the hundredths digit is 4 (< 5), round down to 8.9 inches."
+          ],
+          "wrong": [
+            {
+              "answer": "9",
+              "feedback": "Check the hundredths digit of √80 ≈ 8.944 (or test 8.95^2 = 80.1025): since 80 < 80.1025, round down."
+            },
+            {
+              "answer": "80",
+              "feedback": "80 is c^2. Take √80 and round to the nearest tenth."
+            },
+            {
+              "answer": "6.9",
+              "feedback": "Both 4 and 8 are legs, so add 16 + 64 instead of subtracting."
+            }
+          ]
+        }
+      ],
+      "mentor": "You can check any rounded tenth without guessing: square your answer and compare it with the halfway square (like 8.95^2) to see which tenth is closer."
+    },
+    {
+      "heading": "Missing legs and avoiding rounding too early",
+      "read": [
+        "The same process works when you find a **missing leg** that isn't a whole number: set up `a^2 + b^2 = c^2`, subtract to get the exact root `√(c^2 − a^2)`, and **then** round to the nearest tenth.",
+        "What if a problem has **two steps**—such as finding a diagonal and subtracting it from another distance, or multiplying an irrational side by `2`? **Wait until the very last step to round!**",
+        "If you round in the middle of a calculation, small rounding differences can add up and shift your final tenth by `0.1`. Keep the square root exact (or keep extra decimal digits) until the very end."
+      ],
+      "model": null,
+      "example": {
+        "problem": "A 15-foot wooden brace leans against a wall with its base 8 feet from the wall on flat ground. How high up the wall does the brace reach? Round to the nearest tenth.",
+        "steps": [
+          {
+            "say": "Put the 15-foot brace in the hypotenuse spot: 8^2 + h^2 = 15^2.",
+            "why": "The wall and flat ground meet at 90°, and the slanted brace is across from it."
+          },
+          {
+            "say": "Square and subtract: 64 + h^2 = 225 → h^2 = 225 − 64 = 161.",
+            "why": "Isolate h^2 by subtracting 64."
+          },
+          {
+            "say": "Write the exact root: h = √161 feet.",
+            "why": "161 lies between 144 (12^2) and 169 (13^2)."
+          },
+          {
+            "say": "Round to the nearest tenth: √161 ≈ 12.688... → 12.7 feet.",
+            "why": "The hundredths digit is 8 (≥ 5), so round up to 12.7 feet."
+          }
+        ],
+        "answer": "The brace reaches 12.7 feet up the wall."
+      },
+      "try_it": [
+        {
+          "question": "A right triangle has a hypotenuse of 14 cm and one leg of 6 cm. What is the length of the other leg, in centimeters? Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "12.6",
+          "hints": [
+            "Put 14 in c: 6^2 + b^2 = 14^2.",
+            "Compute 196 − 36 = 160, then round √160 to one decimal place (12.65^2 = 160.0225)."
+          ],
+          "solution": [
+            "6^2 + b^2 = 14^2 → 36 + b^2 = 196.",
+            "b^2 = 196 − 36 = 160.",
+            "b = √160 ≈ 12.649...",
+            "Since the hundredths digit is 4 (< 5), round down to 12.6 cm."
+          ],
+          "wrong": [
+            {
+              "answer": "12.7",
+              "feedback": "Look closely at √160 ≈ 12.649 (and 12.65^2 = 160.0225 > 160): the hundredths digit is 4, so round down."
+            },
+            {
+              "answer": "15.2",
+              "feedback": "14 cm is the hypotenuse, so subtract 36 from 196 instead of adding."
+            },
+            {
+              "answer": "8",
+              "feedback": "Square 14 and 6 before subtracting instead of computing 14 − 6."
+            }
+          ]
+        },
+        {
+          "question": "A rectangular garden plot is 5 meters wide and 9 meters long. How many meters shorter is a diagonal stone path from one corner to the opposite corner than walking along two edges (5 + 9)? Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "3.7",
+          "hints": [
+            "Keep extra decimal digits when computing the diagonal √(5^2 + 9^2) = √106 ≈ 10.2956...",
+            "Subtract √106 from 14, then round your final result to one decimal place."
+          ],
+          "solution": [
+            "Two-edge walk = 5 + 9 = 14 meters.",
+            "Diagonal = √(5^2 + 9^2) = √(25 + 81) = √106 ≈ 10.2956... meters.",
+            "Difference = 14 − 10.2956... = 3.7043... meters.",
+            "Rounded to the nearest tenth, the diagonal is 3.7 meters shorter."
+          ],
+          "wrong": [
+            {
+              "answer": "10.3",
+              "feedback": "10.3 meters is the diagonal path itself. Subtract it from the 14-meter edge walk."
+            },
+            {
+              "answer": "3.8",
+              "feedback": "Recheck 14 − 10.2956...: the hundredths digit is 0, so round down."
+            },
+            {
+              "answer": "6.5",
+              "feedback": "The diagonal is the hypotenuse, so add 25 + 81 instead of subtracting."
+            }
+          ]
+        }
+      ],
+      "mentor": "Hold onto extra decimal digits during multi-step problems, then round once at the finish line."
+    }
+  ],
+  "mistake": {
+    "problem": "Tessa found the missing leg of a right triangle with hypotenuse 13 m and one leg 7 m, rounded to the nearest tenth.",
+    "work": [
+      "7^2 + b^2 = 13^2",
+      "49 + b^2 = 169",
+      "b^2 = 120",
+      "11^2 = 121, so √120 is below 11 and rounds to 10.9 m"
+    ],
+    "what_went_wrong": "Tessa noticed 120 is slightly below 121 (11^2) and jumped to 10.9 without checking how close √120 actually is to 11.0. Because 10.95^2 = 119.9025 is smaller than 120, √120 ≈ 10.954... is past halfway and rounds UP to 11.0!",
+    "fix": "Check the hundredths digit: √120 ≈ 10.954..., and the 5 in the hundredths place rounds 9 tenths up to 11.0 m (or 11 m)."
+  },
+  "summary": [
+    "Write a non-whole side length as an exact square root first (like √74 or √161) before rounding.",
+    "To round a square root to the nearest tenth, check the hundredths digit (or test the halfway square like 8.65^2) to decide whether to round up or down.",
+    "In multi-step problems, keep the square root exact (or keep extra decimal places) until the final answer, then round once."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A right triangle has legs of 3 cm and 8 cm. What is the length of its hypotenuse, in centimeters? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "8.5",
+      "hints": [
+        "Compute 3^2 + 8^2 = 9 + 64 = 73, so c = √73.",
+        "73 sits between 64 (8^2) and 81 (9^2), near the middle. Test 8.55^2 = 73.1025 to see whether √73 is below or above 8.55."
+      ],
+      "solution": [
+        "3^2 + 8^2 = c^2 → 9 + 64 = 73 = c^2.",
+        "c = √73 ≈ 8.544...",
+        "Rounded to the nearest tenth, c = 8.5 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "8.6",
+          "feedback": "Check the hundredths digit of √73 ≈ 8.544: since 4 is less than 5, round down."
+        },
+        {
+          "answer": "73",
+          "feedback": "73 is c^2. Take √73 and round to the nearest tenth."
+        },
+        {
+          "answer": "7.4",
+          "feedback": "Both 3 cm and 8 cm are legs, so add 9 + 64 instead of subtracting."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A right triangle has legs of 7 inches and 9 inches. What is the length of its hypotenuse, in inches? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "11.4",
+      "hints": [
+        "Compute 7^2 + 9^2 = 49 + 81 = 130.",
+        "Take √130 and round to one decimal place."
+      ],
+      "solution": [
+        "7^2 + 9^2 = c^2 → 49 + 81 = 130 = c^2.",
+        "c = √130 ≈ 11.401...",
+        "Rounded to the nearest tenth, c = 11.4 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "11.5",
+          "feedback": "Check the hundredths digit of √130 ≈ 11.401: since 0 is less than 5, round down."
+        },
+        {
+          "answer": "5.7",
+          "feedback": "Both 7 inches and 9 inches are legs, so add 49 + 81 instead of subtracting."
+        },
+        {
+          "answer": "130",
+          "feedback": "130 is c^2. Take √130 and round to the nearest tenth."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A right triangle has a hypotenuse of 11 m and one leg of 7 m. What is the length of the other leg, in meters? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "8.5",
+      "hints": [
+        "Put 11 in the c spot: 7^2 + b^2 = 11^2.",
+        "Compute 121 − 49 = 72, then round √72 to one decimal place."
+      ],
+      "solution": [
+        "7^2 + b^2 = 11^2 → 49 + b^2 = 121.",
+        "b^2 = 121 − 49 = 72.",
+        "b = √72 ≈ 8.485...",
+        "Rounded to the nearest tenth, b = 8.5 meters."
+      ],
+      "wrong": [
+        {
+          "answer": "8.4",
+          "feedback": "Check the hundredths digit of √72 ≈ 8.485: since 8 is 5 or greater, round up."
+        },
+        {
+          "answer": "13",
+          "feedback": "11 m is the hypotenuse, so subtract 49 from 121 instead of adding."
+        },
+        {
+          "answer": "4",
+          "feedback": "Square 11 and 7 before subtracting instead of computing 11 − 7."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A right triangle has a hypotenuse of 16 feet and one leg of 10 feet. What is the length of the other leg, in feet? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "12.5",
+      "hints": [
+        "Set up 10^2 + b^2 = 16^2.",
+        "Compute 256 − 100 = 156, then round √156 to one decimal place."
+      ],
+      "solution": [
+        "10^2 + b^2 = 16^2 → 100 + b^2 = 256.",
+        "b^2 = 256 − 100 = 156.",
+        "b = √156 ≈ 12.489...",
+        "Rounded to the nearest tenth, b = 12.5 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "12.4",
+          "feedback": "Check the hundredths digit of √156 ≈ 12.489: since 8 is 5 or greater, round up."
+        },
+        {
+          "answer": "18.9",
+          "feedback": "16 feet is the hypotenuse, so subtract 100 from 256 instead of adding."
+        },
+        {
+          "answer": "6",
+          "feedback": "Square 16 and 10 before subtracting instead of computing 16 − 10."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A kite string is 60 feet long and is tied to a stake on flat ground. The kite hovers directly over a tree that is 35 feet along the ground from the stake. How high above the ground is the kite, in feet? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "48.7",
+      "hints": [
+        "The tight 60-foot string is the hypotenuse: 35^2 + h^2 = 60^2.",
+        "Compute 3,600 − 1,225 = 2,375, then round √2,375 to one decimal place."
+      ],
+      "solution": [
+        "35^2 + h^2 = 60^2 → 1,225 + h^2 = 3,600.",
+        "h^2 = 3,600 − 1,225 = 2,375.",
+        "h = √2,375 ≈ 48.733...",
+        "Rounded to the nearest tenth, the kite is 48.7 feet high."
+      ],
+      "wrong": [
+        {
+          "answer": "69.5",
+          "feedback": "The 60-foot string is the hypotenuse, so the kite's height must be less than 60 feet. Subtract 1,225 from 3,600."
+        },
+        {
+          "answer": "25",
+          "feedback": "Square 60 and 35 before subtracting instead of computing 60 − 35."
+        },
+        {
+          "answer": "48.8",
+          "feedback": "Check the hundredths digit of √2,375 ≈ 48.733: since 3 is less than 5, round down."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A rectangular craft cutting mat is 18 inches long and 11 inches wide. What is the diagonal length of the mat, in inches? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "21.1",
+      "hints": [
+        "Length and width meet at 90°, so 18^2 + 11^2 = c^2.",
+        "Compute 324 + 121 = 445, then round √445 to one decimal place."
+      ],
+      "solution": [
+        "18^2 + 11^2 = c^2 → 324 + 121 = 445 = c^2.",
+        "c = √445 ≈ 21.095...",
+        "Rounded to the nearest tenth, the diagonal is 21.1 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "21",
+          "feedback": "Check the hundredths digit of √445 ≈ 21.095: since 9 is 5 or greater, round up to the next tenth."
+        },
+        {
+          "answer": "14.2",
+          "feedback": "The diagonal is the hypotenuse, so add 324 + 121 instead of subtracting."
+        },
+        {
+          "answer": "29",
+          "feedback": "Square 18 and 11 before adding instead of computing 18 + 11."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A hiker walks 4 miles east and 5 miles north to reach a lookout tower, then hikes straight back to the starting camp along a diagonal trail. What is the total distance of the entire round trip, in miles? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "15.4",
+      "hints": [
+        "Add the first two legs (4 + 5) and the diagonal return √(4^2 + 5^2) = √41.",
+        "Keep √41 ≈ 6.403... before adding to 9, then round the total to the nearest tenth."
+      ],
+      "solution": [
+        "Outbound hike = 4 + 5 = 9 miles.",
+        "Return diagonal = √(4^2 + 5^2) = √(16 + 25) = √41 ≈ 6.403... miles.",
+        "Total round trip = 9 + 6.403... = 15.403... miles.",
+        "Rounded to the nearest tenth, the round trip is 15.4 miles."
+      ],
+      "wrong": [
+        {
+          "answer": "6.4",
+          "feedback": "6.4 miles is only the diagonal return trail. Add the 4 miles east and 5 miles north for the full round trip."
+        },
+        {
+          "answer": "9",
+          "feedback": "9 miles is only the outbound walk (4 + 5). Include the diagonal hike back."
+        },
+        {
+          "answer": "15.5",
+          "feedback": "Check the hundredths digit of 15.403...: since 0 is less than 5, round down."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Without a calculator, you know 7.2^2 = 51.84, 7.25^2 = 52.5625, and 7.3^2 = 53.29. What is √52 rounded to the nearest tenth?",
+      "kind": "multiple_choice",
+      "choices": [
+        "7.2",
+        "7.3",
+        "7.1",
+        "7.5"
+      ],
+      "answer": "7.2",
+      "hints": [
+        "Compare 52 with the halfway square 7.25^2 = 52.5625.",
+        "Is √52 smaller than 7.25 or larger than 7.25?"
+      ],
+      "solution": [
+        "Since 51.84 < 52 < 52.5625, taking square roots gives 7.2 < √52 < 7.25.",
+        "Any number between 7.2 and 7.25 has a hundredths digit of 0, 1, 2, 3, or 4, so it rounds to 7.2."
+      ],
+      "wrong": [
+        {
+          "answer": "7.3",
+          "feedback": "For √52 to round up to 7.3, 52 would need to be larger than 7.25^2 = 52.5625."
+        },
+        {
+          "answer": "7.1",
+          "feedback": "7.2^2 = 51.84 is already smaller than 52, so √52 is greater than 7.2."
+        },
+        {
+          "answer": "7.5",
+          "feedback": "7.5^2 = 56.25 is far larger than 52."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Maya computes the diagonal of a 3 ft by 5 ft table as √34 ≈ 5.8309... ft. Why does she wait until the end before rounding if she needs the perimeter plus both diagonals (3 + 5 + 3 + 5 + 2 × √34)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Rounding √34 to 5.8 too early turns 2 × √34 into 11.6 instead of 11.66..., shifting the final tenth.",
+        "Because you can never round a number after multiplying by 2.",
+        "Because √34 becomes a whole number after multiplying by 2.",
+        "Because 3 + 5 + 3 + 5 changes depending on how you round √34."
+      ],
+      "answer": "Rounding √34 to 5.8 too early turns 2 × √34 into 11.6 instead of 11.66..., shifting the final tenth.",
+      "hints": [
+        "Compare 16 + 2 × 5.8 against 16 + 2 × 5.8309..., then round each to the nearest tenth.",
+        "Notice how doubling 5.8 gives 11.6 (rounds down), while doubling 5.8309 gives 11.66... (rounds up!)."
+      ],
+      "solution": [
+        "Early rounding gives 16 + 2 × 5.8 = 27.6, whereas keeping full precision gives 16 + 2 × 5.8309... = 27.6619... ≈ 27.7.",
+        "Waiting until the final step prevents intermediate rounding errors from changing the final tenth."
+      ],
+      "wrong": [
+        {
+          "answer": "Because you can never round a number after multiplying by 2.",
+          "feedback": "You DO round at the end—you wait until after multiplying by 2 so that doubling doesn't magnify an early rounding error."
+        },
+        {
+          "answer": "Because √34 becomes a whole number after multiplying by 2.",
+          "feedback": "2 × √34 is still irrational (about 11.6619...), not a whole number."
+        },
+        {
+          "answer": "Because 3 + 5 + 3 + 5 changes depending on how you round √34.",
+          "feedback": "The perimeter (16) stays 16 either way—what shifts is 2 × √34."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Order these four numbers from least to greatest: √40, 6.1, 2π, √36. (Use 3.14 for π.)",
+      "kind": "multiple_choice",
+      "choices": [
+        "√36, 6.1, 2π, √40",
+        "6.1, √36, 2π, √40",
+        "√36, 6.1, √40, 2π",
+        "√36, 2π, 6.1, √40"
+      ],
+      "answer": "√36, 6.1, 2π, √40",
+      "hints": [
+        "Convert or estimate each value as a decimal: √36 = 6 and 2π ≈ 2 × 3.14 = 6.28.",
+        "Compare 6.28^2 = 39.4384 with 40 to see whether 2π or √40 is larger."
+      ],
+      "solution": [
+        "√36 = 6.0",
+        "6.1 = 6.1",
+        "2π ≈ 2 × 3.14 = 6.28",
+        "√40 ≈ 6.32 (since 6.3^2 = 39.69 < 40)",
+        "Order from least to greatest: √36, 6.1, 2π, √40."
+      ],
+      "wrong": [
+        {
+          "answer": "6.1, √36, 2π, √40",
+          "feedback": "Check √36: 6 × 6 = 36, so √36 = 6.0, which is less than 6.1."
+        },
+        {
+          "answer": "√36, 6.1, √40, 2π",
+          "feedback": "Compare 2π ≈ 6.28 with √40: since 6.3^2 = 39.69 is still less than 40, √40 is larger than 6.3."
+        },
+        {
+          "answer": "√36, 2π, 6.1, √40",
+          "feedback": "2π is about 2 × 3.14 = 6.28, which is larger than 6.1."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A 17-meter cable is anchored 15 meters from the base of a vertical antenna tower on flat ground and reaches the top of the tower. How tall is the tower, in meters?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "The 17-meter cable is the hypotenuse: 15^2 + h^2 = 17^2.",
+        "Compute 289 − 225, then take the positive square root."
+      ],
+      "solution": [
+        "15^2 + h^2 = 17^2 → 225 + h^2 = 289.",
+        "h^2 = 289 − 225 = 64.",
+        "h = √64 = 8 meters."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "Square 17 and 15 before subtracting instead of computing 17 − 15."
+        },
+        {
+          "answer": "22.7",
+          "feedback": "The 17-meter cable is the hypotenuse, so subtract 225 from 289 instead of adding."
+        },
+        {
+          "answer": "64",
+          "feedback": "64 is h^2. Take the square root of 64."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A rectangular storage box has a base that is 6 inches wide and 8 inches long, and a height of 5 inches. What is the length of the 3D space diagonal from a bottom corner to the opposite top corner, in inches? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "11.2",
+      "hints": [
+        "First find the diagonal across the flat 6-inch by 8-inch base.",
+        "The base diagonal (10 inches) and the vertical height (5 inches) meet at a 90° angle, forming a right triangle whose hypotenuse is the 3D space diagonal."
+      ],
+      "solution": [
+        "Step 1 (base diagonal d): d = √(6^2 + 8^2) = √(36 + 64) = √100 = 10 inches.",
+        "Step 2 (3D space diagonal s): s^2 = d^2 + 5^2 = 10^2 + 5^2 = 100 + 25 = 125.",
+        "s = √125 ≈ 11.180...",
+        "Rounded to the nearest tenth, the 3D space diagonal is 11.2 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "10",
+          "feedback": "10 inches is the diagonal across the flat bottom base. Now combine it with the 5-inch height for the 3D diagonal."
+        },
+        {
+          "answer": "11.1",
+          "feedback": "Check the hundredths digit of √125 ≈ 11.180: since 8 is 5 or greater, round up."
+        },
+        {
+          "answer": "19",
+          "feedback": "Adding 6 + 8 + 5 walks along three edges of the box. Use the Pythagorean theorem twice for the 3D diagonal."
+        }
+      ]
+    }
+  ]
+}

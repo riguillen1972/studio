@@ -1,0 +1,730 @@
+{
+  "version": 2,
+  "skill_id": "8.missing-leg",
+  "title": "Find a missing leg",
+  "hook": "At track practice, Coach sets up a 25-meter zip-line rope from the top of a tall pole to a stake on the field, 20 meters from the pole's base. How tall is the pole? Here you already know the longest slanted side—the hypotenuse—and one leg. Today you'll learn how to flip the Pythagorean theorem around to solve for the missing leg.",
+  "goal": "I can use the Pythagorean theorem to find a missing leg when the hypotenuse and the other leg are known.",
+  "vocabulary": [
+    {
+      "term": "right triangle",
+      "meaning": "a triangle that contains one 90° angle",
+      "example": "A vertical pole on flat ground forms a right triangle with a rope tied to the ground."
+    },
+    {
+      "term": "legs",
+      "meaning": "the two shorter sides of a right triangle that touch the 90° angle",
+      "example": "In a 5-12-13 right triangle, the legs are 5 and 12."
+    },
+    {
+      "term": "hypotenuse",
+      "meaning": "the longest side of a right triangle, always directly across from the 90° angle",
+      "example": "In a 5-12-13 right triangle, the hypotenuse is 13."
+    },
+    {
+      "term": "inverse operation",
+      "meaning": "an operation that undoes another operation",
+      "example": "Subtraction undoes addition, and taking a positive square root undoes squaring."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A right triangle has legs of 9 cm and 12 cm. What is the length of its hypotenuse, in centimeters?",
+      "kind": "numeric",
+      "answer": "15",
+      "hints": [
+        "Substitute a = 9 and b = 12 into a^2 + b^2 = c^2.",
+        "Compute 9^2 + 12^2 = 81 + 144 = 225, then take the positive square root."
+      ],
+      "solution": [
+        "9^2 + 12^2 = c^2",
+        "81 + 144 = 225 = c^2",
+        "c = √225 = 15 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "21",
+          "feedback": "Square 9 and 12 before adding instead of computing 9 + 12."
+        },
+        {
+          "answer": "225",
+          "feedback": "225 is c^2. Take the positive square root of 225 for the hypotenuse."
+        },
+        {
+          "answer": "7.9",
+          "feedback": "Both 9 cm and 12 cm are legs, so add 81 + 144 instead of subtracting."
+        }
+      ]
+    },
+    {
+      "question": "A rectangular garden bed is 5 feet wide and 10 feet long. What is the length of its diagonal, in feet? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "11.2",
+      "hints": [
+        "The width and length meet at a 90° corner, so they are the two legs.",
+        "Compute 5^2 + 10^2 = 125, then find √125 to one decimal place."
+      ],
+      "solution": [
+        "5^2 + 10^2 = c^2",
+        "25 + 100 = 125 = c^2",
+        "c = √125 ≈ 11.180...",
+        "Rounded to the nearest tenth, the diagonal is 11.2 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "Adding 5 + 10 walks around two edges. Square both sides first for the diagonal."
+        },
+        {
+          "answer": "11.1",
+          "feedback": "Check the hundredths digit of √125 ≈ 11.180: since 8 is 5 or greater, round the tenths digit up."
+        },
+        {
+          "answer": "8.7",
+          "feedback": "The diagonal is the hypotenuse, so add 25 + 100 instead of subtracting."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Spotting the hypotenuse and setting up the equation",
+      "read": [
+        "Before you touch any numbers, check which side is missing. In **`a^2 + b^2 = c^2`**, `a` and `b` are the **legs** (touching the `90°` corner) and `c` is always the **hypotenuse** (across from the `90°` corner).",
+        "When the hypotenuse `c` and one leg are given, put the hypotenuse in the **`c` spot** on the right side of the equals sign. Put the known leg in `a` (or `b`), and leave a variable like `b` for the missing leg.",
+        "A leg is always **shorter** than the hypotenuse. If your setup puts the longest side in a leg spot, you will end up adding instead of subtracting—and your answer will come out bigger than the hypotenuse!"
+      ],
+      "model": {
+        "caption": "Where each number goes in a^2 + b^2 = c^2",
+        "rows": [
+          ["What you know", "Correct setup", "Why"],
+          ["Legs 6 and 8, hypotenuse c", "6^2 + 8^2 = c^2", "Both legs touch 90°, so c is alone on the right"],
+          ["Leg 12 and hypotenuse 20, missing leg b", "12^2 + b^2 = 20^2", "20 is the hypotenuse, so 20 goes in c"],
+          ["Leg 9 and hypotenuse 15, missing leg a", "a^2 + 9^2 = 15^2", "Either leg letter (a or b) works for the missing leg"]
+        ]
+      },
+      "example": {
+        "problem": "A right triangle has a hypotenuse of 25 m and one leg of 20 m. Set up and solve for the missing leg a.",
+        "steps": [
+          {
+            "say": "Put 25 in the c spot and 20 in the b spot: a^2 + 20^2 = 25^2.",
+            "why": "The hypotenuse (25) is across from the 90° angle, so it belongs alone on the right side."
+          },
+          {
+            "say": "Square both known numbers: a^2 + 400 = 625.",
+            "why": "20^2 = 400 and 25^2 = 625."
+          },
+          {
+            "say": "Subtract 400 from both sides: a^2 = 625 − 400 = 225.",
+            "why": "Subtraction is the inverse operation that undoes + 400 and leaves a^2 by itself."
+          },
+          {
+            "say": "Take the positive square root: a = √225 = 15 m.",
+            "why": "15 m is shorter than 25 m, and 15^2 + 20^2 = 225 + 400 = 625 = 25^2. ✓"
+          }
+        ],
+        "answer": "The missing leg is 15 m."
+      },
+      "try_it": [
+        {
+          "question": "Which equation correctly sets up finding the missing leg b of a right triangle with leg 7 inches and hypotenuse 25 inches?",
+          "kind": "multiple_choice",
+          "choices": [
+            "7^2 + b^2 = 25^2",
+            "7^2 + 25^2 = b^2",
+            "25^2 + b^2 = 7^2",
+            "7 + b = 25"
+          ],
+          "answer": "7^2 + b^2 = 25^2",
+          "hints": [
+            "In a^2 + b^2 = c^2, which letter always stands for the hypotenuse?",
+            "Put 25 alone on the right side as c, and keep 7 and b together on the left."
+          ],
+          "solution": [
+            "7 is a leg and 25 is the hypotenuse, so 25 goes in the c spot.",
+            "The setup is 7^2 + b^2 = 25^2."
+          ],
+          "wrong": [
+            {
+              "answer": "7^2 + 25^2 = b^2",
+              "feedback": "25 is the hypotenuse, not a leg—it belongs alone on the right side as c."
+            },
+            {
+              "answer": "25^2 + b^2 = 7^2",
+              "feedback": "7 is a leg and 25 is the hypotenuse, so 25^2 should be alone on the right."
+            },
+            {
+              "answer": "7 + b = 25",
+              "feedback": "The Pythagorean theorem squares each side length: a^2 + b^2 = c^2."
+            }
+          ]
+        },
+        {
+          "question": "A right triangle has a hypotenuse of 13 cm and one leg of 5 cm. What is the length of the other leg, in centimeters?",
+          "kind": "numeric",
+          "answer": "12",
+          "hints": [
+            "Put 13 in the c spot: 5^2 + b^2 = 13^2.",
+            "Subtract 25 from 169, then take the positive square root."
+          ],
+          "solution": [
+            "5^2 + b^2 = 13^2 → 25 + b^2 = 169.",
+            "b^2 = 169 − 25 = 144.",
+            "b = √144 = 12 cm."
+          ],
+          "wrong": [
+            {
+              "answer": "8",
+              "feedback": "Square both 13 and 5 before subtracting: 13 − 5 skips squaring."
+            },
+            {
+              "answer": "144",
+              "feedback": "144 is b^2, not b. Take the square root of 144."
+            },
+            {
+              "answer": "13.9",
+              "feedback": "13 is the hypotenuse, so the missing leg must be shorter than 13. Subtract 25 from 169 instead of adding."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always lock the hypotenuse into the c spot first. Once c is in place, the rest of the algebra falls right into line."
+    },
+    {
+      "heading": "Solving for a missing leg step by step",
+      "read": [
+        "Once you write **`a^2 + b^2 = c^2`** with the hypotenuse in `c`, solving takes three clean moves: **square**, **subtract**, and **take the square root**.",
+        "Notice that **`a^2 = c^2 − b^2`** is the same equation rearranged. You subtract the known leg's square from the hypotenuse's square—never the other way around, because a square cannot be negative.",
+        "If the difference `c^2 − b^2` is a perfect square like `64` or `400`, the missing leg is a whole number. Always check that your answer is **smaller** than `c`."
+      ],
+      "model": {
+        "caption": "Three moves to find a missing leg",
+        "rows": [
+          ["Move", "Example: a^2 + 12^2 = 20^2", "What happens"],
+          ["1. Square", "a^2 + 144 = 400", "Evaluate both known powers"],
+          ["2. Subtract", "a^2 = 400 − 144 = 256", "Subtract the leg's square from c^2"],
+          ["3. Square root", "a = √256 = 16", "Positive root gives the leg length"]
+        ]
+      },
+      "example": {
+        "problem": "A right triangle has a hypotenuse of 29 feet and one leg of 21 feet. Find the length of the missing leg.",
+        "steps": [
+          {
+            "say": "Set up with 29 in the hypotenuse spot: 21^2 + b^2 = 29^2.",
+            "why": "29 is the hypotenuse, and 21 is one leg."
+          },
+          {
+            "say": "Square both known numbers: 441 + b^2 = 841.",
+            "why": "21 × 21 = 441 and 29 × 29 = 841."
+          },
+          {
+            "say": "Subtract 441 from 841: b^2 = 841 − 441 = 400.",
+            "why": "Subtracting the known leg's square isolates b^2."
+          },
+          {
+            "say": "Take the positive square root: b = √400 = 20 feet.",
+            "why": "20 × 20 = 400, and 20 feet is shorter than the 29-foot hypotenuse. ✓"
+          }
+        ],
+        "answer": "The missing leg is 20 feet."
+      },
+      "try_it": [
+        {
+          "question": "A right triangle has a hypotenuse of 17 inches and one leg of 15 inches. What is the length of the other leg, in inches?",
+          "kind": "numeric",
+          "answer": "8",
+          "hints": [
+            "Set up 15^2 + b^2 = 17^2.",
+            "Compute 289 − 225, then take the positive square root."
+          ],
+          "solution": [
+            "15^2 + b^2 = 17^2 → 225 + b^2 = 289.",
+            "b^2 = 289 − 225 = 64.",
+            "b = √64 = 8 inches."
+          ],
+          "wrong": [
+            {
+              "answer": "2",
+              "feedback": "Square 17 and 15 before subtracting instead of computing 17 − 15."
+            },
+            {
+              "answer": "64",
+              "feedback": "64 is b^2. Take the square root of 64 for the leg."
+            },
+            {
+              "answer": "22.7",
+              "feedback": "17 is the hypotenuse, so subtract 225 from 289 instead of adding."
+            }
+          ]
+        },
+        {
+          "question": "A right triangle has a hypotenuse of 26 m and one leg of 24 m. What is the length of the other leg, in meters?",
+          "kind": "numeric",
+          "answer": "10",
+          "hints": [
+            "Set up 24^2 + b^2 = 26^2.",
+            "Compute 676 − 576, then take the square root."
+          ],
+          "solution": [
+            "24^2 + b^2 = 26^2 → 576 + b^2 = 676.",
+            "b^2 = 676 − 576 = 100.",
+            "b = √100 = 10 meters."
+          ],
+          "wrong": [
+            {
+              "answer": "2",
+              "feedback": "Square 26 and 24 before subtracting instead of computing 26 − 24."
+            },
+            {
+              "answer": "100",
+              "feedback": "100 is b^2. Take the square root of 100."
+            },
+            {
+              "answer": "35.4",
+              "feedback": "26 is the hypotenuse, so subtract 576 from 676 instead of adding."
+            }
+          ]
+        }
+      ],
+      "mentor": "Square, subtract, square root. And if you subtract and get a negative number, check which side is the hypotenuse!"
+    },
+    {
+      "heading": "Missing legs that round, and real-world problems",
+      "read": [
+        "Most real measurements don't land on a perfect square. When `c^2 − a^2` is **not a perfect square**, take its square root and **round as the problem directs**.",
+        "In word problems—like a tent guy-line, a wooden stage brace, or a flagpole cable—sketch the `90°` corner first. The slanted rope, brace, or cable is across from the `90°` angle, so it is the **hypotenuse `c`**.",
+        "If a problem has a second step after finding the missing leg, wait until the **very last step** to round so you don't lose accuracy."
+      ],
+      "model": null,
+      "example": {
+        "problem": "A 12-foot wooden brace leans from the ground up to a stage backdrop. The bottom of the brace sits 5 feet from the base of the backdrop on flat ground. How high up the backdrop does the brace reach? Round to the nearest tenth.",
+        "steps": [
+          {
+            "say": "Locate the 90° corner between the vertical backdrop and flat ground. The 12-foot brace is the hypotenuse c.",
+            "why": "The slanted brace is directly across from the 90° angle."
+          },
+          {
+            "say": "Set up and square: 5^2 + h^2 = 12^2 → 25 + h^2 = 144.",
+            "why": "5 feet is the horizontal leg and h is the missing vertical leg."
+          },
+          {
+            "say": "Subtract 25 from 144: h^2 = 119.",
+            "why": "Isolate h^2 before taking the square root."
+          },
+          {
+            "say": "Take the square root and round: h = √119 ≈ 10.908... → 10.9 feet.",
+            "why": "The hundredths digit is 0, so round down to one decimal place. Check: 10.9 < 12. ✓"
+          }
+        ],
+        "answer": "The brace reaches 10.9 feet up the backdrop."
+      },
+      "try_it": [
+        {
+          "question": "A right triangle has a hypotenuse of 11 cm and one leg of 6 cm. What is the length of the other leg, in centimeters? Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "9.2",
+          "hints": [
+            "Set up 6^2 + b^2 = 11^2.",
+            "Compute 121 − 36 = 85, then find √85 to one decimal place."
+          ],
+          "solution": [
+            "6^2 + b^2 = 11^2 → 36 + b^2 = 121.",
+            "b^2 = 121 − 36 = 85.",
+            "b = √85 ≈ 9.219...",
+            "Rounded to the nearest tenth, b = 9.2 cm."
+          ],
+          "wrong": [
+            {
+              "answer": "5",
+              "feedback": "Square 11 and 6 before subtracting instead of computing 11 − 6."
+            },
+            {
+              "answer": "12.5",
+              "feedback": "11 cm is the hypotenuse, so subtract 36 from 121 instead of adding."
+            },
+            {
+              "answer": "9.3",
+              "feedback": "Check the hundredths digit of √85 ≈ 9.219: since 1 is less than 5, round down."
+            }
+          ]
+        },
+        {
+          "question": "An 18-foot guy-wire runs from the top of a radio mast to a stake 8 feet from the mast's base on flat ground. How tall is the radio mast, in feet? Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "16.1",
+          "hints": [
+            "The 18-foot guy-wire is the hypotenuse: 8^2 + h^2 = 18^2.",
+            "Compute 324 − 64 = 260, then round √260 to the nearest tenth."
+          ],
+          "solution": [
+            "8^2 + h^2 = 18^2 → 64 + h^2 = 324.",
+            "h^2 = 324 − 64 = 260.",
+            "h = √260 ≈ 16.124...",
+            "Rounded to the nearest tenth, the mast is 16.1 feet tall."
+          ],
+          "wrong": [
+            {
+              "answer": "10",
+              "feedback": "Square 18 and 8 before subtracting instead of computing 18 − 8."
+            },
+            {
+              "answer": "260",
+              "feedback": "260 is h^2. Take √260 and round to the nearest tenth."
+            },
+            {
+              "answer": "19.7",
+              "feedback": "The 18-foot wire is the hypotenuse, so the vertical mast must be shorter than 18 feet. Subtract 64 from 324."
+            }
+          ]
+        }
+      ],
+      "mentor": "Pause before rounding: does your answer sit between the two closest whole numbers, and is it shorter than the hypotenuse? Both checks take two seconds."
+    }
+  ],
+  "mistake": {
+    "problem": "Devon was finding the missing leg b of a right triangle with one leg of 9 m and a hypotenuse of 15 m.",
+    "work": [
+      "a = 9, b = 15",
+      "9^2 + 15^2 = c^2",
+      "81 + 225 = 306",
+      "b = √306 ≈ 17.5 m"
+    ],
+    "what_went_wrong": "Devon put the hypotenuse (15 m) in the b spot and added instead of putting 15 in the c spot. That gave a leg of 17.5 m, which is longer than the 15 m hypotenuse—impossible in a right triangle.",
+    "fix": "Put 15 in the c spot: 9^2 + b^2 = 15^2 → 81 + b^2 = 225 → b^2 = 225 − 81 = 144 → b = √144 = 12 m."
+  },
+  "summary": [
+    "In a^2 + b^2 = c^2, the hypotenuse c (the longest side, across from the 90° angle) always sits alone on the right side.",
+    "To find a missing leg, square both known sides, subtract the known leg squared from c^2, and take the positive square root.",
+    "Always check that a missing leg comes out shorter than the hypotenuse, and round only at the very last step when asked."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A right triangle has a hypotenuse of 30 cm and one leg of 18 cm. What is the length of the other leg, in centimeters?",
+      "kind": "numeric",
+      "answer": "24",
+      "hints": [
+        "Put 30 in the c spot: 18^2 + b^2 = 30^2.",
+        "Compute 900 − 324, then take the positive square root."
+      ],
+      "solution": [
+        "18^2 + b^2 = 30^2 → 324 + b^2 = 900.",
+        "b^2 = 900 − 324 = 576.",
+        "b = √576 = 24 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "Square 30 and 18 before subtracting instead of computing 30 − 18."
+        },
+        {
+          "answer": "576",
+          "feedback": "576 is b^2. Take the square root of 576."
+        },
+        {
+          "answer": "35",
+          "feedback": "30 cm is the hypotenuse, so subtract 324 from 900 instead of adding."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A right triangle has a hypotenuse of 34 inches and one leg of 16 inches. What is the length of the other leg, in inches?",
+      "kind": "numeric",
+      "answer": "30",
+      "hints": [
+        "Put 34 in the c spot: 16^2 + b^2 = 34^2.",
+        "Compute 1,156 − 256, then take the positive square root."
+      ],
+      "solution": [
+        "16^2 + b^2 = 34^2 → 256 + b^2 = 1,156.",
+        "b^2 = 1,156 − 256 = 900.",
+        "b = √900 = 30 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "Square 34 and 16 before subtracting instead of computing 34 − 16."
+        },
+        {
+          "answer": "900",
+          "feedback": "900 is b^2. Take the square root of 900."
+        },
+        {
+          "answer": "37.6",
+          "feedback": "34 inches is the hypotenuse, so subtract 256 from 1,156 instead of adding."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A right triangle has a hypotenuse of 13 meters and one leg of 8 meters. What is the length of the other leg, in meters? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "10.2",
+      "hints": [
+        "Set up 8^2 + b^2 = 13^2.",
+        "Compute 169 − 64 = 105, then round √105 to one decimal place."
+      ],
+      "solution": [
+        "8^2 + b^2 = 13^2 → 64 + b^2 = 169.",
+        "b^2 = 169 − 64 = 105.",
+        "b = √105 ≈ 10.246...",
+        "Rounded to the nearest tenth, b = 10.2 meters."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "Square 13 and 8 before subtracting instead of computing 13 − 8."
+        },
+        {
+          "answer": "10.3",
+          "feedback": "Check the hundredths digit of √105 ≈ 10.246: since 4 is less than 5, round down."
+        },
+        {
+          "answer": "15.3",
+          "feedback": "13 meters is the hypotenuse, so subtract 64 from 169 instead of adding."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A right triangle has a hypotenuse of 22 feet and one leg of 14 feet. What is the length of the other leg, in feet? Round to the nearest hundredth.",
+      "kind": "numeric",
+      "answer": "16.97",
+      "hints": [
+        "Set up 14^2 + b^2 = 22^2.",
+        "Compute 484 − 196 = 288, then round √288 to two decimal places."
+      ],
+      "solution": [
+        "14^2 + b^2 = 22^2 → 196 + b^2 = 484.",
+        "b^2 = 484 − 196 = 288.",
+        "b = √288 ≈ 16.9705...",
+        "Rounded to the nearest hundredth, b = 16.97 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "Square 22 and 14 before subtracting instead of computing 22 − 14."
+        },
+        {
+          "answer": "26.08",
+          "feedback": "22 feet is the hypotenuse, so subtract 196 from 484 instead of adding."
+        },
+        {
+          "answer": "16.98",
+          "feedback": "Check the thousandths digit of √288 ≈ 16.9705: since 0 is less than 5, round down."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A 17-foot kayak ramp rests with its top on a dock and its bottom 8 feet away from the dock wall along the flat water. How high is the dock above the water, in feet?",
+      "kind": "numeric",
+      "answer": "15",
+      "hints": [
+        "The vertical dock wall and flat water meet at 90°, so the 17-foot ramp is the hypotenuse.",
+        "Solve 8^2 + h^2 = 17^2."
+      ],
+      "solution": [
+        "8^2 + h^2 = 17^2 → 64 + h^2 = 289.",
+        "h^2 = 289 − 64 = 225.",
+        "h = √225 = 15 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "Square 17 and 8 before subtracting instead of computing 17 − 8."
+        },
+        {
+          "answer": "18.8",
+          "feedback": "The 17-foot ramp is the hypotenuse, so the dock height must be shorter than 17 feet. Subtract 64 from 289."
+        },
+        {
+          "answer": "225",
+          "feedback": "225 is h^2. Take the square root of 225."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A rectangular tablet screen has a diagonal of 13 inches and a width of 11 inches. What is the height of the screen, in inches? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "6.9",
+      "hints": [
+        "The diagonal (13 inches) is the hypotenuse across from the 90° corner.",
+        "Solve 11^2 + h^2 = 13^2, then round √48 to one decimal place."
+      ],
+      "solution": [
+        "11^2 + h^2 = 13^2 → 121 + h^2 = 169.",
+        "h^2 = 169 − 121 = 48.",
+        "h = √48 ≈ 6.928...",
+        "Rounded to the nearest tenth, the height is 6.9 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "17",
+          "feedback": "The 13-inch diagonal is the hypotenuse, so subtract 121 from 169 instead of adding."
+        },
+        {
+          "answer": "2",
+          "feedback": "Square 13 and 11 before subtracting instead of computing 13 − 11."
+        },
+        {
+          "answer": "7",
+          "feedback": "Check the hundredths digit of √48 ≈ 6.928: since 2 is less than 5, round down."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A 25-foot flag cable runs from the top of a vertical pole to a ground anchor 7 feet from the pole's base. A gardener paints the pole from the ground up to 18 feet high. How many feet at the top of the pole are left unpainted?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "First find the total height of the pole using 7^2 + h^2 = 25^2.",
+        "Once you know the pole's height, subtract the 18 painted feet."
+      ],
+      "solution": [
+        "7^2 + h^2 = 25^2 → 49 + h^2 = 625.",
+        "h^2 = 625 − 49 = 576 → h = √576 = 24 feet tall.",
+        "Unpainted top section = 24 − 18 = 6 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "24",
+          "feedback": "24 feet is the total height of the pole. Subtract the 18 feet that were painted."
+        },
+        {
+          "answer": "18",
+          "feedback": "18 feet is how much was painted. Find the pole's total height first, then subtract 18."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Before solving for leg b in a right triangle with hypotenuse 19 cm and leg 11 cm, Leo predicts b will be about 22 cm. Why can you tell right away that 22 cm cannot be right?",
+      "kind": "multiple_choice",
+      "choices": [
+        "A leg must always be shorter than the 19 cm hypotenuse.",
+        "Both legs of a right triangle must be equal.",
+        "A leg must always be an even number.",
+        "19 + 11 = 30, so the leg must be larger than 30 cm."
+      ],
+      "answer": "A leg must always be shorter than the 19 cm hypotenuse.",
+      "hints": [
+        "Compare 22 cm to the hypotenuse (19 cm).",
+        "Which side of a right triangle is always the longest?"
+      ],
+      "solution": [
+        "In every right triangle, the hypotenuse is the longest side.",
+        "Since the hypotenuse is 19 cm, any leg must be shorter than 19 cm—so 22 cm is impossible."
+      ],
+      "wrong": [
+        {
+          "answer": "Both legs of a right triangle must be equal.",
+          "feedback": "Most right triangles have two unequal legs (like 3 and 4, or 5 and 12)."
+        },
+        {
+          "answer": "A leg must always be an even number.",
+          "feedback": "Legs can be odd, even, or decimals—what matters is that every leg is shorter than the hypotenuse."
+        },
+        {
+          "answer": "19 + 11 = 30, so the leg must be larger than 30 cm.",
+          "feedback": "Even if 30 were the third side, a leg is shorter than the hypotenuse, never longer than 19 cm."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which expression equals the missing leg a when the hypotenuse is c and the other leg is b?",
+      "kind": "multiple_choice",
+      "choices": [
+        "√(c^2 − b^2)",
+        "√(c^2 + b^2)",
+        "c − b",
+        "√(b^2 − c^2)"
+      ],
+      "answer": "√(c^2 − b^2)",
+      "hints": [
+        "Start from a^2 + b^2 = c^2 and subtract b^2 from both sides.",
+        "Which square is larger: c^2 or b^2?"
+      ],
+      "solution": [
+        "Subtract b^2 from both sides of a^2 + b^2 = c^2 to get a^2 = c^2 − b^2.",
+        "Take the positive square root: a = √(c^2 − b^2)."
+      ],
+      "wrong": [
+        {
+          "answer": "√(c^2 + b^2)",
+          "feedback": "Adding the squares makes the result larger than c, which happens when finding the hypotenuse, not a leg."
+        },
+        {
+          "answer": "c − b",
+          "feedback": "You must square c and b before subtracting, then take the square root."
+        },
+        {
+          "answer": "√(b^2 − c^2)",
+          "feedback": "Since c is longer than b, b^2 − c^2 would be negative. Subtract b^2 from c^2."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A rectangular stage floor is 16 feet wide and 12 feet deep. What is the distance from one corner to the opposite diagonal corner, in feet?",
+      "kind": "numeric",
+      "answer": "20",
+      "hints": [
+        "The width and depth meet at a 90° corner, so they are the two legs.",
+        "Compute 16^2 + 12^2 = c^2, then take the square root."
+      ],
+      "solution": [
+        "16^2 + 12^2 = c^2",
+        "256 + 144 = 400 = c^2",
+        "c = √400 = 20 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "28",
+          "feedback": "Adding 16 + 12 gives two edges of the stage, not the diagonal. Square both numbers first."
+        },
+        {
+          "answer": "400",
+          "feedback": "400 is c^2. Take the square root of 400."
+        },
+        {
+          "answer": "10.6",
+          "feedback": "The diagonal of a rectangle is the hypotenuse, so add 256 + 144 instead of subtracting."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "An isosceles triangle has two equal slanted sides of 13 cm each and a flat base of 10 cm. What is the area of the entire triangle, in square centimeters?",
+      "kind": "numeric",
+      "answer": "60",
+      "hints": [
+        "Drop a vertical height from the top point straight down to the middle of the 10 cm base, splitting the triangle into two matching right triangles.",
+        "Each right triangle has a hypotenuse of 13 cm and a bottom leg of 5 cm. Find the height h first, then compute Area = (1/2) × base × height."
+      ],
+      "solution": [
+        "Splitting the 10 cm base in half gives two right triangles with base leg 5 cm and hypotenuse 13 cm.",
+        "5^2 + h^2 = 13^2 → 25 + h^2 = 169 → h^2 = 144 → h = 12 cm.",
+        "Area of the full triangle = (1/2) × 10 × 12 = 60 square cm."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 cm is the height of the triangle. Use Area = (1/2) × base × height to finish."
+        },
+        {
+          "answer": "30",
+          "feedback": "30 square cm is the area of only half the triangle. Use the full 10 cm base."
+        },
+        {
+          "answer": "65",
+          "feedback": "A triangle's area uses the perpendicular height, not the 13 cm slanted side."
+        }
+      ]
+    }
+  ]
+}
