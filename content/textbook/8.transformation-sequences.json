@@ -1,0 +1,804 @@
+{
+  "version": 2,
+  "skill_id": "8.transformation-sequences",
+  "title": "Sequences of transformations",
+  "hook": "On a tabletop robotics mat, a mini-rover starts at (2, 5), flips its programmed path across the y-axis, and then shifts 3 units down to park on a charging pad. Or suppose you can see the starting triangle and the final triangle on a coordinate grid: how do you reverse-engineer the exact chain of moves that takes one onto the other—and does the order of the moves change where you land?",
+  "goal": "I can apply a sequence of transformations to a point in order, and identify a sequence of transformations that maps one coordinate figure onto another.",
+  "vocabulary": [
+    {
+      "term": "sequence of transformations",
+      "meaning": "two or more transformations applied one after another in a set order, using each step's image as the starting point for the next step",
+      "example": "Reflecting (3, 2) across the x-axis to (3, -2), then translating 4 units up to (3, 2)."
+    },
+    {
+      "term": "prime notation (P', P'')",
+      "meaning": "tick marks showing each stage of a sequence: P is the preimage, P' is after step 1, and P'' is after step 2",
+      "example": "A(1, 4) → A'(-1, 4) after step 1, then A''(-1, 7) after step 2."
+    },
+    {
+      "term": "congruence sequence",
+      "meaning": "a sequence made only of rigid moves (translations, reflections, and rotations), producing an image with the exact same size and shape",
+      "example": "A 90° rotation followed by a translation maps one triangle onto a congruent triangle."
+    },
+    {
+      "term": "similarity sequence",
+      "meaning": "a sequence that combines rigid moves with a dilation, producing an image with the same shape and proportional sides",
+      "example": "Dilating by scale factor 2 and then reflecting across the y-axis creates a similar figure."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Point A(4, -7) is rotated 90° counterclockwise about the origin. What are the coordinates of A'?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(7, 4)",
+        "(-7, -4)",
+        "(-4, 7)",
+        "(7, -4)"
+      ],
+      "answer": "(7, 4)",
+      "hints": [
+        "Use the 90° counterclockwise rule: (x, y) → (-y, x).",
+        "A(4, -7) is in Quadrant IV, so turning 90° counterclockwise moves it to Quadrant I (+, +)."
+      ],
+      "solution": [
+        "Rule for 90° counterclockwise: (x, y) → (-y, x).",
+        "Substitute x = 4 and y = -7: (-(-7), 4) = (7, 4)."
+      ],
+      "wrong": [
+        {
+          "answer": "(-7, -4)",
+          "feedback": "(-7, -4) is a 90° CLOCKWISE turn into Quadrant III. For counterclockwise, use (-y, x)."
+        },
+        {
+          "answer": "(-4, 7)",
+          "feedback": "(-4, 7) flipped both signs without swapping x and y—that's a 180° rotation."
+        },
+        {
+          "answer": "(7, -4)",
+          "feedback": "A 90° counterclockwise turn from Quadrant IV lands in Quadrant I (+, +), so both coordinates are positive."
+        }
+      ]
+    },
+    {
+      "question": "Point B(-5, 3) is translated 8 units right and 6 units down. What is the x-coordinate of B'?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Moving right adds to the x-coordinate.",
+        "Compute -5 + 8."
+      ],
+      "solution": [
+        "New x-coordinate: -5 + 8 = 3.",
+        "(The full image is B'(3, -3), so the x-coordinate is 3.)"
+      ],
+      "wrong": [
+        {
+          "answer": "-3",
+          "feedback": "-3 is the new y-coordinate (3 - 6). The question asks for the x-coordinate."
+        },
+        {
+          "answer": "-13",
+          "feedback": "8 units RIGHT adds 8 to -5 rather than subtracting 8."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Applying moves in order (and why order matters)",
+      "read": [
+        "When you run a **sequence of transformations**, always apply step 1 to the original point `P` to get `P'`, and then apply step 2 to **`P'`** (never back to `P`!) to get `P''`.",
+        "Watch out: **changing the order often changes the answer!** Take `(2, 3)`: reflect across the `x`-axis first to get `(2, -3)`, then translate 4 units up to land at `(2, 1)`. Flip the order—go 4 units up first to `(2, 7)`, then reflect across the `x`-axis—and you land at `(2, -7)`, 8 units away!",
+        "Keep your coordinate rules handy so each step takes one clean calculation."
+      ],
+      "model": {
+        "caption": "Quick coordinate rules reference (rotations and dilations centered at (0, 0))",
+        "rows": [
+          ["Transformation", "Coordinate rule"],
+          ["Translate right a, up b", "(x, y) → (x + a, y + b) (left/down subtract)"],
+          ["Reflect across x-axis / y-axis", "x-axis: (x, -y) | y-axis: (-x, y)"],
+          ["Rotate 180° about (0, 0)", "(x, y) → (-x, -y)"],
+          ["Rotate 90° CCW / 90° CW", "90° CCW: (-y, x) | 90° CW: (y, -x)"],
+          ["Dilate by scale factor k", "(x, y) → (kx, ky)"]
+        ]
+      },
+      "example": {
+        "problem": "Apply this sequence to M(-3, 5): first rotate 90° clockwise about the origin, then translate 4 units left and 2 units up. Find M''.",
+        "steps": [
+          {
+            "say": "Step 1 — Rotate M(-3, 5) by 90° clockwise using (x, y) → (y, -x): M'(5, -(-3)) = M'(5, 3).",
+            "why": "Apply the first transformation to the original point M."
+          },
+          {
+            "say": "Check the quadrant: M(-3, 5) is in Quadrant II, and 90° clockwise lands in Quadrant I (+, +), matching (5, 3).",
+            "why": "A quick quadrant check prevents sign errors before step 2."
+          },
+          {
+            "say": "Step 2 — Translate M'(5, 3) 4 units left and 2 units up: (5 - 4, 3 + 2) = M''(1, 5).",
+            "why": "Always feed M' into step 2, not the original M."
+          }
+        ],
+        "answer": "The final image is M''(1, 5)."
+      },
+      "try_it": [
+        {
+          "question": "Point P(6, -2) is reflected across the y-axis, then rotated 180° about the origin. What are the coordinates of P''?",
+          "kind": "multiple_choice",
+          "choices": [
+            "(6, 2)",
+            "(-6, 2)",
+            "(-6, -2)",
+            "(2, -6)"
+          ],
+          "answer": "(6, 2)",
+          "hints": [
+            "Step 1: reflect (6, -2) across the y-axis using (x, y) → (-x, y) to find P'.",
+            "Step 2: rotate P' by 180° using (x, y) → (-x, -y)."
+          ],
+          "solution": [
+            "Step 1 (reflect across y-axis): P'(-6, -2).",
+            "Step 2 (rotate 180° about origin): flip both signs of (-6, -2) → P''(6, 2)."
+          ],
+          "wrong": [
+            {
+              "answer": "(-6, 2)",
+              "feedback": "(-6, 2) comes from rotating P(6, -2) by 180° WITHOUT doing the y-axis reflection first."
+            },
+            {
+              "answer": "(-6, -2)",
+              "feedback": "(-6, -2) is P' after step 1. Remember to apply step 2 (the 180° rotation) to P'."
+            },
+            {
+              "answer": "(2, -6)",
+              "feedback": "Neither a y-axis reflection nor a 180° rotation swaps the x and y numbers."
+            }
+          ]
+        },
+        {
+          "question": "Point K(-4, 1) is translated 7 units right and 3 units up, and then dilated centered at the origin with scale factor 2. What is the x-coordinate of K''?",
+          "kind": "numeric",
+          "answer": "6",
+          "hints": [
+            "First translate (-4, 1) by adding 7 to x and 3 to y to find K'.",
+            "Then multiply the coordinates of K' by the scale factor 2."
+          ],
+          "solution": [
+            "Step 1 (translate): K'(-4 + 7, 1 + 3) = K'(3, 4).",
+            "Step 2 (dilate by 2): K''(2 × 3, 2 × 4) = K''(6, 8).",
+            "The x-coordinate of K'' is 6."
+          ],
+          "wrong": [
+            {
+              "answer": "3",
+              "feedback": "3 is the x-coordinate of K' after the translation, before multiplying by scale factor 2."
+            },
+            {
+              "answer": "-1",
+              "feedback": "You dilated first (-8, 2) and translated second (-1, 5)! Follow the exact order given: translate first, then dilate."
+            }
+          ]
+        }
+      ],
+      "mentor": "Write P' down on paper before starting step 2—that single habit stops order mix-ups and forgotten steps!"
+    },
+    {
+      "heading": "Finding a congruence sequence between two figures",
+      "read": [
+        "Now let's work backward: you are given a starting triangle `△ABC` and a target triangle `△DEF`, and you need to find a **sequence of rigid moves** that maps `A` to `D`, `B` to `E`, and `C` to `F`.",
+        "Use a three-step detective plan. First, **compare side lengths** to verify they match in size. Second, **check how the figure turned or flipped**: if a horizontal side became vertical, start with a **90° rotation**; if it pointed the opposite way or reversed orientation like a mirror, start with a **reflection** or **180° rotation**.",
+        "Third, once the figure points the right way, **translate** so every vertex slides onto its matching target vertex. Always test ALL vertices—checking one point isn't enough because two different sequences can agree on one point and miss the others!"
+      ],
+      "model": {
+        "caption": "Three-step detective plan for mapping △ABC onto △DEF",
+        "rows": [
+          ["Check", "What to look at", "What it tells you"],
+          ["1. Size", "Lengths of horizontal and vertical legs", "Equal → rigid moves only; different → needs a dilation"],
+          ["2. Turn or flip", "Did legs switch horizontal ↔ vertical, or flip?", "Switch → 90° rotation; mirror flip → reflection; upside down → 180° rotation"],
+          ["3. Slide + verify", "How far to shift after turning/flipping", "Add the translation (dx, dy), then test A, B, and C"]
+        ]
+      },
+      "example": {
+        "problem": "△ABC has vertices A(1, 1), B(4, 1), and C(1, 3). △DEF has vertices D(-1, 3), E(-1, 6), and F(-3, 3). Find a sequence of transformations that maps △ABC onto △DEF.",
+        "steps": [
+          {
+            "say": "Compare legs: AB = 3 (horizontal right) and AC = 2 (vertical up). In △DEF, DE = 3 (vertical up) and DF = 2 (horizontal left).",
+            "why": "Lengths match (3 and 2), so no dilation is needed. Also, horizontal AB turned into vertical DE pointing up, which matches a 90° counterclockwise turn."
+          },
+          {
+            "say": "Test a 90° counterclockwise rotation (x, y) → (-y, x) on △ABC: A'( -1, 1), B'(-1, 4), C'(-3, 1).",
+            "why": "Turning first aligns the direction of every side."
+          },
+          {
+            "say": "Compare A'B'C' to DEF: (-1, 1) → (-1, 3), (-1, 4) → (-1, 6), (-3, 1) → (-3, 3). Every y-coordinate goes up by 2!",
+            "why": "All three vertices need the exact same shift: 2 units up."
+          },
+          {
+            "say": "Verify all three vertices after translating 2 units up: (-1, 1+2) = D, (-1, 4+2) = E, (-3, 1+2) = F. ✓",
+            "why": "Every vertex lands on its exact partner."
+          }
+        ],
+        "answer": "Rotate 90° counterclockwise about the origin, then translate 2 units up."
+      },
+      "try_it": [
+        {
+          "question": "△PQR has vertices P(2, 1), Q(5, 1), and R(2, 4). △P'Q'R' has vertices P'(4, -3), Q'(7, -3), and R'(4, -6). Which sequence maps △PQR onto △P'Q'R'?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Reflect across the x-axis, then translate 2 units right and 2 units down",
+            "Translate 2 units right and 2 units down, then reflect across the x-axis",
+            "Reflect across the y-axis, then translate 2 units right and 2 units down",
+            "Rotate 90° clockwise about the origin, then translate 2 units right and 2 units down"
+          ],
+          "answer": "Reflect across the x-axis, then translate 2 units right and 2 units down",
+          "hints": [
+            "Notice PQ goes right 3 and P'Q' also goes right 3, while PR goes up 3 and P'R' goes down 3—that points to an x-axis reflection.",
+            "Reflect (2, 1), (5, 1), and (2, 4) across the x-axis first, then see how far to shift to reach (4, -3), (7, -3), and (4, -6)."
+          ],
+          "solution": [
+            "Step 1 (reflect across x-axis): P(2, 1) → (2, -1), Q(5, 1) → (5, -1), R(2, 4) → (2, -4).",
+            "Step 2 (translate 2 right, 2 down): (2 + 2, -1 - 2) = (4, -3) = P', (5 + 2, -1 - 2) = (7, -3) = Q', (2 + 2, -4 - 2) = (4, -6) = R'."
+          ],
+          "wrong": [
+            {
+              "answer": "Translate 2 units right and 2 units down, then reflect across the x-axis",
+              "feedback": "Order matters! Translating P(2, 1) to (4, -1) and then reflecting across the x-axis gives (4, 1) instead of (4, -3)."
+            },
+            {
+              "answer": "Reflect across the y-axis, then translate 2 units right and 2 units down",
+              "feedback": "Reflecting across the y-axis flips P(2, 1) to (-2, 1), and translating 2 right lands at (0, -1) rather than (4, -3)."
+            },
+            {
+              "answer": "Rotate 90° clockwise about the origin, then translate 2 units right and 2 units down",
+              "feedback": "Rotating 90° clockwise turns horizontal side PQ into a vertical segment, whereas P'Q' is still horizontal."
+            }
+          ]
+        },
+        {
+          "question": "Segment JK has endpoints J(1, 2) and K(1, 5). Segment J'K' has endpoints J'(-1, 5) and K'(-4, 5). Which sequence maps J to J' and K to K'?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Rotate 90° counterclockwise about the origin, then translate 1 unit right and 4 units up",
+            "Rotate 90° clockwise about the origin, then translate 1 unit right and 4 units up",
+            "Reflect across the y-axis, then translate 4 units up",
+            "Rotate 180° about the origin, then translate 7 units up"
+          ],
+          "answer": "Rotate 90° counterclockwise about the origin, then translate 1 unit right and 4 units up",
+          "hints": [
+            "JK goes vertically up 3 units from J to K, while J'K' goes horizontally left 3 units from J' to K'.",
+            "Test a 90° counterclockwise rotation (-y, x) on both J(1, 2) and K(1, 5), then find the shift to J'(-1, 5) and K'(-4, 5)."
+          ],
+          "solution": [
+            "Step 1 (90° counterclockwise): J(1, 2) → (-2, 1) and K(1, 5) → (-5, 1).",
+            "Step 2 (translate 1 right, 4 up): (-2 + 1, 1 + 4) = (-1, 5) = J', and (-5 + 1, 1 + 4) = (-4, 5) = K'."
+          ],
+          "wrong": [
+            {
+              "answer": "Rotate 90° clockwise about the origin, then translate 1 unit right and 4 units up",
+              "feedback": "A 90° clockwise turn sends J(1, 2) to (2, -1) and K(1, 5) to (5, -1), pointing right instead of left."
+            },
+            {
+              "answer": "Reflect across the y-axis, then translate 4 units up",
+              "feedback": "Reflecting across the y-axis keeps JK vertical, whereas J'K' is horizontal."
+            },
+            {
+              "answer": "Rotate 180° about the origin, then translate 7 units up",
+              "feedback": "Test K too! A 180° turn + 7 up hits J'(-1, 5), yet sends K(1, 5) to (-1, 2) instead of (-4, 5)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always test EVERY vertex in your sequence—some wrong sequences match one vertex by coincidence and miss the rest!"
+    },
+    {
+      "heading": "Sequences with dilations: similarity sequences",
+      "read": [
+        "What if the target triangle is **larger or smaller** than the starting triangle? That calls for a **similarity sequence**—a dilation combined with rigid moves.",
+        "Start by finding the **scale factor `k`** from matching side lengths: `k = image side ÷ preimage side`. Apply a dilation centered at `(0, 0)` with factor `k` so the triangles match in size.",
+        "Once both triangles are the same size, use what you learned in Part 2—rotate, reflect, and/or translate—to land every vertex on its partner!"
+      ],
+      "model": {
+        "caption": "Finding a similarity sequence",
+        "rows": [
+          ["Step", "Question to ask", "Example: AB = 4 → DE = 2"],
+          ["1. Scale factor", "What is new length ÷ old length?", "k = 2 ÷ 4 = 1/2"],
+          ["2. Apply dilation", "Multiply (x, y) by k", "A(2, 2) → (1, 1), B(6, 2) → (3, 1), C(2, 4) → (1, 2)"],
+          ["3. Rigid moves", "What turn, flip, or slide matches DEF?", "Check coordinates of DEF and align"]
+        ]
+      },
+      "example": {
+        "problem": "△ABC has vertices A(2, 2), B(6, 2), and C(2, 4). △DEF has vertices D(-1, -1), E(-3, -1), and F(-1, -2). Find a sequence of transformations that maps △ABC onto △DEF.",
+        "steps": [
+          {
+            "say": "Compare corresponding legs: AB = 6 - 2 = 4 and DE = |-3 - (-1)| = 2. So the scale factor is k = 2 ÷ 4 = 1/2.",
+            "why": "Check AC = 2 and DF = 1: 1 ÷ 2 = 1/2 as well, confirming k = 1/2."
+          },
+          {
+            "say": "Dilate △ABC by k = 1/2 centered at the origin: A'(1, 1), B'(3, 1), C'(1, 2).",
+            "why": "Scaling first shrinks the triangle to match △DEF's exact size."
+          },
+          {
+            "say": "Compare A'B'C' to DEF: (1, 1) → (-1, -1), (3, 1) → (-3, -1), (1, 2) → (-1, -2). Every coordinate flipped BOTH signs!",
+            "why": "(x, y) → (-x, -y) is a 180° rotation about the origin."
+          },
+          {
+            "say": "Check all three vertices: rotating A'(1, 1), B'(3, 1), C'(1, 2) by 180° lands on D, E, and F. ✓",
+            "why": "Testing all three vertices confirms the sequence."
+          }
+        ],
+        "answer": "Dilate centered at the origin with scale factor 1/2, then rotate 180° about the origin."
+      },
+      "try_it": [
+        {
+          "question": "Point M(3, -4) is dilated centered at the origin with scale factor 2, then reflected across the x-axis. What are the coordinates of M''?",
+          "kind": "multiple_choice",
+          "choices": [
+            "(6, 8)",
+            "(6, -8)",
+            "(-6, -8)",
+            "(-6, 8)"
+          ],
+          "answer": "(6, 8)",
+          "hints": [
+            "Step 1: multiply both coordinates of (3, -4) by 2.",
+            "Step 2: reflect that result across the x-axis by negating the y-coordinate."
+          ],
+          "solution": [
+            "Step 1 (dilate by 2): M'(2 × 3, 2 × -4) = M'(6, -8).",
+            "Step 2 (reflect across x-axis): keep x = 6 and negate y = -8 → M''(6, 8)."
+          ],
+          "wrong": [
+            {
+              "answer": "(6, -8)",
+              "feedback": "(6, -8) is M' after the dilation, before reflecting across the x-axis."
+            },
+            {
+              "answer": "(-6, -8)",
+              "feedback": "Reflecting across the x-axis keeps x positive (+6) and flips only the sign of y."
+            },
+            {
+              "answer": "(-6, 8)",
+              "feedback": "(-6, 8) flips BOTH signs in step 2 (a 180° rotation) rather than reflecting across the x-axis."
+            }
+          ]
+        },
+        {
+          "question": "△RST has vertices R(1, 2), S(3, 2), and T(1, 5). △UVW has vertices U(3, -6), V(9, -6), and W(3, -15). Which sequence maps △RST onto △UVW?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Dilate centered at the origin with scale factor 3, then reflect across the x-axis",
+            "Dilate centered at the origin with scale factor 3, then reflect across the y-axis",
+            "Dilate centered at the origin with scale factor 1/3, then reflect across the x-axis",
+            "Reflect across the x-axis, then translate 8 units down"
+          ],
+          "answer": "Dilate centered at the origin with scale factor 3, then reflect across the x-axis",
+          "hints": [
+            "Compare RS = 2 and UV = 6 to find the scale factor k.",
+            "After dilating (1, 2), (3, 2), (1, 5) by k = 3, compare the signs of the coordinates with U(3, -6), V(9, -6), W(3, -15)."
+          ],
+          "solution": [
+            "Scale factor: UV ÷ RS = 6 ÷ 2 = 3 (and UW ÷ RT = 9 ÷ 3 = 3).",
+            "Step 1 (dilate by 3): (3, 6), (9, 6), (3, 15).",
+            "Step 2 (reflect across x-axis): (3, -6) = U, (9, -6) = V, (3, -15) = W."
+          ],
+          "wrong": [
+            {
+              "answer": "Dilate centered at the origin with scale factor 3, then reflect across the y-axis",
+              "feedback": "Reflecting across the y-axis gives (-3, 6), whereas U(3, -6) has positive x and negative y."
+            },
+            {
+              "answer": "Dilate centered at the origin with scale factor 1/3, then reflect across the x-axis",
+              "feedback": "△UVW is LARGER than △RST (RS = 2, UV = 6), so the scale factor is greater than 1."
+            },
+            {
+              "answer": "Reflect across the x-axis, then translate 8 units down",
+              "feedback": "Rigid moves keep side lengths equal, yet UV (6) is 3 times longer than RS (2)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Size changed? Find k = new ÷ old first. Once the dilation makes both triangles the same size, finish with rigid moves!"
+    }
+  ],
+  "mistake": {
+    "problem": "Caleb was asked to apply this sequence to P(4, -2): \"Translate 3 units up, then reflect across the x-axis.\" Here is his work:",
+    "work": [
+      "Step 1 (reflect across x-axis): P'(4, 2)",
+      "Step 2 (translate 3 units up): P''(4, 5)"
+    ],
+    "what_went_wrong": "Caleb did the two transformations in the wrong order! He reflected across the x-axis first and translated up second, which is not the same as translating up first and reflecting second.",
+    "fix": "Follow the exact order given: first translate P(4, -2) 3 units up to get P'(4, -2 + 3) = P'(4, 1); then reflect P'(4, 1) across the x-axis to get P''(4, -1)."
+  },
+  "summary": [
+    "Apply transformations in the exact order given, using the image P' from step 1 as the starting point for step 2—changing the order often changes the result.",
+    "To find a congruence sequence between two figures, check how the figure turned (rotation) or flipped (reflection), then translate and verify every vertex.",
+    "When size changes, calculate the scale factor k = new length ÷ old length for a dilation, then align the figure with rigid moves."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Point A(5, -3) is rotated 90° counterclockwise about the origin, then translated 2 units right and 1 unit down. What are the coordinates of A''?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(5, 4)",
+        "(-1, -4)",
+        "(1, -4)",
+        "(3, 5)"
+      ],
+      "answer": "(5, 4)",
+      "hints": [
+        "Step 1: rotate (5, -3) by 90° counterclockwise using (x, y) → (-y, x).",
+        "Step 2: add 2 to x and subtract 1 from y on A'."
+      ],
+      "solution": [
+        "Step 1 (90° CCW): A'(-(-3), 5) = A'(3, 5).",
+        "Step 2 (2 right, 1 down): A''(3 + 2, 5 - 1) = A''(5, 4)."
+      ],
+      "wrong": [
+        {
+          "answer": "(-1, -4)",
+          "feedback": "(-1, -4) starts with a 90° CLOCKWISE rotation (-3, -5) instead of counterclockwise."
+        },
+        {
+          "answer": "(1, -4)",
+          "feedback": "Check step 1: 90° counterclockwise maps (5, -3) to Quadrant I (+3, +5)."
+        },
+        {
+          "answer": "(3, 5)",
+          "feedback": "(3, 5) is A' after step 1. Don't forget step 2 (2 units right and 1 unit down)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Point B(-6, 4) is reflected across the y-axis, then dilated centered at the origin with scale factor 1.5. What is the x-coordinate of B''?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "Step 1: reflect (-6, 4) across the y-axis using (x, y) → (-x, y).",
+        "Step 2: multiply the new x-coordinate by 1.5."
+      ],
+      "solution": [
+        "Step 1 (reflect across y-axis): B'(6, 4).",
+        "Step 2 (dilate by 1.5): B''(1.5 × 6, 1.5 × 4) = B''(9, 6).",
+        "The x-coordinate of B'' is 9."
+      ],
+      "wrong": [
+        {
+          "answer": "-9",
+          "feedback": "Reflecting (-6, 4) across the y-axis makes x positive (+6) before multiplying by 1.5."
+        },
+        {
+          "answer": "6",
+          "feedback": "6 is the y-coordinate of B'' (and also the x-coordinate before dilating by 1.5)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "△ABC has vertices A(2, 1), B(5, 1), and C(2, 3). △A'B'C' has vertices A'(-2, -4), B'(-5, -4), and C'(-2, -2). Which sequence maps △ABC onto △A'B'C'?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Reflect across the y-axis, then translate 5 units down",
+        "Reflect across the x-axis, then translate 4 units left",
+        "Rotate 180° about the origin, then translate 3 units down",
+        "Translate 4 units left and 5 units down"
+      ],
+      "answer": "Reflect across the y-axis, then translate 5 units down",
+      "hints": [
+        "Compare AB (from x = 2 to x = 5, pointing right) with A'B' (from x = -2 to x = -5, pointing left), while AC and A'C' both point up 2 units.",
+        "Reflect across the y-axis first, then check the vertical shift."
+      ],
+      "solution": [
+        "Step 1 (reflect across y-axis): (-2, 1), (-5, 1), (-2, 3).",
+        "Step 2 (translate 5 units down): (-2, -4) = A', (-5, -4) = B', (-2, -2) = C'."
+      ],
+      "wrong": [
+        {
+          "answer": "Reflect across the x-axis, then translate 4 units left",
+          "feedback": "Testing B(5, 1): x-axis reflection gives (5, -1), and 4 left gives (1, -1), missing B'(-5, -4)."
+        },
+        {
+          "answer": "Rotate 180° about the origin, then translate 3 units down",
+          "feedback": "Testing C(2, 3): 180° rotation gives (-2, -3), and 3 down gives (-2, -6) instead of C'(-2, -2)."
+        },
+        {
+          "answer": "Translate 4 units left and 5 units down",
+          "feedback": "Testing B(5, 1): shifting 4 left lands at (1, -4) instead of (-5, -4)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "△JKL has vertices J(2, 0), K(4, 0), and L(2, 2). △MNP has vertices M(-6, 0), N(-12, 0), and P(-6, -6). Which sequence maps △JKL onto △MNP?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Dilate centered at the origin with scale factor 3, then rotate 180° about the origin",
+        "Dilate centered at the origin with scale factor 3, then reflect across the y-axis",
+        "Dilate centered at the origin with scale factor 3, then reflect across the x-axis",
+        "Dilate centered at the origin with scale factor 1/3, then rotate 180° about the origin"
+      ],
+      "answer": "Dilate centered at the origin with scale factor 3, then rotate 180° about the origin",
+      "hints": [
+        "Compare side lengths JK = 2 and MN = 6 to find the scale factor.",
+        "Dilate J(2, 0), K(4, 0), L(2, 2) by 3, then check which move flips both x and y signs to reach (-6, 0), (-12, 0), (-6, -6)."
+      ],
+      "solution": [
+        "Scale factor: MN ÷ JK = 6 ÷ 2 = 3.",
+        "Step 1 (dilate by 3): (6, 0), (12, 0), (6, 6).",
+        "Step 2 (rotate 180° about origin): negate both coordinates → (-6, 0) = M, (-12, 0) = N, (-6, -6) = P."
+      ],
+      "wrong": [
+        {
+          "answer": "Dilate centered at the origin with scale factor 3, then reflect across the y-axis",
+          "feedback": "Reflecting (6, 6) across the y-axis gives (-6, 6), whereas P(-6, -6) has a negative y-coordinate."
+        },
+        {
+          "answer": "Dilate centered at the origin with scale factor 3, then reflect across the x-axis",
+          "feedback": "Reflecting (6, 0) across the x-axis leaves it at (6, 0) instead of moving to M(-6, 0)."
+        },
+        {
+          "answer": "Dilate centered at the origin with scale factor 1/3, then rotate 180° about the origin",
+          "feedback": "△MNP has side length 6 while △JKL has side length 2, so the figure grew by 3 rather than shrinking by 1/3."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "In a robotic warehouse grid, a rover starts at (-2, 7). Its program runs two steps: reflect across the x-axis, then rotate 90° clockwise about the origin. What are the coordinates of the rover's final parking spot?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(-7, 2)",
+        "(7, 2)",
+        "(-7, -2)",
+        "(7, -2)"
+      ],
+      "answer": "(-7, 2)",
+      "hints": [
+        "Step 1: reflect (-2, 7) across the x-axis using (x, y) → (x, -y).",
+        "Step 2: apply the 90° clockwise rule (x, y) → (y, -x) to the result from step 1."
+      ],
+      "solution": [
+        "Step 1 (reflect across x-axis): (-2, -7) in Quadrant III.",
+        "Step 2 (rotate 90° clockwise, (x, y) → (y, -x)): (-7, -(-2)) = (-7, 2) in Quadrant II."
+      ],
+      "wrong": [
+        {
+          "answer": "(7, 2)",
+          "feedback": "(7, 2) is what you get if you rotate 90° clockwise FIRST and reflect across the x-axis SECOND. Follow the programmed order."
+        },
+        {
+          "answer": "(-7, -2)",
+          "feedback": "Check (y, -x) at (-2, -7): the opposite of -2 is +2, matching Quadrant II."
+        },
+        {
+          "answer": "(7, -2)",
+          "feedback": "(7, -2) used the 90° COUNTERCLOCKWISE rule (-y, x) in step 2 instead of 90° clockwise."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A graphic designer places a logo corner at (4, -6). The software translates the design 2 units left and 4 units up, and then dilates it centered at the origin with scale factor 3. What is the y-coordinate of the final corner?",
+      "kind": "numeric",
+      "answer": "-6",
+      "hints": [
+        "First translate (4, -6) 2 units left and 4 units up.",
+        "Next multiply the new y-coordinate by 3."
+      ],
+      "solution": [
+        "Step 1 (translate 2 left, 4 up): (4 - 2, -6 + 4) = (2, -2).",
+        "Step 2 (dilate by 3): (3 × 2, 3 × -2) = (6, -6).",
+        "The y-coordinate of the final corner is -6."
+      ],
+      "wrong": [
+        {
+          "answer": "-2",
+          "feedback": "-2 is the y-coordinate after the translation, before multiplying by scale factor 3."
+        },
+        {
+          "answer": "-14",
+          "feedback": "You dilated (4, -6) by 3 first to -18 and added 4! Apply the translation BEFORE the dilation."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A puzzle game tile has corners at (1, 1), (3, 1), and (1, 4). On level 2, the tile lands at (-1, 5), (-1, 7), and (-4, 5). Which sequence moves the level-1 tile onto level 2?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Rotate 90° counterclockwise about the origin, then translate 4 units up",
+        "Rotate 90° clockwise about the origin, then translate 4 units up",
+        "Translate 4 units up, then rotate 90° counterclockwise about the origin",
+        "Reflect across the y-axis, then translate 4 units up"
+      ],
+      "answer": "Rotate 90° counterclockwise about the origin, then translate 4 units up",
+      "hints": [
+        "The horizontal base from (1, 1) to (3, 1) became a vertical segment from (-1, 5) to (-1, 7), pointing up.",
+        "Test rotating (1, 1), (3, 1), and (1, 4) by 90° counterclockwise first, then see how many units up each point moves."
+      ],
+      "solution": [
+        "Step 1 (90° CCW, (x, y) → (-y, x)): (1, 1) → (-1, 1), (3, 1) → (-1, 3), (1, 4) → (-4, 1).",
+        "Step 2 (translate 4 units up): (-1, 5), (-1, 7), (-4, 5)—an exact match for all three corners!"
+      ],
+      "wrong": [
+        {
+          "answer": "Rotate 90° clockwise about the origin, then translate 4 units up",
+          "feedback": "A 90° clockwise turn sends (1, 1) to (1, -1), and 4 up lands at (1, 3) instead of (-1, 5)."
+        },
+        {
+          "answer": "Translate 4 units up, then rotate 90° counterclockwise about the origin",
+          "feedback": "Translating 4 up first sends (1, 1) to (1, 5), and a 90° CCW turn lands at (-5, 1) instead of (-1, 5)."
+        },
+        {
+          "answer": "Reflect across the y-axis, then translate 4 units up",
+          "feedback": "Reflecting across the y-axis keeps the base horizontal: (3, 1) → (-3, 1) → (-3, 5), missing (-1, 7)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "For point Z(3, 4), Mia says, \"Translating 5 units up and then reflecting across the x-axis gives the same final point as reflecting across the x-axis and then translating 5 units up.\" Is Mia correct?",
+      "kind": "multiple_choice",
+      "choices": [
+        "No; translating first lands at (3, -9), while reflecting first lands at (3, 1)",
+        "Yes; both orders land at (3, -9)",
+        "Yes; both orders land at (3, 1)",
+        "No; translating first lands at (-3, 9), while reflecting first lands at (3, 1)"
+      ],
+      "answer": "No; translating first lands at (3, -9), while reflecting first lands at (3, 1)",
+      "hints": [
+        "Compute both orders carefully starting from Z(3, 4).",
+        "Order 1: (3, 4) → +5 to y → negate y. Order 2: (3, 4) → negate y → +5 to y."
+      ],
+      "solution": [
+        "Order 1 (translate 5 up, then reflect x-axis): (3, 4) → (3, 9) → (3, -9).",
+        "Order 2 (reflect x-axis, then translate 5 up): (3, 4) → (3, -4) → (3, 1).",
+        "Since (3, -9) ≠ (3, 1), Mia is not correct."
+      ],
+      "wrong": [
+        {
+          "answer": "Yes; both orders land at (3, -9)",
+          "feedback": "Check Order 2: reflecting (3, 4) across the x-axis gives (3, -4), and moving 5 units up gives -4 + 5 = +1."
+        },
+        {
+          "answer": "Yes; both orders land at (3, 1)",
+          "feedback": "Check Order 1: moving (3, 4) up 5 gives (3, 9), and reflecting across the x-axis gives (3, -9)."
+        },
+        {
+          "answer": "No; translating first lands at (-3, 9), while reflecting first lands at (3, 1)",
+          "feedback": "Reflecting across the x-axis changes the sign of y, not x."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Triangle 1 is mapped onto Triangle 2 by a reflection across the y-axis, followed by a 90° rotation about the origin, followed by a dilation centered at the origin with scale factor 2/5. How are Triangle 1 and Triangle 2 related?",
+      "kind": "multiple_choice",
+      "choices": [
+        "They are similar, NOT congruent, because the dilation with scale factor 2/5 changed the size",
+        "They are both congruent and similar because rigid transformations were included",
+        "They are neither congruent nor similar because three transformations were used",
+        "They are congruent because reflections and rotations are rigid"
+      ],
+      "answer": "They are similar, NOT congruent, because the dilation with scale factor 2/5 changed the size",
+      "hints": [
+        "Ask whether Triangle 2 has the exact same side lengths as Triangle 1.",
+        "Any sequence containing a dilation with k ≠ 1 keeps the shape (angles equal) while scaling the size."
+      ],
+      "solution": [
+        "The reflection and rotation keep size and shape unchanged, and the dilation with k = 2/5 shrinks every side to 2/5 of its original length while keeping all angles equal.",
+        "Therefore, the triangles are similar, NOT congruent."
+      ],
+      "wrong": [
+        {
+          "answer": "They are both congruent and similar because rigid transformations were included",
+          "feedback": "Even one dilation with scale factor 2/5 changes side lengths, so the figures are no longer congruent."
+        },
+        {
+          "answer": "They are neither congruent nor similar because three transformations were used",
+          "feedback": "Combining any number of rigid moves with a dilation always produces a similar figure."
+        },
+        {
+          "answer": "They are congruent because reflections and rotations are rigid",
+          "feedback": "Don't overlook the final step—the dilation with k = 2/5 changes the size."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "What is the image of (-8, -3) after a 90° clockwise rotation about the origin?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(-3, 8)",
+        "(3, -8)",
+        "(8, 3)",
+        "(3, 8)"
+      ],
+      "answer": "(-3, 8)",
+      "hints": [
+        "Use the 90° clockwise rule: (x, y) → (y, -x).",
+        "(-8, -3) starts in Quadrant III, so turning 90° clockwise moves it to Quadrant II (-, +)."
+      ],
+      "solution": [
+        "Rule for 90° clockwise: (x, y) → (y, -x).",
+        "Substitute x = -8 and y = -3: (-3, -(-8)) = (-3, 8)."
+      ],
+      "wrong": [
+        {
+          "answer": "(3, -8)",
+          "feedback": "(3, -8) is in Quadrant IV, which is a 90° COUNTERCLOCKWISE rotation from Quadrant III."
+        },
+        {
+          "answer": "(8, 3)",
+          "feedback": "(8, 3) did not swap x and y—that's a 180° rotation about the origin."
+        },
+        {
+          "answer": "(3, 8)",
+          "feedback": "Keep y = -3 as its exact value for the new x-coordinate: (y, -x) = (-3, 8)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Point (7, -4) is reflected across the x-axis. What is the y-coordinate of its image?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Reflecting across the x-axis keeps x and negates y.",
+        "Take the opposite of -4."
+      ],
+      "solution": [
+        "Rule for x-axis reflection: (x, y) → (x, -y).",
+        "(7, -4) → (7, 4), so the y-coordinate is 4."
+      ],
+      "wrong": [
+        {
+          "answer": "-4",
+          "feedback": "Reflecting across the x-axis flips the sign of y from negative to positive."
+        },
+        {
+          "answer": "-7",
+          "feedback": "-7 would come from reflecting across the y-axis and reading the x-coordinate."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "△ABC has vertices A(2, 4), B(6, 4), and C(2, 6). △DEF has vertices D(-3, 1), E(-3, 3), and F(-4, 1). Which sequence maps △ABC onto △DEF?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Dilate centered at the origin with scale factor 1/2, rotate 90° counterclockwise about the origin, then translate 1 unit left",
+        "Dilate centered at the origin with scale factor 1/2, rotate 90° clockwise about the origin, then translate 1 unit left",
+        "Dilate centered at the origin with scale factor 2, rotate 90° counterclockwise about the origin, then translate 1 unit left",
+        "Translate 1 unit left, dilate centered at the origin with scale factor 1/2, then rotate 90° counterclockwise about the origin"
+      ],
+      "answer": "Dilate centered at the origin with scale factor 1/2, rotate 90° counterclockwise about the origin, then translate 1 unit left",
+      "hints": [
+        "First find the scale factor from AB = 4 and DE = 2.",
+        "Dilate A(2, 4), B(6, 4), C(2, 6) by k = 1/2, then test a 90° counterclockwise rotation (-y, x) and check the final shift."
+      ],
+      "solution": [
+        "Scale factor: DE ÷ AB = 2 ÷ 4 = 1/2 (and DF ÷ AC = 1 ÷ 2 = 1/2).",
+        "Step 1 (dilate by 1/2): A'(1, 2), B'(3, 2), C'(1, 3).",
+        "Step 2 (rotate 90° CCW, (-y, x)): A''(-2, 1), B''(-2, 3), C''(-3, 1).",
+        "Step 3 (translate 1 unit left): (-3, 1) = D, (-3, 3) = E, (-4, 1) = F."
+      ],
+      "wrong": [
+        {
+          "answer": "Dilate centered at the origin with scale factor 1/2, rotate 90° clockwise about the origin, then translate 1 unit left",
+          "feedback": "A 90° clockwise turn sends (1, 2) to (2, -1), and 1 left lands at (1, -1) instead of D(-3, 1)."
+        },
+        {
+          "answer": "Dilate centered at the origin with scale factor 2, rotate 90° counterclockwise about the origin, then translate 1 unit left",
+          "feedback": "Since AB = 4 shrank to DE = 2, the scale factor is 1/2 rather than 2."
+        },
+        {
+          "answer": "Translate 1 unit left, dilate centered at the origin with scale factor 1/2, then rotate 90° counterclockwise about the origin",
+          "feedback": "Translating A(2, 4) 1 left gives (1, 4), dilating by 1/2 gives (0.5, 2), and rotating 90° CCW gives (-2, 0.5) instead of D(-3, 1)."
+        }
+      ]
+    }
+  ]
+}

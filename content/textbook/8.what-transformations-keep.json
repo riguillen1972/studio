@@ -1,0 +1,764 @@
+{
+  "version": 2,
+  "skill_id": "8.what-transformations-keep",
+  "title": "What transformations keep the same",
+  "hook": "You're designing a geometric patch for your school's robotics club jacket—a triangle with a 6-cm base, a 90° corner, and two parallel stripes. In your design app, you can slide the patch across the screen, flip it for the other sleeve, spin it 90°, or zoom it to 200% for a banner. Which properties stay locked in place after each move, and which ones change?",
+  "goal": "I can tell which transformations preserve segment lengths, angle measures, parallel lines, and orientation, and explain how dilations differ.",
+  "vocabulary": [
+    {
+      "term": "rigid transformation",
+      "meaning": "a translation, reflection, or rotation—a move that keeps every distance and angle measure unchanged",
+      "example": "Sliding a 5-cm segment 8 units right keeps its length equal to 5 cm."
+    },
+    {
+      "term": "preserve",
+      "meaning": "to keep a measurement or geometric property the exact same after a transformation",
+      "example": "A rotation preserves angle measures: a 40° corner stays 40° after turning."
+    },
+    {
+      "term": "parallel lines",
+      "meaning": "lines in the same plane that never cross and stay the same distance apart",
+      "example": "If opposite sides AB and CD of a trapezoid are parallel, their images A'B' and C'D' are also parallel."
+    },
+    {
+      "term": "orientation",
+      "meaning": "the clockwise or counterclockwise order of vertices as you trace around a figure",
+      "example": "Tracing A → B → C counterclockwise stays counterclockwise after a slide or turn, but flips to clockwise after a reflection."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Point P(5, -3) is translated 7 units left and 4 units up. What are the coordinates of P'?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(-2, 1)",
+        "(12, -7)",
+        "(-2, -7)",
+        "(12, 1)"
+      ],
+      "answer": "(-2, 1)",
+      "hints": [
+        "Moving left subtracts from x, and moving up adds to y.",
+        "Compute (5 - 7, -3 + 4)."
+      ],
+      "solution": [
+        "7 units left: x' = 5 - 7 = -2.",
+        "4 units up: y' = -3 + 4 = 1.",
+        "The image is P'(-2, 1)."
+      ],
+      "wrong": [
+        {
+          "answer": "(12, -7)",
+          "feedback": "Left subtracts from x (not adds), and up adds to y (not subtracts)."
+        },
+        {
+          "answer": "(-2, -7)",
+          "feedback": "Your x-coordinate is right, yet 4 units UP adds 4 to -3 rather than subtracting."
+        },
+        {
+          "answer": "(12, 1)",
+          "feedback": "Your y-coordinate is right, yet 7 units LEFT subtracts 7 from 5 rather than adding."
+        }
+      ]
+    },
+    {
+      "question": "Point Q(-3, 8) is rotated 90° clockwise about the origin. What are the coordinates of Q'?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(8, 3)",
+        "(-8, -3)",
+        "(3, -8)",
+        "(8, -3)"
+      ],
+      "answer": "(8, 3)",
+      "hints": [
+        "Use the 90° clockwise rule: (x, y) → (y, -x).",
+        "Q(-3, 8) starts in Quadrant II. Turning 90° clockwise lands in Quadrant I (+, +)."
+      ],
+      "solution": [
+        "Rule for 90° clockwise about the origin: (x, y) → (y, -x).",
+        "Substitute x = -3 and y = 8: (8, -(-3)) = (8, 3).",
+        "Quadrant check: Quadrant II → 90° clockwise → Quadrant I (+, +)."
+      ],
+      "wrong": [
+        {
+          "answer": "(-8, -3)",
+          "feedback": "(-8, -3) is in Quadrant III, which is a 90° COUNTERCLOCKWISE turn instead of clockwise."
+        },
+        {
+          "answer": "(3, -8)",
+          "feedback": "(3, -8) did not swap x and y—that's a 180° rotation about the origin."
+        },
+        {
+          "answer": "(8, -3)",
+          "feedback": "In (y, -x), negate x = -3 to get positive 3, matching Quadrant I."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Rigid moves keep lengths, angles, and parallel lines",
+      "read": [
+        "Think about sliding a wooden puzzle piece across a table, flipping it over, or spinning it around. The piece moves to a new spot, yet the wood itself never stretches, bends, or warps.",
+        "Because **translations**, **reflections**, and **rotations** are **rigid transformations**, they always **preserve** three key features: **segment lengths** stay equal (`AB = A'B'`), **angle measures** stay equal (`m∠A = m∠A'`), and **parallel lines** stay parallel (`AB || CD` means `A'B' || C'D'`).",
+        "That also means straight lines always map to straight lines, and perpendicular lines (at `90°`) always stay perpendicular."
+      ],
+      "model": {
+        "caption": "What rigid transformations preserve",
+        "rows": [
+          ["Property", "Translation", "Reflection", "Rotation"],
+          ["Segment lengths", "Preserved (equal)", "Preserved (equal)", "Preserved (equal)"],
+          ["Angle measures", "Preserved (equal)", "Preserved (equal)", "Preserved (equal)"],
+          ["Parallel lines", "Preserved (stay parallel)", "Preserved (stay parallel)", "Preserved (stay parallel)"]
+        ]
+      },
+      "example": {
+        "problem": "Trapezoid JKLM has top side JK = 8 cm parallel to bottom side LM = 14 cm, and m∠J = 110°. The trapezoid is reflected across the y-axis and then rotated 90° counterclockwise about the origin to form J'K'L'M'. What are J'K', m∠J', and which two sides of the image are parallel?",
+        "steps": [
+          {
+            "say": "Check the types of moves: reflection and rotation are both rigid transformations.",
+            "why": "Rigid transformations never stretch sides or change corners."
+          },
+          {
+            "say": "Find the new side length: J'K' = JK = 8 cm.",
+            "why": "Segment lengths are preserved under rigid moves."
+          },
+          {
+            "say": "Find the new angle measure: m∠J' = m∠J = 110°.",
+            "why": "Angle measures are preserved under rigid moves."
+          },
+          {
+            "say": "Check parallel sides: since JK || LM, their images stay parallel (J'K' || L'M').",
+            "why": "Parallel lines always map to parallel lines."
+          }
+        ],
+        "answer": "J'K' = 8 cm, m∠J' = 110°, and J'K' is parallel to L'M'."
+      },
+      "try_it": [
+        {
+          "question": "Triangle CDE has side CD = 13.5 units and m∠C = 42°. After rotating the triangle 180° about the origin, what is the length of side C'D'?",
+          "kind": "numeric",
+          "answer": "13.5",
+          "hints": [
+            "Ask whether a 180° rotation stretches or shrinks any side of the triangle.",
+            "Rotations are rigid transformations, so every segment keeps its exact original length."
+          ],
+          "solution": [
+            "A 180° rotation is a rigid transformation, which preserves segment lengths.",
+            "Therefore, C'D' = CD = 13.5."
+          ],
+          "wrong": [
+            {
+              "answer": "-13.5",
+              "feedback": "A 180° rotation flips coordinate signs, yet segment length is always a positive distance."
+            },
+            {
+              "answer": "27",
+              "feedback": "A rotation turns the triangle without doubling or scaling its side lengths."
+            }
+          ]
+        },
+        {
+          "question": "Parallelogram PQRS has PQ || RS, PQ = 9 cm, and m∠P = 68°. It is translated 12 units left and 5 units down to form P'Q'R'S'. Which statement MUST be true?",
+          "kind": "multiple_choice",
+          "choices": [
+            "P'Q' || R'S', P'Q' = 9 cm, and m∠P' = 68°",
+            "P'Q' || R'S', P'Q' = 9 cm, and m∠P' = 112°",
+            "P'Q' = 21 cm and m∠P' = 68°",
+            "P'Q' and R'S' intersect because the figure slid diagonally"
+          ],
+          "answer": "P'Q' || R'S', P'Q' = 9 cm, and m∠P' = 68°",
+          "hints": [
+            "A translation is a rigid transformation—it only slides the parallelogram to a new location.",
+            "Check all three rigid properties: parallel sides, segment length, and angle measure."
+          ],
+          "solution": [
+            "A translation preserves parallel lines (P'Q' || R'S'), segment lengths (P'Q' = 9 cm), and angle measures (m∠P' = 68°)."
+          ],
+          "wrong": [
+            {
+              "answer": "P'Q' || R'S', P'Q' = 9 cm, and m∠P' = 112°",
+              "feedback": "Sliding a figure keeps every angle measure unchanged, so m∠P' matches m∠P."
+            },
+            {
+              "answer": "P'Q' = 21 cm and m∠P' = 68°",
+              "feedback": "Translating 12 units left moves the whole shape together; it does not add 12 to the side length."
+            },
+            {
+              "answer": "P'Q' and R'S' intersect because the figure slid diagonally",
+              "feedback": "Translations preserve parallel lines—opposite sides stay the exact same distance apart."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you see a translation, reflection, or rotation, lock in these three facts: lengths stay equal, angles stay equal, and parallel lines stay parallel."
+    },
+    {
+      "heading": "Orientation: what flips and what stays the same",
+      "read": [
+        "Hold a letter **F** written on a clear card. If you slide the card across your desk (**translation**) or spin it on the desk (**rotation**), you can still read the **F** facing the right way. If you flip the card over (**reflection**), the **F** looks backward like a mirror image!",
+        "In geometry, we track this using **orientation**—the clockwise or counterclockwise order you travel when tracing the vertices `A → B → C` around a shape.",
+        "**Translations and rotations preserve orientation** (clockwise stays clockwise; counterclockwise stays counterclockwise). **A single reflection reverses orientation** (clockwise turns into counterclockwise, and counterclockwise turns into clockwise)."
+      ],
+      "model": {
+        "caption": "Comparing orientation across rigid transformations",
+        "rows": [
+          ["Transformation", "Orientation (A → B → C order)", "Mental picture"],
+          ["Translation", "Preserved (stays the same)", "Sliding a sticker without lifting it"],
+          ["Rotation", "Preserved (stays the same)", "Spinning a steering wheel"],
+          ["Reflection", "Reversed (flips CW ↔ CCW)", "Looking at your name in a mirror"]
+        ]
+      },
+      "example": {
+        "problem": "Triangle ABC has vertices A(1, 1), B(4, 1), and C(1, 5). Tracing A → B → C goes counterclockwise. Reflect △ABC across the x-axis to A'(1, -1), B'(4, -1), and C'(1, -5). Did the orientation stay the same or reverse?",
+        "steps": [
+          {
+            "say": "Trace the original triangle A → B → C: from (1, 1) go right to (4, 1), then up-left to (1, 5), and back down to (1, 1).",
+            "why": "That loop turns opposite the hands of a clock (counterclockwise)."
+          },
+          {
+            "say": "Trace the reflected triangle A' → B' → C': from (1, -1) go right to (4, -1), then down-left to (1, -5), and back up to (1, -1).",
+            "why": "Follow the matching vertices in the exact same alphabetical order."
+          },
+          {
+            "say": "Compare the directions: right → down-left → up follows the hands of a clock (clockwise).",
+            "why": "A reflection across a line creates a mirror image, reversing the vertex loop."
+          }
+        ],
+        "answer": "Orientation reversed from counterclockwise to clockwise (while side lengths 3, 4, 5 and the 90° angle at A' stayed equal)."
+      },
+      "try_it": [
+        {
+          "question": "On a skateboard decal, tracing vertices R → S → T goes clockwise around a triangle. After a reflection across the y-axis, what happens to the orientation and to m∠R?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Orientation reverses to counterclockwise, and m∠R' stays equal to m∠R",
+            "Orientation stays clockwise, and m∠R' stays equal to m∠R",
+            "Orientation reverses to counterclockwise, and m∠R' becomes negative",
+            "Orientation stays clockwise, and the triangle gets larger"
+          ],
+          "answer": "Orientation reverses to counterclockwise, and m∠R' stays equal to m∠R",
+          "hints": [
+            "A reflection flips a figure like a mirror—check what happens to the clockwise loop.",
+            "Angle measures are still preserved by every rigid transformation."
+          ],
+          "solution": [
+            "A single reflection reverses orientation from clockwise to counterclockwise.",
+            "Because a reflection is rigid, angle measures stay unchanged (m∠R' = m∠R)."
+          ],
+          "wrong": [
+            {
+              "answer": "Orientation stays clockwise, and m∠R' stays equal to m∠R",
+              "feedback": "Slides and turns keep orientation the same, yet a mirror reflection flips clockwise to counterclockwise."
+            },
+            {
+              "answer": "Orientation reverses to counterclockwise, and m∠R' becomes negative",
+              "feedback": "Coordinates can become negative when reflected, yet angle measures remain positive and equal."
+            },
+            {
+              "answer": "Orientation stays clockwise, and the triangle gets larger",
+              "feedback": "Reflections neither change size nor keep the same orientation."
+            }
+          ]
+        },
+        {
+          "question": "Which transformation keeps segment lengths, angle measures, parallel lines, AND orientation all unchanged?",
+          "kind": "multiple_choice",
+          "choices": [
+            "A 90° clockwise rotation about the origin",
+            "A reflection across the x-axis",
+            "A dilation with scale factor 2",
+            "A dilation with scale factor 1/3"
+          ],
+          "answer": "A 90° clockwise rotation about the origin",
+          "hints": [
+            "Eliminate any transformation that changes size first.",
+            "Between the remaining rigid moves, pick the one that does NOT flip the figure like a mirror."
+          ],
+          "solution": [
+            "Dilations (k = 2 and k = 1/3) change segment lengths.",
+            "A reflection across the x-axis reverses orientation.",
+            "A 90° clockwise rotation preserves lengths, angles, parallel lines, and orientation."
+          ],
+          "wrong": [
+            {
+              "answer": "A reflection across the x-axis",
+              "feedback": "A reflection preserves lengths, angles, and parallel lines, yet it reverses orientation."
+            },
+            {
+              "answer": "A dilation with scale factor 2",
+              "feedback": "A dilation with scale factor 2 doubles every segment length."
+            },
+            {
+              "answer": "A dilation with scale factor 1/3",
+              "feedback": "A dilation with scale factor 1/3 shrinks every segment length to one third."
+            }
+          ]
+        }
+      ],
+      "mentor": "Think of a reflection as flipping a printed card face-down: the corners and sides stay the exact same size, yet the reading order around the loop reverses!"
+    },
+    {
+      "heading": "How dilations differ from rigid moves",
+      "read": [
+        "Now bring in **dilations**—like zooming a map on a phone screen with scale factor `k` (`k > 0`, `k ≠ 1`). A dilation changes the figure's size, so it is **NOT a rigid transformation**.",
+        "Here is what a dilation changes and what it still keeps: **segment lengths are NOT preserved**—every length gets multiplied by the scale factor `k` (`A'B' = k × AB`).",
+        "Even though the size changes, a dilation STILL preserves three things: **angle measures stay equal** (zooming in never makes a `30°` corner turn into `60°`!), **parallel lines stay parallel**, and **orientation stays the same** (for positive scale factors `k > 0`)."
+      ],
+      "model": {
+        "caption": "Rigid transformations vs. dilations (k ≠ 1, k > 0)",
+        "rows": [
+          ["Property", "Translation / Rotation", "Reflection", "Dilation (k ≠ 1)"],
+          ["Segment lengths", "Preserved", "Preserved", "Multiplied by k (changes)"],
+          ["Angle measures", "Preserved", "Preserved", "Preserved"],
+          ["Parallel lines", "Preserved", "Preserved", "Preserved"],
+          ["Orientation", "Preserved", "Reversed", "Preserved"]
+        ]
+      },
+      "example": {
+        "problem": "A rectangular poster design is 6 feet wide and 4 feet tall, with 90° corners and opposite sides parallel. A print shop dilates the design by scale factor k = 1.5. Find the new width, the new corner angle measure, and whether opposite sides stay parallel.",
+        "steps": [
+          {
+            "say": "Multiply the side length by the scale factor: new width = 6 × 1.5 = 9 feet.",
+            "why": "A dilation multiplies every segment length by k."
+          },
+          {
+            "say": "Keep the angle measure unchanged: each corner is still 90°.",
+            "why": "Dilations preserve all angle measures—they never multiply angles by k."
+          },
+          {
+            "say": "Check parallel sides: opposite sides remain parallel.",
+            "why": "Dilations always map parallel lines to parallel lines."
+          }
+        ],
+        "answer": "The new width is 9 feet, the corner angles stay 90°, and opposite sides stay parallel."
+      },
+      "try_it": [
+        {
+          "question": "Triangle XYZ has side XY = 12 cm and m∠X = 38°. The triangle is dilated with scale factor k = 3/4. What is the measure of ∠X', in degrees?",
+          "kind": "numeric",
+          "answer": "38",
+          "hints": [
+            "Ask whether a dilation changes angle measures or only side lengths.",
+            "An enlarged or reduced triangle still has the exact same shape and corners."
+          ],
+          "solution": [
+            "Dilations preserve all angle measures.",
+            "Only side lengths get multiplied by 3/4, so m∠X' = 38°."
+          ],
+          "wrong": [
+            {
+              "answer": "28.5",
+              "feedback": "You multiplied 38° by 3/4! Scale factors multiply side lengths, never angle measures."
+            },
+            {
+              "answer": "9",
+              "feedback": "9 cm is the new length of side X'Y' (12 × 3/4). The question asks for the measure of ∠X'."
+            }
+          ]
+        },
+        {
+          "question": "In the same dilation (XY = 12 cm and scale factor k = 3/4), what is the length of side X'Y', in centimeters?",
+          "kind": "numeric",
+          "answer": "9",
+          "hints": [
+            "Under a dilation with scale factor k, every segment length is multiplied by k.",
+            "Compute 12 × (3/4)."
+          ],
+          "solution": [
+            "X'Y' = k × XY = (3/4) × 12 = 36 / 4 = 9 cm."
+          ],
+          "wrong": [
+            {
+              "answer": "12",
+              "feedback": "12 cm is the original length. A dilation with k = 3/4 shrinks every side length."
+            },
+            {
+              "answer": "16",
+              "feedback": "Multiply 12 by 3/4 rather than dividing 12 by 3/4."
+            }
+          ]
+        }
+      ],
+      "mentor": "Here is the number-one trap on quizzes: multiplying an angle by the scale factor! Remember: dilations scale SIDES by k, while ANGLES stay untouched."
+    }
+  ],
+  "mistake": {
+    "problem": "Nadia dilated △ABC with AB = 10 cm and m∠A = 40° by scale factor k = 2. She wrote: A'B' = 20 cm and m∠A' = 80°.",
+    "work": [
+      "Side A'B' = 10 × 2 = 20 cm",
+      "Angle ∠A' = 40° × 2 = 80°"
+    ],
+    "what_went_wrong": "Nadia multiplied BOTH the side length and the angle measure by the scale factor 2. A dilation stretches lengths, yet it keeps the shape's angles completely unchanged.",
+    "fix": "Multiply only the side length by 2 to get A'B' = 20 cm, and keep m∠A' = 40°. (Check: if all three angles of a triangle doubled, their sum would jump from 180° to 360°, which cannot even form a triangle!)"
+  },
+  "summary": [
+    "Translations, reflections, and rotations are rigid transformations: they preserve segment lengths, angle measures, and parallel lines.",
+    "Translations, rotations, and dilations (k > 0) preserve orientation (clockwise/counterclockwise vertex order), while a single reflection reverses orientation.",
+    "Dilations (k ≠ 1) multiply every segment length by the scale factor k, while still preserving angle measures, parallel lines, and orientation."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Segment AB has a length of 18 inches. After a reflection across the x-axis, what is the length of segment A'B', in inches?",
+      "kind": "numeric",
+      "answer": "18",
+      "hints": [
+        "A reflection is a rigid transformation.",
+        "Does flipping a segment across an axis change its length?"
+      ],
+      "solution": [
+        "Reflections preserve segment lengths.",
+        "So A'B' = AB = 18 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "-18",
+          "feedback": "Reflecting across an axis changes coordinate signs, not segment length—length is always positive."
+        },
+        {
+          "answer": "9",
+          "feedback": "A reflection keeps the exact same size; it does not cut lengths in half."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Angle ∠M measures 74°. After a 90° counterclockwise rotation about the origin, what is the measure of ∠M', in degrees?",
+      "kind": "numeric",
+      "answer": "74",
+      "hints": [
+        "A rotation turns the figure around (0, 0) without stretching or bending.",
+        "Rigid transformations preserve all angle measures."
+      ],
+      "solution": [
+        "A 90° rotation is a rigid transformation, so m∠M' = m∠M = 74°."
+      ],
+      "wrong": [
+        {
+          "answer": "90",
+          "feedback": "90° is how far the figure turned around the origin, not the new measure of ∠M'."
+        },
+        {
+          "answer": "164",
+          "feedback": "Rotating a figure by 90° turns the whole shape; it does not add 90° to the corners inside it."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which property is NOT preserved by a single reflection across the y-axis?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Orientation",
+        "Segment lengths",
+        "Angle measures",
+        "Parallel lines"
+      ],
+      "answer": "Orientation",
+      "hints": [
+        "Picture holding a written word up to a mirror.",
+        "The size and corners stay identical, yet the vertex order reverses."
+      ],
+      "solution": [
+        "A reflection is a rigid transformation, so it preserves segment lengths, angle measures, and parallel lines.",
+        "However, a reflection creates a mirror image, which reverses orientation."
+      ],
+      "wrong": [
+        {
+          "answer": "Segment lengths",
+          "feedback": "Reflections are rigid moves, so every segment keeps its exact length."
+        },
+        {
+          "answer": "Angle measures",
+          "feedback": "Reflections keep every angle measure unchanged."
+        },
+        {
+          "answer": "Parallel lines",
+          "feedback": "Parallel lines remain parallel after a reflection."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which property changes under a dilation centered at the origin with scale factor k = 3?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Segment lengths",
+        "Angle measures",
+        "Parallel lines",
+        "Orientation"
+      ],
+      "answer": "Segment lengths",
+      "hints": [
+        "Think of zooming a photo to 300% of its size.",
+        "The corners and parallel edges stay aligned, while every side gets 3 times as long."
+      ],
+      "solution": [
+        "A dilation with scale factor k = 3 triples all segment lengths.",
+        "Angle measures, parallel lines, and orientation (since k > 0) are all preserved."
+      ],
+      "wrong": [
+        {
+          "answer": "Angle measures",
+          "feedback": "Dilations keep the exact same shape, so angle measures stay equal."
+        },
+        {
+          "answer": "Parallel lines",
+          "feedback": "Parallel lines map to parallel lines under any dilation."
+        },
+        {
+          "answer": "Orientation",
+          "feedback": "A positive scale factor dilation keeps vertices in the same clockwise or counterclockwise order."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A café's triangular sandwich board has side lengths 24 inches, 30 inches, and 36 inches. A designer rotates the pattern 180° and then dilates it by scale factor 1/3 to print mini menu icons. What is the perimeter of one mini menu icon, in inches?",
+      "kind": "numeric",
+      "answer": "30",
+      "hints": [
+        "First find the original perimeter: 24 + 30 + 36. Does the 180° rotation change any side lengths?",
+        "The rotation keeps the perimeter the same; then multiply each side (or the whole perimeter) by 1/3."
+      ],
+      "solution": [
+        "Original perimeter: 24 + 30 + 36 = 90 inches.",
+        "The 180° rotation preserves all side lengths (still 90 inches).",
+        "The dilation with scale factor 1/3 scales every side by 1/3: 8 + 10 + 12 = 30 inches (or 90 × 1/3 = 30 inches)."
+      ],
+      "wrong": [
+        {
+          "answer": "90",
+          "feedback": "90 inches is the perimeter before the dilation by scale factor 1/3."
+        },
+        {
+          "answer": "270",
+          "feedback": "Scale factor 1/3 shrinks the icon to one third of its size—multiply by 1/3 instead of 3."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "On a stage set diagram, two parallel beams are 4.5 meters apart and meet a diagonal brace at a 52° angle. A stagehand rotates the diagram 90° clockwise and zooms it by scale factor 2. Which statement describes the new diagram?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The beams stay parallel, are 9 meters apart, and meet the brace at 52°",
+        "The beams stay parallel, are 9 meters apart, and meet the brace at 104°",
+        "The beams stay parallel, are 4.5 meters apart, and meet the brace at 52°",
+        "The beams are no longer parallel, and meet the brace at 52°"
+      ],
+      "answer": "The beams stay parallel, are 9 meters apart, and meet the brace at 52°",
+      "hints": [
+        "Both rotation and dilation preserve parallel lines and angle measures.",
+        "Only distances/lengths change, multiplied by the scale factor 2."
+      ],
+      "solution": [
+        "Parallel lines remain parallel after both rotation and dilation.",
+        "The 52° angle measure is preserved by both moves.",
+        "The 4.5-meter distance between the beams doubles under scale factor 2: 4.5 × 2 = 9 meters."
+      ],
+      "wrong": [
+        {
+          "answer": "The beams stay parallel, are 9 meters apart, and meet the brace at 104°",
+          "feedback": "Angle measures stay preserved under a dilation—do not multiply 52° by 2."
+        },
+        {
+          "answer": "The beams stay parallel, are 4.5 meters apart, and meet the brace at 52°",
+          "feedback": "The 90° rotation keeps the distance at 4.5 meters, yet zooming by scale factor 2 doubles every distance."
+        },
+        {
+          "answer": "The beams are no longer parallel, and meet the brace at 52°",
+          "feedback": "Neither rotations nor dilations bend parallel lines into crossing lines."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A soccer club banner has a 14-cm base and a 35° corner angle. The club reflects the design across the y-axis and then dilates it by scale factor 2.5 for a scoreboard graphic. What is the base length of the scoreboard graphic, in centimeters?",
+      "kind": "numeric",
+      "answer": "35",
+      "hints": [
+        "First ask whether reflecting across the y-axis changes the 14-cm base.",
+        "The reflection keeps the base at 14 cm; next multiply 14 by the scale factor 2.5."
+      ],
+      "solution": [
+        "The reflection across the y-axis preserves segment length, so the base stays 14 cm.",
+        "The dilation multiplies length by 2.5: 14 × 2.5 = 35 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "14",
+          "feedback": "14 cm is the length after the reflection, before applying the scale factor of 2.5."
+        },
+        {
+          "answer": "87.5",
+          "feedback": "Check which measurement is the base: 35° is the corner angle, while 14 cm is the base length."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Elena says, \"Because a dilation changes a triangle's size, a line parallel to the base before the dilation might cross the base after the dilation.\" Why is Elena's statement incorrect?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Dilations multiply distances proportionally from the center, which keeps parallel lines parallel",
+        "Dilations do not change a figure's size at all",
+        "Parallel lines only stay parallel when rotated, never when dilated",
+        "All lines in a triangle cross each other eventually"
+      ],
+      "answer": "Dilations multiply distances proportionally from the center, which keeps parallel lines parallel",
+      "hints": [
+        "Recall what properties a dilation preserves even when lengths change.",
+        "Think about angles: if corresponding angles stay equal, lines stay parallel."
+      ],
+      "solution": [
+        "A dilation scales every distance by the same factor k and preserves all angle measures, so parallel lines always map to parallel lines."
+      ],
+      "wrong": [
+        {
+          "answer": "Dilations do not change a figure's size at all",
+          "feedback": "Dilations (with k ≠ 1) definitely change size—they still preserve angle measures and parallel lines."
+        },
+        {
+          "answer": "Parallel lines only stay parallel when rotated, never when dilated",
+          "feedback": "Both rigid transformations and dilations preserve parallel lines."
+        },
+        {
+          "answer": "All lines in a triangle cross each other eventually",
+          "feedback": "Parallel lines in a plane never intersect, before or after a dilation."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Figures PQR and P'Q'R' have the exact same side lengths and angle measures, yet tracing P → Q → R goes clockwise while P' → Q' → R' goes counterclockwise. Which single transformation could have mapped PQR to P'Q'R'?",
+      "kind": "multiple_choice",
+      "choices": [
+        "A reflection",
+        "A translation",
+        "A 90° rotation",
+        "A dilation with scale factor 2"
+      ],
+      "answer": "A reflection",
+      "hints": [
+        "The side lengths and angles are equal, so the transformation must be rigid.",
+        "Which rigid transformation reverses clockwise and counterclockwise vertex order?"
+      ],
+      "solution": [
+        "Equal side lengths and angles mean a rigid transformation was used (eliminating dilation k = 2).",
+        "Translations and rotations preserve orientation, whereas a single reflection reverses orientation from clockwise to counterclockwise."
+      ],
+      "wrong": [
+        {
+          "answer": "A translation",
+          "feedback": "A translation slides a figure without flipping it, so clockwise stays clockwise."
+        },
+        {
+          "answer": "A 90° rotation",
+          "feedback": "A rotation turns a figure without flipping it, keeping orientation unchanged."
+        },
+        {
+          "answer": "A dilation with scale factor 2",
+          "feedback": "A dilation with scale factor 2 doubles side lengths and keeps orientation unchanged."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "What is the image of (-6, 2) after a reflection across the x-axis?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(-6, -2)",
+        "(6, 2)",
+        "(6, -2)",
+        "(2, -6)"
+      ],
+      "answer": "(-6, -2)",
+      "hints": [
+        "Reflecting across the x-axis keeps the x-coordinate the same.",
+        "Use the rule (x, y) → (x, -y)."
+      ],
+      "solution": [
+        "Across the x-axis, keep x = -6 and negate y = 2 to get -2.",
+        "The image is (-6, -2)."
+      ],
+      "wrong": [
+        {
+          "answer": "(6, 2)",
+          "feedback": "(6, 2) reflects across the y-axis. Across the x-axis, keep x and flip the sign of y."
+        },
+        {
+          "answer": "(6, -2)",
+          "feedback": "Flipping both signs is a 180° rotation about the origin, not an x-axis reflection."
+        },
+        {
+          "answer": "(2, -6)",
+          "feedback": "Reflecting across an axis never swaps the x and y numbers."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Point (4, -9) is translated 6 units left and 11 units up. What is the y-coordinate of its image?",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "Moving up adds to the y-coordinate.",
+        "Compute -9 + 11."
+      ],
+      "solution": [
+        "New y-coordinate: -9 + 11 = 2.",
+        "(The full image is (-2, 2), so the y-coordinate is 2.)"
+      ],
+      "wrong": [
+        {
+          "answer": "-2",
+          "feedback": "That is the new x-coordinate (from 4 − 6). The question asks for the y-coordinate."
+        },
+        {
+          "answer": "-20",
+          "feedback": "Moving 11 units UP adds 11 to -9 rather than subtracting 11."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Quad ABCD has AB || CD, AB = 12, BC = 9, m∠B = 90°, and vertices A → B → C → D arranged clockwise. It undergoes a translation, then a reflection across the y-axis, and finally a dilation centered at the origin with scale factor 2/3 to form A'B'C'D'. Which statement describes A'B'C'D'?",
+      "kind": "multiple_choice",
+      "choices": [
+        "A'B' || C'D', A'B' = 8, m∠B' = 90°, and A' → B' → C' → D' goes counterclockwise",
+        "A'B' || C'D', A'B' = 8, m∠B' = 60°, and A' → B' → C' → D' goes counterclockwise",
+        "A'B' || C'D', A'B' = 8, m∠B' = 90°, and A' → B' → C' → D' goes clockwise",
+        "A'B' || C'D', A'B' = 18, m∠B' = 90°, and A' → B' → C' → D' goes counterclockwise"
+      ],
+      "answer": "A'B' || C'D', A'B' = 8, m∠B' = 90°, and A' → B' → C' → D' goes counterclockwise",
+      "hints": [
+        "Track each property step by step: parallel lines and angles stay preserved through ALL three moves.",
+        "Only the dilation scales AB by 2/3, and only the single reflection flips the vertex orientation."
+      ],
+      "solution": [
+        "Parallel lines: preserved by translation, reflection, and dilation, so A'B' || C'D'.",
+        "Angle measure: preserved by all three moves, so m∠B' = 90°.",
+        "Segment length: translation and reflection keep AB = 12; dilation multiplies by 2/3 → A'B' = 12 × (2/3) = 8.",
+        "Orientation: translation and dilation keep clockwise, and the single reflection reverses it to counterclockwise."
+      ],
+      "wrong": [
+        {
+          "answer": "A'B' || C'D', A'B' = 8, m∠B' = 60°, and A' → B' → C' → D' goes counterclockwise",
+          "feedback": "Do not multiply 90° by 2/3—angle measures stay equal under a dilation."
+        },
+        {
+          "answer": "A'B' || C'D', A'B' = 8, m∠B' = 90°, and A' → B' → C' → D' goes clockwise",
+          "feedback": "Watch the reflection step: one reflection reverses the clockwise loop to counterclockwise."
+        },
+        {
+          "answer": "A'B' || C'D', A'B' = 18, m∠B' = 90°, and A' → B' → C' → D' goes counterclockwise",
+          "feedback": "Multiply 12 by 2/3 (not 3/2) to get the dilated side length."
+        }
+      ]
+    }
+  ]
+}
