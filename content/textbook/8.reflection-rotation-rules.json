@@ -1,0 +1,797 @@
+{
+  "version": 2,
+  "skill_id": "8.reflection-rotation-rules",
+  "title": "Coordinate rules for reflections and rotations",
+  "hook": "Imagine programming a pinball flipper on a game grid: one button mirrors a bumper to the opposite side of the board, and another button spins a maze tile 90°, 180°, or 270° around the center (0, 0). Without drawing a single grid square, how can short coordinate rules tell you the exact coordinates after any flip or turn?",
+  "goal": "I can find the image of a point after reflecting over the x-axis or y-axis, or rotating 90°, 180°, or 270° about the origin.",
+  "vocabulary": [
+    {
+      "term": "line of reflection",
+      "meaning": "the mirror line a figure flips across, such as the x-axis or y-axis",
+      "example": "When (4, -2) flips across the x-axis, the x-axis is the line of reflection and the image is (4, 2)."
+    },
+    {
+      "term": "center of rotation",
+      "meaning": "the fixed point around which a figure turns—usually the origin (0, 0)",
+      "example": "Rotating (3, 1) by 90° counterclockwise about (0, 0) lands at (-1, 3)."
+    },
+    {
+      "term": "counterclockwise vs. clockwise",
+      "meaning": "counterclockwise turns opposite a clock's hands (Quadrant I → II → III → IV); clockwise turns the same way a clock's hands move (Quadrant I → IV → III → II)",
+      "example": "Turning 270° counterclockwise lands in the exact same spot as turning 90° clockwise."
+    },
+    {
+      "term": "negating a coordinate",
+      "meaning": "taking the opposite of a number—written -x or -y—which flips positive to negative and negative to positive",
+      "example": "If y = -6, then -y = -(-6) = 6."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Point (-5, 3) is translated 7 units right and 4 units down. What are the coordinates of its image?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(2, -1)",
+        "(-12, 7)",
+        "(2, 7)",
+        "(-2, -1)"
+      ],
+      "answer": "(2, -1)",
+      "hints": [
+        "7 units right means x + 7; 4 units down means y − 4.",
+        "Compute -5 + 7 and 3 − 4."
+      ],
+      "solution": [
+        "New x: -5 + 7 = 2.",
+        "New y: 3 − 4 = -1.",
+        "The image is (2, -1)."
+      ],
+      "wrong": [
+        {
+          "answer": "(-12, 7)",
+          "feedback": "Right adds to x and down subtracts from y—check the direction signs."
+        },
+        {
+          "answer": "(2, 7)",
+          "feedback": "4 units down subtracts 4 from y (3 − 4), rather than adding 4."
+        },
+        {
+          "answer": "(-2, -1)",
+          "feedback": "Check -5 + 7: moving 7 units right from -5 crosses zero to +2."
+        }
+      ]
+    },
+    {
+      "question": "Point A(6, -4) is rotated 90° counterclockwise about the origin. What is the x-coordinate of its image A'?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Use the 90° counterclockwise rule: (x, y) → (-y, x).",
+        "Plug in y = -4 into -y (the opposite of -4)."
+      ],
+      "solution": [
+        "Apply (x, y) → (-y, x) to (6, -4): (-(-4), 6) = (4, 6).",
+        "The x-coordinate of A' is 4."
+      ],
+      "wrong": [
+        {
+          "answer": "-4",
+          "feedback": "Remember that -y means the OPPOSITE of y: check what -(-4) equals, and remember Quadrant IV rotated 90° counterclockwise lands in Quadrant I (+, +)."
+        },
+        {
+          "answer": "-6",
+          "feedback": "(-6, 4) is a 180° rotation, not a 90° rotation. A 90° turn swaps x and y."
+        },
+        {
+          "answer": "6",
+          "feedback": "6 is the new y-coordinate of A'. The question asks for the x-coordinate."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Reflecting over the x-axis and y-axis",
+      "read": [
+        "A **reflection** flips a point across an axis like a mirror. Here's a memory trick that never fails: **keep the coordinate named by the axis, and flip the sign of the other coordinate**.",
+        "When you reflect over the **x-axis**, `x` stays the same and `y` flips sign: `(x, y) → (x, -y)`. When you reflect over the **y-axis**, `y` stays the same and `x` flips sign: `(x, y) → (-x, y)`. Remember that `-(-9)` equals `+9`, and `0` stays `0` because `-0 = 0`."
+      ],
+      "model": {
+        "caption": "Coordinate rules for axis reflections",
+        "rows": [
+          ["Reflection line", "Coordinate rule", "What stays the same?", "Example from (-3, 5)"],
+          ["x-axis", "(x, y) → (x, -y)", "x-coordinate stays -3", "(-3, -5)"],
+          ["y-axis", "(x, y) → (-x, y)", "y-coordinate stays 5", "(3, 5)"]
+        ]
+      },
+      "example": {
+        "problem": "A design vertex sits at P(-6, -9). Find its image P' after a reflection across the x-axis.",
+        "steps": [
+          {
+            "say": "Choose the x-axis reflection rule: (x, y) → (x, -y).",
+            "why": "Reflecting over the x-axis keeps x and takes the opposite of y."
+          },
+          {
+            "say": "Keep x = -6, and negate y = -9 to get -(-9) = 9.",
+            "why": "The opposite of a negative number is positive."
+          },
+          {
+            "say": "Check by distance: (-6, -9) is 9 units below the x-axis, so its mirror image is 9 units above the x-axis at (-6, 9). ✓",
+            "why": "Mirror images sit the same distance from the axis on opposite sides."
+          }
+        ],
+        "answer": "The image is P'(-6, 9)."
+      },
+      "try_it": [
+        {
+          "question": "Point C(5, -8) is reflected across the x-axis. What are the coordinates of C'?",
+          "kind": "multiple_choice",
+          "choices": [
+            "(5, 8)",
+            "(-5, -8)",
+            "(-5, 8)",
+            "(-8, 5)"
+          ],
+          "answer": "(5, 8)",
+          "hints": [
+            "Reflecting across the x-axis keeps x = 5 and flips the sign of y = -8.",
+            "What is the opposite of -8?"
+          ],
+          "solution": [
+            "Rule for x-axis reflection: (x, y) → (x, -y).",
+            "Keep x = 5, and change -8 to +8.",
+            "C' is (5, 8)."
+          ],
+          "wrong": [
+            {
+              "answer": "(-5, -8)",
+              "feedback": "(-5, -8) reflects across the y-axis. Across the x-axis, keep x and flip y."
+            },
+            {
+              "answer": "(-5, 8)",
+              "feedback": "Flipping both signs gives a 180° rotation about the origin, not a reflection over the x-axis."
+            },
+            {
+              "answer": "(-8, 5)",
+              "feedback": "Reflections over the x- or y-axis never swap the x and y numbers."
+            }
+          ]
+        },
+        {
+          "question": "Point D(-9, 3) is reflected across the y-axis. What are the coordinates of D'?",
+          "kind": "multiple_choice",
+          "choices": [
+            "(9, 3)",
+            "(-9, -3)",
+            "(9, -3)",
+            "(3, -9)"
+          ],
+          "answer": "(9, 3)",
+          "hints": [
+            "Reflecting across the y-axis keeps y = 3 and flips the sign of x = -9.",
+            "Apply (x, y) → (-x, y)."
+          ],
+          "solution": [
+            "Rule for y-axis reflection: (x, y) → (-x, y).",
+            "Negate x = -9 to get 9, and keep y = 3.",
+            "D' is (9, 3)."
+          ],
+          "wrong": [
+            {
+              "answer": "(-9, -3)",
+              "feedback": "(-9, -3) flips over the x-axis. Across the y-axis, keep y and flip x."
+            },
+            {
+              "answer": "(9, -3)",
+              "feedback": "Only x changes sign when reflecting across the y-axis; y stays 3."
+            },
+            {
+              "answer": "(3, -9)",
+              "feedback": "Keep the numbers in their original order—only the sign of x flips."
+            }
+          ]
+        }
+      ],
+      "mentor": "Think of the axis name as the coordinate that stays put: x-axis keeps x, y-axis keeps y!"
+    },
+    {
+      "heading": "Rotating 90°, 180°, and 270° about the origin",
+      "read": [
+        "When you rotate a point around the origin `(0, 0)`, every quarter-turn (`90°`) swaps `x` and `y` and moves the point one quadrant around the grid. Notice how **270° counterclockwise** (three quarter-turns opposite a clock) lands in the exact same spot as **90° clockwise** (one quarter-turn with a clock)!",
+        "Here are all three rules about the origin: **90° counterclockwise** `(x, y) → (-y, x)`; **180° (either direction)** `(x, y) → (-x, -y)`; and **270° counterclockwise** `(x, y) → (y, -x)`.",
+        "Always do a **quadrant check** after applying a rotation rule: picture which quadrant the original point sits in, count the quarter-turns around the grid (`I → II → III → IV` for counterclockwise), and make sure your signs match that quadrant!"
+      ],
+      "model": {
+        "caption": "Coordinate rules for rotations about (0, 0)",
+        "rows": [
+          ["Rotation about (0, 0)", "Rule", "Coordinates swap?", "Example from (2, -5)"],
+          ["90° counterclockwise (or 270° CW)", "(x, y) → (-y, x)", "Yes", "(5, 2)"],
+          ["180° (either direction)", "(x, y) → (-x, -y)", "No, both signs flip", "(-2, 5)"],
+          ["270° counterclockwise (or 90° CW)", "(x, y) → (y, -x)", "Yes", "(-5, -2)"]
+        ]
+      },
+      "example": {
+        "problem": "A spinner arm at W(-4, 7) rotates 270° counterclockwise about the origin (0, 0). Find the coordinates of W'.",
+        "steps": [
+          {
+            "say": "Pick the 270° counterclockwise rule: (x, y) → (y, -x).",
+            "why": "A 270° counterclockwise turn (same as 90° clockwise) swaps x and y and negates the original x."
+          },
+          {
+            "say": "Plug in x = -4 and y = 7: (7, -(-4)) = (7, 4).",
+            "why": "Be careful with the double negative: -(-4) = +4."
+          },
+          {
+            "say": "Quadrant check: W(-4, 7) is in Quadrant II. Three quarter-turns counterclockwise go II → III → IV → Quadrant I (+, +), matching (7, 4). ✓",
+            "why": "The quadrant check confirms both signs are correct."
+          }
+        ],
+        "answer": "The image is W'(7, 4)."
+      },
+      "try_it": [
+        {
+          "question": "Point H(6, -1) is rotated 270° counterclockwise about the origin. What are the coordinates of H'?",
+          "kind": "multiple_choice",
+          "choices": [
+            "(-1, -6)",
+            "(1, 6)",
+            "(-6, 1)",
+            "(1, -6)"
+          ],
+          "answer": "(-1, -6)",
+          "hints": [
+            "Use the 270° counterclockwise rule: (x, y) → (y, -x).",
+            "Quadrant check: H(6, -1) is in Quadrant IV. Moving 3 quadrants counterclockwise (IV → I → II → III) lands in Quadrant III (-, -)."
+          ],
+          "solution": [
+            "Rule for 270° counterclockwise: (x, y) → (y, -x).",
+            "With x = 6 and y = -1: (-1, -6).",
+            "Quadrant check: Quadrant IV → 270° CCW → Quadrant III (-, -). ✓"
+          ],
+          "wrong": [
+            {
+              "answer": "(1, 6)",
+              "feedback": "(1, 6) uses the 90° counterclockwise rule (-y, x), not 270° counterclockwise."
+            },
+            {
+              "answer": "(-6, 1)",
+              "feedback": "(-6, 1) flips both signs without swapping, which is a 180° rotation."
+            },
+            {
+              "answer": "(1, -6)",
+              "feedback": "Check the quadrant: 270° counterclockwise from Quadrant IV lands in Quadrant III (-, -), not Quadrant IV."
+            }
+          ]
+        },
+        {
+          "question": "Point J(-5, -3) is rotated 180° about the origin. What are the coordinates of J'?",
+          "kind": "multiple_choice",
+          "choices": [
+            "(5, 3)",
+            "(-5, 3)",
+            "(5, -3)",
+            "(3, -5)"
+          ],
+          "answer": "(5, 3)",
+          "hints": [
+            "A 180° rotation flips the signs of both x and y without swapping them.",
+            "Use (x, y) → (-x, -y) on (-5, -3)."
+          ],
+          "solution": [
+            "Apply (x, y) → (-x, -y): (-(-5), -(-3)) = (5, 3).",
+            "Quadrant check: Quadrant III turned 180° lands in the opposite Quadrant I (+, +). ✓"
+          ],
+          "wrong": [
+            {
+              "answer": "(-5, 3)",
+              "feedback": "(-5, 3) changes only y, which is a reflection across the x-axis."
+            },
+            {
+              "answer": "(5, -3)",
+              "feedback": "(5, -3) changes only x, which is a reflection across the y-axis."
+            },
+            {
+              "answer": "(3, -5)",
+              "feedback": "A 180° rotation keeps x and y in place—it does not swap them."
+            }
+          ]
+        }
+      ],
+      "mentor": "Don't memorize signs in a vacuum! Use the quadrant check every single time—it catches 90° vs. 270° mix-ups on the spot."
+    },
+    {
+      "heading": "Combining rules and spotting transformations",
+      "read": [
+        "Often a figure goes through **two transformations in a row**—like reflecting across an axis and then rotating about the origin. Take it one step at a time: apply the first rule to get `P'`, then apply the second rule to `P'` to get `P''`.",
+        "You can also run the process in reverse to **spot which transformation happened**: compare `(x, y)` with `(x', y')` to see whether the numbers swapped and which signs flipped!"
+      ],
+      "model": {
+        "caption": "Spotting a transformation from (3, -5)",
+        "rows": [
+          ["Image of (3, -5)", "What changed?", "Transformation"],
+          ["(3, 5)", "y flipped sign", "Reflection across x-axis"],
+          ["(-3, -5)", "x flipped sign", "Reflection across y-axis"],
+          ["(-3, 5)", "Both signs flipped", "180° rotation about origin"],
+          ["(5, 3)", "Swapped, new x is -y", "90° counterclockwise rotation"],
+          ["(-5, -3)", "Swapped, new y is -x", "270° counterclockwise rotation"]
+        ]
+      },
+      "example": {
+        "problem": "Vertex V(2, -6) of a game shield is reflected across the y-axis to V', and then V' is rotated 90° counterclockwise about the origin to V''. Find the coordinates of V''.",
+        "steps": [
+          {
+            "say": "Step 1 — Reflect V(2, -6) across the y-axis using (x, y) → (-x, y): V'(-2, -6).",
+            "why": "Keep y = -6 and negate x = 2."
+          },
+          {
+            "say": "Step 2 — Rotate V'(-2, -6) by 90° counterclockwise using (x, y) → (-y, x): (-(-6), -2) = (6, -2).",
+            "why": "Start the second transformation from V', not from the original V."
+          },
+          {
+            "say": "Check the quadrant for Step 2: V'(-2, -6) is in Quadrant III, and 90° counterclockwise moves it to Quadrant IV (+, -), matching (6, -2). ✓",
+            "why": "Verifying the second step's quadrant confirms V''."
+          }
+        ],
+        "answer": "The final image is V''(6, -2)."
+      },
+      "try_it": [
+        {
+          "question": "Point L(-4, 9) is reflected across the x-axis, and then the result is rotated 180° about the origin. What are the coordinates of the final image L''?",
+          "kind": "multiple_choice",
+          "choices": [
+            "(4, 9)",
+            "(-4, -9)",
+            "(4, -9)",
+            "(-9, 4)"
+          ],
+          "answer": "(4, 9)",
+          "hints": [
+            "First reflect (-4, 9) across the x-axis: (x, y) → (x, -y).",
+            "Next rotate that intermediate point 180° about the origin: flip both signs."
+          ],
+          "solution": [
+            "Step 1 (reflect across x-axis): (-4, 9) → (-4, -9).",
+            "Step 2 (rotate 180°): (-4, -9) → (4, 9).",
+            "(Notice that reflecting over the x-axis then rotating 180° lands in the same spot as reflecting over the y-axis!)"
+          ],
+          "wrong": [
+            {
+              "answer": "(-4, -9)",
+              "feedback": "(-4, -9) is only after the first step (reflecting across the x-axis). Don't forget to rotate 180°!"
+            },
+            {
+              "answer": "(4, -9)",
+              "feedback": "Check the 180° rotation from (-4, -9): flipping BOTH signs turns -9 into +9."
+            },
+            {
+              "answer": "(-9, 4)",
+              "feedback": "Neither an x-axis reflection nor a 180° rotation swaps the x and y numbers."
+            }
+          ]
+        },
+        {
+          "question": "Point N(7, -3) is rotated 270° counterclockwise about the origin to N'(a, b). What is a + b?",
+          "kind": "numeric",
+          "answer": "-10",
+          "hints": [
+            "First find the coordinates (a, b) using the 270° counterclockwise rule (x, y) → (y, -x).",
+            "Then add the two coordinates a and b together."
+          ],
+          "solution": [
+            "Apply (x, y) → (y, -x) to (7, -3): N'(-3, -7), so a = -3 and b = -7.",
+            "a + b = -3 + (-7) = -10."
+          ],
+          "wrong": [
+            {
+              "answer": "10",
+              "feedback": "10 comes from using the 90° counterclockwise rule (3, 7) instead of 270° counterclockwise. Check the quadrant: IV turned 270° counterclockwise lands in III (-, -)."
+            },
+            {
+              "answer": "4",
+              "feedback": "7 + (-3) = 4 adds the original coordinates of N instead of rotating N to N' first."
+            }
+          ]
+        }
+      ],
+      "mentor": "In two-step problems, write down the intermediate point P' explicitly before starting Step 2—that stops almost every sign slip!"
+    }
+  ],
+  "mistake": {
+    "problem": "Mia rotated the point (3, -5) by 270° counterclockwise about the origin.",
+    "work": [
+      "Use the rule (x, y) → (-y, x).",
+      "(-(-5), 3) = (5, 3)."
+    ],
+    "what_went_wrong": "Mia used the 90° counterclockwise rule (-y, x) instead of the 270° counterclockwise rule (y, -x). A quick quadrant check catches this: (3, -5) is in Quadrant IV, and 270° counterclockwise goes three quadrants (IV → I → II → III), where both coordinates must be negative!",
+    "fix": "Use (x, y) → (y, -x) on (3, -5): (-5, -3), which sits in Quadrant III. ✓"
+  },
+  "summary": [
+    "Axis reflections keep the named coordinate and negate the other: x-axis uses (x, -y); y-axis uses (-x, y).",
+    "Origin rotations: 90° counterclockwise uses (-y, x); 180° uses (-x, -y); 270° counterclockwise (same as 90° clockwise) uses (y, -x).",
+    "Always verify rotations with a quadrant check, and on multi-step sequences write down the intermediate point before applying the next rule."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "What is the image of (-8, 3) after a reflection across the x-axis?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(-8, -3)",
+        "(8, 3)",
+        "(8, -3)",
+        "(3, -8)"
+      ],
+      "answer": "(-8, -3)",
+      "hints": [
+        "Across the x-axis, keep x and flip the sign of y.",
+        "Use (x, y) → (x, -y)."
+      ],
+      "solution": [
+        "Keep x = -8 and negate y = 3 to get -3.",
+        "Image: (-8, -3)."
+      ],
+      "wrong": [
+        {
+          "answer": "(8, 3)",
+          "feedback": "(8, 3) reflects across the y-axis, not the x-axis."
+        },
+        {
+          "answer": "(8, -3)",
+          "feedback": "Flipping both signs is a 180° rotation about the origin."
+        },
+        {
+          "answer": "(3, -8)",
+          "feedback": "Reflections across an axis never swap x and y."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "What is the image of (4, -9) after a reflection across the y-axis?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(-4, -9)",
+        "(4, 9)",
+        "(-4, 9)",
+        "(-9, 4)"
+      ],
+      "answer": "(-4, -9)",
+      "hints": [
+        "Across the y-axis, keep y and flip the sign of x.",
+        "Use (x, y) → (-x, y)."
+      ],
+      "solution": [
+        "Negate x = 4 to get -4, and keep y = -9.",
+        "Image: (-4, -9)."
+      ],
+      "wrong": [
+        {
+          "answer": "(4, 9)",
+          "feedback": "(4, 9) reflects across the x-axis. Across the y-axis, keep y and flip x."
+        },
+        {
+          "answer": "(-4, 9)",
+          "feedback": "Flipping both signs is a 180° rotation about the origin."
+        },
+        {
+          "answer": "(-9, 4)",
+          "feedback": "Keep the coordinates in order—only the sign of x changes."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "What is the image of (5, -2) after a 90° counterclockwise rotation about the origin?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(2, 5)",
+        "(-2, -5)",
+        "(-5, 2)",
+        "(-2, 5)"
+      ],
+      "answer": "(2, 5)",
+      "hints": [
+        "(5, -2) is in Quadrant IV. Rotating 90° counterclockwise lands in Quadrant I (+, +).",
+        "Use (x, y) → (-y, x)."
+      ],
+      "solution": [
+        "Apply (x, y) → (-y, x) to (5, -2): (-(-2), 5) = (2, 5).",
+        "Quadrant check: Quadrant IV → 90° CCW → Quadrant I (+, +). ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "(-2, -5)",
+          "feedback": "(-2, -5) is in Quadrant III, which is a 90° CLOCKWISE (or 270° counterclockwise) rotation."
+        },
+        {
+          "answer": "(-5, 2)",
+          "feedback": "(-5, 2) flips both signs without swapping, which is a 180° rotation."
+        },
+        {
+          "answer": "(-2, 5)",
+          "feedback": "Watch the double negative on -y: since y = -2, -y = -(-2) = +2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "What is the image of (-6, 4) after a 270° counterclockwise rotation about the origin?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(4, 6)",
+        "(-4, -6)",
+        "(6, -4)",
+        "(-4, 6)"
+      ],
+      "answer": "(4, 6)",
+      "hints": [
+        "Use the 270° counterclockwise rule: (x, y) → (y, -x).",
+        "Quadrant check: (-6, 4) is in Quadrant II. Three quarter-turns counterclockwise land in Quadrant I (+, +)."
+      ],
+      "solution": [
+        "Apply (x, y) → (y, -x) to (-6, 4): (4, -(-6)) = (4, 6).",
+        "Quadrant check: Quadrant II → 270° CCW → Quadrant I (+, +). ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "(-4, -6)",
+          "feedback": "(-4, -6) is in Quadrant III, which is a 90° counterclockwise turn from Quadrant II."
+        },
+        {
+          "answer": "(6, -4)",
+          "feedback": "(6, -4) didn't swap x and y—it's a 180° rotation."
+        },
+        {
+          "answer": "(-4, 6)",
+          "feedback": "Check the quadrant: 270° counterclockwise from Quadrant II lands in Quadrant I (+, +)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A kite's corner on a coordinate grid is at (-3, -7). A graphic artist flips the kite across the y-axis and then flips it across the x-axis. Where does that corner land?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(3, 7)",
+        "(-3, 7)",
+        "(3, -7)",
+        "(-7, -3)"
+      ],
+      "answer": "(3, 7)",
+      "hints": [
+        "Step 1: Flip (-3, -7) across the y-axis (flip the sign of x).",
+        "Step 2: Flip that result across the x-axis (flip the sign of y)."
+      ],
+      "solution": [
+        "Step 1 (y-axis reflection): (-3, -7) → (3, -7).",
+        "Step 2 (x-axis reflection): (3, -7) → (3, 7)."
+      ],
+      "wrong": [
+        {
+          "answer": "(-3, 7)",
+          "feedback": "(-3, 7) only flipped across the x-axis; you still need the y-axis flip."
+        },
+        {
+          "answer": "(3, -7)",
+          "feedback": "(3, -7) stopped after the first flip across the y-axis. Apply the x-axis flip next."
+        },
+        {
+          "answer": "(-7, -3)",
+          "feedback": "Axis reflections change signs without swapping x and y."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A robot arm tip starts at (8, -5) on a factory grid and rotates 90° counterclockwise about the origin (0, 0). What is the x-coordinate of its new position?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Use the 90° counterclockwise rule: (x, y) → (-y, x).",
+        "Substitute y = -5 into -y."
+      ],
+      "solution": [
+        "Apply (x, y) → (-y, x) to (8, -5): (-(-5), 8) = (5, 8).",
+        "The new x-coordinate is 5."
+      ],
+      "wrong": [
+        {
+          "answer": "-5",
+          "feedback": "Watch the double negative in -y: since y = -5, check what -(-5) equals. Also, Quadrant IV rotated 90° counterclockwise lands in Quadrant I (+, +)."
+        },
+        {
+          "answer": "8",
+          "feedback": "8 is the new y-coordinate. The question asks for the x-coordinate."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "On a puzzle board, a triangular piece has a corner at (2, 7) that moves to (7, -2) after one rotation about the origin. Which rotation about the origin moved (2, 7) to (7, -2)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "270° counterclockwise (or 90° clockwise)",
+        "90° counterclockwise (or 270° clockwise)",
+        "180° rotation",
+        "Reflection across the x-axis"
+      ],
+      "answer": "270° counterclockwise (or 90° clockwise)",
+      "hints": [
+        "Compare (x, y) = (2, 7) with the image (7, -2): which rule gives (y, -x)?",
+        "Use a quadrant check: (2, 7) is in Quadrant I, and (7, -2) is in Quadrant IV."
+      ],
+      "solution": [
+        "From (2, 7) to (7, -2), x and y swapped and the new y is -x: (x, y) → (y, -x).",
+        "Moving from Quadrant I to Quadrant IV is 1 quarter-turn clockwise (90° CW), which equals 270° counterclockwise."
+      ],
+      "wrong": [
+        {
+          "answer": "90° counterclockwise (or 270° clockwise)",
+          "feedback": "90° counterclockwise moves Quadrant I to Quadrant II (-, +), giving (-7, 2)."
+        },
+        {
+          "answer": "180° rotation",
+          "feedback": "A 180° rotation moves (2, 7) to (-2, -7) without swapping the numbers."
+        },
+        {
+          "answer": "Reflection across the x-axis",
+          "feedback": "Reflecting across the x-axis moves (2, 7) to (2, -7), keeping 2 and 7 in their original positions."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Reflecting any point (x, y) across the x-axis and then reflecting the result across the y-axis always gives the same coordinates as which single transformation?",
+      "kind": "multiple_choice",
+      "choices": [
+        "A 180° rotation about the origin",
+        "A 90° counterclockwise rotation about the origin",
+        "A 270° counterclockwise rotation about the origin",
+        "A reflection back across the x-axis"
+      ],
+      "answer": "A 180° rotation about the origin",
+      "hints": [
+        "Apply both rules in order to (x, y): first (x, -y), then negate the first coordinate.",
+        "What single transformation has the rule (x, y) → (-x, -y)?"
+      ],
+      "solution": [
+        "Step 1 (x-axis): (x, y) → (x, -y).",
+        "Step 2 (y-axis): (x, -y) → (-x, -y).",
+        "The rule (x, y) → (-x, -y) is a 180° rotation about the origin."
+      ],
+      "wrong": [
+        {
+          "answer": "A 90° counterclockwise rotation about the origin",
+          "feedback": "A 90° rotation swaps x and y to give (-y, x), whereas two axis reflections don't swap x and y."
+        },
+        {
+          "answer": "A 270° counterclockwise rotation about the origin",
+          "feedback": "A 270° rotation swaps x and y to give (y, -x), whereas axis reflections keep x and y in place."
+        },
+        {
+          "answer": "A reflection back across the x-axis",
+          "feedback": "Reflecting across the x-axis only changes y, giving (x, -y), while reflecting over both axes flips both signs."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why CANNOT (4, -3) be the image of (3, 4) after a 90° counterclockwise rotation about the origin?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(3, 4) is in Quadrant I, so 90° counterclockwise lands in Quadrant II (-, +) at (-4, 3), while (4, -3) is in Quadrant IV",
+        "Rotating 90° counterclockwise never swaps the x and y numbers",
+        "Rotating 90° counterclockwise always flips both signs without swapping",
+        "A point in Quadrant I can never leave Quadrant I under a rotation"
+      ],
+      "answer": "(3, 4) is in Quadrant I, so 90° counterclockwise lands in Quadrant II (-, +) at (-4, 3), while (4, -3) is in Quadrant IV",
+      "hints": [
+        "Check which quadrant (3, 4) is in, and which quadrant lies one quarter-turn counterclockwise from it.",
+        "Quadrant I → II → III → IV goes counterclockwise."
+      ],
+      "solution": [
+        "(3, 4) is in Quadrant I. One 90° counterclockwise turn lands in Quadrant II (-, +) at (-4, 3).",
+        "(4, -3) is in Quadrant IV, which is a 90° CLOCKWISE (or 270° counterclockwise) turn instead."
+      ],
+      "wrong": [
+        {
+          "answer": "Rotating 90° counterclockwise never swaps the x and y numbers",
+          "feedback": "Every 90° or 270° turn about the origin DOES swap x and y—only 180° keeps them in place."
+        },
+        {
+          "answer": "Rotating 90° counterclockwise always flips both signs without swapping",
+          "feedback": "Flipping both signs without swapping is a 180° rotation, not 90°."
+        },
+        {
+          "answer": "A point in Quadrant I can never leave Quadrant I under a rotation",
+          "feedback": "A rotation around the origin moves points around the quadrants every 90°."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Point (-2, 6) is translated 5 units right and 8 units down. What are the coordinates of its image?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(3, -2)",
+        "(-7, 14)",
+        "(3, 14)",
+        "(-10, 11)"
+      ],
+      "answer": "(3, -2)",
+      "hints": [
+        "5 units right adds 5 to x; 8 units down subtracts 8 from y.",
+        "Compute -2 + 5 and 6 − 8."
+      ],
+      "solution": [
+        "New x: -2 + 5 = 3.",
+        "New y: 6 − 8 = -2.",
+        "Image: (3, -2)."
+      ],
+      "wrong": [
+        {
+          "answer": "(-7, 14)",
+          "feedback": "Right adds to x and down subtracts from y—check both directions."
+        },
+        {
+          "answer": "(3, 14)",
+          "feedback": "8 units down subtracts 8 from y (6 − 8), rather than adding 8."
+        },
+        {
+          "answer": "(-10, 11)",
+          "feedback": "Remember horizontal moves (right 5) go with x = -2, and vertical moves (down 8) go with y = 6."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Point (4, -7) is rotated 180° about the origin to (a, b). What is the value of b?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "A 180° rotation about the origin uses the rule (x, y) → (-x, -y).",
+        "Find b by negating y = -7."
+      ],
+      "solution": [
+        "Apply (x, y) → (-x, -y) to (4, -7): (-4, 7).",
+        "So a = -4 and b = 7."
+      ],
+      "wrong": [
+        {
+          "answer": "-7",
+          "feedback": "A 180° rotation flips BOTH signs—don't forget to negate the original y-coordinate too."
+        },
+        {
+          "answer": "-4",
+          "feedback": "-4 is the value of a (the x-coordinate). The question asks for b (the y-coordinate)."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A triangle has vertex P(-3, 8). First P is rotated 270° counterclockwise about the origin to P'. Then P' is reflected across the x-axis to P''(x, y). What is x - y?",
+      "kind": "numeric",
+      "answer": "11",
+      "hints": [
+        "Step 1: Rotate P(-3, 8) by 270° counterclockwise using (x, y) → (y, -x) to get P'.",
+        "Step 2: Reflect P' across the x-axis using (x, y) → (x, -y) to get P''(x, y), then compute x − y carefully."
+      ],
+      "solution": [
+        "Step 1 (270° CCW): P(-3, 8) → P'(8, -(-3)) = P'(8, 3).",
+        "Step 2 (reflect across x-axis): P'(8, 3) → P''(8, -3), so x = 8 and y = -3.",
+        "x − y = 8 − (-3) = 8 + 3 = 11."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "Check two things: did you reflect P' across the x-axis, and did you subtract a negative carefully (8 − (-3) = 8 + 3)?"
+        },
+        {
+          "answer": "-11",
+          "feedback": "Check Step 1: 270° counterclockwise from Quadrant II (-3, 8) lands in Quadrant I (+, +) at (8, 3), not Quadrant III."
+        }
+      ]
+    }
+  ]
+}

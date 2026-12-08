@@ -1,0 +1,735 @@
+{
+  "version": 2,
+  "skill_id": "8.congruence-similarity",
+  "title": "Congruent and similar figures",
+  "hook": "At the school print shop, you copy a triangular club logo at 100% size for folders, then enlarge it to 150% for a hallway banner. Both triangles look like the same shape, yet only one matches the original in size. How can we tell from coordinates, side lengths, or transformations whether two figures are congruent or similar—and use similarity to find a missing measurement?",
+  "goal": "I can decide whether two figures are congruent or similar, and use similar figures to find a missing side length.",
+  "vocabulary": [
+    {
+      "term": "congruent (≅)",
+      "meaning": "having the exact same shape and size; one figure can map onto the other using translations, reflections, and rotations",
+      "example": "A triangle slid 4 units right and flipped across the x-axis is congruent to the original triangle."
+    },
+    {
+      "term": "rigid transformation",
+      "meaning": "a translation, reflection, or rotation—a move that keeps all side lengths and angle measures unchanged",
+      "example": "Rotating a 5-cm segment by 90° keeps its length equal to 5 cm."
+    },
+    {
+      "term": "similar (~)",
+      "meaning": "having the same shape (equal corresponding angles and proportional corresponding sides), possibly with a different size; one figure maps to the other using rigid transformations and a dilation",
+      "example": "A 3-4-5 triangle and a 6-8-10 triangle are similar with scale factor 2."
+    },
+    {
+      "term": "corresponding parts",
+      "meaning": "matching sides or angles in the same relative position of two congruent or similar figures",
+      "example": "In △ABC ~ △DEF, vertex A corresponds to D, so side AB corresponds to DE."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "What is the image of point (4, -3) after a reflection across the x-axis?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(4, 3)",
+        "(-4, -3)",
+        "(-4, 3)",
+        "(-3, 4)"
+      ],
+      "answer": "(4, 3)",
+      "hints": [
+        "Reflecting across the x-axis keeps the x-coordinate the same.",
+        "Use the rule (x, y) → (x, -y) and take the opposite of -3."
+      ],
+      "solution": [
+        "Across the x-axis, x stays 4 and y flips sign from -3 to 3.",
+        "The image is (4, 3)."
+      ],
+      "wrong": [
+        {
+          "answer": "(-4, -3)",
+          "feedback": "(-4, -3) reflects across the y-axis. Across the x-axis, keep x and flip the sign of y."
+        },
+        {
+          "answer": "(-4, 3)",
+          "feedback": "Flipping both signs is a 180° rotation about the origin, not a reflection across the x-axis."
+        },
+        {
+          "answer": "(-3, 4)",
+          "feedback": "Reflecting across an axis does not swap the x and y coordinates."
+        }
+      ]
+    },
+    {
+      "question": "Point K(-8, 12) is dilated centered at the origin with scale factor 3/4. What is the x-coordinate of its image K'?",
+      "kind": "numeric",
+      "answer": "-6",
+      "hints": [
+        "In a dilation centered at the origin, multiply both coordinates by the scale factor 3/4.",
+        "Compute 3/4 × (-8)."
+      ],
+      "solution": [
+        "Multiply the x-coordinate by 3/4: (3/4) × (-8) = -24/4 = -6.",
+        "The image is K'(-6, 9), so the x-coordinate is -6."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "Check the sign: a positive scale factor times a negative coordinate stays negative."
+        },
+        {
+          "answer": "9",
+          "feedback": "9 is the new y-coordinate from 3/4 × 12. The question asks for the x-coordinate."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Congruent figures: same shape, same size",
+      "read": [
+        "Two figures are **congruent** (written `≅`) when they have the **exact same shape and the exact same size**. In eighth-grade geometry, we test this with transformations: two figures are congruent if you can map one onto the other using **rigid transformations**—translations (slides), reflections (flips), and rotations (turns).",
+        "Because rigid transformations never stretch or shrink a figure, **corresponding sides are equal** and **corresponding angles are equal**. Watch the order of letters in a congruence statement: writing `△ABC ≅ △DEF` tells you `A` matches `D`, `B` matches `E`, and `C` matches `F`, so `AB = DE`, `BC = EF`, and `AC = DF`."
+      ],
+      "model": {
+        "caption": "How transformations affect congruence and similarity",
+        "rows": [
+          ["Transformations used", "Side lengths", "Angles", "Relationship"],
+          ["Translation, reflection, rotation only", "Stay equal", "Stay equal", "Congruent (and also similar, k = 1)"],
+          ["Rigid moves + dilation (k ≠ 1)", "Multiply by k", "Stay equal", "Similar, NOT congruent"]
+        ]
+      },
+      "example": {
+        "problem": "Triangle ABC has vertices A(1, 2), B(5, 2), and C(1, 5). Triangle DEF has vertices D(-1, 2), E(-5, 2), and F(-1, 5). Are the two triangles congruent?",
+        "steps": [
+          {
+            "say": "Compare the coordinates of matching vertices: A(1, 2) → D(-1, 2), B(5, 2) → E(-5, 2), and C(1, 5) → F(-1, 5).",
+            "why": "Every x-coordinate changed sign while every y-coordinate stayed the same."
+          },
+          {
+            "say": "Identify the transformation: (x, y) → (-x, y) is a reflection across the y-axis.",
+            "why": "Finding a transformation rule lets us use what we know about rigid moves."
+          },
+          {
+            "say": "Check side lengths as a backup: AB = 4 and AC = 3, and DE = 4 and DF = 3 (with right angles at A and D).",
+            "why": "Equal corresponding sides and angles confirm nothing stretched."
+          },
+          {
+            "say": "Conclude: because a reflection is a rigid transformation, △ABC ≅ △DEF.",
+            "why": "Any sequence of translations, reflections, and rotations produces congruent figures."
+          }
+        ],
+        "answer": "Yes, △ABC and △DEF are congruent."
+      },
+      "try_it": [
+        {
+          "question": "A polygon on a coordinate plane is translated 6 units left and then rotated 90° counterclockwise about the origin. Is the final image congruent to the original polygon?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Yes, because translations and rotations are rigid transformations that keep side lengths and angles equal",
+            "No, because rotating 90° changes the side lengths",
+            "No, because sliding into a new quadrant changes the size",
+            "Only if the polygon is a rectangle"
+          ],
+          "answer": "Yes, because translations and rotations are rigid transformations that keep side lengths and angles equal",
+          "hints": [
+            "Ask whether translating or rotating stretches or shrinks a figure.",
+            "Both translations and rotations are rigid transformations."
+          ],
+          "solution": [
+            "Translations and rotations are rigid transformations, which preserve every side length and angle measure.",
+            "Therefore, the final image is congruent to the original polygon."
+          ],
+          "wrong": [
+            {
+              "answer": "No, because rotating 90° changes the side lengths",
+              "feedback": "A rotation changes which way a figure points, not how long its sides are."
+            },
+            {
+              "answer": "No, because sliding into a new quadrant changes the size",
+              "feedback": "Moving a figure across the grid changes its position, not its size or shape."
+            },
+            {
+              "answer": "Only if the polygon is a rectangle",
+              "feedback": "Rigid transformations keep any polygon congruent, no matter how many sides it has."
+            }
+          ]
+        },
+        {
+          "question": "Given that △JKL ≅ △MNP, with JK = 9 cm, KL = 12 cm, and JL = 15 cm, what is the length of side NP, in centimeters?",
+          "kind": "numeric",
+          "answer": "12",
+          "hints": [
+            "Match the letter positions in △JKL ≅ △MNP: J matches M, K matches N, and L matches P.",
+            "Which two letters in △JKL sit in the same positions as N and P?"
+          ],
+          "solution": [
+            "In △JKL ≅ △MNP, K corresponds to N and L corresponds to P.",
+            "So side NP corresponds to side KL, which measures 12 cm."
+          ],
+          "wrong": [
+            {
+              "answer": "9",
+              "feedback": "9 cm is side JK, which corresponds to MN (the first two letters), not NP (the last two letters)."
+            },
+            {
+              "answer": "15",
+              "feedback": "15 cm is side JL, which corresponds to MP (first and third letters), not NP."
+            }
+          ]
+        }
+      ],
+      "mentor": "Order is your secret weapon! Reading the letters of △JKL ≅ △MNP in order tells you immediately which side matches which, even if one triangle is rotated."
+    },
+    {
+      "heading": "Similar figures: same shape, scaled size",
+      "read": [
+        "Two figures are **similar** (written `~`) when one can be mapped to the other using rigid transformations **and a dilation**. Think of zooming a photo in or out without stretching it sideways.",
+        "In similar figures, two things are always true: **all corresponding angles are equal**, and **all pairs of corresponding sides have the exact same ratio** (the **scale factor** `k`).",
+        "Watch out for a common trap: **adding** the same number to every side does NOT make a similar figure! You must **multiply** every side by the same positive scale factor `k`."
+      ],
+      "model": {
+        "caption": "Comparing congruent vs. similar figures",
+        "rows": [
+          ["Property", "Congruent figures (≅)", "Similar figures (~)"],
+          ["Corresponding angles", "Equal", "Equal"],
+          ["Corresponding sides", "Equal (ratio is 1)", "Same ratio k (proportional)"],
+          ["Transformations", "Translations, reflections, rotations", "Rigid transformations + dilation"]
+        ]
+      },
+      "example": {
+        "problem": "Rectangle A is 6 cm wide and 10 cm long. Rectangle B is 9 cm wide and 15 cm long. Are the two rectangles congruent, similar, or neither?",
+        "steps": [
+          {
+            "say": "Check the angles: both figures are rectangles, so every angle is 90°. All corresponding angles are equal.",
+            "why": "Similarity requires equal corresponding angles."
+          },
+          {
+            "say": "Compare corresponding sides by dividing new ÷ original: width ratio is 9 ÷ 6 = 1.5, and length ratio is 15 ÷ 10 = 1.5.",
+            "why": "Matching shortest-to-shortest and longest-to-longest tests whether all sides grew by the same scale factor."
+          },
+          {
+            "say": "Check whether they are congruent: the scale factor is 1.5, not 1, so the sizes are different.",
+            "why": "Congruent figures must have equal side lengths."
+          },
+          {
+            "say": "Conclude: the rectangles are similar (with scale factor 1.5), and not congruent.",
+            "why": "Equal angles plus equal side ratios mean the figures are similar."
+          }
+        ],
+        "answer": "They are similar (scale factor 1.5), not congruent."
+      },
+      "try_it": [
+        {
+          "question": "A triangle has sides 4 cm, 6 cm, and 8 cm. Which set of side lengths belongs to a triangle that is similar (and not congruent) to it?",
+          "kind": "multiple_choice",
+          "choices": [
+            "6 cm, 9 cm, 12 cm",
+            "6 cm, 8 cm, 10 cm",
+            "8 cm, 10 cm, 12 cm",
+            "4 cm, 6 cm, 10 cm"
+          ],
+          "answer": "6 cm, 9 cm, 12 cm",
+          "hints": [
+            "Similar triangles multiply every side by the same scale factor—adding the same amount to each side won't keep the ratios equal.",
+            "Divide each new side by the matching original side (4, 6, 8) to see which choice gives the same ratio for all three pairs."
+          ],
+          "solution": [
+            "Check ratios for 6, 9, 12: 6 ÷ 4 = 1.5, 9 ÷ 6 = 1.5, and 12 ÷ 8 = 1.5.",
+            "All three sides are multiplied by the same scale factor 1.5, so the triangles are similar."
+          ],
+          "wrong": [
+            {
+              "answer": "6 cm, 8 cm, 10 cm",
+              "feedback": "Here 2 was added to each side, giving unequal ratios: 6/4 = 1.5, 8/6 = 1.33…, and 10/8 = 1.25."
+            },
+            {
+              "answer": "8 cm, 10 cm, 12 cm",
+              "feedback": "Adding 4 to each side changes the shape: 8/4 = 2, while 12/8 = 1.5."
+            },
+            {
+              "answer": "4 cm, 6 cm, 10 cm",
+              "feedback": "Only the third side changed, so the ratios (1, 1, 1.25) are not equal—and 4 + 6 = 10 doesn't even form a triangle!"
+            }
+          ]
+        },
+        {
+          "question": "A square on a coordinate grid is reflected across the y-axis and then dilated centered at the origin by scale factor 2. How does the final square compare to the original square?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Similar, but not congruent",
+            "Congruent, because reflection is a rigid transformation",
+            "Neither congruent nor similar",
+            "Congruent and in the same position"
+          ],
+          "answer": "Similar, but not congruent",
+          "hints": [
+            "The sequence includes a dilation with scale factor 2. What does scale factor 2 do to side lengths?",
+            "Rigid moves plus a dilation with scale factor k ≠ 1 keep the same shape, not the same size."
+          ],
+          "solution": [
+            "The reflection preserves shape and size, and the dilation with scale factor 2 doubles every side length while keeping all angles 90°.",
+            "So the final square is similar to the original square, but not congruent."
+          ],
+          "wrong": [
+            {
+              "answer": "Congruent, because reflection is a rigid transformation",
+              "feedback": "The reflection was followed by a dilation with scale factor 2, which doubled the size."
+            },
+            {
+              "answer": "Neither congruent nor similar",
+              "feedback": "A reflection plus a dilation is the exact definition of similarity—the shape stays a square."
+            },
+            {
+              "answer": "Congruent and in the same position",
+              "feedback": "Both the reflection and the dilation changed the square's coordinates, and the dilation doubled its size."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you test if two figures are similar, divide matching sides in order: short/short, medium/medium, long/long. If all ratios match, they're similar!"
+    },
+    {
+      "heading": "Finding a missing side length in similar figures",
+      "read": [
+        "When you already know two figures are **similar**, you can find any missing side length in two reliable ways: using the **scale factor** or writing a **proportion**.",
+        "First, match the **corresponding sides** carefully (using the similarity statement like `△ABC ~ △DEF`, or matching shortest to shortest). Next, either find `k = (known side of target figure) ÷ (matching side of first figure)` and multiply, or write a proportion with the first figure on top and the second figure on bottom."
+      ],
+      "model": {
+        "caption": "Two ways to find EF when △ABC ~ △DEF (AB = 8, BC = 12, DE = 14)",
+        "rows": [
+          ["Method", "Setup", "Result"],
+          ["Scale factor", "k = DE ÷ AB = 14 ÷ 8 = 1.75; EF = BC × k", "EF = 12 × 1.75 = 21"],
+          ["Proportion", "AB / DE = BC / EF → 8 / 14 = 12 / x", "8x = 168 → x = 21"]
+        ]
+      },
+      "example": {
+        "problem": "Maya is designing a triangular pennant for the school band. Her small draft △ABC has AB = 8 inches and BC = 12 inches. The full-size pennant △DEF is similar (△ABC ~ △DEF) with DE = 14 inches. Find the length of EF.",
+        "steps": [
+          {
+            "say": "Match corresponding sides from △ABC ~ △DEF: AB matches DE, and BC matches EF.",
+            "why": "Corresponding letters sit in the same positions in both triangle names."
+          },
+          {
+            "say": "Find the scale factor from the draft to the banner: k = 14 ÷ 8 = 1.75.",
+            "why": "Dividing the new side by the matching draft side tells us the multiplier."
+          },
+          {
+            "say": "Multiply the matching side BC by 1.75: EF = 12 × 1.75 = 21 inches.",
+            "why": "Every side in a similar figure scales by the same factor."
+          },
+          {
+            "say": "Check with a proportion: 8/14 = 12/21, and both simplify to 4/7. ✓",
+            "why": "Equal ratios confirm our answer."
+          }
+        ],
+        "answer": "EF is 21 inches."
+      },
+      "try_it": [
+        {
+          "question": "Triangles PQR and XYZ are similar (△PQR ~ △XYZ). If PQ = 6 cm, QR = 9 cm, and XY = 10 cm, what is the length of side YZ, in centimeters?",
+          "kind": "numeric",
+          "answer": "15",
+          "hints": [
+            "In △PQR ~ △XYZ, PQ corresponds to XY and QR corresponds to YZ.",
+            "Set up the proportion 6 / 10 = 9 / YZ (or find the scale factor 10 ÷ 6 = 5/3 and multiply by 9)."
+          ],
+          "solution": [
+            "PQ matches XY (6 and 10), and QR matches YZ (9 and YZ).",
+            "Scale factor: 10 ÷ 6 = 5/3.",
+            "YZ = 9 × (5/3) = 45/3 = 15 cm."
+          ],
+          "wrong": [
+            {
+              "answer": "13",
+              "feedback": "It looks like you added 4 (because 10 − 6 = 4) to 9. Similar figures scale by multiplying, not adding."
+            },
+            {
+              "answer": "5.4",
+              "feedback": "Check which triangle is larger: XY (10) is longer than PQ (6), so YZ must be longer than QR (9), not shorter."
+            }
+          ]
+        },
+        {
+          "question": "A photograph is 4 inches wide and 6 inches tall. You enlarge it into a similar poster that is 15 inches tall. How wide is the poster, in inches?",
+          "kind": "numeric",
+          "answer": "10",
+          "hints": [
+            "Match height to height: 6 inches tall enlarged to 15 inches tall.",
+            "Find the scale factor 15 ÷ 6, then multiply the width (4 inches) by that factor."
+          ],
+          "solution": [
+            "Scale factor from photo to poster: 15 ÷ 6 = 2.5.",
+            "Multiply the photo's width by 2.5: 4 × 2.5 = 10 inches."
+          ],
+          "wrong": [
+            {
+              "answer": "13",
+              "feedback": "Adding 9 inches to both dimensions changes the shape. Multiply the width by the same scale factor as the height."
+            },
+            {
+              "answer": "22.5",
+              "feedback": "Be careful not to flip the ratio—the width is shorter than the height in the original photo (4 < 6), so it stays shorter in the poster."
+            }
+          ]
+        }
+      ],
+      "mentor": "Before you solve a proportion, do a quick reality check: if the second figure is larger, your missing side must be larger than its matching original side!"
+    }
+  ],
+  "mistake": {
+    "problem": "Two triangles are similar. The smaller triangle has sides 6 cm and 10 cm. The side matching 6 cm on the larger triangle measures 9 cm. Liam tried to find the side matching 10 cm.",
+    "work": [
+      "9 − 6 = 3, so the larger triangle is 3 cm bigger.",
+      "10 + 3 = 13 cm."
+    ],
+    "what_went_wrong": "Liam added 3 cm instead of multiplying by a scale factor. Adding a fixed amount distorts the shape instead of scaling it proportionally.",
+    "fix": "Divide to find the scale factor: 9 ÷ 6 = 1.5. Then multiply the matching side: 10 × 1.5 = 15 cm."
+  },
+  "summary": [
+    "Congruent figures (≅) have the same shape and size and are related by rigid transformations (translations, reflections, rotations).",
+    "Similar figures (~) have the same shape (equal corresponding angles and proportional sides) and are related by rigid transformations plus a dilation.",
+    "To find a missing side in similar figures, match corresponding sides and multiply by the scale factor (or solve a proportion)—never add the difference."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Given that △RST ≅ △UVW, with RS = 11 m, ST = 14 m, and RT = 18 m, what is the length of side UW, in meters?",
+      "kind": "numeric",
+      "answer": "18",
+      "hints": [
+        "Match the letters in order: R corresponds to U, S to V, and T to W.",
+        "Find the side in △RST formed by the first and third letters."
+      ],
+      "solution": [
+        "In △RST ≅ △UVW, U matches R and W matches T.",
+        "So UW corresponds to RT, which is 18 m."
+      ],
+      "wrong": [
+        {
+          "answer": "11",
+          "feedback": "11 m is side RS, which corresponds to UV (first two letters), not UW."
+        },
+        {
+          "answer": "14",
+          "feedback": "14 m is side ST, which corresponds to VW (last two letters), not UW."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which sequence of transformations always produces an image congruent to the original figure?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Reflect across the x-axis, then rotate 90° clockwise about the origin",
+        "Translate 3 units right, then dilate by scale factor 2",
+        "Dilate by scale factor 1/2, then reflect across the y-axis",
+        "Rotate 180° about the origin, then dilate by scale factor 3/4"
+      ],
+      "answer": "Reflect across the x-axis, then rotate 90° clockwise about the origin",
+      "hints": [
+        "Congruent figures come from rigid transformations only (translations, reflections, rotations).",
+        "Eliminate any choice that includes a dilation with a scale factor other than 1."
+      ],
+      "solution": [
+        "Reflecting and rotating are both rigid transformations, so side lengths and angles stay unchanged.",
+        "Any dilation with scale factor 2, 1/2, or 3/4 changes the size, making the figure similar but not congruent."
+      ],
+      "wrong": [
+        {
+          "answer": "Translate 3 units right, then dilate by scale factor 2",
+          "feedback": "Dilating by scale factor 2 doubles every side length, so the image is larger (similar, not congruent)."
+        },
+        {
+          "answer": "Dilate by scale factor 1/2, then reflect across the y-axis",
+          "feedback": "Dilating by 1/2 cuts the side lengths in half, so the size changes."
+        },
+        {
+          "answer": "Rotate 180° about the origin, then dilate by scale factor 3/4",
+          "feedback": "Dilating by 3/4 shrinks the figure, so it is not congruent to the original."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Two rectangles are similar. The smaller rectangle is 5 cm wide and 8 cm long. The larger rectangle is 12.5 cm wide. How long is the larger rectangle, in centimeters?",
+      "kind": "numeric",
+      "answer": "20",
+      "hints": [
+        "Find the scale factor by dividing the two widths: 12.5 ÷ 5.",
+        "Multiply the smaller rectangle's length (8 cm) by that scale factor."
+      ],
+      "solution": [
+        "Scale factor: 12.5 ÷ 5 = 2.5.",
+        "Larger length: 8 × 2.5 = 20 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "15.5",
+          "feedback": "It looks like you added 7.5 (since 12.5 − 5 = 7.5) to 8. Use the scale factor to multiply instead."
+        },
+        {
+          "answer": "3.2",
+          "feedback": "Since the larger rectangle is wider (12.5 > 5), its length must also be greater than 8 cm, not smaller."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Triangles ABC and DEF are similar (△ABC ~ △DEF). If AB = 12, BC = 16, AC = 20, and DE = 9, what is the length of EF?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "AB corresponds to DE, so find the scale factor 9 ÷ 12.",
+        "Multiply BC (16) by the scale factor 3/4 (or 0.75)."
+      ],
+      "solution": [
+        "Scale factor from △ABC to △DEF: 9 ÷ 12 = 3/4 = 0.75.",
+        "Side EF corresponds to BC, so EF = 16 × 0.75 = 12."
+      ],
+      "wrong": [
+        {
+          "answer": "13",
+          "feedback": "Subtracting 3 from each side (12 − 3 = 9, 16 − 3 = 13) doesn't preserve similarity. Multiply by 9/12 instead."
+        },
+        {
+          "answer": "15",
+          "feedback": "15 is the length of DF (20 × 0.75). Side EF corresponds to BC, not AC."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A 6-foot-tall basketball hoop pole casts a 4-foot shadow. At the same time, a nearby flagpole casts a 14-foot shadow, forming similar triangles with the sun's rays. How tall is the flagpole, in feet?",
+      "kind": "numeric",
+      "answer": "21",
+      "hints": [
+        "Match shadow to shadow (4 ft and 14 ft) and height to height (6 ft and flagpole).",
+        "Set up 6 / 4 = h / 14, or find the scale factor 14 ÷ 4 = 3.5."
+      ],
+      "solution": [
+        "Scale factor from hoop shadow to flagpole shadow: 14 ÷ 4 = 3.5.",
+        "Flagpole height: 6 × 3.5 = 21 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "16",
+          "feedback": "Adding the shadow difference (14 − 4 = 10) to 6 does not preserve the triangle proportions."
+        },
+        {
+          "answer": "12",
+          "feedback": "Check 14 ÷ 4 carefully: it is 3.5, not 2."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A baker makes two rectangular sheet cakes that are geometrically similar. The small cake is 10 inches wide and 15 inches long. The large cake is 16 inches wide. What is the perimeter of the large cake, in inches?",
+      "kind": "numeric",
+      "answer": "80",
+      "hints": [
+        "First find the length of the large cake using the scale factor 16 ÷ 10 = 1.6.",
+        "Once you know both the width (16) and length of the large cake, add all four sides for the perimeter."
+      ],
+      "solution": [
+        "Scale factor: 16 ÷ 10 = 1.6.",
+        "Large cake length: 15 × 1.6 = 24 inches.",
+        "Perimeter: 2 × (16 + 24) = 2 × 40 = 80 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "24",
+          "feedback": "24 inches is the length of the large cake. The question asks for the perimeter (all four sides added together)."
+        },
+        {
+          "answer": "40",
+          "feedback": "40 is only half the perimeter (one width plus one length). A rectangle has two widths and two lengths."
+        },
+        {
+          "answer": "74",
+          "feedback": "Adding 6 to 15 gives 21 instead of scaling by 1.6. Multiply 15 by 1.6 to get the large cake's length first."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "On an architect's blueprint, a rectangular science lab is 3.5 inches wide and 5 inches long. In the real building, the lab is 28 feet wide. How long is the real science lab, in feet?",
+      "kind": "numeric",
+      "answer": "40",
+      "hints": [
+        "Match width to width: 3.5 inches on the blueprint represents 28 feet in real life.",
+        "Divide 28 ÷ 3.5 to find how many feet each blueprint inch stands for, then multiply by 5."
+      ],
+      "solution": [
+        "Scale multiplier: 28 ÷ 3.5 = 8 feet per blueprint inch.",
+        "Real lab length: 5 × 8 = 40 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "19.6",
+          "feedback": "Check which sides correspond: 3.5 inches matches 28 feet (both are widths), and 5 inches matches the unknown length."
+        },
+        {
+          "answer": "29.5",
+          "feedback": "Multiply the blueprint length by the scale multiplier (28 ÷ 3.5), rather than adding 1.5 to 28."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why are a 4 cm by 6 cm rectangle and a 7 cm by 9 cm rectangle NOT similar?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Adding 3 cm to each side gives unequal ratios: 7/4 = 1.75, while 9/6 = 1.5",
+        "Similar rectangles must have even side lengths",
+        "Only squares can be similar to other rectangles",
+        "Because 7 + 9 is greater than 4 + 6"
+      ],
+      "answer": "Adding 3 cm to each side gives unequal ratios: 7/4 = 1.75, while 9/6 = 1.5",
+      "hints": [
+        "Check the ratio of corresponding widths and the ratio of corresponding lengths.",
+        "For figures to be similar, every pair of corresponding sides must have the exact same ratio."
+      ],
+      "solution": [
+        "The width ratio is 7 ÷ 4 = 1.75, while the length ratio is 9 ÷ 6 = 1.5.",
+        "Because the corresponding side ratios are not equal, the rectangles are not similar."
+      ],
+      "wrong": [
+        {
+          "answer": "Similar rectangles must have even side lengths",
+          "feedback": "Side lengths can be odd, fractions, or decimals—what matters is that corresponding side ratios are equal."
+        },
+        {
+          "answer": "Only squares can be similar to other rectangles",
+          "feedback": "Any two rectangles with the same width-to-length ratio are similar (like 2×3 and 4×6)."
+        },
+        {
+          "answer": "Because 7 + 9 is greater than 4 + 6",
+          "feedback": "Similar figures are allowed to have different sizes and perimeters—it's the side ratios that must match."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "If △ABC ≅ △PQR, which statement MUST be true?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Angle B has the same measure as angle Q, and side AC has the same length as side PR",
+        "Side AB has the same length as side QR",
+        "Both triangles must lie in the same quadrant of a coordinate plane",
+        "The perimeter of △PQR is twice the perimeter of △ABC"
+      ],
+      "answer": "Angle B has the same measure as angle Q, and side AC has the same length as side PR",
+      "hints": [
+        "Use the letter order in △ABC ≅ △PQR to pair up corresponding vertices.",
+        "Congruent triangles have equal corresponding angles and equal corresponding sides."
+      ],
+      "solution": [
+        "From △ABC ≅ △PQR, A matches P, B matches Q, and C matches R.",
+        "Therefore ∠B = ∠Q and AC = PR."
+      ],
+      "wrong": [
+        {
+          "answer": "Side AB has the same length as side QR",
+          "feedback": "AB (first and second letters) matches PQ, whereas QR (second and third letters) matches BC."
+        },
+        {
+          "answer": "Both triangles must lie in the same quadrant of a coordinate plane",
+          "feedback": "Translations, reflections, and rotations can move a congruent triangle into any quadrant."
+        },
+        {
+          "answer": "The perimeter of △PQR is twice the perimeter of △ABC",
+          "feedback": "Congruent triangles have the exact same size, so their perimeters are equal."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Point P(-3, 7) is rotated 90° counterclockwise about the origin. What are the coordinates of P'?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(-7, -3)",
+        "(7, 3)",
+        "(3, -7)",
+        "(-7, 3)"
+      ],
+      "answer": "(-7, -3)",
+      "hints": [
+        "P(-3, 7) is in Quadrant II. Turning 90° counterclockwise moves one quadrant to Quadrant III (-, -).",
+        "Use the rule (x, y) → (-y, x)."
+      ],
+      "solution": [
+        "Apply (x, y) → (-y, x) to (-3, 7): (-7, -3).",
+        "Quadrant check: Quadrant II turned 90° counterclockwise lands in Quadrant III (-, -). ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "(7, 3)",
+          "feedback": "(7, 3) is in Quadrant I, which is a 90° CLOCKWISE rotation from (-3, 7)."
+        },
+        {
+          "answer": "(3, -7)",
+          "feedback": "(3, -7) flips both signs without swapping, which is a 180° rotation."
+        },
+        {
+          "answer": "(-7, 3)",
+          "feedback": "Wait—check the quadrant! Moving 90° counterclockwise from Quadrant II goes into Quadrant III, where both coordinates are negative."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Point M(8, -12) is dilated centered at the origin to M'(6, -9). What is the scale factor of the dilation?",
+      "kind": "numeric",
+      "answer": "0.75",
+      "hints": [
+        "Divide an image coordinate by its matching original coordinate: new ÷ original.",
+        "Compute 6 ÷ 8 and simplify (or write it as a decimal)."
+      ],
+      "solution": [
+        "Scale factor k = 6 ÷ 8 = 3/4 = 0.75.",
+        "Check y-coordinate: -12 × 0.75 = -9. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "4/3",
+          "feedback": "Always divide image ÷ original (6 ÷ 8), not original ÷ image. Notice the point got closer to the origin, so k < 1."
+        },
+        {
+          "answer": "-0.75",
+          "feedback": "Both x and y kept their original signs, so the scale factor is positive."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Two triangles are similar: △ABC ~ △XYZ. Triangle ABC has side lengths AB = 8 cm, BC = 10 cm, and AC = 14 cm. The perimeter of △XYZ is 48 cm. What is the length of side XZ, in centimeters?",
+      "kind": "numeric",
+      "answer": "21",
+      "hints": [
+        "Find the perimeter of △ABC first, then compare it to the perimeter of △XYZ to get the scale factor.",
+        "Perimeter of △ABC is 8 + 10 + 14 = 32 cm, so scale factor is 48 ÷ 32. Which side of △ABC matches XZ?"
+      ],
+      "solution": [
+        "Perimeter of △ABC = 8 + 10 + 14 = 32 cm.",
+        "In similar figures, perimeters scale by the same factor as sides: k = 48 ÷ 32 = 1.5.",
+        "Side XZ corresponds to AC (14 cm), so XZ = 14 × 1.5 = 21 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "15 cm is side YZ (matching BC = 10). Look at the first and third letters of △XYZ to match XZ."
+        },
+        {
+          "answer": "12",
+          "feedback": "12 cm is side XY (matching AB = 8). Side XZ corresponds to AC."
+        },
+        {
+          "answer": "30",
+          "feedback": "Adding the perimeter difference (48 − 32 = 16) to 14 doesn't work—multiply AC by the scale factor 48 ÷ 32."
+        }
+      ]
+    }
+  ]
+}

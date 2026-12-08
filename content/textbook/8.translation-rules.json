@@ -1,0 +1,774 @@
+{
+  "version": 2,
+  "skill_id": "8.translation-rules",
+  "title": "Coordinate rules for translations",
+  "hook": "In an animation app, every corner of a spaceship sprite has to glide together—say, 3 pixels right and 2 pixels down every frame—without stretching or tilting. Instead of redrawing the ship by hand, programmers write one short formula: (x, y) → (x + 3, y - 2). How do we apply coordinate rules, write them from two points, and run them backward to find where a shape started?",
+  "goal": "I can apply and write coordinate rules for translations like (x, y) → (x + 3, y - 2), and work backward to find an original point.",
+  "vocabulary": [
+    {
+      "term": "coordinate rule",
+      "meaning": "a formula showing how every point (x, y) transforms into its image, written with an arrow",
+      "example": "(x, y) → (x + 3, y - 2) means add 3 to x and subtract 2 from y."
+    },
+    {
+      "term": "translation",
+      "meaning": "a slide that shifts every point of a figure the same horizontal distance and the same vertical distance",
+      "example": "Sliding a triangle 4 units left and 5 units up translates every vertex by (-4, +5)."
+    },
+    {
+      "term": "preimage",
+      "meaning": "the original point or figure before a transformation happens",
+      "example": "If P(1, 2) translates to P'(4, 0), then P(1, 2) is the preimage."
+    },
+    {
+      "term": "image",
+      "meaning": "the resulting point or figure after a transformation, often labeled with a prime mark like P'",
+      "example": "If P(1, 2) translates to P'(4, 0), then P'(4, 0) is the image."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Point (-4, 6) is reflected across the y-axis. What are the coordinates of its image?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(4, 6)",
+        "(-4, -6)",
+        "(4, -6)",
+        "(6, -4)"
+      ],
+      "answer": "(4, 6)",
+      "hints": [
+        "Reflecting across the y-axis keeps y the same and flips the sign of x.",
+        "Use (x, y) → (-x, y) on (-4, 6)."
+      ],
+      "solution": [
+        "Negate x = -4 to get 4, and keep y = 6.",
+        "The image is (4, 6)."
+      ],
+      "wrong": [
+        {
+          "answer": "(-4, -6)",
+          "feedback": "(-4, -6) reflects across the x-axis. Across the y-axis, keep y and flip the sign of x."
+        },
+        {
+          "answer": "(4, -6)",
+          "feedback": "Flipping both signs is a 180° rotation about the origin, not a reflection across the y-axis."
+        },
+        {
+          "answer": "(6, -4)",
+          "feedback": "Reflecting across an axis never swaps the x and y numbers."
+        }
+      ]
+    },
+    {
+      "question": "Point P(5, -2) is translated 3 units left and 4 units up. What is the y-coordinate of its image P'?",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "Moving up adds to the y-coordinate; moving left changes x, not y.",
+        "Start at y = -2 and add 4."
+      ],
+      "solution": [
+        "Start at y = -2 and move 4 units up: -2 + 4 = 2.",
+        "(The full image is P'(2, 2), so the y-coordinate is 2.)"
+      ],
+      "wrong": [
+        {
+          "answer": "-6",
+          "feedback": "Moving UP adds to y (-2 + 4), whereas moving down subtracts."
+        },
+        {
+          "answer": "8",
+          "feedback": "Check which coordinate you started with—the y-coordinate of (5, -2) is -2, not 5."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Applying a coordinate translation rule",
+      "read": [
+        "Every translation rule has the form `(x, y) → (x + a, y + b)`. The number with `x` controls **horizontal** movement (`+` moves right, `−` moves left), and the number with `y` controls **vertical** movement (`+` moves up, `−` moves down).",
+        "To apply the rule to a point, plug its `x` and `y` values into the right side one at a time. Watch negative numbers carefully: starting at `-4` and adding `6` crosses zero to land at `+2`."
+      ],
+      "model": {
+        "caption": "Reading and applying coordinate translation rules",
+        "rows": [
+          ["Rule", "Direction in words", "Applied to (2, -5)", "Image"],
+          ["(x, y) → (x + 3, y - 2)", "3 right, 2 down", "(2 + 3, -5 - 2)", "(5, -7)"],
+          ["(x, y) → (x - 4, y + 6)", "4 left, 6 up", "(2 - 4, -5 + 6)", "(-2, 1)"],
+          ["(x, y) → (x, y - 5)", "0 horizontally, 5 down", "(2, -5 - 5)", "(2, -10)"]
+        ]
+      },
+      "example": {
+        "problem": "A drone's flight path maps triangle corner A(-4, 7) using the rule (x, y) → (x + 6, y - 9). Find the coordinates of A'.",
+        "steps": [
+          {
+            "say": "Read what the rule does: + 6 shifts x right 6 units, and - 9 shifts y down 9 units.",
+            "why": "x tracks left/right and y tracks up/down."
+          },
+          {
+            "say": "Compute the new x-coordinate: -4 + 6 = 2.",
+            "why": "Adding 6 to -4 moves 4 units to reach 0, then 2 more units to +2."
+          },
+          {
+            "say": "Compute the new y-coordinate: 7 - 9 = -2.",
+            "why": "Subtracting 9 from 7 drops 7 units to 0, then 2 units below 0 to -2."
+          }
+        ],
+        "answer": "The image is A'(2, -2)."
+      },
+      "try_it": [
+        {
+          "question": "Apply the rule (x, y) → (x - 5, y + 4) to the point (3, -7). What is the image?",
+          "kind": "multiple_choice",
+          "choices": [
+            "(-2, -3)",
+            "(8, -11)",
+            "(-2, 3)",
+            "(-1, -11)"
+          ],
+          "answer": "(-2, -3)",
+          "hints": [
+            "Subtract 5 from x = 3, and add 4 to y = -7.",
+            "Check the signs: 3 − 5 = -2 and -7 + 4 = -3."
+          ],
+          "solution": [
+            "New x: 3 − 5 = -2.",
+            "New y: -7 + 4 = -3.",
+            "The image is (-2, -3)."
+          ],
+          "wrong": [
+            {
+              "answer": "(8, -11)",
+              "feedback": "Wait—those signs got flipped! The rule subtracts 5 from x (not +5) and adds 4 to y (not -4)."
+            },
+            {
+              "answer": "(-2, 3)",
+              "feedback": "Check -7 + 4 on a number line: moving 4 units up from -7 stops at -3, still below 0."
+            },
+            {
+              "answer": "(-1, -11)",
+              "feedback": "Be careful not to mix up x and y changes: subtract 5 from x = 3, and add 4 to y = -7."
+            }
+          ]
+        },
+        {
+          "question": "Point B(-6, 4) is translated using the rule (x, y) → (x + 9, y - 7). What is the x-coordinate of its image B'?",
+          "kind": "numeric",
+          "answer": "3",
+          "hints": [
+            "Look at the x part of the rule: x + 9.",
+            "Plug in x = -6: compute -6 + 9."
+          ],
+          "solution": [
+            "New x-coordinate: -6 + 9 = 3.",
+            "(The full image is B'(3, -3), so the x-coordinate is 3.)"
+          ],
+          "wrong": [
+            {
+              "answer": "-3",
+              "feedback": "That comes from the y-coordinate rule (4 − 7) or flipping the sign of -6 + 9. Since 9 is bigger than 6, the new x-coordinate is positive."
+            },
+            {
+              "answer": "-15",
+              "feedback": "The rule says x + 9, so add 9 to -6 rather than subtracting 9."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you add or subtract across zero, picture a quick number line in your head—or count how far it takes to reach 0 first, then keep going!"
+    },
+    {
+      "heading": "Writing a translation rule from two points",
+      "read": [
+        "Now let's flip the task: suppose you know a starting point `(x₁, y₁)` and its image `(x₂, y₂)`, and you need to write the coordinate rule `(x, y) → (x + a, y + b)`.",
+        "Subtract **new minus old** for each coordinate: `a = new x − old x` and `b = new y − old y`. When `a` or `b` is negative, write subtraction (like `x − 6`). Always plug your starting point back into your rule to double-check!"
+      ],
+      "model": {
+        "caption": "Finding a coordinate rule from preimage to image",
+        "rows": [
+          ["Preimage → Image", "Horizontal change (new x − old x)", "Vertical change (new y − old y)", "Coordinate rule"],
+          ["(-3, 4) → (5, 1)", "5 − (-3) = +8", "1 − 4 = -3", "(x, y) → (x + 8, y - 3)"],
+          ["(6, -2) → (2, -9)", "2 − 6 = -4", "-9 − (-2) = -7", "(x, y) → (x - 4, y - 7)"]
+        ]
+      },
+      "example": {
+        "problem": "A tile in a mosaic slides so that corner K(-5, 2) moves to K'(3, -6). Write the coordinate rule for this translation.",
+        "steps": [
+          {
+            "say": "Find the horizontal change (new x − old x): 3 − (-5) = 3 + 5 = 8.",
+            "why": "Moving from -5 to +3 goes 5 units right to 0, then 3 more units right, for +8 in total."
+          },
+          {
+            "say": "Find the vertical change (new y − old y): -6 − 2 = -8.",
+            "why": "Moving from +2 down to -6 drops 8 units."
+          },
+          {
+            "say": "Write the rule: (x, y) → (x + 8, y - 8).",
+            "why": "Put the horizontal shift with x and the vertical shift with y."
+          },
+          {
+            "say": "Check by plugging K(-5, 2) back in: (-5 + 8, 2 - 8) = (3, -6) = K'. ✓",
+            "why": "Testing forward catches any sign mistake right away."
+          }
+        ],
+        "answer": "(x, y) → (x + 8, y - 8)"
+      },
+      "try_it": [
+        {
+          "question": "Point M(4, -3) translates to M'(-2, 5). Which coordinate rule describes this translation?",
+          "kind": "multiple_choice",
+          "choices": [
+            "(x, y) → (x - 6, y + 8)",
+            "(x, y) → (x + 6, y - 8)",
+            "(x, y) → (x - 6, y + 2)",
+            "(x, y) → (x + 2, y + 8)"
+          ],
+          "answer": "(x, y) → (x - 6, y + 8)",
+          "hints": [
+            "Compute new x − old x = -2 − 4, and new y − old y = 5 − (-3).",
+            "Remember that subtracting a negative adds: 5 − (-3) = 5 + 3."
+          ],
+          "solution": [
+            "Change in x: -2 − 4 = -6.",
+            "Change in y: 5 − (-3) = 5 + 3 = +8.",
+            "Rule: (x, y) → (x - 6, y + 8)."
+          ],
+          "wrong": [
+            {
+              "answer": "(x, y) → (x + 6, y - 8)",
+              "feedback": "Check the direction! Moving from M(4, -3) to M'(-2, 5) goes from +4 down to -2 (left) and from -3 up to +5 (up)."
+            },
+            {
+              "answer": "(x, y) → (x - 6, y + 2)",
+              "feedback": "To go from -3 to +5 on the y-axis, you cross zero: 3 units to 0 plus 5 more units is +8, not +2."
+            },
+            {
+              "answer": "(x, y) → (x + 2, y + 8)",
+              "feedback": "Moving from 4 to -2 goes 6 units left (-6), not 2 units right."
+            }
+          ]
+        },
+        {
+          "question": "A triangle is translated so that vertex P(-7, 1) moves to P'(2, -4). In the rule (x, y) → (x + a, y + b), what is the value of a?",
+          "kind": "numeric",
+          "answer": "9",
+          "hints": [
+            "a is the change in the x-coordinate: new x − old x.",
+            "Compute 2 − (-7)."
+          ],
+          "solution": [
+            "a = new x − old x = 2 − (-7) = 2 + 7 = 9.",
+            "Check: -7 + 9 = 2. ✓"
+          ],
+          "wrong": [
+            {
+              "answer": "-5",
+              "feedback": "From -7 to +2 is a move to the right across zero, so add 7 + 2 rather than computing -7 + 2."
+            },
+            {
+              "answer": "-9",
+              "feedback": "Subtract new minus old (2 − (-7)), not old minus new. Moving from -7 to +2 goes right (+)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always compute new minus old—and then plug the starting point into your rule. If it lands on the image, your signs are guaranteed right!"
+    },
+    {
+      "heading": "Working backward to find the original point",
+      "read": [
+        "What if a puzzle gives you the **rule** and the **image** `(x', y')`, and asks where the point started? To find the **preimage** `(x, y)`, **undo each operation** using its opposite!",
+        "If the rule adds `4` to `x`, subtract `4` from the image's `x'`. If the rule subtracts `5` from `y`, add `5` to the image's `y'`. You can also write tiny equations like `x + a = x'` and solve, then check your answer forward with the original rule."
+      ],
+      "model": {
+        "caption": "Undoing a translation rule to find the preimage",
+        "rows": [
+          ["Given rule", "Given image", "Undo each step", "Preimage (check forward!)"],
+          ["(x, y) → (x + 4, y - 7)", "(1, -2)", "x = 1 − 4 = -3; y = -2 + 7 = 5", "(-3, 5) → (-3 + 4, 5 - 7) = (1, -2) ✓"],
+          ["(x, y) → (x - 5, y + 3)", "(-2, 8)", "x = -2 + 5 = 3; y = 8 − 3 = 5", "(3, 5) → (3 - 5, 5 + 3) = (-2, 8) ✓"]
+        ]
+      },
+      "example": {
+        "problem": "After applying the translation (x, y) → (x - 4, y + 5), a game sprite lands at S'(3, -1). What were its original coordinates S?",
+        "steps": [
+          {
+            "say": "Set up equations from the rule: x - 4 = 3 and y + 5 = -1.",
+            "why": "The preimage (x, y) is the input that produces (3, -1)."
+          },
+          {
+            "say": "Undo subtracting 4 by adding 4: x = 3 + 4 = 7.",
+            "why": "Adding 4 reverses a shift of 4 units left."
+          },
+          {
+            "say": "Undo adding 5 by subtracting 5: y = -1 - 5 = -6.",
+            "why": "Subtracting 5 reverses a shift of 5 units up."
+          },
+          {
+            "say": "Check forward with S(7, -6): (7 - 4, -6 + 5) = (3, -1) = S'. ✓",
+            "why": "Checking forward confirms S is the true preimage."
+          }
+        ],
+        "answer": "The original point was S(7, -6)."
+      },
+      "try_it": [
+        {
+          "question": "After the translation (x, y) → (x + 7, y - 3), the image of point T is T'(2, 5). What were the coordinates of the original point T?",
+          "kind": "multiple_choice",
+          "choices": [
+            "(-5, 8)",
+            "(9, 2)",
+            "(-5, 2)",
+            "(5, 8)"
+          ],
+          "answer": "(-5, 8)",
+          "hints": [
+            "To go backward from T'(2, 5) to T, undo + 7 with − 7 and undo − 3 with + 3.",
+            "Compute x = 2 − 7 and y = 5 + 3."
+          ],
+          "solution": [
+            "Undo + 7: x = 2 − 7 = -5.",
+            "Undo − 3: y = 5 + 3 = 8.",
+            "Check: (-5 + 7, 8 − 3) = (2, 5). ✓",
+            "Original point: (-5, 8)."
+          ],
+          "wrong": [
+            {
+              "answer": "(9, 2)",
+              "feedback": "(9, 2) comes from applying the forward rule to T' instead of working backward to find where T started."
+            },
+            {
+              "answer": "(-5, 2)",
+              "feedback": "Check the y-coordinate: to undo y − 3 = 5, add 3 to 5."
+            },
+            {
+              "answer": "(5, 8)",
+              "feedback": "Watch the sign of 2 − 7: subtracting 7 from 2 goes below zero."
+            }
+          ]
+        },
+        {
+          "question": "Point Q moves under the rule (x, y) → (x - 6, y + 8) to Q'(-4, 1). What was the y-coordinate of the original point Q?",
+          "kind": "numeric",
+          "answer": "-7",
+          "hints": [
+            "Look at the y part of the rule: y + 8 = 1.",
+            "Undo + 8 by subtracting 8 from 1."
+          ],
+          "solution": [
+            "y + 8 = 1",
+            "Subtract 8 from both sides: y = 1 − 8 = -7.",
+            "Check: -7 + 8 = 1. ✓"
+          ],
+          "wrong": [
+            {
+              "answer": "9",
+              "feedback": "9 comes from adding 8 to 1. To undo + 8, subtract 8 from 1."
+            },
+            {
+              "answer": "2",
+              "feedback": "2 is the original x-coordinate (-4 + 6). The question asks for the original y-coordinate."
+            }
+          ]
+        }
+      ],
+      "mentor": "Working backward feels weird at first, so never skip the forward check! Plugging your answer back into the given rule takes three seconds and proves you're right."
+    }
+  ],
+  "mistake": {
+    "problem": "Under the translation (x, y) → (x + 5, y - 3), the image of point P is P'(2, 4). Noah tried to find the original point P.",
+    "work": [
+      "Plug (2, 4) into the rule:",
+      "(2 + 5, 4 − 3) = (7, 1).",
+      "So P is (7, 1)."
+    ],
+    "what_went_wrong": "Noah applied the forward rule to the image instead of reversing it. That found where P' would move next, not where P started!",
+    "fix": "Undo + 5 by subtracting 5, and undo − 3 by adding 3: (2 − 5, 4 + 3) = (-3, 7). Check forward: (-3 + 5, 7 − 3) = (2, 4). ✓"
+  },
+  "summary": [
+    "To apply a translation rule (x, y) → (x + a, y + b), add a to x and b to y (right/up are positive; left/down are negative).",
+    "To write a rule from preimage to image, subtract new − old for both x and y, then check by testing the preimage in your rule.",
+    "To find a preimage from an image, undo each operation in the rule (subtract what was added, add what was subtracted) and verify forward."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Apply the translation rule (x, y) → (x + 4, y - 6) to the point (-2, 3). What is the image?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(2, -3)",
+        "(-6, 9)",
+        "(2, 3)",
+        "(-2, -3)"
+      ],
+      "answer": "(2, -3)",
+      "hints": [
+        "Add 4 to x = -2 and subtract 6 from y = 3.",
+        "Compute -2 + 4 and 3 − 6."
+      ],
+      "solution": [
+        "New x: -2 + 4 = 2.",
+        "New y: 3 − 6 = -3.",
+        "Image: (2, -3)."
+      ],
+      "wrong": [
+        {
+          "answer": "(-6, 9)",
+          "feedback": "It looks like you reversed the signs (-4 and +6). Follow the rule directly: add 4 to x and subtract 6 from y."
+        },
+        {
+          "answer": "(2, 3)",
+          "feedback": "Don't forget to apply the y part of the rule: 3 − 6."
+        },
+        {
+          "answer": "(-2, -3)",
+          "feedback": "Check -2 + 4: adding 4 to -2 crosses zero to the positive side."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which coordinate rule translates the point (6, -2) to (1, 5)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(x, y) → (x - 5, y + 7)",
+        "(x, y) → (x + 5, y - 7)",
+        "(x, y) → (x - 5, y + 3)",
+        "(x, y) → (x - 7, y + 5)"
+      ],
+      "answer": "(x, y) → (x - 5, y + 7)",
+      "hints": [
+        "Find new x − old x = 1 − 6, and new y − old y = 5 − (-2).",
+        "Plug (6, -2) back into your rule to make sure you land at (1, 5)."
+      ],
+      "solution": [
+        "Change in x: 1 − 6 = -5.",
+        "Change in y: 5 − (-2) = 7.",
+        "Rule: (x, y) → (x - 5, y + 7)."
+      ],
+      "wrong": [
+        {
+          "answer": "(x, y) → (x + 5, y - 7)",
+          "feedback": "Watch the direction: moving from 6 to 1 decreases x, and moving from -2 to 5 increases y."
+        },
+        {
+          "answer": "(x, y) → (x - 5, y + 3)",
+          "feedback": "To move from -2 up to +5, you travel 2 units to 0 plus 5 more units, which is +7 (not +3)."
+        },
+        {
+          "answer": "(x, y) → (x - 7, y + 5)",
+          "feedback": "You swapped the horizontal and vertical shifts: x shifts by -5, and y shifts by +7."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A point moves under the translation (x, y) → (x - 8, y + 3) to the image (-3, 7). What was the original point?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(5, 4)",
+        "(-11, 10)",
+        "(-5, 4)",
+        "(5, 10)"
+      ],
+      "answer": "(5, 4)",
+      "hints": [
+        "Work backward from (-3, 7): undo − 8 by adding 8, and undo + 3 by subtracting 3.",
+        "Solve x − 8 = -3 and y + 3 = 7."
+      ],
+      "solution": [
+        "x = -3 + 8 = 5.",
+        "y = 7 − 3 = 4.",
+        "Check: (5 − 8, 4 + 3) = (-3, 7). ✓",
+        "Original point: (5, 4)."
+      ],
+      "wrong": [
+        {
+          "answer": "(-11, 10)",
+          "feedback": "You applied the forward rule to the image instead of undoing it to find the preimage."
+        },
+        {
+          "answer": "(-5, 4)",
+          "feedback": "Check -3 + 8: starting at -3 and adding 8 goes 5 units past zero into the positives."
+        },
+        {
+          "answer": "(5, 10)",
+          "feedback": "To undo y + 3 = 7, subtract 3 from 7 rather than adding 3."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Point A moves under the rule (x, y) → (x + 11, y - 9) to A'(4, -5). What is the x-coordinate of the original point A?",
+      "kind": "numeric",
+      "answer": "-7",
+      "hints": [
+        "Write an equation for the x-coordinate: x + 11 = 4.",
+        "Undo + 11 by subtracting 11 from 4."
+      ],
+      "solution": [
+        "x + 11 = 4",
+        "x = 4 − 11 = -7.",
+        "Check: -7 + 11 = 4. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "15 comes from adding 11 to 4. To work backward from + 11, subtract 11 from 4."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 is the original y-coordinate (-5 + 9) and also the image's x-coordinate. Solve x + 11 = 4."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A robotics club programs a rover at (-5, 8) on a test grid to translate in a straight grid sequence to (4, -3). What is the total number of units the rover moves (horizontal distance plus vertical distance)?",
+      "kind": "numeric",
+      "answer": "20",
+      "hints": [
+        "Find the horizontal distance from -5 to 4, and the vertical distance from 8 to -3.",
+        "Compute |4 − (-5)| and |-3 − 8|, then add both positive distances."
+      ],
+      "solution": [
+        "Horizontal shift: from -5 to 4 is 4 − (-5) = 9 units.",
+        "Vertical shift: from 8 to -3 is 8 − (-3) = 11 units.",
+        "Total grid units moved: 9 + 11 = 20."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "Watch crossing zero: from -5 to 4 is 9 units (not 5 − 4 = 1), and from 8 to -3 is 11 units (not 8 − 3 = 5)."
+        },
+        {
+          "answer": "2",
+          "feedback": "Distances moved are positive. Add the horizontal distance (9) and vertical distance (11) together."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "In a marching band formation, every musician translates together using the same rule. The drum major moves from (-3, 4) to (2, -1). Where does a trumpet player standing at (5, 6) land?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(10, 1)",
+        "(0, 11)",
+        "(4, 3)",
+        "(10, 3)"
+      ],
+      "answer": "(10, 1)",
+      "hints": [
+        "First find the translation rule from (-3, 4) to (2, -1): new − old for x and y.",
+        "Apply that rule, (x, y) → (x + 5, y - 5), to the trumpet player at (5, 6)."
+      ],
+      "solution": [
+        "Find the rule from (-3, 4) to (2, -1): 2 − (-3) = +5, and -1 − 4 = -5, so (x, y) → (x + 5, y - 5).",
+        "Apply to (5, 6): (5 + 5, 6 − 5) = (10, 1)."
+      ],
+      "wrong": [
+        {
+          "answer": "(0, 11)",
+          "feedback": "Check the direction of the drum major's move: -3 to +2 goes right (+5), and 4 to -1 goes down (-5)."
+        },
+        {
+          "answer": "(4, 3)",
+          "feedback": "To go from -3 to 2, cross zero: 2 − (-3) = +5 (not -1), and -1 − 4 = -5 (not -3)."
+        },
+        {
+          "answer": "(10, 3)",
+          "feedback": "Check the vertical change from 4 to -1: 4 down to 0 is 4, plus 1 more is -5, so compute 6 − 5."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "On a weather radar grid, a storm cell moves 6 units east (+x) and 4 units south (-y) each hour. After 2 hours at this pace, its center is at (7, -3). What was the x-coordinate of the storm cell's starting position?",
+      "kind": "numeric",
+      "answer": "-5",
+      "hints": [
+        "First find the total horizontal change over 2 hours: 6 units east per hour × 2 hours.",
+        "Work backward from x' = 7 by subtracting that 2-hour eastward shift."
+      ],
+      "solution": [
+        "In 2 hours, the storm moves 2 × 6 = 12 units east (+12 in x).",
+        "Work backward from 7: x = 7 − 12 = -5.",
+        "Check: -5 + 6 + 6 = 7. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "1",
+          "feedback": "1 is where the storm was 1 hour ago (7 − 6). The problem asks for its starting position 2 hours ago."
+        },
+        {
+          "answer": "19",
+          "feedback": "19 is where the storm will be 2 hours in the FUTURE. Subtract 12 to go back to the start."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A triangle is translated by (x, y) → (x - 3, y + 5) and then translated again by (x, y) → (x + 7, y - 2). Which single translation rule moves the triangle to the exact same final position?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(x, y) → (x + 4, y + 3)",
+        "(x, y) → (x - 10, y + 7)",
+        "(x, y) → (x + 10, y - 7)",
+        "(x, y) → (x + 4, y - 3)"
+      ],
+      "answer": "(x, y) → (x + 4, y + 3)",
+      "hints": [
+        "Combine the two horizontal shifts (-3 and +7) and the two vertical shifts (+5 and -2).",
+        "Or test with a sample point like (0, 0) and see where it ends up!"
+      ],
+      "solution": [
+        "Combine horizontal shifts: -3 + 7 = +4.",
+        "Combine vertical shifts: +5 − 2 = +3.",
+        "Single rule: (x, y) → (x + 4, y + 3)."
+      ],
+      "wrong": [
+        {
+          "answer": "(x, y) → (x - 10, y + 7)",
+          "feedback": "Adding -3 + 7 gives +4 (not -10), and 5 + (-2) gives +3 (not +7)."
+        },
+        {
+          "answer": "(x, y) → (x + 10, y - 7)",
+          "feedback": "Pay attention to the signs: 3 left and 7 right combine to 4 right, not 10 right."
+        },
+        {
+          "answer": "(x, y) → (x + 4, y - 3)",
+          "feedback": "Check the vertical shift: +5 − 2 is positive (+3), not negative (-3)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Carlos says the translation from (-4, 2) to (3, 2) has the rule (x, y) → (x - 1, y). Which explanation tells why Carlos is wrong?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Moving from -4 to 3 on a number line goes 7 units right across zero, so the rule is (x, y) → (x + 7, y)",
+        "A horizontal translation changes the y-coordinate, not the x-coordinate",
+        "Moving from -4 to 3 is 1 unit left, so the rule should be (x, y) → (x, y - 1)",
+        "Translations are not allowed to cross the y-axis"
+      ],
+      "answer": "Moving from -4 to 3 on a number line goes 7 units right across zero, so the rule is (x, y) → (x + 7, y)",
+      "hints": [
+        "Compute new x − old x = 3 − (-4).",
+        "Check what Carlos's rule gives when you plug in (-4, 2): (-4 - 1, 2) = (-5, 2), not (3, 2)."
+      ],
+      "solution": [
+        "Carlos added -4 + 3 = -1 instead of subtracting new minus old: 3 − (-4) = +7.",
+        "From -4 to +3 is 7 units to the right, so the rule is (x, y) → (x + 7, y)."
+      ],
+      "wrong": [
+        {
+          "answer": "A horizontal translation changes the y-coordinate, not the x-coordinate",
+          "feedback": "Horizontal moves (left/right) change x, while vertical moves (up/down) change y."
+        },
+        {
+          "answer": "Moving from -4 to 3 is 1 unit left, so the rule should be (x, y) → (x, y - 1)",
+          "feedback": "3 is to the right of -4 on the number line, and the x-coordinate changed (not y)."
+        },
+        {
+          "answer": "Translations are not allowed to cross the y-axis",
+          "feedback": "Translations can slide a figure anywhere across the coordinate plane, including across axes."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "What is the image of (5, -2) after a reflection across the x-axis?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(5, 2)",
+        "(-5, -2)",
+        "(-5, 2)",
+        "(-2, 5)"
+      ],
+      "answer": "(5, 2)",
+      "hints": [
+        "Reflecting across the x-axis keeps x the same and flips the sign of y.",
+        "Use (x, y) → (x, -y)."
+      ],
+      "solution": [
+        "Keep x = 5 and take the opposite of y = -2 to get 2.",
+        "The image is (5, 2)."
+      ],
+      "wrong": [
+        {
+          "answer": "(-5, -2)",
+          "feedback": "(-5, -2) is a reflection across the y-axis, not the x-axis."
+        },
+        {
+          "answer": "(-5, 2)",
+          "feedback": "Flipping both signs is a 180° rotation about the origin."
+        },
+        {
+          "answer": "(-2, 5)",
+          "feedback": "Reflections across an axis never swap x and y."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "What is the image of (3, -6) after a 180° rotation about the origin?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(-3, 6)",
+        "(3, 6)",
+        "(-6, 3)",
+        "(6, -3)"
+      ],
+      "answer": "(-3, 6)",
+      "hints": [
+        "A 180° rotation about the origin moves a point to the opposite quadrant by flipping both signs.",
+        "Use (x, y) → (-x, -y)."
+      ],
+      "solution": [
+        "Negate both coordinates: -3 and -(-6) = 6.",
+        "The image is (-3, 6)."
+      ],
+      "wrong": [
+        {
+          "answer": "(3, 6)",
+          "feedback": "(3, 6) flips only y, which is a reflection across the x-axis."
+        },
+        {
+          "answer": "(-6, 3)",
+          "feedback": "A 180° rotation does not swap x and y; it keeps them in order and flips both signs."
+        },
+        {
+          "answer": "(6, -3)",
+          "feedback": "(6, -3) swapped x and y instead of negating both coordinates."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A rectangle has corner C(3, 5). First the rectangle is translated by (x, y) → (x + 4, y - 3) to C'. Next, it is translated a second time so that C'' lands at (1, 6). In the second translation rule (x, y) → (x + h, y + k), what is the value of h + k?",
+      "kind": "numeric",
+      "answer": "-2",
+      "hints": [
+        "First find C' by applying (x, y) → (x + 4, y - 3) to C(3, 5).",
+        "Then find the rule from C' to C''(1, 6) using new − old for h and k, and add h + k."
+      ],
+      "solution": [
+        "First translation: C'(3 + 4, 5 − 3) = C'(7, 2).",
+        "Second translation from C'(7, 2) to C''(1, 6): h = 1 − 7 = -6, and k = 6 − 2 = 4.",
+        "h + k = -6 + 4 = -2."
+      ],
+      "wrong": [
+        {
+          "answer": "-1",
+          "feedback": "It looks like you found the shift directly from C(3, 5) to (1, 6). Find C' after the first translation first!"
+        },
+        {
+          "answer": "2",
+          "feedback": "Check the order of subtraction for h and k: always use new − old (1 − 7 = -6 and 6 − 2 = 4), not old − new."
+        }
+      ]
+    }
+  ]
+}
