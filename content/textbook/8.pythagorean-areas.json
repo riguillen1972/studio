@@ -1,0 +1,743 @@
+{
+  "version": 2,
+  "skill_id": "8.pythagorean-areas",
+  "title": "Explain the theorem with areas",
+  "hook": "Imagine building a solid wooden square along each of the three sides of a right triangle. Why does the equation a^2 + b^2 = c^2 use exponents of 2 instead of a + b = c—and how can sliding four triangles around inside a bigger square prove that the two smaller squares always fit together to equal the biggest square?",
+  "goal": "I can use the areas of squares built on a triangle's sides to explain why the Pythagorean theorem works, find missing areas or sides, and test the converse.",
+  "vocabulary": [
+    {
+      "term": "square on a side",
+      "meaning": "a square whose side length matches one edge of a triangle, so its area equals that side length squared (s^2)",
+      "example": "A triangle side of 6 cm has a square of area 6^2 = 36 square cm built on it."
+    },
+    {
+      "term": "Pythagorean theorem (area view)",
+      "meaning": "in any right triangle, the areas of the two squares on the legs add up to equal the area of the square on the hypotenuse",
+      "example": "Leg squares of 9 sq cm and 16 sq cm add up to a hypotenuse square of 25 sq cm."
+    },
+    {
+      "term": "converse (area view)",
+      "meaning": "if the areas of the two smaller squares on a triangle's sides add up to the area of the largest square, the triangle is a right triangle",
+      "example": "Squares of 18, 24, and 42 sq m form a right triangle because 18 + 24 = 42."
+    },
+    {
+      "term": "area proof (rearrangement)",
+      "meaning": "showing two equal large squares contain the same four right triangles, so their remaining uncovered areas (a^2 + b^2 and c^2) must be equal",
+      "example": "Inside an (a + b)-by-(a + b) square, removing four triangles leaves a^2 + b^2 in one layout and c^2 in the other."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A right triangle has legs of 7 inches and 24 inches. What is the length of its hypotenuse, in inches?",
+      "kind": "numeric",
+      "answer": "25",
+      "hints": [
+        "Substitute a = 7 and b = 24 into a^2 + b^2 = c^2.",
+        "Add 49 + 576 = 625, then take the positive square root."
+      ],
+      "solution": [
+        "7^2 + 24^2 = c^2",
+        "49 + 576 = 625 = c^2",
+        "c = √625 = 25 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "31",
+          "feedback": "Square 7 and 24 before adding instead of computing 7 + 24."
+        },
+        {
+          "answer": "625",
+          "feedback": "625 is c^2. Take the square root of 625 for the hypotenuse."
+        }
+      ]
+    },
+    {
+      "question": "A right triangle has a hypotenuse of 14 cm and one leg of 8 cm. What is the length of the other leg, in centimeters? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "11.5",
+      "hints": [
+        "Put 14 in the c spot: 8^2 + b^2 = 14^2.",
+        "Compute 196 − 64 = 132, then round √132 to one decimal place."
+      ],
+      "solution": [
+        "8^2 + b^2 = 14^2 → 64 + b^2 = 196.",
+        "b^2 = 196 − 64 = 132.",
+        "b = √132 ≈ 11.4891...",
+        "Rounded to the nearest tenth, b = 11.5 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "Square 14 and 8 before subtracting instead of doing 14 − 8."
+        },
+        {
+          "answer": "16.1",
+          "feedback": "14 cm is the hypotenuse, so subtract 64 from 196 instead of adding."
+        },
+        {
+          "answer": "11.4",
+          "feedback": "Check the hundredths digit of √132 ≈ 11.489...: since 8 is 5 or more, round up."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Squares built on a triangle's sides",
+      "read": [
+        "In geometry, **`a^2`** is more than an algebra shortcut—it is literally the **area of a square** with side length `a`. So the Pythagorean theorem **`a^2 + b^2 = c^2`** makes a visual promise about area.",
+        "Build a square along each edge of a right triangle. The **sum of the areas** of the two smaller squares (on legs `a` and `b`) **equals the area** of the largest square (on hypotenuse `c`).",
+        "Pay close attention to whether a problem gives **side lengths** or **square areas**: to go from a **side length `s`** to its **square's area**, square it (`A = s^2`). To go from a **square's area `A`** back to the triangle's **side length**, take the square root (`s = √A`)."
+      ],
+      "model": {
+        "caption": "Connecting side lengths and square areas on right triangles",
+        "rows": [
+          ["Right triangle sides", "Leg square a^2", "Leg square b^2", "Hypotenuse square c^2", "Area check"],
+          ["3, 4, 5", "9", "16", "25", "9 + 16 = 25 ✓"],
+          ["5, 12, 13", "25", "144", "169", "25 + 144 = 169 ✓"],
+          ["6, 8, 10", "36", "64", "100", "36 + 64 = 100 ✓"]
+        ]
+      },
+      "example": {
+        "problem": "Three squares meet at their corners to form a right triangle. The squares built on the two legs have areas of 36 square cm and 64 square cm. Find the area of the square on the hypotenuse, and the length of the hypotenuse.",
+        "steps": [
+          {
+            "say": "Notice that 36 and 64 are ALREADY square areas (a^2 = 36 and b^2 = 64), so we do not square them again.",
+            "why": "Area = side^2 is already done when a square's area is given."
+          },
+          {
+            "say": "Add the two leg-square areas to get the hypotenuse-square area: c^2 = 36 + 64 = 100 square cm.",
+            "why": "In a right triangle, the areas of the two smaller squares add up to the largest square's area."
+          },
+          {
+            "say": "Find the hypotenuse side length by taking the square root of 100: c = √100 = 10 cm.",
+            "why": "A square with area 100 square cm has side length 10 cm."
+          }
+        ],
+        "answer": "Hypotenuse square area = 100 square cm; hypotenuse length = 10 cm."
+      },
+      "try_it": [
+        {
+          "question": "Squares built on the two legs of a right triangle have areas of 25 square inches and 144 square inches. What is the area of the square built on the hypotenuse, in square inches?",
+          "kind": "numeric",
+          "answer": "169",
+          "hints": [
+            "Both 25 and 144 are already the areas of the leg squares (a^2 and b^2).",
+            "Add the two areas together to find the area of the hypotenuse square."
+          ],
+          "solution": [
+            "Area of hypotenuse square = 25 + 144 = 169 square inches."
+          ],
+          "wrong": [
+            {
+              "answer": "13",
+              "feedback": "13 inches is the side length of the hypotenuse. The question asks for the AREA of the square on the hypotenuse."
+            },
+            {
+              "answer": "119",
+              "feedback": "You know the two leg squares, so add 25 + 144 instead of subtracting."
+            },
+            {
+              "answer": "21361",
+              "feedback": "25 and 144 are already areas (a^2 and b^2), so add them directly without squaring them again."
+            }
+          ]
+        },
+        {
+          "question": "Three squares meet to form a right triangle. The square on the hypotenuse has an area of 289 square meters, and the square on one leg has an area of 64 square meters. What is the LENGTH of the other leg of the triangle, in meters?",
+          "kind": "numeric",
+          "answer": "15",
+          "hints": [
+            "First subtract 289 − 64 to find the area of the missing leg's square.",
+            "Then take the square root of that area to get the side length of the leg."
+          ],
+          "solution": [
+            "Area of the other leg's square = 289 − 64 = 225 square meters.",
+            "Side length of that leg = √225 = 15 meters."
+          ],
+          "wrong": [
+            {
+              "answer": "225",
+              "feedback": "225 square meters is the area of the square on that leg. Take the square root to find the leg's length."
+            },
+            {
+              "answer": "18.8",
+              "feedback": "289 is the area on the hypotenuse (the largest square), so subtract 64 from 289 instead of adding."
+            },
+            {
+              "answer": "17",
+              "feedback": "17 m is the hypotenuse (√289). Subtract 64 from 289 first, then take the square root."
+            }
+          ]
+        }
+      ],
+      "mentor": "Before you square or take a square root, pause and ask: 'Was I given a SIDE length or a SQUARE AREA?' That single check prevents almost every mistake."
+    },
+    {
+      "heading": "Testing the converse with square areas",
+      "read": [
+        "The **converse** of the Pythagorean theorem works cleanly with areas, too! Suppose three squares meet corner-to-corner to enclose a triangle.",
+        "Compare the sum of the **two smaller square areas** with the **largest square area**: if **`Area 1 + Area 2 = Area 3`**, the angle across from the largest square is **exactly `90°`**, so the triangle **is a right triangle**.",
+        "If **`Area 1 + Area 2 > Area 3`**, the triangle is **acute** (all angles less than `90°`). If **`Area 1 + Area 2 < Area 3`**, the longest side stretches wider, making an **obtuse** triangle (one angle greater than `90°`). Either way, if the two smaller areas don't equal the largest area, it is **not** a right triangle."
+      ],
+      "model": {
+        "caption": "Using square areas to test whether a triangle is a right triangle",
+        "rows": [
+          ["Square areas", "Smaller two added", "Largest square", "Kind of triangle"],
+          ["18, 24, 42", "18 + 24 = 42", "42", "Right triangle (42 = 42)"],
+          ["20, 30, 48", "20 + 30 = 50", "48", "Not right — acute (50 > 48)"],
+          ["15, 22, 40", "15 + 22 = 37", "40", "Not right — obtuse (37 < 40)"]
+        ]
+      },
+      "example": {
+        "problem": "Three squares with areas 18 square feet, 24 square feet, and 42 square feet are joined at their corners to form a triangle. Is it a right triangle?",
+        "steps": [
+          {
+            "say": "Pick the two smaller square areas (18 and 24) and the largest square area (42).",
+            "why": "If a right triangle exists, the largest square sits on the longest side (the hypotenuse)."
+          },
+          {
+            "say": "Add the two smaller areas: 18 + 24 = 42 square feet.",
+            "why": "Check whether the two smaller squares together equal the largest square."
+          },
+          {
+            "say": "Compare: 42 = 42, so YES, the triangle is a right triangle.",
+            "why": "Even though √18, √24, and √42 are not whole numbers, a^2 + b^2 = c^2 holds exactly."
+          }
+        ],
+        "answer": "Yes, because 18 + 24 = 42."
+      },
+      "try_it": [
+        {
+          "question": "Three squares with areas 20 sq cm, 30 sq cm, and 48 sq cm are joined corner-to-corner to form a triangle. What kind of triangle do they make?",
+          "kind": "multiple_choice",
+          "choices": [
+            "An acute triangle (not a right triangle), because 20 + 30 > 48",
+            "A right triangle, because 20 + 30 is close to 48",
+            "An obtuse triangle (not a right triangle), because 20 + 30 > 48",
+            "A right triangle, because all three areas are even numbers"
+          ],
+          "answer": "An acute triangle (not a right triangle), because 20 + 30 > 48",
+          "hints": [
+            "Add the two smaller square areas: 20 + 30 = 50.",
+            "Compare 50 with the largest square area (48). When the two smaller squares add to MORE than the largest square, the corner angle closes tighter than 90°."
+          ],
+          "solution": [
+            "Sum of the two smaller areas: 20 + 30 = 50.",
+            "Compare with the largest area: 50 > 48.",
+            "Since 50 is greater than 48 (not equal), the triangle is acute, not a right triangle."
+          ],
+          "wrong": [
+            {
+              "answer": "A right triangle, because 20 + 30 is close to 48",
+              "feedback": "To make a 90° angle, the sum must equal the largest square area exactly, not only be close."
+            },
+            {
+              "answer": "An obtuse triangle (not a right triangle), because 20 + 30 > 48",
+              "feedback": "When Area 1 + Area 2 is GREATER than Area 3, the largest square is smaller than needed for 90°, so the angle is acute (less than 90°)."
+            },
+            {
+              "answer": "A right triangle, because all three areas are even numbers",
+              "feedback": "Being even does not make a right triangle—check whether the two smaller areas add up to the largest area."
+            }
+          ]
+        },
+        {
+          "question": "Three squares are arranged corner-to-corner to form a right triangle. Two of the squares have areas of 27 square inches and 48 square inches, and the 48 square inch square sits on the longest side. What must the area of the third square be, in square inches?",
+          "kind": "numeric",
+          "answer": "21",
+          "hints": [
+            "In a right triangle, the largest square (48 sq in) equals the sum of the two smaller squares.",
+            "Solve 27 + Area = 48."
+          ],
+          "solution": [
+            "Since the 48 sq in square is on the longest side (hypotenuse), 27 + third area = 48.",
+            "Third area = 48 − 27 = 21 square inches."
+          ],
+          "wrong": [
+            {
+              "answer": "75",
+              "feedback": "The problem says the 48 sq in square is ALREADY on the longest side, so subtract 27 from 48 instead of adding."
+            },
+            {
+              "answer": "4.6",
+              "feedback": "The question asks for the AREA of the third square, not its side length."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how cool that is: even when side lengths are messy irrational numbers like √18 or √24, their square areas are clean numbers you can add in your head!"
+    },
+    {
+      "heading": "The rearrangement area proof: why a^2 + b^2 = c^2 always works",
+      "read": [
+        "Testing examples shows `a^2 + b^2 = c^2` works for specific triangles, but how do we **prove** it works for **every** right triangle with legs `a`, `b` and hypotenuse `c`?",
+        "Take **two identical large squares**, each with side length **`a + b`** (so both have total area `(a + b)^2`). Inside each big square, place **four identical copies** of your right triangle (legs `a`, `b`, hypotenuse `c`) in two different layouts:",
+        "In **Layout 1**, pair the four triangles into two `a`-by-`b` rectangles in opposite corners. The leftover uncovered space forms **two squares**: one of area **`a^2`** and one of area **`b^2`**. In **Layout 2**, put one triangle in each corner so each outer edge is `a + b`. The leftover space in the middle is **one tilted square** of side `c`, with area **`c^2`**.",
+        "Why must all four corners of that tilted middle shape be `90°`? Because along each straight edge (`180°`) of the big square sit the two acute angles of a right triangle (which add to `90°`), leaving `180° − 90° = 90°` for the inner corner! Now remove the four matching triangles from both equal big squares—what's left must have equal area: **`a^2 + b^2 = c^2`**."
+      ],
+      "model": {
+        "caption": "Two layouts inside identical (a + b)-by-(a + b) squares",
+        "rows": [
+          ["Part of the big square", "Layout 1", "Layout 2"],
+          ["Outer square side & total area", "Side (a + b), area (a + b)^2", "Side (a + b), area (a + b)^2"],
+          ["Triangles placed inside", "4 right triangles (area 4 × (1/2)ab = 2ab)", "4 right triangles (area 4 × (1/2)ab = 2ab)"],
+          ["Uncovered leftover space", "Two squares: area a^2 + b^2", "One tilted square: area c^2"],
+          ["Conclusion", "Equal big squares − equal triangles →", "a^2 + b^2 = c^2"]
+        ]
+      },
+      "example": {
+        "problem": "Check the rearrangement proof using four right triangles with legs a = 5 cm and b = 12 cm inside a (5 + 12)-by-(5 + 12) square.",
+        "steps": [
+          {
+            "say": "Find the total area of the big (a + b)-by-(a + b) square: side = 5 + 12 = 17 cm, so total area = 17^2 = 289 square cm.",
+            "why": "Both Layout 1 and Layout 2 start with this exact same 17 cm by 17 cm square."
+          },
+          {
+            "say": "Find the combined area of the four right triangles: 4 × (1/2 × 5 × 12) = 4 × 30 = 120 square cm.",
+            "why": "Each triangle has area (1/2) × base × height = 30 square cm, and both layouts use four copies."
+          },
+          {
+            "say": "Find the uncovered area left over: 289 − 120 = 169 square cm.",
+            "why": "Subtracting the four triangles from the big square gives the area of the uncovered square(s)."
+          },
+          {
+            "say": "Compare with Layout 1: a^2 + b^2 = 5^2 + 12^2 = 25 + 144 = 169 square cm. So Layout 2's tilted square has c^2 = 169, giving c = √169 = 13 cm.",
+            "why": "Both layouts leave the exact same uncovered area (169 sq cm), proving a^2 + b^2 = c^2."
+          }
+        ],
+        "answer": "Both layouts leave 169 square cm, so c = 13 cm."
+      },
+      "try_it": [
+        {
+          "question": "In the (a + b)-by-(a + b) area proof, each of the four right triangles has legs a = 6 inches and b = 8 inches. What is the area of the tilted inner square (c^2) left in the middle, in square inches?",
+          "kind": "numeric",
+          "answer": "100",
+          "hints": [
+            "You can subtract the four triangles from the big (6 + 8)-by-(6 + 8) square, OR use a^2 + b^2 = c^2.",
+            "Big square = 14^2 = 196; four triangles = 4 × (1/2 × 6 × 8) = 96. Subtract 196 − 96!"
+          ],
+          "solution": [
+            "Big square area: (6 + 8)^2 = 14^2 = 196 square inches.",
+            "Area of four triangles: 4 × (1/2 × 6 × 8) = 4 × 24 = 96 square inches.",
+            "Tilted inner square area: 196 − 96 = 100 square inches (which also equals 6^2 + 8^2 = 36 + 64 = 100)."
+          ],
+          "wrong": [
+            {
+              "answer": "10",
+              "feedback": "10 inches is the side length c of the tilted square. The question asks for its AREA (c^2)."
+            },
+            {
+              "answer": "196",
+              "feedback": "196 square inches is the entire outer square. Subtract the four triangles (96 sq in) to get the tilted inner square."
+            },
+            {
+              "answer": "96",
+              "feedback": "96 square inches is the total area of the four triangles. Subtract 96 from 196 for the tilted inner square."
+            }
+          ]
+        },
+        {
+          "question": "In the rearrangement proof with two identical (a + b)-by-(a + b) squares, why must the tilted square's area (c^2) equal the combined area of the two smaller squares (a^2 + b^2)?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Both big squares have the same total area and contain four identical triangles, so removing those four triangles leaves equal uncovered areas.",
+            "Because (a + b)^2 is always equal to a^2 + b^2 with nothing extra.",
+            "Because the four triangles always have an area of 0.",
+            "Because c is always equal to a + b."
+          ],
+          "answer": "Both big squares have the same total area and contain four identical triangles, so removing those four triangles leaves equal uncovered areas.",
+          "hints": [
+            "Compare the total area of the two outer squares and the total area of the four triangles inside each one.",
+            "If you start with equal totals and take away equal pieces, what is true about what remains?"
+          ],
+          "solution": [
+            "Both outer squares have side (a + b), so both have total area (a + b)^2.",
+            "Each layout uses four identical copies of the same right triangle, so taking away the four triangles leaves equal uncovered areas: a^2 + b^2 = c^2."
+          ],
+          "wrong": [
+            {
+              "answer": "Because (a + b)^2 is always equal to a^2 + b^2 with nothing extra.",
+              "feedback": "(a + b)^2 actually equals a^2 + 2ab + b^2—that extra 2ab is the area of the four triangles!"
+            },
+            {
+              "answer": "Because the four triangles always have an area of 0.",
+              "feedback": "Each triangle has area (1/2)ab, so together all four triangles cover 2ab of the big square."
+            },
+            {
+              "answer": "Because c is always equal to a + b.",
+              "feedback": "By the triangle inequality, c is always shorter than a + b."
+            }
+          ]
+        }
+      ],
+      "mentor": "Remember: (a + b)^2 = a^2 + 2ab + b^2, and the four right triangles have area 4 × (1/2)ab = 2ab! That's the algebra matching the picture piece for piece."
+    }
+  ],
+  "mistake": {
+    "problem": "Nadia checked whether three squares with areas of 25 sq cm, 36 sq cm, and 61 sq cm form a right triangle when joined at their corners.",
+    "work": [
+      "a = 25, b = 36, c = 61.",
+      "25^2 + 36^2 = 625 + 1,296 = 1,921.",
+      "61^2 = 3,721.",
+      "Since 1,921 ≠ 3,721, it is NOT a right triangle."
+    ],
+    "what_went_wrong": "The problem gave the AREAS of the squares (25, 36, and 61), not the side lengths! Nadia squared numbers that were already squared.",
+    "fix": "Compare the areas directly without squaring again: 25 + 36 = 61. Since the two smaller square areas equal the largest square area, YES, they DO form a right triangle."
+  },
+  "summary": [
+    "In a right triangle, a^2 + b^2 = c^2 means the areas of the two squares on the legs add up to the area of the square on the hypotenuse.",
+    "Check whether numbers in a problem are side lengths (square them to get areas) or already square areas (add/subtract them directly, and take √ to get side lengths).",
+    "Two identical (a + b)-by-(a + b) squares holding four copies of the same right triangle prove a^2 + b^2 = c^2 because removing equal triangles leaves equal uncovered areas."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "The squares built on the two legs of a right triangle have areas of 49 square cm and 576 square cm. What is the area of the square built on the hypotenuse, in square centimeters?",
+      "kind": "numeric",
+      "answer": "625",
+      "hints": [
+        "49 and 576 are already the areas of the two leg squares.",
+        "Add them together to get the area of the hypotenuse square."
+      ],
+      "solution": [
+        "Area of hypotenuse square = 49 + 576 = 625 square cm."
+      ],
+      "wrong": [
+        {
+          "answer": "25",
+          "feedback": "25 cm is the length of the hypotenuse. The question asks for the AREA of the square on the hypotenuse."
+        },
+        {
+          "answer": "527",
+          "feedback": "Both given squares are on the legs, so add 49 + 576 instead of subtracting."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A square on the hypotenuse of a right triangle has an area of 169 square feet, and the square on one leg has an area of 25 square feet. What is the LENGTH of the other leg, in feet?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "Subtract 169 − 25 to find the area of the missing leg's square.",
+        "Take the square root of that area to get the leg length."
+      ],
+      "solution": [
+        "Area of missing leg square = 169 − 25 = 144 square feet.",
+        "Length of missing leg = √144 = 12 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "144",
+          "feedback": "144 square feet is the area of the square on that leg. Take the square root to get the leg length."
+        },
+        {
+          "answer": "13.9",
+          "feedback": "169 is the area of the hypotenuse square (the largest square), so subtract 25 from 169 instead of adding."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Three squares with areas 19 sq m, 28 sq m, and 47 sq m meet corner-to-corner to enclose a triangle. Do they form a right triangle?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Yes, because 19 + 28 = 47",
+        "No, because 19^2 + 28^2 ≠ 47^2",
+        "No, because 19, 28, and 47 are not perfect squares",
+        "No, because 19 + 28 is greater than 47"
+      ],
+      "answer": "Yes, because 19 + 28 = 47",
+      "hints": [
+        "Are 19, 28, and 47 side lengths or square areas?",
+        "Add the two smaller square areas and compare the sum with 47."
+      ],
+      "solution": [
+        "19, 28, and 47 are already the square areas (a^2, b^2, c^2).",
+        "Since 19 + 28 = 47, a^2 + b^2 = c^2 holds true, so the triangle IS a right triangle."
+      ],
+      "wrong": [
+        {
+          "answer": "No, because 19^2 + 28^2 ≠ 47^2",
+          "feedback": "19, 28, and 47 are already the AREAS of the squares—do not square them a second time."
+        },
+        {
+          "answer": "No, because 19, 28, and 47 are not perfect squares",
+          "feedback": "A right triangle does not need whole-number side lengths; it only needs the two smaller square areas to equal the largest square area."
+        },
+        {
+          "answer": "No, because 19 + 28 is greater than 47",
+          "feedback": "Check the addition again: 19 + 28 equals 47."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "In the (a + b)-by-(a + b) area proof, four right triangles with legs a = 4 cm and b = 7 cm surround a tilted inner square of side c. What is the area of that tilted inner square, in square centimeters?",
+      "kind": "numeric",
+      "answer": "65",
+      "hints": [
+        "Find the area of the big (4 + 7)-by-(4 + 7) square and subtract the four triangles (4 × (1/2 × 4 × 7)).",
+        "Check your answer with a^2 + b^2 = 4^2 + 7^2!"
+      ],
+      "solution": [
+        "Big square area = (4 + 7)^2 = 11^2 = 121 square cm.",
+        "Four triangles area = 4 × (1/2 × 4 × 7) = 4 × 14 = 56 square cm.",
+        "Tilted inner square area = 121 − 56 = 65 square cm (matching 4^2 + 7^2 = 16 + 49 = 65)."
+      ],
+      "wrong": [
+        {
+          "answer": "121",
+          "feedback": "121 square cm is the entire outer square. Subtract the four triangles (56 sq cm) to get the tilted inner square."
+        },
+        {
+          "answer": "56",
+          "feedback": "56 square cm is the area of the four triangles. Subtract 56 from 121 for the tilted inner square."
+        },
+        {
+          "answer": "8.1",
+          "feedback": "The question asks for the AREA of the tilted inner square, not its side length."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A landscape architect lays three square stone patios around the three sides of a triangular garden bed. The two smaller stone patios cover 45 square feet and 80 square feet, and the largest patio covers 125 square feet. Is the garden bed a right triangle?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Yes, because the two smaller patio areas add up to 125 square feet",
+        "No, because 45^2 + 80^2 does not equal 125^2",
+        "No, because none of the areas are whole-number squares",
+        "It is impossible to tell without measuring the angles with a protractor"
+      ],
+      "answer": "Yes, because the two smaller patio areas add up to 125 square feet",
+      "hints": [
+        "Each patio is a square built on one side of the triangle, and you are given their areas.",
+        "Check whether 45 + 80 equals 125."
+      ],
+      "solution": [
+        "The patio areas represent a^2 = 45, b^2 = 80, and c^2 = 125.",
+        "Because 45 + 80 = 125, the converse of the Pythagorean theorem guarantees a 90° corner opposite the largest patio."
+      ],
+      "wrong": [
+        {
+          "answer": "No, because 45^2 + 80^2 does not equal 125^2",
+          "feedback": "45, 80, and 125 are already areas in square feet—don't square them again."
+        },
+        {
+          "answer": "No, because none of the areas are whole-number squares",
+          "feedback": "Side lengths can be square roots like √45 and √80 and still form an exact right triangle."
+        },
+        {
+          "answer": "It is impossible to tell without measuring the angles with a protractor",
+          "feedback": "The converse of the Pythagorean theorem lets us tell from the side squares alone!"
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A builder attaches a square wooden deck to each edge of a right-triangular porch corner. The square deck on the longest edge (hypotenuse) has an area of 225 square feet, and the square deck on one leg measures 9 feet on each side. What is the area of the square deck on the other leg, in square feet?",
+      "kind": "numeric",
+      "answer": "144",
+      "hints": [
+        "First find the area of the square deck on the 9-foot leg: 9^2 = 81 square feet.",
+        "Subtract 81 from the 225 square foot hypotenuse deck."
+      ],
+      "solution": [
+        "Area of the 9-foot leg's square deck = 9^2 = 81 square feet.",
+        "Area of the other leg's square deck = 225 − 81 = 144 square feet."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 feet is the side length of that leg. The question asks for the AREA of the square deck on that leg."
+        },
+        {
+          "answer": "216",
+          "feedback": "9 feet is a side length, not an area. Square 9 first (9^2 = 81) before subtracting from 225."
+        },
+        {
+          "answer": "306",
+          "feedback": "The 225 square foot deck is on the hypotenuse (the largest side), so subtract 81 from 225 instead of adding."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "In a tiled mosaic, a 14-inch-by-14-inch square frame holds four identical right-triangle tiles with legs of 5 inches and 9 inches arranged around a tilted center square tile. What is the area of the tilted center square tile, in square inches?",
+      "kind": "numeric",
+      "answer": "106",
+      "hints": [
+        "Find the total area of the 14-by-14 frame (196 sq in) and subtract the four right triangles.",
+        "Each triangle has area (1/2) × 5 × 9 = 22.5 sq in, so four triangles cover 90 sq in."
+      ],
+      "solution": [
+        "Frame area = 14^2 = 196 square inches.",
+        "Area of four triangle tiles = 4 × (1/2 × 5 × 9) = 4 × 22.5 = 90 square inches.",
+        "Area of center square tile = 196 − 90 = 106 square inches (which matches 5^2 + 9^2 = 25 + 81 = 106)."
+      ],
+      "wrong": [
+        {
+          "answer": "196",
+          "feedback": "196 square inches is the entire frame. Subtract the four triangular tiles."
+        },
+        {
+          "answer": "90",
+          "feedback": "90 square inches is the area of the four triangular tiles. Subtract 90 from 196 to get the center tile."
+        },
+        {
+          "answer": "10.3",
+          "feedback": "The question asks for the AREA of the center square tile, not its side length."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "In the (a + b)-by-(a + b) area proof, four right triangles surround a tilted four-sided shape whose four sides each have length c. How do we know for sure that all four corners of that tilted shape are 90° right angles (so it really is a square of area c^2)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Along each straight side (180°) of the big square, the two acute angles of the right triangles add to 90°, leaving 180° − 90° = 90° for the tilted shape's corner.",
+        "Any four-sided shape with four equal sides always has 90° corners.",
+        "Each edge of the big square has length 90, so every angle inside must be 90°.",
+        "The triangles cut the big square's corners in half, making 45° angles."
+      ],
+      "answer": "Along each straight side (180°) of the big square, the two acute angles of the right triangles add to 90°, leaving 180° − 90° = 90° for the tilted shape's corner.",
+      "hints": [
+        "In any right triangle, the three angles add to 180° and one angle is 90°, so what do the other two acute angles add up to?",
+        "At each point where two triangles touch along the outer straight edge, those two acute angles and the inner corner angle form a 180° straight line."
+      ],
+      "solution": [
+        "The two acute angles of a right triangle add to 180° − 90° = 90°.",
+        "Where two triangles meet along a straight edge (180°) of the outer square, they use up 90°, forcing the tilted inner angle to be 180° − 90° = 90°."
+      ],
+      "wrong": [
+        {
+          "answer": "Any four-sided shape with four equal sides always has 90° corners.",
+          "feedback": "A rhombus has four equal sides without needing 90° corners—you need the angle argument to prove it's a square!"
+        },
+        {
+          "answer": "Each edge of the big square has length 90, so every angle inside must be 90°.",
+          "feedback": "Side lengths do not equal angle measures in degrees."
+        },
+        {
+          "answer": "The triangles cut the big square's corners in half, making 45° angles.",
+          "feedback": "When a ≠ b, the acute angles are not 45°, yet they still always add up to 90°!"
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Three squares of areas 12 sq cm, 15 sq cm, and 27 sq cm meet corner-to-corner to form a triangle. Kai says, 'It can't be a right triangle because √12, √15, and √27 aren't whole numbers.' Mia says, 'It IS a right triangle.' Who is right?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Mia is right, because 12 + 15 = 27 means a^2 + b^2 = c^2 holds true even when side lengths are irrational square roots.",
+        "Kai is right, because right triangles must have whole-number Pythagorean triples.",
+        "Mia is right, because 27 is an odd number and 12 is even.",
+        "Kai is right, because 12^2 + 15^2 does not equal 27^2."
+      ],
+      "answer": "Mia is right, because 12 + 15 = 27 means a^2 + b^2 = c^2 holds true even when side lengths are irrational square roots.",
+      "hints": [
+        "Does the Pythagorean theorem require side lengths to be whole numbers?",
+        "Check whether the sum of the two smaller square areas equals the largest square area."
+      ],
+      "solution": [
+        "The side lengths are √12, √15, and √27.",
+        "Squaring them gives (√12)^2 + (√15)^2 = 12 + 15 = 27 = (√27)^2, so Mia is right: it is a right triangle."
+      ],
+      "wrong": [
+        {
+          "answer": "Kai is right, because right triangles must have whole-number Pythagorean triples.",
+          "feedback": "Pythagorean triples are nice whole-number examples, yet most right triangles have non-whole side lengths."
+        },
+        {
+          "answer": "Mia is right, because 27 is an odd number and 12 is even.",
+          "feedback": "Being odd or even does not test for a right triangle—check whether 12 + 15 equals 27."
+        },
+        {
+          "answer": "Kai is right, because 12^2 + 15^2 does not equal 27^2.",
+          "feedback": "12, 15, and 27 are already the AREAS of the squares, not the side lengths."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A right triangle has legs of 9 feet and 40 feet. What is the length of its hypotenuse, in feet?",
+      "kind": "numeric",
+      "answer": "41",
+      "hints": [
+        "Use a^2 + b^2 = c^2 with a = 9 and b = 40.",
+        "Add 81 + 1,600 = 1,681, then take the square root."
+      ],
+      "solution": [
+        "9^2 + 40^2 = c^2 → 81 + 1,600 = 1,681 = c^2.",
+        "c = √1,681 = 41 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "49",
+          "feedback": "Square 9 and 40 before adding instead of computing 9 + 40."
+        },
+        {
+          "answer": "1681",
+          "feedback": "1,681 is c^2. Take the square root of 1,681."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A 20-foot ladder leans against a wall with its bottom 7 feet from the wall on level ground. How high up the wall does the ladder reach, in feet? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "18.7",
+      "hints": [
+        "The 20-foot ladder is the hypotenuse: 7^2 + h^2 = 20^2.",
+        "Compute √(400 − 49) = √351 and round to one decimal place."
+      ],
+      "solution": [
+        "7^2 + h^2 = 20^2 → 49 + h^2 = 400 → h^2 = 351.",
+        "h = √351 ≈ 18.7349...",
+        "Rounded to the nearest tenth, the ladder reaches 18.7 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "21.2",
+          "feedback": "The 20-foot ladder is the hypotenuse, so subtract 49 from 400 instead of adding."
+        },
+        {
+          "answer": "18.8",
+          "feedback": "Check the hundredths digit of √351 ≈ 18.7349...: since 3 is less than 5, round down."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "In an (a + b)-by-(a + b) area proof diagram, four identical right triangles fit inside the large outer square, leaving a tilted inner square of area 130 square cm. If each of the four right triangles has an area of 31.5 square cm, what is the side length of the large outer square, in centimeters?",
+      "kind": "numeric",
+      "answer": "16",
+      "hints": [
+        "Find the combined area of all four triangles (4 × 31.5), then add it to the 130 sq cm inner square to get the total area of the large outer square.",
+        "Once you have the total area of the large outer square, take its square root to find its side length."
+      ],
+      "solution": [
+        "Area of all four triangles = 4 × 31.5 = 126 square cm.",
+        "Total area of the large outer square = 130 + 126 = 256 square cm.",
+        "Side length of the large outer square = √256 = 16 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "256",
+          "feedback": "256 square cm is the AREA of the large outer square. Take the square root to get its side length."
+        },
+        {
+          "answer": "12.7",
+          "feedback": "12.7 cm comes from adding only ONE triangle (31.5) to 130. Remember there are FOUR triangles surrounding the inner square."
+        },
+        {
+          "answer": "11.4",
+          "feedback": "11.4 cm is the side length of the tilted inner square (√130). Add the four triangles first to get the outer square's area."
+        }
+      ]
+    }
+  ]
+}

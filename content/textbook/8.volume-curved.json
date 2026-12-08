@@ -1,0 +1,751 @@
+{
+  "version": 2,
+  "skill_id": "8.volume-curved",
+  "title": "Mixed volume problems (cylinders, cones, spheres)",
+  "hook": "At a science museum gift shop, three glass containers sit side by side: a cylindrical water bottle, a cone-shaped sand timer, and a spherical snow globe. Every formula uses π and the radius r—yet one squares r, another multiplies by 1/3, and the third cubes r with 4/3. How can you pick the right formula fast whenever cylinders, cones, and spheres are mixed together?",
+  "goal": "I can choose the right volume formula for a cylinder, cone, sphere, or hemisphere—using the radius—and compute or compare their volumes using 3.14 for π.",
+  "vocabulary": [
+    {
+      "term": "cylinder",
+      "meaning": "a 3D solid with two parallel, congruent circular bases connected by a curved side (V = πr^2h)",
+      "example": "A soup can with radius 4 cm and height 10 cm has volume 3.14 × 16 × 10 = 502.4 cubic cm."
+    },
+    {
+      "term": "cone",
+      "meaning": "a 3D solid with one circular base that tapers to a single apex; holds 1/3 as much as a matching cylinder (V = (1/3)πr^2h)",
+      "example": "A cone with radius 4 cm and height 10 cm holds (1/3) × 502.4 ≈ 167.5 cubic cm."
+    },
+    {
+      "term": "sphere",
+      "meaning": "a 3D ball where every point on the surface is distance r from the center (V = (4/3)πr^3)",
+      "example": "A sphere with radius 3 in has volume (4/3) × 3.14 × 27 = 113.04 cubic in."
+    },
+    {
+      "term": "hemisphere",
+      "meaning": "exact half of a sphere, such as a dome or rounded bowl (V = (2/3)πr^3)",
+      "example": "A hemisphere with radius 6 ft has volume (2/3) × 3.14 × 216 = 452.16 cubic ft."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A cylinder has a radius of 4 cm and a height of 10 cm. What is its volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "502.4",
+      "hints": [
+        "Use the cylinder volume formula: V = πr^2h.",
+        "Square the radius first (4^2 = 16), then multiply 3.14 × 16 × 10."
+      ],
+      "solution": [
+        "V = πr^2h = 3.14 × 4^2 × 10.",
+        "V = 3.14 × 16 × 10 = 502.4 cubic cm."
+      ],
+      "wrong": [
+        {
+          "answer": "251.2",
+          "feedback": "Square the radius (4^2 = 16) instead of doubling it (2 × 4 = 8)."
+        },
+        {
+          "answer": "167.5",
+          "feedback": "167.5 uses 1/3, which is for a cone. A cylinder has no 1/3 factor."
+        },
+        {
+          "answer": "125.6",
+          "feedback": "Be sure to square the radius: 4^2 = 16, not 4."
+        }
+      ]
+    },
+    {
+      "question": "A sphere has a radius of 6 inches. What is its volume, in cubic inches? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "904.3",
+      "hints": [
+        "Use the sphere volume formula: V = (4/3)πr^3.",
+        "Cube the radius first: 6^3 = 6 × 6 × 6 = 216. Then multiply by (4/3) × 3.14 and round to one decimal place."
+      ],
+      "solution": [
+        "V = (4/3)πr^3 = (4/3) × 3.14 × 6^3.",
+        "6^3 = 216, and (4/3) × 216 = 4 × 72 = 288.",
+        "V = 288 × 3.14 = 904.32.",
+        "Rounded to the nearest tenth, the volume is 904.3 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "150.7",
+          "feedback": "150.7 uses 6^2 instead of 6^3. A sphere cubes the radius: r^3 = 6 × 6 × 6 = 216."
+        },
+        {
+          "answer": "452.2",
+          "feedback": "452.2 is the volume of a hemisphere (half-sphere). A full sphere uses 4/3, not 2/3."
+        },
+        {
+          "answer": "904.4",
+          "feedback": "Check the hundredths digit of 904.32: since 2 is less than 5, round down."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Spot the shape and pick the right formula",
+      "read": [
+        "When cylinders, cones, and spheres are mixed in one set of problems, pause for two quick checks before writing a single number:",
+        "**Check 1: Which shape is it?** A **cylinder** has two flat circles and straight sides (`V = πr^2h`). A **cone** has one circle and a pointed tip (`V = (1/3)πr^2h`). A **sphere** is a round ball with no separate height (`V = (4/3)πr^3`), and a **hemisphere** is half of one (`V = (2/3)πr^3`).",
+        "**Check 2: Radius or diameter?** Every volume formula uses the **radius `r`**. If a problem gives the **diameter `d`**, divide by `2` first (`r = d ÷ 2`). Also notice the exponent: cylinders and cones use **`r^2 × h`**, while spheres and hemispheres cube **`r^3`**!"
+      ],
+      "model": {
+        "caption": "Quick guide to curved-solid volume formulas",
+        "rows": [
+          ["Shape", "Clues in the problem", "Volume formula", "Power of r"],
+          ["Cylinder", "Two circular ends, radius/diameter & height", "V = πr^2h", "r^2"],
+          ["Cone", "Pointed tip, circular base, radius/diameter & height", "V = (1/3)πr^2h", "r^2"],
+          ["Sphere", "Ball or globe, only radius/diameter given", "V = (4/3)πr^3", "r^3"],
+          ["Hemisphere", "Half-sphere, dome, or bowl", "V = (2/3)πr^3", "r^3"]
+        ]
+      },
+      "example": {
+        "problem": "A cone-shaped party hat has a circular base with a diameter of 10 inches and a height of 11 inches. What is its volume, in cubic inches? Use 3.14 for π. Round to the nearest tenth.",
+        "steps": [
+          {
+            "say": "Identify the shape: it is a cone, so choose V = (1/3)πr^2h.",
+            "why": "A cone holds 1/3 of a cylinder with the same base and height."
+          },
+          {
+            "say": "Check radius vs. diameter: diameter d = 10 inches, so r = 10 ÷ 2 = 5 inches.",
+            "why": "The formula needs the radius r, not the diameter."
+          },
+          {
+            "say": "Substitute r = 5, h = 11, and π ≈ 3.14: V = (1/3) × 3.14 × 5^2 × 11.",
+            "why": "Square 5 first: 5^2 = 25."
+          },
+          {
+            "say": "Multiply and divide by 3: 3.14 × 25 × 11 = 863.5, then 863.5 ÷ 3 = 287.8333...",
+            "why": "Wait to round until the very end."
+          },
+          {
+            "say": "Round to the nearest tenth: 287.8 cubic inches.",
+            "why": "The hundredths digit is 3 (less than 5), so round down."
+          }
+        ],
+        "answer": "287.8 cubic inches"
+      },
+      "try_it": [
+        {
+          "question": "A cylindrical soup can has a radius of 4 cm and a height of 11 cm. What is its volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "552.6",
+          "hints": [
+            "A soup can is a cylinder, so use V = πr^2h with r = 4 and h = 11.",
+            "Compute 3.14 × 16 × 11, then round to one decimal place."
+          ],
+          "solution": [
+            "V = πr^2h = 3.14 × 4^2 × 11.",
+            "V = 3.14 × 16 × 11 = 552.64.",
+            "Rounded to the nearest tenth, the volume is 552.6 cubic cm."
+          ],
+          "wrong": [
+            {
+              "answer": "184.2",
+              "feedback": "184.2 divides by 3, which is for a cone. A soup can is a cylinder (no 1/3)."
+            },
+            {
+              "answer": "138.2",
+              "feedback": "Be sure to square the radius (4^2 = 16) rather than using 4."
+            },
+            {
+              "answer": "552.7",
+              "feedback": "Check the hundredths digit of 552.64: since 4 is less than 5, round down."
+            }
+          ]
+        },
+        {
+          "question": "A spherical bowling ball has a diameter of 18 cm. What is its volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "3052.1",
+          "hints": [
+            "First halve the 18 cm diameter to get the radius r = 9 cm.",
+            "Use the sphere formula V = (4/3)πr^3 with r^3 = 9^3 = 729, and round to one decimal place."
+          ],
+          "solution": [
+            "Radius: r = 18 ÷ 2 = 9 cm.",
+            "V = (4/3) × 3.14 × 9^3 = (4/3) × 3.14 × 729.",
+            "(4/3) × 729 = 4 × 243 = 972.",
+            "V = 972 × 3.14 = 3,052.08 → 3,052.1 cubic cm."
+          ],
+          "wrong": [
+            {
+              "answer": "24416.6",
+              "feedback": "Divide the 18 cm diameter by 2 first to get r = 9 cm before cubing."
+            },
+            {
+              "answer": "339.1",
+              "feedback": "339.1 uses r^2 instead of r^3. A sphere cubes the radius: 9^3 = 729."
+            },
+            {
+              "answer": "1526.0",
+              "feedback": "1526.0 is a hemisphere (2/3). A full bowling ball is a complete sphere (4/3)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Two quick habits—circle the shape name and check whether you have r or d—will carry you cleanly through any mixed set of volume problems."
+    },
+    {
+      "heading": "Comparing cylinders, cones, spheres, and hemispheres",
+      "read": [
+        "Seeing how the four formulas connect makes comparing shapes much easier and catches calculation slips right away!",
+        "When a **cone** and a **cylinder** share the same radius `r` and height `h`, the cone holds **exactly `1/3`** of the cylinder—so **3 full cones** fill **1 cylinder** (`V(cone) = (1/3) × V(cylinder)`).",
+        "When a **sphere** fits snugly inside a **cylinder** (`h = 2r`), the cylinder has volume `πr^2(2r) = 2πr^3`, while the sphere inside has volume `(4/3)πr^3`—that is **exactly `2/3`** of the cylinder! And a **hemisphere** is half of a sphere, so **`V(hemisphere) = (2/3)πr^3`**."
+      ],
+      "model": {
+        "caption": "Comparing all four shapes with the same radius r = 3 cm (and h = 6 cm = 2r)",
+        "rows": [
+          ["Shape", "Formula with r = 3, h = 6", "Exact in π", "Fraction of cylinder"],
+          ["Cylinder", "π × 3^2 × 6", "54π", "1 whole (3/3)"],
+          ["Sphere", "(4/3) × π × 3^3", "36π", "2/3 of cylinder"],
+          ["Cone", "(1/3) × π × 3^2 × 6", "18π", "1/3 of cylinder"],
+          ["Hemisphere", "(2/3) × π × 3^3", "18π", "1/3 of cylinder (half sphere)"]
+        ]
+      },
+      "example": {
+        "problem": "A cylinder and a cone both have a radius of 6 cm and a height of 10 cm. How much MORE volume does the cylinder hold than the cone? Use 3.14 for π. Round to the nearest tenth.",
+        "steps": [
+          {
+            "say": "Find the cylinder's volume: V(cylinder) = 3.14 × 6^2 × 10 = 3.14 × 36 × 10 = 1,130.4 cubic cm.",
+            "why": "Use V = πr^2h for the cylinder."
+          },
+          {
+            "say": "Find the cone's volume: V(cone) = (1/3) × 1,130.4 = 376.8 cubic cm.",
+            "why": "Because the cone shares the same r and h, its volume is 1/3 of the cylinder's volume."
+          },
+          {
+            "say": "Subtract to find how much more the cylinder holds: 1,130.4 − 376.8 = 753.6 cubic cm.",
+            "why": "Removing 1/3 leaves 2/3 of the cylinder (check: (2/3) × 1,130.4 = 753.6)."
+          }
+        ],
+        "answer": "753.6 cubic cm"
+      },
+      "try_it": [
+        {
+          "question": "A cylinder and a cone both have a radius of 5 cm and a height of 9 cm. What is the volume of the cone, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "235.5",
+          "hints": [
+            "Use the cone volume formula: V = (1/3)πr^2h with r = 5 and h = 9.",
+            "Notice (1/3) × 9 = 3, so compute 3.14 × 25 × 3."
+          ],
+          "solution": [
+            "V = (1/3) × 3.14 × 5^2 × 9 = (1/3) × 3.14 × 25 × 9.",
+            "Since (1/3) × 9 = 3, V = 3.14 × 25 × 3 = 3.14 × 75 = 235.5 cubic cm."
+          ],
+          "wrong": [
+            {
+              "answer": "706.5",
+              "feedback": "706.5 is the volume of a cylinder with those measurements. A cone takes 1/3 of that."
+            },
+            {
+              "answer": "47.1",
+              "feedback": "Be sure to square the radius: 5^2 = 25, not 5."
+            },
+            {
+              "answer": "523.3",
+              "feedback": "This shape is a cone (V = (1/3)πr^2h), not a sphere."
+            }
+          ]
+        },
+        {
+          "question": "A glass dome on a greenhouse is a hemisphere (half of a sphere) with a diameter of 12 feet. What is its volume, in cubic feet? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "452.2",
+          "hints": [
+            "First halve the 12-foot diameter to get the radius r = 6 feet.",
+            "Use the hemisphere formula V = (2/3)πr^3 (half of a full sphere), and round to one decimal place."
+          ],
+          "solution": [
+            "Radius: r = 12 ÷ 2 = 6 feet.",
+            "V = (2/3) × 3.14 × 6^3 = (2/3) × 3.14 × 216.",
+            "(2/3) × 216 = 2 × 72 = 144.",
+            "V = 144 × 3.14 = 452.16 → 452.2 cubic feet."
+          ],
+          "wrong": [
+            {
+              "answer": "904.3",
+              "feedback": "904.3 is the volume of a FULL sphere. A dome is a hemisphere, so take half (use 2/3 instead of 4/3)."
+            },
+            {
+              "answer": "3617.3",
+              "feedback": "Halve the 12-foot diameter first to get r = 6 feet before cubing."
+            },
+            {
+              "answer": "75.4",
+              "feedback": "75.4 uses 6^2 instead of 6^3. Cube the radius: 6^3 = 216."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how pairing (1/3) with a multiple of 3 (like h = 9 or r^3 = 216) lets you divide by 3 first before multiplying by 3.14—much cleaner arithmetic!"
+    },
+    {
+      "heading": "Real-world problems that mix shapes",
+      "read": [
+        "Many real-world problems put **two different curved shapes** in the same story: pouring liquid from a cylindrical pitcher into conical cups, packing spherical balls into a cylindrical tube, or building a composite trophy from a cylinder and a sphere.",
+        "Follow a steady three-step plan: **1)** Write down the formula and radius (not diameter!) for **each** solid separately. **2)** Calculate each volume with `3.14`, keeping all decimal places until you finish. **3)** Add, subtract, or divide to answer the question, then **round once at the very end**.",
+        "One neat shortcut when dividing two volumes (like 'how many cups fill the pitcher?'): if you compute both with `3.14` and divide, check that your answer makes sense by comparing sizes!"
+      ],
+      "model": {
+        "caption": "Choosing the final operation when two shapes are mixed",
+        "rows": [
+          ["Situation", "What to do with the two volumes"],
+          ["Total volume of a combined shape (cone + hemisphere)", "Add: V1 + V2"],
+          ["Empty space around objects inside a container", "Subtract: V(container) − V(objects)"],
+          ["How many small cups fill a big container", "Divide: V(big) ÷ V(small)"]
+        ]
+      },
+      "example": {
+        "problem": "A cylindrical tennis-ball canister has a radius of 2 inches and a height of 12 inches. Three tennis balls, each a sphere with radius 2 inches, fit snugly inside. How much empty air space is left inside the canister around the balls? Use 3.14 for π. Round to the nearest tenth.",
+        "steps": [
+          {
+            "say": "Find the volume of the cylindrical canister: V(cylinder) = 3.14 × 2^2 × 12 = 3.14 × 4 × 12 = 150.72 cubic inches.",
+            "why": "Use V = πr^2h for the outer cylinder."
+          },
+          {
+            "say": "Find the volume of ONE spherical tennis ball: V(one ball) = (4/3) × 3.14 × 2^3 = (4/3) × 3.14 × 8.",
+            "why": "Each tennis ball is a sphere of radius 2 inches."
+          },
+          {
+            "say": "Multiply by 3 balls right away (notice 3 × (4/3) = 4!): V(3 balls) = 3 × (4/3) × 3.14 × 8 = 4 × 3.14 × 8 = 100.48 cubic inches.",
+            "why": "Multiplying by 3 cancels the 1/3 denominator cleanly, avoiding repeating decimals!"
+          },
+          {
+            "say": "Subtract the balls from the canister: 150.72 − 100.48 = 50.24 → 50.2 cubic inches.",
+            "why": "Rounding once at the end gives 50.2 cubic inches of empty space."
+          }
+        ],
+        "answer": "50.2 cubic inches"
+      },
+      "try_it": [
+        {
+          "question": "A cylindrical juice pitcher has a radius of 6 cm and a height of 15 cm. How many full conical paper cups with a radius of 3 cm and a height of 10 cm can be filled from one full pitcher? Use 3.14 for π. Round to the nearest whole number if needed.",
+          "kind": "numeric",
+          "answer": "18",
+          "hints": [
+            "Find the cylinder pitcher's volume (3.14 × 6^2 × 15) and one cone cup's volume ((1/3) × 3.14 × 3^2 × 10).",
+            "Divide the pitcher's volume by one cup's volume."
+          ],
+          "solution": [
+            "Pitcher (cylinder): V = 3.14 × 6^2 × 15 = 3.14 × 36 × 15 = 1,695.6 cubic cm.",
+            "One cup (cone): V = (1/3) × 3.14 × 3^2 × 10 = (1/3) × 3.14 × 9 × 10 = 3.14 × 30 = 94.2 cubic cm.",
+            "Number of cups = 1,695.6 ÷ 94.2 = 18 full cups."
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "Remember the 1/3 in the cone cup's volume—without 1/3, each cup looks 3 times bigger than it really is."
+            },
+            {
+              "answer": "9",
+              "feedback": "Notice the pitcher's radius (6 cm) is twice the cup's radius (3 cm), and radius gets squared! Check both volumes carefully."
+            },
+            {
+              "answer": "1695.6",
+              "feedback": "1,695.6 cubic cm is the pitcher's volume. Divide it by the volume of one conical cup."
+            }
+          ]
+        },
+        {
+          "question": "A sphere has a radius of 6 cm, and a cone has a radius of 6 cm and a height of 20 cm. How much greater is the larger volume than the smaller volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "150.7",
+          "hints": [
+            "Compute the sphere volume ((4/3) × 3.14 × 6^3) and the cone volume ((1/3) × 3.14 × 6^2 × 20) separately, keeping all decimals.",
+            "Subtract the smaller volume from the larger volume, then round once to the nearest tenth."
+          ],
+          "solution": [
+            "Sphere: V = (4/3) × 3.14 × 6^3 = (4/3) × 3.14 × 216 = 288 × 3.14 = 904.32 cubic cm.",
+            "Cone: V = (1/3) × 3.14 × 6^2 × 20 = (1/3) × 3.14 × 36 × 20 = 240 × 3.14 = 753.6 cubic cm.",
+            "Difference = 904.32 − 753.6 = 150.72 → 150.7 cubic cm."
+          ],
+          "wrong": [
+            {
+              "answer": "904.3",
+              "feedback": "904.3 cubic cm is the sphere's volume. Subtract the cone's volume to find the difference."
+            },
+            {
+              "answer": "753.6",
+              "feedback": "753.6 cubic cm is the cone's volume. Subtract it from the sphere's volume to find the difference."
+            },
+            {
+              "answer": "150.8",
+              "feedback": "Check the hundredths digit of 150.72: since 2 is less than 5, round down."
+            }
+          ]
+        }
+      ],
+      "mentor": "Keeping full decimal precision (like 904.32 and 753.6) until your final subtraction prevents small rounding drifts."
+    }
+  ],
+  "mistake": {
+    "problem": "Jada wanted to find the volume of a sphere with a radius of 6 cm using 3.14 for π.",
+    "work": [
+      "V = (4/3) × 3.14 × 6^2",
+      "V = (4/3) × 3.14 × 36",
+      "V = 48 × 3.14 = 150.72 cubic cm."
+    ],
+    "what_went_wrong": "Jada squared the radius (6^2 = 36) instead of cubing it! Cylinders and cones use r^2 because they also multiply by height h, while a sphere has no separate height and uses r^3.",
+    "fix": "Cube the radius: 6^3 = 6 × 6 × 6 = 216. Then V = (4/3) × 3.14 × 216 = 288 × 3.14 = 904.32 cubic cm (or 904.3 cubic cm rounded to the nearest tenth)."
+  },
+  "summary": [
+    "Match the shape to its formula: cylinder V = πr^2h, cone V = (1/3)πr^2h, sphere V = (4/3)πr^3, hemisphere V = (2/3)πr^3.",
+    "Always convert diameter to radius first (r = d ÷ 2), and check the exponent: cylinders and cones square r, while spheres and hemispheres cube r.",
+    "For mixed-shape problems, compute each volume with 3.14 using full digits, then add, subtract, or divide and round once at the end."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A cylinder has a radius of 5 cm and a height of 7 cm. What is its volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "549.5",
+      "hints": [
+        "Use the cylinder volume formula: V = πr^2h.",
+        "Square the radius first (5^2 = 25), then multiply 3.14 × 25 × 7."
+      ],
+      "solution": [
+        "V = 3.14 × 5^2 × 7 = 3.14 × 25 × 7 = 549.5 cubic cm."
+      ],
+      "wrong": [
+        {
+          "answer": "183.2",
+          "feedback": "183.2 uses 1/3, which is for a cone. A cylinder has no 1/3 factor."
+        },
+        {
+          "answer": "109.9",
+          "feedback": "Square the radius (5^2 = 25) rather than multiplying by 5."
+        },
+        {
+          "answer": "219.8",
+          "feedback": "Square the radius (5^2 = 25) instead of doubling it (2 × 5 = 10)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A cone has a base diameter of 12 inches and a height of 10 inches. What is its volume, in cubic inches? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "376.8",
+      "hints": [
+        "First halve the 12-inch diameter to find the radius r = 6 inches.",
+        "Use V = (1/3)πr^2h with r = 6 and h = 10."
+      ],
+      "solution": [
+        "Radius: r = 12 ÷ 2 = 6 inches.",
+        "V = (1/3) × 3.14 × 6^2 × 10 = (1/3) × 3.14 × 36 × 10.",
+        "V = 3.14 × 12 × 10 = 376.8 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "1130.4",
+          "feedback": "1,130.4 is the volume of a cylinder with those dimensions. Multiply by 1/3 for a cone."
+        },
+        {
+          "answer": "1507.2",
+          "feedback": "Divide the 12-inch diameter by 2 first to get r = 6 inches before squaring."
+        },
+        {
+          "answer": "62.8",
+          "feedback": "Square the radius (6^2 = 36) rather than using 6."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A sphere has a diameter of 10 m. What is its volume, in cubic meters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "523.3",
+      "hints": [
+        "Divide the 10 m diameter by 2 to get the radius r = 5 m.",
+        "Use V = (4/3)πr^3 with r^3 = 5^3 = 125, and round to one decimal place."
+      ],
+      "solution": [
+        "Radius: r = 10 ÷ 2 = 5 m.",
+        "V = (4/3) × 3.14 × 5^3 = (4/3) × 3.14 × 125.",
+        "V = 1,570 ÷ 3 = 523.333... → 523.3 cubic m."
+      ],
+      "wrong": [
+        {
+          "answer": "4186.7",
+          "feedback": "Use the radius (5 m), not the full 10 m diameter, in V = (4/3)πr^3."
+        },
+        {
+          "answer": "104.7",
+          "feedback": "104.7 uses r^2 instead of r^3. A sphere cubes the radius: 5^3 = 125."
+        },
+        {
+          "answer": "261.7",
+          "feedback": "261.7 is for a hemisphere (2/3). A full sphere uses 4/3."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A hemisphere (half-sphere) has a radius of 8 cm. What is its volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "1071.8",
+      "hints": [
+        "Use the hemisphere formula V = (2/3)πr^3 (half of a sphere).",
+        "Cube the radius: 8^3 = 512, then multiply by (2/3) × 3.14 and round to one decimal place."
+      ],
+      "solution": [
+        "V = (2/3) × 3.14 × 8^3 = (2/3) × 3.14 × 512.",
+        "2 × 3.14 × 512 = 3,215.36.",
+        "3,215.36 ÷ 3 = 1,071.7866... → 1,071.8 cubic cm."
+      ],
+      "wrong": [
+        {
+          "answer": "2143.6",
+          "feedback": "2,143.6 is the volume of a full sphere. A hemisphere is half of that (2/3 instead of 4/3)."
+        },
+        {
+          "answer": "134.0",
+          "feedback": "134.0 uses 8^2 instead of 8^3. Cube the radius: 8^3 = 512."
+        },
+        {
+          "answer": "1071.7",
+          "feedback": "Check the hundredths digit of 1,071.7866...: since 8 is 5 or more, round up."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A cylindrical rain barrel has a diameter of 18 inches and a height of 30 inches. How many cubic inches of water can it hold when full? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "7630.2",
+      "hints": [
+        "First halve the 18-inch diameter to get r = 9 inches.",
+        "Use the cylinder formula V = 3.14 × 9^2 × 30."
+      ],
+      "solution": [
+        "Radius: r = 18 ÷ 2 = 9 inches.",
+        "V = 3.14 × 9^2 × 30 = 3.14 × 81 × 30 = 7,630.2 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "30520.8",
+          "feedback": "Halve the 18-inch diameter first to get r = 9 inches before squaring."
+        },
+        {
+          "answer": "2543.4",
+          "feedback": "2,543.4 uses 1/3, which is for a cone. A rain barrel is a cylinder."
+        },
+        {
+          "answer": "847.8",
+          "feedback": "Square the radius (9^2 = 81) instead of using 9."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "At a school carnival, a cylindrical slushie dispenser with a radius of 8 cm and a height of 30 cm is completely full. Workers pour the slushie into conical paper cups that have a radius of 4 cm and a height of 9 cm. How many full conical cups can they fill from the dispenser? Use 3.14 for π. Round to the nearest whole number if needed.",
+      "kind": "numeric",
+      "answer": "40",
+      "hints": [
+        "Find the cylinder dispenser's volume (3.14 × 8^2 × 30) and one cone cup's volume ((1/3) × 3.14 × 4^2 × 9).",
+        "Divide the dispenser's volume by the volume of one conical cup."
+      ],
+      "solution": [
+        "Dispenser (cylinder): V = 3.14 × 8^2 × 30 = 3.14 × 64 × 30 = 6,028.8 cubic cm.",
+        "One cup (cone): V = (1/3) × 3.14 × 4^2 × 9 = (1/3) × 3.14 × 16 × 9 = 3.14 × 48 = 150.72 cubic cm.",
+        "Number of cups = 6,028.8 ÷ 150.72 = 40 full cups."
+      ],
+      "wrong": [
+        {
+          "answer": "13",
+          "feedback": "Include the 1/3 in the cone cup's volume formula: V = (1/3)πr^2h."
+        },
+        {
+          "answer": "6028.8",
+          "feedback": "6,028.8 cubic cm is the dispenser's volume. Divide it by the volume of one conical cup."
+        },
+        {
+          "answer": "20",
+          "feedback": "Notice the dispenser's radius (8 cm) is twice the cup's radius (4 cm), and radius gets squared! Check both volumes carefully."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A sports trophy is built from a solid cylindrical base (radius 4 cm, height 6 cm) topped by a solid sphere (radius 3 cm). What is the total volume of the trophy, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "414.5",
+      "hints": [
+        "Find the cylinder base volume (3.14 × 4^2 × 6) and the sphere top volume ((4/3) × 3.14 × 3^3) separately.",
+        "Add the two volumes together, then round once to the nearest tenth."
+      ],
+      "solution": [
+        "Cylinder base: V = 3.14 × 4^2 × 6 = 3.14 × 16 × 6 = 301.44 cubic cm.",
+        "Sphere top: V = (4/3) × 3.14 × 3^3 = (4/3) × 3.14 × 27 = 36 × 3.14 = 113.04 cubic cm.",
+        "Total volume = 301.44 + 113.04 = 414.48 → 414.5 cubic cm."
+      ],
+      "wrong": [
+        {
+          "answer": "301.4",
+          "feedback": "301.4 cubic cm is only the cylindrical base. Add the volume of the sphere on top."
+        },
+        {
+          "answer": "113.0",
+          "feedback": "113.0 cubic cm is only the sphere on top. Add the volume of the cylindrical base."
+        },
+        {
+          "answer": "414.4",
+          "feedback": "Check the hundredths digit of 414.48: since 8 is 5 or more, round up."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A cylinder, a cone, and a sphere all have the same radius r = 5 cm. The cylinder and cone both have height h = 10 cm (which equals 2r). Which statement accurately compares their volumes?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The cone holds 1/3 as much as the cylinder, and the sphere holds 2/3 as much as the cylinder.",
+        "The cone and the sphere hold the exact same volume.",
+        "The sphere holds more than the cylinder because its radius is cubed.",
+        "The cylinder holds 1/3 as much as the cone."
+      ],
+      "answer": "The cone holds 1/3 as much as the cylinder, and the sphere holds 2/3 as much as the cylinder.",
+      "hints": [
+        "With h = 2r, the cylinder's volume is πr^2(2r) = 2πr^3.",
+        "Compare (1/3) × 2πr^3 (cone) and (4/3)πr^3 (sphere) against 2πr^3 (cylinder)."
+      ],
+      "solution": [
+        "Cylinder volume = π(5^2)(10) = 250π cm³.",
+        "Cone volume = (1/3)(250π) = (1/3) of the cylinder.",
+        "Sphere volume = (4/3)π(5^3) = (500/3)π = (2/3)(250π) = (2/3) of the cylinder."
+      ],
+      "wrong": [
+        {
+          "answer": "The cone and the sphere hold the exact same volume.",
+          "feedback": "The sphere (2/3 of the cylinder) holds twice as much as the cone (1/3 of the cylinder). A hemisphere matches the cone here!"
+        },
+        {
+          "answer": "The sphere holds more than the cylinder because its radius is cubed.",
+          "feedback": "Because the cylinder has height 2r, its volume is 2πr^3, which is larger than the sphere's (4/3)πr^3."
+        },
+        {
+          "answer": "The cylinder holds 1/3 as much as the cone.",
+          "feedback": "That is reversed: the cone fits inside the cylinder and holds 1/3 as much as the cylinder."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does the volume formula for a sphere use r^3, while the volume formulas for a cylinder and a cone use r^2 × h?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Volume always multiplies three length dimensions: a cylinder and cone use r × r × h, while a sphere has no separate height, so all three dimensions come from r × r × r.",
+        "A sphere has three flat circular bases instead of two.",
+        "Cylinders and cones are 2D shapes, while spheres are 3D shapes.",
+        "You only cube r when the radius is given in centimeters."
+      ],
+      "answer": "Volume always multiplies three length dimensions: a cylinder and cone use r × r × h, while a sphere has no separate height, so all three dimensions come from r × r × r.",
+      "hints": [
+        "Think about the units of volume: cubic units (like cm × cm × cm).",
+        "Count how many length variables are multiplied together in πr^2h vs. (4/3)πr^3."
+      ],
+      "solution": [
+        "Volume measures 3D space, so every volume formula multiplies three length dimensions to produce cubic units.",
+        "In πr^2h and (1/3)πr^2h, the three lengths are r, r, and h; in (4/3)πr^3, a sphere stretches equally in every direction, so all three lengths are r."
+      ],
+      "wrong": [
+        {
+          "answer": "A sphere has three flat circular bases instead of two.",
+          "feedback": "A sphere has no flat bases at all—its curved surface is completely round."
+        },
+        {
+          "answer": "Cylinders and cones are 2D shapes, while spheres are 3D shapes.",
+          "feedback": "Cylinders, cones, and spheres are all 3D solids with volume."
+        },
+        {
+          "answer": "You only cube r when the radius is given in centimeters.",
+          "feedback": "The exponent r^3 works in every unit—inches, feet, centimeters, or meters."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A cylinder has a diameter of 14 m and a height of 5 m. What is its volume, in cubic meters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "769.3",
+      "hints": [
+        "First halve the 14 m diameter to find the radius r = 7 m.",
+        "Use V = πr^2h = 3.14 × 7^2 × 5."
+      ],
+      "solution": [
+        "Radius: r = 14 ÷ 2 = 7 m.",
+        "V = 3.14 × 7^2 × 5 = 3.14 × 49 × 5 = 769.3 cubic m."
+      ],
+      "wrong": [
+        {
+          "answer": "3077.2",
+          "feedback": "Divide the 14 m diameter by 2 first to get r = 7 m before squaring."
+        },
+        {
+          "answer": "256.4",
+          "feedback": "256.4 uses 1/3, which is for a cone. A cylinder has no 1/3."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A cone has a volume of 120 cubic inches. What is the volume, in cubic inches, of a cylinder that has the exact same base radius and height as that cone?",
+      "kind": "numeric",
+      "answer": "360",
+      "hints": [
+        "A cone holds 1/3 as much as a cylinder with the same base and height.",
+        "Multiply the cone's volume by 3."
+      ],
+      "solution": [
+        "V(cylinder) = 3 × V(cone) = 3 × 120 = 360 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "40",
+          "feedback": "The cylinder is BIGGER than the cone, not smaller! Multiply by 3 instead of dividing by 3."
+        },
+        {
+          "answer": "240",
+          "feedback": "A cylinder holds 3 times as much as a matching cone, not 2 times as much."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A cylindrical tank with a radius of 10 cm and a height of 20 cm is filled halfway with water. Then a solid metal sphere with a radius of 6 cm is dropped completely under the water (no water spills out). How much empty space remains in the tank above the water, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "2235.7",
+      "hints": [
+        "First find the total volume of the cylinder (3.14 × 10^2 × 20), then divide by 2 to see how much empty space was above the water before dropping the sphere.",
+        "Find the sphere's volume ((4/3) × 3.14 × 6^3) and subtract it from that empty half of the tank—dropping the sphere pushes the water level up by the sphere's volume!"
+      ],
+      "solution": [
+        "Total tank volume (cylinder) = 3.14 × 10^2 × 20 = 3.14 × 100 × 20 = 6,280 cubic cm.",
+        "Half-full water volume = 6,280 ÷ 2 = 3,140 cubic cm.",
+        "Sphere volume = (4/3) × 3.14 × 6^3 = (4/3) × 3.14 × 216 = 288 × 3.14 = 904.32 cubic cm.",
+        "Water + sphere volume = 3,140 + 904.32 = 4,044.32 cubic cm.",
+        "Remaining empty space = 6,280 − 4,044.32 = 2,235.68 → 2,235.7 cubic cm."
+      ],
+      "wrong": [
+        {
+          "answer": "4044.3",
+          "feedback": "4,044.3 cubic cm is the combined volume of the water and the sphere. Subtract from the total 6,280 cubic cm tank for the empty space."
+        },
+        {
+          "answer": "904.3",
+          "feedback": "904.3 cubic cm is only the volume of the sphere. Subtract both the water and the sphere from the full tank."
+        },
+        {
+          "answer": "2235.6",
+          "feedback": "Check the hundredths digit of 2,235.68: since 8 is 5 or more, round up."
+        }
+      ]
+    }
+  ]
+}

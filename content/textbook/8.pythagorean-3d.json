@@ -1,0 +1,748 @@
+{
+  "version": 2,
+  "skill_id": "8.pythagorean-3d",
+  "title": "Pythagorean theorem in 3D",
+  "hook": "You're packing a 26-inch model rocket into a shipping box that is 24 inches long, 8 inches wide, and 6 inches tall. The rocket is longer than every single edge of the box—so does that mean it won't fit, or can you angle it through the inside from one bottom corner to the opposite top corner?",
+  "goal": "I can use the Pythagorean theorem in 3D to find the space diagonal of a rectangular box and the slant height or vertical height of a cone or square pyramid.",
+  "vocabulary": [
+    {
+      "term": "face diagonal",
+      "meaning": "a straight line across one flat rectangular face of a 3D box, connecting two opposite corners of that face",
+      "example": "Across a 24 in by 8 in floor, the face diagonal d satisfies d^2 = 24^2 + 8^2."
+    },
+    {
+      "term": "space diagonal",
+      "meaning": "a straight line passing through the inside of a 3D box from one corner to the completely opposite corner",
+      "example": "For a box with edges l, w, and h, the space diagonal is D = √(l^2 + w^2 + h^2)."
+    },
+    {
+      "term": "slant height",
+      "meaning": "the distance along the outer slanted side of a cone or pyramid from its top tip down to the base edge",
+      "example": "In a cone with radius 6 cm and vertical height 8 cm, the slant height is √(6^2 + 8^2) = 10 cm."
+    },
+    {
+      "term": "apex",
+      "meaning": "the top point (vertex) of a cone or pyramid, directly above the center of its base in a right cone or pyramid",
+      "example": "The vertical height drops straight from the apex at 90° to the center of the base."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A right triangle has a hypotenuse of 20 cm and one leg of 12 cm. What is its area, in square centimeters?",
+      "kind": "numeric",
+      "answer": "96",
+      "hints": [
+        "First find the missing leg b using 12^2 + b^2 = 20^2.",
+        "Once you find b = 16 cm, compute Area = (1/2) × 12 × 16."
+      ],
+      "solution": [
+        "12^2 + b^2 = 20^2 → 144 + b^2 = 400 → b^2 = 256 → b = 16 cm.",
+        "Area = (1/2) × 12 × 16 = 96 square cm."
+      ],
+      "wrong": [
+        {
+          "answer": "192",
+          "feedback": "Don't forget the 1/2 in the triangle area formula: (1/2) × base × height."
+        },
+        {
+          "answer": "120",
+          "feedback": "120 uses the hypotenuse (20) as the height instead of finding the missing leg first."
+        },
+        {
+          "answer": "16",
+          "feedback": "16 cm is the missing leg. Now use both legs to find the area."
+        }
+      ]
+    },
+    {
+      "question": "A right triangle has legs of 6 m and 7 m. What is its perimeter, in meters? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "22.2",
+      "hints": [
+        "First find the hypotenuse from c^2 = 6^2 + 7^2 = 85.",
+        "Add 6 + 7 + √85, and round once at the very end."
+      ],
+      "solution": [
+        "c^2 = 6^2 + 7^2 = 36 + 49 = 85 → c = √85 ≈ 9.2195 m.",
+        "Perimeter = 6 + 7 + 9.2195 = 22.2195 m.",
+        "Rounded to the nearest tenth, the perimeter is 22.2 m."
+      ],
+      "wrong": [
+        {
+          "answer": "9.2",
+          "feedback": "9.2 m is only the hypotenuse. Add the two legs (6 m and 7 m) for the perimeter."
+        },
+        {
+          "answer": "21",
+          "feedback": "21 is the area ((1/2) × 6 × 7). The question asks for the perimeter."
+        },
+        {
+          "answer": "22.3",
+          "feedback": "Check the hundredths digit of 22.2195...: since 1 is less than 5, round down."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Space diagonal of a rectangular box",
+      "read": [
+        "To travel from a bottom-front corner of a rectangular box all the way through the inside to the opposite top-back corner, you can split the trip into **two right triangles**.",
+        "First, go across the flat bottom rectangle (length `l` and width `w`) to find the **face diagonal `d`**: **`d^2 = l^2 + w^2`**. Notice that we don't even need to take the square root of `d^2` yet!",
+        "Second, stand a vertical right triangle inside the box using `d` as the floor leg, height `h` as the vertical leg, and the **space diagonal `D`** as the hypotenuse: **`D^2 = d^2 + h^2`**. Substitute `d^2 = l^2 + w^2` and you get one clean 3D formula: **`D^2 = l^2 + w^2 + h^2`**, or **`D = √(l^2 + w^2 + h^2)`**."
+      ],
+      "model": {
+        "caption": "Finding the space diagonal D of a rectangular box",
+        "rows": [
+          ["Step", "Right triangle", "Formula"],
+          ["1. Floor face diagonal d", "Legs l and w on the flat base", "d^2 = l^2 + w^2"],
+          ["2. Space diagonal D", "Legs d and h standing vertically inside", "D^2 = d^2 + h^2"],
+          ["3D shortcut", "Both steps combined", "D = √(l^2 + w^2 + h^2)"]
+        ]
+      },
+      "example": {
+        "problem": "A shipping box is 24 inches long, 8 inches wide, and 6 inches tall. Find the length of its space diagonal D to see whether a 26-inch model rocket fits inside.",
+        "steps": [
+          {
+            "say": "Find the square of the floor face diagonal d: d^2 = 24^2 + 8^2 = 576 + 64 = 640.",
+            "why": "The bottom rectangle forms a right triangle with legs 24 in and 8 in."
+          },
+          {
+            "say": "Keep d^2 = 640 exact and use the vertical right triangle with height 6 in: D^2 = 640 + 6^2.",
+            "why": "The floor diagonal d and the vertical edge h meet at 90°."
+          },
+          {
+            "say": "Add: D^2 = 640 + 36 = 676.",
+            "why": "Notice this matches 24^2 + 8^2 + 6^2 = 676."
+          },
+          {
+            "say": "Take the positive square root: D = √676 = 26 inches.",
+            "why": "Since 26 × 26 = 676, the rocket fits corner to corner!"
+          }
+        ],
+        "answer": "The space diagonal is 26 inches (so the 26-inch rocket fits!)."
+      },
+      "try_it": [
+        {
+          "question": "A rectangular storage box is 12 cm long, 4 cm wide, and 3 cm tall. What is the length of its space diagonal, in centimeters?",
+          "kind": "numeric",
+          "answer": "13",
+          "hints": [
+            "Use the 3D Pythagorean formula: D^2 = 12^2 + 4^2 + 3^2.",
+            "Add 144 + 16 + 9 = 169, then take the square root."
+          ],
+          "solution": [
+            "D^2 = 12^2 + 4^2 + 3^2 = 144 + 16 + 9 = 169.",
+            "D = √169 = 13 cm."
+          ],
+          "wrong": [
+            {
+              "answer": "19",
+              "feedback": "Square each dimension before adding, instead of computing 12 + 4 + 3."
+            },
+            {
+              "answer": "169",
+              "feedback": "169 is D^2. Take the square root of 169 for the diagonal length."
+            },
+            {
+              "answer": "12.6",
+              "feedback": "Include all three dimensions (12, 4, and 3) in the formula, rather than only 12 and 4."
+            }
+          ]
+        },
+        {
+          "question": "A wooden shipping crate is 10 feet long, 6 feet wide, and 5 feet tall. What is the length of its space diagonal, in feet? Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "12.7",
+          "hints": [
+            "Substitute all three edges: D^2 = 10^2 + 6^2 + 5^2.",
+            "Compute √161 and round to one decimal place."
+          ],
+          "solution": [
+            "D^2 = 10^2 + 6^2 + 5^2 = 100 + 36 + 25 = 161.",
+            "D = √161 ≈ 12.6885...",
+            "Rounded to the nearest tenth, the space diagonal is 12.7 feet."
+          ],
+          "wrong": [
+            {
+              "answer": "12.6",
+              "feedback": "Check the hundredths digit of √161 ≈ 12.6885...: since 8 is 5 or more, round up."
+            },
+            {
+              "answer": "11.7",
+              "feedback": "11.7 is only the floor face diagonal (√136). Include the 5-foot height too."
+            },
+            {
+              "answer": "21",
+              "feedback": "Square 10, 6, and 5 before adding instead of computing 10 + 6 + 5."
+            }
+          ]
+        }
+      ],
+      "mentor": "Two right triangles combine into one friendly rule for any rectangular box: square all three dimensions, add them up, then take the square root!"
+    },
+    {
+      "heading": "Slant height and height of a cone",
+      "read": [
+        "In a right **cone**, an invisible right triangle hides right down the center. Drop a line straight from the **apex** (tip) to the center of the circular base: that is the **vertical height `h`**, and it meets the **radius `r`** at a `90°` angle.",
+        "The **slant height `l`** runs along the outer sloped side from the apex to the rim of the circle. Because it sits across from the `90°` center angle, **`l` is always the hypotenuse**: **`r^2 + h^2 = l^2`**.",
+        "Watch out for one classic trap: if a problem gives the **diameter** of the circular base instead of the radius, cut the diameter in half first (`r = d ÷ 2`)."
+      ],
+      "model": {
+        "caption": "The right triangle inside a right cone",
+        "rows": [
+          ["Part of the cone", "Role in the right triangle", "Check"],
+          ["Base radius (r)", "Horizontal leg", "If diameter d is given, use r = d ÷ 2"],
+          ["Vertical height (h)", "Vertical leg (90° to the base)", "Shorter than the slant height"],
+          ["Slant height (l)", "Hypotenuse (outer sloped edge)", "r^2 + h^2 = l^2"]
+        ]
+      },
+      "example": {
+        "problem": "A plastic traffic cone has a circular base with a diameter of 12 inches and a vertical height of 8 inches. Find its slant height l.",
+        "steps": [
+          {
+            "say": "Find the radius from the diameter: r = 12 ÷ 2 = 6 inches.",
+            "why": "The right triangle runs from the center of the circle to the rim, which is the radius, not the full diameter."
+          },
+          {
+            "say": "Set up r^2 + h^2 = l^2 with r = 6 and h = 8: 6^2 + 8^2 = l^2.",
+            "why": "The slant height l is the hypotenuse across from the 90° angle at the center of the base."
+          },
+          {
+            "say": "Square and add: 36 + 64 = 100 = l^2.",
+            "why": "Compute both squares first, then add."
+          },
+          {
+            "say": "Take the square root: l = √100 = 10 inches.",
+            "why": "Slant height is positive, and 10 × 10 = 100."
+          }
+        ],
+        "answer": "The slant height is 10 inches."
+      },
+      "try_it": [
+        {
+          "question": "A paper cone funnel has a base radius of 5 cm and a vertical height of 12 cm. What is its slant height, in centimeters?",
+          "kind": "numeric",
+          "answer": "13",
+          "hints": [
+            "The radius (5 cm) and vertical height (12 cm) are the two legs: 5^2 + 12^2 = l^2.",
+            "Add 25 + 144 = 169, then take the square root."
+          ],
+          "solution": [
+            "5^2 + 12^2 = l^2 → 25 + 144 = 169 = l^2.",
+            "l = √169 = 13 cm."
+          ],
+          "wrong": [
+            {
+              "answer": "10.9",
+              "feedback": "The slant height is the hypotenuse, so add 25 + 144 instead of subtracting."
+            },
+            {
+              "answer": "169",
+              "feedback": "169 is l^2. Take the square root of 169."
+            },
+            {
+              "answer": "17",
+              "feedback": "Square 5 and 12 before adding instead of computing 5 + 12."
+            }
+          ]
+        },
+        {
+          "question": "A waffle cone has a circular opening with a diameter of 6 cm and a slant height of 11 cm. What is the vertical height of the cone, in centimeters? Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "10.6",
+          "hints": [
+            "First halve the 6 cm diameter to get the radius r = 3 cm.",
+            "The slant height (11 cm) is the hypotenuse: 3^2 + h^2 = 11^2. Solve for h and round to one decimal place."
+          ],
+          "solution": [
+            "Radius: r = 6 ÷ 2 = 3 cm.",
+            "3^2 + h^2 = 11^2 → 9 + h^2 = 121 → h^2 = 112.",
+            "h = √112 ≈ 10.5830...",
+            "Rounded to the nearest tenth, the vertical height is 10.6 cm."
+          ],
+          "wrong": [
+            {
+              "answer": "9.2",
+              "feedback": "Use the radius (3 cm), not the full 6 cm diameter, in 3^2 + h^2 = 11^2."
+            },
+            {
+              "answer": "11.4",
+              "feedback": "The slant height (11 cm) is the hypotenuse, so subtract 9 from 121 instead of adding."
+            },
+            {
+              "answer": "10.5",
+              "feedback": "Check the hundredths digit of √112 ≈ 10.583...: since 8 is 5 or more, round up."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you see 'diameter' on a cone, circle it and divide by 2 right away—that keeps you from plugging d into r!"
+    },
+    {
+      "heading": "Slant height and height of a square pyramid",
+      "read": [
+        "A **square pyramid** has the exact same kind of hidden right triangle as a cone! Drop the **vertical height `h`** from the apex straight down to the center of the square base.",
+        "From the center of a square with base edge `b`, how far is it straight out to the midpoint of one side? Exactly **half the base edge: `b ÷ 2`**. Then the **slant height `l`** climbs up the middle of that triangular wall back to the apex.",
+        "Because `h` meets the base at `90°`, **`(b ÷ 2)^2 + h^2 = l^2`**. Again, the slant height `l` is always the hypotenuse, and the horizontal leg is **half** of the base edge `b`—never the full edge `b`."
+      ],
+      "model": {
+        "caption": "Comparing the right triangles in a cone and a square pyramid",
+        "rows": [
+          ["Solid", "Horizontal leg", "Vertical leg", "Hypotenuse (slant height l)"],
+          ["Right cone", "Radius r (or d ÷ 2)", "Vertical height h", "r^2 + h^2 = l^2"],
+          ["Square pyramid", "Half base edge (b ÷ 2)", "Vertical height h", "(b ÷ 2)^2 + h^2 = l^2"]
+        ]
+      },
+      "example": {
+        "problem": "A square pyramid camping tent has a square floor 16 feet wide on each side and a vertical center pole that is 15 feet tall. Find the slant height l along the middle of one triangular wall.",
+        "steps": [
+          {
+            "say": "Cut the square base edge in half to find the horizontal leg from the center to the edge: 16 ÷ 2 = 8 feet.",
+            "why": "The center pole sits at the middle of the 16-foot square, which is 8 feet from each side."
+          },
+          {
+            "say": "Set up (b ÷ 2)^2 + h^2 = l^2 with 8 ft and 15 ft: 8^2 + 15^2 = l^2.",
+            "why": "The slant height l is the hypotenuse across from the 90° angle at the base center."
+          },
+          {
+            "say": "Square and add: 64 + 225 = 289 = l^2.",
+            "why": "Compute both squares first, then add."
+          },
+          {
+            "say": "Take the square root: l = √289 = 17 feet.",
+            "why": "17 × 17 = 289, so the slant height is 17 feet."
+          }
+        ],
+        "answer": "The slant height is 17 feet."
+      },
+      "try_it": [
+        {
+          "question": "A square pyramid sculpture has a base edge of 12 m and a vertical height of 8 m. What is its slant height, in meters?",
+          "kind": "numeric",
+          "answer": "10",
+          "hints": [
+            "Take half of the 12 m base edge: 12 ÷ 2 = 6 m.",
+            "Solve 6^2 + 8^2 = l^2."
+          ],
+          "solution": [
+            "Half of the base edge is 12 ÷ 2 = 6 m.",
+            "6^2 + 8^2 = l^2 → 36 + 64 = 100 = l^2.",
+            "l = √100 = 10 m."
+          ],
+          "wrong": [
+            {
+              "answer": "14.4",
+              "feedback": "Use half of the base edge (6 m), not the full 12 m edge, as the horizontal leg."
+            },
+            {
+              "answer": "5.3",
+              "feedback": "The slant height is the hypotenuse, so add 36 + 64 instead of subtracting."
+            },
+            {
+              "answer": "100",
+              "feedback": "100 is l^2. Take the square root of 100."
+            }
+          ]
+        },
+        {
+          "question": "A glass paperweight is a square pyramid with a base edge of 10 cm and a slant height of 9 cm. What is its vertical height, in centimeters? Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "7.5",
+          "hints": [
+            "Cut the 10 cm base edge in half to get 5 cm for the horizontal leg.",
+            "Since the slant height (9 cm) is the hypotenuse, solve 5^2 + h^2 = 9^2 and round to one decimal place."
+          ],
+          "solution": [
+            "Half of the base edge is 10 ÷ 2 = 5 cm.",
+            "5^2 + h^2 = 9^2 → 25 + h^2 = 81 → h^2 = 56.",
+            "h = √56 ≈ 7.4833...",
+            "Rounded to the nearest tenth, the vertical height is 7.5 cm."
+          ],
+          "wrong": [
+            {
+              "answer": "10.3",
+              "feedback": "The slant height (9 cm) is the hypotenuse, so subtract 25 from 81 instead of adding."
+            },
+            {
+              "answer": "7.4",
+              "feedback": "Check the hundredths digit of √56 ≈ 7.4833...: since 8 is 5 or more, round up."
+            },
+            {
+              "answer": "4",
+              "feedback": "Square 9 and 5 before subtracting instead of doing 9 − 5."
+            }
+          ]
+        }
+      ],
+      "mentor": "Cones use r; square pyramids use b ÷ 2. In both shapes, the slant height is always the hypotenuse!"
+    }
+  ],
+  "mistake": {
+    "problem": "Tariq wanted to find the slant height of a square pyramid with a base edge of 12 cm and a vertical height of 8 cm.",
+    "work": [
+      "a = 12 cm, b = 8 cm.",
+      "l^2 = 12^2 + 8^2 = 144 + 64 = 208.",
+      "l = √208 ≈ 14.4 cm."
+    ],
+    "what_went_wrong": "Tariq used the full 12 cm base edge as the horizontal leg. Because the vertical height drops to the center of the square base, the horizontal leg only reaches halfway to the edge.",
+    "fix": "Divide the base edge by 2 first: 12 ÷ 2 = 6 cm. Then 6^2 + 8^2 = 36 + 64 = 100, so the slant height is √100 = 10 cm."
+  },
+  "summary": [
+    "The space diagonal D of a rectangular box uses the Pythagorean theorem twice: D = √(l^2 + w^2 + h^2).",
+    "Inside a right cone, radius r (half the diameter), vertical height h, and slant height l satisfy r^2 + h^2 = l^2.",
+    "Inside a square pyramid, half the base edge (b ÷ 2), vertical height h, and slant height l satisfy (b ÷ 2)^2 + h^2 = l^2."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A rectangular box is 8 inches long, 9 inches wide, and 12 inches tall. What is the length of its space diagonal, in inches?",
+      "kind": "numeric",
+      "answer": "17",
+      "hints": [
+        "Use D^2 = 8^2 + 9^2 + 12^2.",
+        "Add 64 + 81 + 144 = 289, then take the square root."
+      ],
+      "solution": [
+        "D^2 = 8^2 + 9^2 + 12^2 = 64 + 81 + 144 = 289.",
+        "D = √289 = 17 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "29",
+          "feedback": "Square each edge first before adding, rather than computing 8 + 9 + 12."
+        },
+        {
+          "answer": "289",
+          "feedback": "289 is D^2. Take the square root of 289."
+        },
+        {
+          "answer": "12.0",
+          "feedback": "Include all three dimensions (8, 9, and 12) in D^2 = l^2 + w^2 + h^2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A right cone has a base radius of 9 m and a vertical height of 12 m. What is its slant height, in meters?",
+      "kind": "numeric",
+      "answer": "15",
+      "hints": [
+        "Use r^2 + h^2 = l^2 with r = 9 and h = 12.",
+        "Add 81 + 144 = 225, then take the square root."
+      ],
+      "solution": [
+        "9^2 + 12^2 = l^2 → 81 + 144 = 225 = l^2.",
+        "l = √225 = 15 m."
+      ],
+      "wrong": [
+        {
+          "answer": "7.9",
+          "feedback": "The slant height is the hypotenuse, so add 81 + 144 instead of subtracting."
+        },
+        {
+          "answer": "225",
+          "feedback": "225 is l^2. Take the square root of 225."
+        },
+        {
+          "answer": "21",
+          "feedback": "Square 9 and 12 before adding instead of computing 9 + 12."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A square pyramid has a base edge of 14 cm and a vertical height of 24 cm. What is its slant height, in centimeters?",
+      "kind": "numeric",
+      "answer": "25",
+      "hints": [
+        "Cut the 14 cm base edge in half first: 14 ÷ 2 = 7 cm.",
+        "Solve 7^2 + 24^2 = l^2."
+      ],
+      "solution": [
+        "Half of the base edge is 14 ÷ 2 = 7 cm.",
+        "7^2 + 24^2 = l^2 → 49 + 576 = 625 = l^2.",
+        "l = √625 = 25 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "27.8",
+          "feedback": "Use half of the base edge (7 cm), not the full 14 cm edge, as the horizontal leg."
+        },
+        {
+          "answer": "23.0",
+          "feedback": "The slant height is the hypotenuse, so add 49 + 576 instead of subtracting."
+        },
+        {
+          "answer": "625",
+          "feedback": "625 is l^2. Take the square root of 625."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A rectangular toolbox is 7 feet long, 5 feet wide, and 4 feet tall. What is the length of its space diagonal, in feet? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "9.5",
+      "hints": [
+        "Use D^2 = 7^2 + 5^2 + 4^2.",
+        "Compute √90 and round to one decimal place."
+      ],
+      "solution": [
+        "D^2 = 7^2 + 5^2 + 4^2 = 49 + 25 + 16 = 90.",
+        "D = √90 ≈ 9.4868...",
+        "Rounded to the nearest tenth, the space diagonal is 9.5 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "9.4",
+          "feedback": "Check the hundredths digit of √90 ≈ 9.4868...: since 8 is 5 or more, round up."
+        },
+        {
+          "answer": "8.6",
+          "feedback": "8.6 is only the floor face diagonal (√74). Include the 4-foot height too."
+        },
+        {
+          "answer": "16",
+          "feedback": "Square 7, 5, and 4 before adding instead of computing 7 + 5 + 4."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "An artist has a rectangular supply chest that is 16 inches long, 12 inches wide, and 15 inches tall. What is the longest straight paintbrush that can fit completely inside the chest diagonally, in inches?",
+      "kind": "numeric",
+      "answer": "25",
+      "hints": [
+        "The longest straight line inside a box is its space diagonal: D^2 = 16^2 + 12^2 + 15^2.",
+        "Add 256 + 144 + 225 = 625, then take the square root."
+      ],
+      "solution": [
+        "D^2 = 16^2 + 12^2 + 15^2 = 256 + 144 + 225 = 625.",
+        "D = √625 = 25 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "20",
+          "feedback": "20 inches is only the bottom face diagonal (√400). Angle up through the 15-inch height too."
+        },
+        {
+          "answer": "43",
+          "feedback": "Square each dimension before adding instead of computing 16 + 12 + 15."
+        },
+        {
+          "answer": "625",
+          "feedback": "625 is D^2. Take the square root of 625."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A cone-shaped camping teepee has a circular floor with a diameter of 14 feet and a slanted canvas wall length (slant height) of 11 feet. How tall is the vertical center pole of the teepee, in feet? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "8.5",
+      "hints": [
+        "First find the radius from the 14-foot diameter: r = 14 ÷ 2 = 7 feet.",
+        "The 11-foot slant height is the hypotenuse: 7^2 + h^2 = 11^2. Solve for h and round to one decimal place."
+      ],
+      "solution": [
+        "Radius: r = 14 ÷ 2 = 7 feet.",
+        "7^2 + h^2 = 11^2 → 49 + h^2 = 121 → h^2 = 72.",
+        "h = √72 ≈ 8.4852...",
+        "Rounded to the nearest tenth, the center pole is 8.5 feet tall."
+      ],
+      "wrong": [
+        {
+          "answer": "13.0",
+          "feedback": "The 11-foot slant height is the hypotenuse, so subtract 49 from 121 instead of adding."
+        },
+        {
+          "answer": "8.4",
+          "feedback": "Check the hundredths digit of √72 ≈ 8.485...: since 8 is 5 or more, round up."
+        },
+        {
+          "answer": "4",
+          "feedback": "Square 11 and 7 before subtracting instead of doing 11 − 7."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A museum skylight is shaped like a square pyramid with a base edge of 16 meters and a vertical height of 6 meters. First find the slant height, then find the area of ONE triangular glass side, in square meters.",
+      "kind": "numeric",
+      "answer": "80",
+      "hints": [
+        "Half of the 16 m base edge is 8 m, so find the slant height l from 8^2 + 6^2 = l^2.",
+        "That slant height (10 m) is the height of one triangular glass panel, which has a full base of 16 m. Use Area = (1/2) × 16 × l."
+      ],
+      "solution": [
+        "Half of the base edge: 16 ÷ 2 = 8 m.",
+        "Slant height: 8^2 + 6^2 = 64 + 36 = 100 → l = √100 = 10 m.",
+        "Area of one triangular glass side = (1/2) × 16 × 10 = 80 square m."
+      ],
+      "wrong": [
+        {
+          "answer": "10",
+          "feedback": "10 m is the slant height. Now use it as the height of the triangular panel to find its area."
+        },
+        {
+          "answer": "48",
+          "feedback": "48 uses the 6 m vertical height instead of the 10 m slant height along the glass panel."
+        },
+        {
+          "answer": "160",
+          "feedback": "Don't forget the 1/2 in the triangle area formula: (1/2) × base × slant height."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does the space diagonal formula for a rectangular box add three squares (l^2 + w^2 + h^2) instead of only two?",
+      "kind": "multiple_choice",
+      "choices": [
+        "You use the Pythagorean theorem twice: l^2 + w^2 equals the floor diagonal squared (d^2), and adding h^2 gives d^2 + h^2 = D^2.",
+        "A rectangular box has three pairs of matching faces, so you always multiply by 3.",
+        "Because 3D shapes always have three hypotenuses that are added directly.",
+        "You only add three squares when the box is a cube."
+      ],
+      "answer": "You use the Pythagorean theorem twice: l^2 + w^2 equals the floor diagonal squared (d^2), and adding h^2 gives d^2 + h^2 = D^2.",
+      "hints": [
+        "Think about the two steps: first crossing the bottom face, then climbing vertically up the height.",
+        "Substitute d^2 = l^2 + w^2 into D^2 = d^2 + h^2."
+      ],
+      "solution": [
+        "Step 1 finds the floor diagonal squared: d^2 = l^2 + w^2.",
+        "Step 2 uses d and the vertical edge h as legs of a second right triangle: D^2 = d^2 + h^2 = l^2 + w^2 + h^2."
+      ],
+      "wrong": [
+        {
+          "answer": "A rectangular box has three pairs of matching faces, so you always multiply by 3.",
+          "feedback": "The three terms l^2, w^2, and h^2 come from two chained right triangles, not from counting pairs of faces."
+        },
+        {
+          "answer": "Because 3D shapes always have three hypotenuses that are added directly.",
+          "feedback": "In Step 2, the floor diagonal d is a leg, and only D is the final space hypotenuse."
+        },
+        {
+          "answer": "You only add three squares when the box is a cube.",
+          "feedback": "D^2 = l^2 + w^2 + h^2 works for every rectangular prism, whether the sides are equal or different."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "To find the slant height of a square pyramid with base edge b and vertical height h, why do we use b ÷ 2 instead of b in the right triangle?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The vertical height drops to the center of the square base, which is only half the base edge away from the midpoint of a side.",
+        "A square pyramid only has two triangular sides, so you cut the base in half.",
+        "Slant height is always half as long as the vertical height.",
+        "You divide b by 2 because the base is a circle."
+      ],
+      "answer": "The vertical height drops to the center of the square base, which is only half the base edge away from the midpoint of a side.",
+      "hints": [
+        "Picture looking straight down at the square floor from above—where does the apex sit?",
+        "How far is the center of a square of width b from any of its four edges?"
+      ],
+      "solution": [
+        "The vertical height lands at the exact center of the square base.",
+        "The straight path from the center out to the middle of a side is half the total width, or b ÷ 2."
+      ],
+      "wrong": [
+        {
+          "answer": "A square pyramid only has two triangular sides, so you cut the base in half.",
+          "feedback": "A square pyramid has four triangular sides—you halve b because the height hits the center of the square."
+        },
+        {
+          "answer": "Slant height is always half as long as the vertical height.",
+          "feedback": "The slant height is the hypotenuse, so it is always longer than the vertical height."
+        },
+        {
+          "answer": "You divide b by 2 because the base is a circle.",
+          "feedback": "A cone has a circular base (using r = d ÷ 2); a square pyramid has a square base (using b ÷ 2)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A right triangle has a hypotenuse of 17 m and one leg of 15 m. What is its perimeter, in meters?",
+      "kind": "numeric",
+      "answer": "40",
+      "hints": [
+        "First find the missing leg a from a^2 + 15^2 = 17^2.",
+        "Once you find a = 8 m, add all three sides."
+      ],
+      "solution": [
+        "a^2 + 15^2 = 17^2 → a^2 + 225 = 289 → a^2 = 64 → a = 8 m.",
+        "Perimeter = 8 + 15 + 17 = 40 m."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "8 m is only the missing leg. Add all three sides to find the perimeter."
+        },
+        {
+          "answer": "60",
+          "feedback": "60 is the area ((1/2) × 8 × 15). The question asks for the perimeter."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "An isosceles triangle has two equal sides of 9 inches and a base of 10 inches. What is its area, in square inches? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "37.4",
+      "hints": [
+        "Drop a perpendicular height to cut the 10-inch base in half: 10 ÷ 2 = 5 inches.",
+        "Find h = √(9^2 − 5^2) = √56, then compute (1/2) × 10 × √56 and round at the end."
+      ],
+      "solution": [
+        "Half of the base is 10 ÷ 2 = 5 inches.",
+        "5^2 + h^2 = 9^2 → 25 + h^2 = 81 → h^2 = 56 → h = √56 ≈ 7.4833 inches.",
+        "Area = (1/2) × 10 × 7.4833 = 37.4165...",
+        "Rounded to the nearest tenth, the area is 37.4 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "45",
+          "feedback": "45 uses the 9-inch slanted side as the height. First solve for the perpendicular height h."
+        },
+        {
+          "answer": "37.5",
+          "feedback": "Keep extra decimal digits for √56 ≈ 7.483... before multiplying by 5, instead of rounding √56 to 7.5 early."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A monument is a square pyramid with a base edge of 18 cm and a vertical height of 12 cm. Find the length of one slanted corner edge (from a corner of the square base straight up to the apex), in centimeters. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "17.5",
+      "hints": [
+        "You can solve this in two ways! Way 1: Find the slant height l up the middle of a face first using (18 ÷ 2)^2 + 12^2 = l^2, then use l and half the base edge (9 cm) to reach the corner!",
+        "Way 2: From the center of the square base to a corner is a 2D diagonal leg of 9 cm by 9 cm (9^2 + 9^2 = 162). Add the vertical height squared (12^2 = 144) to get 306, then take the square root and round."
+      ],
+      "solution": [
+        "Method 1: Half-base is 18 ÷ 2 = 9 cm. Slant height l satisfies 9^2 + 12^2 = 81 + 144 = 225 → l = 15 cm.",
+        "Along that triangular face, the slant height (15 cm) and half the bottom edge (9 cm) meet at 90°, with the corner edge e as the hypotenuse: e^2 = 15^2 + 9^2 = 225 + 81 = 306.",
+        "e = √306 ≈ 17.4928...",
+        "Rounded to the nearest tenth, the corner edge is 17.5 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "15 cm is the slant height along the middle of a face, not the longer corner edge going to a corner of the base."
+        },
+        {
+          "answer": "21.6",
+          "feedback": "The center of the base is not 18 cm from a corner. Split the 18 cm square into half-edges of 9 cm first."
+        },
+        {
+          "answer": "17.4",
+          "feedback": "Check the hundredths digit of √306 ≈ 17.4928...: since 9 is 5 or more, round up."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,749 @@
+{
+  "version": 2,
+  "skill_id": "8.pythagorean-multistep",
+  "title": "Multi-step right triangle problems",
+  "hook": "You're helping paint a triangular banner for the school field day. You know the banner's slanted sides are 13 feet long and its bottom edge is 10 feet wide, and the paint can says one quart covers 50 square feet. How can you find the banner's area when you don't know its height yet?",
+  "goal": "I can use the Pythagorean theorem as one step inside a bigger problem—finding missing sides first to get perimeter, area, or another triangle's side.",
+  "vocabulary": [
+    {
+      "term": "perimeter",
+      "meaning": "the total distance around the outside edges of a flat shape",
+      "example": "A 5-12-13 right triangle has perimeter 5 + 12 + 13 = 30 cm."
+    },
+    {
+      "term": "altitude (height)",
+      "meaning": "a straight line drawn at a 90° angle from a base to the opposite vertex or side",
+      "example": "In a right triangle, the two legs are perpendicular, so one leg is the base and the other is the height."
+    },
+    {
+      "term": "isosceles triangle",
+      "meaning": "a triangle with two equal sides; dropping a height to the third side cuts that base in half",
+      "example": "Splitting a triangle with sides 10, 10, and 12 down the middle makes two 6-8-10 right triangles."
+    },
+    {
+      "term": "rounding error",
+      "meaning": "a small inaccuracy caused by rounding a number too early before finishing all calculations",
+      "example": "Keep √50 or extra decimal places until your final step, then round once at the end."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A right triangle has legs of 9 cm and 12 cm. What is the length of its hypotenuse, in centimeters?",
+      "kind": "numeric",
+      "answer": "15",
+      "hints": [
+        "Substitute a = 9 and b = 12 into a^2 + b^2 = c^2.",
+        "Add 81 + 144 = 225, then take the positive square root."
+      ],
+      "solution": [
+        "9^2 + 12^2 = c^2",
+        "81 + 144 = 225 = c^2",
+        "c = √225 = 15 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "21",
+          "feedback": "Square both legs first before adding, rather than computing 9 + 12."
+        },
+        {
+          "answer": "225",
+          "feedback": "225 is c^2. Take the square root of 225 to get the hypotenuse."
+        },
+        {
+          "answer": "7.9",
+          "feedback": "Both 9 cm and 12 cm are legs, so add 81 + 144 instead of subtracting."
+        }
+      ]
+    },
+    {
+      "question": "A 14-foot ramp leans up to a loading dock that is 5 feet high. How far along the level ground does the ramp reach from the dock wall, in feet? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "13.1",
+      "hints": [
+        "The 14-foot ramp is the hypotenuse: 5^2 + b^2 = 14^2.",
+        "Subtract 196 − 25 = 171, then take the square root and round to one decimal place."
+      ],
+      "solution": [
+        "5^2 + b^2 = 14^2 → 25 + b^2 = 196.",
+        "b^2 = 196 − 25 = 171.",
+        "b = √171 ≈ 13.0767...",
+        "Rounded to the nearest tenth, b = 13.1 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "Square 14 and 5 before subtracting, instead of doing 14 − 5."
+        },
+        {
+          "answer": "14.9",
+          "feedback": "The 14-foot ramp is the hypotenuse, so subtract 25 from 196 instead of adding."
+        },
+        {
+          "answer": "13.0",
+          "feedback": "Check the hundredths digit of √171 ≈ 13.076...: since 7 is 5 or more, round up."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Find a missing side, then find perimeter or area",
+      "read": [
+        "In many geometry problems, the Pythagorean theorem is **Step 1**, not the finish line. You might need a missing side first so you can add up the **perimeter** or calculate the **area**.",
+        "Remember that in any **right triangle**, the two **legs** meet at a `90°` angle, so one leg is the base and the other leg is the height: **`Area = (1/2) × leg1 × leg2`**. The hypotenuse is never the height when using the base leg.",
+        "The same two-step idea works for **rectangles**: if you know a rectangle's diagonal and one side, use `a^2 + b^2 = c^2` to find the other side, then compute the perimeter (`2l + 2w`) or area (`l × w`)."
+      ],
+      "model": {
+        "caption": "Two-step plan for right triangles and rectangles",
+        "rows": [
+          ["Shape & what you know", "Step 1: Pythagorean theorem", "Step 2: Finish the question"],
+          ["Right triangle: leg a and hypotenuse c", "Find other leg b from b^2 = c^2 − a^2", "Perimeter = a + b + c; Area = (1/2) × a × b"],
+          ["Right triangle: legs a and b", "Find hypotenuse c from c^2 = a^2 + b^2", "Perimeter = a + b + c"],
+          ["Rectangle: width w and diagonal d", "Find length l from l^2 = d^2 − w^2", "Perimeter = 2l + 2w; Area = l × w"]
+        ]
+      },
+      "example": {
+        "problem": "A right triangle has a hypotenuse of 17 inches and one leg of 8 inches. Find its area and its perimeter.",
+        "steps": [
+          {
+            "say": "Find the missing leg b using a^2 + b^2 = c^2: 8^2 + b^2 = 17^2.",
+            "why": "Both perimeter and area need the second leg before you can compute them."
+          },
+          {
+            "say": "Solve for b: 64 + b^2 = 289 → b^2 = 225 → b = √225 = 15 inches.",
+            "why": "Subtract 64 from 289, then take the positive square root."
+          },
+          {
+            "say": "Find the area using the two legs: Area = (1/2) × 8 × 15 = 60 square inches.",
+            "why": "The two legs (8 and 15) meet at 90°, so they are the base and height."
+          },
+          {
+            "say": "Find the perimeter by adding all three sides: 8 + 15 + 17 = 40 inches.",
+            "why": "Perimeter is the total distance around the outside of the triangle."
+          }
+        ],
+        "answer": "Area = 60 square inches; Perimeter = 40 inches."
+      },
+      "try_it": [
+        {
+          "question": "A right triangle has a hypotenuse of 13 cm and one leg of 5 cm. What is its area, in square centimeters?",
+          "kind": "numeric",
+          "answer": "30",
+          "hints": [
+            "First find the missing leg b using 5^2 + b^2 = 13^2.",
+            "Once you have b = 12 cm, multiply (1/2) × 5 × 12."
+          ],
+          "solution": [
+            "5^2 + b^2 = 13^2 → 25 + b^2 = 169 → b^2 = 144 → b = 12 cm.",
+            "Area = (1/2) × 5 × 12 = 30 square cm."
+          ],
+          "wrong": [
+            {
+              "answer": "32.5",
+              "feedback": "32.5 uses the hypotenuse (13) instead of the missing leg (12) as the height. Find the second leg first."
+            },
+            {
+              "answer": "60",
+              "feedback": "Remember the 1/2 in the triangle area formula: Area = (1/2) × base × height."
+            },
+            {
+              "answer": "12",
+              "feedback": "12 cm is the missing leg. Now use it to find the area of the triangle."
+            }
+          ]
+        },
+        {
+          "question": "A rectangular gym banner has a diagonal of 15 feet and a height of 9 feet. What is the perimeter of the banner, in feet?",
+          "kind": "numeric",
+          "answer": "42",
+          "hints": [
+            "The diagonal cuts the rectangle into two right triangles: 9^2 + w^2 = 15^2.",
+            "After finding the width w, add all four sides: 2 × 9 + 2 × w."
+          ],
+          "solution": [
+            "9^2 + w^2 = 15^2 → 81 + w^2 = 225 → w^2 = 144 → w = 12 feet.",
+            "Perimeter = 2 × 9 + 2 × 12 = 18 + 24 = 42 feet."
+          ],
+          "wrong": [
+            {
+              "answer": "36",
+              "feedback": "36 is the perimeter of the half-rectangle triangle (9 + 12 + 15). Add all four outer edges of the rectangle."
+            },
+            {
+              "answer": "108",
+              "feedback": "108 is the area (9 × 12). The question asks for the perimeter."
+            },
+            {
+              "answer": "21",
+              "feedback": "21 is only half the perimeter (one height plus one width). Include all four sides."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how every problem here splits cleanly into two steps: get the missing side with a^2 + b^2 = c^2, then plug it into the perimeter or area formula."
+    },
+    {
+      "heading": "Split shapes into right triangles",
+      "read": [
+        "What if a triangle isn't a right triangle, like the **isosceles** field-day banner from the start of the lesson? Draw a straight **height** (altitude) from the top corner down to the base at a `90°` angle.",
+        "Because the two slanted sides of an isosceles triangle are equal, that height splits the triangle into **two matching right triangles** and cuts the **base in half**. Each half-triangle has the slanted side as its **hypotenuse**, half the base as one leg, and the height `h` as the other leg.",
+        "You can use the same trick on a **right trapezoid**: drop a vertical height from the shorter top base down to the longer bottom base to split off a rectangle and a right triangle."
+      ],
+      "model": {
+        "caption": "Creating right triangles inside other shapes",
+        "rows": [
+          ["Shape", "How to split it", "Legs & hypotenuse of the right triangle"],
+          ["Isosceles triangle (sides s, base b)", "Drop height h from top to base", "Legs: b ÷ 2 and h; Hypotenuse: s"],
+          ["Right trapezoid (bases b1 < b2, slant s)", "Drop height h from end of b1 to b2", "Legs: (b2 − b1) and h; Hypotenuse: s"]
+        ]
+      },
+      "example": {
+        "problem": "An isosceles triangular banner has two slanted sides of 13 feet and a bottom base of 10 feet. What is its area, in square feet?",
+        "steps": [
+          {
+            "say": "Drop a perpendicular height h from the top vertex to the 10-foot base, cutting the base in half: 10 ÷ 2 = 5 feet.",
+            "why": "In an isosceles triangle, the altitude splits the base into two equal halves and makes a 90° angle."
+          },
+          {
+            "say": "Set up the Pythagorean theorem for one half-triangle: 5^2 + h^2 = 13^2.",
+            "why": "The 13-foot slanted side is across from the 90° angle, so it is the hypotenuse."
+          },
+          {
+            "say": "Solve for h: 25 + h^2 = 169 → h^2 = 144 → h = 12 feet.",
+            "why": "Subtract 25 from 169 and take the positive square root."
+          },
+          {
+            "say": "Find the area of the whole banner: Area = (1/2) × 10 × 12 = 60 square feet.",
+            "why": "Use the full 10-foot base of the original triangle, multiplied by the 12-foot height."
+          }
+        ],
+        "answer": "60 square feet (so one quart of paint covering 50 square feet is not quite enough!)."
+      },
+      "try_it": [
+        {
+          "question": "An isosceles triangle has two equal sides of 10 cm and a base of 16 cm. What is its area, in square centimeters?",
+          "kind": "numeric",
+          "answer": "48",
+          "hints": [
+            "Cut the 16 cm base in half to get one leg (8 cm) of the right triangle.",
+            "Solve 8^2 + h^2 = 10^2 for the height h, then use Area = (1/2) × 16 × h."
+          ],
+          "solution": [
+            "Half of the base is 16 ÷ 2 = 8 cm.",
+            "8^2 + h^2 = 10^2 → 64 + h^2 = 100 → h^2 = 36 → h = 6 cm.",
+            "Area = (1/2) × 16 × 6 = 48 square cm."
+          ],
+          "wrong": [
+            {
+              "answer": "80",
+              "feedback": "80 uses the slanted 10 cm side as the height. First drop a perpendicular height and solve for h."
+            },
+            {
+              "answer": "24",
+              "feedback": "24 is the area of only ONE half-triangle. Use the full 16 cm base for the whole triangle's area."
+            },
+            {
+              "answer": "6",
+              "feedback": "6 cm is the height. Multiply (1/2) × base × height to finish finding the area."
+            }
+          ]
+        },
+        {
+          "question": "A right trapezoid has parallel horizontal bases of 7 m and 15 m, one vertical side perpendicular to both bases, and a slanted side of 10 m. What is the area of the trapezoid, in square meters?",
+          "kind": "numeric",
+          "answer": "66",
+          "hints": [
+            "Drop a vertical height from the 7 m top base to the 15 m bottom base. How long is the extra bottom piece of the right triangle?",
+            "15 − 7 = 8 m is one leg, and 10 m is the hypotenuse. Find the height h, then use Area = ((base1 + base2) ÷ 2) × h."
+          ],
+          "solution": [
+            "Bottom leg of the right triangle: 15 − 7 = 8 m.",
+            "8^2 + h^2 = 10^2 → 64 + h^2 = 100 → h^2 = 36 → h = 6 m.",
+            "Trapezoid area = ((7 + 15) ÷ 2) × 6 = 11 × 6 = 66 square m."
+          ],
+          "wrong": [
+            {
+              "answer": "110",
+              "feedback": "110 uses the slanted 10 m edge as the height. Find the perpendicular height h first."
+            },
+            {
+              "answer": "6",
+              "feedback": "6 m is the height. Now plug both bases and the height into the trapezoid area formula."
+            },
+            {
+              "answer": "42",
+              "feedback": "42 is only the rectangular part (7 × 6). Remember to include the triangle part too."
+            }
+          ]
+        }
+      ],
+      "mentor": "Halving the base of an isosceles triangle—or slicing off the extra piece of a trapezoid—is a move you'll use again and again. Sketching the cut helps a lot!"
+    },
+    {
+      "heading": "Chained triangles and waiting to round",
+      "read": [
+        "Some problems connect **two right triangles** that share a side. You use the Pythagorean theorem on the first triangle to find the shared side, and then use it again on the second triangle.",
+        "Here's a smart shortcut when the shared side isn't a whole number: you don't even have to take the square root if you're going to square it right back in the next triangle! If `x^2 = 74`, you can leave `x^2 = 74` and plug `74` directly into the next `a^2 + b^2 = c^2`.",
+        "And whenever a problem asks you to round, **round only at the very last step**. Rounding in the middle can drift your final answer off by a tenth."
+      ],
+      "model": {
+        "caption": "Why we wait to round until the final step (legs 4 m and 6 m, find perimeter)",
+        "rows": [
+          ["Strategy", "Hypotenuse c", "Perimeter = 4 + 6 + c", "Rounded to nearest tenth"],
+          ["Round early (to whole)", "√52 ≈ 7", "4 + 6 + 7 = 17", "17.0 (off by 0.2!)"],
+          ["Keep exact digits until end", "√52 ≈ 7.211...", "4 + 6 + 7.211... = 17.211...", "17.2 ✓"]
+        ]
+      },
+      "example": {
+        "problem": "Right triangle ABC has legs of 5 cm and 7 cm, with hypotenuse d. A second right triangle ACD uses d as one leg and 9 cm as its other leg. Find the hypotenuse c of triangle ACD. Round to the nearest tenth.",
+        "steps": [
+          {
+            "say": "Use the first triangle to find d^2: 5^2 + 7^2 = d^2 → 25 + 49 = 74.",
+            "why": "Keep d^2 = 74 exact instead of rounding √74 right away."
+          },
+          {
+            "say": "Set up the Pythagorean theorem for the second triangle: d^2 + 9^2 = c^2.",
+            "why": "The shared side d is a leg of the second right triangle, and 9 cm is the other leg."
+          },
+          {
+            "say": "Substitute 74 for d^2: 74 + 81 = c^2 → 155 = c^2.",
+            "why": "Because (√74)^2 = 74, using d^2 directly avoids any rounding error."
+          },
+          {
+            "say": "Take the square root and round once at the end: c = √155 ≈ 12.4498... → 12.4 cm.",
+            "why": "Since the hundredths digit is 4 (less than 5), round down to 12.4."
+          }
+        ],
+        "answer": "12.4 cm"
+      },
+      "try_it": [
+        {
+          "question": "A right triangle has legs of 4 m and 6 m. What is its perimeter, in meters? Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "17.2",
+          "hints": [
+            "First find the hypotenuse: 4^2 + 6^2 = c^2 → c = √52.",
+            "Compute √52 ≈ 7.211..., add 4 + 6, and round once at the very end."
+          ],
+          "solution": [
+            "4^2 + 6^2 = 16 + 36 = 52, so c = √52 ≈ 7.2111 m.",
+            "Perimeter = 4 + 6 + 7.2111 = 17.2111 m.",
+            "Rounded to the nearest tenth, the perimeter is 17.2 m."
+          ],
+          "wrong": [
+            {
+              "answer": "7.2",
+              "feedback": "7.2 m is only the hypotenuse. Add the two legs (4 m and 6 m) to get the perimeter."
+            },
+            {
+              "answer": "12",
+              "feedback": "12 is the area ((1/2) × 4 × 6). The question asks for the perimeter."
+            },
+            {
+              "answer": "17.3",
+              "feedback": "Check √52 ≈ 7.211: adding 10 gives 17.211, and since the hundredths digit is 1, round down."
+            }
+          ]
+        },
+        {
+          "question": "A right triangle has legs of 3 inches and 5 inches, with hypotenuse x. A second right triangle has x as one leg and 4 inches as its other leg. What is the hypotenuse of the second triangle, in inches? Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "7.1",
+          "hints": [
+            "Find x^2 from the first triangle: x^2 = 3^2 + 5^2 = 34.",
+            "Plug x^2 = 34 into x^2 + 4^2 = c^2, then take the square root and round to one decimal place."
+          ],
+          "solution": [
+            "First triangle: x^2 = 3^2 + 5^2 = 9 + 25 = 34.",
+            "Second triangle: c^2 = x^2 + 4^2 = 34 + 16 = 50.",
+            "c = √50 ≈ 7.071...",
+            "Rounded to the nearest tenth, c = 7.1 inches."
+          ],
+          "wrong": [
+            {
+              "answer": "5.8",
+              "feedback": "5.8 inches is only the shared side x (√34). Now use x and 4 to find the hypotenuse of the second triangle."
+            },
+            {
+              "answer": "7.0",
+              "feedback": "Check the hundredths digit of √50 ≈ 7.071...: since 7 is 5 or more, round up."
+            },
+            {
+              "answer": "4.2",
+              "feedback": "Here x is a leg of the second triangle, not the hypotenuse, so add x^2 + 4^2 instead of subtracting."
+            }
+          ]
+        }
+      ],
+      "mentor": "Keeping x^2 exact instead of rounding √x in the middle is a true pro move—faster AND more accurate!"
+    }
+  ],
+  "mistake": {
+    "problem": "Devon wanted to find the area of an isosceles triangle with two equal sides of 10 cm and a base of 12 cm.",
+    "work": [
+      "Base = 12 cm, slanted side = 10 cm.",
+      "Use 10 cm as the height.",
+      "Area = (1/2) × 12 × 10 = 60 square cm."
+    ],
+    "what_went_wrong": "Devon used the slanted 10 cm side as the height, but height must meet the base at a 90° angle. The 10 cm side is actually the hypotenuse of the half-triangle.",
+    "fix": "Drop a perpendicular height h to cut the 12 cm base in half (6 cm). Solve 6^2 + h^2 = 10^2 → 36 + h^2 = 100 → h^2 = 64 → h = 8 cm. Then Area = (1/2) × 12 × 8 = 48 square cm."
+  },
+  "summary": [
+    "In multi-step problems, use a^2 + b^2 = c^2 first to find a missing side, then plug it into the perimeter or area formula.",
+    "Split isosceles triangles and right trapezoids with a 90° height line to make right triangles—and remember to halve the base of an isosceles triangle.",
+    "For chained triangles or decimals, keep x^2 exact (or keep extra decimal digits) and round only once at the very end."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A right triangle has a hypotenuse of 25 m and one leg of 7 m. What is its area, in square meters?",
+      "kind": "numeric",
+      "answer": "84",
+      "hints": [
+        "First find the missing leg b using 7^2 + b^2 = 25^2.",
+        "Once you find b = 24 m, use Area = (1/2) × 7 × b."
+      ],
+      "solution": [
+        "7^2 + b^2 = 25^2 → 49 + b^2 = 625 → b^2 = 576 → b = 24 m.",
+        "Area = (1/2) × 7 × 24 = 84 square m."
+      ],
+      "wrong": [
+        {
+          "answer": "168",
+          "feedback": "Don't forget the 1/2 in the triangle area formula: (1/2) × base × height."
+        },
+        {
+          "answer": "87.5",
+          "feedback": "87.5 uses the hypotenuse (25) as the height instead of finding the missing leg first."
+        },
+        {
+          "answer": "24",
+          "feedback": "24 m is the missing leg. Use both legs to calculate the area."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A rectangle has a diagonal of 26 cm and a length of 24 cm. What is the perimeter of the rectangle, in centimeters?",
+      "kind": "numeric",
+      "answer": "68",
+      "hints": [
+        "Use the diagonal and length to find the width w: w^2 + 24^2 = 26^2.",
+        "After finding w = 10 cm, compute 2 × 24 + 2 × 10."
+      ],
+      "solution": [
+        "w^2 + 24^2 = 26^2 → w^2 + 576 = 676 → w^2 = 100 → w = 10 cm.",
+        "Perimeter = 2 × 24 + 2 × 10 = 48 + 20 = 68 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "60",
+          "feedback": "60 is the perimeter of one half-rectangle triangle (10 + 24 + 26). Add all four edges of the rectangle."
+        },
+        {
+          "answer": "240",
+          "feedback": "240 is the area (24 × 10). The question asks for the perimeter."
+        },
+        {
+          "answer": "34",
+          "feedback": "34 is only one length plus one width. Include all four sides."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A right triangle has legs of 5 feet and 9 feet. What is its perimeter, in feet? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "24.3",
+      "hints": [
+        "First find the hypotenuse: c^2 = 5^2 + 9^2 = 106.",
+        "Find √106 ≈ 10.2956..., add 5 + 9, and round once at the end."
+      ],
+      "solution": [
+        "c^2 = 5^2 + 9^2 = 25 + 81 = 106, so c = √106 ≈ 10.2956 feet.",
+        "Perimeter = 5 + 9 + 10.2956 = 24.2956 feet.",
+        "Rounded to the nearest tenth, the perimeter is 24.3 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "10.3",
+          "feedback": "10.3 feet is only the hypotenuse. Add the two legs (5 and 9) for the perimeter."
+        },
+        {
+          "answer": "22.5",
+          "feedback": "22.5 is the area ((1/2) × 5 × 9). The question asks for the perimeter."
+        },
+        {
+          "answer": "24.2",
+          "feedback": "Check the hundredths digit of 24.2956...: since 9 is 5 or more, round up."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "An isosceles triangle has two equal sides of 17 inches and a base of 16 inches. What is its area, in square inches?",
+      "kind": "numeric",
+      "answer": "120",
+      "hints": [
+        "Drop a perpendicular height to cut the 16-inch base in half: 16 ÷ 2 = 8 inches.",
+        "Find h from 8^2 + h^2 = 17^2, then multiply (1/2) × 16 × h."
+      ],
+      "solution": [
+        "Half of the base is 16 ÷ 2 = 8 inches.",
+        "8^2 + h^2 = 17^2 → 64 + h^2 = 289 → h^2 = 225 → h = 15 inches.",
+        "Area = (1/2) × 16 × 15 = 120 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "136",
+          "feedback": "136 uses the slanted 17-inch side as the height. First find the perpendicular height h."
+        },
+        {
+          "answer": "60",
+          "feedback": "60 is the area of only half the triangle. Use the full 16-inch base."
+        },
+        {
+          "answer": "15",
+          "feedback": "15 inches is the height. Multiply (1/2) × base × height to get the area."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A garden bed is shaped like a right triangle with a hypotenuse of 15 feet and one leg of 9 feet. Wooden edging costs $4 per foot around the entire perimeter. How much will the edging cost, in dollars?",
+      "kind": "numeric",
+      "answer": "144",
+      "hints": [
+        "First find the missing leg from 9^2 + b^2 = 15^2.",
+        "Add all three sides to get the perimeter, then multiply by $4 per foot."
+      ],
+      "solution": [
+        "9^2 + b^2 = 15^2 → 81 + b^2 = 225 → b^2 = 144 → b = 12 feet.",
+        "Perimeter = 9 + 12 + 15 = 36 feet.",
+        "Total cost = 36 × 4 = 144 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "36",
+          "feedback": "36 feet is the perimeter. Multiply by $4 per foot to find the total cost."
+        },
+        {
+          "answer": "216",
+          "feedback": "Check whether you found the area (54) instead of the perimeter (36) before multiplying by 4."
+        },
+        {
+          "answer": "96",
+          "feedback": "Include all three sides of the garden bed (9, 12, and 15) in the perimeter."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A triangular attic gable on a cabin is an isosceles triangle with two equal rafters of 15 feet and a horizontal base of 18 feet. How many square feet of siding are needed to cover the gable?",
+      "kind": "numeric",
+      "answer": "108",
+      "hints": [
+        "Split the 18-foot base in half (9 feet) to form two right triangles.",
+        "Solve 9^2 + h^2 = 15^2 for the height h, then compute (1/2) × 18 × h."
+      ],
+      "solution": [
+        "Half of the base is 18 ÷ 2 = 9 feet.",
+        "9^2 + h^2 = 15^2 → 81 + h^2 = 225 → h^2 = 144 → h = 12 feet.",
+        "Area = (1/2) × 18 × 12 = 108 square feet."
+      ],
+      "wrong": [
+        {
+          "answer": "135",
+          "feedback": "135 uses the 15-foot slanted rafter as the height. First solve for the vertical height h."
+        },
+        {
+          "answer": "54",
+          "feedback": "54 square feet covers only half of the gable. Use the full 18-foot base."
+        },
+        {
+          "answer": "216",
+          "feedback": "Don't forget the 1/2 in the triangle area formula."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A drone launches from a soccer field, flies 120 meters straight east, then 70 meters straight north, and finally flies straight back along a diagonal to the launch spot. What is the total distance the drone flies, in meters? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "328.9",
+      "hints": [
+        "East and north meet at a 90° angle, so find the diagonal return leg with 120^2 + 70^2 = c^2.",
+        "Add 120 + 70 + √19,300, then round once to the nearest tenth."
+      ],
+      "solution": [
+        "Return leg: c^2 = 120^2 + 70^2 = 14,400 + 4,900 = 19,300.",
+        "c = √19,300 ≈ 138.9244 meters.",
+        "Total distance = 120 + 70 + 138.9244 = 328.9244 meters.",
+        "Rounded to the nearest tenth, the drone flies 328.9 meters."
+      ],
+      "wrong": [
+        {
+          "answer": "138.9",
+          "feedback": "138.9 meters is only the diagonal return flight. Add the first two legs (120 m and 70 m) too."
+        },
+        {
+          "answer": "190",
+          "feedback": "190 meters is only the trip out (120 + 70). Include the diagonal flight back."
+        },
+        {
+          "answer": "329.0",
+          "feedback": "Check the hundredths digit of 328.9244...: since 2 is less than 5, round down."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why can you NOT use one of the two equal slanted sides of an isosceles triangle as the height in Area = (1/2) × base × height?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The height must meet the base at a 90° angle, whereas the slanted side is the hypotenuse of a half-triangle and is longer than the height.",
+        "An isosceles triangle does not have a height, so you must multiply all three sides together.",
+        "The slanted side is always shorter than the height, so it gives a negative area.",
+        "You can only use the area formula when all three sides have equal lengths."
+      ],
+      "answer": "The height must meet the base at a 90° angle, whereas the slanted side is the hypotenuse of a half-triangle and is longer than the height.",
+      "hints": [
+        "Think about the angle between a triangle's base and its true height.",
+        "In the right triangle formed by dropping the height, which side is the hypotenuse?"
+      ],
+      "solution": [
+        "Area = (1/2) × base × height requires the perpendicular height (at 90° to the base).",
+        "The slanted side is the hypotenuse across from that 90° angle, so it is longer than the vertical height."
+      ],
+      "wrong": [
+        {
+          "answer": "An isosceles triangle does not have a height, so you must multiply all three sides together.",
+          "feedback": "Every triangle has a perpendicular height from its base to the opposite vertex."
+        },
+        {
+          "answer": "The slanted side is always shorter than the height, so it gives a negative area.",
+          "feedback": "The hypotenuse is always the longest side of a right triangle, so the slanted side is longer than the height."
+        },
+        {
+          "answer": "You can only use the area formula when all three sides have equal lengths.",
+          "feedback": "Area = (1/2) × base × height works for every triangle, as long as the height is perpendicular to the base."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "To solve a two-step problem, Elena first finds x = √20 ≈ 4.5, and then plugs 4.5 into x^2 + 6^2 = c^2. Why is it better to keep x^2 = 20 exact instead of using 4.5?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Rounding √20 to 4.5 introduces rounding error: 4.5^2 = 20.25 instead of 20, which changes c.",
+        "Taking a square root twice always reverses the inequality sign.",
+        "4.5 is less than √20, so c would come out negative.",
+        "You are never allowed to square a decimal number in the Pythagorean theorem."
+      ],
+      "answer": "Rounding √20 to 4.5 introduces rounding error: 4.5^2 = 20.25 instead of 20, which changes c.",
+      "hints": [
+        "Compare (√20)^2 with 4.5^2.",
+        "Wait to round until the final step so small inaccuracies don't grow."
+      ],
+      "solution": [
+        "Exact: x^2 = 20, so c^2 = 20 + 36 = 56 and c = √56 ≈ 7.48.",
+        "Using rounded 4.5 gives 20.25 + 36 = 56.25, which shifts the result before you even finish."
+      ],
+      "wrong": [
+        {
+          "answer": "Taking a square root twice always reverses the inequality sign.",
+          "feedback": "There is no inequality sign here—the issue is rounding too early."
+        },
+        {
+          "answer": "4.5 is less than √20, so c would come out negative.",
+          "feedback": "4.5^2 = 20.25 is actually slightly larger than 20, and neither makes c negative."
+        },
+        {
+          "answer": "You are never allowed to square a decimal number in the Pythagorean theorem.",
+          "feedback": "Decimals work fine in a^2 + b^2 = c^2—the only problem is rounding an intermediate value early."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A 25-foot extension ladder leans against a wall with its base 7 feet from the wall on level ground. How high up the wall does the ladder reach, in feet?",
+      "kind": "numeric",
+      "answer": "24",
+      "hints": [
+        "The 25-foot ladder is the hypotenuse: 7^2 + h^2 = 25^2.",
+        "Compute 625 − 49 = 576, then take the square root."
+      ],
+      "solution": [
+        "7^2 + h^2 = 25^2 → 49 + h^2 = 625.",
+        "h^2 = 625 − 49 = 576.",
+        "h = √576 = 24 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "Square 25 and 7 before subtracting instead of doing 25 − 7."
+        },
+        {
+          "answer": "26",
+          "feedback": "The 25-foot ladder is the hypotenuse, so subtract 49 from 625 instead of adding."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A rectangular tablet screen is 10 inches wide and 6 inches tall. What is the length of its diagonal, in inches? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "11.7",
+      "hints": [
+        "The width and height are the two legs: 10^2 + 6^2 = d^2.",
+        "Compute √136 and round to one decimal place."
+      ],
+      "solution": [
+        "10^2 + 6^2 = d^2 → 100 + 36 = 136 = d^2.",
+        "d = √136 ≈ 11.6619...",
+        "Rounded to the nearest tenth, the diagonal is 11.7 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "Both 10 inches and 6 inches are legs, so add 100 + 36 instead of subtracting."
+        },
+        {
+          "answer": "11.6",
+          "feedback": "Check the hundredths digit of √136 ≈ 11.6619...: since 6 is 5 or more, round up."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A flower bed is an isosceles trapezoid with parallel bases of 10 cm and 18 cm, and both slanted sides equal to 10 cm. What is the area of the flower bed, in square centimeters? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "128.3",
+      "hints": [
+        "Drop a perpendicular height from each end of the 10 cm top base. That cuts the 18 cm bottom base into a 10 cm middle piece and two equal end triangles.",
+        "Each end triangle has a base of (18 − 10) ÷ 2 = 4 cm and a hypotenuse of 10 cm. Find h = √84, then use Area = ((10 + 18) ÷ 2) × h and round at the end."
+      ],
+      "solution": [
+        "Splitting off a 10 cm middle rectangle leaves 18 − 10 = 8 cm, divided equally between two right triangles: 8 ÷ 2 = 4 cm each.",
+        "Find the height: 4^2 + h^2 = 10^2 → 16 + h^2 = 100 → h^2 = 84 → h = √84 ≈ 9.16515 cm.",
+        "Trapezoid area = ((10 + 18) ÷ 2) × 9.16515 = 14 × 9.16515 = 128.312...",
+        "Rounded to the nearest tenth, the area is 128.3 square cm."
+      ],
+      "wrong": [
+        {
+          "answer": "140",
+          "feedback": "140 uses the 10 cm slanted side as the height. Drop a perpendicular height and solve for h first."
+        },
+        {
+          "answer": "84",
+          "feedback": "Check whether you forgot to take the square root of 84 for the height, or used 8 cm instead of 4 cm for each end triangle's base."
+        },
+        {
+          "answer": "128.8",
+          "feedback": "Keep extra digits for √84 ≈ 9.165... before multiplying by 14, instead of rounding √84 to 9.2 early."
+        }
+      ]
+    }
+  ]
+}
