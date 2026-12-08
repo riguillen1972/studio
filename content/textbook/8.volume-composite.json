@@ -1,0 +1,701 @@
+{
+  "version": 2,
+  "skill_id": "8.volume-composite",
+  "title": "Volume of composite solids",
+  "hook": "A farm grain silo is a tall cylinder topped with a rounded dome, and an ice cream cone holds a cone of waffle topped with a half-sphere scoop. Neither one matches a single volume formula on its own—each is built by joining (or carving out) shapes you already know. How can you break any composite solid into pieces and find its exact volume?",
+  "goal": "I can find the volume of composite solids made from cylinders, cones, hemispheres, and prisms—including solids with missing heights or cut-out holes—using 3.14 for π.",
+  "vocabulary": [
+    {
+      "term": "composite solid",
+      "meaning": "a 3D figure formed by combining or subtracting two or more basic solids such as cylinders, cones, hemispheres, and prisms",
+      "example": "A rocket model made from a cylinder body and a cone nose is a composite solid."
+    },
+    {
+      "term": "hemisphere",
+      "meaning": "exact half of a sphere, with volume V = (2/3) × π × r^3",
+      "example": "A dome with radius 3 feet has volume (2/3) × 3.14 × 27 = 56.52 cubic feet."
+    },
+    {
+      "term": "total height",
+      "meaning": "the full height from bottom to top of stacked solids, equal to the sum of the heights of each stacked part",
+      "example": "If a cylinder-and-dome silo is 26 ft tall and the dome has radius 5 ft, the cylinder height is 26 − 5 = 21 ft."
+    },
+    {
+      "term": "cut-out (cavity)",
+      "meaning": "an empty hole or space removed from inside a solid, found by subtracting its volume from the outer solid",
+      "example": "Drilling a cylindrical tunnel through a wooden block subtracts the cylinder's volume from the block's volume."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A paper funnel shaped like a cone has a radius of 6 cm and a height of 10 cm. What is its volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "376.8",
+      "hints": [
+        "Use the cone volume formula: V = (1/3) × π × r^2 × h.",
+        "Square 6 first (6^2 = 36), then compute (1/3) × 3.14 × 36 × 10."
+      ],
+      "solution": [
+        "r^2 = 6 × 6 = 36.",
+        "V = (1/3) × 3.14 × 36 × 10 = 3.14 × 12 × 10 = 3.14 × 120 = 376.8 cubic cm."
+      ],
+      "wrong": [
+        {
+          "answer": "1130.4",
+          "feedback": "1130.4 is the volume of a cylinder with those dimensions. Remember the 1/3 factor for a cone."
+        },
+        {
+          "answer": "62.8",
+          "feedback": "Check 6^2: squaring 6 gives 36, not 6."
+        }
+      ]
+    },
+    {
+      "question": "A solid glass paperweight is a sphere with a diameter of 8 cm. What is its volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "267.9",
+      "hints": [
+        "Cut the diameter 8 cm in half to get the radius r, then use V = (4/3) × π × r^3.",
+        "With r = 4 cm, cube 4 first (4^3 = 64), then multiply by (4/3) × 3.14."
+      ],
+      "solution": [
+        "Radius: r = 8 ÷ 2 = 4 cm.",
+        "r^3 = 4 × 4 × 4 = 64.",
+        "V = (4/3) × 3.14 × 64 = 803.84 ÷ 3 = 267.946... cubic cm.",
+        "Rounded to the nearest tenth: 267.9."
+      ],
+      "wrong": [
+        {
+          "answer": "2143.6",
+          "feedback": "2143.6 used the full diameter 8 as the radius. Divide the diameter by 2 first."
+        },
+        {
+          "answer": "134",
+          "feedback": "134 is half of a sphere (a hemisphere). A full sphere uses 4/3 rather than 2/3."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Splitting a composite solid and adding volumes",
+      "read": [
+        "When you see a **composite solid**, your first move is to slice it in your mind into shapes whose volume formulas you already know: **cylinders**, **cones**, **hemispheres**, and **prisms**.",
+        "Watch two details before you calculate. First, check whether each measurement gives a **radius** or a **diameter** (half the width across gives `r`). Second, remember that a **hemisphere** is half a sphere, so its formula uses **`(2/3) × π × r^3`** instead of `4/3`.",
+        "Find each piece's volume separately while keeping all decimal digits, then **add the volumes together** and round only at the very end."
+      ],
+      "model": {
+        "caption": "Formulas for common composite building blocks",
+        "rows": [
+          ["Piece", "Formula", "Watch out for"],
+          ["Cylinder", "V = π × r^2 × h", "Square r; use cylinder height only"],
+          ["Cone", "V = (1/3) × π × r^2 × h", "Include the 1/3 factor"],
+          ["Hemisphere", "V = (2/3) × π × r^3", "Use 2/3 (half of 4/3) and cube r"],
+          ["Rectangular prism", "V = l × w × h", "Check if a half-cylinder sits on top"]
+        ]
+      },
+      "example": {
+        "problem": "An ice cream treat is a waffle cone of radius 3 cm and height 10 cm, topped with a hemisphere scoop of radius 3 cm. What is the total volume? Use 3.14 for π. Round to the nearest tenth.",
+        "steps": [
+          {
+            "say": "Split the solid into two pieces: a cone (r = 3, h = 10) and a hemisphere (r = 3).",
+            "why": "Naming each shape picks the exact formula you need."
+          },
+          {
+            "say": "Find the cone's volume: (1/3) × 3.14 × 3^2 × 10 = (1/3) × 3.14 × 9 × 10 = 3.14 × 30 = 94.2 cm^3.",
+            "why": "Notice (1/3) × 9 = 3 makes the multiplication clean."
+          },
+          {
+            "say": "Find the hemisphere's volume: (2/3) × 3.14 × 3^3 = (2/3) × 3.14 × 27 = 3.14 × 18 = 56.52 cm^3.",
+            "why": "A hemisphere is half a sphere, so use 2/3 and cube the radius."
+          },
+          {
+            "say": "Add and round to the nearest tenth: 94.2 + 56.52 = 150.72 → 150.7 cubic cm.",
+            "why": "Wait until the final total before rounding."
+          }
+        ],
+        "answer": "The total volume is about 150.7 cubic centimeters."
+      },
+      "try_it": [
+        {
+          "question": "A model lighthouse is a cylinder of radius 4 cm and height 9 cm, topped with a cone of radius 4 cm and height 6 cm. What is its total volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "552.6",
+          "hints": [
+            "Find the cylinder volume (3.14 × 4^2 × 9) and the cone volume ((1/3) × 3.14 × 4^2 × 6) separately.",
+            "Add 452.16 + 100.48, then round to the nearest tenth."
+          ],
+          "solution": [
+            "Cylinder: 3.14 × 16 × 9 = 452.16 cm^3.",
+            "Cone: (1/3) × 3.14 × 16 × 6 = 3.14 × 32 = 100.48 cm^3.",
+            "Total: 452.16 + 100.48 = 552.64 cm^3.",
+            "Rounded to the nearest tenth: 552.6."
+          ],
+          "wrong": [
+            {
+              "answer": "753.6",
+              "feedback": "753.6 forgot the 1/3 factor on the cone on top."
+            },
+            {
+              "answer": "351.7",
+              "feedback": "This solid combines both shapes, so add the cone and cylinder volumes rather than subtracting."
+            }
+          ]
+        },
+        {
+          "question": "A backyard propane tank is a cylinder with a hemisphere on each end (making one full sphere together). Its radius is 2 feet, and the cylindrical middle is 5 feet long. What is the total volume, in cubic feet? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "96.3",
+          "hints": [
+            "Two matching hemispheres on the ends add up to one full sphere of radius 2 feet.",
+            "Compute cylinder (3.14 × 2^2 × 5) plus sphere ((4/3) × 3.14 × 2^3)."
+          ],
+          "solution": [
+            "Cylinder: 3.14 × 4 × 5 = 62.8 ft^3.",
+            "Two hemispheres = one sphere: (4/3) × 3.14 × 8 = 100.48 ÷ 3 = 33.493... ft^3.",
+            "Total: 62.8 + 33.493... = 96.293... ft^3.",
+            "Rounded to the nearest tenth: 96.3."
+          ],
+          "wrong": [
+            {
+              "answer": "79.5",
+              "feedback": "79.5 added only ONE hemisphere instead of one on each end."
+            },
+            {
+              "answer": "62.8",
+              "feedback": "62.8 is only the cylindrical middle. Add both rounded ends too."
+            }
+          ]
+        }
+      ],
+      "mentor": "Name each piece first, write its formula, and keep extra decimal digits until the very last step before rounding!"
+    },
+    {
+      "heading": "Finding a missing height before you compute",
+      "read": [
+        "Often a problem gives the **total height** of a stacked solid instead of telling you each part's height separately. Before plugging numbers into any formula, subtract to find the missing height!",
+        "Here is a key fact about a **hemisphere sitting on top**: the height of a hemisphere from its flat circular base up to its highest point equals its **radius `r`**. So if a cylinder-and-dome silo has total height `H`, the cylinder's height is **`H − r`**.",
+        "You can also combine curved solids with **prisms**, such as a rectangular mailbox topped with a half-cylinder. Multiply `l × w × h` for the prism and `0.5 × π × r^2 × h` for the half-cylinder, then add."
+      ],
+      "model": {
+        "caption": "Splitting total height H when shapes are stacked",
+        "rows": [
+          ["Stacked solid", "Top piece height", "Bottom cylinder height"],
+          ["Cylinder + hemisphere dome", "r (the radius)", "Total height − r"],
+          ["Cylinder + cone roof", "Cone height (given)", "Total height − cone height"],
+          ["Rectangular prism + half-cylinder", "r (half of prism width)", "Prism height (given separately)"]
+        ]
+      },
+      "example": {
+        "problem": "A grain silo is a cylinder topped by a hemisphere dome. The silo is 10 feet wide across (diameter = 10 ft) and has a total height of 26 feet. What is its volume? Use 3.14 for π. Round to the nearest tenth.",
+        "steps": [
+          {
+            "say": "Halve the diameter to find the radius: r = 10 ÷ 2 = 5 feet.",
+            "why": "All volume formulas need the radius, not the diameter."
+          },
+          {
+            "say": "Find the cylinder's height by subtracting the dome's height (r = 5 ft): h = 26 − 5 = 21 feet.",
+            "why": "A hemisphere rises straight up by 1 radius from the top of the cylinder."
+          },
+          {
+            "say": "Compute both volumes: cylinder = 3.14 × 5^2 × 21 = 1,648.5 ft^3; hemisphere = (2/3) × 3.14 × 5^3 = 261.666... ft^3.",
+            "why": "Use 21 ft for the cylinder height and 2/3 for the hemisphere."
+          },
+          {
+            "say": "Add and round: 1,648.5 + 261.666... = 1,910.166... → 1,910.2 cubic feet.",
+            "why": "Keep full precision until adding, then round to the nearest tenth."
+          }
+        ],
+        "answer": "The silo holds about 1,910.2 cubic feet."
+      },
+      "try_it": [
+        {
+          "question": "A glass salt shaker is a cylinder topped with a hemisphere cap. Its radius is 3 cm, and the total height from base to top is 11 cm. What is its total volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "282.6",
+          "hints": [
+            "The hemisphere cap has height equal to the radius (3 cm), so subtract 3 from 11 to get the cylinder's height.",
+            "Compute cylinder (r = 3, h = 8) plus hemisphere (r = 3)."
+          ],
+          "solution": [
+            "Cylinder height: 11 − 3 = 8 cm.",
+            "Cylinder: 3.14 × 3^2 × 8 = 3.14 × 72 = 226.08 cm^3.",
+            "Hemisphere: (2/3) × 3.14 × 3^3 = 56.52 cm^3.",
+            "Total: 226.08 + 56.52 = 282.6 cubic cm."
+          ],
+          "wrong": [
+            {
+              "answer": "367.4",
+              "feedback": "367.4 used 11 cm as the cylinder height. Subtract the 3 cm hemisphere height from 11 first."
+            },
+            {
+              "answer": "339.1",
+              "feedback": "Check the hemisphere factor: half a sphere uses 2/3, not 4/3."
+            }
+          ]
+        },
+        {
+          "question": "A wooden mailbox has a rectangular prism base (4 inches wide, 10 inches long, 5 inches tall) topped by a half-cylinder running the 10-inch length with diameter 4 inches. What is the total volume, in cubic inches? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "262.8",
+          "hints": [
+            "Find the prism volume (4 × 10 × 5), then find half of a cylinder with radius 2 inches and length 10 inches.",
+            "Prism = 200; half-cylinder = 0.5 × 3.14 × 2^2 × 10."
+          ],
+          "solution": [
+            "Rectangular prism: 4 × 10 × 5 = 200 cubic inches.",
+            "Half-cylinder radius: 4 ÷ 2 = 2 inches; length (height) = 10 inches.",
+            "Half-cylinder: 0.5 × 3.14 × 4 × 10 = 62.8 cubic inches.",
+            "Total: 200 + 62.8 = 262.8 cubic inches."
+          ],
+          "wrong": [
+            {
+              "answer": "325.6",
+              "feedback": "325.6 added a full cylinder on top. The roof is a half-cylinder, so multiply the cylinder volume by 0.5."
+            },
+            {
+              "answer": "451.2",
+              "feedback": "Check the radius of the half-cylinder: cut the 4-inch diameter in half to get r = 2 inches."
+            }
+          ]
+        }
+      ],
+      "mentor": "Remember that a hemisphere rises up by its radius r, not its diameter! Sketching a quick side view helps you subtract the right piece."
+    },
+    {
+      "heading": "Subtracting cut-outs and hollow spaces",
+      "read": [
+        "Not every composite solid is built by adding—sometimes material is **drilled out or carved away**, or a solid object sits **inside** a container and takes up space.",
+        "When part of a solid is missing or occupied, find the **outer volume** first, find the **inner (removed) volume**, and **subtract**: `Remaining volume = Outer − Inner`.",
+        "Think of a thick metal pipe (outer cylinder minus inner hollow cylinder) or water poured around marbles in a jar (jar volume minus marble volume)."
+      ],
+      "model": {
+        "caption": "When to add vs. when to subtract",
+        "rows": [
+          ["Situation", "Action", "Example"],
+          ["Pieces joined together", "Add volumes", "Cone topped with a hemisphere scoop"],
+          ["Hole or cavity carved out", "Subtract inner from outer", "Wooden block with a cylindrical hole"],
+          ["Empty space around an object", "Subtract object from container", "Water filling a jar around a sphere"]
+        ]
+      },
+      "example": {
+        "problem": "A square wooden block measures 8 cm by 8 cm by 10 cm tall. A cylindrical hole of radius 2 cm is drilled straight through its 10 cm height. How much wood remains? Use 3.14 for π. Round to the nearest tenth.",
+        "steps": [
+          {
+            "say": "Find the outer rectangular prism's volume: 8 × 8 × 10 = 640 cm^3.",
+            "why": "Start with the full solid block before the hole is drilled."
+          },
+          {
+            "say": "Find the cylindrical hole's volume: 3.14 × 2^2 × 10 = 3.14 × 4 × 10 = 125.6 cm^3.",
+            "why": "The drill removes a cylinder of radius 2 cm and height 10 cm."
+          },
+          {
+            "say": "Subtract the hole from the block: 640 − 125.6 = 514.4 cubic cm.",
+            "why": "Removing material means subtracting its volume."
+          }
+        ],
+        "answer": "514.4 cubic centimeters of wood remain."
+      },
+      "try_it": [
+        {
+          "question": "A cylindrical brass weight has radius 4 cm and height 9 cm, with a cone-shaped hollow (radius 3 cm, height 5 cm) carved into the bottom. What is the volume of the remaining brass, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "405.1",
+          "hints": [
+            "Compute the full cylinder (r = 4, h = 9) and subtract the cone hollow (r = 3, h = 5).",
+            "Cylinder = 452.16; cone = (1/3) × 3.14 × 9 × 5 = 47.1."
+          ],
+          "solution": [
+            "Cylinder: 3.14 × 16 × 9 = 452.16 cm^3.",
+            "Cone hollow: (1/3) × 3.14 × 9 × 5 = 3.14 × 15 = 47.1 cm^3.",
+            "Remaining: 452.16 − 47.1 = 405.06 cm^3.",
+            "Rounded to the nearest tenth: 405.1."
+          ],
+          "wrong": [
+            {
+              "answer": "499.3",
+              "feedback": "499.3 added the cone instead of subtracting it. Because the cone is carved out, subtract its volume."
+            },
+            {
+              "answer": "310.9",
+              "feedback": "310.9 forgot the 1/3 factor in the cone volume formula."
+            }
+          ]
+        },
+        {
+          "question": "A solid plastic sphere of radius 4 cm sits inside a cylindrical vase of radius 5 cm and height 12 cm. Water fills the rest of the vase to the brim. How many cubic centimeters of water are in the vase? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "674.1",
+          "hints": [
+            "Find the vase's cylinder volume (r = 5, h = 12) and subtract the sphere's volume (r = 4).",
+            "Cylinder = 942; sphere = (4/3) × 3.14 × 64 = 267.946..."
+          ],
+          "solution": [
+            "Cylinder vase: 3.14 × 25 × 12 = 942 cm^3.",
+            "Plastic sphere: (4/3) × 3.14 × 64 = 267.946... cm^3.",
+            "Water volume: 942 − 267.946... = 674.053... cm^3.",
+            "Rounded to the nearest tenth: 674.1."
+          ],
+          "wrong": [
+            {
+              "answer": "1209.9",
+              "feedback": "The sphere takes up space inside the vase, so subtract the sphere's volume from the vase's volume."
+            },
+            {
+              "answer": "808",
+              "feedback": "808 subtracted a hemisphere (2/3) instead of a full sphere (4/3)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Ask yourself: 'Was this piece glued on, or scooped out?' Glued on means add; scooped out means subtract."
+    }
+  ],
+  "mistake": {
+    "problem": "Devon found the volume of a silo (a cylinder topped by a hemisphere) with diameter 10 feet and total height 20 feet (using 3.14 for π).",
+    "work": [
+      "Cylinder: V = 3.14 × 10^2 × 20 = 6,280 ft^3",
+      "Hemisphere: V = (2/3) × 3.14 × 10^3 = 2,093.3 ft^3",
+      "Total: 6,280 + 2,093.3 = 8,373.3 ft^3"
+    ],
+    "what_went_wrong": "Devon made two classic slips: he plugged the diameter 10 in as the radius (instead of r = 5), and he used the total height 20 for the cylinder without subtracting the hemisphere's height (5 ft).",
+    "fix": "First halve the diameter: r = 10 ÷ 2 = 5 ft. Then subtract the dome height from the total height: cylinder h = 20 − 5 = 15 ft. Now cylinder = 3.14 × 25 × 15 = 1,177.5 ft^3 and hemisphere = (2/3) × 3.14 × 125 ≈ 261.67 ft^3, for a total of about 1,439.2 cubic feet."
+  },
+  "summary": [
+    "Break any composite solid into cylinders, cones, hemispheres, and prisms, and check whether each given width is a radius or a diameter.",
+    "When a solid gives total height, subtract the top piece's height (for a hemisphere, that height equals its radius r) to find the cylinder's height.",
+    "Add volumes when pieces are joined together; subtract the inner volume from the outer volume when a hole is drilled or an object sits inside."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A toy rocket is a cylinder of radius 3 cm and height 12 cm, topped by a cone of radius 3 cm and height 5 cm. What is its total volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "386.2",
+      "hints": [
+        "Add the cylinder volume (r = 3, h = 12) and the cone volume (r = 3, h = 5).",
+        "Cylinder = 339.12 and cone = 47.1."
+      ],
+      "solution": [
+        "Cylinder: 3.14 × 9 × 12 = 339.12 cm^3.",
+        "Cone: (1/3) × 3.14 × 9 × 5 = 47.1 cm^3.",
+        "Total: 339.12 + 47.1 = 386.22 → 386.2 cubic cm."
+      ],
+      "wrong": [
+        {
+          "answer": "480.4",
+          "feedback": "480.4 forgot the 1/3 factor for the cone on top."
+        },
+        {
+          "answer": "292",
+          "feedback": "The cone is attached on top rather than carved out, so add the two volumes."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A stone garden post is a cylinder topped by a hemisphere. Its diameter is 6 inches and its total height is 10 inches. What is its total volume, in cubic inches? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "254.3",
+      "hints": [
+        "First find the radius r = 6 ÷ 2 = 3 in, then subtract r from the total height 10 in to get the cylinder height.",
+        "Use cylinder height h = 7 in and hemisphere radius r = 3 in."
+      ],
+      "solution": [
+        "Radius: r = 6 ÷ 2 = 3 inches.",
+        "Cylinder height: 10 − 3 = 7 inches.",
+        "Cylinder: 3.14 × 9 × 7 = 197.82 in^3.",
+        "Hemisphere: (2/3) × 3.14 × 27 = 56.52 in^3.",
+        "Total: 197.82 + 56.52 = 254.34 → 254.3 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "339.1",
+          "feedback": "339.1 used 10 inches as the cylinder height. Subtract the 3-inch hemisphere height first."
+        },
+        {
+          "answer": "1017.4",
+          "feedback": "Check the radius: 6 inches is the diameter, so cut it in half to get r = 3."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A grain hopper is a cylinder of diameter 8 feet and height 6 feet, resting on an upside-down cone of diameter 8 feet and height 9 feet. What is its total volume, in cubic feet? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "452.2",
+      "hints": [
+        "Cut the 8-foot diameter in half to get r = 4 feet for both shapes.",
+        "Cylinder = 3.14 × 16 × 6; cone = (1/3) × 3.14 × 16 × 9."
+      ],
+      "solution": [
+        "Radius: r = 8 ÷ 2 = 4 feet.",
+        "Cylinder: 3.14 × 16 × 6 = 301.44 ft^3.",
+        "Cone: (1/3) × 3.14 × 16 × 9 = 3.14 × 48 = 150.72 ft^3.",
+        "Total: 301.44 + 150.72 = 452.16 → 452.2 cubic feet."
+      ],
+      "wrong": [
+        {
+          "answer": "753.6",
+          "feedback": "Remember the 1/3 factor in the cone volume formula."
+        },
+        {
+          "answer": "1808.6",
+          "feedback": "8 feet is the diameter across, so use radius r = 4 feet."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A hollow concrete pipe is 10 cm long, with an outer radius of 5 cm and an inner hollow radius of 3 cm. What is the volume of concrete in the pipe, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "502.4",
+      "hints": [
+        "Subtract the inner hollow cylinder (r = 3, h = 10) from the outer cylinder (r = 5, h = 10).",
+        "Outer = 785; inner = 282.6."
+      ],
+      "solution": [
+        "Outer cylinder: 3.14 × 25 × 10 = 785 cm^3.",
+        "Inner hollow cylinder: 3.14 × 9 × 10 = 282.6 cm^3.",
+        "Concrete volume: 785 − 282.6 = 502.4 cubic cm."
+      ],
+      "wrong": [
+        {
+          "answer": "125.6",
+          "feedback": "You cannot subtract radii before squaring (5 − 3 = 2, 2^2 = 4). Find each cylinder's volume first, then subtract."
+        },
+        {
+          "answer": "1067.6",
+          "feedback": "The inner cylinder is hollow empty space, so subtract it instead of adding."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "At a summer festival, a snow-cone stand packs shaved ice to fill a paper cone (diameter 6 cm, height 8 cm) and adds a matching hemisphere dome of shaved ice on top. How many cubic centimeters of shaved ice are in 10 snow cones? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "1318.8",
+      "hints": [
+        "First find the volume of ONE snow cone (cone + hemisphere with r = 3 cm).",
+        "Cone = 75.36 cm^3 and hemisphere = 56.52 cm^3. Multiply one snow cone's exact volume by 10."
+      ],
+      "solution": [
+        "Radius: r = 6 ÷ 2 = 3 cm.",
+        "Cone: (1/3) × 3.14 × 9 × 8 = 75.36 cm^3.",
+        "Hemisphere: (2/3) × 3.14 × 27 = 56.52 cm^3.",
+        "One snow cone: 75.36 + 56.52 = 131.88 cm^3.",
+        "10 snow cones: 131.88 × 10 = 1,318.8 cubic cm."
+      ],
+      "wrong": [
+        {
+          "answer": "131.9",
+          "feedback": "131.9 is the volume of 1 snow cone. The question asks for 10 snow cones."
+        },
+        {
+          "answer": "1884",
+          "feedback": "1884 used a full sphere on top instead of a hemisphere (half a sphere)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A curved-roof greenhouse has a rectangular prism lower room (10 feet wide, 20 feet long, 8 feet tall) topped by a half-cylinder roof running along its 20-foot length with diameter 10 feet. What is the total volume inside the greenhouse, in cubic feet? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "2385",
+      "hints": [
+        "Find the prism volume (10 × 20 × 8), then add half of a cylinder with radius 5 ft and length 20 ft.",
+        "Prism = 1,600 ft^3; half-cylinder = 0.5 × 3.14 × 25 × 20."
+      ],
+      "solution": [
+        "Rectangular room: 10 × 20 × 8 = 1,600 ft^3.",
+        "Half-cylinder radius: 10 ÷ 2 = 5 ft; length = 20 ft.",
+        "Half-cylinder roof: 0.5 × 3.14 × 25 × 20 = 785 ft^3.",
+        "Total volume: 1,600 + 785 = 2,385 cubic feet."
+      ],
+      "wrong": [
+        {
+          "answer": "3170",
+          "feedback": "3170 added a full cylinder on top. The greenhouse roof is a half-cylinder, so multiply the cylinder volume by 0.5."
+        },
+        {
+          "answer": "1600",
+          "feedback": "1600 is only the rectangular lower room. Add the half-cylinder roof too."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A machinist drills a cylindrical bolt hole of diameter 4 cm straight through the 4 cm thickness of a rectangular brass plate (10 cm long, 6 cm wide, 4 cm thick). If she makes 5 identical drilled plates, what is the total volume of brass in all 5 plates, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "948.8",
+      "hints": [
+        "For ONE plate, subtract the cylindrical hole (r = 2 cm, h = 4 cm) from the rectangular plate (10 × 6 × 4).",
+        "One plate = 240 − 50.24 = 189.76 cm^3. Now multiply by 5 plates."
+      ],
+      "solution": [
+        "Full rectangular plate: 10 × 6 × 4 = 240 cm^3.",
+        "Hole radius: 4 ÷ 2 = 2 cm; thickness h = 4 cm.",
+        "Hole volume: 3.14 × 4 × 4 = 50.24 cm^3.",
+        "One drilled plate: 240 − 50.24 = 189.76 cm^3.",
+        "Five plates: 189.76 × 5 = 948.8 cubic cm."
+      ],
+      "wrong": [
+        {
+          "answer": "189.8",
+          "feedback": "189.8 is the volume of 1 drilled plate. Multiply by 5 plates."
+        },
+        {
+          "answer": "195.2",
+          "feedback": "Wait—check both the hole's radius (half of 4 is 2) and the final step of multiplying by 5 plates."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A silo is built from a cylinder topped by a hemisphere of radius 6 feet, and its total height from floor to peak is 28 feet. Why do you subtract 6 feet from 28 feet to find the cylinder's height?",
+      "kind": "multiple_choice",
+      "choices": [
+        "A hemisphere extends upward from its flat circular base by its radius (6 feet), leaving 28 − 6 = 22 feet for the cylinder.",
+        "A hemisphere always takes up half of any height, so you subtract 6.",
+        "The cylinder's diameter is 6 feet, and height always equals diameter.",
+        "You subtract 6 to remove the thickness of the floor."
+      ],
+      "answer": "A hemisphere extends upward from its flat circular base by its radius (6 feet), leaving 28 − 6 = 22 feet for the cylinder.",
+      "hints": [
+        "Every point on the surface of a hemisphere is the same distance r from the center of its flat base.",
+        "What is the distance straight up from the center of that base to the very top of the dome?"
+      ],
+      "solution": [
+        "Every point on a hemisphere is distance r from the center of its flat base.",
+        "Going straight up from the base to the peak equals 1 radius (6 ft), so the cylinder underneath is 28 − 6 = 22 ft tall."
+      ],
+      "wrong": [
+        {
+          "answer": "A hemisphere always takes up half of any height, so you subtract 6.",
+          "feedback": "A hemisphere's height equals its radius r, not half of the silo's total height."
+        },
+        {
+          "answer": "The cylinder's diameter is 6 feet, and height always equals diameter.",
+          "feedback": "6 feet is the radius (diameter is 12 ft), and a cylinder's height can be any length."
+        },
+        {
+          "answer": "You subtract 6 to remove the thickness of the floor.",
+          "feedback": "The 6 feet comes from the height of the hemisphere dome on top, not floor thickness."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A vitamin capsule is shaped like a cylinder with two matching hemispheres attached at its ends (all sharing radius r). Which shortcut gives the exact volume of the two hemispheres combined?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Treat both hemispheres together as one full sphere: V = (4/3) × π × r^3",
+        "Multiply the hemisphere formula by 1/2: V = (1/3) × π × r^3",
+        "Treat both hemispheres together as a cylinder of height r: V = π × r^3",
+        "Add two cones of height r: V = (2/3) × π × r^2"
+      ],
+      "answer": "Treat both hemispheres together as one full sphere: V = (4/3) × π × r^3",
+      "hints": [
+        "What do two identical halves of a sphere make when you put their flat faces together?",
+        "Add (2/3)πr^3 + (2/3)πr^3."
+      ],
+      "solution": [
+        "Each hemisphere is half of a sphere, so two matching hemispheres form one complete sphere.",
+        "Adding (2/3)πr^3 + (2/3)πr^3 gives (4/3)πr^3."
+      ],
+      "wrong": [
+        {
+          "answer": "Multiply the hemisphere formula by 1/2: V = (1/3) × π × r^3",
+          "feedback": "Two hemispheres are DOUBLE one hemisphere, not half of one."
+        },
+        {
+          "answer": "Treat both hemispheres together as a cylinder of height r: V = π × r^3",
+          "feedback": "Curved ends taper inward, so they hold less than a flat-ended cylinder—two hemispheres form a sphere with factor 4/3, not 1."
+        },
+        {
+          "answer": "Add two cones of height r: V = (2/3) × π × r^2",
+          "feedback": "Volume of a 3D solid needs r^3 (cubic units), not r^2."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A traffic cone has a base diameter of 10 inches and a height of 9 inches. What is its volume, in cubic inches? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "235.5",
+      "hints": [
+        "First cut the 10-inch diameter in half to find r = 5 inches.",
+        "Use the cone formula V = (1/3) × 3.14 × 5^2 × 9."
+      ],
+      "solution": [
+        "Radius: r = 10 ÷ 2 = 5 inches.",
+        "V = (1/3) × 3.14 × 25 × 9 = 3.14 × 25 × 3 = 3.14 × 75 = 235.5 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "706.5",
+          "feedback": "706.5 is a cylinder's volume. Include the 1/3 factor for a cone."
+        },
+        {
+          "answer": "942",
+          "feedback": "942 used the diameter 10 as the radius. Halve the diameter first."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A bowling ball is a sphere with a radius of 5 inches. What is its volume, in cubic inches? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "523.3",
+      "hints": [
+        "Use the sphere formula V = (4/3) × π × r^3.",
+        "Cube 5 first (5^3 = 125), then compute (4/3) × 3.14 × 125."
+      ],
+      "solution": [
+        "r^3 = 5 × 5 × 5 = 125.",
+        "V = (4/3) × 3.14 × 125 = 1,570 ÷ 3 = 523.333... cubic inches.",
+        "Rounded to the nearest tenth: 523.3."
+      ],
+      "wrong": [
+        {
+          "answer": "261.7",
+          "feedback": "261.7 is a hemisphere (2/3). A full sphere uses 4/3."
+        },
+        {
+          "answer": "104.7",
+          "feedback": "Be sure to cube the radius (5^3 = 125) instead of squaring it (5^2 = 25)."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A wooden spinning top has three stacked parts, all 6 cm wide (diameter = 6 cm): a cone point at the bottom (height 4 cm), a cylinder middle, and a hemisphere cap at the top. The total height from tip to top is 17 cm. What is the total volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "376.8",
+      "hints": [
+        "First find the radius (r = 3 cm). The hemisphere cap has height 3 cm and the cone has height 4 cm—subtract both from 17 cm to find the cylinder's height.",
+        "Add cone (r = 3, h = 4), cylinder (r = 3, h = 10), and hemisphere (r = 3)."
+      ],
+      "solution": [
+        "Radius: r = 6 ÷ 2 = 3 cm.",
+        "Hemisphere height = r = 3 cm, and cone height = 4 cm.",
+        "Cylinder height: 17 − 4 − 3 = 10 cm.",
+        "Cone: (1/3) × 3.14 × 9 × 4 = 37.68 cm^3.",
+        "Cylinder: 3.14 × 9 × 10 = 282.6 cm^3.",
+        "Hemisphere: (2/3) × 3.14 × 27 = 56.52 cm^3.",
+        "Total: 37.68 + 282.6 + 56.52 = 376.8 cubic cm."
+      ],
+      "wrong": [
+        {
+          "answer": "489.8",
+          "feedback": "489.8 used 14 cm for the cylinder height without subtracting the 3 cm hemisphere height too."
+        },
+        {
+          "answer": "433.3",
+          "feedback": "Check the hemisphere factor: half a sphere uses 2/3, not 4/3."
+        }
+      ]
+    }
+  ]
+}

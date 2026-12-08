@@ -1,0 +1,801 @@
+{
+  "version": 2,
+  "skill_id": "8.scatter-plots",
+  "title": "Scatter plots and association",
+  "hook": "A middle school track coach writes down how many hours each runner slept last night and their 400-meter dash time in seconds. Earlier in math you plotted single points (x, y) or studied one list of numbers at a time—now you have TWO numbers for every person! How can a table of (x, y) pairs reveal whether two quantities rise together, fall together, curve, clump in groups, or hide a surprise outlier?",
+  "goal": "I can describe the association between two variables (positive, negative, or none; linear or nonlinear) from paired data, and spot clusters and outliers.",
+  "vocabulary": [
+    {
+      "term": "scatter plot",
+      "meaning": "a coordinate graph of paired numerical data (x, y) plotted as individual points to show how two variables relate",
+      "example": "Plotting (hours practiced, free throws made) for 15 players creates a scatter plot."
+    },
+    {
+      "term": "positive / negative association",
+      "meaning": "positive means y tends to increase as x increases; negative means y tends to decrease as x increases; no association means no clear upward or downward trend",
+      "example": "As outdoor temperature rises, hot cocoa sales drop—a negative association."
+    },
+    {
+      "term": "linear vs. nonlinear association",
+      "meaning": "linear means points roughly follow a straight line (steady rate of change); nonlinear means points follow a curved path or change direction",
+      "example": "Square side length vs. square area grows faster each step: (2, 4), (4, 16), (6, 36) is nonlinear."
+    },
+    {
+      "term": "cluster and outlier",
+      "meaning": "a cluster is a tight crowd of points in one region with a gap around it; an outlier is a point lying far away from the overall pattern",
+      "example": "In (1, 60), (2, 68), (3, 75), (4, 83), (5, 22), the point (5, 22) is an outlier."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "On a first-quadrant graph showing (hours studied, quiz score), Maya's point is (4, 88). Starting from (0, 0), how do you plot (4, 88) and what does it mean?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Move 4 units right and 88 units up; Maya studied 4 hours and scored 88.",
+        "Move 88 units right and 4 units up; Maya studied 4 hours and scored 88.",
+        "Move 4 units up and 88 units right; Maya studied 88 hours and scored 4.",
+        "Move 4 units left and 88 units down; Maya studied 4 hours and scored 88."
+      ],
+      "answer": "Move 4 units right and 88 units up; Maya studied 4 hours and scored 88.",
+      "hints": [
+        "In an ordered pair (x, y), the first number x goes along the horizontal axis (right from 0).",
+        "The second number y goes along the vertical axis (up from 0)."
+      ],
+      "solution": [
+        "In (x, y) = (4, 88), x = 4 goes 4 units right (hours studied) and y = 88 goes 88 units up (quiz score)."
+      ],
+      "wrong": [
+        {
+          "answer": "Move 88 units right and 4 units up; Maya studied 4 hours and scored 88.",
+          "feedback": "Always move horizontally (right) for the first coordinate x, then vertically (up) for the second coordinate y."
+        },
+        {
+          "answer": "Move 4 units up and 88 units right; Maya studied 88 hours and scored 4.",
+          "feedback": "The first number (4) is x (hours studied, horizontal) and the second number (88) is y (quiz score, vertical)."
+        },
+        {
+          "answer": "Move 4 units left and 88 units down; Maya studied 4 hours and scored 88.",
+          "feedback": "Positive coordinates in the first quadrant move right and up from (0, 0), never left and down."
+        }
+      ]
+    },
+    {
+      "question": "Which of these is a **statistical question**?",
+      "kind": "multiple_choice",
+      "choices": [
+        "How many minutes did each eighth grader in our school spend reading yesterday?",
+        "How many minutes are in one hour?",
+        "What was Leo's exact math quiz score today?",
+        "In what year was the first moon landing?"
+      ],
+      "answer": "How many minutes did each eighth grader in our school spend reading yesterday?",
+      "hints": [
+        "A statistical question expects answers that vary from person to person or item to item.",
+        "Which question produces a whole data set with spread rather than one single fixed fact?"
+      ],
+      "solution": [
+        "Different eighth graders read for different amounts of time, so that question expects variability and produces a distribution with a center, spread, and shape.",
+        "The other three questions each have only one fixed answer."
+      ],
+      "wrong": [
+        {
+          "answer": "How many minutes are in one hour?",
+          "feedback": "60 minutes is a single fixed fact with zero variability, so it is not a statistical question."
+        },
+        {
+          "answer": "What was Leo's exact math quiz score today?",
+          "feedback": "Asking about one person's single score gives one number rather than a varying data set."
+        },
+        {
+          "answer": "In what year was the first moon landing?",
+          "feedback": "1969 is one fixed historical fact with no variability."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Direction: positive, negative, or no association",
+      "read": [
+        "When you read a table of paired data `(x, y)`, scan the points in order as **`x` increases** from smallest to largest, and ask: *What happens to `y` overall?*",
+        "If `y` generally **increases** as `x` increases, the data has a **positive association** (for instance, more hours practiced → more points scored). If `y` generally **decreases** as `x` increases, it has a **negative association** (faster speed → fewer minutes to finish). If `y` jumps high and low with no upward or downward trend, there is **no association**.",
+        "Real-world data is slightly messy, so one or two points dipping by a tiny amount doesn't break a clear overall trend—look at the big picture across the whole table."
+      ],
+      "model": {
+        "caption": "Three directions of association in paired data",
+        "rows": [
+          ["Association", "What happens as x grows?", "Sample (x, y) pairs"],
+          ["Positive", "y tends to go UP", "(1, 12), (2, 19), (3, 24), (4, 33), (5, 39)"],
+          ["Negative", "y tends to go DOWN", "(1, 50), (2, 41), (3, 34), (4, 23), (5, 16)"],
+          ["None", "y bounces with no trend", "(1, 18), (2, 4), (3, 22), (4, 7), (5, 19)"]
+        ]
+      },
+      "example": {
+        "problem": "A winter stand records (daily high temp in °F, cups of hot cocoa sold): (40, 62), (48, 54), (55, 43), (63, 35), (72, 21), (80, 14). Describe the association and explain what it means.",
+        "steps": [
+          {
+            "say": "Check the x-values from smallest to largest: temperature rises from 40°F to 80°F.",
+            "why": "Always read paired data as x increases from left to right."
+          },
+          {
+            "say": "Watch what happens to y: cocoa sales drop from 62 cups down to 14 cups.",
+            "why": "Every step warmer leads to fewer cups sold."
+          },
+          {
+            "say": "Name the association: negative association.",
+            "why": "When y decreases as x increases, the association is negative."
+          }
+        ],
+        "answer": "Negative association: warmer temperatures are linked with fewer cups of hot cocoa sold."
+      },
+      "try_it": [
+        {
+          "question": "A music teacher records (minutes spent practicing piano, mistakes during recital): (10, 14), (20, 11), (30, 8), (40, 6), (50, 3), (60, 2). What type of association does this paired data show?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Negative association",
+            "Positive association",
+            "No association",
+            "Constant (y never changes)"
+          ],
+          "answer": "Negative association",
+          "hints": [
+            "Look at x from 10 to 60 minutes. Do the mistakes y go up or down?",
+            "As practice minutes increase, mistakes fall from 14 to 2."
+          ],
+          "solution": [
+            "As practice time (x) increases from 10 to 60 minutes, mistakes (y) decrease from 14 down to 2.",
+            "Because y goes down as x goes up, this is a negative association."
+          ],
+          "wrong": [
+            {
+              "answer": "Positive association",
+              "feedback": "Even though practice helps positively in real life, 'positive association' in math means y INCREASES as x increases. Here mistakes y DECREASE."
+            },
+            {
+              "answer": "No association",
+              "feedback": "The y-values fall steadily from 14 to 2, which is a strong downward trend rather than random scatter."
+            },
+            {
+              "answer": "Constant (y never changes)",
+              "feedback": "The y-values change in every pair (14, 11, 8, 6, 3, 2)."
+            }
+          ]
+        },
+        {
+          "question": "A survey tracks (student's birth month 1–12, number of pets at home): (2, 3), (3, 0), (5, 2), (6, 1), (8, 4), (10, 0), (11, 2). What association does this data show?",
+          "kind": "multiple_choice",
+          "choices": [
+            "No association",
+            "Positive association",
+            "Negative association",
+            "Strong linear association"
+          ],
+          "answer": "No association",
+          "hints": [
+            "Follow y as x goes from month 2 to month 11: 3, 0, 2, 1, 4, 0, 2.",
+            "Does y consistently climb or consistently drop?"
+          ],
+          "solution": [
+            "As birth month x increases from 2 to 11, pet counts jump up and down between 0 and 4 with no pattern.",
+            "There is no association between birth month and number of pets."
+          ],
+          "wrong": [
+            {
+              "answer": "Positive association",
+              "feedback": "Although (8, 4) is high, (10, 0) drops back to 0—there is no steady upward trend."
+            },
+            {
+              "answer": "Negative association",
+              "feedback": "Although (3, 0) and (10, 0) are low, (5, 2) and (8, 4) go back up—there is no downward trend."
+            },
+            {
+              "answer": "Strong linear association",
+              "feedback": "Points bouncing between 0 and 4 across x = 2 to 11 do not follow a line."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always scan from smallest x to largest x. Does y mostly climb, mostly drop, or bounce around with no trend?"
+    },
+    {
+      "heading": "Shape: linear vs. nonlinear association",
+      "read": [
+        "Once you know the direction, look at the **shape**: do the points stay close to one **straight line** (**linear**), or do they **bend into a curve** (**nonlinear**)?",
+        "Even without drawing the graph, you can test linearity right from a table of `(x, y)` pairs! Check how much `y` changes across **equal steps in `x`**:\n- **Linear:** equal steps in `x` give *roughly equal* steps in `y` (like `+5, +6, +4, +5`).\n- **Nonlinear:** the `y`-steps keep speeding up (`+4, +12, +36`), keep slowing down (`+30, +12, +3`), or **turn around** (go up, peak, and come back down).",
+        "So a pattern can be positive and linear, negative and linear, OR nonlinear (curving upward, curving downward, or U-shaped)!"
+      ],
+      "model": {
+        "caption": "Checking shape from equal x-steps",
+        "rows": [
+          ["Paired data (x, y)", "Changes in y per equal x-step", "Shape"],
+          ["(2, 10), (4, 17), (6, 23), (8, 30), (10, 36)", "+7, +6, +7, +6 (steady)", "Linear (positive)"],
+          ["(2, 4), (4, 16), (6, 36), (8, 64), (10, 100)", "+12, +20, +28, +36 (grows fast)", "Nonlinear (curves up)"],
+          ["(1, 3), (2, 7), (3, 10), (4, 6), (5, 2)", "+4, +3, -4, -4 (turns around)", "Nonlinear (rises then falls)"]
+        ]
+      },
+      "example": {
+        "problem": "A science lab tracks (side length of square tiles in cm, area in sq cm): (2, 4), (4, 16), (6, 36), (8, 64), (10, 100). Describe both direction and shape.",
+        "steps": [
+          {
+            "say": "Check direction as x goes from 2 to 10: y goes up from 4 to 100, so the association is positive.",
+            "why": "Larger side lengths always give larger areas."
+          },
+          {
+            "say": "Check the y-jumps for each +2 cm step in x: +12 (4→16), +20 (16→36), +28 (36→64), +36 (64→100).",
+            "why": "Comparing y-changes across equal x-steps reveals whether the rate is steady."
+          },
+          {
+            "say": "Notice the y-jumps keep growing bigger (+12, +20, +28, +36), so the association is nonlinear.",
+            "why": "A straight line would have roughly equal jumps instead of curving steeper and steeper."
+          }
+        ],
+        "answer": "Positive, nonlinear association."
+      },
+      "try_it": [
+        {
+          "question": "A dog walker records (hours worked, dollars earned): (2, 24), (4, 49), (6, 71), (8, 97), (10, 120). Which best describes the association?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Positive and linear",
+            "Positive and nonlinear",
+            "Negative and linear",
+            "No association"
+          ],
+          "answer": "Positive and linear",
+          "hints": [
+            "Check how much dollars y increases for each +2 hours in x.",
+            "The jumps are +25, +22, +26, +23—nearly steady at about $24 every 2 hours!"
+          ],
+          "solution": [
+            "As hours increase by 2 each time, earnings rise steadily: +25, +22, +26, +23 (all close to +24).",
+            "Because y rises at a nearly constant rate as x increases, the association is positive and linear."
+          ],
+          "wrong": [
+            {
+              "answer": "Positive and nonlinear",
+              "feedback": "Real scatter data doesn't have to hit exact identical jumps to be linear—jumps of +25, +22, +26, +23 sit tightly along one straight line."
+            },
+            {
+              "answer": "Negative and linear",
+              "feedback": "Earnings go UP from $24 to $120 as hours increase, so the direction is positive, not negative."
+            },
+            {
+              "answer": "No association",
+              "feedback": "There is a very clear upward pattern: more hours worked brings higher earnings."
+            }
+          ]
+        },
+        {
+          "question": "A bakery tests (oven temperature in °F, cookie taste rating out of 10): (250, 3), (300, 6), (350, 9), (400, 8), (450, 4), (500, 1). Which best describes the association?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Nonlinear (rises to a peak, then falls)",
+            "Positive and linear",
+            "Negative and linear",
+            "No association"
+          ],
+          "answer": "Nonlinear (rises to a peak, then falls)",
+          "hints": [
+            "Follow the taste ratings as temperature rises from 250°F to 500°F: 3, 6, 9, 8, 4, 1.",
+            "Can one straight line go up from 3 to 9 AND down from 9 to 1?"
+          ],
+          "solution": [
+            "Ratings rise from 3 to 9 up to 350°F, then fall from 9 down to 1 as the cookies burn above 350°F.",
+            "Because the trend changes direction, it is a nonlinear association."
+          ],
+          "wrong": [
+            {
+              "answer": "Positive and linear",
+              "feedback": "After 350°F, the ratings drop sharply from 9 down to 1—so it doesn't keep rising in a line."
+            },
+            {
+              "answer": "Negative and linear",
+              "feedback": "Between 250°F and 350°F, ratings climb from 3 up to 9—so it isn't a downward straight line either."
+            },
+            {
+              "answer": "No association",
+              "feedback": "There is a clear arch-shaped pattern (underbaked → baked right → burned), which is a nonlinear association rather than random scatter."
+            }
+          ]
+        }
+      ],
+      "mentor": "Equal steps in x tell the story: steady jumps in y mean linear; speeding up, slowing down, or turning around means nonlinear!"
+    },
+    {
+      "heading": "Spotting clusters and outliers",
+      "read": [
+        "Beyond direction and shape, two special features often jump out in scatter plots: **outliers** and **clusters**.",
+        "An **outlier** is a single point (or tiny handful of points) that sits far away from the main pattern—for instance, someone who studied 10 hours and scored 40 when everyone else near 10 hours scored around 90. Outliers can point to a measurement error or an unusual real-world story worth checking.",
+        "A **cluster** is a tight bunch of points grouped in one neighborhood with an empty gap separating it from another group—for example, half the dogs at a park weighing 8–12 lbs (small breeds) and the other half weighing 55–65 lbs (large breeds), with none in between."
+      ],
+      "model": {
+        "caption": "Spotting an outlier vs. spotting clusters in paired data",
+        "rows": [
+          ["Feature", "What to look for in (x, y) pairs", "Example"],
+          ["Outlier", "One pair breaks far away from the pattern", "(1, 20), (2, 30), (3, 40), (4, 8), (5, 60) → (4, 8)"],
+          ["Clusters", "Two or more tight groups separated by a wide gap", "Group near x = 2–4 and another group near x = 12–15"]
+        ]
+      },
+      "example": {
+        "problem": "A café records (wait time in minutes, customer rating out of 10): (5, 9), (8, 9), (10, 8), (15, 7), (20, 6), (25, 5), (7, 2). Spot the outlier and explain what it means.",
+        "steps": [
+          {
+            "say": "Check the main pattern: as wait time rises from 5 to 25 minutes, ratings drop steadily from 9 down to 5 (negative linear).",
+            "why": "You must see the main trend before you can tell which point breaks away."
+          },
+          {
+            "say": "Compare (7, 2) with nearby wait times (5, 9) and (8, 9): a 7-minute wait normally gets an 8 or 9, not a 2.",
+            "why": "(7, 2) sits far below the rest of the pattern."
+          }
+        ],
+        "answer": "The outlier is (7, 2): a customer waited only 7 minutes yet gave a rating of 2 (perhaps their order was wrong, not slow)."
+      },
+      "try_it": [
+        {
+          "question": "A reading teacher records (books read this semester, reading quiz score): (1, 62), (2, 66), (4, 71), (6, 78), (8, 84), (9, 88), (10, 40). Which point is an outlier?",
+          "kind": "multiple_choice",
+          "choices": [
+            "(10, 40)",
+            "(1, 62)",
+            "(6, 78)",
+            "(9, 88)"
+          ],
+          "answer": "(10, 40)",
+          "hints": [
+            "Follow the main trend: as books read go from 1 to 9, quiz scores climb steadily from 62 to 88.",
+            "Which point breaks away from that upward line?"
+          ],
+          "solution": [
+            "Six points climb steadily from (1, 62) up to (9, 88).",
+            "At 10 books read, the trend predicts a score around 90, so (10, 40) lies far below the pattern and is the outlier."
+          ],
+          "wrong": [
+            {
+              "answer": "(1, 62)",
+              "feedback": "(1, 62) is the lowest x-value, yet it fits right on the upward line leading to (2, 66) and (4, 71)."
+            },
+            {
+              "answer": "(6, 78)",
+              "feedback": "(6, 78) sits right in the middle of the upward trend."
+            },
+            {
+              "answer": "(9, 88)",
+              "feedback": "(9, 88) continues the steady upward line from (6, 78) and (8, 84)."
+            }
+          ]
+        },
+        {
+          "question": "A vet tracks (dog weight in lbs, daily dry food in cups): (8, 0.5), (10, 0.75), (11, 0.75), (12, 1), (55, 3), (58, 3.25), (60, 3.5), (62, 3.5). Where are the two clusters located?",
+          "kind": "multiple_choice",
+          "choices": [
+            "One cluster near 8–12 lbs (0.5–1 cup) and one near 55–62 lbs (3–3.5 cups)",
+            "One cluster near 0–5 lbs and one near 20–30 lbs",
+            "There are no clusters because every weight appears evenly from 8 to 62 lbs",
+            "Every point is an outlier because the weights aren't identical"
+          ],
+          "answer": "One cluster near 8–12 lbs (0.5–1 cup) and one near 55–62 lbs (3–3.5 cups)",
+          "hints": [
+            "Look for tight groups of weights and notice the huge empty gap between 12 lbs and 55 lbs.",
+            "Name the x-and-y neighborhoods of the two groups."
+          ],
+          "solution": [
+            "Four points bunch tightly around 8–12 lbs and 0.5–1 cup; four more bunch around 55–62 lbs and 3–3.5 cups.",
+            "There is a wide gap from 12 lbs to 55 lbs with no points at all."
+          ],
+          "wrong": [
+            {
+              "answer": "One cluster near 0–5 lbs and one near 20–30 lbs",
+              "feedback": "Check the numbers in the pairs: there are no weights between 0–5 lbs or 20–30 lbs."
+            },
+            {
+              "answer": "There are no clusters because every weight appears evenly from 8 to 62 lbs",
+              "feedback": "Look closely between 12 lbs and 55 lbs—there are zero dogs in that entire 43-pound gap!"
+            },
+            {
+              "answer": "Every point is an outlier because the weights aren't identical",
+              "feedback": "Points grouped tightly together form clusters, not outliers."
+            }
+          ]
+        }
+      ],
+      "mentor": "Look for a loner far off the trend (that's an outlier) and tight crowds with empty space between them (those are clusters)."
+    }
+  ],
+  "mistake": {
+    "problem": "Jordan looked at the paired data (1, 20), (2, 18), (3, 15), (4, 12), (5, 9) and wrote: 'This has a positive association because the x-values go up from 1 to 5.'",
+    "work": [
+      "x goes 1 → 2 → 3 → 4 → 5 (increasing!)",
+      "Conclusion: Positive association"
+    ],
+    "what_went_wrong": "Jordan looked only at x! We ALWAYS read x from smallest to largest—the direction of the association comes from what y does as x increases.",
+    "fix": "Watch y while x increases from 1 to 5: y drops from 20 down to 9 (20 → 18 → 15 → 12 → 9). Because y decreases as x increases, this data has a negative association."
+  },
+  "summary": [
+    "Scan paired data as x increases: if y generally rises, the association is positive; if y generally falls, it is negative; if there is no trend, there is no association.",
+    "Check equal x-steps to tell shape: roughly steady y-changes mean linear, while speeding up, slowing down, or turning around means nonlinear.",
+    "Watch for outliers (points far from the main pattern) and clusters (tight groups separated by a gap)."
+  ],
+  "faith": "Honest data work means reporting the whole pattern—including outliers rather than hiding points that don't fit what we hoped to see (Proverbs 12:22).",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A runner logs (distance in miles, total time in minutes): (1, 9), (2, 18), (3, 28), (4, 37), (5, 46). Which best describes the association?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Positive and linear",
+        "Negative and linear",
+        "Positive and nonlinear",
+        "No association"
+      ],
+      "answer": "Positive and linear",
+      "hints": [
+        "Check whether total time y goes up or down as miles x increase.",
+        "Look at the jumps in y for each +1 mile: +9, +10, +9, +9."
+      ],
+      "solution": [
+        "As miles increase by 1, time increases steadily by about 9 minutes each mile (+9, +10, +9, +9).",
+        "So the association is positive and linear."
+      ],
+      "wrong": [
+        {
+          "answer": "Negative and linear",
+          "feedback": "Total time rises from 9 to 46 minutes as miles increase, so the association is positive, not negative."
+        },
+        {
+          "answer": "Positive and nonlinear",
+          "feedback": "The time jumps (+9, +10, +9, +9) stay almost identical each mile, which follows a straight line."
+        },
+        {
+          "answer": "No association",
+          "feedback": "More miles clearly takes more minutes in a tight linear pattern."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Paired data shows (x, y): (1, 2), (2, 6), (3, 18), (4, 54), (5, 162). Which best describes the association?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Positive and nonlinear",
+        "Positive and linear",
+        "Negative and nonlinear",
+        "No association"
+      ],
+      "answer": "Positive and nonlinear",
+      "hints": [
+        "Compare the y-jumps for each +1 step in x: +4, +12, +36, +108.",
+        "The y-values rise (positive), and each jump is 3 times bigger than the last!"
+      ],
+      "solution": [
+        "As x goes up, y goes up (positive).",
+        "The y-changes (+4, +12, +36, +108) grow much larger each step rather than staying constant, so the association is nonlinear."
+      ],
+      "wrong": [
+        {
+          "answer": "Positive and linear",
+          "feedback": "A linear pattern adds about the same amount each step. Here y multiplies by 3 each step, curving sharply upward."
+        },
+        {
+          "answer": "Negative and nonlinear",
+          "feedback": "y increases from 2 to 162 as x increases, so the direction is positive."
+        },
+        {
+          "answer": "No association",
+          "feedback": "Every step follows an exact rule (× 3), which is a strong nonlinear association."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A teacher records (absences this quarter, test score): (0, 95), (1, 91), (2, 86), (3, 82), (4, 77), (5, 98), (6, 68). Which point is the outlier?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(5, 98)",
+        "(0, 95)",
+        "(3, 82)",
+        "(6, 68)"
+      ],
+      "answer": "(5, 98)",
+      "hints": [
+        "Follow the main pattern: each extra absence drops the score by about 4–5 points.",
+        "At 5 absences, the trend predicts a score near 73—which point jumps way above that?"
+      ],
+      "solution": [
+        "The main negative linear trend drops from 95 at 0 absences to 68 at 6 absences (predicting ~73 at 5 absences).",
+        "The point (5, 98) sits far above the trend, making it the outlier."
+      ],
+      "wrong": [
+        {
+          "answer": "(0, 95)",
+          "feedback": "(0, 95) fits right at the start of the downward trend (95 → 91 → 86 → 82 → 77)."
+        },
+        {
+          "answer": "(3, 82)",
+          "feedback": "(3, 82) sits right on the line between (2, 86) and (4, 77)."
+        },
+        {
+          "answer": "(6, 68)",
+          "feedback": "(6, 68) continues the steady downward drop of about 4–5 points per absence."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A bike shop logs (wheel diameter in inches, bike price in dollars): (12, 95), (14, 110), (16, 120), (26, 380), (27, 410), (29, 440). What feature stands out in this data?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Two distinct clusters separated by a gap between 16 inches and 26 inches",
+        "A single outlier at (16, 120)",
+        "Negative association because prices drop as wheel size grows",
+        "No association between wheel size and price"
+      ],
+      "answer": "Two distinct clusters separated by a gap between 16 inches and 26 inches",
+      "hints": [
+        "Look at the wheel diameters: 12, 14, 16 inches, then a jump straight to 26, 27, 29 inches.",
+        "Kids' bikes form one tight group and adult bikes form a second tight group."
+      ],
+      "solution": [
+        "Three bikes cluster at 12–16 inches ($95–$120) and three cluster at 26–29 inches ($380–$440), with no bikes between 16 and 26 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "A single outlier at (16, 120)",
+          "feedback": "(16, 120) sits right next to (12, 95) and (14, 110) in the small-bike cluster."
+        },
+        {
+          "answer": "Negative association because prices drop as wheel size grows",
+          "feedback": "Prices rise from $95 to $440 as wheel size grows, which is positive."
+        },
+        {
+          "answer": "No association between wheel size and price",
+          "feedback": "Larger wheels consistently cost more, and the points form two clear clusters."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A lemonade stand tracks (afternoon temp in °F, cups sold): (65, 22), (70, 31), (75, 40), (80, 49), (85, 12), (90, 67). Which statement describes both the overall association and the surprise point?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Positive linear association with an outlier at (85, 12), where sales dropped sharply on a hot day",
+        "Negative linear association with an outlier at (90, 67)",
+        "No association because (85, 12) is lower than (80, 49)",
+        "Positive linear association with two clusters and no outliers"
+      ],
+      "answer": "Positive linear association with an outlier at (85, 12), where sales dropped sharply on a hot day",
+      "hints": [
+        "Ignore (85, 12) for one second and check the other five points: 22, 31, 40, 49, [58], 67 (+9 every 5°F!).",
+        "Now look at what happened at 85°F—maybe a sudden rainstorm hit at 85°F!"
+      ],
+      "solution": [
+        "Five of the six points climb steadily by +9 cups per 5°F: (65, 22), (70, 31), (75, 40), (80, 49), (90, 67).",
+        "Only (85, 12) falls far below the trend—an outlier on an otherwise positive linear pattern."
+      ],
+      "wrong": [
+        {
+          "answer": "Negative linear association with an outlier at (90, 67)",
+          "feedback": "Most points climb upward from 22 to 67 as temperature rises, so the overall trend is positive."
+        },
+        {
+          "answer": "No association because (85, 12) is lower than (80, 49)",
+          "feedback": "One outlier doesn't erase a strong trend across all the other points."
+        },
+        {
+          "answer": "Positive linear association with two clusters and no outliers",
+          "feedback": "The temperatures are evenly spaced every 5°F (no cluster gap), while (85, 12) stands far off the line as an outlier."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school book fair tracks (book price in dollars, copies sold): (4, 48), (6, 40), (8, 32), (10, 24), (12, 50), (14, 8). What is the price (x-coordinate, in dollars) of the outlier?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "Look at the steady pattern: every +$2 in price drops copies sold by 8 (48 → 40 → 32 → 24 → ? → 8).",
+        "Which price broke that downward pattern by jumping way up to 50 copies?"
+      ],
+      "solution": [
+        "Following the steady -8 drop every $2, the price of $12 would normally sell around 16 copies.",
+        "Instead, (12, 50) sold 50 copies (perhaps a popular graphic novel!). Its x-coordinate is 12."
+      ],
+      "wrong": [
+        {
+          "answer": "50",
+          "feedback": "50 is the y-coordinate (copies sold). The question asks for the price (the x-coordinate)."
+        },
+        {
+          "answer": "14",
+          "feedback": "(14, 8) fits right on the downward pattern (24 → 16 → 8). Look at the point before it."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A youth cycling club records (rider age in years, typical ride distance in miles): (8, 3), (9, 4), (9, 5), (10, 4), (13, 12), (14, 14), (14, 15), (15, 14). What do the two clusters in this data tell the club organizer?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The club effectively has two distinct groups—younger riders (8–10) riding 3–5 miles and older riders (13–15) riding 12–15 miles—so two route lengths may work best.",
+        "Every rider in the club rides the exact same distance regardless of age.",
+        "Older riders ride shorter distances than younger riders.",
+        "There is a single outlier at age 10 riding 4 miles."
+      ],
+      "answer": "The club effectively has two distinct groups—younger riders (8–10) riding 3–5 miles and older riders (13–15) riding 12–15 miles—so two route lengths may work best.",
+      "hints": [
+        "Look at the ages and distances in each cluster: 8–10 years vs. 13–15 years.",
+        "What practical picture do those two separated groups show?"
+      ],
+      "solution": [
+        "There are no 11- or 12-year-olds and no rides between 5 and 12 miles.",
+        "The data separates cleanly into a younger short-ride cluster (3–5 miles) and an older long-ride cluster (12–15 miles)."
+      ],
+      "wrong": [
+        {
+          "answer": "Every rider in the club rides the exact same distance regardless of age.",
+          "feedback": "Ride distances jump from 3–5 miles for ages 8–10 up to 12–15 miles for ages 13–15."
+        },
+        {
+          "answer": "Older riders ride shorter distances than younger riders.",
+          "feedback": "Older riders (13–15) ride 12–15 miles, which is longer than 3–5 miles."
+        },
+        {
+          "answer": "There is a single outlier at age 10 riding 4 miles.",
+          "feedback": "(10, 4) sits right inside the 8–10 year cluster (3–5 miles), not away from it."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does the paired data (0, 10), (1, 13), (2, 22), (3, 37), (4, 58) represent a **nonlinear** association rather than a linear one?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Each +1 step in x produces larger and larger increases in y (+3, +9, +15, +21) instead of a steady rate of change.",
+        "It starts at x = 0 instead of x = 1.",
+        "All of the y-values are positive numbers.",
+        "Linear associations can only decrease, never increase."
+      ],
+      "answer": "Each +1 step in x produces larger and larger increases in y (+3, +9, +15, +21) instead of a steady rate of change.",
+      "hints": [
+        "Subtract consecutive y-values as x increases by 1 each time.",
+        "Compare 13 − 10, 22 − 13, 37 − 22, and 58 − 37."
+      ],
+      "solution": [
+        "For equal +1 steps in x, the changes in y are +3, +9, +15, and +21.",
+        "Because the rate of change keeps growing rather than staying roughly constant, the points curve upward (nonlinear)."
+      ],
+      "wrong": [
+        {
+          "answer": "It starts at x = 0 instead of x = 1.",
+          "feedback": "Starting at x = 0 is completely normal for linear data (it shows the y-intercept!)."
+        },
+        {
+          "answer": "All of the y-values are positive numbers.",
+          "feedback": "Linear scatter plots in the first quadrant routinely have all positive y-values."
+        },
+        {
+          "answer": "Linear associations can only decrease, never increase.",
+          "feedback": "Linear associations can have either positive slope (increasing) or negative slope (decreasing)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "In a scatter plot of 16 students, 15 points climb steadily in a tight straight line from (1, 55) to (8, 96), and 1 point sits at (7, 30). A classmate says, 'Because (7, 30) breaks the pattern, there is no association.' Why is that classmate wrong?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Fifteen of the 16 points follow a strong positive linear trend; (7, 30) is a single outlier, not proof that there is no overall association.",
+        "Any data set with more than 10 points is guaranteed to be positive and linear.",
+        "Outliers are always erased from data sets before anyone checks association.",
+        "Because (7, 30) has x = 7, only the x-values determine association."
+      ],
+      "answer": "Fifteen of the 16 points follow a strong positive linear trend; (7, 30) is a single outlier, not proof that there is no overall association.",
+      "hints": [
+        "Does one unusual point erase a clear pattern shown by 15 out of 16 points?",
+        "What is the math word for a single point that sits far from a clear overall trend?"
+      ],
+      "solution": [
+        "Association describes the OVERALL pattern of the data.",
+        "Here 15 of 16 points show a clear positive linear association, while (7, 30) is a single outlier worth noting separately."
+      ],
+      "wrong": [
+        {
+          "answer": "Any data set with more than 10 points is guaranteed to be positive and linear.",
+          "feedback": "Large data sets can still be negative, nonlinear, or have no association at all."
+        },
+        {
+          "answer": "Outliers are always erased from data sets before anyone checks association.",
+          "feedback": "We don't silently erase real data—we report BOTH the overall association and the outlier."
+        },
+        {
+          "answer": "Because (7, 30) has x = 7, only the x-values determine association.",
+          "feedback": "Association depends on how y changes as x increases, not on x alone."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "On a first-quadrant coordinate grid, a point starts at (3, 5), moves 4 units right, and then moves 6 units up. What is the new y-coordinate?",
+      "kind": "numeric",
+      "answer": "11",
+      "hints": [
+        "Moving right changes the x-coordinate; moving up changes the y-coordinate.",
+        "Start at y = 5 and add 6."
+      ],
+      "solution": [
+        "x moves from 3 right 4 to 3 + 4 = 7.",
+        "y moves from 5 up 6 to 5 + 6 = 11.",
+        "The new point is (7, 11), so the new y-coordinate is 11."
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "7 is the new x-coordinate (3 + 4). The question asks for the new y-coordinate."
+        },
+        {
+          "answer": "9",
+          "feedback": "Moving 6 units UP adds 6 to the y-coordinate (5), not 4."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A sixth-grade coach records the pulse rates of 7 athletes: 64, 68, 70, 72, 74, 78, 88. What is the **range** (a measure of spread) of this data set?",
+      "kind": "numeric",
+      "answer": "24",
+      "hints": [
+        "The range measures spread from the smallest number to the largest number.",
+        "Subtract the minimum (64) from the maximum (88)."
+      ],
+      "solution": [
+        "Maximum = 88, Minimum = 64.",
+        "Range = 88 − 64 = 24."
+      ],
+      "wrong": [
+        {
+          "answer": "72",
+          "feedback": "72 is the median (center), while the range measures spread: maximum minus minimum."
+        },
+        {
+          "answer": "152",
+          "feedback": "Subtract the smallest value from the largest value rather than adding them."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A biology class tests (grams of plant food per pot, height growth in cm): (0, 12), (2, 16), (4, 21), (6, 25), (8, 29), (10, 22), (12, 15). Which conclusion accurately describes this paired data?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Nonlinear association: growth rises steadily up to 8 grams (peaking at 29 cm), then drops sharply as too much plant food hurts growth.",
+        "Positive linear association all the way from 0 to 12 grams.",
+        "Negative linear association because 12 grams gives less growth than 8 grams.",
+        "No association, because (8, 29) is an outlier on a flat line."
+      ],
+      "answer": "Nonlinear association: growth rises steadily up to 8 grams (peaking at 29 cm), then drops sharply as too much plant food hurts growth.",
+      "hints": [
+        "Track y from 0 to 8 grams (12 → 16 → 21 → 25 → 29), then from 8 to 12 grams (29 → 22 → 15).",
+        "Both parts are multi-point trends that reverse direction at 8 grams!"
+      ],
+      "solution": [
+        "From 0 to 8 grams, height climbs steadily (+4, +5, +4, +4) to a peak of 29 cm.",
+        "Above 8 grams (10 and 12 grams), height falls (-7, -7) down to 15 cm.",
+        "Because the trend clearly reverses direction, it is a nonlinear association."
+      ],
+      "wrong": [
+        {
+          "answer": "Positive linear association all the way from 0 to 12 grams.",
+          "feedback": "Growth drops from 29 cm down to 15 cm between 8 and 12 grams, so it does not keep climbing."
+        },
+        {
+          "answer": "Negative linear association because 12 grams gives less growth than 8 grams.",
+          "feedback": "Between 0 and 8 grams, growth climbs from 12 to 29 cm—so it isn't a downward straight line."
+        },
+        {
+          "answer": "No association, because (8, 29) is an outlier on a flat line.",
+          "feedback": "(6, 25), (8, 29), and (10, 22) form a smooth peak rather than a flat line with one outlier."
+        }
+      ]
+    }
+  ]
+}

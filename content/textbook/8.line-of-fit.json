@@ -1,0 +1,758 @@
+{
+  "version": 2,
+  "skill_id": "8.line-of-fit",
+  "title": "Lines of best fit",
+  "hook": "A middle school cross-country team tracks how many weeks runners train (x) and their 5K race time in minutes (y). The points don't land on one perfect straight line, yet they follow a steady downward trend modeled by y = -0.8x + 31. How can one straight-line equation predict a runner's time in Week 10—and tell you both their starting time and weekly improvement?",
+  "goal": "I can write or use the equation of a line of fit to make predictions, and explain what its slope and y-intercept mean in context.",
+  "vocabulary": [
+    {
+      "term": "line of best fit (trend line)",
+      "meaning": "a straight line drawn close to the points of a linear scatter plot that models the overall pattern of the data",
+      "example": "For race times dropping about 0.8 min per week from 31 min, the trend line is y = -0.8x + 31."
+    },
+    {
+      "term": "prediction",
+      "meaning": "using a line of fit equation y = mx + b to estimate y for a given x, or solve for x given y",
+      "example": "Plugging x = 10 into y = -0.8x + 31 predicts y = 23 minutes."
+    },
+    {
+      "term": "interpolation vs. extrapolation",
+      "meaning": "interpolation predicts inside the observed range of x-values; extrapolation predicts outside the data and becomes risky if pushed too far",
+      "example": "Using weeks 1–12 data to predict Week 8 is interpolation; predicting Week 50 (-9 minutes!) is unreliable extrapolation."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Paired data (hours of screen time before bed, hours of sleep) shows (1, 9.5), (2, 9.0), (3, 8.2), (4, 7.6), (5, 7.0). Which best describes the association?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Negative and linear",
+        "Positive and linear",
+        "Positive and nonlinear",
+        "No association"
+      ],
+      "answer": "Negative and linear",
+      "hints": [
+        "Watch what happens to hours of sleep y as screen time x goes from 1 to 5.",
+        "Sleep drops steadily by about 0.5 to 0.8 hours for each extra hour of screen time."
+      ],
+      "solution": [
+        "As screen time increases from 1 to 5 hours, sleep decreases steadily from 9.5 to 7.0 hours (-0.5, -0.8, -0.6, -0.6).",
+        "So the association is negative and linear."
+      ],
+      "wrong": [
+        {
+          "answer": "Positive and linear",
+          "feedback": "Hours of sleep go DOWN from 9.5 to 7.0 as screen time increases, making the association negative."
+        },
+        {
+          "answer": "Positive and nonlinear",
+          "feedback": "The y-values fall at a fairly steady pace around -0.6 hours per step, and the direction is negative."
+        },
+        {
+          "answer": "No association",
+          "feedback": "Every point steps downward cleanly from 9.5 to 7.0—there is a clear downward trend."
+        }
+      ]
+    },
+    {
+      "question": "Which equation in slope-intercept form passes through (2, 11) and (6, 23)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = 3x + 5",
+        "y = 3x + 11",
+        "y = 4x + 3",
+        "y = (1/3)x + 5"
+      ],
+      "answer": "y = 3x + 5",
+      "hints": [
+        "First find the slope: m = (23 − 11) ÷ (6 − 2).",
+        "With m = 3, plug (2, 11) into y = 3x + b to solve for b."
+      ],
+      "solution": [
+        "Slope: m = (23 − 11) / (6 − 2) = 12 / 4 = 3.",
+        "Solve for b using (2, 11): 11 = 3(2) + b → 11 = 6 + b → b = 5.",
+        "Equation: y = 3x + 5."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 3x + 11",
+          "feedback": "11 is the y-value at x = 2, not at x = 0. Plug (2, 11) into y = 3x + b to find b."
+        },
+        {
+          "answer": "y = 4x + 3",
+          "feedback": "Check the slope: (23 − 11) ÷ (6 − 2) = 12 ÷ 4 = 3, not 4."
+        },
+        {
+          "answer": "y = (1/3)x + 5",
+          "feedback": "Put the change in y (12) on top and change in x (4) on the bottom: 12 / 4 = 3."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Using a line of fit equation to make predictions",
+      "read": [
+        "Real scatter plot points rarely land on one exact line. Instead, a **line of best fit** (`y = mx + b`) runs right down the middle of the trend, balancing points above and below it.",
+        "You can use a line of fit to make **predictions** in two ways:\n- Given **`x`**, plug `x` into `y = mx + b` and compute `y`.\n- Given a target **`y`**, plug `y` into `y = mx + b` and solve the two-step equation for `x`.",
+        "Keep one caution in mind: predictions inside the range of your data (**interpolation**) are usually reliable, while predicting far beyond your data (**extrapolation**) can give impossible answers (like a negative race time!)."
+      ],
+      "model": {
+        "caption": "Predictions from y = -0.8x + 31 (weeks of training x, 5K minutes y)",
+        "rows": [
+          ["Question", "What to plug in", "Work", "Predicted result"],
+          ["Race time at Week 5?", "x = 5", "y = -0.8(5) + 31 = -4 + 31", "27 minutes (interpolation)"],
+          ["Which week reaches 23 min?", "y = 23", "23 = -0.8x + 31 → -8 = -0.8x", "Week 10"],
+          ["Race time at Week 50?", "x = 50", "y = -0.8(50) + 31 = -9", "-9 min (unrealistic extrapolation!)"]
+        ]
+      },
+      "example": {
+        "problem": "A school car wash models (cars washed x, profit in dollars y) with the line of fit y = 7.5x − 40. (a) Predict the profit for 20 cars. (b) How many cars must they wash to earn $170?",
+        "steps": [
+          {
+            "say": "Part (a): Plug x = 20 into y = 7.5x − 40: y = 7.5(20) − 40 = 150 − 40 = 110.",
+            "why": "20 is the number of cars washed (x), so substitute it for x."
+          },
+          {
+            "say": "Part (b): Plug y = 170 into y = 7.5x − 40: 170 = 7.5x − 40.",
+            "why": "$170 is a profit target (y), so substitute it for y and solve for x."
+          },
+          {
+            "say": "Add 40 to both sides: 210 = 7.5x. Divide by 7.5: x = 28.",
+            "why": "Undo subtracting 40 first, then undo multiplying by 7.5."
+          }
+        ],
+        "answer": "(a) $110 predicted profit; (b) 28 cars."
+      },
+      "try_it": [
+        {
+          "question": "A smoothie stand models (daily high temperature °F x, smoothies sold y) with the line of best fit y = 2.5x − 95. How many smoothies are predicted on an 82°F day?",
+          "kind": "numeric",
+          "answer": "110",
+          "hints": [
+            "82°F is a temperature, which is the x-variable.",
+            "Compute y = 2.5(82) − 95."
+          ],
+          "solution": [
+            "Substitute x = 82 into y = 2.5x − 95.",
+            "2.5 × 82 = 205.",
+            "y = 205 − 95 = 110 smoothies."
+          ],
+          "wrong": [
+            {
+              "answer": "300",
+              "feedback": "Check the sign in front of 95: the equation subtracts 95 rather than adding 95."
+            },
+            {
+              "answer": "70.8",
+              "feedback": "70.8 plugged 82 in for y instead of x. Temperature is x, so compute 2.5(82) − 95."
+            }
+          ]
+        },
+        {
+          "question": "Using the same line of best fit y = 2.5x − 95 (temperature °F x, smoothies sold y), at what temperature (°F) does the line predict 145 smoothies sold?",
+          "kind": "numeric",
+          "answer": "96",
+          "hints": [
+            "145 smoothies is y, so write 145 = 2.5x − 95.",
+            "Add 95 to both sides to get 240 = 2.5x, then divide by 2.5."
+          ],
+          "solution": [
+            "Substitute y = 145: 145 = 2.5x − 95.",
+            "Add 95 to both sides: 240 = 2.5x.",
+            "Divide by 2.5: x = 240 ÷ 2.5 = 96°F."
+          ],
+          "wrong": [
+            {
+              "answer": "20",
+              "feedback": "To undo − 95 on the right side, ADD 95 to 145 rather than subtracting 95."
+            },
+            {
+              "answer": "267.5",
+              "feedback": "145 is the number of smoothies (y), not the temperature (x). Solve 145 = 2.5x − 95 for x."
+            }
+          ]
+        }
+      ],
+      "mentor": "Check which variable you were given—x goes in on the right side, and y goes in on the left side!"
+    },
+    {
+      "heading": "Interpreting slope and y-intercept in context",
+      "read": [
+        "Every number in a line of fit **`y = mx + b`** has a real-world meaning in the story:",
+        "- The **slope `m`** tells the **predicted change in `y` for each 1-unit increase in `x`**. Always include the direction (increases or decreases) and **both units** (`y`-units per `x`-unit).\n- The **y-intercept `b`** tells the **predicted value of `y` when `x = 0`**, in `y`-units.",
+        "Watch out for one real-world twist: sometimes `x = 0` makes complete sense (like 0 hours studied or $40 setup cost), and other times `x = 0` is far outside the data (like a `0°F` day predicting `-95` smoothies, which has no literal physical meaning)."
+      ],
+      "model": {
+        "caption": "Translating m and b into everyday English",
+        "rows": [
+          ["Equation (x, y)", "Slope m meaning", "y-intercept b meaning"],
+          ["y = 4.2x + 18 (miles driven, total fare $)", "Fare rises by about $4.20 per mile", "Starting fare at 0 miles is $18"],
+          ["y = -0.8x + 31 (weeks trained, 5K min)", "5K time drops by about 0.8 min per week", "Starting 5K time at Week 0 is 31 min"],
+          ["y = 2.5x − 95 (temp °F, smoothies sold)", "Sales rise by about 2.5 smoothies per 1°F", "At 0°F, model gives -95 (no real meaning)"]
+        ]
+      },
+      "example": {
+        "problem": "For a dataset of used laptops (age in years x, resale price in dollars y), the line of best fit is y = -85x + 720. Explain what -85 and 720 mean.",
+        "steps": [
+          {
+            "say": "Read the slope m = -85: the negative sign means resale price decreases as age increases.",
+            "why": "m = -85 gives the change in y (dollars) for every +1 unit of x (year)."
+          },
+          {
+            "say": "State the slope in context: a laptop's resale price decreases by about $85 per year of age.",
+            "why": "Include the sign ('decreases'), amount ($85), and both units (per year)."
+          },
+          {
+            "say": "Read the y-intercept b = 720: when x = 0 years (brand-new), the predicted price is $720.",
+            "why": "b is the predicted value of y when x = 0."
+          }
+        ],
+        "answer": "Slope -85: price drops by about $85 per year. y-intercept 720: a brand-new laptop (age 0) is modeled at $720."
+      },
+      "try_it": [
+        {
+          "question": "A candle's height y (in centimeters) after burning for x hours follows the line of fit y = -1.4x + 22. What does the slope -1.4 mean in this situation?",
+          "kind": "multiple_choice",
+          "choices": [
+            "The candle's height decreases by about 1.4 cm for each hour it burns.",
+            "The candle starts at 1.4 cm tall before being lit.",
+            "The candle burns for a total of 1.4 hours before going out.",
+            "The candle grows 1.4 cm taller every 22 hours."
+          ],
+          "answer": "The candle's height decreases by about 1.4 cm for each hour it burns.",
+          "hints": [
+            "Slope m is the change in y (height in cm) per 1 unit of x (1 hour).",
+            "A negative slope (-1.4) means height goes DOWN as hours increase."
+          ],
+          "solution": [
+            "m = -1.4 means for every +1 hour (x), the candle's height (y) drops by about 1.4 cm."
+          ],
+          "wrong": [
+            {
+              "answer": "The candle starts at 1.4 cm tall before being lit.",
+              "feedback": "Starting height at x = 0 hours is the y-intercept (22 cm), not the slope (-1.4)."
+            },
+            {
+              "answer": "The candle burns for a total of 1.4 hours before going out.",
+              "feedback": "Slope is a rate per hour (cm per hour), not the total burn time."
+            },
+            {
+              "answer": "The candle grows 1.4 cm taller every 22 hours.",
+              "feedback": "Because m = -1.4 is negative, the candle gets shorter, and 22 is the starting height."
+            }
+          ]
+        },
+        {
+          "question": "A tutoring club models (hours of tutoring x, final test score y) with the line y = 4.5x + 58. What does the number 58 mean in this model?",
+          "kind": "multiple_choice",
+          "choices": [
+            "A student with 0 hours of tutoring is predicted to score about 58 on the test.",
+            "Each hour of tutoring raises a student's test score by 58 points.",
+            "Every student in the club must complete 58 hours of tutoring.",
+            "The highest possible test score is 58."
+          ],
+          "answer": "A student with 0 hours of tutoring is predicted to score about 58 on the test.",
+          "hints": [
+            "58 is the y-intercept b, which is the value of y when x = 0.",
+            "Substitute x = 0 hours of tutoring into y = 4.5x + 58."
+          ],
+          "solution": [
+            "At x = 0 hours of tutoring, y = 4.5(0) + 58 = 58.",
+            "So 58 is the predicted test score for a student with 0 hours of tutoring."
+          ],
+          "wrong": [
+            {
+              "answer": "Each hour of tutoring raises a student's test score by 58 points.",
+              "feedback": "The gain per hour is the slope m = 4.5 points per hour, not 58."
+            },
+            {
+              "answer": "Every student in the club must complete 58 hours of tutoring.",
+              "feedback": "58 is a y-value (test score), not an x-value (hours)."
+            },
+            {
+              "answer": "The highest possible test score is 58.",
+              "feedback": "58 is the starting prediction at x = 0; as tutoring hours increase, predicted scores rise above 58."
+            }
+          ]
+        }
+      ],
+      "mentor": "Put units on both numbers: slope is 'y-units per 1 x-unit', and y-intercept is 'y-units when x = 0'."
+    },
+    {
+      "heading": "Writing a line of fit from two trend points",
+      "read": [
+        "When you're given scatter plot data with no equation yet, pick **two points that sit right along the middle trend** of the points (skipping any clear outlier!).",
+        "From those two points `(x1, y1)` and `(x2, y2)`, write `y = mx + b` in three steps:\n1. Find the slope: **`m = (y2 − y1) / (x2 − x1)`**.\n2. Plug `m` and either point `(x, y)` into **`y = mx + b`** and solve for **`b`**.\n3. Check your equation against a couple of other points in the data—your line's predictions should land close to them!",
+        "Different pairs of reasonable trend points can give slightly different equations for a line of fit, and that's completely normal—what matters is that the line stays close to the whole group of points."
+      ],
+      "model": {
+        "caption": "Building y = mx + b for (1, 14), (2, 19), (3, 22), (4, 27), (5, 30), (6, 35)",
+        "rows": [
+          ["Step", "What to do", "Result"],
+          ["1. Pick two trend points", "Choose (1, 14) and (5, 30) along the middle trend", "(1, 14) and (5, 30)"],
+          ["2. Find slope m", "m = (30 − 14) / (5 − 1) = 16 / 4", "m = 4"],
+          ["3. Solve for b", "14 = 4(1) + b → b = 10", "y = 4x + 10"],
+          ["4. Check other points", "At x = 3: 4(3) + 10 = 22 (actual 22); at x = 6: 34 (actual 35)", "Matches closely!"]
+        ]
+      },
+      "example": {
+        "problem": "A basketball player logs (weeks of free-throw practice x, free-throw percent y): (0, 52), (2, 57), (4, 65), (6, 70), (8, 76), (10, 82). Write a line of fit using (0, 52) and (10, 82), then predict the player's percent at Week 12.",
+        "steps": [
+          {
+            "say": "Find the slope between (0, 52) and (10, 82): m = (82 − 52) / (10 − 0) = 30 / 10 = 3.",
+            "why": "Slope measures the average percent gain per week."
+          },
+          {
+            "say": "Find the y-intercept b: since (0, 52) is already at x = 0, b = 52. So y = 3x + 52.",
+            "why": "A point with x = 0 gives b immediately."
+          },
+          {
+            "say": "Check middle points: at x = 4, 3(4) + 52 = 64 (actual 65); at x = 6, 3(6) + 52 = 70 (actual 70).",
+            "why": "Verifying middle points confirms the line tracks the whole trend."
+          },
+          {
+            "say": "Predict Week 12 (x = 12): y = 3(12) + 52 = 36 + 52 = 88%.",
+            "why": "Substitute x = 12 into the equation."
+          }
+        ],
+        "answer": "Line of fit: y = 3x + 52; predicted Week 12 free-throw percent: 88%."
+      },
+      "try_it": [
+        {
+          "question": "A student draws a line of fit through two trend points (2, 15) and (6, 27). Which equation represents this line?",
+          "kind": "multiple_choice",
+          "choices": [
+            "y = 3x + 9",
+            "y = 3x + 15",
+            "y = 4x + 7",
+            "y = (1/3)x + 9"
+          ],
+          "answer": "y = 3x + 9",
+          "hints": [
+            "Compute the slope m = (27 − 15) ÷ (6 − 2).",
+            "Plug m = 3 and (2, 15) into y = mx + b to solve for b."
+          ],
+          "solution": [
+            "m = (27 − 15) / (6 − 2) = 12 / 4 = 3.",
+            "15 = 3(2) + b → 15 = 6 + b → b = 9.",
+            "Equation: y = 3x + 9. (Check with (6, 27): 3(6) + 9 = 27.)"
+          ],
+          "wrong": [
+            {
+              "answer": "y = 3x + 15",
+              "feedback": "15 is the y-value when x = 2, not when x = 0. Solve 15 = 3(2) + b for b."
+            },
+            {
+              "answer": "y = 4x + 7",
+              "feedback": "Check the slope: (27 − 15) ÷ (6 − 2) = 12 ÷ 4 = 3, not 4."
+            },
+            {
+              "answer": "y = (1/3)x + 9",
+              "feedback": "Put the change in y (12) in the numerator and the change in x (4) in the denominator."
+            }
+          ]
+        },
+        {
+          "question": "A hiker tracks (miles hiked x, liters of water left y) and fits a line through (4, 18) and (10, 9). What is the y-intercept b of this line of fit?",
+          "kind": "numeric",
+          "answer": "24",
+          "hints": [
+            "First find the slope: m = (9 − 18) ÷ (10 − 4) = -9 / 6 = -1.5.",
+            "Plug m = -1.5 and (4, 18) into y = mx + b and solve for b."
+          ],
+          "solution": [
+            "m = (9 − 18) / (10 − 4) = -9 / 6 = -1.5.",
+            "Plug in (4, 18): 18 = -1.5(4) + b → 18 = -6 + b.",
+            "Add 6 to both sides: b = 24 (the hiker started with 24 liters at 0 miles)."
+          ],
+          "wrong": [
+            {
+              "answer": "12",
+              "feedback": "Check the sign when solving 18 = -6 + b: add 6 to 18 instead of subtracting 6."
+            },
+            {
+              "answer": "-1.5",
+              "feedback": "-1.5 is the slope m (liters used per mile). The question asks for the y-intercept b."
+            }
+          ]
+        }
+      ],
+      "mentor": "Once you find y = mx + b from two trend points, test one or two middle data points in your equation—if it lands nearby, you've got a solid fit!"
+    }
+  ],
+  "mistake": {
+    "problem": "Elena looked at a line of fit for phone battery percentage y after x hours of video streaming: y = -12x + 100. She wrote: 'The slope is 100, meaning the battery starts at 100%, and -12 means the battery runs out in 12 hours.'",
+    "work": [
+      "Equation: y = -12x + 100",
+      "Elena said: slope = 100, and -12 is when it hits 0."
+    ],
+    "what_went_wrong": "Elena mixed up which number is the slope (m) and which is the y-intercept (b), and misread -12 as a number of hours instead of a rate per hour.",
+    "fix": "In y = mx + b, m is always multiplied by x and b is the constant. Here b = 100 means the battery starts at 100% (at x = 0 hours), and m = -12 means the battery drops by 12 percentage points per hour of streaming (it hits 0% at 100 ÷ 12 ≈ 8.3 hours)."
+  },
+  "summary": [
+    "To predict with a line of fit y = mx + b, plug in a known x to estimate y, or plug in a target y and solve for x—and watch out for extreme extrapolation beyond the data.",
+    "In context, slope m is the predicted change in y for each +1 unit of x (with units and sign), and y-intercept b is the predicted value of y when x = 0.",
+    "To write a line of fit from paired data, pick two representative points along the trend, compute m = (y2 − y1)/(x2 − x1), and solve y = mx + b for b."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A pizza shop models (party guests x, slices ordered y) with the line of best fit y = 6.5x + 14. How many slices does the line predict for 8 party guests?",
+      "kind": "numeric",
+      "answer": "66",
+      "hints": [
+        "8 party guests is x, so substitute x = 8 into y = 6.5x + 14.",
+        "Compute 6.5 × 8 first, then add 14."
+      ],
+      "solution": [
+        "Substitute x = 8: y = 6.5(8) + 14 = 52 + 14 = 66 slices."
+      ],
+      "wrong": [
+        {
+          "answer": "38",
+          "feedback": "Subtracting 14 gives 38, yet the equation adds 14."
+        },
+        {
+          "answer": "118.5",
+          "feedback": "Check 6.5 × 8 = 52, not 104.5. Then add 14."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A charity walk models (miles walked x, energy bars left in crate y) with y = -4x + 92. After how many miles walked does the line predict 60 energy bars left?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "60 energy bars is y, so write 60 = -4x + 92.",
+        "Subtract 92 from both sides to get -32 = -4x, then divide by -4."
+      ],
+      "solution": [
+        "60 = -4x + 92",
+        "Subtract 92: -32 = -4x.",
+        "Divide by -4: x = 8 miles."
+      ],
+      "wrong": [
+        {
+          "answer": "38",
+          "feedback": "38 added 92 to 60 instead of subtracting 92 from 60."
+        },
+        {
+          "answer": "-8",
+          "feedback": "Dividing a negative (-32) by a negative (-4) gives a positive number of miles."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A shipping company models (package weight in ounces x, shipping cost in dollars y) with y = 0.75x + 12. What does the slope 0.75 mean?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Shipping cost increases by about $0.75 for each additional ounce of weight.",
+        "Every package starts with a $0.75 box fee before adding weight.",
+        "A 12-ounce package costs $0.75 to ship.",
+        "Shipping cost decreases by $0.75 for each ounce of weight."
+      ],
+      "answer": "Shipping cost increases by about $0.75 for each additional ounce of weight.",
+      "hints": [
+        "Slope m = 0.75 is positive, so cost goes up as weight increases.",
+        "Attach both units: dollars (y) per 1 ounce (x)."
+      ],
+      "solution": [
+        "Positive slope m = 0.75 means y (dollars) rises by 0.75 for each +1 unit in x (ounce): $0.75 per ounce."
+      ],
+      "wrong": [
+        {
+          "answer": "Every package starts with a $0.75 box fee before adding weight.",
+          "feedback": "The starting fee at x = 0 ounces is the y-intercept ($12), not the slope (0.75)."
+        },
+        {
+          "answer": "A 12-ounce package costs $0.75 to ship.",
+          "feedback": "At x = 12 ounces, y = 0.75(12) + 12 = $21. Slope is the rate per ounce."
+        },
+        {
+          "answer": "Shipping cost decreases by $0.75 for each ounce of weight.",
+          "feedback": "0.75 is positive, so the cost increases rather than decreases."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A line of best fit passes through the two trend points (3, 21) and (7, 41). Which equation represents this line?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = 5x + 6",
+        "y = 5x + 21",
+        "y = 4x + 9",
+        "y = (1/5)x + 6"
+      ],
+      "answer": "y = 5x + 6",
+      "hints": [
+        "Find the slope first: m = (41 − 21) ÷ (7 − 3).",
+        "Plug m = 5 and (3, 21) into y = mx + b to solve for b."
+      ],
+      "solution": [
+        "m = (41 − 21) / (7 − 3) = 20 / 4 = 5.",
+        "21 = 5(3) + b → 21 = 15 + b → b = 6.",
+        "Equation: y = 5x + 6."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 5x + 21",
+          "feedback": "21 is the y-value at x = 3, not at x = 0. Solve 21 = 5(3) + b for b."
+        },
+        {
+          "answer": "y = 4x + 9",
+          "feedback": "Check the slope: (41 − 21) ÷ (7 − 3) = 20 ÷ 4 = 5, not 4."
+        },
+        {
+          "answer": "y = (1/5)x + 6",
+          "feedback": "Divide change in y (20) by change in x (4), not the other way around."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A tree nursery models a pine sapling's height y (in feet) x years after planting with y = 1.6x + 4.5. According to this line of fit, how many feet taller is the tree predicted to be in Year 10 than in Year 4?",
+      "kind": "numeric",
+      "answer": "9.6",
+      "hints": [
+        "Find the predicted height at Year 10 (x = 10) and at Year 4 (x = 4), then subtract.",
+        "Or multiply the yearly growth rate (1.6 ft/year) by the 6 years between Year 4 and Year 10."
+      ],
+      "solution": [
+        "Year 10 predicted height: 1.6(10) + 4.5 = 16 + 4.5 = 20.5 ft.",
+        "Year 4 predicted height: 1.6(4) + 4.5 = 6.4 + 4.5 = 10.9 ft.",
+        "Difference: 20.5 − 10.9 = 9.6 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "20.5",
+          "feedback": "20.5 ft is the predicted height in Year 10. Subtract the predicted height in Year 4 too."
+        },
+        {
+          "answer": "14.1",
+          "feedback": "Check Year 4 height (10.9 ft) and Year 10 height (20.5 ft), then subtract 20.5 − 10.9."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A bakery tracks (cupcakes sold x, cups of flour remaining y) and draws a line of fit through (10, 48) and (30, 32). How many cups of flour does the line predict remain after 45 cupcakes are sold?",
+      "kind": "numeric",
+      "answer": "20",
+      "hints": [
+        "First find the slope m = (32 − 48) ÷ (30 − 10) = -0.8, then use (10, 48) to solve y = mx + b for b.",
+        "With y = -0.8x + 56, plug in x = 45."
+      ],
+      "solution": [
+        "Slope: m = (32 − 48) / (30 − 10) = -16 / 20 = -0.8.",
+        "y-intercept: 48 = -0.8(10) + b → 48 = -8 + b → b = 56.",
+        "Line of fit: y = -0.8x + 56.",
+        "At x = 45: y = -0.8(45) + 56 = -36 + 56 = 20 cups."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "Check the slope between (10, 48) and (30, 32): the change in flour divided by the change in cupcakes is -0.8 cups per cupcake, not -1."
+        },
+        {
+          "answer": "56",
+          "feedback": "56 is the starting amount of flour at 0 cupcakes (the y-intercept b). Now plug in x = 45."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Hikers record (elevation in thousands of feet x, air temperature in °F y) and find the line of best fit y = -3.5x + 74. Which interpretation explains BOTH numbers accurately?",
+      "kind": "multiple_choice",
+      "choices": [
+        "At 0 feet elevation the predicted temperature is 74°F, and temperature drops by about 3.5°F for each 1,000-foot rise in elevation.",
+        "At 0 feet elevation the predicted temperature is -3.5°F, and temperature rises by 74°F every 1,000 feet.",
+        "Temperature drops by 74°F per 1,000 feet, starting from 3.5°F at sea level.",
+        "Every hiker climbs 3.5 thousand feet to reach 74°F."
+      ],
+      "answer": "At 0 feet elevation the predicted temperature is 74°F, and temperature drops by about 3.5°F for each 1,000-foot rise in elevation.",
+      "hints": [
+        "Match b = 74 to x = 0 (sea level, 0 thousand feet) and m = -3.5 to the change per 1 unit of x.",
+        "Remember 1 unit of x represents 1 thousand feet."
+      ],
+      "solution": [
+        "b = 74 is the predicted y (74°F) when x = 0 (0 thousand feet elevation).",
+        "m = -3.5 means y drops by 3.5°F for each +1 unit of x (1,000 feet higher)."
+      ],
+      "wrong": [
+        {
+          "answer": "At 0 feet elevation the predicted temperature is -3.5°F, and temperature rises by 74°F every 1,000 feet.",
+          "feedback": "You swapped m and b! The number multiplied by x (-3.5) is the slope, and 74 is the y-intercept."
+        },
+        {
+          "answer": "Temperature drops by 74°F per 1,000 feet, starting from 3.5°F at sea level.",
+          "feedback": "74 is the starting value at x = 0, while -3.5 is the drop per 1,000 feet."
+        },
+        {
+          "answer": "Every hiker climbs 3.5 thousand feet to reach 74°F.",
+          "feedback": "-3.5 is a rate of temperature change per 1,000 feet, not a hiking distance."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A gardener collects puppy weight data from age 1 month to age 8 months and fits the line y = 4.2x + 6 (age in months x, weight in lbs y). Why is using this line to predict the dog's weight at age 60 months (5 years) unreliable?",
+      "kind": "multiple_choice",
+      "choices": [
+        "60 months is far outside the 1–8 month data range (extrapolation), and dogs stop growing at the puppy rate long before age 5.",
+        "Because 4.2 is a decimal, and lines of fit only work for whole-number slopes.",
+        "Because x = 60 cannot be plugged into a linear equation.",
+        "Because 6 lbs is too small for a y-intercept."
+      ],
+      "answer": "60 months is far outside the 1–8 month data range (extrapolation), and dogs stop growing at the puppy rate long before age 5.",
+      "hints": [
+        "Compute what y = 4.2(60) + 6 gives: 258 lbs!",
+        "Does a puppy keep growing at 4.2 lbs every month for 5 years?"
+      ],
+      "solution": [
+        "Plugging x = 60 predicts 258 lbs because the puppy growth rate only applies during months 1–8.",
+        "Predicting far beyond the observed data is risky extrapolation when real growth slows down or levels off."
+      ],
+      "wrong": [
+        {
+          "answer": "Because 4.2 is a decimal, and lines of fit only work for whole-number slopes.",
+          "feedback": "Decimal slopes are completely normal in lines of fit—the problem here is predicting way beyond 8 months."
+        },
+        {
+          "answer": "Because x = 60 cannot be plugged into a linear equation.",
+          "feedback": "You CAN plug 60 into the formula (getting 258), yet the prediction doesn't fit reality outside the puppy months."
+        },
+        {
+          "answer": "Because 6 lbs is too small for a y-intercept.",
+          "feedback": "6 lbs at birth (month 0) is quite reasonable for a medium/large breed puppy."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "For the scatter plot data (1, 10), (2, 13), (3, 15), (4, 19), (5, 22), Maya proposes y = 3x + 7 and Noah proposes y = 5x + 2. Which line fits the data better, and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Maya's line y = 3x + 7, because every data point lies within 1 unit of her predictions (10, 13, 16, 19, 22).",
+        "Noah's line y = 5x + 2, because it passes exactly through (1, 7) and goes steeper.",
+        "Noah's line y = 5x + 2, because 5 is a bigger slope than 3.",
+        "Both fit equally well because both have positive slopes."
+      ],
+      "answer": "Maya's line y = 3x + 7, because every data point lies within 1 unit of her predictions (10, 13, 16, 19, 22).",
+      "hints": [
+        "Compare the predicted y-values at x = 1, 2, 3, 4, 5 for both lines against the actual data.",
+        "Noah's line gives 7, 12, 17, 22, 27—notice how far off (1, 10), (4, 19), and (5, 22) are!"
+      ],
+      "solution": [
+        "Maya's line y = 3x + 7 predicts 10, 13, 16, 19, 22—matching four points exactly and landing only 1 unit away from (3, 15).",
+        "Noah's line y = 5x + 2 predicts 7, 12, 17, 22, 27—missing (1, 10) by 3, (4, 19) by 3, and (5, 22) by 5.",
+        "Maya's line stays much closer to all five points."
+      ],
+      "wrong": [
+        {
+          "answer": "Noah's line y = 5x + 2, because it passes exactly through (1, 7) and goes steeper.",
+          "feedback": "(1, 7) isn't even a data point—the data has (1, 10), and Noah's predictions drift far away at x = 4 and x = 5."
+        },
+        {
+          "answer": "Noah's line y = 5x + 2, because 5 is a bigger slope than 3.",
+          "feedback": "A bigger slope isn't better—the best line matches the actual slope of the points (about 3)."
+        },
+        {
+          "answer": "Both fit equally well because both have positive slopes.",
+          "feedback": "A good line of fit must stay close to the points, not merely slant in the right direction."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Paired data shows (2, 12), (4, 21), (6, 29), (8, 38), (10, 14), (12, 56). Which best describes this data set?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Positive linear association with an outlier at (10, 14)",
+        "Negative linear association with an outlier at (12, 56)",
+        "No association because (10, 14) goes down",
+        "Positive linear association with no outliers"
+      ],
+      "answer": "Positive linear association with an outlier at (10, 14)",
+      "hints": [
+        "Look at (2, 12), (4, 21), (6, 29), (8, 38), and (12, 56): y climbs by about +9 every +2 in x.",
+        "Which single point breaks away from that upward line?"
+      ],
+      "solution": [
+        "Five of the six points follow a steady upward line (~+4.5 per 1 unit of x).",
+        "At x = 10, the trend would be near 47, so (10, 14) sits far below the pattern as an outlier."
+      ],
+      "wrong": [
+        {
+          "answer": "Negative linear association with an outlier at (12, 56)",
+          "feedback": "Five points climb steadily from 12 up to 56, so the trend is positive, not negative."
+        },
+        {
+          "answer": "No association because (10, 14) goes down",
+          "feedback": "One outlier doesn't erase a strong positive linear trend across the other five points."
+        },
+        {
+          "answer": "Positive linear association with no outliers",
+          "feedback": "Check x = 10: 14 is way below the line connecting (8, 38) and (12, 56)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A straight line has slope m = -3 and passes through the point (5, 11). What is its y-intercept b?",
+      "kind": "numeric",
+      "answer": "26",
+      "hints": [
+        "Plug m = -3, x = 5, and y = 11 into y = mx + b.",
+        "Solve 11 = -3(5) + b for b."
+      ],
+      "solution": [
+        "11 = -3(5) + b",
+        "11 = -15 + b",
+        "Add 15 to both sides: b = 26."
+      ],
+      "wrong": [
+        {
+          "answer": "-4",
+          "feedback": "To undo -15 in 11 = -15 + b, ADD 15 to 11 instead of subtracting 15."
+        },
+        {
+          "answer": "11",
+          "feedback": "11 is the y-value when x = 5, not when x = 0."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A line of best fit for (hours studied x, exam score y) passes through (2, 64) and (5, 79). Aria studies 7 hours and actually earns a 92 on the exam. How many points HIGHER is Aria's actual score than the score predicted by the line of fit?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "First find the line of fit equation from (2, 64) and (5, 79): find m, then solve for b.",
+        "Use y = 5x + 54 to predict Aria's score at x = 7 hours, then subtract that prediction from her actual score of 92."
+      ],
+      "solution": [
+        "Slope: m = (79 − 64) / (5 − 2) = 15 / 3 = 5.",
+        "Find b using (2, 64): 64 = 5(2) + b → 64 = 10 + b → b = 54.",
+        "Line of fit: y = 5x + 54.",
+        "Predicted score at x = 7: 5(7) + 54 = 35 + 54 = 89.",
+        "Difference above prediction: 92 − 89 = 3 points higher."
+      ],
+      "wrong": [
+        {
+          "answer": "89",
+          "feedback": "89 is the score predicted by the line of fit. Subtract 89 from Aria's actual score of 92 to find how many points higher she scored."
+        },
+        {
+          "answer": "13",
+          "feedback": "13 compared 92 to 79 (the score for 5 hours). Predict the score for 7 hours first."
+        }
+      ]
+    }
+  ]
+}

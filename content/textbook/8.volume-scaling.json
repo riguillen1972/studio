@@ -1,0 +1,670 @@
+{
+  "version": 2,
+  "skill_id": "8.volume-scaling",
+  "title": "How volume changes with size",
+  "hook": "A movie theater sells a regular cylindrical popcorn bucket and a jumbo bucket that is twice as wide and twice as tall. Most people guess the jumbo bucket holds 2 times—or maybe 4 times—as much popcorn. It actually holds 8 times as much! Why does changing a radius have a much bigger effect on volume than changing a height?",
+  "goal": "I can predict how the volume of a cylinder, cone, or sphere changes when its radius, height, or all dimensions are multiplied by a scale factor.",
+  "vocabulary": [
+    {
+      "term": "scale factor",
+      "meaning": "the number you multiply a length measurement by to enlarge or shrink a figure",
+      "example": "Doubling a radius uses a scale factor of 2; halving it uses a scale factor of 1/2."
+    },
+    {
+      "term": "linear dimension",
+      "meaning": "a one-dimensional length measurement such as radius (r), diameter (d), or height (h)",
+      "example": "Multiplying diameter by 3 also multiplies radius by 3, because r = d ÷ 2."
+    },
+    {
+      "term": "volume factor",
+      "meaning": "the number you multiply the original volume by to get the new volume",
+      "example": "If a cylinder's radius doubles while height stays the same, the volume factor is 2^2 = 4."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A cylindrical water bottle has a radius of 5 cm and a height of 8 cm. What is its volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "628",
+      "hints": [
+        "Use the cylinder volume formula V = π × r^2 × h.",
+        "Square 5 first (5^2 = 25), then multiply 3.14 × 25 × 8."
+      ],
+      "solution": [
+        "r^2 = 5 × 5 = 25.",
+        "V = 3.14 × 25 × 8 = 3.14 × 200 = 628 cubic cm."
+      ],
+      "wrong": [
+        {
+          "answer": "125.6",
+          "feedback": "125.6 used 5 instead of 5^2. Square the radius before multiplying."
+        },
+        {
+          "answer": "209.3",
+          "feedback": "209.3 divided by 3 like a cone. A cylinder has no 1/3 factor."
+        }
+      ]
+    },
+    {
+      "question": "A cylindrical soup pot has a diameter of 14 cm and a height of 6 cm. What is its volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "923.2",
+      "hints": [
+        "Cut the 14 cm diameter in half first to find the radius r = 7 cm.",
+        "Compute 3.14 × 7^2 × 6 and round to the nearest tenth."
+      ],
+      "solution": [
+        "Radius: r = 14 ÷ 2 = 7 cm.",
+        "r^2 = 7 × 7 = 49.",
+        "V = 3.14 × 49 × 6 = 3.14 × 294 = 923.16 cubic cm.",
+        "Rounded to the nearest tenth: 923.2."
+      ],
+      "wrong": [
+        {
+          "answer": "3692.6",
+          "feedback": "3692.6 used the diameter 14 as the radius. Divide the diameter by 2 first."
+        },
+        {
+          "answer": "131.9",
+          "feedback": "Remember to square the radius: 7^2 = 49, not 7."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Changing only the height vs. changing only the radius",
+      "read": [
+        "Look at the exponents in the cylinder formula **`V = π × r^2 × h`** and the cone formula **`V = (1/3) × π × r^2 × h`**. Notice that `h` appears once (`h^1`), while `r` is **squared** (`r^2 = r × r`).",
+        "Because `h` is not squared, multiplying **only the height** by a scale factor `k` multiplies the volume by **`k`**. Double `h` → volume × `2`. Halve `h` → volume × `1/2`.",
+        "Because `r` is squared, multiplying **only the radius** (or diameter!) by `k` replaces `r^2` with `(k × r)^2 = k^2 × r^2`, so the volume multiplies by **`k^2`**! Double `r` → volume × `2^2 = 4`. Triple `r` → volume × `3^2 = 9`. Halve `r` → volume × `(1/2)^2 = 1/4`."
+      ],
+      "model": {
+        "caption": "How scaling ONE dimension of a cylinder or cone changes its volume",
+        "rows": [
+          ["Change made", "Scale factor k", "Height only (× k)", "Radius or diameter only (× k^2)"],
+          ["Doubled", "2", "Volume × 2", "Volume × 4"],
+          ["Tripled", "3", "Volume × 3", "Volume × 9"],
+          ["Halved", "1/2", "Volume × 1/2", "Volume × 1/4"]
+        ]
+      },
+      "example": {
+        "problem": "A cylindrical smoothie cup holds 240 cubic centimeters. If the shop keeps the height the same and triples the radius, what is the new volume?",
+        "steps": [
+          {
+            "say": "Identify which dimension changed and its scale factor: only the radius r changed, with k = 3.",
+            "why": "Height stays fixed, so only the r^2 part of V = π × r^2 × h scales."
+          },
+          {
+            "say": "Square the scale factor because r is squared: volume factor = 3^2 = 9.",
+            "why": "(3r)^2 = 9r^2, which makes the circular base 9 times larger in area."
+          },
+          {
+            "say": "Multiply the original volume by 9: 240 × 9 = 2,160 cubic centimeters.",
+            "why": "Even without knowing the exact starting r and h, scaling multiplies the whole volume by 9."
+          }
+        ],
+        "answer": "The new volume is 2,160 cubic centimeters."
+      },
+      "try_it": [
+        {
+          "question": "A paper cone holds 45 cubic inches of water. If its radius is doubled and its height stays the same, what is its new volume, in cubic inches?",
+          "kind": "numeric",
+          "answer": "180",
+          "hints": [
+            "In V = (1/3) × π × r^2 × h, the radius r is squared.",
+            "Doubling r (k = 2) multiplies the volume by 2^2 = 4."
+          ],
+          "solution": [
+            "Radius scale factor: k = 2.",
+            "Volume factor: k^2 = 2^2 = 4.",
+            "New volume: 45 × 4 = 180 cubic inches."
+          ],
+          "wrong": [
+            {
+              "answer": "90",
+              "feedback": "90 multiplied by 2 instead of 2^2 = 4. Because r is squared in the cone formula, doubling r quadruples the volume."
+            },
+            {
+              "answer": "360",
+              "feedback": "360 multiplied by 8 (2^3), which would happen only if both r and h doubled."
+            }
+          ]
+        },
+        {
+          "question": "A cylinder has a volume of 320 cubic centimeters. If its height is halved and its radius stays the same, what is its new volume, in cubic centimeters?",
+          "kind": "numeric",
+          "answer": "160",
+          "hints": [
+            "Height h is not squared in V = π × r^2 × h.",
+            "Halving h (k = 1/2) multiplies the volume by 1/2."
+          ],
+          "solution": [
+            "Height scale factor: k = 1/2.",
+            "Since h has exponent 1, volume multiplies by 1/2.",
+            "New volume: 320 × (1/2) = 160 cubic cm."
+          ],
+          "wrong": [
+            {
+              "answer": "80",
+              "feedback": "80 squared 1/2 to get 1/4, as if the radius had been halved. Height is not squared, so multiply by 1/2."
+            },
+            {
+              "answer": "640",
+              "feedback": "Halving the height shrinks the cylinder rather than doubling it."
+            }
+          ]
+        }
+      ],
+      "mentor": "Check which letter got scaled: h has no exponent (multiply by k), while r is squared (multiply by k^2)!"
+    },
+    {
+      "heading": "Spheres (r^3) and scaling every dimension together",
+      "read": [
+        "Now look at the **sphere** formula: **`V = (4/3) × π × r^3`**. Here the radius is **cubed** (`r^3`), and there is no separate height!",
+        "So multiplying a sphere's radius (or diameter) by `k` replaces `r^3` with `(k × r)^3 = k^3 × r^3`. The volume multiplies by **`k^3`**! Double `r` → volume × `2^3 = 8`. Triple `r` → volume × `3^3 = 27`. Halve `r` → volume × `(1/2)^3 = 1/8`.",
+        "What if you scale **both** the radius and the height of a cylinder or cone by the **same factor `k`**? Then `r^2` gives `k^2` and `h` gives `k`, so together `k^2 × k = k^3`! Whenever **all dimensions** of any 3D solid scale by `k`, its volume scales by **`k^3`**."
+      ],
+      "model": {
+        "caption": "Volume factor k^3 for spheres and for cylinders/cones when ALL dimensions scale by k",
+        "rows": [
+          ["Scale factor k on all dimensions", "k^3", "Volume change"],
+          ["2 (doubled)", "2^3 = 8", "8 times as big"],
+          ["3 (tripled)", "3^3 = 27", "27 times as big"],
+          ["1/2 (halved)", "(1/2)^3 = 1/8", "1/8 as big"]
+        ]
+      },
+      "example": {
+        "problem": "A small spherical balloon holds 50 cubic centimeters of air. When you inflate it so its radius is 3 times as big, what is its new volume?",
+        "steps": [
+          {
+            "say": "Identify the shape and scale factor: a sphere with radius scaled by k = 3.",
+            "why": "In V = (4/3) × π × r^3, the radius is cubed."
+          },
+          {
+            "say": "Cube the scale factor: volume factor = 3^3 = 3 × 3 × 3 = 27.",
+            "why": "Every direction (width, depth, and height) grows by 3, so 3 × 3 × 3 = 27."
+          },
+          {
+            "say": "Multiply the original volume by 27: 50 × 27 = 1,350 cubic centimeters.",
+            "why": "Tripling a sphere's radius makes its volume 27 times larger."
+          }
+        ],
+        "answer": "The inflated balloon holds 1,350 cubic centimeters."
+      },
+      "try_it": [
+        {
+          "question": "A solid steel sphere has a volume of 400 cubic centimeters. A smaller steel sphere has half the radius (scale factor 1/2). What is the volume of the smaller sphere, in cubic centimeters?",
+          "kind": "numeric",
+          "answer": "50",
+          "hints": [
+            "For a sphere, cube the scale factor: (1/2)^3 = (1/2) × (1/2) × (1/2).",
+            "Multiply 400 by 1/8 (divide 400 by 8)."
+          ],
+          "solution": [
+            "Volume factor: (1/2)^3 = 1/8.",
+            "Smaller volume: 400 × (1/8) = 400 ÷ 8 = 50 cubic cm."
+          ],
+          "wrong": [
+            {
+              "answer": "200",
+              "feedback": "200 divided by 2 instead of 2^3 = 8. A sphere's radius is cubed, not raised to the 1st power."
+            },
+            {
+              "answer": "100",
+              "feedback": "100 divided by 4 (2^2). For a sphere, cube the scale factor: 2^3 = 8."
+            }
+          ]
+        },
+        {
+          "question": "A regular cylindrical popcorn bucket holds 300 cubic inches. A jumbo bucket has double the radius AND double the height. How many cubic inches does the jumbo bucket hold?",
+          "kind": "numeric",
+          "answer": "2400",
+          "hints": [
+            "Doubling r multiplies volume by 2^2 = 4, and doubling h multiplies it by 2 again.",
+            "Together the volume factor is 2^3 = 8. Multiply 300 × 8."
+          ],
+          "solution": [
+            "Radius doubled → × 2^2 = × 4.",
+            "Height doubled → × 2.",
+            "Combined volume factor: 4 × 2 = 8 (which is 2^3).",
+            "Jumbo volume: 300 × 8 = 2,400 cubic inches."
+          ],
+          "wrong": [
+            {
+              "answer": "600",
+              "feedback": "600 only doubled the volume once. Both r (squared) and h changed, giving 2^2 × 2 = 8."
+            },
+            {
+              "answer": "1200",
+              "feedback": "1,200 accounted for doubling the radius (× 4) but forgot to also double the height (× 2)."
+            }
+          ]
+        }
+      ],
+      "mentor": "If ALL dimensions of any 3D shape scale by k, the volume always scales by k^3—even for cones, cylinders, prisms, and spheres!"
+    },
+    {
+      "heading": "Mixing different changes and working backward",
+      "read": [
+        "What if the radius and height change in **different ways**—for instance, you double the radius (`× 2`) while halving the height (`× 1/2`)? Multiply the factor from `r^2` by the factor from `h`: `(2^2) × (1/2) = 4 × (1/2) = 2`, so the volume doubles!",
+        "Notice how handy that is: you can shrink one dimension and enlarge the other while tracking the exact net change (`k_r^2 × k_h`).",
+        "You can also **work backward** from a volume change. If a cylinder's height stays fixed and its volume becomes `9` times larger, then `k^2 = 9`, so its radius was multiplied by `3`. If a sphere's volume becomes `8` times larger, then `k^3 = 8`, so its radius doubled (`k = 2`)."
+      ],
+      "model": {
+        "caption": "Combining different scale factors for radius and height",
+        "rows": [
+          ["Radius change (k_r)", "Height change (k_h)", "Combined factor = (k_r)^2 × k_h", "Effect on volume"],
+          ["× 2", "× 1/2", "4 × (1/2) = 2", "Doubles (× 2)"],
+          ["× 3", "× 1/3", "9 × (1/3) = 3", "Triples (× 3)"],
+          ["× 1/2", "× 4", "(1/4) × 4 = 1", "Stays the exact same (× 1)"]
+        ]
+      },
+      "example": {
+        "problem": "A cylindrical canister has its radius multiplied by 3 and its height divided by 3 (multiplied by 1/3). By what factor does its volume change?",
+        "steps": [
+          {
+            "say": "Find the factor from the radius change: k_r = 3, so r^2 scales by 3^2 = 9.",
+            "why": "Radius is squared in V = π × r^2 × h."
+          },
+          {
+            "say": "Find the factor from the height change: k_h = 1/3, so h scales by 1/3.",
+            "why": "Dividing height by 3 multiplies h by 1/3."
+          },
+          {
+            "say": "Multiply both factors together: 9 × (1/3) = 3.",
+            "why": "The volume factor is the product of the r^2 factor and the h factor."
+          }
+        ],
+        "answer": "The volume becomes 3 times as large."
+      },
+      "try_it": [
+        {
+          "question": "A cone holds 60 cubic centimeters. Its radius is doubled (× 2) and its height is multiplied by 1/4. What is its new volume, in cubic centimeters?",
+          "kind": "numeric",
+          "answer": "60",
+          "hints": [
+            "Compute the combined volume factor: (k_r)^2 × k_h = (2^2) × (1/4).",
+            "Does 4 × (1/4) change the volume at all?"
+          ],
+          "solution": [
+            "Radius factor squared: 2^2 = 4.",
+            "Height factor: 1/4.",
+            "Combined volume factor: 4 × (1/4) = 1.",
+            "New volume: 60 × 1 = 60 cubic cm (it stays the same!)."
+          ],
+          "wrong": [
+            {
+              "answer": "30",
+              "feedback": "30 multiplied 2 × (1/4) = 1/2 without squaring the radius factor 2."
+            },
+            {
+              "answer": "240",
+              "feedback": "240 applied the radius change (× 4) without multiplying by the 1/4 height factor."
+            }
+          ]
+        },
+        {
+          "question": "Sphere B has 64 times the volume of Sphere A. How many times as large is Sphere B's radius compared to Sphere A's radius?",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "For spheres, scaling radius by k multiplies volume by k^3 (k cubed).",
+            "Find the whole number k whose cube is 64: k × k × k = 64."
+          ],
+          "solution": [
+            "Volume factor = k^3 = 64.",
+            "Since 4 × 4 × 4 = 64, k = 4.",
+            "Sphere B's radius is 4 times as large as Sphere A's radius."
+          ],
+          "wrong": [
+            {
+              "answer": "8",
+              "feedback": "8 is the square root of 64 (8 × 8 = 64). For a sphere, find the cube root instead: k × k × k = 64."
+            },
+            {
+              "answer": "64",
+              "feedback": "64 is the volume ratio, not the radius ratio. Since volume scales by k^3, find k where k^3 = 64."
+            }
+          ]
+        }
+      ],
+      "mentor": "Write the scale factor under each letter in the formula—k^2 under r^2 and k under h—then multiply them together."
+    }
+  ],
+  "mistake": {
+    "problem": "Maya said: 'If you double the radius of a cone and keep the height the same, the cone's volume doubles.'",
+    "work": [
+      "Original cone: V = (1/3) × π × r^2 × h",
+      "Maya doubled r: '2 × r makes the volume 2 times as big.'"
+    ],
+    "what_went_wrong": "Maya forgot that the radius is SQUARED in the cone volume formula. Replacing r with 2r gives (2r)^2 = 4r^2, not 2r^2!",
+    "fix": "Square the radius scale factor: 2^2 = 4. Doubling the radius multiplies the cone's volume by 4 (check with r = 3, h = 5: V = 15π, and with r = 6, h = 5: V = 60π, which is 4 times as large)."
+  },
+  "summary": [
+    "In cylinders and cones, height has exponent 1 (scaling h by k multiplies volume by k) while radius is squared (scaling r or diameter by k multiplies volume by k^2).",
+    "In spheres, radius is cubed (scaling r or diameter by k multiplies volume by k^3)—and scaling ALL dimensions of any 3D solid by k also multiplies volume by k^3.",
+    "When radius and height scale differently, multiply (k_r)^2 × k_h to find the exact volume factor."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A cylinder has a volume of 90 cubic centimeters. If its radius is tripled and its height stays the same, what is its new volume, in cubic centimeters?",
+      "kind": "numeric",
+      "answer": "810",
+      "hints": [
+        "When only the radius changes by scale factor k = 3, multiply the volume by 3^2.",
+        "Compute 90 × 9."
+      ],
+      "solution": [
+        "Radius factor: k = 3 → volume factor = 3^2 = 9.",
+        "New volume: 90 × 9 = 810 cubic cm."
+      ],
+      "wrong": [
+        {
+          "answer": "270",
+          "feedback": "270 multiplied by 3 instead of 3^2 = 9. Remember that radius is squared in the cylinder formula."
+        },
+        {
+          "answer": "2430",
+          "feedback": "2,430 multiplied by 27 (3^3), which would happen only if both radius and height tripled."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A cone has a volume of 35 cubic inches. If its height is multiplied by 4 and its radius stays the same, what is its new volume, in cubic inches?",
+      "kind": "numeric",
+      "answer": "140",
+      "hints": [
+        "Only the height h changed, and h is not squared in V = (1/3) × π × r^2 × h.",
+        "Multiply 35 × 4."
+      ],
+      "solution": [
+        "Height factor: k = 4 (exponent 1).",
+        "New volume: 35 × 4 = 140 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "560",
+          "feedback": "560 squared 4 to get 16. Height is not squared in the formula, so multiply by 4."
+        },
+        {
+          "answer": "70",
+          "feedback": "70 doubled 35 instead of multiplying by 4. Multiply 35 × 4."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A glass sphere has a volume of 75 cubic centimeters. A larger sphere has double the diameter of the smaller sphere. What is the volume of the larger sphere, in cubic centimeters?",
+      "kind": "numeric",
+      "answer": "600",
+      "hints": [
+        "Doubling the diameter also doubles the radius (k = 2).",
+        "For a sphere, volume multiplies by k^3 = 2^3 = 8."
+      ],
+      "solution": [
+        "Doubling diameter means radius scale factor k = 2.",
+        "Sphere volume factor: 2^3 = 8.",
+        "New volume: 75 × 8 = 600 cubic cm."
+      ],
+      "wrong": [
+        {
+          "answer": "300",
+          "feedback": "300 multiplied by 4 (2^2). For a sphere, the radius is cubed, so multiply by 2^3 = 8."
+        },
+        {
+          "answer": "150",
+          "feedback": "150 only doubled the volume. Doubling a sphere's diameter multiplies its volume by 2^3 = 8."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A cylinder has a volume of 80 cubic meters. If its radius is halved (× 1/2) and its height is tripled (× 3), what is its new volume, in cubic meters?",
+      "kind": "numeric",
+      "answer": "60",
+      "hints": [
+        "Find the combined volume factor: (1/2)^2 × 3.",
+        "Multiply 80 by 3/4."
+      ],
+      "solution": [
+        "Radius factor squared: (1/2)^2 = 1/4.",
+        "Height factor: 3.",
+        "Combined factor: (1/4) × 3 = 3/4.",
+        "New volume: 80 × (3/4) = 60 cubic meters."
+      ],
+      "wrong": [
+        {
+          "answer": "120",
+          "feedback": "120 forgot to square the radius factor 1/2 before multiplying by 3."
+        },
+        {
+          "answer": "20",
+          "feedback": "20 halved the radius (× 1/4) without also tripling the height (× 3)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A soup kitchen's regular cylindrical pot holds 120 ounces of soup. They buy a wider pot with double the diameter and the exact same height. If one serving bowl holds 12 ounces, how many bowls of soup does the wider pot hold?",
+      "kind": "numeric",
+      "answer": "40",
+      "hints": [
+        "First find how much soup the wider pot holds: doubling the diameter (and radius) with the same height multiplies volume by 2^2 = 4.",
+        "Divide the wider pot's ounces by 12 ounces per bowl."
+      ],
+      "solution": [
+        "Doubling diameter multiplies the radius by 2, so volume multiplies by 2^2 = 4.",
+        "Wider pot volume: 120 × 4 = 480 ounces.",
+        "Number of 12-ounce bowls: 480 ÷ 12 = 40 bowls."
+      ],
+      "wrong": [
+        {
+          "answer": "20",
+          "feedback": "20 assumed doubling the diameter only doubled the pot's volume. Because radius is squared, the pot holds 4 times as much."
+        },
+        {
+          "answer": "480",
+          "feedback": "480 is the total ounces in the wider pot. Divide by 12 ounces per bowl to find how many bowls."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A baker makes spherical cake pops, each with a volume of 12 cubic centimeters. For a birthday centerpiece, she bakes a giant spherical cake pop with 3 times the radius of a regular cake pop. What is the volume of the giant cake pop, in cubic centimeters?",
+      "kind": "numeric",
+      "answer": "324",
+      "hints": [
+        "For a sphere, tripling the radius multiplies the volume by 3^3.",
+        "Compute 3^3 = 27, then multiply 12 × 27."
+      ],
+      "solution": [
+        "Sphere volume factor for k = 3: 3^3 = 27.",
+        "Giant cake pop volume: 12 × 27 = 324 cubic cm."
+      ],
+      "wrong": [
+        {
+          "answer": "108",
+          "feedback": "108 multiplied by 3^2 = 9. For a sphere, the radius is cubed, so multiply by 3^3 = 27."
+        },
+        {
+          "answer": "36",
+          "feedback": "36 multiplied by 3 instead of 3^3 = 27."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A garden club's old cylindrical rain barrel holds 180 liters. They replace it with a barrel that has twice the radius and 1/3 the height of the old barrel. How many liters does the new barrel hold?",
+      "kind": "numeric",
+      "answer": "240",
+      "hints": [
+        "Find the combined factor: (2^2) × (1/3) = 4/3.",
+        "Multiply 180 × (4/3)."
+      ],
+      "solution": [
+        "Radius doubled → × 2^2 = × 4.",
+        "Height cut to 1/3 → × 1/3.",
+        "Combined factor: 4 × (1/3) = 4/3.",
+        "New capacity: 180 × (4/3) = 240 liters."
+      ],
+      "wrong": [
+        {
+          "answer": "120",
+          "feedback": "120 multiplied 2 × (1/3) = 2/3 without squaring the radius scale factor 2."
+        },
+        {
+          "answer": "720",
+          "feedback": "720 multiplied by 4 for the doubled radius, forgetting to also multiply by 1/3 for the shorter height."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does doubling a cylinder's radius multiply its volume by 4 instead of 2?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because the circular base area uses r^2, so replacing r with 2r gives (2r)^2 = 4r^2.",
+        "Because a cylinder has two circular bases, and each base doubles.",
+        "Because π also doubles when the radius doubles.",
+        "Because doubling the radius automatically doubles the height too."
+      ],
+      "answer": "Because the circular base area uses r^2, so replacing r with 2r gives (2r)^2 = 4r^2.",
+      "hints": [
+        "Look at where r sits in V = π × r^2 × h.",
+        "What happens when you replace r with (2r) inside r^2?"
+      ],
+      "solution": [
+        "In V = π × r^2 × h, the radius is squared.",
+        "Replacing r with 2r produces (2r)^2 = 4r^2, making the base area—and the volume—4 times as large."
+      ],
+      "wrong": [
+        {
+          "answer": "Because a cylinder has two circular bases, and each base doubles.",
+          "feedback": "The volume formula multiplies only ONE base area by height; the 4 comes from squaring 2 in r^2."
+        },
+        {
+          "answer": "Because π also doubles when the radius doubles.",
+          "feedback": "π is a constant (about 3.14) and never changes when a cylinder changes size."
+        },
+        {
+          "answer": "Because doubling the radius automatically doubles the height too.",
+          "feedback": "Radius and height can change independently; here the height stayed the same."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A cone's radius is multiplied by 3 and its height is multiplied by 1/9. How does the new cone's volume compare to the original cone's volume?",
+      "kind": "multiple_choice",
+      "choices": [
+        "It stays the exact same, because 3^2 × (1/9) = 9 × (1/9) = 1.",
+        "It becomes 1/3 as large, because 3 × (1/9) = 1/3.",
+        "It becomes 3 times as large, because tripling radius beats dividing by 9.",
+        "It becomes 27 times as large, because 3^3 = 27."
+      ],
+      "answer": "It stays the exact same, because 3^2 × (1/9) = 9 × (1/9) = 1.",
+      "hints": [
+        "Compute the radius effect (3^2) and multiply it by the height effect (1/9).",
+        "What is 9 × (1/9)?"
+      ],
+      "solution": [
+        "Tripling the radius multiplies r^2 by 3^2 = 9.",
+        "Multiplying height by 1/9 multiplies h by 1/9.",
+        "Combined factor: 9 × (1/9) = 1, so the volume is unchanged."
+      ],
+      "wrong": [
+        {
+          "answer": "It becomes 1/3 as large, because 3 × (1/9) = 1/3.",
+          "feedback": "Remember to square the radius scale factor 3 before multiplying by 1/9."
+        },
+        {
+          "answer": "It becomes 3 times as large, because tripling radius beats dividing by 9.",
+          "feedback": "Check the arithmetic: 3^2 = 9, and 9 × (1/9) = 1, not 3."
+        },
+        {
+          "answer": "It becomes 27 times as large, because 3^3 = 27.",
+          "feedback": "Height was scaled by 1/9 (not 3), and radius is squared (not cubed) in a cone."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A cylindrical paint can has a diameter of 12 cm and a height of 5 cm. What is its volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "565.2",
+      "hints": [
+        "Halve the 12 cm diameter to get r = 6 cm.",
+        "Compute V = 3.14 × 6^2 × 5."
+      ],
+      "solution": [
+        "Radius: r = 12 ÷ 2 = 6 cm.",
+        "V = 3.14 × 36 × 5 = 3.14 × 180 = 565.2 cubic cm."
+      ],
+      "wrong": [
+        {
+          "answer": "2260.8",
+          "feedback": "2,260.8 used the diameter 12 as the radius. Divide the diameter by 2 first."
+        },
+        {
+          "answer": "94.2",
+          "feedback": "Remember to square the radius: 6^2 = 36, not 6."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A cylindrical candle jar has a radius of 3.5 inches and a height of 8 inches. What is its volume, in cubic inches? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "307.7",
+      "hints": [
+        "Square 3.5 first: 3.5 × 3.5 = 12.25.",
+        "Multiply 3.14 × 12.25 × 8, then round to the nearest tenth."
+      ],
+      "solution": [
+        "r^2 = 3.5 × 3.5 = 12.25.",
+        "V = 3.14 × 12.25 × 8 = 3.14 × 98 = 307.72 cubic inches.",
+        "Rounded to the nearest tenth: 307.7."
+      ],
+      "wrong": [
+        {
+          "answer": "87.9",
+          "feedback": "87.9 used 3.5 instead of 3.5^2 = 12.25. Square the radius first."
+        },
+        {
+          "answer": "102.6",
+          "feedback": "102.6 divided by 3 like a cone. A cylinder has no 1/3 factor."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Cylinder A has a radius of 2 cm. Cylinder B has 1/4 the height of Cylinder A, yet Cylinder B's volume is 9 times Cylinder A's volume! What is the radius of Cylinder B, in centimeters?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "Set up the volume factor equation: (k_r)^2 × k_h = 9, where k_h = 1/4.",
+        "Solve (k_r)^2 × (1/4) = 9 for k_r, then multiply Cylinder A's radius (2 cm) by k_r."
+      ],
+      "solution": [
+        "Let k_r be the radius scale factor from Cylinder A to Cylinder B.",
+        "Combined volume factor: (k_r)^2 × (1/4) = 9.",
+        "Multiply both sides by 4: (k_r)^2 = 36, so k_r = 6.",
+        "Cylinder B's radius: 2 × 6 = 12 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "6 is the scale factor for the radius, not the radius itself. Multiply Cylinder A's radius (2 cm) by 6."
+        },
+        {
+          "answer": "3",
+          "feedback": "3 would work if both cylinders had the same height. Because Cylinder B has only 1/4 the height, solve (k_r)^2 × (1/4) = 9."
+        }
+      ]
+    }
+  ]
+}
