@@ -53,12 +53,16 @@ export function SupabaseAuthProvider({ children }: { children: React.ReactNode }
       },
     });
     // With "Confirm email" off in Supabase, sign-up returns a session right away.
-    return { error: error?.message ?? null, needsEmailConfirmation: !error && !data.session };
+    return { error: friendlyAuthError(error?.message), needsEmailConfirmation: !error && !data.session };
   }, [supabase]);
 
   const signIn = useCallback(async (email: string, password: string) => {
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    return { error: error?.message ?? null };
+    try {
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      return { error: friendlyAuthError(error?.message) };
+    } catch (e) {
+      return { error: friendlyAuthError((e as Error).message) ?? CONNECTION_ERROR };
+    }
   }, [supabase]);
 
   const signInWithGoogle = useCallback(async () => {
@@ -80,6 +84,14 @@ export function SupabaseAuthProvider({ children }: { children: React.ReactNode }
       {children}
     </AuthContext.Provider>
   );
+}
+
+const CONNECTION_ERROR = "Couldn't reach Study Buddy AI. Check your internet connection and try again.";
+
+/** Network failures come back as "Failed to fetch"; show something a student understands. */
+function friendlyAuthError(message: string | null | undefined): string | null {
+  if (!message) return null;
+  return /failed to fetch|network|load failed/i.test(message) ? CONNECTION_ERROR : message;
 }
 
 export function useAuth() {

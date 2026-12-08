@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   // Hide the "N" badge Next.js shows in the corner while developing
   devIndicators: false,
+  // This project's own folder is the root (a stray package-lock.json in the home folder confused Next.js)
+  turbopack: { root: __dirname },
   typescript: {
     ignoreBuildErrors: true,
   },
