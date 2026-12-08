@@ -1,0 +1,693 @@
+{
+  "version": 2,
+  "skill_id": "8.volume-cylinder",
+  "title": "Volume of cylinders",
+  "hook": "You are filling cylindrical glass jars with homemade lemonade for a school bake sale and want to know how much each jar holds. Or maybe you are comparing a tall, skinny water bottle with a short, wide soup can to see which holds more. How can you find the exact space inside any cylinder from two measurements?",
+  "goal": "I can find the volume of a cylinder from its radius or diameter and height using 3.14 for π, and solve multi-step cylinder problems.",
+  "vocabulary": [
+    {
+      "term": "cylinder",
+      "meaning": "a 3D solid with two flat, parallel circular bases of the same size connected by a curved surface",
+      "example": "A soup can or a roll of paper towels is shaped like a cylinder."
+    },
+    {
+      "term": "base area (B)",
+      "meaning": "the area of one circular end of a cylinder, found using B = π × r^2",
+      "example": "A circular base with radius 4 cm has B ≈ 3.14 × 4^2 = 50.24 square cm."
+    },
+    {
+      "term": "height (h)",
+      "meaning": "the perpendicular distance between the two circular bases of a cylinder",
+      "example": "A water bottle standing 20 cm tall has height h = 20 cm."
+    },
+    {
+      "term": "volume (V)",
+      "meaning": "the amount of three-dimensional space inside a solid, measured in cubic units",
+      "example": "A cylinder with base area 50.24 cm^2 and height 10 cm has volume 502.4 cm^3."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A circular tortilla has a diameter of 10 inches. What is its area, in square inches? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "78.5",
+      "hints": [
+        "The area of a circle uses the radius r, which is half the diameter.",
+        "Find r = 10 ÷ 2 = 5 inches, then compute A = 3.14 × r^2."
+      ],
+      "solution": [
+        "Radius: r = 10 ÷ 2 = 5 inches.",
+        "Square the radius: 5^2 = 25.",
+        "Area: 3.14 × 25 = 78.5 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "314",
+          "feedback": "314 uses the full diameter 10 as the radius. Cut the diameter in half first before squaring."
+        },
+        {
+          "answer": "31.4",
+          "feedback": "3.14 × 10 = 31.4 gives the circumference around the edge, not the area inside."
+        },
+        {
+          "answer": "15.7",
+          "feedback": "Remember to square the radius (r × r) before multiplying by 3.14."
+        }
+      ]
+    },
+    {
+      "question": "A rectangular spice box is 4.5 cm long, 2 cm wide, and 6.4 cm tall. What is its volume, in cubic centimeters?",
+      "kind": "numeric",
+      "answer": "57.6",
+      "hints": [
+        "For a rectangular prism, multiply length × width × height.",
+        "Multiply 4.5 × 2 first to get a whole number, then multiply by 6.4."
+      ],
+      "solution": [
+        "Base area: 4.5 × 2 = 9 cm^2.",
+        "Volume: 9 × 6.4 = 57.6 cm^3."
+      ],
+      "wrong": [
+        {
+          "answer": "12.9",
+          "feedback": "Volume multiplies the three dimensions together rather than adding them."
+        },
+        {
+          "answer": "28.8",
+          "feedback": "28.8 is 4.5 × 6.4 without the width of 2 cm. Multiply all three dimensions."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Stacking circular layers: V = π × r^2 × h",
+      "read": [
+        "You already know how to find the volume of a rectangular prism: multiply the **area of its base (`B`)** by its **height (`h`)**. A cylinder works the exact same way! Picture stacking identical circular coasters on top of each other until the stack reaches height `h`.",
+        "Because the base of a cylinder is a circle, its base area is **`B = π × r^2`**. Multiply that base area by the height `h`, and you get the cylinder volume formula: **`V = π × r^2 × h`**.",
+        "Follow the order of operations carefully: **square the radius (`r^2 = r × r`) first**, then multiply by `π` (`3.14`) and the height `h`."
+      ],
+      "model": {
+        "caption": "Finding cylinder volume step by step for r = 3 cm, h = 8 cm",
+        "rows": [
+          ["Step", "What to compute", "Result"],
+          ["1. Square the radius", "r^2 = 3 × 3", "9"],
+          ["2. Find circular base area", "B = 3.14 × 9", "28.26 cm^2"],
+          ["3. Multiply by height", "V = 28.26 × 8", "226.08 cm^3"]
+        ]
+      },
+      "example": {
+        "problem": "A cylindrical oat container has a radius of 4 inches and a height of 9 inches. What is its volume? Use 3.14 for π. Round to the nearest hundredth.",
+        "steps": [
+          {
+            "say": "Identify the radius and height: r = 4 inches and h = 9 inches.",
+            "why": "Both measurements go straight into V = π × r^2 × h."
+          },
+          {
+            "say": "Square the radius: 4^2 = 4 × 4 = 16.",
+            "why": "Exponents come before multiplication in the order of operations."
+          },
+          {
+            "say": "Find the base area: 3.14 × 16 = 50.24 square inches.",
+            "why": "This is the area of one circular bottom layer."
+          },
+          {
+            "say": "Multiply by the height: 50.24 × 9 = 452.16 cubic inches.",
+            "why": "Multiplying the base area by 9 stacks 9 inches of circular layers."
+          }
+        ],
+        "answer": "The volume is 452.16 cubic inches."
+      },
+      "try_it": [
+        {
+          "question": "A cylindrical pencil cup has a radius of 3 cm and a height of 11 cm. What is its volume, in cubic centimeters? Use 3.14 for π. Round to the nearest hundredth.",
+          "kind": "numeric",
+          "answer": "310.86",
+          "hints": [
+            "Square the radius first: 3^2 = 3 × 3.",
+            "Multiply 3.14 × 9 × 11."
+          ],
+          "solution": [
+            "Square the radius: 3^2 = 9.",
+            "Base area: 3.14 × 9 = 28.26 cm^2.",
+            "Volume: 28.26 × 11 = 310.86 cm^3."
+          ],
+          "wrong": [
+            {
+              "answer": "207.24",
+              "feedback": "It looks like you multiplied 3 × 2 = 6 instead of squaring 3. Remember 3^2 means 3 × 3."
+            },
+            {
+              "answer": "103.62",
+              "feedback": "103.62 comes from 3.14 × 3 × 11 without squaring the radius. Square 3 first."
+            },
+            {
+              "answer": "28.26",
+              "feedback": "28.26 is the area of the circular base. Remember to multiply by the height of 11 cm."
+            }
+          ]
+        },
+        {
+          "question": "A cylindrical dog-food can has a radius of 2.5 inches and a height of 6 inches. What is its volume, in cubic inches? Use 3.14 for π. Round to the nearest hundredth.",
+          "kind": "numeric",
+          "answer": "117.75",
+          "hints": [
+            "Square 2.5 first: 2.5 × 2.5 = 6.25.",
+            "You can multiply 6.25 × 6 first to get a friendlier number, then multiply by 3.14."
+          ],
+          "solution": [
+            "Square the radius: 2.5^2 = 6.25.",
+            "Multiply by height: 6.25 × 6 = 37.5.",
+            "Multiply by π: 3.14 × 37.5 = 117.75 in^3."
+          ],
+          "wrong": [
+            {
+              "answer": "47.1",
+              "feedback": "47.1 is 3.14 × 2.5 × 6, which skips squaring 2.5. Compute 2.5 × 2.5 first."
+            },
+            {
+              "answer": "94.2",
+              "feedback": "It looks like you doubled 2.5 to get 5 instead of squaring 2.5 (2.5 × 2.5 = 6.25)."
+            },
+            {
+              "answer": "19.625",
+              "feedback": "19.625 is only the circular base area (3.14 × 6.25). Multiply by the height of 6 inches too."
+            }
+          ]
+        }
+      ],
+      "mentor": "Here's a habit that saves tons of mistakes: write down r^2 = r × r on paper before you touch 3.14. That way you never accidentally double r instead of squaring it!"
+    },
+    {
+      "heading": "Starting from the diameter",
+      "read": [
+        "Cans, pipes, and drums often tell you how wide they are all the way across—the **diameter (`d`)**—instead of the radius. Since the volume formula needs the **radius (`r`)**, your very first step is always **`r = d ÷ 2`**.",
+        "Also watch out for cylinders lying on their side, like a drain pipe or a wooden log. The **height (`h`)** of a cylinder is always the distance between its two circular bases, even if that length runs horizontally!"
+      ],
+      "model": {
+        "caption": "From diameter to volume when height h = 10 cm (using 3.14 for π)",
+        "rows": [
+          ["Diameter (d)", "Radius (r = d ÷ 2)", "r^2", "Volume (3.14 × r^2 × 10)"],
+          ["6 cm", "3 cm", "9", "282.6 cm^3"],
+          ["10 cm", "5 cm", "25", "785 cm^3"],
+          ["5 cm", "2.5 cm", "6.25", "196.25 cm^3"]
+        ]
+      },
+      "example": {
+        "problem": "A horizontal rainwater drain pipe is a cylinder 12 feet long with a diameter of 6 feet. What is its volume? Use 3.14 for π. Round to the nearest tenth.",
+        "steps": [
+          {
+            "say": "Cut the diameter in half to find the radius: r = 6 ÷ 2 = 3 feet.",
+            "why": "The formula V = π × r^2 × h uses radius, not diameter."
+          },
+          {
+            "say": "Identify the height: h = 12 feet.",
+            "why": "The 12-foot length connects the two circular ends, so it acts as the cylinder's height."
+          },
+          {
+            "say": "Square the radius and multiply: 3.14 × 3^2 × 12 = 3.14 × 9 × 12 = 339.12 cubic feet.",
+            "why": "9 × 12 = 108, and 3.14 × 108 = 339.12."
+          },
+          {
+            "say": "Round to the nearest tenth: 339.1 cubic feet.",
+            "why": "The hundredths digit is 2, which is less than 5, so keep the tenths digit as 1."
+          }
+        ],
+        "answer": "The volume is about 339.1 cubic feet."
+      },
+      "try_it": [
+        {
+          "question": "A cylindrical marching-band bass drum has a diameter of 14 inches and a depth (height) of 12 inches. What is its volume, in cubic inches? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "1846.3",
+          "hints": [
+            "First find the radius: r = 14 ÷ 2.",
+            "Compute 3.14 × 7^2 × 12, then round to one decimal place."
+          ],
+          "solution": [
+            "Radius: r = 14 ÷ 2 = 7 inches.",
+            "Square the radius: 7^2 = 49.",
+            "Volume: 3.14 × 49 × 12 = 3.14 × 588 = 1,846.32.",
+            "Rounded to the nearest tenth: 1,846.3 cubic inches."
+          ],
+          "wrong": [
+            {
+              "answer": "7385.3",
+              "feedback": "7,385.3 uses the full diameter 14 instead of the radius. Halve 14 first before squaring."
+            },
+            {
+              "answer": "263.8",
+              "feedback": "263.8 comes from 3.14 × 7 × 12 without squaring the radius 7."
+            }
+          ]
+        },
+        {
+          "question": "A felled tree trunk shaped like a cylinder lies on the ground. It is 8 feet long and has a diameter of 3 feet. What is its volume, in cubic feet? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "56.5",
+          "hints": [
+            "Divide the diameter by 2 to get a decimal radius: r = 3 ÷ 2 = 1.5 feet.",
+            "Square 1.5 (1.5 × 1.5 = 2.25), then multiply by 8 and by 3.14."
+          ],
+          "solution": [
+            "Radius: r = 3 ÷ 2 = 1.5 feet.",
+            "Square the radius: 1.5^2 = 2.25.",
+            "Multiply: 2.25 × 8 = 18, and 3.14 × 18 = 56.52.",
+            "Rounded to the nearest tenth: 56.5 cubic feet."
+          ],
+          "wrong": [
+            {
+              "answer": "226.1",
+              "feedback": "226.1 squares the diameter 3 instead of the radius 1.5. Cut 3 in half first!"
+            },
+            {
+              "answer": "37.7",
+              "feedback": "37.7 comes from 3.14 × 1.5 × 8 without squaring 1.5. Multiply 1.5 × 1.5 first."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how multiplying r^2 × h first (like 2.25 × 8 = 18) can turn messy decimals into whole numbers before you multiply by 3.14!"
+    },
+    {
+      "heading": "Fractional parts and comparing cylinders",
+      "read": [
+        "Real problems often ask how much liquid is inside a **partly full** cylinder, or ask you to **compare two containers**. When a cylinder is filled to a fraction of its height (like `3/4` full), you can find the full volume and multiply by that fraction.",
+        "When comparing two cylinders, never guess from height alone! Because the radius is **squared**, changing the radius has a much bigger effect than changing the height. Doubling the radius makes a cylinder **4 times** as large, whereas doubling the height makes it **2 times** as large."
+      ],
+      "model": {
+        "caption": "Comparing two juice cans (using 3.14 for π)",
+        "rows": [
+          ["Container", "Radius (r)", "Height (h)", "Volume (3.14 × r^2 × h)"],
+          ["Tall Can A", "2 in", "8 in", "3.14 × 4 × 8 = 100.48 in^3"],
+          ["Wide Can B", "4 in", "4 in", "3.14 × 16 × 4 = 200.96 in^3"]
+        ]
+      },
+      "example": {
+        "problem": "A cylindrical aquarium tank has a radius of 10 inches and a height of 20 inches. It is filled 3/4 of the way with water. How many cubic inches of water are in the tank? Use 3.14 for π. Round to the nearest whole number.",
+        "steps": [
+          {
+            "say": "Find the full volume of the tank: 3.14 × 10^2 × 20 = 3.14 × 100 × 20 = 6,280 cubic inches.",
+            "why": "Finding the full capacity tells you what 100% of the tank holds."
+          },
+          {
+            "say": "Multiply the full volume by 3/4: (3/4) × 6,280 = 3 × 1,570 = 4,710 cubic inches.",
+            "why": "The water fills 3/4 of the cylinder's total volume."
+          },
+          {
+            "say": "Check: 3/4 of the 20-inch height is 15 inches, and 3.14 × 100 × 15 = 4,710 cubic inches. ✓",
+            "why": "Using the water height directly gives the exact same answer."
+          }
+        ],
+        "answer": "There are 4,710 cubic inches of water in the tank."
+      },
+      "try_it": [
+        {
+          "question": "A cylindrical pitcher has a radius of 4 cm and a height of 25 cm. If it is filled 4/5 of the way with iced tea, how many cubic centimeters of iced tea are inside? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "1004.8",
+          "hints": [
+            "Find the full volume of the pitcher first: 3.14 × 4^2 × 25.",
+            "Now multiply the full volume by 4/5 (or use 4/5 of the 25 cm height, which is 20 cm!)."
+          ],
+          "solution": [
+            "Full volume: 3.14 × 16 × 25 = 3.14 × 400 = 1,256 cm^3.",
+            "Multiply by 4/5: 1,256 × 4 ÷ 5 = 5,024 ÷ 5 = 1,004.8 cm^3."
+          ],
+          "wrong": [
+            {
+              "answer": "1256",
+              "feedback": "1,256 is the volume when the pitcher is completely full. Multiply by 4/5 for the iced tea."
+            },
+            {
+              "answer": "251.2",
+              "feedback": "251.2 is 1/5 of the pitcher (the empty space at the top). The iced tea fills 4/5."
+            }
+          ]
+        },
+        {
+          "question": "Mug A is a cylinder with radius 4 cm and height 9 cm. Mug B is a cylinder with radius 3 cm and height 15 cm. How many more cubic centimeters does the larger mug hold than the smaller mug? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "28.3",
+          "hints": [
+            "Compute the volume of Mug A (3.14 × 4^2 × 9) and Mug B (3.14 × 3^2 × 15) separately.",
+            "Subtract the smaller volume from the larger volume, then round to the nearest tenth."
+          ],
+          "solution": [
+            "Mug A: 3.14 × 16 × 9 = 3.14 × 144 = 452.16 cm^3.",
+            "Mug B: 3.14 × 9 × 15 = 3.14 × 135 = 423.9 cm^3.",
+            "Difference: 452.16 − 423.9 = 28.26 cm^3.",
+            "Rounded to the nearest tenth: 28.3 cm^3."
+          ],
+          "wrong": [
+            {
+              "answer": "452.2",
+              "feedback": "452.2 is the volume of Mug A by itself. Subtract Mug B's volume to find how much more it holds."
+            },
+            {
+              "answer": "423.9",
+              "feedback": "423.9 is the volume of Mug B by itself. Subtract the smaller volume from the larger one."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice Mug A was shorter than Mug B, yet its wider radius still made it hold more! Always check r^2 × h instead of trusting your eyes."
+    }
+  ],
+  "mistake": {
+    "problem": "Devon found the volume of a cylindrical paint can with diameter 8 cm and height 10 cm. (Using 3.14 for π)",
+    "work": [
+      "V = π × r^2 × h",
+      "V = 3.14 × 8^2 × 10",
+      "V = 3.14 × 64 × 10 = 2,009.6 cm^3"
+    ],
+    "what_went_wrong": "Devon plugged the diameter (8 cm) directly into the spot for radius r! Because r is squared, using the diameter made the answer 4 times too large.",
+    "fix": "Cut the diameter in half first: r = 8 ÷ 2 = 4 cm. Then V = 3.14 × 4^2 × 10 = 3.14 × 16 × 10 = 502.4 cm^3."
+  },
+  "summary": [
+    "The volume of a cylinder is Base area × height: V = π × r^2 × h. Always square the radius before multiplying.",
+    "If a problem gives you the diameter d, cut it in half first (r = d ÷ 2) before plugging into the formula.",
+    "Because the radius is squared, widening a cylinder increases its volume much faster than making it taller."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A cylindrical storage drum has a radius of 5 meters and a height of 7 meters. What is its volume, in cubic meters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "549.5",
+      "hints": [
+        "Use V = 3.14 × r^2 × h with r = 5 and h = 7.",
+        "Square 5 first (5^2 = 25), multiply 25 × 7 = 175, then multiply by 3.14."
+      ],
+      "solution": [
+        "r^2 = 5^2 = 25.",
+        "25 × 7 = 175.",
+        "3.14 × 175 = 549.5 cubic meters."
+      ],
+      "wrong": [
+        {
+          "answer": "109.9",
+          "feedback": "109.9 is 3.14 × 5 × 7 without squaring the radius 5."
+        },
+        {
+          "answer": "219.8",
+          "feedback": "It looks like you doubled 5 to get 10 instead of squaring 5 (5 × 5 = 25)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A cylindrical cheese wheel has a diameter of 12 inches and a height of 5 inches. What is its volume, in cubic inches? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "565.2",
+      "hints": [
+        "Cut the diameter 12 in half first to find the radius.",
+        "With r = 6, compute 3.14 × 6^2 × 5."
+      ],
+      "solution": [
+        "Radius: r = 12 ÷ 2 = 6 inches.",
+        "r^2 = 6^2 = 36.",
+        "Volume: 3.14 × 36 × 5 = 3.14 × 180 = 565.2 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "2260.8",
+          "feedback": "2,260.8 uses the diameter 12 instead of the radius 6. Halve 12 before squaring."
+        },
+        {
+          "answer": "94.2",
+          "feedback": "94.2 comes from 3.14 × 6 × 5 without squaring the radius 6."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A cylindrical candle has a radius of 3.5 cm and a height of 8 cm. What is its volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "307.7",
+      "hints": [
+        "Square 3.5 carefully: 3.5 × 3.5 = 12.25.",
+        "Multiply 12.25 × 8 first to get a whole number, then multiply by 3.14 and round to one decimal place."
+      ],
+      "solution": [
+        "r^2 = 3.5 × 3.5 = 12.25.",
+        "12.25 × 8 = 98.",
+        "3.14 × 98 = 307.72.",
+        "Rounded to the nearest tenth: 307.7 cm^3."
+      ],
+      "wrong": [
+        {
+          "answer": "87.9",
+          "feedback": "87.9 uses 3.5 instead of 3.5^2. Square 3.5 first."
+        },
+        {
+          "answer": "175.8",
+          "feedback": "It looks like you doubled 3.5 to get 7 instead of squaring 3.5 (3.5 × 3.5 = 12.25)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A round concrete pillar has a diameter of 9 feet and a height of 6 feet. What is its volume, in cubic feet? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "381.5",
+      "hints": [
+        "First find the radius: 9 ÷ 2 = 4.5 feet.",
+        "Square 4.5 (4.5 × 4.5 = 20.25), multiply by 6, then multiply by 3.14."
+      ],
+      "solution": [
+        "Radius: r = 9 ÷ 2 = 4.5 feet.",
+        "r^2 = 4.5 × 4.5 = 20.25.",
+        "20.25 × 6 = 121.5.",
+        "3.14 × 121.5 = 381.51, which rounds to 381.5 cubic feet."
+      ],
+      "wrong": [
+        {
+          "answer": "1526",
+          "feedback": "1,526 uses the diameter 9 instead of the radius 4.5. Halve 9 first."
+        },
+        {
+          "answer": "84.8",
+          "feedback": "84.8 skips squaring 4.5 (it uses 3.14 × 4.5 × 6). Square 4.5 first."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A cylindrical farm grain silo has a diameter of 20 feet and a height of 35 feet. What is its volume, in cubic feet? Use 3.14 for π. Round to the nearest whole number.",
+      "kind": "numeric",
+      "answer": "10990",
+      "hints": [
+        "Find the radius first: 20 ÷ 2 = 10 feet.",
+        "Compute 3.14 × 10^2 × 35."
+      ],
+      "solution": [
+        "Radius: r = 20 ÷ 2 = 10 feet.",
+        "r^2 = 10^2 = 100.",
+        "Volume: 3.14 × 100 × 35 = 314 × 35 = 10,990 cubic feet."
+      ],
+      "wrong": [
+        {
+          "answer": "43960",
+          "feedback": "43,960 uses the diameter 20 instead of the radius 10. Cut 20 in half before squaring."
+        },
+        {
+          "answer": "1099",
+          "feedback": "Check 10^2: 10 × 10 = 100, not 10."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A baker pours cake batter into a cylindrical cake pan with radius 4 inches and height 3 inches. If the batter fills 2/3 of the pan, how many cubic inches of batter are in the pan? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "100.5",
+      "hints": [
+        "First find the volume of the whole pan: 3.14 × 4^2 × 3.",
+        "Take 2/3 of the full volume, then round to the nearest tenth."
+      ],
+      "solution": [
+        "Full pan volume: 3.14 × 16 × 3 = 150.72 cubic inches.",
+        "Batter volume (2/3 of pan): 150.72 × 2 ÷ 3 = 100.48.",
+        "Rounded to the nearest tenth: 100.5 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "150.7",
+          "feedback": "150.7 is the volume of the completely full pan. Multiply by 2/3 for the batter."
+        },
+        {
+          "answer": "50.2",
+          "feedback": "50.2 is 1/3 of the pan (the empty top part). The batter fills 2/3 of the pan."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A kitchen has two cylindrical olive-oil tins. Tin 1 has radius 3 cm and height 16 cm. Tin 2 has diameter 8 cm and height 10 cm. How many cubic centimeters of olive oil do the two tins hold together? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "954.6",
+      "hints": [
+        "Watch out for Tin 2: it gives the diameter (8 cm), so cut it in half to get r = 4 cm.",
+        "Find each volume separately, add them together, and round to the nearest tenth."
+      ],
+      "solution": [
+        "Tin 1: 3.14 × 3^2 × 16 = 3.14 × 9 × 16 = 452.16 cm^3.",
+        "Tin 2: r = 8 ÷ 2 = 4 cm, so 3.14 × 4^2 × 10 = 3.14 × 16 × 10 = 502.4 cm^3.",
+        "Combined volume: 452.16 + 502.4 = 954.56, which rounds to 954.6 cm^3."
+      ],
+      "wrong": [
+        {
+          "answer": "2461.8",
+          "feedback": "Check Tin 2: 8 cm is the diameter, so its radius is 4 cm, not 8 cm."
+        },
+        {
+          "answer": "50.2",
+          "feedback": "The question asks for the combined volume of both tins (add them), not the difference between them."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A cylinder has radius 3 cm and height 10 cm. If you double the radius to 6 cm while keeping the height 10 cm, what happens to the volume?",
+      "kind": "multiple_choice",
+      "choices": [
+        "It becomes 2 times as large.",
+        "It becomes 4 times as large.",
+        "It becomes 6 times as large.",
+        "It stays the same."
+      ],
+      "answer": "It becomes 4 times as large.",
+      "hints": [
+        "Look at the cylinder formula V = π × r^2 × h. When r doubles, what happens to r^2?",
+        "Compare 3^2 = 9 with 6^2 = 36."
+      ],
+      "solution": [
+        "Because r is squared in V = π × r^2 × h, doubling r multiplies r^2 by 2^2 = 4.",
+        "Check with numbers: 3^2 × 10 = 90, and 6^2 × 10 = 360. Since 360 ÷ 90 = 4, the volume becomes 4 times as large."
+      ],
+      "wrong": [
+        {
+          "answer": "It becomes 2 times as large.",
+          "feedback": "Doubling the height makes the volume 2 times as large, but the radius is squared (2^2 = 4)."
+        },
+        {
+          "answer": "It becomes 6 times as large.",
+          "feedback": "6 is the new radius, not the scale factor. Compare 6^2 with 3^2."
+        },
+        {
+          "answer": "It stays the same.",
+          "feedback": "Changing the radius changes r^2 in V = π × r^2 × h, so the volume increases."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Tessa wants to find the volume of a cylinder with diameter 10 inches and height 7 inches. Which calculation is correct?",
+      "kind": "multiple_choice",
+      "choices": [
+        "3.14 × 5^2 × 7",
+        "3.14 × 10^2 × 7",
+        "3.14 × 5 × 2 × 7",
+        "2 × 3.14 × 5 × 7"
+      ],
+      "answer": "3.14 × 5^2 × 7",
+      "hints": [
+        "First convert diameter 10 inches into radius r.",
+        "In V = π × r^2 × h, r is squared (r × r), not multiplied by 2."
+      ],
+      "solution": [
+        "Radius is half of diameter: r = 10 ÷ 2 = 5 inches.",
+        "Substitute r = 5 and h = 7 into V = π × r^2 × h: 3.14 × 5^2 × 7."
+      ],
+      "wrong": [
+        {
+          "answer": "3.14 × 10^2 × 7",
+          "feedback": "10 is the diameter, not the radius. Cut 10 in half first."
+        },
+        {
+          "answer": "3.14 × 5 × 2 × 7",
+          "feedback": "5^2 means 5 × 5, not 5 × 2."
+        },
+        {
+          "answer": "2 × 3.14 × 5 × 7",
+          "feedback": "2 × 3.14 × 5 is the circumference of the circular base, not its area (3.14 × 5^2)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A circular bicycle wheel has a radius of 14 inches. What is its circumference, in inches? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "87.9",
+      "hints": [
+        "Circumference of a circle is C = 2 × π × r (or π × d).",
+        "Compute 2 × 3.14 × 14, then round to the nearest tenth."
+      ],
+      "solution": [
+        "C = 2 × 3.14 × 14 = 87.92 inches.",
+        "Rounded to the nearest tenth: 87.9 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "44",
+          "feedback": "44 comes from 3.14 × 14 without multiplying by 2. Circumference is 2 × π × r."
+        },
+        {
+          "answer": "615.4",
+          "feedback": "615.4 is the area (3.14 × 14^2). Circumference is the distance around the outside: 2 × π × r."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A rectangular fish tank has a volume of 180 cubic inches. Its base is 7.5 inches long and 4 inches wide. How tall is the tank, in inches?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Find the base area first: 7.5 × 4.",
+        "Since Volume = Base area × height, divide 180 by the base area."
+      ],
+      "solution": [
+        "Base area: 7.5 × 4 = 30 square inches.",
+        "Height: 180 ÷ 30 = 6 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "24",
+          "feedback": "24 only divides 180 by 7.5, forgetting to divide by the width of 4 inches too."
+        },
+        {
+          "answer": "45",
+          "feedback": "45 only divides 180 by 4, forgetting the length of 7.5 inches."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A solid cylindrical steel rod has a diameter of 6 cm and a length of 20 cm. A smaller cylindrical hole with diameter 2 cm is drilled straight through the center from one circular end to the other. What is the volume of the steel that remains, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "502.4",
+      "hints": [
+        "Find the volume of the outer rod (diameter 6 cm, so r = 3 cm) and the volume of the inner hole (diameter 2 cm, so r = 1 cm).",
+        "Subtract the volume of the hollow hole from the volume of the solid rod."
+      ],
+      "solution": [
+        "Outer rod: r = 6 ÷ 2 = 3 cm. Volume = 3.14 × 3^2 × 20 = 3.14 × 9 × 20 = 565.2 cm^3.",
+        "Drilled hole: r = 2 ÷ 2 = 1 cm. Volume = 3.14 × 1^2 × 20 = 3.14 × 1 × 20 = 62.8 cm^3.",
+        "Remaining steel: 565.2 − 62.8 = 502.4 cm^3."
+      ],
+      "wrong": [
+        {
+          "answer": "565.2",
+          "feedback": "565.2 is the solid rod before drilling. Subtract the volume of the 2-cm-diameter hole."
+        },
+        {
+          "answer": "2009.6",
+          "feedback": "Check both radii: diameters 6 cm and 2 cm give radii 3 cm and 1 cm."
+        }
+      ]
+    }
+  ]
+}
