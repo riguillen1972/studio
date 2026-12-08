@@ -5,7 +5,7 @@ import Link from "next/link";
 import { BookReader } from "@/components/textbook/book-reader";
 import { useAppState } from "@/components/app-state-provider";
 import { SKILLS_BY_ID } from "@/lib/quest/skills";
-import { lessonPlace } from "@/lib/textbook";
+import { lessonPlace, TEXTBOOK_FOR_STUDENTS } from "@/lib/textbook";
 
 /** One textbook lesson. */
 export default function TextbookLessonPage({ params }: { params: Promise<{ skill: string }> }) {
@@ -13,6 +13,9 @@ export default function TextbookLessonPage({ params }: { params: Promise<{ skill
   const { role } = useAppState();
   const skill = SKILLS_BY_ID[skillId];
   const place = lessonPlace(skillId);
+  if (role && role !== "teacher" && !TEXTBOOK_FOR_STUDENTS) {
+    return <p className="text-muted-foreground">The math textbook isn't open to students yet.</p>;
+  }
   if (!skill || !place) {
     return <p className="text-muted-foreground">That lesson wasn't found. <Link className="text-primary hover:underline" href="/textbook">Back to the textbook</Link></p>;
   }

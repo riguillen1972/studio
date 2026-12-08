@@ -6,6 +6,9 @@ import { SKILLS_BY_ID, TOPICS_BY_SECTION, sectionOf } from "./quest/skills";
 
 export const LESSONS_PER_CHAPTER = 4;
 
+/** The textbook is still being written: teachers can browse it, students don't see it yet. Set to true to open it to grade 6–8 students. */
+export const TEXTBOOK_FOR_STUDENTS = false;
+
 export interface Chapter { number: number; part: number; parts: number; skillIds: string[] }
 export interface Unit { letter: string; title: string; nad: string; chapters: Chapter[] }
 

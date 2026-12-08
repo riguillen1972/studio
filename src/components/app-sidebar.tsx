@@ -1,5 +1,6 @@
-
 "use client";
+
+import { TEXTBOOK_FOR_STUDENTS } from "@/lib/textbook";
 
 import {
   BookOpen,
@@ -102,12 +103,13 @@ export function AppSidebar() {
       label: "Math Quest",
       visibleTo: ['quest'],
     },
-    {
+    // Students see the Math Textbook only once it's opened to them (TEXTBOOK_FOR_STUDENTS)
+    ...(TEXTBOOK_FOR_STUDENTS ? [{
       href: "/textbook",
       icon: Library,
       label: "Math Textbook",
       visibleTo: ['quest'],
-    },
+    }] : []),
     {
       href: "/assignments",
       icon: BookDashed,

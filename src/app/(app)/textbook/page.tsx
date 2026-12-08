@@ -15,7 +15,7 @@ import { questFetch } from "@/components/quest/quest-api";
 import { MentorAvatar } from "@/components/mentor/mentor-avatar";
 import { useMentorChoice } from "@/hooks/use-mentor";
 import { SKILLS_BY_ID } from "@/lib/quest/skills";
-import { lessonPlace, textbookUnits } from "@/lib/textbook";
+import { lessonPlace, textbookUnits, TEXTBOOK_FOR_STUDENTS } from "@/lib/textbook";
 import { dueLabel, isOverdue, type AssignedLesson } from "@/lib/textbook-assign";
 
 const GRADES = [6, 7, 8];
@@ -119,7 +119,7 @@ export default function TextbookPage() {
   const [dialog, setDialog] = useState<{ ids: string[]; title: string } | null>(null);
   const [due, setDue] = useState("");
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
-  const eligible = isTeacher || (role === "k12" && GRADES.includes(studentGrade));
+  const eligible = isTeacher || (TEXTBOOK_FOR_STUDENTS && role === "k12" && GRADES.includes(studentGrade));
   const teacher = useTeacherAssignments(isTeacher);
 
   useEffect(() => { if (GRADES.includes(studentGrade)) setGrade(studentGrade); }, [studentGrade]);
@@ -139,7 +139,7 @@ export default function TextbookPage() {
   const allAssignedDone = assignedLessons.length > 0 && assignedLessons.every((a) => !!textbookResults[a.skill_id]);
 
   if (role && !eligible) {
-    return <p className="text-muted-foreground">The math textbook is for students in grades 6–8 and their teachers.</p>;
+    return <p className="text-muted-foreground">{TEXTBOOK_FOR_STUDENTS ? "The math textbook is for students in grades 6–8 and their teachers." : "The math textbook isn't open to students yet."}</p>;
   }
 
   const openAssign = (ids: string[], title: string) => { setDue(""); setDialog({ ids, title }); };

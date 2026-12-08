@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { SKILLS_BY_ID } from "@/lib/quest/skills";
-import { lessonPlace } from "@/lib/textbook";
+import { lessonPlace, TEXTBOOK_FOR_STUDENTS } from "@/lib/textbook";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -66,7 +66,9 @@ function formatDue(due: string | null) {
 
 export default function AssignmentsPage() {
   const { user } = useAuth();
-  const { classCode, assignedLessons, textbookResults } = useAppState();
+  const { classCode, assignedLessons: allAssignedLessons, textbookResults } = useAppState();
+  // Textbook lessons stay hidden until the textbook is open to students
+  const assignedLessons = TEXTBOOK_FOR_STUDENTS ? allAssignedLessons : [];
   const router = useRouter();
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [selected, setSelected] = useState<Assignment | null>(null);
