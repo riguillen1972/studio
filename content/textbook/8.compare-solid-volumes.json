@@ -1,0 +1,668 @@
+{
+  "version": 2,
+  "skill_id": "8.compare-solid-volumes",
+  "title": "Compare cylinders, cones and spheres",
+  "hook": "A museum gift shop sells kinetic sand in three clear containers that all have the same width across and stand equally tall: a cylinder, a cone, and a sphere tucked snugly inside a matching cylinder case. If the cylinder holds 600 cubic centimeters of sand, how much does the cone hold—and how much does the sphere hold?",
+  "goal": "I can compare the volumes of cylinders, cones, and spheres that share the same radius and height, and use the 1 : 2 : 3 relationship to find missing volumes.",
+  "vocabulary": [
+    {
+      "term": "circumscribed cylinder",
+      "meaning": "the smallest cylinder that fits snugly around a sphere, with the same radius r and a height equal to the sphere's diameter (h = 2r)",
+      "example": "A sphere with radius 3 cm fits inside a circumscribed cylinder of radius 3 cm and height 6 cm."
+    },
+    {
+      "term": "congruent bases",
+      "meaning": "circular ends that have the exact same radius and area",
+      "example": "A cone and cylinder that both have radius 4 inches have congruent bases of area 3.14 × 16 = 50.24 square inches."
+    },
+    {
+      "term": "1 : 2 : 3 volume ratio",
+      "meaning": "when a cone, a sphere, and a cylinder share the same radius r and height 2r, their volumes compare as 1 part : 2 parts : 3 parts",
+      "example": "If the cone holds 100 cm^3, the matching sphere holds 200 cm^3 and the cylinder holds 300 cm^3."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A cone-shaped party hat has a radius of 4 cm and a height of 9 cm. What is its volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "150.7",
+      "hints": [
+        "Use the cone volume formula V = (1/3) × π × r^2 × h.",
+        "Square 4 first (4^2 = 16), divide 9 by 3 to get 3, and multiply 3.14 × 16 × 3."
+      ],
+      "solution": [
+        "r^2 = 4 × 4 = 16.",
+        "V = (1/3) × 3.14 × 16 × 9 = 3.14 × 16 × 3 = 3.14 × 48 = 150.72 cm^3.",
+        "Rounded to the nearest tenth: 150.7."
+      ],
+      "wrong": [
+        {
+          "answer": "452.2",
+          "feedback": "452.2 is the volume of a cylinder with those dimensions. Remember the 1/3 factor for a cone."
+        },
+        {
+          "answer": "37.7",
+          "feedback": "Check 4^2: squaring 4 gives 16, not 4."
+        }
+      ]
+    },
+    {
+      "question": "A half-sphere (hemisphere) ceramic bowl has a diameter of 10 cm. What is its volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "261.7",
+      "hints": [
+        "Cut the diameter 10 in half to find the radius r = 5 cm.",
+        "A hemisphere is half of a sphere: V = (2/3) × 3.14 × r^3."
+      ],
+      "solution": [
+        "Radius: r = 10 ÷ 2 = 5 cm.",
+        "Cube the radius: 5^3 = 5 × 5 × 5 = 125.",
+        "Hemisphere volume: (2/3) × 3.14 × 125 = 785 ÷ 3 = 261.666... cm^3.",
+        "Rounded to the nearest tenth: 261.7."
+      ],
+      "wrong": [
+        {
+          "answer": "523.3",
+          "feedback": "523.3 is a full sphere. Cut it in half for a hemisphere."
+        },
+        {
+          "answer": "2093.3",
+          "feedback": "2,093.3 used the diameter 10 instead of the radius 5. Halve the diameter first."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Cones and cylinders with the same base and height",
+      "read": [
+        "Picture a cone and a cylinder with **congruent bases** (same radius `r`) and the **same height (`h`)**. No matter how wide or tall they are, **3 full cones** of water fill the cylinder right to the rim.",
+        "That gives two fast rules you can use in either direction without recalculating `π × r^2 × h`:",
+        "- **Cylinder to cone:** divide by `3` (`V_cone = V_cylinder ÷ 3`).\n- **Cone to cylinder:** multiply by `3` (`V_cylinder = 3 × V_cone`).",
+        "If you place the cone inside the cylinder, the cone takes up **`1/3`** of the space, so **`2/3`** of the cylinder remains empty."
+      ],
+      "model": {
+        "caption": "Cylinder vs. cone with the same radius and height (π ≈ 3.14)",
+        "rows": [
+          ["Dimensions", "Cylinder (3.14 × r^2 × h)", "Cone (Cylinder ÷ 3)", "Empty space left (2/3 of cylinder)"],
+          ["r = 3 cm, h = 10 cm", "282.6 cm^3", "94.2 cm^3", "188.4 cm^3"],
+          ["r = 6 in, h = 5 in", "565.2 in^3", "188.4 in^3", "376.8 in^3"],
+          ["r = 4 m, h = 12 m", "602.88 m^3", "200.96 m^3", "401.92 m^3"]
+        ]
+      },
+      "example": {
+        "problem": "A cylindrical smoothie cup holds 420 cubic centimeters. A cone-shaped cup has the exact same base radius and height. If you pour one full cone of smoothie into the empty cylinder, how much empty space is left in the cylinder?",
+        "steps": [
+          {
+            "say": "Find the volume of the cone: 420 ÷ 3 = 140 cubic centimeters.",
+            "why": "A cone holds 1/3 as much as a cylinder with the same base and height."
+          },
+          {
+            "say": "Subtract the cone's volume from the cylinder's volume: 420 − 140 = 280 cubic centimeters.",
+            "why": "What isn't filled by the one cone is the empty space left in the cylinder."
+          },
+          {
+            "say": "Double-check using fractions: 2/3 of 420 = (2 × 420) ÷ 3 = 280 cm^3. ✓",
+            "why": "Since the cone fills 1/3 of the cylinder, 2/3 must remain empty."
+          }
+        ],
+        "answer": "There are 280 cubic centimeters of empty space left in the cylinder."
+      },
+      "try_it": [
+        {
+          "question": "A cylinder has a volume of 270 cubic centimeters. What is the volume, in cubic centimeters, of a cone with the exact same radius and height?",
+          "kind": "numeric",
+          "answer": "90",
+          "hints": [
+            "A cone holds 1/3 of a cylinder with the same base and height.",
+            "Divide 270 by 3."
+          ],
+          "solution": [
+            "V_cone = (1/3) × V_cylinder.",
+            "270 ÷ 3 = 90 cubic centimeters."
+          ],
+          "wrong": [
+            {
+              "answer": "135",
+              "feedback": "135 is half of 270. A cone holds 1/3 of the matching cylinder, not 1/2."
+            },
+            {
+              "answer": "810",
+              "feedback": "You multiplied by 3 instead of dividing. A cone is smaller than a matching cylinder."
+            }
+          ]
+        },
+        {
+          "question": "A cone holds 54 cubic inches of sand. What is the volume, in cubic inches, of a cylinder with the same base radius and the same height?",
+          "kind": "numeric",
+          "answer": "162",
+          "hints": [
+            "It takes 3 matching cones to fill 1 cylinder.",
+            "Multiply 54 by 3."
+          ],
+          "solution": [
+            "V_cylinder = 3 × V_cone.",
+            "3 × 54 = 162 cubic inches."
+          ],
+          "wrong": [
+            {
+              "answer": "18",
+              "feedback": "18 divided 54 by 3. The cylinder is 3 times larger than the cone, so multiply by 3."
+            },
+            {
+              "answer": "108",
+              "feedback": "108 is twice 54. Three cones fill the cylinder, not two."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how neither Try It needed π! When two solids share the same radius and height, you can go straight between them using 3."
+    },
+    {
+      "heading": "A sphere inside its snug cylinder",
+      "read": [
+        "Now slide a sphere of radius `r` inside the smallest cylinder that fits snugly around it—like a tennis ball touching the sides, bottom, and lid of a one-ball can. This **circumscribed cylinder** has the **same radius `r`**, and its **height equals the sphere's diameter (`h = 2r`)**.",
+        "Plug `h = 2r` into the cylinder formula to compare them side by side:\n- **Snug cylinder:** `V = π × r^2 × (2r) = 2 × π × r^3`\n- **Sphere:** `V = (4/3) × π × r^3`",
+        "Divide `(4/3)` by `2`: `(4/3) ÷ 2 = 2/3`! So a sphere always takes up **exactly `2/3`** of the cylinder that fits snugly around it, leaving **`1/3`** of the cylinder as empty space around the curved sides."
+      ],
+      "model": {
+        "caption": "Sphere inside a circumscribed cylinder (h = 2r, π ≈ 3.14)",
+        "rows": [
+          ["Sphere radius (r)", "Cylinder height (2r)", "Cylinder volume (2πr^3)", "Sphere volume (2/3 of cylinder)", "Empty space (1/3 of cylinder)"],
+          ["3 cm", "6 cm", "169.56 cm^3", "113.04 cm^3", "56.52 cm^3"],
+          ["6 in", "12 in", "1,356.48 in^3", "904.32 in^3", "452.16 in^3"],
+          ["5 m", "10 m", "785 m^3", "523.33... m^3", "261.67... m^3"]
+        ]
+      },
+      "example": {
+        "problem": "A spherical ball with a radius of 3 cm fits snugly inside a cylindrical tube of radius 3 cm and height 6 cm. Use 3.14 for π. Find the volume of the tube, the ball, and the empty air around the ball (round to the nearest tenth).",
+        "steps": [
+          {
+            "say": "Find the cylinder's volume: V_cylinder = 3.14 × 3^2 × 6 = 3.14 × 9 × 6 = 169.56 cm^3.",
+            "why": "The snug cylinder has radius r = 3 cm and height h = 2r = 6 cm."
+          },
+          {
+            "say": "Take 2/3 of the cylinder for the sphere: (2/3) × 169.56 = 2 × 56.52 = 113.04 cm^3.",
+            "why": "A sphere always holds 2/3 of its circumscribed cylinder."
+          },
+          {
+            "say": "Subtract to find the empty air: 169.56 − 113.04 = 56.52 cm^3 (which is 1/3 of 169.56).",
+            "why": "The remaining 1/3 of the tube is empty space."
+          },
+          {
+            "say": "Round each to the nearest tenth: cylinder 169.6 cm^3, sphere 113.0 cm^3, empty air 56.5 cm^3.",
+            "why": "Look at the hundredths digits (6, 4, 2) to round each value."
+          }
+        ],
+        "answer": "Tube: 169.6 cm^3; sphere: 113.0 cm^3; empty air: 56.5 cm^3."
+      },
+      "try_it": [
+        {
+          "question": "A spherical orange fits tightly inside a cylindrical jar whose volume is 360 cubic centimeters. What is the volume of the orange, in cubic centimeters?",
+          "kind": "numeric",
+          "answer": "240",
+          "hints": [
+            "A sphere holds 2/3 of the cylinder that fits snugly around it.",
+            "Divide 360 by 3 first to find 1/3, then multiply by 2."
+          ],
+          "solution": [
+            "V_sphere = (2/3) × V_cylinder.",
+            "360 ÷ 3 = 120, and 120 × 2 = 240 cubic centimeters."
+          ],
+          "wrong": [
+            {
+              "answer": "120",
+              "feedback": "120 is 1/3 of the cylinder—that's the empty space around the orange, not the orange itself."
+            },
+            {
+              "answer": "180",
+              "feedback": "180 is 1/2 of the cylinder. A sphere takes up 2/3 of its snug cylinder."
+            }
+          ]
+        },
+        {
+          "question": "A solid glass sphere has a volume of 180 cubic inches. What is the volume, in cubic inches, of the smallest cylinder that fits snugly around it?",
+          "kind": "numeric",
+          "answer": "270",
+          "hints": [
+            "The sphere is 2/3 of the snug cylinder, so 180 is 2 parts out of 3.",
+            "Divide 180 by 2 to find 1 part (1/3 of the cylinder), then multiply by 3."
+          ],
+          "solution": [
+            "Since (2/3) × V_cylinder = 180, one third of the cylinder is 180 ÷ 2 = 90 in^3.",
+            "The full cylinder is 3 × 90 = 270 cubic inches."
+          ],
+          "wrong": [
+            {
+              "answer": "120",
+              "feedback": "120 is (2/3) × 180, which makes the cylinder smaller than the sphere inside it! Go the other way: multiply 180 by 3/2."
+            },
+            {
+              "answer": "360",
+              "feedback": "360 assumes the sphere is half the cylinder. A sphere is 2/3 of its snug cylinder."
+            }
+          ]
+        }
+      ],
+      "mentor": "The ancient Greek mathematician Archimedes loved discovering that a sphere is 2/3 of its snug cylinder—he even asked for that diagram on his gravestone!"
+    },
+    {
+      "heading": "Putting all three together: the 1 : 2 : 3 ratio",
+      "read": [
+        "When a **cone**, a **sphere**, and a **cylinder** all have the same radius `r` AND height `h = 2r`, look at how all three volumes line up:\n- **Cone:** `1/3` of the cylinder\n- **Sphere:** `2/3` of the cylinder\n- **Cylinder:** `3/3` (the whole cylinder)",
+        "Their volumes are in a clean **1 : 2 : 3 ratio**! That leads to two neat facts:\n1. **Sphere = 2 × Cone** (when `h = 2r`)\n2. **Cone + Sphere = Cylinder** (`1/3 + 2/3 = 1`)",
+        "Back to our museum gift shop from the start: if the cylinder holds `600 cm^3` of kinetic sand, the matching cone holds `200 cm^3` (`1/3`) and the matching sphere holds `400 cm^3` (`2/3`). Notice `200 + 400 = 600`!"
+      ],
+      "model": {
+        "caption": "The 1 : 2 : 3 volume ratio when radius = r and height = 2r",
+        "rows": [
+          ["Solid", "Share of cylinder", "Ratio parts", "Example (r = 6 cm, h = 12 cm)"],
+          ["Cone", "1/3", "1 part", "452.16 cm^3"],
+          ["Sphere", "2/3", "2 parts", "904.32 cm^3"],
+          ["Cylinder", "3/3 (1 whole)", "3 parts", "1,356.48 cm^3"]
+        ]
+      },
+      "example": {
+        "problem": "A cone, a sphere, and a cylinder all have a radius of 6 cm, and the cone and cylinder each stand 12 cm tall. If the cone's volume is 452.16 cm^3, how can you find the sphere's volume and the cylinder's volume without using π again?",
+        "steps": [
+          {
+            "say": "Check the height: h = 12 cm equals 2 × 6 cm = 2r, so the 1 : 2 : 3 ratio applies.",
+            "why": "The 1 : 2 : 3 relationship holds only when the cone and cylinder have height equal to the sphere's diameter (2r)."
+          },
+          {
+            "say": "Multiply the cone's volume by 2 for the sphere: 452.16 × 2 = 904.32 cm^3.",
+            "why": "A sphere with radius r equals 2 cones with radius r and height 2r."
+          },
+          {
+            "say": "Multiply the cone's volume by 3 for the cylinder: 452.16 × 3 = 1,356.48 cm^3.",
+            "why": "A cylinder equals 3 matching cones."
+          },
+          {
+            "say": "Check by adding: 452.16 + 904.32 = 1,356.48 cm^3. ✓",
+            "why": "Cone + Sphere always equals Cylinder when h = 2r."
+          }
+        ],
+        "answer": "Sphere: 904.32 cm^3; cylinder: 1,356.48 cm^3."
+      },
+      "try_it": [
+        {
+          "question": "A cone, a sphere, and a cylinder all have the same radius r, and the cone and cylinder have height 2r. If the cone holds 85 cubic centimeters, how many cubic centimeters does the sphere hold?",
+          "kind": "numeric",
+          "answer": "170",
+          "hints": [
+            "In the 1 : 2 : 3 ratio, the cone is 1 part and the sphere is 2 parts.",
+            "Double the cone's volume: 2 × 85."
+          ],
+          "solution": [
+            "When h = 2r, V_sphere = 2 × V_cone.",
+            "2 × 85 = 170 cubic centimeters."
+          ],
+          "wrong": [
+            {
+              "answer": "255",
+              "feedback": "255 is 3 × 85—that's the cylinder's volume, not the sphere's."
+            },
+            {
+              "answer": "42.5",
+              "feedback": "42.5 is half of 85. The sphere is larger than the cone (2 parts vs. 1 part)."
+            }
+          ]
+        },
+        {
+          "question": "A cone, a sphere, and a cylinder all have a radius of 4 inches, and the cone and cylinder have a height of 8 inches. If the sphere has a volume of 268 cubic inches, what is the volume of the cone, in cubic inches?",
+          "kind": "numeric",
+          "answer": "134",
+          "hints": [
+            "Notice that 8 inches is 2 × 4 inches (h = 2r), so the 1 : 2 : 3 ratio works here.",
+            "The sphere is 2 parts and the cone is 1 part, so take half of the sphere's volume."
+          ],
+          "solution": [
+            "Since h = 8 = 2r, the cone is 1 part and the sphere is 2 parts.",
+            "V_cone = 268 ÷ 2 = 134 cubic inches."
+          ],
+          "wrong": [
+            {
+              "answer": "89.3",
+              "feedback": "89.3 divided the sphere by 3. You divide the cylinder by 3 to get the cone, or divide the sphere by 2."
+            },
+            {
+              "answer": "536",
+              "feedback": "536 doubled the sphere. The cone is smaller than the sphere—it holds half as much."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always check that h = 2r before using the 1 : 2 : 3 shortcut between a sphere and a cone or cylinder. If h = 2r, the math turns into clean mental arithmetic!"
+    }
+  ],
+  "mistake": {
+    "problem": "Maya knows a cylindrical can with height equal to its diameter holds 300 cm^3. She wants the volume of a sphere that fits snugly inside the can.",
+    "work": [
+      "The sphere touches the top, bottom, and sides of the cylinder.",
+      "So the sphere must hold half of the cylinder: 300 ÷ 2 = 150 cm^3."
+    ],
+    "what_went_wrong": "Maya guessed 1/2 instead of 2/3. A sphere takes up 2/3 of its circumscribed cylinder, not 1/2.",
+    "fix": "Multiply the cylinder's volume by 2/3: 300 × (2/3) = 200 cm^3. (Remember 1 : 2 : 3: cone = 100 cm^3, sphere = 200 cm^3, cylinder = 300 cm^3.)"
+  },
+  "summary": [
+    "A cone holds 1/3 of a cylinder with the same base and height, so divide a cylinder by 3 to get the cone or multiply a cone by 3 to get the cylinder.",
+    "A sphere fits snugly inside a cylinder of radius r and height 2r, and the sphere's volume is 2/3 of that cylinder (leaving 1/3 as empty space).",
+    "When a cone, sphere, and cylinder share radius r and height 2r, their volumes are in the ratio 1 : 2 : 3, and Cone + Sphere = Cylinder."
+  ],
+  "faith": "Shapes that look totally different—like a pointed cone, a round sphere, and a flat-topped cylinder—still follow a hidden 1 : 2 : 3 harmony built into creation (Psalm 104:24).",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A cylinder has a volume of 195 cubic centimeters. What is the volume, in cubic centimeters, of a cone with the exact same base and height?",
+      "kind": "numeric",
+      "answer": "65",
+      "hints": [
+        "A cone holds 1/3 of a cylinder with the same base and height.",
+        "Divide 195 by 3."
+      ],
+      "solution": [
+        "V_cone = 195 ÷ 3 = 65 cubic centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "585",
+          "feedback": "585 multiplied by 3 instead of dividing. A cone is smaller than a matching cylinder."
+        },
+        {
+          "answer": "97.5",
+          "feedback": "97.5 divided by 2. A cone is 1/3 of the matching cylinder, not 1/2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A cone has a volume of 48 cubic inches. What is the volume, in cubic inches, of a cylinder with the exact same base radius and height?",
+      "kind": "numeric",
+      "answer": "144",
+      "hints": [
+        "Three matching cones fill one cylinder.",
+        "Multiply 48 by 3."
+      ],
+      "solution": [
+        "V_cylinder = 3 × 48 = 144 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "16",
+          "feedback": "16 divided by 3. The cylinder is 3 times larger than the cone."
+        },
+        {
+          "answer": "96",
+          "feedback": "96 doubled 48. Three cones fill a cylinder, so multiply by 3."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A cylinder that fits snugly around a sphere has a volume of 450 cubic centimeters. What is the volume of the sphere, in cubic centimeters?",
+      "kind": "numeric",
+      "answer": "300",
+      "hints": [
+        "A sphere holds 2/3 of its circumscribed cylinder.",
+        "Divide 450 by 3, then multiply by 2."
+      ],
+      "solution": [
+        "V_sphere = (2/3) × 450 = 2 × 150 = 300 cubic centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "150",
+          "feedback": "150 is 1/3 of the cylinder, which is the empty space around the sphere rather than the sphere itself."
+        },
+        {
+          "answer": "225",
+          "feedback": "225 is half of 450. A sphere takes up 2/3 of its snug cylinder."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A sphere has a volume of 120 cubic feet. What is the volume, in cubic feet, of the smallest cylinder that fits snugly around it?",
+      "kind": "numeric",
+      "answer": "180",
+      "hints": [
+        "The sphere's 120 cubic feet is 2/3 of the snug cylinder.",
+        "Divide 120 by 2 to get 1/3 of the cylinder, then multiply by 3."
+      ],
+      "solution": [
+        "1/3 of the cylinder = 120 ÷ 2 = 60 cubic feet.",
+        "Full cylinder = 3 × 60 = 180 cubic feet."
+      ],
+      "wrong": [
+        {
+          "answer": "80",
+          "feedback": "80 is (2/3) × 120, which is smaller than the sphere! Multiply 120 by 3/2 instead."
+        },
+        {
+          "answer": "240",
+          "feedback": "240 assumes the sphere is half the cylinder, instead of 2/3 of it."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A cylindrical pitcher holds 960 mL of lemonade. You have a cone-shaped paper cup with the exact same base radius and height as the pitcher. If you pour 2 full cone cups of lemonade into the empty pitcher, how many milliliters of empty space remain in the pitcher?",
+      "kind": "numeric",
+      "answer": "320",
+      "hints": [
+        "First find how many milliliters 1 cone cup holds (1/3 of 960).",
+        "Two cone cups fill 2/3 of the pitcher, so 1/3 remains empty."
+      ],
+      "solution": [
+        "One cone cup holds 960 ÷ 3 = 320 mL.",
+        "Two cone cups pour in 2 × 320 = 640 mL.",
+        "Remaining empty space: 960 − 640 = 320 mL."
+      ],
+      "wrong": [
+        {
+          "answer": "640",
+          "feedback": "640 mL is the amount poured into the pitcher. The question asks how much empty space remains."
+        },
+        {
+          "answer": "480",
+          "feedback": "Each cone holds 1/3 of the pitcher, not 1/4."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A cylindrical can holds 3 identical tennis balls stacked tightly from bottom to top, touching the sides, bottom, and lid. The total volume of the can is 540 cubic centimeters. How many cubic centimeters of empty air space are around the 3 balls?",
+      "kind": "numeric",
+      "answer": "180",
+      "hints": [
+        "Think of the can as 3 stacked snug cylinders, each holding 1 ball (or look at the fraction of each section that is empty).",
+        "Each ball takes up 2/3 of its section, so 1/3 of the entire can is empty air."
+      ],
+      "solution": [
+        "Each of the 3 sections has volume 540 ÷ 3 = 180 cm^3.",
+        "Each ball takes up (2/3) × 180 = 120 cm^3, so 3 balls take 3 × 120 = 360 cm^3.",
+        "Empty air space: 540 − 360 = 180 cm^3 (which is 1/3 of 540)."
+      ],
+      "wrong": [
+        {
+          "answer": "360",
+          "feedback": "360 is the volume of the 3 tennis balls together. Subtract from 540 to get the empty air space."
+        },
+        {
+          "answer": "270",
+          "feedback": "270 assumes the balls fill half the can. Spheres fill 2/3 of their snug cylinder space, leaving 1/3 empty."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A spherical aquarium ornament has a volume of 160 cubic centimeters. A sculptor places it inside the smallest cylinder that fits around it, then fills the remaining space with clear resin. How many cubic centimeters of resin are needed?",
+      "kind": "numeric",
+      "answer": "80",
+      "hints": [
+        "First find the volume of the snug cylinder: 160 is 2/3 of the cylinder.",
+        "Remember the 1 : 2 : 3 relationship: the sphere is 2 parts, the cylinder is 3 parts, and the empty space is 1 part!"
+      ],
+      "solution": [
+        "Since the sphere (2 parts) has volume 160 cm^3, 1 part is 160 ÷ 2 = 80 cm^3.",
+        "The snug cylinder (3 parts) has volume 3 × 80 = 240 cm^3.",
+        "Resin needed: 240 − 160 = 80 cm^3."
+      ],
+      "wrong": [
+        {
+          "answer": "240",
+          "feedback": "240 is the volume of the entire cylinder. Subtract the 160 cm^3 ornament to get the resin needed."
+        },
+        {
+          "answer": "160",
+          "feedback": "160 assumes the sphere takes up half the cylinder. A sphere takes up 2/3, leaving 1/3 (half of the sphere's volume) as resin."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does a sphere of radius r always have 2/3 the volume of a cylinder with radius r and height 2r?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because the cylinder's volume is π × r^2 × (2r) = 2 × π × r^3, and (4/3) ÷ 2 = 2/3.",
+        "Because a sphere has 2 circular bases while a cylinder has 3.",
+        "Because (4/3) × 2 = 8/3, which rounds to 2/3.",
+        "Because a sphere's diameter is 2/3 of its radius."
+      ],
+      "answer": "Because the cylinder's volume is π × r^2 × (2r) = 2 × π × r^3, and (4/3) ÷ 2 = 2/3.",
+      "hints": [
+        "Substitute h = 2r into the cylinder volume formula V = π × r^2 × h.",
+        "Compare 2 × π × r^3 with the sphere volume formula (4/3) × π × r^3."
+      ],
+      "solution": [
+        "The cylinder has height h = 2r, so V_cylinder = π × r^2 × (2r) = 2 × π × r^3.",
+        "The sphere has V_sphere = (4/3) × π × r^3.",
+        "Dividing (4/3) by 2 gives 4/6 = 2/3."
+      ],
+      "wrong": [
+        {
+          "answer": "Because a sphere has 2 circular bases while a cylinder has 3.",
+          "feedback": "A cylinder has 2 circular bases and a sphere has 0 flat bases. Compare their volume formulas with h = 2r."
+        },
+        {
+          "answer": "Because (4/3) × 2 = 8/3, which rounds to 2/3.",
+          "feedback": "To compare the sphere to the cylinder, divide (4/3) by 2 instead of multiplying."
+        },
+        {
+          "answer": "Because a sphere's diameter is 2/3 of its radius.",
+          "feedback": "A diameter is always 2 times the radius (d = 2r)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A cylinder has base radius r, height h, and volume V. A cone has the same base radius r, but it is TWICE as tall (height 2h). How does the cone's volume compare to V?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The cone's volume is (2/3)V.",
+        "The cone's volume is (1/3)V.",
+        "The cone's volume is (1/6)V.",
+        "The cone's volume is 2V."
+      ],
+      "answer": "The cone's volume is (2/3)V.",
+      "hints": [
+        "Write the cone's volume using height 2h: (1/3) × π × r^2 × (2h).",
+        "Pull out the 2 in front: 2 × (1/3) × (π × r^2 × h)."
+      ],
+      "solution": [
+        "The cylinder's volume is V = π × r^2 × h.",
+        "The cone's volume is (1/3) × π × r^2 × (2h) = (2/3) × (π × r^2 × h) = (2/3)V."
+      ],
+      "wrong": [
+        {
+          "answer": "The cone's volume is (1/3)V.",
+          "feedback": "(1/3)V would be right if the cone had height h. Since its height is 2h, the volume doubles to (2/3)V."
+        },
+        {
+          "answer": "The cone's volume is (1/6)V.",
+          "feedback": "Doubling the height multiplies the volume by 2, not 1/2."
+        },
+        {
+          "answer": "The cone's volume is 2V.",
+          "feedback": "Don't forget the 1/3 factor in the cone volume formula!"
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A cone-shaped paper funnel has a diameter of 12 cm and a height of 10 cm. What is its volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "376.8",
+      "hints": [
+        "First cut the diameter 12 in half to find the radius r = 6 cm.",
+        "Compute V = (1/3) × 3.14 × 6^2 × 10."
+      ],
+      "solution": [
+        "Radius: r = 12 ÷ 2 = 6 cm.",
+        "r^2 = 6^2 = 36.",
+        "V = (1/3) × 3.14 × 36 × 10 = 3.14 × 12 × 10 = 3.14 × 120 = 376.8 cm^3."
+      ],
+      "wrong": [
+        {
+          "answer": "1507.2",
+          "feedback": "1,507.2 used the diameter 12 instead of the radius 6. Halve 12 first."
+        },
+        {
+          "answer": "1130.4",
+          "feedback": "1,130.4 forgot the 1/3 factor for a cone (that's the matching cylinder's volume)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A half-sphere (hemisphere) mixing bowl has a radius of 6 inches. What is its volume, in cubic inches? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "452.2",
+      "hints": [
+        "A hemisphere is half of a sphere, so use V = (2/3) × 3.14 × r^3.",
+        "Compute 6^3 = 216, divide by 3 to get 72, then multiply by 2 and 3.14."
+      ],
+      "solution": [
+        "r^3 = 6 × 6 × 6 = 216.",
+        "V = (2/3) × 3.14 × 216 = 3.14 × 144 = 452.16 cubic inches.",
+        "Rounded to the nearest tenth: 452.2."
+      ],
+      "wrong": [
+        {
+          "answer": "904.3",
+          "feedback": "904.3 is a full sphere. Divide by 2 for a hemisphere."
+        },
+        {
+          "answer": "75.4",
+          "feedback": "75.4 used 6^2 = 36 instead of 6^3 = 216. Sphere and hemisphere formulas cube the radius."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A cylinder and a cone both have a radius of 6 cm. The cylinder has a height of 10 cm, and the cone has a height of 18 cm. How many cubic centimeters greater is the cylinder's volume than the cone's volume? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "452.2",
+      "hints": [
+        "They do NOT have the same height, so calculate each volume separately (or notice the cone's height 18 divided by 3 acts like a cylinder of height 6).",
+        "Cylinder: 3.14 × 36 × 10. Cone: (1/3) × 3.14 × 36 × 18. Subtract."
+      ],
+      "solution": [
+        "Cylinder volume: 3.14 × 6^2 × 10 = 3.14 × 360 = 1,130.4 cm^3.",
+        "Cone volume: (1/3) × 3.14 × 6^2 × 18 = 3.14 × 36 × 6 = 3.14 × 216 = 678.24 cm^3.",
+        "Difference: 1,130.4 − 678.24 = 452.16 cm^3.",
+        "Rounded to the nearest tenth: 452.2."
+      ],
+      "wrong": [
+        {
+          "answer": "904.3",
+          "feedback": "904.3 skipped the 1/3 factor on the cone and then subtracted (2,034.72 − 1,130.4 = 904.32). Multiply the cone by 1/3 first."
+        },
+        {
+          "answer": "1808.6",
+          "feedback": "1,808.6 added the two volumes instead of subtracting them."
+        }
+      ]
+    }
+  ]
+}

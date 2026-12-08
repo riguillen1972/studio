@@ -1,0 +1,682 @@
+{
+  "version": 2,
+  "skill_id": "8.volume-from-diameter",
+  "title": "Volume from diameter or circumference",
+  "hook": "You wrap a flexible tape measure around a giant cylindrical tree trunk—and read the distance all the way around, not straight through the wood! Every volume formula asks for the radius r, not the diameter or circumference. How do you find the volume of a cylinder, cone, or sphere when you start with its diameter or circumference?",
+  "goal": "I can find the radius from a given diameter or circumference, and use it to calculate the volume of a cylinder, cone, or sphere.",
+  "vocabulary": [
+    {
+      "term": "diameter (d)",
+      "meaning": "the straight distance across a circle through its center; twice the radius (d = 2r)",
+      "example": "A circular pie pan 10 inches across has diameter d = 10 inches and radius r = 5 inches."
+    },
+    {
+      "term": "circumference (C)",
+      "meaning": "the distance all the way around the outside edge of a circle (C = π × d = 2 × π × r)",
+      "example": "A circle with diameter 10 cm has circumference C ≈ 3.14 × 10 = 31.4 cm."
+    },
+    {
+      "term": "great circle",
+      "meaning": "the largest circular ring around the middle (equator) of a sphere, sharing the sphere's exact radius",
+      "example": "The seam wrapped around the widest part of a globe is a great circle."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A cylindrical coffee tin has a radius of 5 cm and a height of 12 cm. What is its volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "942",
+      "hints": [
+        "Use the cylinder formula V = 3.14 × r^2 × h.",
+        "Square 5 first (5^2 = 25), then multiply 3.14 × 25 × 12."
+      ],
+      "solution": [
+        "r^2 = 5^2 = 25.",
+        "V = 3.14 × 25 × 12 = 3.14 × 300 = 942 cm^3."
+      ],
+      "wrong": [
+        {
+          "answer": "376.8",
+          "feedback": "376.8 doubled 5 to get 10 instead of squaring 5 (5 × 5 = 25)."
+        },
+        {
+          "answer": "314",
+          "feedback": "314 divided by 3 as if the coffee tin were a cone. A cylinder has no 1/3 factor."
+        }
+      ]
+    },
+    {
+      "question": "A circular bicycle wheel has a circumference of 78.5 inches. Using 3.14 for π, what is its diameter, in inches?",
+      "kind": "numeric",
+      "answer": "25",
+      "hints": [
+        "Since circumference C = π × d, divide the circumference by 3.14 to find d.",
+        "Compute 78.5 ÷ 3.14."
+      ],
+      "solution": [
+        "C = π × d, so d = C ÷ π.",
+        "d = 78.5 ÷ 3.14 = 25 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "12.5",
+          "feedback": "12.5 is the radius (half of the diameter). Double it—the question asks for the diameter."
+        },
+        {
+          "answer": "246.5",
+          "feedback": "246.5 multiplied by 3.14 instead of dividing by 3.14."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Starting from the diameter (r = d ÷ 2)",
+      "read": [
+        "Every volume formula (`π × r^2 × h`, `(1/3) × π × r^2 × h`, and `(4/3) × π × r^3`) requires the **radius (`r`)**—halfway across the circle—not the **diameter (`d`)** all the way across.",
+        "When a problem hands you the diameter, your very first step is always **`r = d ÷ 2`**. Write `r = ...` right at the top of your work before plugging anything into a volume formula.",
+        "Here is why skipping that step hurts so much: squaring `2r` gives **`4 × r^2`**, making a cylinder or cone **4 times too big**, and cubing `2r` gives **`8 × r^3`**, making a sphere **8 times too big**!"
+      ],
+      "model": {
+        "caption": "Why halving the diameter first makes such a big difference",
+        "rows": [
+          ["Given diameter (d)", "Correct radius (r = d ÷ 2)", "r^2 (correct)", "d^2 (4× too big!)"],
+          ["8 cm", "4 cm", "16", "64"],
+          ["12 in", "6 in", "36", "144"],
+          ["9 in", "4.5 in", "20.25", "81"]
+        ]
+      },
+      "example": {
+        "problem": "A cone-shaped traffic pylon has a base diameter of 12 inches and a height of 15 inches. What is its volume? Use 3.14 for π. Round to the nearest tenth.",
+        "steps": [
+          {
+            "say": "Halve the diameter to find the radius: r = 12 ÷ 2 = 6 inches.",
+            "why": "The cone formula needs the radius r, not the full diameter."
+          },
+          {
+            "say": "Square the radius: r^2 = 6^2 = 36.",
+            "why": "Evaluate the exponent before multiplying."
+          },
+          {
+            "say": "Plug into the cone formula: V = (1/3) × 3.14 × 36 × 15.",
+            "why": "A cone holds 1/3 of a cylinder with the same base and height."
+          },
+          {
+            "say": "Divide 36 by 3 first to get 12, then multiply: 3.14 × 12 × 15 = 3.14 × 180 = 565.2 cubic inches.",
+            "why": "Simplifying (1/3) × 36 = 12 keeps the numbers clean."
+          }
+        ],
+        "answer": "The volume is 565.2 cubic inches."
+      },
+      "try_it": [
+        {
+          "question": "A cylindrical thermos has a diameter of 8 cm and a height of 18 cm. What is its volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "904.3",
+          "hints": [
+            "Start with r = 8 ÷ 2 = 4 cm.",
+            "Compute V = 3.14 × 4^2 × 18 and round to the nearest tenth."
+          ],
+          "solution": [
+            "Radius: r = 8 ÷ 2 = 4 cm.",
+            "V = 3.14 × 4^2 × 18 = 3.14 × 16 × 18 = 3.14 × 288 = 904.32 cm^3.",
+            "Rounded to the nearest tenth: 904.3."
+          ],
+          "wrong": [
+            {
+              "answer": "3617.3",
+              "feedback": "3,617.3 used the diameter 8 instead of the radius 4—which makes the volume 4 times too large."
+            },
+            {
+              "answer": "226.1",
+              "feedback": "226.1 forgot to square the radius 4 (it used 4 instead of 16)."
+            }
+          ]
+        },
+        {
+          "question": "A spherical bowling ball has a diameter of 9 inches. What is its volume, in cubic inches? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "381.5",
+          "hints": [
+            "Halve 9 to get a decimal radius: r = 4.5 inches.",
+            "Compute V = (4/3) × 3.14 × 4.5^3. Notice 4.5^3 = 91.125, and (4 × 91.125) ÷ 3 = 121.5."
+          ],
+          "solution": [
+            "Radius: r = 9 ÷ 2 = 4.5 inches.",
+            "Cube the radius: 4.5^3 = 4.5 × 4.5 × 4.5 = 91.125.",
+            "Multiply by 4/3: (4 × 91.125) ÷ 3 = 364.5 ÷ 3 = 121.5.",
+            "V = 3.14 × 121.5 = 381.51 in^3, which rounds to 381.5."
+          ],
+          "wrong": [
+            {
+              "answer": "3052.1",
+              "feedback": "3,052.1 used the diameter 9 instead of the radius 4.5, making the sphere 8 times too big."
+            },
+            {
+              "answer": "84.8",
+              "feedback": "84.8 squared 4.5 instead of cubing 4.5. A sphere uses r^3."
+            }
+          ]
+        }
+      ],
+      "mentor": "Make 'r = d ÷ 2' your automatic reflex whenever you spot the word diameter—even when d is odd and gives a `.5` radius!"
+    },
+    {
+      "heading": "Starting from the circumference of a cylinder or cone",
+      "read": [
+        "When you wrap a tape measure around a pillar, a tree trunk, or a circular tent base, you measure its **circumference (`C`)** instead of its radius or diameter.",
+        "To turn circumference into radius, run the circumference rule **`C = π × d`** in reverse:\n1. Divide by `π` (`3.14`) to get the **diameter**: `d = C ÷ 3.14`.\n2. Divide by `2` to get the **radius**: `r = d ÷ 2`.\n(Or do both in one shot: **`r = C ÷ (2 × 3.14) = C ÷ 6.28`**.)",
+        "Once you have `r`, you are right back on familiar ground: plug `r` and `h` into your cylinder or cone formula!"
+      ],
+      "model": {
+        "caption": "Turning circumference C into radius r (using π ≈ 3.14)",
+        "rows": [
+          ["Circumference (C)", "Step 1: d = C ÷ 3.14", "Step 2: r = d ÷ 2", "Shortcut check: C ÷ 6.28"],
+          ["18.84 cm", "18.84 ÷ 3.14 = 6 cm", "6 ÷ 2 = 3 cm", "18.84 ÷ 6.28 = 3 cm"],
+          ["31.4 m", "31.4 ÷ 3.14 = 10 m", "10 ÷ 2 = 5 m", "31.4 ÷ 6.28 = 5 m"],
+          ["50.24 in", "50.24 ÷ 3.14 = 16 in", "16 ÷ 2 = 8 in", "50.24 ÷ 6.28 = 8 in"]
+        ]
+      },
+      "example": {
+        "problem": "You measure the circumference around a cylindrical tree stump as 62.8 inches. The stump is 20 inches tall. What is its volume? Use 3.14 for π. Round to the nearest tenth.",
+        "steps": [
+          {
+            "say": "Divide the circumference by 3.14 to find the diameter: d = 62.8 ÷ 3.14 = 20 inches.",
+            "why": "Since C = π × d, dividing C by π gives the diameter d."
+          },
+          {
+            "say": "Halve the diameter to get the radius: r = 20 ÷ 2 = 10 inches.",
+            "why": "Volume formulas require the radius r, not the diameter."
+          },
+          {
+            "say": "Plug r = 10 and h = 20 into the cylinder formula: V = 3.14 × 10^2 × 20.",
+            "why": "Now we have both measurements the cylinder formula needs."
+          },
+          {
+            "say": "Compute: 3.14 × 100 × 20 = 3.14 × 2,000 = 6,280 cubic inches.",
+            "why": "10^2 = 100, and 100 × 20 = 2,000."
+          }
+        ],
+        "answer": "The volume of the tree stump is 6,280 cubic inches."
+      },
+      "try_it": [
+        {
+          "question": "A cylindrical stone pillar has a base circumference of 37.68 feet and a height of 10 feet. What is its volume, in cubic feet? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "1130.4",
+          "hints": [
+            "Divide 37.68 by 3.14 to get the diameter, then divide by 2 to get the radius.",
+            "With r = 6 feet and h = 10 feet, compute 3.14 × 6^2 × 10."
+          ],
+          "solution": [
+            "Diameter: d = 37.68 ÷ 3.14 = 12 feet.",
+            "Radius: r = 12 ÷ 2 = 6 feet.",
+            "Volume: 3.14 × 6^2 × 10 = 3.14 × 36 × 10 = 1,130.4 cubic feet."
+          ],
+          "wrong": [
+            {
+              "answer": "4521.6",
+              "feedback": "37.68 ÷ 3.14 = 12 is the diameter, not the radius! Cut 12 in half to get r = 6 before squaring."
+            },
+            {
+              "answer": "188.4",
+              "feedback": "Check r^2: squaring 6 gives 36, not 6."
+            }
+          ]
+        },
+        {
+          "question": "A conical camping tent has a circular floor circumference of 31.4 meters and a height of 6 meters. What is its volume, in cubic meters? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "157",
+          "hints": [
+            "First find the radius: d = 31.4 ÷ 3.14 = 10 meters, so r = 5 meters.",
+            "Use the cone formula V = (1/3) × 3.14 × 5^2 × 6."
+          ],
+          "solution": [
+            "Diameter: d = 31.4 ÷ 3.14 = 10 meters.",
+            "Radius: r = 10 ÷ 2 = 5 meters.",
+            "Volume: (1/3) × 3.14 × 5^2 × 6 = 3.14 × 25 × 2 = 3.14 × 50 = 157 cubic meters."
+          ],
+          "wrong": [
+            {
+              "answer": "471",
+              "feedback": "471 forgot the 1/3 factor for a cone."
+            },
+            {
+              "answer": "628",
+              "feedback": "628 forgot to cut the diameter 10 in half to get the radius 5."
+            }
+          ]
+        }
+      ],
+      "mentor": "Two steps protect you here: divide by 3.14 to get d, then divide by 2 to get r. Skipping that second divide-by-2 is the #1 trap!"
+    },
+    {
+      "heading": "Finding sphere volume from its circumference",
+      "read": [
+        "How do you measure the size of a giant beach ball or globe without drilling straight through its center? Wrap a tape measure around its widest middle ring—its **great circle**—to get its circumference `C`.",
+        "Because that great circle has the exact same radius as the sphere, the steps match Part 2:\n1. Find the diameter: `d = C ÷ 3.14`.\n2. Halve it for the radius: `r = d ÷ 2`.\n3. Plug `r` into the sphere formula: **`V = (4/3) × 3.14 × r^3`**.",
+        "Watch carefully: if a problem gives `C` in terms of `π` (like `C = 12π` cm), remember `C = 2 × π × r`, so `2r = 12` and **`r = 6` cm** right away!"
+      ],
+      "model": {
+        "caption": "Sphere volume from great-circle circumference (π ≈ 3.14)",
+        "rows": [
+          ["Circumference (C)", "Diameter (C ÷ 3.14)", "Radius (d ÷ 2)", "Sphere volume ((4/3) × 3.14 × r^3)"],
+          ["18.84 cm", "6 cm", "3 cm", "113.04 cm^3"],
+          ["25.12 in", "8 in", "4 in", "267.95 in^3 (nearest hundredth)"],
+          ["37.68 ft", "12 ft", "6 ft", "904.32 ft^3"]
+        ]
+      },
+      "example": {
+        "problem": "A giant beach ball has a circumference of 56.52 inches around its middle. What is its volume? Use 3.14 for π. Round to the nearest tenth.",
+        "steps": [
+          {
+            "say": "Divide by 3.14 to find the diameter: d = 56.52 ÷ 3.14 = 18 inches.",
+            "why": "The great circle's circumference equals π × d."
+          },
+          {
+            "say": "Halve the diameter to find the radius: r = 18 ÷ 2 = 9 inches.",
+            "why": "Sphere volume needs the radius r."
+          },
+          {
+            "say": "Cube the radius: 9^3 = 9 × 9 × 9 = 729.",
+            "why": "The sphere formula cubes the radius."
+          },
+          {
+            "say": "Multiply by (4/3) × 3.14: (4 × 729) ÷ 3 = 4 × 243 = 972, then 3.14 × 972 = 3,052.08 in^3, which rounds to 3,052.1 in^3.",
+            "why": "Dividing 729 by 3 first keeps the numbers friendly."
+          }
+        ],
+        "answer": "The beach ball's volume is about 3,052.1 cubic inches."
+      },
+      "try_it": [
+        {
+          "question": "A soccer ball has a circumference of 25.12 inches around its middle. What is its volume, in cubic inches? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "267.9",
+          "hints": [
+            "Find the diameter d = 25.12 ÷ 3.14 = 8 inches, then halve it to get r = 4 inches.",
+            "Use V = (4/3) × 3.14 × 4^3 and round to the nearest tenth."
+          ],
+          "solution": [
+            "Diameter: d = 25.12 ÷ 3.14 = 8 inches.",
+            "Radius: r = 8 ÷ 2 = 4 inches.",
+            "Cube the radius: 4^3 = 64.",
+            "V = (4 × 3.14 × 64) ÷ 3 = 803.84 ÷ 3 = 267.946... in^3.",
+            "Rounded to the nearest tenth: 267.9."
+          ],
+          "wrong": [
+            {
+              "answer": "2143.6",
+              "feedback": "2,143.6 used the diameter 8 instead of the radius 4. Cut 8 in half first."
+            },
+            {
+              "answer": "67",
+              "feedback": "67 squared 4 instead of cubing 4. A sphere formula uses r^3."
+            }
+          ]
+        },
+        {
+          "question": "A spherical parade balloon has a circumference of 37.68 feet around its equator. What is its volume, in cubic feet? Use 3.14 for π. Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "904.3",
+          "hints": [
+            "Divide 37.68 by 3.14 to get d = 12 feet, then halve it to get r = 6 feet.",
+            "Compute V = (4/3) × 3.14 × 6^3."
+          ],
+          "solution": [
+            "Diameter: d = 37.68 ÷ 3.14 = 12 feet.",
+            "Radius: r = 12 ÷ 2 = 6 feet.",
+            "r^3 = 6 × 6 × 6 = 216.",
+            "V = (4/3) × 3.14 × 216 = 3.14 × 288 = 904.32 ft^3.",
+            "Rounded to the nearest tenth: 904.3."
+          ],
+          "wrong": [
+            {
+              "answer": "7234.6",
+              "feedback": "7,234.6 used the diameter 12 instead of the radius 6."
+            },
+            {
+              "answer": "452.2",
+              "feedback": "452.2 is half of a sphere (a hemisphere). A full sphere uses 4/3, not 2/3."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you find r from C, do a quick sanity check: 2 × 3.14 × r should give back the circumference you started with!"
+    }
+  ],
+  "mistake": {
+    "problem": "Elena wants the volume of a cylindrical pipe that has a circumference of 18.84 cm and a height of 10 cm. Use 3.14 for π.",
+    "work": [
+      "18.84 ÷ 3.14 = 6, so r = 6 cm.",
+      "V = 3.14 × 6^2 × 10 = 3.14 × 36 × 10 = 1,130.4 cm^3."
+    ],
+    "what_went_wrong": "Dividing the circumference by 3.14 gives the DIAMETER (d = 6 cm), not the radius! Using 6 instead of 3 made Elena's volume 4 times too big.",
+    "fix": "Cut the diameter in half to find the radius: r = 6 ÷ 2 = 3 cm. Then V = 3.14 × 3^2 × 10 = 282.6 cm^3."
+  },
+  "summary": [
+    "Volume formulas always require the radius r; if you are given the diameter d, cut it in half first (r = d ÷ 2).",
+    "If you are given the circumference C, divide by π (3.14) to get the diameter, then divide by 2 to get the radius (or divide C directly by 6.28).",
+    "Forgetting to halve the diameter makes cylinders and cones 4 times too big and makes spheres 8 times too big."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A cylindrical soup can has a diameter of 10 cm and a height of 7 cm. What is its volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "549.5",
+      "hints": [
+        "Halve the diameter 10 to get r = 5 cm.",
+        "Compute V = 3.14 × 5^2 × 7."
+      ],
+      "solution": [
+        "Radius: r = 10 ÷ 2 = 5 cm.",
+        "V = 3.14 × 25 × 7 = 3.14 × 175 = 549.5 cm^3."
+      ],
+      "wrong": [
+        {
+          "answer": "2198",
+          "feedback": "2,198 used the diameter 10 instead of the radius 5."
+        },
+        {
+          "answer": "109.9",
+          "feedback": "109.9 forgot to square 5 (it used 5 instead of 25)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A cone-shaped paper cup has a diameter of 12 inches and a height of 8 inches. What is its volume, in cubic inches? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "301.4",
+      "hints": [
+        "Cut the diameter 12 in half to find r = 6 inches.",
+        "Use V = (1/3) × 3.14 × 6^2 × 8 and round to the nearest tenth."
+      ],
+      "solution": [
+        "Radius: r = 12 ÷ 2 = 6 inches.",
+        "V = (1/3) × 3.14 × 36 × 8 = 3.14 × 12 × 8 = 3.14 × 96 = 301.44 in^3.",
+        "Rounded to the nearest tenth: 301.4."
+      ],
+      "wrong": [
+        {
+          "answer": "1205.8",
+          "feedback": "1,205.8 used the diameter 12 instead of the radius 6."
+        },
+        {
+          "answer": "904.3",
+          "feedback": "904.3 forgot the 1/3 factor for a cone."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A cylindrical silo has a base circumference of 25.12 meters and a height of 5 meters. What is its volume, in cubic meters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "251.2",
+      "hints": [
+        "Divide 25.12 by 3.14 to get the diameter (8 m), then divide by 2 to get r = 4 m.",
+        "Compute V = 3.14 × 4^2 × 5."
+      ],
+      "solution": [
+        "Diameter: d = 25.12 ÷ 3.14 = 8 meters.",
+        "Radius: r = 8 ÷ 2 = 4 meters.",
+        "V = 3.14 × 16 × 5 = 3.14 × 80 = 251.2 cubic meters."
+      ],
+      "wrong": [
+        {
+          "answer": "1004.8",
+          "feedback": "1,004.8 used the diameter 8 instead of the radius 4."
+        },
+        {
+          "answer": "62.8",
+          "feedback": "62.8 forgot to square the radius 4 (4^2 = 16)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A solid rubber ball has a circumference of 18.84 cm around its middle. What is its volume, in cubic centimeters? Use 3.14 for π. Round to the nearest hundredth.",
+      "kind": "numeric",
+      "answer": "113.04",
+      "hints": [
+        "First find the diameter: 18.84 ÷ 3.14 = 6 cm, so r = 3 cm.",
+        "Use the sphere formula V = (4/3) × 3.14 × 3^3."
+      ],
+      "solution": [
+        "Diameter: d = 18.84 ÷ 3.14 = 6 cm.",
+        "Radius: r = 6 ÷ 2 = 3 cm.",
+        "V = (4/3) × 3.14 × 27 = 3.14 × 36 = 113.04 cm^3."
+      ],
+      "wrong": [
+        {
+          "answer": "904.32",
+          "feedback": "904.32 used the diameter 6 instead of the radius 3."
+        },
+        {
+          "answer": "56.52",
+          "feedback": "56.52 is half of a sphere (a hemisphere). Use 4/3 for a full sphere."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A baker wraps a ribbon tightly around the base of a cylindrical cake and measures 31.4 inches. The cake is 4 inches tall. What is the volume of the cake, in cubic inches? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "314",
+      "hints": [
+        "31.4 inches is the circumference. Divide by 3.14 to get the diameter, then halve it for the radius.",
+        "With r = 5 inches and h = 4 inches, compute 3.14 × 5^2 × 4."
+      ],
+      "solution": [
+        "Diameter: d = 31.4 ÷ 3.14 = 10 inches.",
+        "Radius: r = 10 ÷ 2 = 5 inches.",
+        "Cake volume: 3.14 × 25 × 4 = 3.14 × 100 = 314 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "1256",
+          "feedback": "1,256 used the diameter 10 instead of the radius 5."
+        },
+        {
+          "answer": "62.8",
+          "feedback": "62.8 forgot to square the radius 5."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A conical snow-cone cup has a rim circumference of 18.84 cm and a height of 9 cm. How many cubic centimeters of shaved ice fit inside the cup when filled level to the rim? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "84.8",
+      "hints": [
+        "Find the radius from the circumference 18.84 cm: d = 18.84 ÷ 3.14 = 6 cm, so r = 3 cm.",
+        "Use the cone formula V = (1/3) × 3.14 × 3^2 × 9 and round to the nearest tenth."
+      ],
+      "solution": [
+        "Diameter: d = 18.84 ÷ 3.14 = 6 cm, so r = 3 cm.",
+        "V = (1/3) × 3.14 × 9 × 9 = 3.14 × 3 × 9 = 3.14 × 27 = 84.78 cm^3.",
+        "Rounded to the nearest tenth: 84.8."
+      ],
+      "wrong": [
+        {
+          "answer": "254.3",
+          "feedback": "254.3 forgot the 1/3 factor for a cone."
+        },
+        {
+          "answer": "339.1",
+          "feedback": "339.1 used the diameter 6 instead of the radius 3."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A cylindrical storage tank has an outside circumference of 12.56 feet and a height of 10 feet. Right now it is filled halfway with rainwater. How many cubic feet of rainwater are in the tank? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "62.8",
+      "hints": [
+        "First find the radius from C = 12.56 ft: d = 12.56 ÷ 3.14 = 4 ft, so r = 2 ft.",
+        "Find the full cylinder volume (3.14 × 2^2 × 10), then take half because it is filled halfway."
+      ],
+      "solution": [
+        "Diameter: d = 12.56 ÷ 3.14 = 4 feet; radius: r = 2 feet.",
+        "Full tank: 3.14 × 4 × 10 = 125.6 ft^3.",
+        "Half full: 125.6 ÷ 2 = 62.8 cubic feet."
+      ],
+      "wrong": [
+        {
+          "answer": "125.6",
+          "feedback": "125.6 is the volume when completely full. The tank is only filled halfway."
+        },
+        {
+          "answer": "251.2",
+          "feedback": "251.2 used the diameter 4 instead of the radius 2 (and forgot to take half)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A sphere has a diameter of 10 cm. If a student forgets to cut the diameter in half and plugs r = 10 into (4/3) × π × r^3 instead of r = 5, how will their answer compare to the true volume?",
+      "kind": "multiple_choice",
+      "choices": [
+        "It will be 8 times too big, because 10^3 = (2 × 5)^3 = 8 × 5^3.",
+        "It will be 2 times too big, because 10 is twice 5.",
+        "It will be 4 times too big, because 2^2 = 4.",
+        "It will be 3 times too big, because the radius is cubed."
+      ],
+      "answer": "It will be 8 times too big, because 10^3 = (2 × 5)^3 = 8 × 5^3.",
+      "hints": [
+        "The student doubled the true radius (10 = 2 × 5).",
+        "What happens when you cube 2 × 5?"
+      ],
+      "solution": [
+        "Using 10 instead of 5 doubles the radius.",
+        "In the sphere formula, the radius is cubed: 2^3 = 2 × 2 × 2 = 8, so the answer becomes 8 times too big."
+      ],
+      "wrong": [
+        {
+          "answer": "It will be 2 times too big, because 10 is twice 5.",
+          "feedback": "The radius is cubed in the sphere formula, so doubling r multiplies the volume by 2^3, not 2."
+        },
+        {
+          "answer": "It will be 4 times too big, because 2^2 = 4.",
+          "feedback": "4 times too big happens for a cylinder or cone (where r is squared), while a sphere cubes r (2^3 = 8)."
+        },
+        {
+          "answer": "It will be 3 times too big, because the radius is cubed.",
+          "feedback": "Cubing 2 means 2 × 2 × 2 = 8, not 2 × 3."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "You know the circumference C of a cylinder's circular base, and you want to find its radius r in one expression using 3.14 for π. Which expression works?",
+      "kind": "multiple_choice",
+      "choices": [
+        "C ÷ (2 × 3.14)",
+        "C ÷ 3.14",
+        "(C ÷ 3.14) × 2",
+        "2 × 3.14 × C"
+      ],
+      "answer": "C ÷ (2 × 3.14)",
+      "hints": [
+        "Start from the circumference formula C = 2 × π × r.",
+        "To isolate r, undo multiplying by 2 and by 3.14."
+      ],
+      "solution": [
+        "Since C = 2 × 3.14 × r, dividing C by (2 × 3.14) isolates r."
+      ],
+      "wrong": [
+        {
+          "answer": "C ÷ 3.14",
+          "feedback": "C ÷ 3.14 gives the diameter d, not the radius r."
+        },
+        {
+          "answer": "(C ÷ 3.14) × 2",
+          "feedback": "C ÷ 3.14 is the diameter; you need to divide by 2, not multiply by 2."
+        },
+        {
+          "answer": "2 × 3.14 × C",
+          "feedback": "This multiplies by 2π instead of dividing by 2π."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A cylindrical water bottle has a diameter of 6 cm and a height of 20 cm. What is its volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "565.2",
+      "hints": [
+        "Cut the diameter 6 in half to get the radius r = 3 cm.",
+        "Compute V = 3.14 × 3^2 × 20."
+      ],
+      "solution": [
+        "Radius: r = 6 ÷ 2 = 3 cm.",
+        "V = 3.14 × 9 × 20 = 3.14 × 180 = 565.2 cm^3."
+      ],
+      "wrong": [
+        {
+          "answer": "2260.8",
+          "feedback": "2,260.8 used the diameter 6 instead of the radius 3."
+        },
+        {
+          "answer": "188.4",
+          "feedback": "188.4 forgot to square 3 (3^2 = 9)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A circular backyard trampoline has a diameter of 12 feet. What is its circumference, in feet? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "37.7",
+      "hints": [
+        "Use the circumference formula C = 3.14 × d.",
+        "Multiply 3.14 × 12 and round to the nearest tenth."
+      ],
+      "solution": [
+        "C = 3.14 × 12 = 37.68 feet.",
+        "Rounded to the nearest tenth: 37.7."
+      ],
+      "wrong": [
+        {
+          "answer": "18.8",
+          "feedback": "18.8 multiplied 3.14 by the radius 6 instead of the diameter 12."
+        },
+        {
+          "answer": "113",
+          "feedback": "113 is the area (3.14 × 6^2), not the circumference around the edge."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A cylindrical gift box has a base circumference of 37.68 cm and a height of 15 cm. Inside sits a solid spherical crystal ball with a circumference of 18.84 cm around its middle, and the rest of the box is filled with packing foam. How many cubic centimeters of packing foam are in the box? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "1582.6",
+      "hints": [
+        "Find the box's radius from 37.68 cm (d = 12, r = 6) and the ball's radius from 18.84 cm (d = 6, r = 3).",
+        "Compute the cylinder box volume (3.14 × 6^2 × 15) and subtract the sphere ball volume ((4/3) × 3.14 × 3^3)."
+      ],
+      "solution": [
+        "Box radius: d = 37.68 ÷ 3.14 = 12 cm, so r = 6 cm.",
+        "Box volume: 3.14 × 36 × 15 = 1,695.6 cm^3.",
+        "Ball radius: d = 18.84 ÷ 3.14 = 6 cm, so r = 3 cm.",
+        "Ball volume: (4/3) × 3.14 × 27 = 3.14 × 36 = 113.04 cm^3.",
+        "Packing foam: 1,695.6 − 113.04 = 1,582.56 cm^3, which rounds to 1,582.6."
+      ],
+      "wrong": [
+        {
+          "answer": "1808.6",
+          "feedback": "1,808.6 added the ball's volume instead of subtracting it from the box's volume."
+        },
+        {
+          "answer": "1695.6",
+          "feedback": "1,695.6 is the empty box by itself. Subtract the crystal ball's volume to get the packing foam."
+        }
+      ]
+    }
+  ]
+}

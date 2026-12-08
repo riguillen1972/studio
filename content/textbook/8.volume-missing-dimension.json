@@ -1,0 +1,674 @@
+{
+  "version": 2,
+  "skill_id": "8.volume-missing-dimension",
+  "title": "Find a missing dimension from volume",
+  "hook": "You are designing a cylindrical aquarium tank that needs to hold 1,413 cubic inches of water and sit on a shelf with a 5-inch radius—how tall must you build the tank? Or you know a sphere's volume and need to find its radius. Today you will run the volume formulas in reverse to uncover any missing height or radius.",
+  "goal": "I can work backward from the volume of a cylinder, cone, or sphere to find a missing height or radius.",
+  "vocabulary": [
+    {
+      "term": "inverse operation",
+      "meaning": "an operation that undoes another operation—like division undoing multiplication, or a square root undoing squaring",
+      "example": "To undo r^2 = 25 for a positive length r, take the square root: r = √25 = 5."
+    },
+    {
+      "term": "square root (√)",
+      "meaning": "a number that, when multiplied by itself, gives the number inside the root",
+      "example": "√36 = 6 because 6 × 6 = 36."
+    },
+    {
+      "term": "cube root (∛)",
+      "meaning": "a number that, when multiplied by itself three times, gives the number inside the root",
+      "example": "∛27 = 3 because 3 × 3 × 3 = 27."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A cone-shaped paper cup has a radius of 3 cm and a height of 10 cm. What is its volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "94.2",
+      "hints": [
+        "Use the cone volume formula V = (1/3) × 3.14 × r^2 × h.",
+        "Square 3 to get 9, divide 9 by 3 to get 3, then multiply 3.14 × 3 × 10."
+      ],
+      "solution": [
+        "r^2 = 3^2 = 9.",
+        "V = (1/3) × 3.14 × 9 × 10 = 3.14 × 3 × 10 = 94.2 cm^3."
+      ],
+      "wrong": [
+        {
+          "answer": "282.6",
+          "feedback": "282.6 is the cylinder volume without the 1/3 factor for a cone."
+        },
+        {
+          "answer": "31.4",
+          "feedback": "Check 3^2: squaring 3 gives 9, not 3."
+        }
+      ]
+    },
+    {
+      "question": "If r^3 = 125, what is the value of r?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Find a whole number that multiplies by itself three times (r × r × r) to make 125.",
+        "Since 4 × 4 × 4 = 64, try the next whole number up and multiply it by itself three times."
+      ],
+      "solution": [
+        "5 × 5 × 5 = 25 × 5 = 125.",
+        "So r = ∛125 = 5."
+      ],
+      "wrong": [
+        {
+          "answer": "41.7",
+          "feedback": "r^3 means r × r × r, not 3 × r. Don't divide 125 by 3; take the cube root."
+        },
+        {
+          "answer": "25",
+          "feedback": "Check 25 × 25 × 25—that is far larger than 125. Look for a single-digit whole number that multiplies by itself three times to make 125."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Finding a missing height (h) of a cylinder or cone",
+      "read": [
+        "When you know a cylinder's or cone's **volume (`V`)** and **radius (`r`)** and want its **height (`h`)**, plug the known numbers into the formula, simplify the number multiplying `h`, and **divide** to get `h` by itself.",
+        "Watch closely for a **cone**: `V = (1/3) × π × r^2 × h` has that `1/3` factor. You can handle it in either of two ways:\n- **Method A:** Multiply both sides by `3` first (`3V = π × r^2 × h`), then divide by `π × r^2`.\n- **Method B:** Simplify `(1/3) × 3.14 × r^2` into one number, then divide `V` by that number.",
+        "Always check your answer at the end by plugging your `h` back into the original volume formula!"
+      ],
+      "model": {
+        "caption": "Solving for height h when V = 314 cm^3 and r = 5 cm (π ≈ 3.14)",
+        "rows": [
+          ["Solid", "Formula with known values", "Solve for h", "Height (h)"],
+          ["Cylinder", "314 = 3.14 × 5^2 × h = 78.5 × h", "h = 314 ÷ 78.5", "4 cm"],
+          ["Cone", "314 = (1/3) × 3.14 × 5^2 × h → 942 = 78.5 × h", "h = 942 ÷ 78.5", "12 cm"]
+        ]
+      },
+      "example": {
+        "problem": "A cone-shaped water tank has a volume of 376.8 cubic feet and a base radius of 6 feet. What is its height? Use 3.14 for π.",
+        "steps": [
+          {
+            "say": "Write the cone formula with the known values: 376.8 = (1/3) × 3.14 × 6^2 × h.",
+            "why": "Substitute V = 376.8 and r = 6 before solving for h."
+          },
+          {
+            "say": "Simplify the right side: 6^2 = 36, and (1/3) × 36 = 12, so 376.8 = 3.14 × 12 × h = 37.68 × h.",
+            "why": "Combining (1/3) × 3.14 × 36 into one number (37.68) makes the last step one clean division."
+          },
+          {
+            "say": "Divide both sides by 37.68: h = 376.8 ÷ 37.68 = 10 feet.",
+            "why": "Division undoes multiplying by 37.68."
+          },
+          {
+            "say": "Check: (1/3) × 3.14 × 36 × 10 = 376.8. ✓",
+            "why": "Plugging h = 10 back in confirms the volume."
+          }
+        ],
+        "answer": "The height of the cone tank is 10 feet."
+      },
+      "try_it": [
+        {
+          "question": "A cylindrical water bottle has a volume of 565.2 cubic centimeters and a radius of 3 cm. What is its height, in centimeters? Use 3.14 for π. Round to the nearest whole number.",
+          "kind": "numeric",
+          "answer": "20",
+          "hints": [
+            "Start with 565.2 = 3.14 × 3^2 × h.",
+            "Compute 3.14 × 9 = 28.26, then divide 565.2 by 28.26."
+          ],
+          "solution": [
+            "565.2 = 3.14 × 3^2 × h = 3.14 × 9 × h = 28.26 × h.",
+            "h = 565.2 ÷ 28.26 = 20 centimeters."
+          ],
+          "wrong": [
+            {
+              "answer": "60",
+              "feedback": "60 divided by 3^2 = 9 instead of 3.14 × 9 = 28.26—or forgot to divide by 3 on a cylinder? Check 3.14 × 9 = 28.26."
+            },
+            {
+              "answer": "6.7",
+              "feedback": "6.7 multiplied by 1/3 as if the bottle were a cone. A cylinder formula has no 1/3."
+            }
+          ]
+        },
+        {
+          "question": "A cone-shaped traffic marker has a volume of 301.44 cubic inches and a base radius of 6 inches. What is its height, in inches? Use 3.14 for π. Round to the nearest whole number.",
+          "kind": "numeric",
+          "answer": "8",
+          "hints": [
+            "Plug into V = (1/3) × 3.14 × 6^2 × h, or multiply 301.44 by 3 first to clear the 1/3.",
+            "With (1/3) × 36 = 12 and 3.14 × 12 = 37.68, divide 301.44 by 37.68."
+          ],
+          "solution": [
+            "301.44 = (1/3) × 3.14 × 36 × h = 3.14 × 12 × h = 37.68 × h.",
+            "h = 301.44 ÷ 37.68 = 8 inches."
+          ],
+          "wrong": [
+            {
+              "answer": "2.7",
+              "feedback": "2.7 forgot the 1/3 factor in the cone formula (it divided by 113.04 instead of 37.68)."
+            },
+            {
+              "answer": "48",
+              "feedback": "48 used 6 instead of 6^2 = 36."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how clean that becomes once you combine all the known numbers on the right side into one number multiplying h!"
+    },
+    {
+      "heading": "Finding a missing radius (r) of a cylinder or cone",
+      "read": [
+        "Now flip the question: you know `V` and `h`, and you need the **radius (`r`)**. Start the exact same way—multiply the known numbers on the right side and divide—except this leaves you with **`r^2`**, not `r`!",
+        "Once you have `r^2 = ...`, use the inverse of squaring: take the **positive square root (`r = √(r^2)`)** because a radius is a positive length.",
+        "For a cone, remember to clear `1/3` by multiplying `V` by `3` first (`3V = π × r^2 × h`) or by dividing `h` by `3` if `h` is a multiple of `3`."
+      ],
+      "model": {
+        "caption": "Solving for radius r by isolating r^2, then taking √",
+        "rows": [
+          ["Solid and given values", "Isolate r^2", "Take square root (√)", "Radius (r)"],
+          ["Cylinder: V = 452.16, h = 9", "r^2 = 452.16 ÷ (3.14 × 9) = 16", "r = √16", "4"],
+          ["Cone: V = 150.72, h = 4", "3V = 452.16 → r^2 = 452.16 ÷ (3.14 × 4) = 36", "r = √36", "6"]
+        ]
+      },
+      "example": {
+        "problem": "A cylindrical soup can has a volume of 753.6 cubic centimeters and a height of 15 cm. What is its radius? Use 3.14 for π.",
+        "steps": [
+          {
+            "say": "Plug V = 753.6 and h = 15 into the cylinder formula: 753.6 = 3.14 × r^2 × 15.",
+            "why": "Substitute every known number first."
+          },
+          {
+            "say": "Multiply 3.14 × 15 = 47.1, so 753.6 = 47.1 × r^2.",
+            "why": "Group the known numbers multiplying r^2."
+          },
+          {
+            "say": "Divide both sides by 47.1 to isolate r^2: r^2 = 753.6 ÷ 47.1 = 16.",
+            "why": "Division undoes multiplying by 47.1, leaving r^2 by itself."
+          },
+          {
+            "say": "Take the positive square root: r = √16 = 4 cm.",
+            "why": "A square root undoes squaring (4 × 4 = 16), and a radius must be positive."
+          }
+        ],
+        "answer": "The radius of the soup can is 4 cm."
+      },
+      "try_it": [
+        {
+          "question": "A cylindrical paint can has a volume of 785 cubic inches and a height of 10 inches. What is its radius, in inches? Use 3.14 for π.",
+          "kind": "numeric",
+          "answer": "5",
+          "hints": [
+            "Set up 785 = 3.14 × r^2 × 10, so 785 = 31.4 × r^2.",
+            "Divide 785 by 31.4 to find r^2 = 25, then take the square root."
+          ],
+          "solution": [
+            "785 = 3.14 × 10 × r^2 = 31.4 × r^2.",
+            "r^2 = 785 ÷ 31.4 = 25.",
+            "r = √25 = 5 inches."
+          ],
+          "wrong": [
+            {
+              "answer": "25",
+              "feedback": "25 is r^2, not r! Take the square root of 25 to undo the exponent."
+            },
+            {
+              "answer": "12.5",
+              "feedback": "12.5 divided 25 by 2 instead of taking the square root of 25."
+            }
+          ]
+        },
+        {
+          "question": "A cone-shaped party hat has a volume of 461.58 cubic centimeters and a height of 9 cm. What is its base radius, in centimeters? Use 3.14 for π.",
+          "kind": "numeric",
+          "answer": "7",
+          "hints": [
+            "In V = (1/3) × 3.14 × r^2 × 9, notice (1/3) × 9 = 3, so 461.58 = 3.14 × 3 × r^2 = 9.42 × r^2.",
+            "Divide 461.58 by 9.42 to get r^2, then take the square root."
+          ],
+          "solution": [
+            "461.58 = (1/3) × 3.14 × r^2 × 9 = 9.42 × r^2.",
+            "r^2 = 461.58 ÷ 9.42 = 49.",
+            "r = √49 = 7 centimeters."
+          ],
+          "wrong": [
+            {
+              "answer": "49",
+              "feedback": "49 is r^2. Don't forget the final step: take √49."
+            },
+            {
+              "answer": "24.5",
+              "feedback": "24.5 divided 49 by 2 instead of taking the square root √49."
+            }
+          ]
+        }
+      ],
+      "mentor": "Remember: dividing out π and h leaves r^2, NOT r. Taking the square root at the end is what turns r^2 into r!"
+    },
+    {
+      "heading": "Finding the radius (r) of a sphere from its volume",
+      "read": [
+        "For a sphere, `V = (4/3) × π × r^3`. To reverse it, clear the fraction `4/3` and `π` to isolate **`r^3`**, then take the **cube root (`r = ∛(r^3)`)**!",
+        "Here is the cleanest two-step recipe to isolate `r^3`:\n1. Multiply `V` by `3` (`3V = 4 × 3.14 × r^3 = 12.56 × r^3`).\n2. Divide `3V` by `12.56` (`r^3 = 3V ÷ 12.56`).",
+        "Keep the small perfect cubes in mind (`1, 8, 27, 64, 125, 216, 343, 512, 729`): once you find `r^3`, match it to its cube root!"
+      ],
+      "model": {
+        "caption": "Small perfect cubes and their sphere volumes (π ≈ 3.14)",
+        "rows": [
+          ["Radius (r)", "r^3", "Sphere volume (V = (4/3) × 3.14 × r^3)"],
+          ["2", "8", "33.49... (about 33.5)"],
+          ["3", "27", "113.04"],
+          ["4", "64", "267.95... (about 267.9)"],
+          ["5", "125", "523.33... (about 523.3)"],
+          ["6", "216", "904.32"]
+        ]
+      },
+      "example": {
+        "problem": "A spherical bowling ball has a volume of 904.32 cubic inches. What is its radius? Use 3.14 for π.",
+        "steps": [
+          {
+            "say": "Start with the sphere formula: 904.32 = (4/3) × 3.14 × r^3.",
+            "why": "Substitute the given volume."
+          },
+          {
+            "say": "Multiply both sides by 3 to clear the fraction: 3 × 904.32 = 2,712.96, so 2,712.96 = 12.56 × r^3.",
+            "why": "4 × 3.14 = 12.56, and multiplying by 3 removes the denominator."
+          },
+          {
+            "say": "Divide by 12.56 to isolate r^3: r^3 = 2,712.96 ÷ 12.56 = 216.",
+            "why": "Division isolates r^3."
+          },
+          {
+            "say": "Take the cube root: 6 × 6 × 6 = 216, so r = ∛216 = 6 inches.",
+            "why": "A cube root undoes cubing."
+          }
+        ],
+        "answer": "The radius of the bowling ball is 6 inches."
+      },
+      "try_it": [
+        {
+          "question": "A solid glass marble has a volume of 113.04 cubic centimeters. What is its radius, in centimeters? Use 3.14 for π.",
+          "kind": "numeric",
+          "answer": "3",
+          "hints": [
+            "Multiply 113.04 by 3 (339.12), then divide by 4 × 3.14 = 12.56 to find r^3.",
+            "Once you get r^3 = 27, find the cube root ∛27."
+          ],
+          "solution": [
+            "3 × 113.04 = 339.12.",
+            "r^3 = 339.12 ÷ 12.56 = 27.",
+            "r = ∛27 = 3 centimeters (since 3 × 3 × 3 = 27)."
+          ],
+          "wrong": [
+            {
+              "answer": "27",
+              "feedback": "27 is r^3, not r! Take the cube root of 27."
+            },
+            {
+              "answer": "9",
+              "feedback": "9 divided 27 by 3 instead of taking the cube root ∛27."
+            }
+          ]
+        },
+        {
+          "question": "A spherical exercise ball has a volume of 523.3 cubic decimeters (rounded). What is its radius, in decimeters, rounded to the nearest whole number? Use 3.14 for π.",
+          "kind": "numeric",
+          "answer": "5",
+          "hints": [
+            "Multiply 523.3 by 3, then divide by 12.56 to find what r^3 is close to.",
+            "3 × 523.3 = 1,569.9, and 1,569.9 ÷ 12.56 ≈ 125. What number cubed equals 125?"
+          ],
+          "solution": [
+            "3 × 523.3 = 1,569.9.",
+            "r^3 ≈ 1,569.9 ÷ 12.56 ≈ 124.99, which is right at 125.",
+            "Since 5^3 = 125, the radius is 5 decimeters."
+          ],
+          "wrong": [
+            {
+              "answer": "125",
+              "feedback": "125 is r^3, not r. Take the cube root of 125."
+            },
+            {
+              "answer": "4",
+              "feedback": "Check 4^3 = 64—that is too small for r^3 ≈ 125. Try the next whole number up."
+            }
+          ]
+        }
+      ],
+      "mentor": "Squaring is undone by √, and cubing is undone by ∛. Never divide by 2 or 3 at the final step!"
+    }
+  ],
+  "mistake": {
+    "problem": "Tariq wants the radius of a cylindrical jar that has a volume of 502.4 cm^3 and a height of 10 cm. Use 3.14 for π.",
+    "work": [
+      "502.4 = 3.14 × r^2 × 10 = 31.4 × r^2",
+      "r^2 = 502.4 ÷ 31.4 = 16",
+      "r = 16 ÷ 2 = 8 cm"
+    ],
+    "what_went_wrong": "In the last line, Tariq divided 16 by 2 instead of taking the square root of 16! Dividing by 2 undoes 2r, not r^2.",
+    "fix": "Undo r^2 = 16 with a square root: r = √16 = 4 cm. Check: 3.14 × 4^2 × 10 = 502.4 cm^3. ✓"
+  },
+  "summary": [
+    "To find a missing height h, substitute V and r, multiply the known numbers on the right side, and divide V by that product (for a cone, multiply V by 3 first or include 1/3).",
+    "To find a missing radius r of a cylinder or cone, divide out π, h (and 1/3 for a cone) to isolate r^2, then take the square root r = √(r^2).",
+    "To find a sphere's radius r from V, compute r^3 = (3V) ÷ (4 × 3.14), then take the cube root r = ∛(r^3)."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A cylinder has a volume of 942 cubic centimeters and a radius of 5 cm. What is its height, in centimeters? Use 3.14 for π.",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "Substitute into 942 = 3.14 × 5^2 × h.",
+        "Compute 3.14 × 25 = 78.5, then divide 942 by 78.5."
+      ],
+      "solution": [
+        "942 = 3.14 × 25 × h = 78.5 × h.",
+        "h = 942 ÷ 78.5 = 12 centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "60",
+          "feedback": "Check 5^2: squaring 5 gives 25, not 5."
+        },
+        {
+          "answer": "36",
+          "feedback": "36 multiplied by 3 as if the solid were a cone. A cylinder has no 1/3 factor."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A cone has a volume of 150.72 cubic inches and a base radius of 4 inches. What is its height, in inches? Use 3.14 for π.",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "Multiply 150.72 by 3 first to clear the 1/3 factor: 3 × 150.72 = 452.16.",
+        "Now divide 452.16 by (3.14 × 4^2) = 50.24."
+      ],
+      "solution": [
+        "150.72 = (1/3) × 3.14 × 16 × h.",
+        "Multiply both sides by 3: 452.16 = 50.24 × h.",
+        "h = 452.16 ÷ 50.24 = 9 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "3 forgot the 1/3 factor in the cone formula. Multiply 150.72 by 3 first."
+        },
+        {
+          "answer": "36",
+          "feedback": "Check 4^2: squaring 4 gives 16, not 4."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A cylinder has a volume of 1,695.6 cubic centimeters and a height of 15 cm. What is its radius, in centimeters? Use 3.14 for π.",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Compute 3.14 × 15 = 47.1, then divide 1,695.6 by 47.1 to find r^2.",
+        "Once you have r^2 = 36, take the square root √36."
+      ],
+      "solution": [
+        "1,695.6 = 3.14 × 15 × r^2 = 47.1 × r^2.",
+        "r^2 = 1,695.6 ÷ 47.1 = 36.",
+        "r = √36 = 6 centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "36",
+          "feedback": "36 is r^2, not r. Take the square root of 36."
+        },
+        {
+          "answer": "18",
+          "feedback": "18 divided 36 by 2 instead of taking √36."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A sphere has a volume of 3,052.08 cubic centimeters. What is its radius, in centimeters? Use 3.14 for π.",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "Multiply 3,052.08 by 3 (9,156.24), then divide by 12.56 to find r^3.",
+        "Once you get r^3 = 729, find the whole number r such that r × r × r = 729."
+      ],
+      "solution": [
+        "3 × 3,052.08 = 9,156.24.",
+        "r^3 = 9,156.24 ÷ 12.56 = 729.",
+        "Since 9 × 9 × 9 = 729, r = ∛729 = 9 centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "243",
+          "feedback": "243 divided 729 by 3 instead of taking the cube root of 729."
+        },
+        {
+          "answer": "27",
+          "feedback": "27 is √729 (the square root), but a sphere formula uses r^3, so take the cube root ∛729."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A cylindrical aquarium tank needs to hold 1,413 cubic inches of water and must fit on a shelf with a base radius of 5 inches. How many inches tall must the tank be? Use 3.14 for π.",
+      "kind": "numeric",
+      "answer": "18",
+      "hints": [
+        "Set up 1,413 = 3.14 × 5^2 × h.",
+        "Find 3.14 × 25 = 78.5, then compute 1,413 ÷ 78.5."
+      ],
+      "solution": [
+        "1,413 = 3.14 × 25 × h = 78.5 × h.",
+        "h = 1,413 ÷ 78.5 = 18 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "90",
+          "feedback": "Check 5^2: squaring 5 gives 25, not 5."
+        },
+        {
+          "answer": "54",
+          "feedback": "54 multiplied by 3 as if the tank were a cone. An aquarium tank is a cylinder."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "An engineer is designing a conical funnel that is 12 cm tall and must hold 200.96 cubic centimeters of oil. What should the DIAMETER of the funnel's circular opening be, in centimeters? Use 3.14 for π.",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "First find the radius r from 200.96 = (1/3) × 3.14 × r^2 × 12.",
+        "Once you find r = 4 cm, remember the question asks for the diameter (d = 2r)."
+      ],
+      "solution": [
+        "200.96 = (1/3) × 3.14 × 12 × r^2 = 3.14 × 4 × r^2 = 12.56 × r^2.",
+        "r^2 = 200.96 ÷ 12.56 = 16, so r = √16 = 4 cm.",
+        "Diameter: d = 2 × 4 = 8 centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "4 cm is the radius. The question asks for the diameter across the full opening."
+        },
+        {
+          "answer": "16",
+          "feedback": "16 is r^2. Take √16 to get r = 4 cm, then double it for the diameter."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A glassblower makes a spherical paperweight with a volume of 904.32 cubic centimeters and packs it inside the smallest cylindrical tube that fits snugly around it (height equal to the sphere's diameter). How many centimeters tall must the tube be? Use 3.14 for π.",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "First find the sphere's radius r from 904.32 = (4/3) × 3.14 × r^3.",
+        "Once you find r = 6 cm, the snug tube's height equals the sphere's diameter: h = 2r."
+      ],
+      "solution": [
+        "3 × 904.32 = 2,712.96.",
+        "r^3 = 2,712.96 ÷ 12.56 = 216, so r = ∛216 = 6 cm.",
+        "Snug cylinder height: h = 2 × 6 = 12 centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "6 cm is the sphere's radius. The tube's height must match the full diameter (2r)."
+        },
+        {
+          "answer": "216",
+          "feedback": "216 is r^3. Take ∛216 to get the radius, then double it for the height."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A student solves 56.52 = 3.14 × r^2 × 2 to find a cylinder's radius and gets r^2 = 9. What is the correct next step, and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Take the positive square root of 9 to get r = 3, because a square root undoes squaring.",
+        "Divide 9 by 2 to get r = 4.5, because dividing by 2 undoes the exponent 2.",
+        "Square 9 to get r = 81, because the formula uses r^2.",
+        "Take the cube root of 9, because volume is three-dimensional."
+      ],
+      "answer": "Take the positive square root of 9 to get r = 3, because a square root undoes squaring.",
+      "hints": [
+        "What number multiplied by itself equals 9?",
+        "Ask which operation is the inverse of squaring."
+      ],
+      "solution": [
+        "Squaring is undone by taking a square root.",
+        "Since a radius must be positive, r = √9 = 3 (check: 3 × 3 = 9)."
+      ],
+      "wrong": [
+        {
+          "answer": "Divide 9 by 2 to get r = 4.5, because dividing by 2 undoes the exponent 2.",
+          "feedback": "Dividing by 2 undoes multiplying by 2, not squaring! Check: 4.5 × 4.5 = 20.25, not 9."
+        },
+        {
+          "answer": "Square 9 to get r = 81, because the formula uses r^2.",
+          "feedback": "9 is already r^2; squaring 9 gives r^4 = 81 instead of solving for r."
+        },
+        {
+          "answer": "Take the cube root of 9, because volume is three-dimensional.",
+          "feedback": "A cylinder's formula has r^2, not r^3, so use a square root."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "When finding the height h of a cone from its volume V and radius r using V = (1/3) × π × r^2 × h, why does multiplying V by 3 first help?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Multiplying both sides by 3 cancels the 1/3 factor, leaving 3V = π × r^2 × h.",
+        "Multiplying by 3 turns the cone's height into its radius.",
+        "Multiplying by 3 removes π from the equation.",
+        "Multiplying by 3 squares the radius automatically."
+      ],
+      "answer": "Multiplying both sides by 3 cancels the 1/3 factor, leaving 3V = π × r^2 × h.",
+      "hints": [
+        "What is 3 × (1/3)?",
+        "Think about what 3V represents geometrically: the matching cylinder's volume!"
+      ],
+      "solution": [
+        "Since 3 × (1/3) = 1, multiplying both sides of V = (1/3) × π × r^2 × h by 3 clears the fraction and gives 3V = π × r^2 × h."
+      ],
+      "wrong": [
+        {
+          "answer": "Multiplying by 3 turns the cone's height into its radius.",
+          "feedback": "Multiplying by 3 scales the volume to match a cylinder with the same r and h; it does not change r or h."
+        },
+        {
+          "answer": "Multiplying by 3 removes π from the equation.",
+          "feedback": "π is still in the equation; you still divide by π × r^2."
+        },
+        {
+          "answer": "Multiplying by 3 squares the radius automatically.",
+          "feedback": "You still need to compute r^2 separately."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A cylindrical canister has a radius of 7 cm and a height of 8 cm. What is its volume, in cubic centimeters? Use 3.14 for π. Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "1230.9",
+      "hints": [
+        "Use V = 3.14 × r^2 × h with r = 7 and h = 8.",
+        "Compute 3.14 × 49 × 8 and round to the nearest tenth."
+      ],
+      "solution": [
+        "r^2 = 7^2 = 49.",
+        "V = 3.14 × 49 × 8 = 3.14 × 392 = 1,230.88 cm^3.",
+        "Rounded to the nearest tenth: 1,230.9."
+      ],
+      "wrong": [
+        {
+          "answer": "410.3",
+          "feedback": "410.3 divided by 3 as if the canister were a cone. A cylinder has no 1/3 factor."
+        },
+        {
+          "answer": "351.7",
+          "feedback": "351.7 doubled 7 to get 14 instead of squaring 7 (7 × 7 = 49)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "If x^2 = 144 and x > 0, what is the value of x?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "Which positive number multiplied by itself equals 144?",
+        "Take the square root: x = √144."
+      ],
+      "solution": [
+        "12 × 12 = 144, so x = √144 = 12."
+      ],
+      "wrong": [
+        {
+          "answer": "72",
+          "feedback": "72 divided 144 by 2 instead of taking the square root."
+        },
+        {
+          "answer": "14",
+          "feedback": "Check 14 × 14 = 196, which is larger than 144."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A cylindrical jar has a volume of 401.92 cubic centimeters, and its height is equal to its diameter (h = 2r). What is the radius of the jar, in centimeters? Use 3.14 for π.",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Substitute h = 2r into V = 3.14 × r^2 × h to get 401.92 = 3.14 × r^2 × (2r) = 6.28 × r^3.",
+        "Divide 401.92 by 6.28 to find r^3, then take the cube root."
+      ],
+      "solution": [
+        "Since h = 2r, the cylinder volume formula becomes V = 3.14 × r^2 × (2r) = 6.28 × r^3.",
+        "401.92 = 6.28 × r^3.",
+        "r^3 = 401.92 ÷ 6.28 = 64.",
+        "Take the cube root: r = ∛64 = 4 centimeters (since 4 × 4 × 4 = 64)."
+      ],
+      "wrong": [
+        {
+          "answer": "64",
+          "feedback": "64 is r^3, not r. Take the cube root of 64."
+        },
+        {
+          "answer": "8",
+          "feedback": "8 is √64 (the square root)—or the diameter 2r! Here 6.28 × r^3 = 401.92 gives r^3 = 64, so take the cube root."
+        }
+      ]
+    }
+  ]
+}
