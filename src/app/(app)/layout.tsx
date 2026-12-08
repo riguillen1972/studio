@@ -24,15 +24,15 @@ export default function AppLayout({
           <Suspense fallback={null}><AppSidebar /></Suspense>
           <SidebarInset>
             {/* Mobile header with sidebar trigger */}
-            <header className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 px-4 md:hidden">
+            <header className="sticky top-0 z-40 flex h-14 items-center gap-2 glass border-b border-border/60 px-4 md:hidden">
               <SidebarTrigger className="-ml-1" />
               <Separator orientation="vertical" className="h-4" />
               <div className="flex items-center gap-2">
-                <Bot className="h-5 w-5 text-primary" />
+                <Bot className="h-5 w-5 text-foreground" />
                 <span className="font-semibold font-headline text-sm">Study Buddy AI</span>
               </div>
             </header>
-            <main className="min-h-svh p-4 sm:p-6 lg:p-8">{children}</main>
+            <main className="min-h-svh p-4 sm:p-6 lg:p-10">{children}</main>
           </SidebarInset>
         </SidebarProvider>
         <FocusMiniPlayer />

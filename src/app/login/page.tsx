@@ -227,7 +227,7 @@ function LoginContent() {
   const roleData = selectedRole ? roleCards.find(r => r.role === selectedRole) : null;
 
   return (
-    <PageTransition className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-100 via-slate-50 to-blue-50/30 dark:from-slate-950 dark:via-slate-900 dark:to-blue-950/20 p-4 relative overflow-hidden">
+    <PageTransition className="min-h-screen flex items-center justify-center bg-background p-4 relative overflow-hidden">
       <ThemeToggle />
 
       {/* Background decorative elements */}
@@ -241,8 +241,8 @@ function LoginContent() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 backdrop-blur-sm border border-primary/20">
-              <GraduationCap className="h-5 w-5 text-primary" />
+            <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-foreground text-background">
+              <GraduationCap className="h-5 w-5" />
             </div>
             <div>
               <h1 className="text-xl font-bold font-headline tracking-tight">Study Buddy AI</h1>
@@ -569,7 +569,7 @@ function LoginContent() {
 export default function LoginPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-100 via-slate-50 to-blue-50/30 dark:from-slate-950 dark:via-slate-900 dark:to-blue-950/20">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
       </div>
     }>

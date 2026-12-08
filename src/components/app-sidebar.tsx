@@ -226,14 +226,14 @@ export function AppSidebar() {
             <Button
               variant="ghost"
               size="icon"
-              className="size-9 shrink-0 bg-gradient-to-br from-primary to-primary/80 text-primary-foreground hover:from-primary/90 hover:to-primary/70 hover:text-primary-foreground shadow-sm"
+              className="size-8 shrink-0 rounded-[0.6rem] bg-foreground text-background hover:bg-foreground/85 hover:text-background"
               asChild
             >
               <Link href="/dashboard">
                 <Bot />
               </Link>
             </Button>
-            <h1 className="text-lg font-semibold tracking-tight font-headline group-data-[collapsible=icon]:hidden">
+            <h1 className="text-[15px] font-semibold tracking-tight font-headline group-data-[collapsible=icon]:hidden">
               Study Buddy AI
             </h1>
           </div>
