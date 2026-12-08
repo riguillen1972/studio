@@ -1,0 +1,685 @@
+{
+  "version": 2,
+  "skill_id": "8.polygon-angle-sums",
+  "title": "Angle sums of polygons",
+  "hook": "An art teacher is helping your class design a tiled wall mural out of pentagons, hexagons, and octagons. If the corner angles don't add up right, the tiles won't fit flat against each other! How can you find the total interior angle sum of any polygon—and the exact corner angle of a regular polygon—without measuring a single angle with a protractor?",
+  "goal": "I can find the interior angle sum of a polygon with n sides, solve for a missing interior angle, and find each angle of a regular polygon.",
+  "vocabulary": [
+    {
+      "term": "polygon",
+      "meaning": "a closed flat shape made of straight line segments that meet only at their corners",
+      "example": "A triangle (3 sides), a pentagon (5 sides), and an octagon (8 sides) are all polygons."
+    },
+    {
+      "term": "diagonal",
+      "meaning": "a straight segment inside a polygon connecting two corners that are not next to each other",
+      "example": "From one corner of a pentagon, you can draw 2 diagonals to split it into 3 triangles."
+    },
+    {
+      "term": "interior angle",
+      "meaning": "an angle inside a polygon formed where two sides meet at a corner",
+      "example": "Each interior angle of a rectangle measures 90°."
+    },
+    {
+      "term": "regular polygon",
+      "meaning": "a polygon whose sides are all the same length and whose interior angles are all equal",
+      "example": "An equilateral triangle (three 60° angles) and a square (four 90° angles) are regular polygons."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "One side of a triangle is extended past a corner to form an exterior angle of 128°. One of the two remote interior angles measures 53°. What is the other remote interior angle, in degrees?",
+      "kind": "numeric",
+      "answer": "75",
+      "hints": [
+        "An exterior angle of a triangle equals the sum of its two remote interior angles.",
+        "Subtract the known remote interior angle (53°) from the exterior angle (128°)."
+      ],
+      "solution": [
+        "Exterior angle = remote interior 1 + remote interior 2.",
+        "128 = 53 + x",
+        "x = 128 − 53 = 75°."
+      ],
+      "wrong": [
+        {
+          "answer": "181",
+          "feedback": "128° is already the exterior angle (the sum of the two remote interior angles), so subtract 53 from 128 instead of adding them."
+        },
+        {
+          "answer": "52",
+          "feedback": "180 − 128 = 52° gives the adjacent interior angle right next to 128°, not the missing remote interior angle."
+        },
+        {
+          "answer": "37",
+          "feedback": "A triangle's three interior angles sum to 180°, not 90°. Subtract 53 from the exterior angle 128."
+        }
+      ]
+    },
+    {
+      "question": "Two parallel train tracks are crossed by a straight service road (a transversal). A pair of alternate interior angles measure (3x + 12)° and 87°. What is x?",
+      "kind": "numeric",
+      "answer": "25",
+      "hints": [
+        "When a transversal crosses parallel lines, alternate interior angles are equal.",
+        "Set 3x + 12 = 87, then subtract 12 from both sides."
+      ],
+      "solution": [
+        "Alternate interior angles between parallel lines are equal, so 3x + 12 = 87.",
+        "Subtract 12: 3x = 75.",
+        "Divide by 3: x = 25."
+      ],
+      "wrong": [
+        {
+          "answer": "27",
+          "feedback": "Alternate interior angles are equal, not supplementary. Set 3x + 12 equal to 87 instead of subtracting 87 from 180."
+        },
+        {
+          "answer": "33",
+          "feedback": "Check your inverse operation: to undo + 12, subtract 12 from 87 instead of adding 12."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Splitting a polygon into triangles",
+      "read": [
+        "You already know that the interior angles of any triangle add up to `180°`. We can use that fact to unlock every other polygon by drawing **diagonals** from **one corner**.",
+        "Pick one corner of a quadrilateral (4 sides) and draw a diagonal to the opposite corner. That splits the quadrilateral into `2` triangles, so its interior angles add up to `2 × 180° = 360°`. Try a pentagon (5 sides): from one corner, `2` diagonals split it into `3` triangles, giving `3 × 180° = 540°`.",
+        "Notice the pattern! A polygon with **n sides** always splits into **`n − 2` triangles**. Multiply the number of triangles by `180°` to get the **Polygon Interior Angle Sum Formula**: **`Sum = (n − 2) × 180°`**."
+      ],
+      "model": {
+        "caption": "How the number of triangles grows with the number of sides",
+        "rows": [
+          ["Polygon", "Sides (n)", "Triangles from one corner (n − 2)", "Interior angle sum ((n − 2) × 180°)"],
+          ["Triangle", "3", "1", "1 × 180° = 180°"],
+          ["Quadrilateral", "4", "2", "2 × 180° = 360°"],
+          ["Pentagon", "5", "3", "3 × 180° = 540°"],
+          ["Hexagon", "6", "4", "4 × 180° = 720°"],
+          ["Octagon", "8", "6", "6 × 180° = 1,080°"]
+        ]
+      },
+      "example": {
+        "problem": "Find the sum of the interior angles of a decagon (a 10-sided polygon).",
+        "steps": [
+          {
+            "say": "Identify the number of sides: n = 10.",
+            "why": "A decagon has 10 sides."
+          },
+          {
+            "say": "Find how many triangles fit from one corner: n − 2 = 10 − 2 = 8 triangles.",
+            "why": "Every polygon splits into 2 fewer triangles than its number of sides."
+          },
+          {
+            "say": "Multiply by 180°: 8 × 180 = 1,440°.",
+            "why": "Each triangle contributes 180° to the polygon's interior angles."
+          }
+        ],
+        "answer": "The interior angle sum of a decagon is 1,440°."
+      },
+      "try_it": [
+        {
+          "question": "What is the sum of the interior angles of a heptagon (a polygon with 7 sides), in degrees?",
+          "kind": "numeric",
+          "answer": "900",
+          "hints": [
+            "First find how many triangles a 7-sided polygon splits into: n − 2.",
+            "Multiply (7 − 2) by 180."
+          ],
+          "solution": [
+            "For n = 7, the number of triangles is 7 − 2 = 5.",
+            "Interior angle sum = 5 × 180° = 900°."
+          ],
+          "wrong": [
+            {
+              "answer": "1260",
+              "feedback": "Remember to subtract 2 from the number of sides before multiplying by 180: a 7-sided polygon makes 5 triangles, not 7."
+            },
+            {
+              "answer": "1080",
+              "feedback": "1,080° is for 6 triangles (an 8-sided octagon). Subtract 2 from 7 to get the triangle count."
+            }
+          ]
+        },
+        {
+          "question": "A polygon has an interior angle sum of 1,980°. How many sides does this polygon have?",
+          "kind": "numeric",
+          "answer": "13",
+          "hints": [
+            "Work backward from (n − 2) × 180 = 1,980 by dividing 1,980 by 180 first.",
+            "Once you know how many triangles (n − 2) are inside, add 2 to get n."
+          ],
+          "solution": [
+            "(n − 2) × 180 = 1,980",
+            "Divide by 180: n − 2 = 1,980 ÷ 180 = 11 triangles.",
+            "Add 2: n = 11 + 2 = 13 sides."
+          ],
+          "wrong": [
+            {
+              "answer": "11",
+              "feedback": "11 is the number of triangles (n − 2), not the number of sides! Add 2 to find n."
+            },
+            {
+              "answer": "9",
+              "feedback": "To undo n − 2 = 11, add 2 to 11 instead of subtracting 2."
+            }
+          ]
+        }
+      ],
+      "mentor": "Every time you forget the formula, picture drawing diagonals from one corner of a pentagon—3 triangles means n − 2!"
+    },
+    {
+      "heading": "Finding a missing angle inside a polygon",
+      "read": [
+        "Most polygons in real life don't have all equal angles. When you know all the angles except one—or when the angles are written as algebra expressions—use a two-step plan.",
+        "First, find the **target total** for that shape using `(n − 2) × 180°`. Second, add all the angles together and set them equal to that total.",
+        "Let's test this on both plain numbers and equations with `x`."
+      ],
+      "model": {
+        "caption": "Two ways a missing-angle problem looks",
+        "rows": [
+          ["Polygon", "Target sum", "Known angles", "Equation to solve"],
+          ["Pentagon (n = 5)", "(5 − 2) × 180° = 540°", "90°, 110°, 120°, 105°, a°", "90 + 110 + 120 + 105 + a = 540"],
+          ["Quadrilateral (n = 4)", "(4 − 2) × 180° = 360°", "x°, 2x°, 95°, 85°", "3x + 180 = 360"]
+        ]
+      },
+      "example": {
+        "problem": "Four interior angles of a pentagon measure 98°, 115°, 122°, and 104°. What is the measure of the fifth interior angle?",
+        "steps": [
+          {
+            "say": "Find the interior angle sum for a pentagon (n = 5): (5 − 2) × 180° = 3 × 180° = 540°.",
+            "why": "You need the total before you can find what's left for the fifth corner."
+          },
+          {
+            "say": "Add the four known angles: 98 + 115 + 122 + 104 = 439°.",
+            "why": "Combine the angles you already have."
+          },
+          {
+            "say": "Subtract from the total: 540 − 439 = 101°.",
+            "why": "The fifth angle makes up the remaining part of 540°."
+          }
+        ],
+        "answer": "The fifth interior angle measures 101°."
+      },
+      "try_it": [
+        {
+          "question": "Five interior angles of a hexagon (6 sides) measure 110°, 125°, 130°, 118°, and 107°. What is the measure of the sixth interior angle, in degrees?",
+          "kind": "numeric",
+          "answer": "130",
+          "hints": [
+            "First find the interior angle sum of a 6-sided hexagon: (6 − 2) × 180°.",
+            "Add the five given angles, then subtract their sum from 720."
+          ],
+          "solution": [
+            "Hexagon angle sum = (6 − 2) × 180° = 4 × 180° = 720°.",
+            "Sum of five known angles: 110 + 125 + 130 + 118 + 107 = 590°.",
+            "Sixth angle = 720 − 590 = 130°."
+          ],
+          "wrong": [
+            {
+              "answer": "490",
+              "feedback": "Remember to use (n − 2) × 180° = 720° for a hexagon, not 6 × 180° = 1,080°."
+            },
+            {
+              "answer": "310",
+              "feedback": "Check the triangle count for 6 sides: 6 − 2 = 4 triangles (720°), not 5 triangles (900°)."
+            }
+          ]
+        },
+        {
+          "question": "The four interior angles of a quadrilateral measure x°, (x + 15)°, (2x)°, and 85°. What is x?",
+          "kind": "numeric",
+          "answer": "65",
+          "hints": [
+            "Set the sum of all four angles equal to the interior angle sum of a quadrilateral (360°).",
+            "Combine like terms: x + x + 2x = 4x, and 15 + 85 = 100. Solve 4x + 100 = 360."
+          ],
+          "solution": [
+            "Quadrilateral angle sum = (4 − 2) × 180° = 360°.",
+            "x + (x + 15) + 2x + 85 = 360",
+            "4x + 100 = 360",
+            "4x = 260, so x = 65."
+          ],
+          "wrong": [
+            {
+              "answer": "20",
+              "feedback": "A quadrilateral's angles sum to 360°, not 180°. Set 4x + 100 equal to 360."
+            },
+            {
+              "answer": "90",
+              "feedback": "Don't forget to subtract the constant 15 + 85 = 100 from 360 before dividing by 4."
+            }
+          ]
+        }
+      ],
+      "mentor": "Step one is always the same: find the polygon's total angle sum first, then build your subtraction or equation around it."
+    },
+    {
+      "heading": "Regular polygons and the exterior angle shortcut",
+      "read": [
+        "In a **regular polygon**, all `n` interior angles are equal. So once you find the total sum `(n − 2) × 180°`, divide by `n` to get the measure of **each interior angle**: **`Each interior angle = (n − 2) × 180° ÷ n`**.",
+        "Here's a neat trick from the outside too! Imagine walking all the way around the outside edge of any convex polygon. At each corner, you turn by one **exterior angle**. By the time you return to where you started, you have made **one full 360° turn**—so the exterior angles of ANY convex polygon always add up to **`360°`**!",
+        "That means for a regular `n`-gon, **each exterior angle is `360° ÷ n`**. Since an interior angle and its adjacent exterior angle make a `180°` straight line, **`Each interior angle = 180° − (360° ÷ n)`**. Both methods give the exact same answer, and the exterior shortcut makes working backward to find `n` super fast!"
+      ],
+      "model": {
+        "caption": "Angles of regular polygons (both methods agree!)",
+        "rows": [
+          ["Regular polygon (n sides)", "Interior sum", "Each interior angle", "Each exterior angle (360° ÷ n)"],
+          ["Equilateral triangle (3)", "180°", "60°", "120°"],
+          ["Square (4)", "360°", "90°", "90°"],
+          ["Regular pentagon (5)", "540°", "108°", "72°"],
+          ["Regular hexagon (6)", "720°", "120°", "60°"],
+          ["Regular octagon (8)", "1,080°", "135°", "45°"],
+          ["Regular dodecagon (12)", "1,800°", "150°", "30°"]
+        ]
+      },
+      "example": {
+        "problem": "A stop sign is a regular octagon (8 sides). Find the measure of each interior angle.",
+        "steps": [
+          {
+            "say": "Method 1 (Interior sum): Sum = (8 − 2) × 180° = 6 × 180° = 1,080°.",
+            "why": "Find the total of all 8 equal interior angles."
+          },
+          {
+            "say": "Divide equally among the 8 corners: 1,080 ÷ 8 = 135°.",
+            "why": "In a regular polygon, every interior angle has the same measure."
+          },
+          {
+            "say": "Method 2 check (Exterior angle): Each exterior angle = 360 ÷ 8 = 45°, so each interior angle = 180 − 45 = 135°. ✓",
+            "why": "Exterior angles of a convex polygon always sum to 360°, and interior + exterior = 180°."
+          }
+        ],
+        "answer": "Each interior angle of a regular octagon measures 135°."
+      },
+      "try_it": [
+        {
+          "question": "What is the measure of each interior angle of a regular decagon (10 sides), in degrees?",
+          "kind": "numeric",
+          "answer": "144",
+          "hints": [
+            "Find the sum (10 − 2) × 180° and divide by 10—or find the exterior angle 360° ÷ 10 first.",
+            "With the exterior shortcut: 360 ÷ 10 = 36°, then subtract from 180°."
+          ],
+          "solution": [
+            "Method 1: (10 − 2) × 180° = 1,440°, and 1,440 ÷ 10 = 144°.",
+            "Method 2: Each exterior angle = 360 ÷ 10 = 36°, so interior angle = 180 − 36 = 144°."
+          ],
+          "wrong": [
+            {
+              "answer": "1440",
+              "feedback": "1,440° is the sum of all 10 interior angles together. Divide by 10 to find ONE interior angle."
+            },
+            {
+              "answer": "36",
+              "feedback": "36° is each EXTERIOR angle (360 ÷ 10). Subtract that from 180° to get the interior angle."
+            },
+            {
+              "answer": "180",
+              "feedback": "Remember to use (n − 2) = 8 triangles instead of 10 before dividing by 10."
+            }
+          ]
+        },
+        {
+          "question": "Each interior angle of a regular polygon measures 150°. How many sides does the polygon have?",
+          "kind": "numeric",
+          "answer": "12",
+          "hints": [
+            "Use the exterior angle shortcut! Find one exterior angle: 180° − 150°.",
+            "Since all n equal exterior angles add up to 360°, divide 360 by one exterior angle."
+          ],
+          "solution": [
+            "Each exterior angle = 180° − 150° = 30°.",
+            "Since exterior angles sum to 360°, n = 360 ÷ 30 = 12 sides."
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "Exterior angles of any convex polygon sum to 360°, not 180°. Divide 360 by 30."
+            },
+            {
+              "answer": "10",
+              "feedback": "Check 360 ÷ (180 − 150): each exterior angle is 30°, and 10 × 30° is only 300°."
+            }
+          ]
+        }
+      ],
+      "mentor": "That exterior-angle shortcut (360° ÷ n, then 180° − exterior) is a lifesaver whenever a problem gives you one corner angle and asks for the number of sides!"
+    }
+  ],
+  "mistake": {
+    "problem": "Devon was asked to find the interior angle sum of an octagon (8 sides).",
+    "work": [
+      "An octagon has 8 sides, so n = 8.",
+      "Angle sum = 8 × 180° = 1,440°."
+    ],
+    "what_went_wrong": "Devon multiplied the number of sides (8) by 180° instead of subtracting 2 first. Drawing diagonals from one corner of an octagon creates 6 triangles, not 8.",
+    "fix": "Use (n − 2) × 180° = (8 − 2) × 180° = 6 × 180° = 1,080°."
+  },
+  "summary": [
+    "To find the interior angle sum of any n-sided polygon, multiply the number of triangles by 180°: Sum = (n − 2) × 180°.",
+    "To find a missing interior angle, find the polygon's target sum first, then subtract the known angles (or solve an equation if angles use algebra).",
+    "For a regular n-gon, each interior angle is (n − 2) × 180° ÷ n—or use the exterior angle shortcut: each exterior angle is 360° ÷ n, and interior = 180° − exterior."
+  ],
+  "faith": "Honeybees build regular hexagonal honeycomb cells with 120° corners so the walls fit together without wasted space—a glimpse of the wisdom woven into creation (Psalm 104:24).",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "What is the sum of the interior angles of a nonagon (a 9-sided polygon), in degrees?",
+      "kind": "numeric",
+      "answer": "1260",
+      "hints": [
+        "Use the formula (n − 2) × 180° with n = 9.",
+        "Multiply 7 × 180."
+      ],
+      "solution": [
+        "For n = 9, there are 9 − 2 = 7 triangles.",
+        "7 × 180° = 1,260°."
+      ],
+      "wrong": [
+        {
+          "answer": "1620",
+          "feedback": "Subtract 2 from 9 before multiplying by 180°: a nonagon splits into 7 triangles, not 9."
+        },
+        {
+          "answer": "1080",
+          "feedback": "1,080° is for 8 sides (6 triangles). With 9 sides, there are 7 triangles."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "What is the measure of each interior angle of a regular pentagon (5 sides), in degrees?",
+      "kind": "numeric",
+      "answer": "108",
+      "hints": [
+        "Find the interior sum (5 − 2) × 180°, then divide by 5.",
+        "540 ÷ 5 = ? (Or use 180 − 360 ÷ 5.)"
+      ],
+      "solution": [
+        "Sum = (5 − 2) × 180° = 3 × 180° = 540°.",
+        "Each of the 5 equal angles = 540 ÷ 5 = 108°."
+      ],
+      "wrong": [
+        {
+          "answer": "540",
+          "feedback": "540° is the sum of all five interior angles together. Divide by 5 for one angle."
+        },
+        {
+          "answer": "72",
+          "feedback": "72° is each exterior angle (360 ÷ 5). Subtract 72 from 180° for the interior angle."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Five interior angles of a hexagon measure 96°, 114°, 128°, 135°, and 109°. What is the measure of the sixth interior angle, in degrees?",
+      "kind": "numeric",
+      "answer": "138",
+      "hints": [
+        "First find the interior angle sum of a 6-sided hexagon.",
+        "Add the five known angles (96 + 114 + 128 + 135 + 109) and subtract from 720."
+      ],
+      "solution": [
+        "Hexagon sum = (6 − 2) × 180° = 720°.",
+        "Known sum = 96 + 114 + 128 + 135 + 109 = 582°.",
+        "Sixth angle = 720 − 582 = 138°."
+      ],
+      "wrong": [
+        {
+          "answer": "498",
+          "feedback": "Check the hexagon total: (6 − 2) × 180° is 720°, not 6 × 180° = 1,080°."
+        },
+        {
+          "answer": "148",
+          "feedback": "Check your addition of the five given angles: 96 + 114 = 210, 210 + 128 = 338, 338 + 135 = 473, 473 + 109 = 582."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Each interior angle of a regular polygon measures 156°. How many sides does this polygon have?",
+      "kind": "numeric",
+      "answer": "15",
+      "hints": [
+        "Find one exterior angle first: 180° − 156°.",
+        "Divide 360° by that exterior angle to get n."
+      ],
+      "solution": [
+        "Each exterior angle = 180° − 156° = 24°.",
+        "Number of sides n = 360 ÷ 24 = 15 sides."
+      ],
+      "wrong": [
+        {
+          "answer": "24",
+          "feedback": "24° is the measure of each exterior angle, not the number of sides! Divide 360 by 24."
+        },
+        {
+          "answer": "12",
+          "feedback": "Check 360 ÷ 24 again: 24 × 12 is only 288, not 360."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A landscaper lays regular hexagonal (6-sided) stone pavers to build a garden patio. What is the measure of each interior corner angle of one stone paver, in degrees?",
+      "kind": "numeric",
+      "answer": "120",
+      "hints": [
+        "A regular hexagon has 6 equal interior angles.",
+        "Find (6 − 2) × 180° and divide by 6 (or compute 180 − 360 ÷ 6)."
+      ],
+      "solution": [
+        "Interior sum = (6 − 2) × 180° = 720°.",
+        "Each interior angle = 720 ÷ 6 = 120°."
+      ],
+      "wrong": [
+        {
+          "answer": "60",
+          "feedback": "60° is the exterior angle (360 ÷ 6). Subtract from 180° to get the interior corner angle."
+        },
+        {
+          "answer": "720",
+          "feedback": "720° is the sum of all 6 angles together. Divide by 6 for one corner."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A stage platform has a pentagon shape. Three of its interior corners measure 95°, 112°, and 108°. The other two interior corners have the exact same measure. What is the measure of each of those two corners, in degrees?",
+      "kind": "numeric",
+      "answer": "112.5",
+      "hints": [
+        "Find the total interior angle sum of a pentagon (5 sides), then subtract the three known angles.",
+        "What's left is shared equally by the remaining 2 corners, so divide by 2."
+      ],
+      "solution": [
+        "Pentagon angle sum = (5 − 2) × 180° = 540°.",
+        "Sum of three known angles = 95 + 112 + 108 = 315°.",
+        "Remaining sum for the 2 equal corners = 540 − 315 = 225°.",
+        "Each of the two equal corners = 225 ÷ 2 = 112.5°."
+      ],
+      "wrong": [
+        {
+          "answer": "225",
+          "feedback": "225° is the combined total of BOTH unknown corners. Divide by 2 to find one of them."
+        },
+        {
+          "answer": "105",
+          "feedback": "Check 95 + 112 + 108 = 315°, and remember the pentagon total is 540°."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A tile artist places two regular octagonal (8-sided) tiles edge-to-edge on a floor so they meet at a single point, leaving a wedge-shaped gap between them at that point. How wide is the angle of that gap, in degrees?",
+      "kind": "numeric",
+      "answer": "90",
+      "hints": [
+        "First find one interior angle of a regular octagon (8 sides).",
+        "All angles meeting around a single point on a flat floor add up to 360°. Subtract the two octagon angles from 360°."
+      ],
+      "solution": [
+        "Each interior angle of a regular octagon = (8 − 2) × 180° ÷ 8 = 1,080 ÷ 8 = 135°.",
+        "Two regular octagons meeting at a point cover 135° + 135° = 270°.",
+        "A full circle around the point is 360°, so the gap is 360 − 270 = 90° (which fits a square tile!)."
+      ],
+      "wrong": [
+        {
+          "answer": "135",
+          "feedback": "135° is one octagon corner angle. Two of them take up 270° out of the 360° around the point."
+        },
+        {
+          "answer": "45",
+          "feedback": "45° is the exterior angle of one octagon, or half the gap. Subtract 2 × 135° from 360°."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does the interior angle sum formula use (n − 2) × 180° instead of n × 180°?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Drawing diagonals from one corner splits an n-sided polygon into n − 2 non-overlapping triangles.",
+        "Every polygon has 2 corners that are always 0°.",
+        "You must subtract 2 because 2 sides of every polygon are always parallel.",
+        "Multiplying by n − 2 gives the perimeter in degrees."
+      ],
+      "answer": "Drawing diagonals from one corner splits an n-sided polygon into n − 2 non-overlapping triangles.",
+      "hints": [
+        "Think about what happened when we drew diagonals from one corner of a quadrilateral (4 sides) and a pentagon (5 sides).",
+        "How many triangles were formed inside each shape?"
+      ],
+      "solution": [
+        "From one corner of an n-sided polygon, diagonals split the interior into n − 2 triangles.",
+        "Since each triangle has an interior angle sum of 180°, the total sum is (n − 2) × 180°."
+      ],
+      "wrong": [
+        {
+          "answer": "Every polygon has 2 corners that are always 0°.",
+          "feedback": "No corner of a polygon is 0°; the n − 2 counts the triangles formed by diagonals from one corner."
+        },
+        {
+          "answer": "You must subtract 2 because 2 sides of every polygon are always parallel.",
+          "feedback": "Most polygons (like triangles and pentagons) don't need parallel sides; n − 2 counts the triangles inside."
+        },
+        {
+          "answer": "Multiplying by n − 2 gives the perimeter in degrees.",
+          "feedback": "Perimeter measures side lengths, not angles. (n − 2) × 180° adds up all the interior angles."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which expression gives the measure of ONE interior angle of a regular polygon with n sides?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(n − 2) × 180 ÷ n",
+        "(n − 2) × 180",
+        "360 ÷ n",
+        "n × 180 ÷ (n − 2)"
+      ],
+      "answer": "(n − 2) × 180 ÷ n",
+      "hints": [
+        "First find the sum of all n interior angles, then divide equally among the n corners.",
+        "Check your choice with a square (n = 4): it should give 90."
+      ],
+      "solution": [
+        "The total interior angle sum is (n − 2) × 180°.",
+        "Because all n interior angles are equal in a regular polygon, divide that sum by n: (n − 2) × 180 ÷ n."
+      ],
+      "wrong": [
+        {
+          "answer": "(n − 2) × 180",
+          "feedback": "That gives the total sum of ALL interior angles, not the measure of a single corner."
+        },
+        {
+          "answer": "360 ÷ n",
+          "feedback": "360 ÷ n gives one EXTERIOR angle of a regular polygon, not an interior angle."
+        },
+        {
+          "answer": "n × 180 ÷ (n − 2)",
+          "feedback": "Try n = 4: 4 × 180 ÷ 2 = 360, which is way too big for one corner of a square!"
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Two parallel fence rails are crossed by a straight diagonal brace (a transversal). One pair of corresponding angles measure (4x − 7)° and 113°. What is x?",
+      "kind": "numeric",
+      "answer": "30",
+      "hints": [
+        "When a transversal crosses parallel lines, corresponding angles are equal.",
+        "Solve 4x − 7 = 113 by adding 7 to both sides first."
+      ],
+      "solution": [
+        "Corresponding angles are equal: 4x − 7 = 113.",
+        "Add 7: 4x = 120.",
+        "Divide by 4: x = 30."
+      ],
+      "wrong": [
+        {
+          "answer": "26.5",
+          "feedback": "To undo − 7 in 4x − 7 = 113, add 7 to 113 instead of subtracting 7."
+        },
+        {
+          "answer": "18.5",
+          "feedback": "Corresponding angles are equal, not supplementary. Set 4x − 7 equal to 113 rather than 180 − 113."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "The three interior angles of a triangle measure (2x + 10)°, (3x − 5)°, and 75°. What is x?",
+      "kind": "numeric",
+      "answer": "20",
+      "hints": [
+        "Set the sum of all three interior angles equal to 180°.",
+        "Combine like terms: 2x + 3x = 5x, and 10 − 5 + 75 = 80."
+      ],
+      "solution": [
+        "(2x + 10) + (3x − 5) + 75 = 180",
+        "5x + 80 = 180",
+        "5x = 100, so x = 20."
+      ],
+      "wrong": [
+        {
+          "answer": "56",
+          "feedback": "A triangle's three angles add up to 180°, not 360°."
+        },
+        {
+          "answer": "52",
+          "feedback": "Check your constant sum: 10 − 5 + 75 = +80, so subtract 80 from 180 instead of adding 80."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A regular polygon has an interior angle sum of 2,340°. What is the measure of ONE exterior angle of this polygon, in degrees?",
+      "kind": "numeric",
+      "answer": "24",
+      "hints": [
+        "First find the number of sides n using (n − 2) × 180 = 2,340.",
+        "Once you know n, remember that all n equal exterior angles add up to 360°."
+      ],
+      "solution": [
+        "(n − 2) × 180 = 2,340 → n − 2 = 2,340 ÷ 180 = 13.",
+        "Add 2: n = 15 sides.",
+        "Each exterior angle = 360 ÷ 15 = 24°. (Check: each interior angle is 2,340 ÷ 15 = 156°, and 180 − 156 = 24°. ✓)"
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "15 is the number of sides (n), not the exterior angle! Divide 360° by 15."
+        },
+        {
+          "answer": "156",
+          "feedback": "156° is one INTERIOR angle. Subtract it from 180° to get the exterior angle."
+        },
+        {
+          "answer": "13",
+          "feedback": "13 is the number of triangles (n − 2). Add 2 to get n = 15 sides, then compute 360 ÷ n."
+        }
+      ]
+    }
+  ]
+}

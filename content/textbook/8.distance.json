@@ -1,0 +1,731 @@
+{
+  "version": 2,
+  "skill_id": "8.distance",
+  "title": "Distance between two points",
+  "hook": "A delivery drone flies in a straight line over a park map from a charging pad at (-4, 1) to a drop zone at (5, 6). Counting squares right and up works along city streets, yet the drone cuts diagonally across the grid! How can the Pythagorean theorem give you the exact straight-line distance between any two ordered pairs?",
+  "goal": "I can find the straight-line distance between two points on the coordinate plane using a right triangle and the Pythagorean theorem.",
+  "vocabulary": [
+    {
+      "term": "ordered pair",
+      "meaning": "a pair of numbers (x, y) giving a point's horizontal position (x) and vertical position (y) on the coordinate plane",
+      "example": "The point (-3, 5) lies 3 units left and 5 units up from the origin (0, 0)."
+    },
+    {
+      "term": "horizontal distance",
+      "meaning": "the side-to-side distance between two points, found by taking |x2 − x1|",
+      "example": "Between (-2, 1) and (4, 9), the horizontal distance is |4 − (-2)| = 6 units."
+    },
+    {
+      "term": "vertical distance",
+      "meaning": "the up-and-down distance between two points, found by taking |y2 − y1|",
+      "example": "Between (-2, 1) and (4, 9), the vertical distance is |9 − 1| = 8 units."
+    },
+    {
+      "term": "distance formula",
+      "meaning": "the Pythagorean theorem written with coordinates: d = √((x2 − x1)^2 + (y2 − y1)^2)",
+      "example": "For (0, 0) and (3, 4), d = √((3 − 0)^2 + (4 − 0)^2) = √(9 + 16) = 5."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "What is the distance between the points (-4, 3) and (5, 3) on the coordinate plane?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "Notice both points have the same y-coordinate (3), so they sit on a flat horizontal line.",
+        "Count units from x = -4 to 0, then from 0 to x = 5 (or compute |5 − (-4)|)."
+      ],
+      "solution": [
+        "Since both y-coordinates are 3, find the horizontal distance between x = -4 and x = 5.",
+        "|5 − (-4)| = 5 + 4 = 9 units."
+      ],
+      "wrong": [
+        {
+          "answer": "1",
+          "feedback": "(-4, 3) is 4 units to the LEFT of the y-axis and (5, 3) is 5 units to the RIGHT, so add their distances from 0 instead of subtracting 5 − 4."
+        },
+        {
+          "answer": "-9",
+          "feedback": "Distance is always positive (0 or greater), even when one point has a negative coordinate."
+        }
+      ]
+    },
+    {
+      "question": "A right triangle has legs of 7 units and 24 units. What is the length of its hypotenuse, in units?",
+      "kind": "numeric",
+      "answer": "25",
+      "hints": [
+        "Substitute a = 7 and b = 24 into a^2 + b^2 = c^2.",
+        "49 + 576 = 625. Don't forget the square root!"
+      ],
+      "solution": [
+        "7^2 + 24^2 = c^2",
+        "49 + 576 = 625 = c^2",
+        "c = √625 = 25 units."
+      ],
+      "wrong": [
+        {
+          "answer": "625",
+          "feedback": "625 is c^2. Take the square root of 625 for the hypotenuse."
+        },
+        {
+          "answer": "31",
+          "feedback": "Square 7 and 24 before adding them together."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Turning two points into a right triangle",
+      "read": [
+        "On a coordinate grid, horizontal grid lines and vertical grid lines always cross at **90° right angles**. That means any diagonal segment between two points can be turned into the **hypotenuse** of a right triangle!",
+        "Start at point A `(x1, y1)` and walk straight horizontally until you line up under point B `(x2, y2)`. That horizontal leg has length **`a = |x2 − x1|`**. Next, turn 90° and walk straight vertically to point B. That vertical leg has length **`b = |y2 − y1|`**.",
+        "Now use the **Pythagorean theorem** (`a^2 + b^2 = c^2`) to find the diagonal straight-line distance `c`!"
+      ],
+      "model": {
+        "caption": "Building a right triangle from two Quadrant I points",
+        "rows": [
+          ["Point A", "Point B", "Right-angle corner", "Horizontal leg (a)", "Vertical leg (b)", "Distance (c)"],
+          ["(1, 2)", "(4, 6)", "(4, 2)", "4 − 1 = 3", "6 − 2 = 4", "√(3^2 + 4^2) = √25 = 5"],
+          ["(2, 1)", "(10, 7)", "(10, 1)", "10 − 2 = 8", "7 − 1 = 6", "√(8^2 + 6^2) = √100 = 10"]
+        ]
+      },
+      "example": {
+        "problem": "Find the distance between (2, 1) and (10, 7).",
+        "steps": [
+          {
+            "say": "Find the horizontal leg: a = 10 − 2 = 8 units.",
+            "why": "Subtract the x-coordinates to get the side-to-side leg of the right triangle."
+          },
+          {
+            "say": "Find the vertical leg: b = 7 − 1 = 6 units.",
+            "why": "Subtract the y-coordinates to get the up-and-down leg."
+          },
+          {
+            "say": "Plug into a^2 + b^2 = c^2: 8^2 + 6^2 = 64 + 36 = 100 = c^2.",
+            "why": "The straight line between the points is the hypotenuse across from the 90° grid corner."
+          },
+          {
+            "say": "Take the square root: c = √100 = 10 units.",
+            "why": "Distance is always positive."
+          }
+        ],
+        "answer": "The distance between (2, 1) and (10, 7) is 10 units."
+      },
+      "try_it": [
+        {
+          "question": "What is the distance between (1, 3) and (6, 15)?",
+          "kind": "numeric",
+          "answer": "13",
+          "hints": [
+            "Find the horizontal leg (6 − 1) and the vertical leg (15 − 3).",
+            "Plug those two legs into a^2 + b^2 = c^2 and take the square root."
+          ],
+          "solution": [
+            "Horizontal leg a = 6 − 1 = 5.",
+            "Vertical leg b = 15 − 3 = 12.",
+            "c^2 = 5^2 + 12^2 = 25 + 144 = 169.",
+            "c = √169 = 13 units."
+          ],
+          "wrong": [
+            {
+              "answer": "17",
+              "feedback": "17 is 5 + 12 (the path along the grid lines). Square both legs and take the square root for the diagonal."
+            },
+            {
+              "answer": "169",
+              "feedback": "169 is c^2. Take the square root of 169 as the final step."
+            }
+          ]
+        },
+        {
+          "question": "Find the distance between (2, 4) and (7, 10). Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "7.8",
+          "hints": [
+            "Find the two legs: a = 7 − 2 = 5 and b = 10 − 4 = 6.",
+            "Compute 5^2 + 6^2 = 61, then round √61 to one decimal place."
+          ],
+          "solution": [
+            "Horizontal leg a = 7 − 2 = 5; vertical leg b = 10 − 4 = 6.",
+            "c^2 = 5^2 + 6^2 = 25 + 36 = 61.",
+            "c = √61 ≈ 7.810...",
+            "Rounded to the nearest tenth, the distance is 7.8 units."
+          ],
+          "wrong": [
+            {
+              "answer": "11",
+              "feedback": "11 is 5 + 6 along the grid. Square 5 and 6 first, add them, and take the square root."
+            },
+            {
+              "answer": "61",
+              "feedback": "61 is c^2. Take √61 and round to the nearest tenth."
+            },
+            {
+              "answer": "7.9",
+              "feedback": "Check the hundredths digit of √61 ≈ 7.810: since 1 is less than 5, keep the tenths digit at 8."
+            }
+          ]
+        }
+      ],
+      "mentor": "Every grid corner is 90°, so finding distance on a graph is the exact same Pythagorean theorem you already know—you find a and b by subtracting coordinates!"
+    },
+    {
+      "heading": "Crossing into negative quadrants",
+      "read": [
+        "Points can sit in any of the four quadrants, so coordinates are often **negative**. Watch minus signs carefully when subtracting!",
+        "Suppose you go from `x = -3` to `x = 5`. You travel `3` units to reach `0` and `5` more units to reach `5`, for a total horizontal leg of `8` units: **`|5 − (-3)| = 5 + 3 = 8`** (NOT `5 − 3 = 2`).",
+        "Here's a reassuring check: whether you subtract `x2 − x1` or `x1 − x2`, **squaring always turns a negative difference positive**, because `(-8)^2 = 64` and `8^2 = 64`."
+      ],
+      "model": {
+        "caption": "Finding leg lengths across negative coordinates",
+        "rows": [
+          ["Point A", "Point B", "x2 − x1 (horizontal)", "y2 − y1 (vertical)", "Distance"],
+          ["(-3, 2)", "(5, -4)", "5 − (-3) = 8", "-4 − 2 = -6 (length 6)", "√(8^2 + (-6)^2) = √100 = 10"],
+          ["(-6, -1)", "(-1, 11)", "-1 − (-6) = 5", "11 − (-1) = 12", "√(5^2 + 12^2) = √169 = 13"]
+        ]
+      },
+      "example": {
+        "problem": "Find the distance between (-4, 5) and (5, -7).",
+        "steps": [
+          {
+            "say": "Find the horizontal change: x2 − x1 = 5 − (-4) = 5 + 4 = 9.",
+            "why": "Subtracting a negative is adding, because -4 and 5 sit on opposite sides of the y-axis."
+          },
+          {
+            "say": "Find the vertical change: y2 − y1 = -7 − 5 = -12, so the vertical leg has length 12.",
+            "why": "From +5 down to -7 is 12 units."
+          },
+          {
+            "say": "Square both and add: 9^2 + (-12)^2 = 81 + 144 = 225.",
+            "why": "(-12) × (-12) = +144."
+          },
+          {
+            "say": "Take the square root: d = √225 = 15 units.",
+            "why": "Distance is positive."
+          }
+        ],
+        "answer": "The distance between (-4, 5) and (5, -7) is 15 units."
+      },
+      "try_it": [
+        {
+          "question": "What is the distance between (-3, -4) and (3, 4)?",
+          "kind": "numeric",
+          "answer": "10",
+          "hints": [
+            "Compute x2 − x1 = 3 − (-3) and y2 − y1 = 4 − (-4).",
+            "The two legs are 6 and 8. Now use 6^2 + 8^2 = c^2."
+          ],
+          "solution": [
+            "Horizontal leg: |3 − (-3)| = 3 + 3 = 6.",
+            "Vertical leg: |4 − (-4)| = 4 + 4 = 8.",
+            "d = √(6^2 + 8^2) = √(36 + 64) = √100 = 10 units."
+          ],
+          "wrong": [
+            {
+              "answer": "0",
+              "feedback": "(-3, -4) and (3, 4) are in opposite quadrants! Subtracting -3 means 3 − (-3) = 6, not 3 − 3 = 0."
+            },
+            {
+              "answer": "14",
+              "feedback": "14 is 6 + 8 along the grid. Square 6 and 8, add them, and take the square root."
+            },
+            {
+              "answer": "100",
+              "feedback": "100 is c^2. Take the square root of 100."
+            }
+          ]
+        },
+        {
+          "question": "Find the distance between (-3, 4) and (5, -1). Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "9.4",
+          "hints": [
+            "Watch the minus signs: 5 − (-3) = 8 and -1 − 4 = -5.",
+            "Compute 8^2 + (-5)^2 = 89, then round √89 to the nearest tenth."
+          ],
+          "solution": [
+            "Horizontal change: 5 − (-3) = 8.",
+            "Vertical change: -1 − 4 = -5 (length 5).",
+            "d = √(8^2 + (-5)^2) = √(64 + 25) = √89 ≈ 9.433...",
+            "Rounded to the nearest tenth, the distance is 9.4 units."
+          ],
+          "wrong": [
+            {
+              "answer": "3.6",
+              "feedback": "Check 5 − (-3): subtracting -3 gives 8, not 5 − 3 = 2."
+            },
+            {
+              "answer": "89",
+              "feedback": "89 is d^2. Take √89 and round to the nearest tenth."
+            },
+            {
+              "answer": "9.5",
+              "feedback": "Check the hundredths digit of √89 ≈ 9.433: since 3 is less than 5, round down to the tenths digit."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever two coordinates have opposite signs (one negative, one positive), their distance across the axis ADDS their sizes together!"
+    },
+    {
+      "heading": "The distance formula and real-world coordinate maps",
+      "read": [
+        "Putting all four steps into one compact equation gives the **distance formula**: **`d = √((x2 − x1)^2 + (y2 − y1)^2)`**. Notice it isn't a separate rule—it is the Pythagorean theorem with `a = x2 − x1` and `b = y2 − y1` already plugged in!",
+        "Always put parentheses around negative differences before squaring! In `(-12)^2`, the minus sign gets squared too, giving `+144`.",
+        "On **coordinate maps** (like city grids, video games, or hiking maps), check the **scale**! Find the distance in grid units first, and only multiply by the scale (such as meters per unit) at the very end."
+      ],
+      "model": {
+        "caption": "Using the distance formula step by step",
+        "rows": [
+          ["Step", "Formula piece", "For (1, -4) and (9, 11)"],
+          ["1. Subtract x's", "x2 − x1", "9 − 1 = 8"],
+          ["2. Subtract y's", "y2 − y1", "11 − (-4) = 15"],
+          ["3. Square & add", "(x2 − x1)^2 + (y2 − y1)^2", "8^2 + 15^2 = 64 + 225 = 289"],
+          ["4. Square root", "√(sum)", "√289 = 17"]
+        ]
+      },
+      "example": {
+        "problem": "On a school campus map where each grid unit equals 10 meters, the library is at (-2, 5) and the gym is at (7, -7). How many meters apart are they in a straight line?",
+        "steps": [
+          {
+            "say": "Plug the coordinates into the distance formula: d = √((7 − (-2))^2 + (-7 − 5)^2).",
+            "why": "Find the straight-line distance in grid units first."
+          },
+          {
+            "say": "Simplify inside each parenthesis: 7 − (-2) = 9 and -7 − 5 = -12.",
+            "why": "Watch both minus signs carefully."
+          },
+          {
+            "say": "Square and add: 9^2 + (-12)^2 = 81 + 144 = 225.",
+            "why": "Both squares are positive."
+          },
+          {
+            "say": "Take the square root: d = √225 = 15 grid units.",
+            "why": "This is the map distance in grid units."
+          },
+          {
+            "say": "Multiply by the map scale (10 meters per unit): 15 × 10 = 150 meters.",
+            "why": "Convert grid units into real-world meters."
+          }
+        ],
+        "answer": "The library and gym are 150 meters apart."
+      },
+      "try_it": [
+        {
+          "question": "Use the distance formula to find the distance between (0, -3) and (8, 12).",
+          "kind": "numeric",
+          "answer": "17",
+          "hints": [
+            "Compute x2 − x1 = 8 − 0 and y2 − y1 = 12 − (-3).",
+            "Square 8 and 15, add them, and take the square root."
+          ],
+          "solution": [
+            "d = √((8 − 0)^2 + (12 − (-3))^2)",
+            "d = √(8^2 + 15^2) = √(64 + 225) = √289 = 17 units."
+          ],
+          "wrong": [
+            {
+              "answer": "12",
+              "feedback": "Check 12 − (-3): subtracting a negative adds 3, giving 15 instead of 9."
+            },
+            {
+              "answer": "289",
+              "feedback": "289 is d^2. Take the square root of 289."
+            },
+            {
+              "answer": "23",
+              "feedback": "23 is 8 + 15. Square both numbers before adding, then take the square root."
+            }
+          ]
+        },
+        {
+          "question": "On a town map where 1 grid unit equals 1 mile, the library is at (-3, 2) and the park is at (4, -2). What is the straight-line distance from the library to the park, in miles? Round to the nearest tenth.",
+          "kind": "numeric",
+          "answer": "8.1",
+          "hints": [
+            "Compute x2 − x1 = 4 − (-3) and y2 − y1 = -2 − 2.",
+            "Find √(7^2 + (-4)^2) = √65, then round to one decimal place."
+          ],
+          "solution": [
+            "d = √((4 − (-3))^2 + (-2 − 2)^2)",
+            "d = √(7^2 + (-4)^2) = √(49 + 16) = √65 ≈ 8.062...",
+            "Rounded to the nearest tenth, the distance is 8.1 miles."
+          ],
+          "wrong": [
+            {
+              "answer": "4.1",
+              "feedback": "Check 4 − (-3): going from -3 across 0 to +4 is 7 units, not 4 − 3 = 1 unit."
+            },
+            {
+              "answer": "8",
+              "feedback": "Check the hundredths digit of √65 ≈ 8.062: since 6 is 5 or greater, round up to the next tenth."
+            },
+            {
+              "answer": "65",
+              "feedback": "65 is d^2. Take √65 and round to the nearest tenth."
+            }
+          ]
+        }
+      ],
+      "mentor": "Parentheses are your best friend in the distance formula—put them around every negative difference before squaring so your squares stay positive!"
+    }
+  ],
+  "mistake": {
+    "problem": "Nora found the distance between (-4, 2) and (2, 10).",
+    "work": [
+      "x2 − x1 = 2 − 4 = -2",
+      "y2 − y1 = 10 − 2 = 8",
+      "d = √((-2)^2 + 8^2) = √(4 + 64) = √68 ≈ 8.2"
+    ],
+    "what_went_wrong": "Nora dropped the minus sign on -4 when subtracting x-coordinates. She wrote 2 − 4 instead of 2 − (-4). From x = -4 to x = 2 is 6 units across the y-axis, not 2.",
+    "fix": "Keep both minus signs: x2 − x1 = 2 − (-4) = 2 + 4 = 6. Then d = √(6^2 + 8^2) = √(36 + 64) = √100 = 10."
+  },
+  "summary": [
+    "To find the distance between two points (x1, y1) and (x2, y2), find the horizontal leg |x2 − x1| and vertical leg |y2 − y1|, then apply a^2 + b^2 = c^2.",
+    "Watch minus signs across quadrants: subtracting a negative coordinate adds (for example, 5 − (-3) = 8).",
+    "The distance formula d = √((x2 − x1)^2 + (y2 − y1)^2) puts it in one line—and if a map uses a scale, multiply by the scale after finding the grid distance."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "What is the distance between (0, 0) and (9, 12)?",
+      "kind": "numeric",
+      "answer": "15",
+      "hints": [
+        "The horizontal leg is 9 − 0 = 9 and the vertical leg is 12 − 0 = 12.",
+        "Compute √(9^2 + 12^2)."
+      ],
+      "solution": [
+        "d = √(9^2 + 12^2) = √(81 + 144) = √225 = 15 units."
+      ],
+      "wrong": [
+        {
+          "answer": "21",
+          "feedback": "21 is 9 + 12. Square 9 and 12 first, add them, and take the square root."
+        },
+        {
+          "answer": "225",
+          "feedback": "225 is d^2. Take the square root of 225."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "What is the distance between (3, -2) and (11, 4)?",
+      "kind": "numeric",
+      "answer": "10",
+      "hints": [
+        "Find x2 − x1 = 11 − 3 and y2 − y1 = 4 − (-2).",
+        "Compute √(8^2 + 6^2)."
+      ],
+      "solution": [
+        "Horizontal leg = 11 − 3 = 8.",
+        "Vertical leg = 4 − (-2) = 4 + 2 = 6.",
+        "d = √(8^2 + 6^2) = √(64 + 36) = √100 = 10 units."
+      ],
+      "wrong": [
+        {
+          "answer": "8.2",
+          "feedback": "Check 4 − (-2): subtracting -2 gives 6, not 4 − 2 = 2."
+        },
+        {
+          "answer": "14",
+          "feedback": "14 is 8 + 6 along the grid. Use √(8^2 + 6^2) for the straight-line distance."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "What is the distance between (-5, 6) and (7, 1)?",
+      "kind": "numeric",
+      "answer": "13",
+      "hints": [
+        "Find x2 − x1 = 7 − (-5) and y2 − y1 = 1 − 6.",
+        "Square 12 and -5, add them, and take the square root."
+      ],
+      "solution": [
+        "Horizontal change: 7 − (-5) = 12.",
+        "Vertical change: 1 − 6 = -5 (length 5).",
+        "d = √(12^2 + (-5)^2) = √(144 + 25) = √169 = 13 units."
+      ],
+      "wrong": [
+        {
+          "answer": "5.4",
+          "feedback": "Check 7 − (-5): going from -5 to +7 is 12 units, not 7 − 5 = 2."
+        },
+        {
+          "answer": "169",
+          "feedback": "169 is d^2. Take the square root of 169."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the distance between (-3, -2) and (3, 5). Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "9.2",
+      "hints": [
+        "Find x2 − x1 = 3 − (-3) and y2 − y1 = 5 − (-2).",
+        "Compute 6^2 + 7^2 = 85, then round √85 to one decimal place."
+      ],
+      "solution": [
+        "Horizontal leg = 3 − (-3) = 6.",
+        "Vertical leg = 5 − (-2) = 7.",
+        "d = √(6^2 + 7^2) = √(36 + 49) = √85 ≈ 9.219...",
+        "Rounded to the nearest tenth, the distance is 9.2 units."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "Watch both negative coordinates: 3 − (-3) = 6 and 5 − (-2) = 7."
+        },
+        {
+          "answer": "9.3",
+          "feedback": "Check the hundredths digit of √85 ≈ 9.219: since 1 is less than 5, round down to the tenths digit."
+        },
+        {
+          "answer": "85",
+          "feedback": "85 is d^2. Take √85 and round to the nearest tenth."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "On a video game coordinate map where 1 grid unit equals 5 meters, a treasure chest is at (-2, 7) and your character is at (3, -5). How many meters away is the treasure chest in a straight line?",
+      "kind": "numeric",
+      "answer": "65",
+      "hints": [
+        "First find the distance in grid units between (-2, 7) and (3, -5).",
+        "Once you have the grid distance (13 units), multiply by 5 meters per unit."
+      ],
+      "solution": [
+        "Horizontal change: 3 − (-2) = 5.",
+        "Vertical change: -5 − 7 = -12 (length 12).",
+        "Grid distance = √(5^2 + (-12)^2) = √(25 + 144) = √169 = 13 grid units.",
+        "Distance in meters = 13 × 5 = 65 meters."
+      ],
+      "wrong": [
+        {
+          "answer": "13",
+          "feedback": "13 is the distance in GRID UNITS. Multiply by 5 meters per unit to convert to meters."
+        },
+        {
+          "answer": "85",
+          "feedback": "85 meters comes from walking 17 units along the grid (5 + 12) instead of straight across."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A delivery drone flies in a straight line from a charging pad at (-4, 1) to a drop zone at (5, 6) on a city map where 1 grid unit equals 1 kilometer. How far does the drone fly, in kilometers? Round to the nearest tenth.",
+      "kind": "numeric",
+      "answer": "10.3",
+      "hints": [
+        "Find the horizontal leg (5 − (-4)) and vertical leg (6 − 1).",
+        "Compute √(9^2 + 5^2) = √106, then round to one decimal place."
+      ],
+      "solution": [
+        "Horizontal leg = 5 − (-4) = 9 km.",
+        "Vertical leg = 6 − 1 = 5 km.",
+        "d = √(9^2 + 5^2) = √(81 + 25) = √106 ≈ 10.295...",
+        "Rounded to the nearest tenth, the drone flies 10.3 km."
+      ],
+      "wrong": [
+        {
+          "answer": "10.2",
+          "feedback": "Check the hundredths digit of √106 ≈ 10.295: since 9 is 5 or greater, round the tenths digit up."
+        },
+        {
+          "answer": "5.1",
+          "feedback": "Check 5 − (-4): from -4 across 0 to +5 is 9 units, not 5 − 4 = 1."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A hiker walks in a straight line from camp at (0, 0) to a lookout at (6, 8), and then in a straight line from the lookout to a lake at (11, 20). What is the total distance the hiker walks, in coordinate units?",
+      "kind": "numeric",
+      "answer": "23",
+      "hints": [
+        "Find each leg of the hike separately: first from (0, 0) to (6, 8), then from (6, 8) to (11, 20).",
+        "Add the two straight-line distances together."
+      ],
+      "solution": [
+        "Part 1, (0, 0) to (6, 8): √(6^2 + 8^2) = √(36 + 64) = √100 = 10 units.",
+        "Part 2, (6, 8) to (11, 20): horizontal = 11 − 6 = 5, vertical = 20 − 8 = 12, so √(5^2 + 12^2) = √169 = 13 units.",
+        "Total distance = 10 + 13 = 23 units."
+      ],
+      "wrong": [
+        {
+          "answer": "22.8",
+          "feedback": "The hiker stopped at the lookout (6, 8) on the way, instead of going straight from (0, 0) to (11, 20). Add the two segments separately."
+        },
+        {
+          "answer": "13",
+          "feedback": "13 units is only the second segment from the lookout to the lake. Add the first segment too."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does (-2 − 4)^2 give the exact same value as (4 − (-2))^2 in the distance formula?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Subtracting in reverse flips the sign (-6 vs. 6), and squaring either number gives +36, so point order doesn't matter.",
+        "Because -2 − 4 equals 0 and 4 − (-2) equals 0.",
+        "Because squaring always gives the sum of the two coordinates.",
+        "Because the distance formula ignores negative numbers before subtracting."
+      ],
+      "answer": "Subtracting in reverse flips the sign (-6 vs. 6), and squaring either number gives +36, so point order doesn't matter.",
+      "hints": [
+        "Evaluate both (-2 − 4) and (4 − (-2)) first, then square each result.",
+        "What happens when you square -6 versus +6?"
+      ],
+      "solution": [
+        "-2 − 4 = -6, and (-6)^2 = 36.",
+        "4 − (-2) = 6, and 6^2 = 36.",
+        "Because squaring opposite numbers gives the same positive result, the distance from A to B equals the distance from B to A."
+      ],
+      "wrong": [
+        {
+          "answer": "Because -2 − 4 equals 0 and 4 − (-2) equals 0.",
+          "feedback": "-2 − 4 = -6 and 4 − (-2) = 6; neither equals 0."
+        },
+        {
+          "answer": "Because squaring always gives the sum of the two coordinates.",
+          "feedback": "Squaring multiplies a number by itself—it doesn't add the coordinates."
+        },
+        {
+          "answer": "Because the distance formula ignores negative numbers before subtracting.",
+          "feedback": "Never ignore minus signs before subtracting! You keep the signs to get 6 or -6, and THEN squaring makes both +36."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Priya starts to use the distance formula to find the distance between (-3, 5) and (2, 5). Which quicker observation works here, and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Both points have y = 5, so they lie on a horizontal line and the distance is |2 − (-3)| = 5.",
+        "Both points have the same x-coordinate, so the distance is |5 − 5| = 0.",
+        "Add all four coordinates together: -3 + 5 + 2 + 5 = 9.",
+        "You can ignore the x-coordinates whenever y is positive."
+      ],
+      "answer": "Both points have y = 5, so they lie on a horizontal line and the distance is |2 − (-3)| = 5.",
+      "hints": [
+        "Compare the y-coordinates of (-3, 5) and (2, 5).",
+        "When two points share the same y-coordinate, what is the vertical leg (y2 − y1)?"
+      ],
+      "solution": [
+        "Both points have y = 5, so the vertical leg is 5 − 5 = 0.",
+        "The distance formula becomes √((2 − (-3))^2 + 0^2) = √(5^2) = 5, which is the horizontal distance |2 − (-3)|."
+      ],
+      "wrong": [
+        {
+          "answer": "Both points have the same x-coordinate, so the distance is |5 − 5| = 0.",
+          "feedback": "The x-coordinates (-3 and 2) are different—it is the y-coordinates (both 5) that match."
+        },
+        {
+          "answer": "Add all four coordinates together: -3 + 5 + 2 + 5 = 9.",
+          "feedback": "Distance depends on the difference between matching coordinates, not the sum of all four numbers."
+        },
+        {
+          "answer": "You can ignore the x-coordinates whenever y is positive.",
+          "feedback": "You ignore y2 − y1 here only because BOTH points have the exact same y-value (5), making y2 − y1 = 0."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "What are the coordinates of the point (6, -4) after it is reflected across the y-axis?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(-6, -4)",
+        "(6, 4)",
+        "(-6, 4)",
+        "(-4, 6)"
+      ],
+      "answer": "(-6, -4)",
+      "hints": [
+        "Reflecting across the y-axis flips a point left-to-right across the vertical y-axis.",
+        "Left-to-right flip changes the sign of x and keeps y the same."
+      ],
+      "solution": [
+        "Across the y-axis, (x, y) reflects to (-x, y).",
+        "So (6, -4) reflects to (-6, -4)."
+      ],
+      "wrong": [
+        {
+          "answer": "(6, 4)",
+          "feedback": "(6, 4) is a reflection across the x-axis (changing y's sign). Reflecting across the y-axis flips x's sign instead."
+        },
+        {
+          "answer": "(-6, 4)",
+          "feedback": "Changing both signs reflects across the origin (a 180° turn), not across the y-axis."
+        },
+        {
+          "answer": "(-4, 6)",
+          "feedback": "Reflections across an axis don't swap the x and y positions—they only flip one sign."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A 25-foot support wire runs from the top of a vertical flagpole to a stake in level ground 7 feet from the base of the pole. How tall is the flagpole, in feet?",
+      "kind": "numeric",
+      "answer": "24",
+      "hints": [
+        "The 25-foot wire is the hypotenuse: 7^2 + h^2 = 25^2.",
+        "Subtract 49 from 625, then take the square root."
+      ],
+      "solution": [
+        "7^2 + h^2 = 25^2 → 49 + h^2 = 625.",
+        "h^2 = 625 − 49 = 576.",
+        "h = √576 = 24 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "Square 25 and 7 before subtracting: 25 − 7 skips squaring."
+        },
+        {
+          "answer": "26",
+          "feedback": "The 25-foot wire is the hypotenuse, so the pole height must be shorter than 25 feet. Subtract 49 from 625 instead of adding."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A triangle has vertices at A(-2, 1), B(4, 1), and C(1, 5). What is the perimeter of triangle ABC, in coordinate units?",
+      "kind": "numeric",
+      "answer": "16",
+      "hints": [
+        "Find the length of each of the three sides: AB, AC, and BC.",
+        "Side AB is horizontal (y = 1 for both). Use the distance formula for AC and BC, then add all three side lengths."
+      ],
+      "solution": [
+        "Side AB (both have y = 1): |4 − (-2)| = 6 units.",
+        "Side AC from (-2, 1) to (1, 5): √((1 − (-2))^2 + (5 − 1)^2) = √(3^2 + 4^2) = √25 = 5 units.",
+        "Side BC from (4, 1) to (1, 5): √((1 − 4)^2 + (5 − 1)^2) = √((-3)^2 + 4^2) = √25 = 5 units.",
+        "Perimeter = 6 + 5 + 5 = 16 units."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "Check the area vs. perimeter: (1/2) × 6 × 4 = 12 is the AREA of the triangle, not its perimeter! Add the lengths of all three sides."
+        },
+        {
+          "answer": "11",
+          "feedback": "11 is only two sides (6 + 5). Include all three sides: AB, AC, and BC."
+        },
+        {
+          "answer": "14",
+          "feedback": "Check side AB: from x = -2 to x = 4 is 6 units (4 − (-2) = 6), not 4 units."
+        }
+      ]
+    }
+  ]
+}
