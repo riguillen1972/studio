@@ -341,7 +341,7 @@ function ProfileContent() {
   return (
     <div className="container max-w-6xl py-8 space-y-8 animate-in fade-in duration-500 pb-24 lg:pb-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight font-headline flex items-center gap-3">
+        <h1 className="text-3xl sm:text-[2.5rem] sm:leading-[1.1] font-semibold font-headline tracking-[-0.025em] flex items-center gap-3">
           User Profile
         </h1>
         <p className="text-muted-foreground mt-1">

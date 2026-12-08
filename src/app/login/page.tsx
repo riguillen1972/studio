@@ -22,8 +22,7 @@ interface RoleCardData {
   subtitle: string;
   icon: React.ElementType;
   accentIcon: React.ElementType;
-  gradient: string;
-  accentColor: string;
+    accentColor: string;
   description: string;
 }
 
@@ -34,7 +33,6 @@ const roleCards: RoleCardData[] = [
     subtitle: 'Manage & Monitor',
     icon: User,
     accentIcon: Shield,
-    gradient: 'from-blue-500/10 via-blue-500/5 to-transparent',
     accentColor: 'text-blue-600 dark:text-blue-400',
     description: 'Set class codes, monitor student progress, and customize AI limits',
   },
@@ -44,7 +42,6 @@ const roleCards: RoleCardData[] = [
     subtitle: 'Career-Optimized',
     icon: GraduationCap,
     accentIcon: Briefcase,
-    gradient: 'from-emerald-500/10 via-emerald-500/5 to-transparent',
     accentColor: 'text-emerald-600 dark:text-emerald-400',
     description: 'AI optimized for your career path and field of study',
   },
@@ -54,7 +51,6 @@ const roleCards: RoleCardData[] = [
     subtitle: 'Study Buddy AI',
     icon: Users,
     accentIcon: School,
-    gradient: 'from-orange-500/10 via-orange-500/5 to-transparent',
     accentColor: 'text-orange-600 dark:text-orange-400',
     description: 'Your personal AI-powered study companion',
   },
@@ -230,13 +226,6 @@ function LoginContent() {
     <PageTransition className="min-h-screen flex items-center justify-center bg-background p-4 relative overflow-hidden">
       <ThemeToggle />
 
-      {/* Background decorative elements */}
-      <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-400/5 rounded-full blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-emerald-400/5 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-400/3 rounded-full blur-3xl" />
-      </div>
-
       <div className="w-full max-w-5xl space-y-8 relative z-10">
         {/* Header */}
         <div className="flex items-center justify-between">
@@ -262,10 +251,10 @@ function LoginContent() {
               transition={{ duration: 0.3 }}
             >
               <div className="text-center mb-8">
-                <h2 className="text-2xl sm:text-3xl font-bold font-headline tracking-tight">
-                  Choose Your Role
+                <h2 className="text-4xl sm:text-5xl font-semibold tracking-[-0.03em]">
+                  Choose your role.
                 </h2>
-                <p className="text-muted-foreground mt-2">
+                <p className="text-lg text-muted-foreground mt-3">
                   Select how you&apos;ll be using Study Buddy AI
                 </p>
               </div>
@@ -283,26 +272,23 @@ function LoginContent() {
                       transition={{ type: 'spring', stiffness: 400, damping: 25 }}
                     >
                       <Card
-                        className="relative cursor-pointer group overflow-hidden border-2 border-transparent hover:border-primary/30 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5 bg-card/80 backdrop-blur-sm"
+                        className="relative h-full cursor-pointer group overflow-hidden rounded-[1.75rem] transition-shadow duration-300 hover:shadow-[0_12px_40px_rgba(0,0,0,0.10)]"
                         onClick={() => setSelectedRole(card.role)}
                       >
-                        {/* Gradient accent */}
-                        <div className={`absolute inset-0 bg-gradient-to-b ${card.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
-
                         <CardContent className="relative p-8 flex flex-col items-center text-center space-y-5">
                           {/* Icon Circle */}
                           <div className="relative">
-                            <div className="w-24 h-24 rounded-full bg-muted/50 flex items-center justify-center group-hover:bg-muted transition-colors duration-300">
-                              <Icon className={`h-11 w-11 ${card.accentColor} transition-transform duration-300 group-hover:scale-110`} />
+                            <div className="w-24 h-24 rounded-[1.6rem] bg-muted flex items-center justify-center">
+                              <Icon className={`h-11 w-11 ${card.accentColor} transition-transform duration-300 group-hover:scale-110`} strokeWidth={1.75} />
                             </div>
-                            <div className={`absolute -bottom-1 -right-1 w-8 h-8 rounded-lg bg-card shadow-md border flex items-center justify-center`}>
+                            <div className={`absolute -bottom-1 -right-1 w-8 h-8 rounded-[0.6rem] bg-card shadow-md flex items-center justify-center`}>
                               <AccentIcon className={`h-4 w-4 ${card.accentColor}`} />
                             </div>
                           </div>
 
                           {/* Title */}
                           <div>
-                            <h3 className="text-lg font-bold font-headline">
+                            <h3 className="text-[21px] font-semibold leading-tight">
                               {card.title}
                             </h3>
                             <p className={`text-sm font-medium ${card.accentColor} mt-0.5`}>
@@ -310,17 +296,14 @@ function LoginContent() {
                             </p>
                           </div>
 
-                          {/* Divider */}
-                          <div className="w-12 h-0.5 bg-border rounded-full" />
-
                           {/* Description */}
-                          <p className="text-sm text-muted-foreground leading-relaxed">
+                          <p className="text-[15px] text-muted-foreground leading-relaxed">
                             {card.description}
                           </p>
 
                           {/* CTA */}
-                          <div className={`flex items-center gap-1 text-sm font-medium ${card.accentColor} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}>
-                            <span>Get Started</span>
+                          <div className="flex items-center text-[15px] text-primary group-hover:underline">
+                            <span>Get started</span>
                             <ChevronRight className="h-4 w-4" />
                           </div>
                         </CardContent>

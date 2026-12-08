@@ -307,7 +307,7 @@ export default function MiniAppGeneratorPage() {
       return (
           <div className="flex flex-col gap-8">
               <header>
-                <h1 className="text-2xl sm:text-3xl font-bold font-headline tracking-tight">AI Mini-App Generator</h1>
+                <h1 className="text-3xl sm:text-[2.5rem] sm:leading-[1.1] font-semibold font-headline tracking-[-0.025em]">AI Mini-App Generator</h1>
                 <p className="text-muted-foreground mt-1">Create custom AI-powered apps to help you learn any topic.</p>
               </header>
               {tier === 'free' && <AdPlaceholder className="mb-4" />}
@@ -323,7 +323,7 @@ export default function MiniAppGeneratorPage() {
     return (
       <div className="flex flex-col gap-8">
         <header>
-          <h1 className="text-2xl sm:text-3xl font-bold font-headline tracking-tight">AI Mini-App Generator</h1>
+          <h1 className="text-3xl sm:text-[2.5rem] sm:leading-[1.1] font-semibold font-headline tracking-[-0.025em]">AI Mini-App Generator</h1>
           <p className="text-muted-foreground mt-1">Describe a learning tool, or load a saved session.</p>
         </header>
         {/* AdPlaceholder intentionally omitted here because this view is only for Max users */}
@@ -455,7 +455,7 @@ export default function MiniAppGeneratorPage() {
     <div className="flex flex-col gap-8">
       <header className="flex justify-between items-start">
         <div>
-            <h1 className="text-2xl sm:text-3xl font-bold font-headline tracking-tight">AI Mini-App Generator</h1>
+            <h1 className="text-3xl sm:text-[2.5rem] sm:leading-[1.1] font-semibold font-headline tracking-[-0.025em]">AI Mini-App Generator</h1>
             <p className="text-muted-foreground mt-1">Interact with your custom-built learning app.</p>
         </div>
         <div className="flex gap-2">

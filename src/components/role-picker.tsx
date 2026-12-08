@@ -55,16 +55,16 @@ export function RolePicker() {
   };
 
   return (
-    <div className="min-h-screen bg-black flex flex-col items-center py-12 px-4">
+    <div className="min-h-screen bg-background text-foreground flex flex-col items-center py-12 px-4">
       <div className="w-full max-w-lg flex flex-col items-center space-y-8">
-        <div className="flex items-center space-x-3 text-blue-500">
-          <GraduationCap size={32} />
-          <h1 className="text-2xl font-bold text-white">Study Buddy AI</h1>
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-[0.7rem] bg-foreground text-background"><GraduationCap size={20} /></span>
+          <h1 className="text-xl font-semibold">Study Buddy AI</h1>
         </div>
 
         <div className="text-center">
-          <h2 className="text-3xl font-bold text-white mb-2">Choose Your Role</h2>
-          <p className="text-gray-400">Select how you'll be using Study Buddy AI</p>
+          <h2 className="text-4xl font-semibold tracking-[-0.025em] mb-2">Choose your role.</h2>
+          <p className="text-lg text-muted-foreground">Select how you'll be using Study Buddy AI</p>
         </div>
 
         <div className="w-full space-y-4">
@@ -91,23 +91,22 @@ export function RolePicker() {
           {selectedRole === "college" && (
             <div className="space-y-4 p-4">
               <div className="space-y-2">
-                <Label className="text-white">Career Field / Major</Label>
+                <Label>Career Field / Major</Label>
                 <Input
                   placeholder="e.g. Computer Science"
                   value={careerField}
                   onChange={(e) => setCareerField(e.target.value)}
-                  className="bg-white/5 border-white/10 text-white placeholder:text-gray-500"
                 />
               </div>
               <div className="space-y-2">
-                <Label className="text-white">Class Code (Optional)</Label>
+                <Label>Class Code (Optional)</Label>
                 <Input
                   placeholder="e.g. A7X9WQ"
                   value={classCode}
                   onChange={(e) => setClassCode(e.target.value.toUpperCase())}
-                  className="bg-white/5 border-white/10 text-white placeholder:text-gray-500 uppercase"
+                  className="uppercase"
                 />
-                <p className="text-xs text-gray-500">Your teacher can see work you turn in. Your AI chats and apps stay private.</p>
+                <p className="text-xs text-muted-foreground">Your teacher can see work you turn in. Your AI chats and apps stay private.</p>
               </div>
             </div>
           )}
@@ -125,9 +124,9 @@ export function RolePicker() {
           {selectedRole === "k12" && (
             <div className="space-y-4 p-4">
               <div className="space-y-2">
-                <Label className="text-white">Grade Level</Label>
+                <Label>Grade Level</Label>
                 <Select value={gradeLevel} onValueChange={setGradeLevel}>
-                  <SelectTrigger className="bg-white/5 border-white/10 text-white">
+                  <SelectTrigger>
                     <SelectValue placeholder="Select Grade" />
                   </SelectTrigger>
                   <SelectContent>
@@ -140,30 +139,30 @@ export function RolePicker() {
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label className="text-white">Class Code {needsClassCode ? "(Required)" : "(Optional)"}</Label>
+                <Label>Class Code {needsClassCode ? "(Required)" : "(Optional)"}</Label>
                 <Input
                   placeholder="e.g. A7X9WQ"
                   value={classCode}
                   onChange={(e) => setClassCode(e.target.value.toUpperCase())}
-                  className="bg-white/5 border-white/10 text-white placeholder:text-gray-500 uppercase"
+                  className="uppercase"
                 />
                 {needsClassCode && (
-                  <p className="text-xs text-gray-400">
+                  <p className="text-xs text-muted-foreground">
                     Students in 7th grade and below can only join through their teacher&apos;s class, so your school can give permission.
                   </p>
                 )}
-                <p className="text-xs text-gray-500">Your teacher can see what you ask the AI and the work you turn in.</p>
+                <p className="text-xs text-muted-foreground">Your teacher can see what you ask the AI and the work you turn in.</p>
               </div>
             </div>
           )}
         </div>
 
         {error && (
-          <p className="w-full text-sm text-red-400 bg-red-500/10 p-3 rounded-md">{error}</p>
+          <p className="w-full text-sm text-destructive bg-destructive/10 p-3 rounded-xl">{error}</p>
         )}
 
         <Button
-          className="w-full h-12 text-lg font-semibold bg-blue-600 hover:bg-blue-700 text-white"
+          className="w-full h-12 text-[17px]"
           disabled={!selectedRole || isLoading}
           onClick={handleContinue}
         >
@@ -193,26 +192,26 @@ function RoleCard({
 }) {
   return (
     <Card
-      className={`cursor-pointer border-2 transition-colors ${
-        isSelected ? "border-blue-500 bg-white/10" : "border-white/5 bg-[#111]"
-      } hover:border-blue-500/50`}
+      className={`cursor-pointer transition-[box-shadow,transform] duration-300 hover:scale-[1.01] ${
+        isSelected ? "ring-2 ring-primary" : ""
+      }`}
       onClick={onClick}
     >
       <div className="p-6 flex flex-col items-center text-center space-y-4">
         <div
           className={`w-16 h-16 rounded-full flex items-center justify-center ${
-            isSelected ? "text-blue-500 bg-blue-500/10" : "text-gray-400 bg-white/5"
+            isSelected ? "text-primary bg-primary/10" : "text-muted-foreground bg-muted"
           }`}
         >
           {icon}
         </div>
         <div>
-          <h3 className="text-lg font-bold text-white">{title}</h3>
-          <p className={`text-sm ${isSelected ? "text-blue-400" : "text-gray-500"}`}>
+          <h3 className="text-xl font-semibold">{title}</h3>
+          <p className={`text-sm ${isSelected ? "text-primary" : "text-muted-foreground"}`}>
             {subtitle}
           </p>
         </div>
-        <p className="text-sm text-gray-400 max-w-[250px]">{description}</p>
+        <p className="text-[15px] text-muted-foreground max-w-[260px]">{description}</p>
       </div>
     </Card>
   );

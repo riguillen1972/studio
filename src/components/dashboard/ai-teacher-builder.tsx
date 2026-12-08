@@ -98,10 +98,10 @@ export function AITeacherBuilder({ tier }: AITeacherBuilderProps) {
 
   if (tier !== "max") {
     return (
-      <Card className="border-purple-500/20 bg-purple-500/5">
+      <Card>
         <CardHeader className="text-center pb-2">
-          <div className="mx-auto w-12 h-12 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center mb-2">
-            <Lock className="w-6 h-6 text-purple-600 dark:text-purple-400" />
+          <div className="mx-auto w-12 h-12 rounded-[0.9rem] bg-primary/10 flex items-center justify-center mb-2">
+            <Lock className="w-6 h-6 text-primary" />
           </div>
           <CardTitle className="text-2xl">AI Teacher Avatar</CardTitle>
           <CardDescription className="text-base max-w-lg mx-auto mt-2">
@@ -111,21 +111,21 @@ export function AITeacherBuilder({ tier }: AITeacherBuilderProps) {
         <CardContent className="flex justify-center py-6">
           <ul className="space-y-3 text-sm text-left max-w-sm mx-auto">
             <li className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-purple-500" /> Custom voice and personality
+              <Sparkles className="w-4 h-4 text-primary" /> Custom voice and personality
             </li>
             <li className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-purple-500" /> Adaptive Socratic teaching
+              <Sparkles className="w-4 h-4 text-primary" /> Adaptive Socratic teaching
             </li>
             <li className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-purple-500" /> Real-time confusion detection
+              <Sparkles className="w-4 h-4 text-primary" /> Real-time confusion detection
             </li>
             <li className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-purple-500" /> Post-session analytics reports
+              <Sparkles className="w-4 h-4 text-primary" /> Post-session analytics reports
             </li>
           </ul>
         </CardContent>
         <CardFooter className="flex justify-center pb-8">
-          <Button asChild size="lg" className="bg-purple-600 hover:bg-purple-700 text-white rounded-full">
+          <Button asChild size="lg">
             <Link href="/profile#plans">{tier === "student-max" ? "Switch to Teacher Max to Unlock" : "Upgrade to Max to Unlock"}</Link>
           </Button>
         </CardFooter>
@@ -189,12 +189,12 @@ export function AITeacherBuilder({ tier }: AITeacherBuilderProps) {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-semibold flex items-center gap-2">
-            <Bot className="w-5 h-5 text-purple-500" />
+            <Bot className="w-5 h-5 text-primary" />
             Avatar Character Builder
           </h2>
           <p className="text-sm text-muted-foreground mt-1">Design your custom AI co-teacher for live student sessions.</p>
         </div>
-        <Button onClick={handleSave} disabled={isSaving} className="bg-purple-600 hover:bg-purple-700 text-white">
+        <Button onClick={handleSave} disabled={isSaving}>
           {isSaving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}
           Save Avatar Config
         </Button>
@@ -422,8 +422,8 @@ export function AITeacherBuilder({ tier }: AITeacherBuilderProps) {
               maxLength={2000}
             />
           </div>
-          <div className="md:col-span-2 p-3 bg-purple-500/10 rounded-md border border-purple-500/20 text-sm flex gap-3">
-            <Sparkles className="w-5 h-5 text-purple-500 shrink-0 mt-0.5" />
+          <div className="md:col-span-2 p-3 bg-primary/[0.06] rounded-xl text-sm flex gap-3">
+            <Sparkles className="w-5 h-5 text-primary shrink-0 mt-0.5" />
             <p>Your AI Teacher keeps its answers short in live lessons and never gives away homework or quiz answers.</p>
           </div>
         </CardContent>

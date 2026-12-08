@@ -314,7 +314,7 @@ export function TeacherDashboard({ user, tier }: TeacherDashboardProps) {
                 )}
 
                 {loadError && (
-                    <div className="flex items-center justify-between gap-4 rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">
+                    <div className="flex items-center justify-between gap-4 rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">
                         <span>{loadError}</span>
                         <Button variant="outline" size="sm" onClick={fetchData}>Try again</Button>
                     </div>
@@ -322,7 +322,7 @@ export function TeacherDashboard({ user, tier }: TeacherDashboardProps) {
 
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                     {classes.length === 0 ? (
-                        <div className="col-span-full py-12 text-center text-muted-foreground border rounded-lg border-dashed">
+                        <div className="col-span-full py-12 text-center text-muted-foreground border rounded-[1.125rem] border-dashed">
                             <Users className="mx-auto h-12 w-12 mb-4 opacity-50" />
                             <p>You haven't created any classes yet.</p>
                         </div>
@@ -334,7 +334,7 @@ export function TeacherDashboard({ user, tier }: TeacherDashboardProps) {
                                     {cls.subject && <CardDescription>{cls.subject}</CardDescription>}
                                 </CardHeader>
                                 <CardContent>
-                                    <div className="flex items-center justify-between p-3 bg-muted rounded-md">
+                                    <div className="flex items-center justify-between p-3 bg-muted rounded-xl">
                                         <div className="flex items-center gap-2">
                                             <KeyRound className="h-4 w-4 text-muted-foreground" />
                                             <span className="font-mono font-medium">{cls.join_code}</span>
@@ -509,7 +509,7 @@ export function TeacherDashboard({ user, tier }: TeacherDashboardProps) {
 
                         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                             {contextPacks.length === 0 ? (
-                                <div className="col-span-full py-12 text-center text-muted-foreground border rounded-lg border-dashed">
+                                <div className="col-span-full py-12 text-center text-muted-foreground border rounded-[1.125rem] border-dashed">
                                     <BookOpen className="mx-auto h-12 w-12 mb-4 opacity-50" />
                                     <p>No context packs uploaded yet.</p>
                                 </div>

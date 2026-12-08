@@ -200,10 +200,10 @@ export function LiveSession({ tier, classes, contextPacks }: LiveSessionProps) {
 
   if (tier !== "max") {
     return (
-      <Card className="border-purple-500/20 bg-purple-500/5">
+      <Card>
         <CardHeader className="text-center">
-          <div className="mx-auto w-12 h-12 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center mb-2">
-            <Lock className="w-6 h-6 text-purple-600 dark:text-purple-400" />
+          <div className="mx-auto w-12 h-12 rounded-[0.9rem] bg-primary/10 flex items-center justify-center mb-2">
+            <Lock className="w-6 h-6 text-primary" />
           </div>
           <CardTitle className="text-2xl">Live AI Teacher Sessions</CardTitle>
           <CardDescription className="text-base max-w-lg mx-auto mt-2">
@@ -211,7 +211,7 @@ export function LiveSession({ tier, classes, contextPacks }: LiveSessionProps) {
           </CardDescription>
         </CardHeader>
         <CardFooter className="flex justify-center pb-8">
-          <Button asChild size="lg" className="bg-purple-600 hover:bg-purple-700 text-white rounded-full">
+          <Button asChild size="lg">
             <Link href="/profile#plans">{tier === "student-max" ? "Switch to Teacher Max to Unlock" : "Upgrade to Max to Unlock"}</Link>
           </Button>
         </CardFooter>
@@ -226,8 +226,8 @@ export function LiveSession({ tier, classes, contextPacks }: LiveSessionProps) {
       <Card className="flex flex-col">
         <CardHeader className="flex flex-row items-center justify-between gap-4 space-y-0">
           <div className="flex items-center gap-3">
-            <Avatar className="h-10 w-10 border-2 border-purple-500/50">
-              <AvatarFallback className="bg-purple-600 text-white"><Bot className="h-5 w-5" /></AvatarFallback>
+            <Avatar className="h-10 w-10 ">
+              <AvatarFallback className="bg-primary text-primary-foreground"><Bot className="h-5 w-5" /></AvatarFallback>
             </Avatar>
             <div>
               <CardTitle className="text-lg">{avatarName}</CardTitle>
@@ -266,13 +266,13 @@ export function LiveSession({ tier, classes, contextPacks }: LiveSessionProps) {
               const isSpeaking = voice.speakingTurn === turn;
               return (
                 <div key={i} className="flex items-start gap-2">
-                  <div className="rounded-lg p-3 max-w-[85%] bg-purple-500/10 text-base">
+                  <div className="rounded-[1.25rem] rounded-bl-md px-4 py-2.5 max-w-[85%] bg-muted text-base">
                     <Markdown>{m.text}</Markdown>
                   </div>
                   <Button
                     variant="ghost"
                     size="icon"
-                    className={`shrink-0 h-8 w-8 ${voice.blockedTurn === turn ? "animate-pulse text-purple-600" : ""}`}
+                    className={`shrink-0 h-8 w-8 ${voice.blockedTurn === turn ? "animate-pulse text-primary" : ""}`}
                     title={isSpeaking ? "Stop" : "Play this reply"}
                     onClick={() => (isSpeaking ? voice.stop() : voice.speak(turn, m.text))}
                   >
@@ -285,7 +285,7 @@ export function LiveSession({ tier, classes, contextPacks }: LiveSessionProps) {
           })()}
           {isSending && (
             <div className="flex">
-              <div className="rounded-lg p-3 bg-purple-500/10"><Loader2 className="h-5 w-5 animate-spin" /></div>
+              <div className="rounded-[1.25rem] rounded-bl-md px-4 py-2.5 bg-muted"><Loader2 className="h-5 w-5 animate-spin" /></div>
             </div>
           )}
           <div ref={bottomRef} />
@@ -392,7 +392,7 @@ export function LiveSession({ tier, classes, contextPacks }: LiveSessionProps) {
           </div>
         </CardContent>
         <CardFooter className="flex flex-wrap items-center gap-3">
-          <Button onClick={startSession} disabled={!classId || isStarting || outOfSessions} className="bg-purple-600 hover:bg-purple-700 text-white">
+          <Button onClick={startSession} disabled={!classId || isStarting || outOfSessions}>
             {isStarting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Play className="mr-2 h-4 w-4" />}
             Start session
           </Button>

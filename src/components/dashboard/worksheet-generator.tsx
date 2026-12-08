@@ -136,10 +136,10 @@ export function WorksheetGenerator({ tier, classes, onSaved }: WorksheetGenerato
 
   if (tier !== "max") {
     return (
-      <Card className="border-purple-500/20 bg-purple-500/5">
+      <Card>
         <CardHeader className="text-center">
-          <div className="mx-auto w-12 h-12 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center mb-2">
-            <Lock className="w-6 h-6 text-purple-600 dark:text-purple-400" />
+          <div className="mx-auto w-12 h-12 rounded-[0.9rem] bg-primary/10 flex items-center justify-center mb-2">
+            <Lock className="w-6 h-6 text-primary" />
           </div>
           <CardTitle className="text-2xl">AI Worksheet Maker</CardTitle>
           <CardDescription className="text-base max-w-lg mx-auto mt-2">
@@ -147,7 +147,7 @@ export function WorksheetGenerator({ tier, classes, onSaved }: WorksheetGenerato
           </CardDescription>
         </CardHeader>
         <CardFooter className="flex justify-center pb-8">
-          <Button asChild size="lg" className="bg-purple-600 hover:bg-purple-700 text-white rounded-full">
+          <Button asChild size="lg">
             <Link href="/profile#plans">{tier === "student-max" ? "Switch to Teacher Max to Unlock" : "Upgrade to Max to Unlock"}</Link>
           </Button>
         </CardFooter>
@@ -159,7 +159,7 @@ export function WorksheetGenerator({ tier, classes, onSaved }: WorksheetGenerato
     <div className="space-y-4">
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2"><Sparkles className="h-5 w-5 text-purple-500" /> AI Worksheet Maker</CardTitle>
+          <CardTitle className="flex items-center gap-2"><Sparkles className="h-5 w-5 text-primary" /> AI Worksheet Maker</CardTitle>
           <CardDescription>Tell the AI what you need. You get a worksheet and an answer key you can print or assign.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -199,7 +199,7 @@ export function WorksheetGenerator({ tier, classes, onSaved }: WorksheetGenerato
           </div>
         </CardContent>
         <CardFooter>
-          <Button onClick={generate} disabled={isGenerating || request.trim().length < 5 || !grade} className="bg-purple-600 hover:bg-purple-700 text-white">
+          <Button onClick={generate} disabled={isGenerating || request.trim().length < 5 || !grade}>
             {isGenerating ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
             {worksheet ? "Make a new version" : "Make worksheet"}
           </Button>

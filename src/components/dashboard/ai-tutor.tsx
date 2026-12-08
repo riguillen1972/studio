@@ -167,18 +167,18 @@ export default function AITutor({ careerField }: { careerField?: string }) {
                 }`}
               >
                 {turn.role === "ai" && (
-                    <Avatar className="w-8 h-8 border-2 border-primary/50">
+                    <Avatar className="w-8 h-8">
                         <AvatarFallback className="bg-primary text-primary-foreground">
                             <Bot className="w-5 h-5"/>
                         </AvatarFallback>
                     </Avatar>
                 )}
-                 <div className={`rounded-lg p-3 max-w-[80%] ${
-                    turn.role === 'ai' ? 'bg-secondary' : 'bg-primary text-primary-foreground'
+                 <div className={`rounded-[1.25rem] px-4 py-2.5 max-w-[80%] ${
+                    turn.role === 'ai' ? 'bg-muted rounded-bl-md' : 'bg-primary text-primary-foreground rounded-br-md'
                 }`}>
                     {turn.role === 'ai'
-                      ? <Markdown className="text-sm">{turn.content}</Markdown>
-                      : <p className="text-sm whitespace-pre-wrap break-words">{turn.content}</p>}
+                      ? <Markdown className="text-[15px]">{turn.content}</Markdown>
+                      : <p className="text-[15px] whitespace-pre-wrap break-words">{turn.content}</p>}
                  </div>
                  {turn.role === "user" && (
                      <Avatar className="w-8 h-8">
@@ -191,12 +191,12 @@ export default function AITutor({ careerField }: { careerField?: string }) {
             ))}
              {isLoading && (
                 <div className="flex items-start gap-3">
-                     <Avatar className="w-8 h-8 border-2 border-primary/50">
+                     <Avatar className="w-8 h-8">
                         <AvatarFallback className="bg-primary text-primary-foreground">
                             <Bot className="w-5 h-5"/>
                         </AvatarFallback>
                     </Avatar>
-                    <div className="rounded-lg p-3 bg-secondary">
+                    <div className="rounded-[1.25rem] rounded-bl-md px-4 py-2.5 bg-muted">
                         <Loader2 className="h-5 w-5 animate-spin" />
                     </div>
                 </div>
@@ -205,26 +205,26 @@ export default function AITutor({ careerField }: { careerField?: string }) {
             </div>
         </div>
       </CardContent>
-       <CardFooter className="pt-4 border-t flex-col items-start">
+       <CardFooter className="pt-4 border-t border-border/60 flex-col items-start">
         <div className="mb-4 w-full flex flex-col sm:flex-row gap-4">
             <div className="flex-1">
                 <Label className="mb-2 block">Tutor Mode</Label>
-                <div className="flex gap-2">
+                <div className="flex gap-1 rounded-full bg-muted p-1">
                     <Button
                         type="button"
-                        variant={mode === 'help' ? 'default' : 'outline'}
+                        variant={mode === 'help' ? 'default' : 'ghost'}
                         onClick={() => setMode('help')}
                         size="sm"
-                        className="flex-1"
+                        className="flex-1 rounded-full"
                     >
                         Help Mode
                     </Button>
                     <Button
                         type="button"
-                        variant={mode === 'research' ? 'default' : 'outline'}
+                        variant={mode === 'research' ? 'default' : 'ghost'}
                         onClick={() => setMode('research')}
                         size="sm"
-                        className="flex-1"
+                        className="flex-1 rounded-full"
                         disabled={!researchModeAllowed}
                         title={researchModeAllowed ? undefined : "Research Mode is off for your class"}
                     >

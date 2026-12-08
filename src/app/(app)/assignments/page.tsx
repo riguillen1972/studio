@@ -143,7 +143,7 @@ export default function AssignmentsPage() {
   return (
     <div className="flex flex-col gap-8 h-full">
       <header>
-        <h1 className="text-2xl sm:text-3xl font-bold font-headline tracking-tight flex items-center gap-2">
+        <h1 className="text-3xl sm:text-[2.5rem] sm:leading-[1.1] font-semibold font-headline tracking-[-0.025em] flex items-center gap-2">
           <BookDashed className="w-8 h-8 text-primary" />
           My Assignments
         </h1>

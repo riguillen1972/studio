@@ -201,12 +201,12 @@ export function AppSidebar() {
                     <item.icon />
                     <span>{item.label}</span>
                      {item.tier === 'max' && (
-                        <Badge variant="secondary" className="ml-auto text-xs font-bold tracking-wider border-purple-500/50 text-purple-500 bg-purple-500/10 group-data-[collapsible=icon]:hidden">
+                        <Badge variant="secondary" className="ml-auto text-xs font-bold tracking-wider border-transparent text-foreground bg-muted group-data-[collapsible=icon]:hidden">
                             MAX
                         </Badge>
                      )}
                      {item.tier === 'pro' && (
-                        <Badge variant="secondary" className="ml-auto text-xs font-bold tracking-wider border-blue-500/50 text-blue-500 bg-blue-500/10 group-data-[collapsible=icon]:hidden">
+                        <Badge variant="secondary" className="ml-auto text-xs font-bold tracking-wider border-transparent text-primary bg-primary/10 group-data-[collapsible=icon]:hidden">
                             PRO
                         </Badge>
                      )}

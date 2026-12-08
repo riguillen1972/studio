@@ -153,7 +153,7 @@ export default function TextbookPage() {
             ? <MentorAvatar mentorId={mentorId} size={64} />
             : <Library className="h-10 w-10 text-primary" />}
           <div>
-            <h1 className="text-2xl font-bold font-headline tracking-tight sm:text-3xl">Math Textbook</h1>
+            <h1 className="text-3xl sm:text-[2.5rem] sm:leading-[1.1] font-semibold font-headline tracking-[-0.025em]">Math Textbook</h1>
             <p className="text-muted-foreground">
               {isTeacher
                 ? "Assign lessons to your class. Students read them with their mentor, try each step, and finish a worksheet."

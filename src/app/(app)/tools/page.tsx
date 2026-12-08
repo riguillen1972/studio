@@ -59,7 +59,7 @@ export default function ToolsPage() {
     <>
       <div className="flex flex-col gap-8">
         <header>
-          <h1 className="text-2xl sm:text-3xl font-bold font-headline tracking-tight">
+          <h1 className="text-3xl sm:text-[2.5rem] sm:leading-[1.1] font-semibold font-headline tracking-[-0.025em]">
             AI Tools Library
           </h1>
           <p className="text-muted-foreground mt-1">

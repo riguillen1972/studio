@@ -146,7 +146,7 @@ export default function TeacherGuidePage({ params }: { params: Promise<{ skill: 
           <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-primary print:text-black">
             <NotebookPen className="h-4 w-4" /> Teacher Guide
           </p>
-          <h1 className="text-2xl font-bold font-headline tracking-tight sm:text-3xl">
+          <h1 className="text-3xl sm:text-[2.5rem] sm:leading-[1.1] font-semibold font-headline tracking-[-0.025em]">
             Lesson {place.chapter.number}.{place.lessonInChapter} {guide.title}
           </h1>
           <p className="text-sm text-muted-foreground print:text-black">
