@@ -1,0 +1,736 @@
+{
+  "version": 2,
+  "skill_id": "8.sig-digits-add",
+  "title": "Precision when adding and subtracting",
+  "hook": "You're making trail mix for a hike. You weigh 125.4 g of almonds on one kitchen scale and 38.27 g of dried cranberries on a finer scale. Adding them on a calculator gives 163.67 g—claiming you know the total to the nearest hundredth of a gram, even though your almond measurement stopped at tenths! How do you round a sum or difference so your answer is honest about its precision?",
+  "goal": "I can add and subtract measurements and round the result to match the least precise decimal place.",
+  "vocabulary": [
+    {
+      "term": "least precise decimal place",
+      "meaning": "the largest place value (leftmost ending place) among the measurements being added or subtracted",
+      "example": "In 12.6 cm + 3.47 cm, 12.6 ends in tenths and 3.47 ends in hundredths, so tenths is the least precise decimal place."
+    },
+    {
+      "term": "precision of a measurement",
+      "meaning": "how fine the unit of a measurement is, shown by the place value of its rightmost significant digit",
+      "example": "3.47 cm (hundredths) is more precise than 12.6 cm (tenths)."
+    },
+    {
+      "term": "trailing zero",
+      "meaning": "a zero at the right end of a decimal number after the decimal point",
+      "example": "In 14.20 m - 5.10 m = 9.10 m, the trailing zero shows the result is known to the hundredths place."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Round 0.004862 to 2 significant digits.",
+      "kind": "numeric",
+      "answer": "0.0049",
+      "hints": [
+        "Leading zeros before 4 do not count as significant digits. Start counting at 4.",
+        "The second significant digit is 8, and the deciding digit after it is 6."
+      ],
+      "solution": [
+        "Start counting at the first nonzero digit: 4 (1st), 8 (2nd). Keep 0.00 as placeholders.",
+        "The deciding digit after 8 is 6 (5 or more), so round 8 up to 9: 0.0049."
+      ],
+      "wrong": [
+        {
+          "answer": "0.0048",
+          "feedback": "Look at the deciding digit after 8: 6 is 5 or more, so round 8 up."
+        },
+        {
+          "answer": "0.005",
+          "feedback": "0.005 has only 1 significant digit. Keep two significant digits starting at 4."
+        },
+        {
+          "answer": "0.01",
+          "feedback": "Leading zeros in 0.00 do not count as significant digits—start counting at 4."
+        }
+      ]
+    },
+    {
+      "question": "A science-fair thermometer measures water whose true temperature is 25.0 °C three times, giving 21.2 °C, 21.2 °C, and 21.1 °C. Which describes these readings?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Precise, but not accurate",
+        "Accurate, but not precise",
+        "Both accurate and precise",
+        "Neither accurate nor precise"
+      ],
+      "answer": "Precise, but not accurate",
+      "hints": [
+        "Check whether the three readings agree closely with one another (precision) and whether they are close to 25.0 °C (accuracy).",
+        "21.2 °C, 21.2 °C, and 21.1 °C are within 0.1 °C of each other, yet nearly 4 °C below 25.0 °C."
+      ],
+      "solution": [
+        "The three readings are tightly clustered within 0.1 °C, so the thermometer is precise.",
+        "They are almost 4 °C away from the true 25.0 °C temperature, so they are not accurate."
+      ],
+      "wrong": [
+        {
+          "answer": "Accurate, but not precise",
+          "feedback": "You swapped the two ideas: closeness to each other is precision, while closeness to 25.0 °C is accuracy."
+        },
+        {
+          "answer": "Both accurate and precise",
+          "feedback": "The readings agree with each other, yet 21.2 °C is nearly 4 °C away from the true 25.0 °C."
+        },
+        {
+          "answer": "Neither accurate nor precise",
+          "feedback": "Notice how tightly 21.2 °C, 21.2 °C, and 21.1 °C agree with one another—tight agreement means high precision."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Rounding sums and differences by place value",
+      "read": [
+        "When you add or subtract measurements, you do **not** count the total number of significant digits. Instead, you line up the decimal points and look at the **place value** where each measurement stops.",
+        "Suppose you add `12.6 cm + 3.47 cm`. Because `12.6 cm` stops at the tenths place, you have no idea what digit belongs in its hundredths place! That uncertainty carries straight into the sum `16.07 cm`, so you can only trust the answer to the **tenths** place: `16.1 cm`.",
+        "Here is the **addition and subtraction rule**: compute the full sum or difference first, then round your answer to the **least precise decimal place** (the leftmost ending place among the measurements)."
+      ],
+      "model": {
+        "caption": "Finding the least precise place when adding or subtracting",
+        "rows": [
+          ["Expression", "Ending place of each", "Least precise place", "Raw result", "Rounded answer"],
+          ["12.6 cm + 3.47 cm", "tenths and hundredths", "tenths", "16.07 cm", "16.1 cm"],
+          ["8.42 m - 2.1 m", "hundredths and tenths", "tenths", "6.32 m", "6.3 m"],
+          ["104.5 g + 12.348 g", "tenths and thousandths", "tenths", "116.848 g", "116.8 g"]
+        ]
+      },
+      "example": {
+        "problem": "You weigh 125.4 g of almonds and 38.27 g of dried cranberries. Find the total mass rounded to the correct precision.",
+        "steps": [
+          {
+            "say": "Find the ending place of each measurement: 125.4 g stops at tenths, and 38.27 g stops at hundredths.",
+            "why": "Tenths is farther left than hundredths, so tenths is the least precise decimal place."
+          },
+          {
+            "say": "Add the two measurements: 125.4 + 38.27 = 163.67 g.",
+            "why": "Always compute the full sum before rounding."
+          },
+          {
+            "say": "Round 163.67 g to the tenths place: the 7 in the hundredths place rounds 6 up to 7, giving 163.7 g.",
+            "why": "Stopping at the tenths place matches the precision of 125.4 g."
+          }
+        ],
+        "answer": "The total mass is 163.7 g."
+      },
+      "try_it": [
+        {
+          "question": "Add 14.8 cm + 5.36 cm. Round your answer to the correct precision (in cm).",
+          "kind": "numeric",
+          "answer": "20.2",
+          "hints": [
+            "14.8 ends in tenths and 5.36 ends in hundredths. Which place is less precise?",
+            "Add 14.8 + 5.36 = 20.16, then round to the tenths place."
+          ],
+          "solution": [
+            "14.8 ends in tenths; 5.36 ends in hundredths → round to tenths.",
+            "14.8 + 5.36 = 20.16.",
+            "The 6 in the hundredths place rounds 1 up to 2: 20.2."
+          ],
+          "wrong": [
+            {
+              "answer": "20.16",
+              "feedback": "20.16 goes to hundredths, yet 14.8 stops at tenths. Round to the least precise decimal place."
+            },
+            {
+              "answer": "20.1",
+              "feedback": "Check the hundredths digit in 20.16: 6 is 5 or more, so round the tenths digit up."
+            },
+            {
+              "answer": "20",
+              "feedback": "Both measurements have at least one decimal place, so keep the tenths place instead of rounding to ones."
+            }
+          ]
+        },
+        {
+          "question": "Subtract 18.74 L - 6.3 L. Round your answer to the correct precision (in L).",
+          "kind": "numeric",
+          "answer": "12.4",
+          "hints": [
+            "Compare the ending places of 18.74 (hundredths) and 6.3 (tenths).",
+            "Subtract 18.74 - 6.3 first, then round the difference to the tenths place."
+          ],
+          "solution": [
+            "18.74 ends in hundredths and 6.3 ends in tenths → tenths is less precise.",
+            "18.74 - 6.3 = 12.44.",
+            "The 4 in the hundredths place is less than 5, so 12.44 rounds to 12.4."
+          ],
+          "wrong": [
+            {
+              "answer": "12.44",
+              "feedback": "6.3 only goes to tenths, so your difference cannot keep the hundredths digit."
+            },
+            {
+              "answer": "12",
+              "feedback": "Counting 2 significant digits in 6.3 is the rule for × and ÷. For subtracting, round to the tenths place."
+            },
+            {
+              "answer": "12.5",
+              "feedback": "Look at the hundredths digit in 12.44: 4 is less than 5, so the tenths digit stays the same."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice the contrast: multiplying counts significant digits, while adding and subtracting line up decimal places and stop at the leftmost ending place!"
+    },
+    {
+      "heading": "Whole numbers, placeholder zeros, and trailing zeros",
+      "read": [
+        "What if one measurement is a whole number like `45 m`? Its rightmost significant digit is in the **ones** place, which is less precise than tenths (`3.7 m`). So `45 m + 3.7 m = 48.7 m` rounds to the nearest whole number: `49 m`.",
+        "Watch out for whole numbers with **placeholder zeros**, such as `1,200 m`. Without a decimal point, those trailing zeros are placeholders, so `1,200 m` stops at the **hundreds** place! Adding `1,200 m + 85 m = 1,285 m` must round to the nearest hundred: `1,300 m`.",
+        "On the flip side, if adding or subtracting creates a **trailing zero** at your target decimal place, keep it! For example, `9.45 s - 2.15 s = 7.30 s`: both measurements go to hundredths, so writing `7.30 s` shows that precision."
+      ],
+      "model": {
+        "caption": "Whole numbers, placeholder zeros, and trailing zeros",
+        "rows": [
+          ["Expression", "Least precise place", "Raw result", "Final answer"],
+          ["45 m + 3.7 m", "ones (from 45)", "48.7 m", "49 m"],
+          ["1,200 m + 85 m", "hundreds (from 1,200)", "1,285 m", "1,300 m"],
+          ["9.45 s - 2.15 s", "hundredths (both)", "7.3 s", "7.30 s"],
+          ["14.0 kg + 3.24 kg", "tenths (from 14.0)", "17.24 kg", "17.2 kg"]
+        ]
+      },
+      "example": {
+        "problem": "A trail crew lays 1,400 m of gravel on the main loop and 145 m on a side path. Find the total length rounded to the correct precision.",
+        "steps": [
+          {
+            "say": "Find the precision of each measurement: 1,400 m has no decimal point, so its rightmost significant digit (4) is in the hundreds place. 145 m ends in the ones place.",
+            "why": "Hundreds is less precise than ones, so the total must be rounded to the nearest hundred."
+          },
+          {
+            "say": "Add the two lengths: 1,400 + 145 = 1,545 m.",
+            "why": "Find the raw sum first."
+          },
+          {
+            "say": "Round 1,545 m to the nearest hundred: the tens digit 4 is less than 5, so it rounds to 1,500 m.",
+            "why": "1,500 m shows precision to the hundreds place, matching 1,400 m."
+          }
+        ],
+        "answer": "The total length is 1,500 m."
+      },
+      "try_it": [
+        {
+          "question": "Subtract 76 m - 14.38 m. Round your answer to the correct precision (in m).",
+          "kind": "numeric",
+          "answer": "62",
+          "hints": [
+            "76 ends in the ones place, while 14.38 ends in the hundredths place.",
+            "Compute 76 - 14.38 = 61.62, then round to the nearest whole number (ones place)."
+          ],
+          "solution": [
+            "76 is precise to the ones place; 14.38 is precise to hundredths → round to ones.",
+            "76 - 14.38 = 61.62.",
+            "The tenths digit is 6 (5 or more), so round up to 62."
+          ],
+          "wrong": [
+            {
+              "answer": "61.62",
+              "feedback": "76 has no decimal places, so the difference must be rounded to the ones place."
+            },
+            {
+              "answer": "61.6",
+              "feedback": "Look at 76: it ends in the ones place, not tenths."
+            },
+            {
+              "answer": "61",
+              "feedback": "Check the tenths digit in 61.62: 6 is 5 or more, so round 61 up."
+            }
+          ]
+        },
+        {
+          "question": "Subtract 15.80 g - 4.30 g and choose the answer written with the correct precision.",
+          "kind": "multiple_choice",
+          "choices": [
+            "11.50 g",
+            "11.5 g",
+            "11.500 g",
+            "12 g"
+          ],
+          "answer": "11.50 g",
+          "hints": [
+            "Both 15.80 and 4.30 end in the hundredths place (trailing zeros after a decimal point are significant).",
+            "Write the difference so it also ends in the hundredths place."
+          ],
+          "solution": [
+            "15.80 g and 4.30 g are both measured to the hundredths place.",
+            "15.80 - 4.30 = 11.50 g. Keep the trailing zero so the answer shows hundredths precision."
+          ],
+          "wrong": [
+            {
+              "answer": "11.5 g",
+              "feedback": "11.5 g shows only tenths precision, even though both measurements went to hundredths."
+            },
+            {
+              "answer": "11.500 g",
+              "feedback": "11.500 g claims thousandths precision, which neither measurement had."
+            },
+            {
+              "answer": "12 g",
+              "feedback": "Both measurements are precise to hundredths, so there is no need to round to whole grams."
+            }
+          ]
+        }
+      ],
+      "mentor": "A calculator drops trailing zeros like the 0 in 11.50, and ignores placeholder zeros like in 1,400. Your job is to put precision back in!"
+    },
+    {
+      "heading": "Unit conversions and multi-step problems",
+      "read": [
+        "You can't compare decimal places when two measurements have **different units**. Always **convert to the same unit first**, keeping track of each measurement's real precision—for example, `55 cm` becomes `0.55 m` (precise to hundredths of a meter).",
+        "When a problem has **three or more measurements**, follow one crucial habit: **do all the adding and subtracting before rounding**. Rounding after every step can push your final digit off by 1 in the last place!",
+        "Once you have the final raw sum or difference, look back at all the measurements in that unit and round **once** to the least precise place."
+      ],
+      "model": {
+        "caption": "Converting units first and keeping extra digits until the end",
+        "rows": [
+          ["Problem", "Same-unit values", "Least precise place", "Raw result", "Final answer"],
+          ["2.8 m - 0.64 m - 55 cm", "2.8 - 0.64 - 0.55 m", "tenths (from 2.8 m)", "1.61 m", "1.6 m"],
+          ["12.4 g + 8.73 g + 4.74 g", "12.4 + 8.73 + 4.74 g", "tenths (from 12.4 g)", "25.87 g", "25.9 g"]
+        ]
+      },
+      "example": {
+        "problem": "A carpenter starts with a 2.8 m plank and cuts off two pieces measuring 0.64 m and 55 cm. How much plank is left, in meters, rounded to the correct precision?",
+        "steps": [
+          {
+            "say": "Convert 55 cm to meters: 55 ÷ 100 = 0.55 m.",
+            "why": "Every measurement must be in meters before you subtract or compare decimal places."
+          },
+          {
+            "say": "Subtract all pieces without rounding early: 2.8 - 0.64 = 2.16, and 2.16 - 0.55 = 1.61 m.",
+            "why": "If you rounded 2.16 to 2.2 first, you would get 2.2 - 0.55 = 1.65 → 1.7 m, which is off!"
+          },
+          {
+            "say": "Find the least precise place: 2.8 m ends in tenths, while 0.64 m and 0.55 m end in hundredths. Round 1.61 m to tenths: 1.6 m.",
+            "why": "Tenths is the least precise place among the measurements in meters."
+          }
+        ],
+        "answer": "There is 1.6 m of plank left."
+      },
+      "try_it": [
+        {
+          "question": "Add 3.6 m + 48 cm. Give your answer in meters, rounded to the correct precision.",
+          "kind": "numeric",
+          "answer": "4.1",
+          "hints": [
+            "First convert 48 cm to meters by dividing by 100.",
+            "Add 3.6 + 0.48 = 4.08, then round to the least precise decimal place."
+          ],
+          "solution": [
+            "Convert 48 cm = 0.48 m.",
+            "Add: 3.6 + 0.48 = 4.08 m.",
+            "3.6 stops at tenths (less precise than hundredths), so round 4.08 to tenths: 4.1."
+          ],
+          "wrong": [
+            {
+              "answer": "4.08",
+              "feedback": "3.6 m is measured only to tenths, so round the sum to the tenths place."
+            },
+            {
+              "answer": "51.6",
+              "feedback": "You added meters and centimeters directly! Convert 48 cm to 0.48 m first."
+            },
+            {
+              "answer": "4.0",
+              "feedback": "Check the hundredths digit in 4.08: 8 is 5 or more, so round the tenths digit up."
+            }
+          ]
+        },
+        {
+          "question": "A chef mixes 12.4 g of salt, 8.73 g of pepper, and 4.74 g of garlic powder. Find the total mass in grams, rounded to the correct precision.",
+          "kind": "numeric",
+          "answer": "25.9",
+          "hints": [
+            "Add all three masses first without rounding in the middle.",
+            "12.4 + 8.73 + 4.74 = 25.87. Round once to the least precise place (tenths)."
+          ],
+          "solution": [
+            "Add all three values: 12.4 + 8.73 + 4.74 = 25.87 g.",
+            "12.4 ends in tenths (least precise), so round 25.87 to tenths: 25.9."
+          ],
+          "wrong": [
+            {
+              "answer": "25.8",
+              "feedback": "Did you round after the first addition? Keep all digits until the very end before rounding!"
+            },
+            {
+              "answer": "25.87",
+              "feedback": "12.4 g stops at tenths, so the total must be rounded to the tenths place."
+            },
+            {
+              "answer": "26",
+              "feedback": "Round to the tenths place (matching 12.4 g), not to the nearest whole gram."
+            }
+          ]
+        }
+      ],
+      "mentor": "Two golden habits in science and shop class: match your units before adding, and save all rounding for the final step."
+    }
+  ],
+  "mistake": {
+    "problem": "Elena added 12.64 m + 0.8 m.",
+    "work": [
+      "12.64 has 4 significant digits, and 0.8 has 1 significant digit.",
+      "12.64 + 0.8 = 13.44",
+      "Round 13.44 to 1 significant digit: 10 m"
+    ],
+    "what_went_wrong": "Elena used the multiplication/division rule (counting significant digits) instead of the addition/subtraction rule (matching decimal places). Counting 1 significant digit turned 13.44 m into 10 m!",
+    "fix": "Line up decimal places: 12.64 stops at hundredths and 0.8 stops at tenths. Tenths is the least precise decimal place, so round 13.44 m to the tenths place: 13.4 m."
+  },
+  "summary": [
+    "To add or subtract measurements, compute the raw result first, then round to the least precise decimal place (the leftmost ending place among the values).",
+    "Watch for whole numbers with placeholder zeros (like 1,400 ending in hundreds) and keep trailing zeros after a decimal point when your target place lands on 0 (like 11.50).",
+    "In unit-conversion or multi-step problems, convert to the same unit first and wait until the final step to round."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Add 7.34 g + 12.8 g. Round your answer to the correct precision (in g).",
+      "kind": "numeric",
+      "answer": "20.1",
+      "hints": [
+        "7.34 ends in hundredths and 12.8 ends in tenths.",
+        "Add 7.34 + 12.8 first, then round the sum to the tenths place."
+      ],
+      "solution": [
+        "12.8 ends in tenths (least precise place).",
+        "7.34 + 12.8 = 20.14 → rounds to 20.1."
+      ],
+      "wrong": [
+        {
+          "answer": "20.14",
+          "feedback": "12.8 g stops at tenths, so round the sum to the tenths place."
+        },
+        {
+          "answer": "20",
+          "feedback": "Round to the tenths place to match 12.8 g, not to the ones place."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Subtract 45.62 m - 18.2 m. Round your answer to the correct precision (in m).",
+      "kind": "numeric",
+      "answer": "27.4",
+      "hints": [
+        "Which measurement has the least precise decimal place?",
+        "Subtract 45.62 - 18.2 first, then round to the tenths place."
+      ],
+      "solution": [
+        "18.2 ends in tenths (least precise place).",
+        "45.62 - 18.2 = 27.42 → rounds to 27.4."
+      ],
+      "wrong": [
+        {
+          "answer": "27.42",
+          "feedback": "18.2 m stops at tenths, so drop the hundredths digit by rounding to tenths."
+        },
+        {
+          "answer": "27",
+          "feedback": "Keep the tenths place, because both measurements are precise to at least tenths."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Add 320 g + 18.6 g. Round your answer to the correct precision (in g).",
+      "kind": "numeric",
+      "answer": "340",
+      "hints": [
+        "In 320 g (no decimal point), the trailing 0 is a placeholder, so the last significant digit is 2 in the tens place.",
+        "Add 320 + 18.6 = 338.6, then round to the nearest ten."
+      ],
+      "solution": [
+        "320 ends in the tens place; 18.6 ends in tenths → least precise place is tens.",
+        "320 + 18.6 = 338.6.",
+        "Round 338.6 to the nearest ten (8 rounds 3 up to 4): 340."
+      ],
+      "wrong": [
+        {
+          "answer": "338.6",
+          "feedback": "320 g has no decimal places and isn't even precise to the ones place—round to the tens place."
+        },
+        {
+          "answer": "339",
+          "feedback": "In 320 (with no decimal point), the 0 is a placeholder, so 320 is only precise to the tens place, not ones."
+        },
+        {
+          "answer": "300",
+          "feedback": "Round to the tens place (matching the 2 in 320), not the hundreds place."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Subtract 16.40 L - 5.20 L and choose the answer written with the correct precision.",
+      "kind": "multiple_choice",
+      "choices": [
+        "11.20 L",
+        "11.2 L",
+        "11 L",
+        "11.200 L"
+      ],
+      "answer": "11.20 L",
+      "hints": [
+        "Both 16.40 L and 5.20 L end in the hundredths place.",
+        "Make sure your answer also ends in the hundredths place."
+      ],
+      "solution": [
+        "Both measurements go to the hundredths place.",
+        "16.40 - 5.20 = 11.20 L, keeping the trailing zero in the hundredths place."
+      ],
+      "wrong": [
+        {
+          "answer": "11.2 L",
+          "feedback": "11.2 L stops at tenths, losing the hundredths precision shared by both measurements."
+        },
+        {
+          "answer": "11 L",
+          "feedback": "Both measurements are precise to hundredths, not whole liters."
+        },
+        {
+          "answer": "11.200 L",
+          "feedback": "11.200 L claims thousandths precision, which neither measurement had."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Maya bikes 18.6 km on Saturday and 9.74 km on Sunday. What is her total distance for the weekend in kilometers, rounded to the correct precision?",
+      "kind": "numeric",
+      "answer": "28.3",
+      "hints": [
+        "Add 18.6 + 9.74 first.",
+        "18.6 ends in tenths and 9.74 ends in hundredths. Round the sum to tenths."
+      ],
+      "solution": [
+        "18.6 + 9.74 = 28.34 km.",
+        "18.6 stops at tenths (least precise), so round 28.34 to tenths: 28.3."
+      ],
+      "wrong": [
+        {
+          "answer": "28.34",
+          "feedback": "18.6 km stops at tenths, so round the total to the tenths place."
+        },
+        {
+          "answer": "28",
+          "feedback": "Counting 2 significant digits in 9.74 is for × and ÷. For adding, round to the tenths place."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A beaker starts with 85.0 mL of water. You pour in 14.62 mL, and then 3.4 mL spills out. How many milliliters of water remain, rounded to the correct precision?",
+      "kind": "numeric",
+      "answer": "96.2",
+      "hints": [
+        "Compute 85.0 + 14.62 - 3.4 without rounding in between.",
+        "Find the least precise decimal place among 85.0, 14.62, and 3.4, then round the raw result to that place."
+      ],
+      "solution": [
+        "85.0 + 14.62 - 3.4 = 96.22 mL.",
+        "85.0 and 3.4 both stop at tenths, while 14.62 stops at hundredths.",
+        "Round 96.22 to tenths: 96.2."
+      ],
+      "wrong": [
+        {
+          "answer": "96.22",
+          "feedback": "85.0 mL and 3.4 mL stop at tenths, so round the final volume to tenths."
+        },
+        {
+          "answer": "96",
+          "feedback": "Look closely at 85.0 mL and 3.4 mL: both end in the tenths place, not ones."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A craft ribbon is 2.5 m long. You cut off 65 cm for a gift box and 0.48 m for a greeting card. How many meters of ribbon are left, rounded to the correct precision?",
+      "kind": "numeric",
+      "answer": "1.4",
+      "hints": [
+        "Convert 65 cm to meters first (65 ÷ 100 = 0.65 m).",
+        "Subtract 2.5 - 0.65 - 0.48 = 1.37, then round to the least precise decimal place."
+      ],
+      "solution": [
+        "Convert 65 cm = 0.65 m.",
+        "Subtract without rounding early: 2.5 - 0.65 - 0.48 = 1.37 m.",
+        "2.5 m stops at tenths (least precise), so round 1.37 to tenths: 1.4."
+      ],
+      "wrong": [
+        {
+          "answer": "1.37",
+          "feedback": "2.5 m ends in tenths, so round your final answer to the tenths place."
+        },
+        {
+          "answer": "1.3",
+          "feedback": "Check the hundredths digit in 1.37: 7 is 5 or more, so round 3 up to 4."
+        },
+        {
+          "answer": "1",
+          "feedback": "Keep the tenths place to match 2.5 m rather than rounding to whole meters."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does 18.42 m + 0.9 m equal 19.3 m instead of 20 m?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Addition rounds to the least precise decimal place (tenths), not to the fewest significant digits (1 significant digit).",
+        "0.9 m has two digits, so you keep two digits after the decimal point.",
+        "You always round sums to the nearest whole number, and 19.3 is closer to 19.",
+        "The larger number 18.42 m controls the precision of every sum."
+      ],
+      "answer": "Addition rounds to the least precise decimal place (tenths), not to the fewest significant digits (1 significant digit).",
+      "hints": [
+        "Compare the addition/subtraction rule with the multiplication/division rule.",
+        "Where does 0.9 m stop in place value?"
+      ],
+      "solution": [
+        "For addition and subtraction, align place values: 18.42 stops at hundredths and 0.9 stops at tenths.",
+        "Tenths is the least precise place, so 19.32 rounds to 19.3 m. (20 m comes from wrongly keeping 1 significant digit.)"
+      ],
+      "wrong": [
+        {
+          "answer": "0.9 m has two digits, so you keep two digits after the decimal point.",
+          "feedback": "0.9 m has only one digit after the decimal point (tenths), which is why 19.3 m has one decimal place."
+        },
+        {
+          "answer": "You always round sums to the nearest whole number, and 19.3 is closer to 19.",
+          "feedback": "We keep the tenths place here because both measurements are known to at least tenths."
+        },
+        {
+          "answer": "The larger number 18.42 m controls the precision of every sum.",
+          "feedback": "The least precise measurement (here 0.9 m, stopping at tenths) always limits the sum."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Three students add 3,400 km + 165 km + 48 km = 3,613 km. Who rounded correctly, and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Noah wrote 3,600 km, because 3,400 is precise only to the hundreds place.",
+        "Ava wrote 3,613 km, because all three numbers are whole numbers ending in the ones place.",
+        "Leo wrote 3,610 km, because 3,400 has a zero in the tens place.",
+        "Mia wrote 4,000 km, because you keep 1 significant digit."
+      ],
+      "answer": "Noah wrote 3,600 km, because 3,400 is precise only to the hundreds place.",
+      "hints": [
+        "In 3,400 (with no decimal point), which digits are significant and which are placeholders?",
+        "The rightmost significant digit of 3,400 is 4, in the hundreds place."
+      ],
+      "solution": [
+        "In 3,400 (no decimal point), the trailing zeros are placeholders, so 3,400 is precise only to the hundreds place.",
+        "Rounding 3,613 km to the hundreds place gives 3,600 km."
+      ],
+      "wrong": [
+        {
+          "answer": "Ava wrote 3,613 km, because all three numbers are whole numbers ending in the ones place.",
+          "feedback": "In 3,400 without a decimal point, the last two zeros are placeholders—3,400 is not known to the ones place."
+        },
+        {
+          "answer": "Leo wrote 3,610 km, because 3,400 has a zero in the tens place.",
+          "feedback": "Both zeros in 3,400 are placeholders, so the last significant digit is 4 in the hundreds place."
+        },
+        {
+          "answer": "Mia wrote 4,000 km, because you keep 1 significant digit.",
+          "feedback": "3,400 has 2 significant digits, and addition uses place value (hundreds), not significant-digit count."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Round 68,420 to 2 significant digits.",
+      "kind": "numeric",
+      "answer": "68000",
+      "hints": [
+        "Count 2 significant digits from the left: 6 (1st) and 8 (2nd).",
+        "Look at the 4 after 8, then replace the remaining digits with placeholder zeros."
+      ],
+      "solution": [
+        "The first two significant digits are 6 and 8.",
+        "The deciding digit is 4 (less than 5), so 8 stays 8, and the remaining digits become placeholder zeros: 68000 (68,000)."
+      ],
+      "wrong": [
+        {
+          "answer": "68",
+          "feedback": "68 is a thousand times too small! Use placeholder zeros so 6 stays in the ten-thousands place."
+        },
+        {
+          "answer": "69000",
+          "feedback": "Check the deciding digit after 8: 4 is less than 5, so 8 stays 8."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Four students measure the width of a doorway. Which measurement is the most precise?",
+      "kind": "multiple_choice",
+      "choices": [
+        "1.240 m",
+        "1.24 m",
+        "1.2 m",
+        "1 m"
+      ],
+      "answer": "1.240 m",
+      "hints": [
+        "Precision depends on how fine the unit of measurement is.",
+        "Compare ones, tenths, hundredths, and thousandths."
+      ],
+      "solution": [
+        "1 m is measured to the nearest 1 m, 1.2 m to 0.1 m, 1.24 m to 0.01 m, and 1.240 m to 0.001 m (thousandths).",
+        "Thousandths is the finest unit, so 1.240 m is the most precise."
+      ],
+      "wrong": [
+        {
+          "answer": "1.24 m",
+          "feedback": "1.24 m stops at hundredths (0.01 m). Check if another choice goes to an even finer decimal place."
+        },
+        {
+          "answer": "1.2 m",
+          "feedback": "1.2 m stops at tenths (0.1 m), which is coarser than hundredths or thousandths."
+        },
+        {
+          "answer": "1 m",
+          "feedback": "1 m is rounded to the nearest whole meter, which is the least precise choice."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "An empty shipping crate is weighed to the nearest 10 kg as 140 kg. You load three boxes measured on a finer scale as 12.64 kg, 8.7 kg, and 15.38 kg. What is the total mass in kilograms, rounded to the correct precision?",
+      "kind": "numeric",
+      "answer": "180",
+      "hints": [
+        "Add all four masses without rounding early: 140 + 12.64 + 8.7 + 15.38.",
+        "The crate is measured only to the nearest 10 kg (tens place). Round the raw total 176.72 kg to that place."
+      ],
+      "solution": [
+        "Add all four masses: 140 + 12.64 + 8.7 + 15.38 = 176.72 kg.",
+        "140 kg is precise only to the tens place, which is less precise than ones, tenths, or hundredths.",
+        "Round 176.72 kg to the nearest ten: 180."
+      ],
+      "wrong": [
+        {
+          "answer": "176.72",
+          "feedback": "140 kg is known only to the nearest 10 kg, so the total cannot keep decimal places."
+        },
+        {
+          "answer": "176.7",
+          "feedback": "8.7 kg ends in tenths, yet 140 kg is even less precise—it stops at the tens place."
+        },
+        {
+          "answer": "177",
+          "feedback": "140 kg is measured to the nearest 10 kg, not the nearest 1 kg. Round to the tens place."
+        }
+      ]
+    }
+  ]
+}

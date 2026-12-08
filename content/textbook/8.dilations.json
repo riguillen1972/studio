@@ -1,0 +1,771 @@
+{
+  "version": 2,
+  "skill_id": "8.dilations",
+  "title": "Dilations",
+  "hook": "When you pinch-to-zoom a photo on a tablet, every point on the screen stretches outward from the center—keeping the exact same shape while changing the size! On a coordinate grid, we call that resize a dilation. If a triangle's corner is at (-6, 9) and you dilate it by a scale factor of 2/3 centered at (0, 0), where does the corner land—and how can you tell from the coordinates alone whether a figure grew or shrank?",
+  "goal": "I can find the image of a point after a dilation centered at the origin, find the scale factor from coordinates, and tell whether a dilation is an enlargement or a reduction.",
+  "vocabulary": [
+    {
+      "term": "dilation",
+      "meaning": "a transformation that enlarges or reduces a figure by multiplying distances from a fixed center point by the same scale factor",
+      "example": "Dilating (3, 4) by scale factor 2 centered at the origin gives (6, 8)."
+    },
+    {
+      "term": "scale factor (k)",
+      "meaning": "the positive multiplier that scales every coordinate (and side length) during a dilation",
+      "example": "If (4, 6) dilates to (10, 15), the scale factor is 10 ÷ 4 = 2.5."
+    },
+    {
+      "term": "enlargement",
+      "meaning": "a dilation that makes a figure larger, with a scale factor greater than 1 (k > 1)",
+      "example": "A dilation with scale factor 3 or 5/4 is an enlargement."
+    },
+    {
+      "term": "reduction",
+      "meaning": "a dilation that makes a figure smaller, with a scale factor between 0 and 1 (0 < k < 1)",
+      "example": "A dilation with scale factor 1/2 or 0.75 is a reduction."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "What is the image of (4, -5) after a reflection across the y-axis?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(-4, -5)",
+        "(4, 5)",
+        "(-4, 5)",
+        "(-5, 4)"
+      ],
+      "answer": "(-4, -5)",
+      "hints": [
+        "Across the y-axis, keep y the same and flip the sign of x.",
+        "Use the rule (x, y) → (-x, y)."
+      ],
+      "solution": [
+        "Negate x = 4 to get -4, and keep y = -5.",
+        "The image is (-4, -5)."
+      ],
+      "wrong": [
+        {
+          "answer": "(4, 5)",
+          "feedback": "(4, 5) reflects across the x-axis. Across the y-axis, keep y and negate x."
+        },
+        {
+          "answer": "(-4, 5)",
+          "feedback": "Flipping both signs is a 180° rotation, not a reflection across the y-axis."
+        },
+        {
+          "answer": "(-5, 4)",
+          "feedback": "Reflecting across an axis never swaps the x and y numbers."
+        }
+      ]
+    },
+    {
+      "question": "On a park trail map with scale 1 inch = 25 feet, a footbridge measures 2.4 inches on the map. What is the actual length of the bridge, in feet?",
+      "kind": "numeric",
+      "answer": "60",
+      "hints": [
+        "Each 1 inch on the map stands for 25 actual feet.",
+        "Multiply 2.4 × 25."
+      ],
+      "solution": [
+        "2.4 × 25 = 60 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "27.4",
+          "feedback": "Use multiplication (2.4 × 25), not addition, to scale map inches to actual feet."
+        },
+        {
+          "answer": "6",
+          "feedback": "Check the decimal point when multiplying 2.4 × 25: 2 × 25 = 50, so the answer must be more than 50."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Finding the image of a point under a dilation",
+      "read": [
+        "Translations, reflections, and rotations keep a figure the exact same size. A **dilation** is different: it stretches or shrinks a figure while keeping its shape.",
+        "When a dilation is centered at the origin `(0, 0)` with **scale factor** `k`, you **multiply both coordinates by k**: `(x, y) → (kx, ky)`.",
+        "Notice that `k` can be a whole number, a decimal, or a fraction—and if a coordinate is negative, multiplying by a positive scale factor keeps it negative (staying in the same quadrant)."
+      ],
+      "model": {
+        "caption": "Applying the dilation rule (x, y) → (kx, ky)",
+        "rows": [
+          ["Preimage", "Scale factor k", "Multiply both coordinates by k", "Image"],
+          ["(2, -5)", "3", "(3 × 2, 3 × -5)", "(6, -15)"],
+          ["(-8, 6)", "1/2", "(1/2 × -8, 1/2 × 6)", "(-4, 3)"],
+          ["(4, -2)", "1.5", "(1.5 × 4, 1.5 × -2)", "(6, -3)"]
+        ]
+      },
+      "example": {
+        "problem": "A logo corner is at P(-6, 9) on a design grid. Find its image P' after a dilation centered at the origin with scale factor 2/3.",
+        "steps": [
+          {
+            "say": "Write the dilation rule for k = 2/3: (x, y) → (2/3 x, 2/3 y).",
+            "why": "Every dilation centered at the origin multiplies both x and y by the scale factor."
+          },
+          {
+            "say": "Multiply the x-coordinate: 2/3 × (-6) = -12/3 = -4.",
+            "why": "A positive scale factor times a negative coordinate stays negative."
+          },
+          {
+            "say": "Multiply the y-coordinate: 2/3 × 9 = 18/3 = 6.",
+            "why": "Multiply both coordinates by the same scale factor."
+          }
+        ],
+        "answer": "The image is P'(-4, 6)."
+      },
+      "try_it": [
+        {
+          "question": "Find the image of A(-5, 4) after a dilation centered at the origin with scale factor 3.",
+          "kind": "multiple_choice",
+          "choices": [
+            "(-15, 12)",
+            "(-2, 7)",
+            "(15, -12)",
+            "(-5/3, 4/3)"
+          ],
+          "answer": "(-15, 12)",
+          "hints": [
+            "Multiply both -5 and 4 by 3.",
+            "Compute (3 × -5, 3 × 4)."
+          ],
+          "solution": [
+            "New x: 3 × (-5) = -15.",
+            "New y: 3 × 4 = 12.",
+            "Image: (-15, 12)."
+          ],
+          "wrong": [
+            {
+              "answer": "(-2, 7)",
+              "feedback": "Dilations multiply coordinates by the scale factor rather than adding 3."
+            },
+            {
+              "answer": "(15, -12)",
+              "feedback": "A positive scale factor keeps the original signs: -5 stays negative and 4 stays positive."
+            },
+            {
+              "answer": "(-5/3, 4/3)",
+              "feedback": "Multiply by 3 instead of dividing by 3."
+            }
+          ]
+        },
+        {
+          "question": "Find the image of B(12, -8) after a dilation centered at the origin with scale factor 1/4.",
+          "kind": "multiple_choice",
+          "choices": [
+            "(3, -2)",
+            "(48, -32)",
+            "(3, 2)",
+            "(12.25, -7.75)"
+          ],
+          "answer": "(3, -2)",
+          "hints": [
+            "Multiplying by 1/4 is the same as dividing by 4.",
+            "Compute (1/4 × 12, 1/4 × -8)."
+          ],
+          "solution": [
+            "New x: 1/4 × 12 = 3.",
+            "New y: 1/4 × (-8) = -2.",
+            "Image: (3, -2)."
+          ],
+          "wrong": [
+            {
+              "answer": "(48, -32)",
+              "feedback": "You multiplied by 4 instead of 1/4. A scale factor of 1/4 shrinks the coordinates."
+            },
+            {
+              "answer": "(3, 2)",
+              "feedback": "Keep the sign of y = -8: 1/4 × (-8) is negative."
+            },
+            {
+              "answer": "(12.25, -7.75)",
+              "feedback": "Multiply by 1/4 instead of adding 1/4."
+            }
+          ]
+        }
+      ],
+      "mentor": "Dilations multiply both coordinates by k—never add! And watch your signs when a starting coordinate is negative."
+    },
+    {
+      "heading": "Finding the scale factor from coordinates",
+      "read": [
+        "What if you know the preimage `(x, y)` and the dilated image `(x', y')`, and need to find the **scale factor** `k`? Since `x' = kx` and `y' = ky`, you undo multiplication by dividing: **scale factor k = image ÷ preimage** (`x' ÷ x` or `y' ÷ y`).",
+        "Remember the order: **new over old** (image coordinate divided by preimage coordinate). Whenever neither coordinate is `0`, check **both** `x' ÷ x` and `y' ÷ y`—for a true dilation centered at the origin, both ratios must match!"
+      ],
+      "model": {
+        "caption": "Finding scale factor k = image ÷ preimage",
+        "rows": [
+          ["Preimage → Image", "x' ÷ x", "y' ÷ y", "Scale factor k"],
+          ["(4, -6) → (10, -15)", "10 ÷ 4 = 2.5", "-15 ÷ (-6) = 2.5", "2.5 (or 5/2)"],
+          ["(-12, 8) → (-3, 2)", "-3 ÷ (-12) = 1/4", "2 ÷ 8 = 1/4", "1/4 (or 0.25)"],
+          ["(0, 9) → (0, 6)", "(skip x = 0)", "6 ÷ 9 = 2/3", "2/3"]
+        ]
+      },
+      "example": {
+        "problem": "Point M(8, -12) is dilated centered at the origin to M'(6, -9). What is the scale factor?",
+        "steps": [
+          {
+            "say": "Divide the image x-coordinate by the preimage x-coordinate: 6 ÷ 8 = 3/4.",
+            "why": "Scale factor is always new ÷ old (image ÷ preimage)."
+          },
+          {
+            "say": "Check the y-coordinates too: -9 ÷ (-12) = 9/12 = 3/4.",
+            "why": "A negative divided by a negative is positive, and both coordinates confirm k = 3/4."
+          }
+        ],
+        "answer": "The scale factor is 3/4 (or 0.75)."
+      },
+      "try_it": [
+        {
+          "question": "Point Q(5, -3) is dilated centered at the origin to Q'(15, -9). What is the scale factor?",
+          "kind": "numeric",
+          "answer": "3",
+          "hints": [
+            "Use image ÷ preimage: divide Q's coordinate by Q's matching coordinate.",
+            "Compute 15 ÷ 5 (and check -9 ÷ -3)."
+          ],
+          "solution": [
+            "x' ÷ x = 15 ÷ 5 = 3.",
+            "Check y' ÷ y = -9 ÷ (-3) = 3.",
+            "The scale factor is 3."
+          ],
+          "wrong": [
+            {
+              "answer": "1/3",
+              "feedback": "You divided old ÷ new (5 ÷ 15). Flip the ratio to image ÷ preimage: 15 ÷ 5."
+            },
+            {
+              "answer": "10",
+              "feedback": "Scale factor comes from dividing (15 ÷ 5), not subtracting (15 - 5)."
+            }
+          ]
+        },
+        {
+          "question": "Point T(-10, 15) is dilated centered at the origin to T'(-4, 6). What is the scale factor? (Write as a fraction or decimal.)",
+          "kind": "numeric",
+          "answer": "2/5",
+          "hints": [
+            "Divide an image coordinate by its matching preimage coordinate: -4 ÷ (-10) or 6 ÷ 15.",
+            "Simplify the fraction 6/15 (or 4/10) to lowest terms, or write it as a decimal."
+          ],
+          "solution": [
+            "x' ÷ x = -4 ÷ (-10) = 4/10 = 2/5 (or 0.4).",
+            "Check y' ÷ y = 6 ÷ 15 = 2/5."
+          ],
+          "wrong": [
+            {
+              "answer": "5/2",
+              "feedback": "You divided preimage ÷ image (-10 ÷ -4). Always put image ÷ preimage."
+            },
+            {
+              "answer": "-2/5",
+              "feedback": "A negative divided by a negative is positive, so divide 4 by 10 and simplify."
+            }
+          ]
+        }
+      ],
+      "mentor": "Lock in the phrase \"new over old\" (image ÷ preimage)! Checking both x and y guarantees you never invert the fraction."
+    },
+    {
+      "heading": "Enlargement versus reduction",
+      "read": [
+        "How can you tell right away whether a dilation made a figure grow or shrink? Look at the **scale factor** `k`:",
+        "- When **`k > 1`**, every coordinate moves **farther** from `(0, 0)`, so the dilation is an **enlargement**. Watch out for **improper fractions** like `k = 5/4` or `k = 4/3`—even though they are fractions, they are greater than `1`, so they enlarge!",
+        "- When **`0 < k < 1`**, every coordinate moves **closer** to `(0, 0)`, so the dilation is a **reduction**. (And if `k = 1`, the figure stays the exact same size.)"
+      ],
+      "model": {
+        "caption": "Classifying dilations by their scale factor k",
+        "rows": [
+          ["Scale factor k", "Compare to 1", "Type of dilation", "Effect on coordinates"],
+          ["k = 3", "3 > 1", "Enlargement", "Moves farther from (0, 0)"],
+          ["k = 5/4", "5/4 = 1.25 > 1", "Enlargement", "Improper fraction > 1 still enlarges"],
+          ["k = 2/3", "0 < 2/3 < 1", "Reduction", "Moves closer to (0, 0)"],
+          ["k = 0.8", "0 < 0.8 < 1", "Reduction", "Decimal < 1 shrinks"]
+        ]
+      },
+      "example": {
+        "problem": "Point D(12, -16) is dilated centered at the origin to D'(15, -20). Find the scale factor and tell whether the dilation is an enlargement or a reduction.",
+        "steps": [
+          {
+            "say": "Divide image by preimage: k = 15 ÷ 12 = 5/4 (or 1.25).",
+            "why": "Check y too: -20 ÷ (-16) = 5/4."
+          },
+          {
+            "say": "Compare 5/4 to 1: 5/4 = 1 1/4, which is greater than 1.",
+            "why": "Any scale factor greater than 1 increases distances from the origin."
+          },
+          {
+            "say": "Conclude that the dilation is an enlargement.",
+            "why": "Coordinates moved farther from (0, 0) (15 is farther from 0 than 12)."
+          }
+        ],
+        "answer": "Scale factor 5/4 (1.25); enlargement."
+      },
+      "try_it": [
+        {
+          "question": "Which scale factor produces a reduction?",
+          "kind": "multiple_choice",
+          "choices": [
+            "3/4",
+            "4/3",
+            "1.2",
+            "3"
+          ],
+          "answer": "3/4",
+          "hints": [
+            "A reduction has a scale factor between 0 and 1.",
+            "Check each fraction and decimal against 1: is 4/3 less than 1 or greater than 1?"
+          ],
+          "solution": [
+            "3/4 = 0.75, which is between 0 and 1 → reduction.",
+            "4/3 = 1 1/3 > 1, 1.2 > 1, and 3 > 1 are all enlargements."
+          ],
+          "wrong": [
+            {
+              "answer": "4/3",
+              "feedback": "4/3 is an improper fraction equal to 1 1/3, which is greater than 1 (an enlargement)."
+            },
+            {
+              "answer": "1.2",
+              "feedback": "1.2 is greater than 1, so it enlarges a figure."
+            },
+            {
+              "answer": "3",
+              "feedback": "3 is greater than 1, so it triples side lengths (an enlargement)."
+            }
+          ]
+        },
+        {
+          "question": "Triangle XYZ has vertex X(-9, 12), and its dilated image centered at the origin has X'(-6, 8). What is the scale factor and type of dilation?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Scale factor 2/3, reduction",
+            "Scale factor 3/2, enlargement",
+            "Scale factor 2/3, enlargement",
+            "Scale factor -2/3, reduction"
+          ],
+          "answer": "Scale factor 2/3, reduction",
+          "hints": [
+            "Divide image ÷ preimage: -6 ÷ (-9) and 8 ÷ 12.",
+            "Since 2/3 < 1 (and 6 is closer to 0 than 9), is it an enlargement or reduction?"
+          ],
+          "solution": [
+            "k = -6 ÷ (-9) = 6/9 = 2/3 (check: 8 ÷ 12 = 2/3).",
+            "Since 0 < 2/3 < 1, it is a reduction."
+          ],
+          "wrong": [
+            {
+              "answer": "Scale factor 3/2, enlargement",
+              "feedback": "Check which coordinate is the image: X'(-6, 8) is closer to (0, 0) than X(-9, 12), and image ÷ preimage = 6 ÷ 9 = 2/3."
+            },
+            {
+              "answer": "Scale factor 2/3, enlargement",
+              "feedback": "A scale factor of 2/3 is less than 1, so the figure shrinks (a reduction)."
+            },
+            {
+              "answer": "Scale factor -2/3, reduction",
+              "feedback": "Dividing two negative numbers (-6 ÷ -9) gives a positive scale factor: +2/3."
+            }
+          ]
+        }
+      ],
+      "mentor": "Don't let fractions fool you: 5/4 and 4/3 are greater than 1, so they enlarge! Only numbers between 0 and 1 shrink a figure."
+    }
+  ],
+  "mistake": {
+    "problem": "Caleb found the scale factor and type of dilation centered at the origin that maps A(6, 9) to A'(2, 3).",
+    "work": [
+      "k = 6 ÷ 2 = 3",
+      "Since 3 > 1, this dilation is an enlargement."
+    ],
+    "what_went_wrong": "Caleb divided preimage ÷ image (6 ÷ 2) instead of image ÷ preimage (2 ÷ 6). That flipped the scale factor upside down and labeled a shrinking point (from (6, 9) down to (2, 3)) as an enlargement!",
+    "fix": "Always divide image ÷ preimage (new over old): k = 2 ÷ 6 = 1/3 (and 3 ÷ 9 = 1/3). Because 0 < 1/3 < 1, it is a reduction."
+  },
+  "summary": [
+    "For a dilation centered at the origin with scale factor k, multiply both coordinates by k: (x, y) → (kx, ky).",
+    "To find the scale factor from a preimage (x, y) and image (x', y'), divide image by preimage: k = x' ÷ x = y' ÷ y.",
+    "If k > 1 (including improper fractions like 5/4), the dilation is an enlargement; if 0 < k < 1, it is a reduction."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Find the image of (-4, 7) after a dilation centered at the origin with scale factor 2.5.",
+      "kind": "multiple_choice",
+      "choices": [
+        "(-10, 17.5)",
+        "(-1.5, 9.5)",
+        "(10, -17.5)",
+        "(-8, 14)"
+      ],
+      "answer": "(-10, 17.5)",
+      "hints": [
+        "Multiply both -4 and 7 by 2.5.",
+        "2.5 × (-4) = -10, and 2.5 × 7 = 17.5."
+      ],
+      "solution": [
+        "New x: 2.5 × (-4) = -10.",
+        "New y: 2.5 × 7 = 17.5.",
+        "Image: (-10, 17.5)."
+      ],
+      "wrong": [
+        {
+          "answer": "(-1.5, 9.5)",
+          "feedback": "Dilations multiply both coordinates by 2.5 rather than adding 2.5."
+        },
+        {
+          "answer": "(10, -17.5)",
+          "feedback": "Multiplying by a positive scale factor keeps the original signs: x stays negative and y stays positive."
+        },
+        {
+          "answer": "(-8, 14)",
+          "feedback": "(-8, 14) uses scale factor 2 instead of 2.5."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the image of (15, -10) after a dilation centered at the origin with scale factor 2/5.",
+      "kind": "multiple_choice",
+      "choices": [
+        "(6, -4)",
+        "(37.5, -25)",
+        "(6, 4)",
+        "(3, -2)"
+      ],
+      "answer": "(6, -4)",
+      "hints": [
+        "Multiply both 15 and -10 by 2/5.",
+        "15 ÷ 5 = 3, then multiply by 2. Do the same for -10."
+      ],
+      "solution": [
+        "New x: 2/5 × 15 = 30/5 = 6.",
+        "New y: 2/5 × (-10) = -20/5 = -4.",
+        "Image: (6, -4)."
+      ],
+      "wrong": [
+        {
+          "answer": "(37.5, -25)",
+          "feedback": "You multiplied by 5/2 instead of 2/5. A scale factor of 2/5 shrinks the coordinates."
+        },
+        {
+          "answer": "(6, 4)",
+          "feedback": "Check the sign of the y-coordinate: 2/5 × (-10) = -4."
+        },
+        {
+          "answer": "(3, -2)",
+          "feedback": "(3, -2) comes from multiplying by 1/5 instead of 2/5."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Point (8, -12) is dilated centered at the origin to (2, -3). What is the scale factor? (Write as a fraction or decimal.)",
+      "kind": "numeric",
+      "answer": "1/4",
+      "hints": [
+        "Divide an image coordinate by its matching preimage coordinate.",
+        "Compute 2 ÷ 8 (and check -3 ÷ -12)."
+      ],
+      "solution": [
+        "x' ÷ x = 2 ÷ 8 = 1/4 (or 0.25).",
+        "Check y' ÷ y = -3 ÷ (-12) = 1/4."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "You divided preimage ÷ image (8 ÷ 2). Always put image ÷ preimage."
+        },
+        {
+          "answer": "-1/4",
+          "feedback": "Both x-coordinates are positive (and both y-coordinates are negative), so the scale factor is positive."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Point (-6, 8) is dilated centered at the origin to (-9, 12). What is the scale factor and type of dilation?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Scale factor 1.5, enlargement",
+        "Scale factor 2/3, reduction",
+        "Scale factor 1.5, reduction",
+        "Scale factor 3, enlargement"
+      ],
+      "answer": "Scale factor 1.5, enlargement",
+      "hints": [
+        "Divide image ÷ preimage: -9 ÷ (-6) or 12 ÷ 8.",
+        "12 ÷ 8 = 3/2 = 1.5. Compare 1.5 to 1."
+      ],
+      "solution": [
+        "k = -9 ÷ (-6) = 3/2 = 1.5 (check: 12 ÷ 8 = 1.5).",
+        "Since 1.5 > 1, it is an enlargement."
+      ],
+      "wrong": [
+        {
+          "answer": "Scale factor 2/3, reduction",
+          "feedback": "Notice (-9, 12) is farther from (0, 0) than (-6, 8), and image ÷ preimage = 12 ÷ 8 = 1.5."
+        },
+        {
+          "answer": "Scale factor 1.5, reduction",
+          "feedback": "Because 1.5 > 1, the figure grows larger (an enlargement)."
+        },
+        {
+          "answer": "Scale factor 3, enlargement",
+          "feedback": "To find the scale factor, divide 12 ÷ 8 rather than subtracting 9 - 6."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A rectangular poster on a design grid has corners at (0, 0), (6, 0), (6, 4), and (0, 4). After a dilation centered at (0, 0) with scale factor 3/2, what is the perimeter of the enlarged poster, in grid units?",
+      "kind": "numeric",
+      "answer": "30",
+      "hints": [
+        "First find the new width and height after multiplying the corners by 3/2 (or multiply the original perimeter by 3/2).",
+        "The original poster is 6 by 4. Dilating by 3/2 makes it 9 by 6."
+      ],
+      "solution": [
+        "Dilate the non-zero corners by 3/2: (6, 0) → (9, 0) and (0, 4) → (0, 6).",
+        "New width = 9, new height = 6.",
+        "Perimeter = 2 × (9 + 6) = 30 grid units."
+      ],
+      "wrong": [
+        {
+          "answer": "20",
+          "feedback": "20 is the perimeter of the ORIGINAL 6 by 4 poster before dilating by 3/2."
+        },
+        {
+          "answer": "54",
+          "feedback": "54 (9 × 6) is the AREA of the enlarged poster. The question asks for the PERIMETER."
+        },
+        {
+          "answer": "15",
+          "feedback": "15 = 9 + 6 is half the perimeter. A rectangle has four sides: 2 × (9 + 6)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A game badge has vertex V(-4, 6). You first reflect V across the x-axis, and then dilate the result centered at the origin by scale factor 1.5. What are the final coordinates of V''?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(-6, -9)",
+        "(6, 9)",
+        "(-6, 9)",
+        "(6, -9)"
+      ],
+      "answer": "(-6, -9)",
+      "hints": [
+        "First reflect (-4, 6) across the x-axis: keep x and flip the sign of y.",
+        "After reflecting you get (-4, -6). Now multiply both coordinates by 1.5."
+      ],
+      "solution": [
+        "Step 1 (reflect across x-axis): (-4, 6) → (-4, -6).",
+        "Step 2 (dilate by 1.5): (1.5 × -4, 1.5 × -6) = (-6, -9)."
+      ],
+      "wrong": [
+        {
+          "answer": "(6, 9)",
+          "feedback": "Reflect across the x-axis only flips y (not x), and dilating by 1.5 keeps the negative signs."
+        },
+        {
+          "answer": "(-6, 9)",
+          "feedback": "Don't forget the first step: reflecting (-4, 6) across the x-axis changes y from +6 to -6."
+        },
+        {
+          "answer": "(6, -9)",
+          "feedback": "Check Step 1: reflecting across the x-axis keeps x = -4 negative and flips y."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A photo frame corner at (12, 16) is dilated centered at the origin by scale factor 3/4, and the resulting point is then dilated centered at the origin by scale factor 2/3. What is the x-coordinate of the final corner?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "First multiply x = 12 by 3/4.",
+        "After the first dilation, x is 9. Now multiply 9 by 2/3."
+      ],
+      "solution": [
+        "First dilation: 12 × 3/4 = 9 (corner moves to (9, 12)).",
+        "Second dilation: 9 × 2/3 = 6 (corner moves to (6, 8)).",
+        "The final x-coordinate is 6."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "9 is the x-coordinate after only the first dilation. Apply the second scale factor (2/3) too."
+        },
+        {
+          "answer": "8",
+          "feedback": "8 is the final y-coordinate! The question asks for the x-coordinate."
+        },
+        {
+          "answer": "17",
+          "feedback": "Scale factors multiply together rather than adding: 12 × (3/4) × (2/3)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why is a dilation with scale factor 5/3 an enlargement even though 5/3 is written as a fraction?",
+      "kind": "multiple_choice",
+      "choices": [
+        "5/3 equals 1 2/3, which is greater than 1, so every coordinate moves farther from the origin.",
+        "Any fraction whose numerator is 5 or larger always enlarges a figure.",
+        "Every fraction other than 1/2 is an enlargement.",
+        "5/3 is smaller than 1, yet dividing by 5/3 makes numbers bigger."
+      ],
+      "answer": "5/3 equals 1 2/3, which is greater than 1, so every coordinate moves farther from the origin.",
+      "hints": [
+        "Compare the value of 5/3 to the number 1.",
+        "What is 5/3 as a mixed number?"
+      ],
+      "solution": [
+        "An improper fraction whose numerator is larger than its denominator is greater than 1: 5/3 = 1 2/3 > 1.",
+        "Multiplying coordinates by a number greater than 1 produces an enlargement."
+      ],
+      "wrong": [
+        {
+          "answer": "Any fraction whose numerator is 5 or larger always enlarges a figure.",
+          "feedback": "5/8 has numerator 5, yet 5/8 < 1, so 5/8 is a reduction! What matters is whether the fraction itself is greater than 1."
+        },
+        {
+          "answer": "Every fraction other than 1/2 is an enlargement.",
+          "feedback": "Fractions between 0 and 1—such as 1/3, 2/5, and 3/4—are all reductions."
+        },
+        {
+          "answer": "5/3 is smaller than 1, yet dividing by 5/3 makes numbers bigger.",
+          "feedback": "5/3 is greater than 1 (not smaller than 1), and dilations multiply by the scale factor."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Mia claims (4, 6) dilated centered at the origin to (7, 9) with a scale factor of 3 because 4 + 3 = 7 and 6 + 3 = 9. What is wrong with Mia's reasoning?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Dilations multiply coordinates by a scale factor rather than adding; adding 3 is a translation, and 7 ÷ 4 is not equal to 9 ÷ 6.",
+        "Adding 3 works for dilations, except the scale factor would be -3 instead of 3.",
+        "Mia forgot to swap x and y before adding 3.",
+        "(7, 9) is a dilation of (4, 6) with scale factor 1.5, not 3."
+      ],
+      "answer": "Dilations multiply coordinates by a scale factor rather than adding; adding 3 is a translation, and 7 ÷ 4 is not equal to 9 ÷ 6.",
+      "hints": [
+        "Does a dilation add k to (x, y) or multiply (x, y) by k?",
+        "Check whether 7 ÷ 4 equals 9 ÷ 6."
+      ],
+      "solution": [
+        "(4, 6) → (4 + 3, 6 + 3) = (7, 9) is a translation (right 3, up 3), not a dilation.",
+        "In a dilation centered at the origin, x' ÷ x and y' ÷ y must match—here 7 ÷ 4 = 1.75 while 9 ÷ 6 = 1.5."
+      ],
+      "wrong": [
+        {
+          "answer": "Adding 3 works for dilations, except the scale factor would be -3 instead of 3.",
+          "feedback": "Dilations never add a constant to coordinates; they multiply both coordinates by k."
+        },
+        {
+          "answer": "Mia forgot to swap x and y before adding 3.",
+          "feedback": "Neither translations nor dilations swap x and y, and dilations multiply instead of adding."
+        },
+        {
+          "answer": "(7, 9) is a dilation of (4, 6) with scale factor 1.5, not 3.",
+          "feedback": "Check 4 × 1.5 = 6 (not 7), so (7, 9) is not a dilation of (4, 6) centered at the origin at all."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Point (3, -7) is rotated 90° counterclockwise about the origin. What are the coordinates of its image?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(7, 3)",
+        "(-7, -3)",
+        "(-3, 7)",
+        "(-7, 3)"
+      ],
+      "answer": "(7, 3)",
+      "hints": [
+        "(3, -7) is in Quadrant IV. Rotating 90° counterclockwise moves it into Quadrant I (+, +).",
+        "Use the 90° counterclockwise rule: (x, y) → (-y, x)."
+      ],
+      "solution": [
+        "Apply (x, y) → (-y, x) to (3, -7): (-(-7), 3) = (7, 3)."
+      ],
+      "wrong": [
+        {
+          "answer": "(-7, -3)",
+          "feedback": "(-7, -3) is a 90° CLOCKWISE rotation (Quadrant III). Use (-y, x) for counterclockwise."
+        },
+        {
+          "answer": "(-3, 7)",
+          "feedback": "(-3, 7) is a 180° rotation. A 90° turn swaps x and y."
+        },
+        {
+          "answer": "(-7, 3)",
+          "feedback": "Remember to negate y = -7 in (-y, x): -(-7) = +7."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "On a backyard blueprint with scale 1 inch = 8 feet, a rectangular patio measures 2.5 inches by 1.5 inches. What is the actual area of the patio, in square feet?",
+      "kind": "numeric",
+      "answer": "240",
+      "hints": [
+        "Convert BOTH dimensions from blueprint inches to actual feet first by multiplying by 8.",
+        "Actual length = 2.5 × 8 = 20 feet; actual width = 1.5 × 8 = 12 feet."
+      ],
+      "solution": [
+        "Actual length: 2.5 × 8 = 20 feet.",
+        "Actual width: 1.5 × 8 = 12 feet.",
+        "Actual area: 20 × 12 = 240 square feet."
+      ],
+      "wrong": [
+        {
+          "answer": "30",
+          "feedback": "You multiplied the blueprint area (2.5 × 1.5 = 3.75) by 8 once instead of scaling BOTH length and width by 8."
+        },
+        {
+          "answer": "3.75",
+          "feedback": "3.75 square inches is the area on the blueprint, not the actual area in square feet."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A right triangle on the coordinate plane has vertices (0, 0), (8, 0), and (0, 6). It is dilated centered at the origin so that the new triangle has an area of 54 square units. What is the scale factor of the dilation? (Write as a fraction or decimal.)",
+      "kind": "numeric",
+      "answer": "3/2",
+      "hints": [
+        "First find the area of the original triangle: 1/2 × base × height = 1/2 × 8 × 6.",
+        "When side lengths scale by k, area scales by k^2. Solve 24 × k^2 = 54 for k."
+      ],
+      "solution": [
+        "Original triangle has base 8 and height 6, so original area = 1/2 × 8 × 6 = 24 square units.",
+        "Under a dilation with scale factor k, base becomes 8k and height becomes 6k, so new area = 24 × k^2.",
+        "24 × k^2 = 54 → k^2 = 54/24 = 9/4 → k = 3/2 (or 1.5). Check: base 12 and height 9 give area 1/2 × 12 × 9 = 54."
+      ],
+      "wrong": [
+        {
+          "answer": "9/4",
+          "feedback": "9/4 (2.25) is the ratio of the AREAS (k^2). Take the square root to find the length scale factor k."
+        },
+        {
+          "answer": "2/3",
+          "feedback": "The area grew from 24 to 54, so this is an enlargement (k > 1). Put new ÷ original."
+        },
+        {
+          "answer": "2.25",
+          "feedback": "2.25 is k^2 (54 ÷ 24), because both base and height are multiplied by k. Find the positive number whose square is 2.25."
+        }
+      ]
+    }
+  ]
+}
