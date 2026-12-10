@@ -1,0 +1,693 @@
+{
+  "version": 2,
+  "skill_id": "8.complete-two-way",
+  "title": "Complete a two-way table",
+  "hook": "The school yearbook team surveyed 100 students about their favorite after-school club—Science, Drama, or Chess—by grade level, but a spilled water bottle smeared half the tally sheet! Only a handful of counts and outer totals can still be read. How can you use row totals, column totals, and the grand total like puzzle clues to restore every missing number in the table?",
+  "goal": "I can fill in missing counts and totals in a two-way frequency table using row totals, column totals, and word-problem clues.",
+  "vocabulary": [
+    {
+      "term": "row total",
+      "meaning": "the sum of all counts across one horizontal row, written in the rightmost Total column",
+      "example": "If 22 spring campers chose tents and 18 chose cabins, the Spring row total is 40."
+    },
+    {
+      "term": "column total",
+      "meaning": "the sum of all counts down one vertical column, written in the bottom Total row",
+      "example": "If 22 spring campers and 33 fall campers chose tents, the Tent column total is 55."
+    },
+    {
+      "term": "solvable line",
+      "meaning": "any row or column that is missing only one number, so it can be solved right away by subtracting from its total (or adding parts to get a missing total)",
+      "example": "A row with 18, ?, 14, and Total 45 has one blank and is ready to solve: 45 − (18 + 14) = 13."
+    },
+    {
+      "term": "cross-check",
+      "meaning": "checking every completed row total, column total, and the grand total at the end to verify both sums match",
+      "example": "Checking that row totals (40 + 45 = 85) and column totals (55 + 30 = 85) match confirms there are no math slips."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A cafeteria drink survey records Milk vs. Water by grade group. Milk has 32 elementary and 18 middle school students; Water has 14 elementary and 26 middle school students. How many middle school students were surveyed in all?",
+      "kind": "numeric",
+      "answer": "44",
+      "hints": [
+        "Find the middle school counts in both the Milk row and the Water row.",
+        "Add 18 + 26."
+      ],
+      "solution": [
+        "Middle school column total = 18 + 26 = 44 students."
+      ],
+      "wrong": [
+        {
+          "answer": "40",
+          "feedback": "40 is the Water row total (14 + 26). Add down the middle school column instead."
+        },
+        {
+          "answer": "46",
+          "feedback": "46 is the elementary column total (32 + 14), not middle school."
+        }
+      ]
+    },
+    {
+      "question": "In a two-way table of Bus vs. Carpool by Grade 7 vs. Grade 8, the Grade 7 row has 29 Bus, ? Carpool, and a Row Total of 52. How many Grade 7 students carpool?",
+      "kind": "numeric",
+      "answer": "23",
+      "hints": [
+        "In the Grade 7 row, Bus + Carpool = 52.",
+        "Subtract 52 − 29."
+      ],
+      "solution": [
+        "Grade 7 Carpool = 52 − 29 = 23 students."
+      ],
+      "wrong": [
+        {
+          "answer": "81",
+          "feedback": "52 is already the row total, not one part. Subtract 29 from 52."
+        },
+        {
+          "answer": "29",
+          "feedback": "29 is the number of Grade 7 bus riders. Subtract 29 from 52 to find carpoolers."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Unlocking a 2×2 table one line at a time",
+      "read": [
+        "Solving a partially blank two-way table works like a number puzzle: scan every row, every column, and the outer **Total** margins until you spot a **solvable line**—one with **only one** missing number.",
+        "If an inner cell is missing, **subtract** the known cell(s) from that line's total. If a total is missing, **add** the cells in that line.",
+        "Fill that box in right away, then scan again! Each box you unlock gives another row or column the last clue it needs."
+      ],
+      "model": {
+        "caption": "Step-by-step solve: Camping Choice (Tent vs. Cabin) by Season",
+        "rows": [
+          ["Season", "Tent", "Cabin", "Row Total"],
+          ["Spring", "22", "Step 1: 40 − 22 = 18", "40"],
+          ["Fall", "Step 2: 55 − 22 = 33", "12", "Step 3: 33 + 12 = 45"],
+          ["Column Total", "55", "Step 4: 18 + 12 = 30", "85 (Check: 40 + 45 = 85 ✓)"]
+        ]
+      },
+      "example": {
+        "problem": "On School Spirit Day, 105 students are tallied by Class Time (Morning, Afternoon) and Spirit Colors (Wore Colors, Did Not). Morning has 36 Wore Colors and a Row Total of 60. Afternoon has 19 Did Not. The Did Not Column Total is 43. Find all missing counts.",
+        "steps": [
+          {
+            "say": "Solve Morning + Did Not from the Morning row (only one blank): 60 − 36 = 24.",
+            "why": "Wait until a line has only one blank: Morning has 36 and total 60."
+          },
+          {
+            "say": "Check the Did Not column: 24 + 19 = 43, which matches the given 43! Now find the Afternoon Row Total from the Total column: 105 − 60 = 45.",
+            "why": "Row totals (Morning + Afternoon) must add to the grand total 105."
+          },
+          {
+            "say": "Solve Afternoon + Wore Colors from the Afternoon row: 45 − 19 = 26.",
+            "why": "With Afternoon Total = 45 and Did Not = 19, only one blank remains in the Afternoon row."
+          },
+          {
+            "say": "Find the Wore Colors Column Total: 36 + 26 = 62. Cross-check: 62 + 43 = 105. ✓",
+            "why": "Both the row totals (60 + 45) and column totals (62 + 43) equal 105."
+          }
+        ],
+        "answer": "Morning Did Not = 24; Afternoon Wore Colors = 26; Afternoon Total = 45; Wore Colors Total = 62."
+      },
+      "try_it": [
+        {
+          "question": "An ice cream shop tallies 90 orders by Flavor (Chocolate, Vanilla) and Style (Cup, Cone). Chocolate has 28 Cup and a Row Total of 45. The Cone Column Total is 41. How many Vanilla Cones were ordered?",
+          "kind": "numeric",
+          "answer": "24",
+          "hints": [
+            "Start with the Chocolate row (only one blank): 45 − 28 gives Chocolate Cones.",
+            "Then use the Cone Column Total (41) minus Chocolate Cones to get Vanilla Cones."
+          ],
+          "solution": [
+            "Chocolate Cone = 45 − 28 = 17.",
+            "Cone Column Total = 41, so Vanilla Cone = 41 − 17 = 24."
+          ],
+          "wrong": [
+            {
+              "answer": "17",
+              "feedback": "17 is the number of Chocolate Cones. Now subtract 17 from the Cone column total (41) to find Vanilla Cones."
+            },
+            {
+              "answer": "21",
+              "feedback": "21 is the number of Vanilla Cups (Cup total 49 minus 28), not Vanilla Cones."
+            }
+          ]
+        },
+        {
+          "question": "A bookstore records 110 books by Genre (Mystery, Sci-Fi) and Cover (Paperback, Hardcover). Paperback has 34 Mystery and a Row Total of 62. Hardcover has 19 Sci-Fi. The Mystery Column Total is 63. How many Hardcover Mystery books are there?",
+          "kind": "numeric",
+          "answer": "29",
+          "hints": [
+            "Look at the Mystery column: Paperback Mystery (34) + Hardcover Mystery = Mystery Total (63).",
+            "Subtract 63 − 34."
+          ],
+          "solution": [
+            "Mystery Column Total = 63, and Paperback Mystery = 34.",
+            "Hardcover Mystery = 63 − 34 = 29 books.",
+            "(Cross-check: Hardcover Total = 110 − 62 = 48; 29 + 19 = 48 ✓.)"
+          ],
+          "wrong": [
+            {
+              "answer": "28",
+              "feedback": "28 (62 − 34) is the number of Paperback Sci-Fi books, not Hardcover Mystery."
+            },
+            {
+              "answer": "48",
+              "feedback": "48 (110 − 62) is the Hardcover row total, which includes both Mystery and Sci-Fi."
+            }
+          ]
+        }
+      ],
+      "mentor": "Never guess when a row has two blanks—hop to another row or column that has only ONE blank, solve it first, and circle back!"
+    },
+    {
+      "heading": "Completing larger tables (3 columns or 3 rows)",
+      "read": [
+        "When a survey has **three categories** (such as Science, Drama, and Chess clubs), the table has 3 columns or 3 rows, yet the method stays the exact same.",
+        "Find a row or column with **one blank**, add the known entries in that line, and subtract their sum from the line's total: **`Missing = Total − (known1 + known2)`**.",
+        "Because larger tables have more numbers to add and subtract, always **cross-check** the last total you fill in by adding both ways!"
+      ],
+      "model": {
+        "caption": "2×3 After-School Club Survey (100 students)",
+        "rows": [
+          ["Grade", "Science", "Drama", "Chess", "Row Total"],
+          ["7th Grade", "18", "14", "45 − (18 + 14) = 13", "45"],
+          ["8th Grade", "55 − (16 + 19) = 20", "16", "19", "55"],
+          ["Column Total", "38", "30", "32", "100"]
+        ]
+      },
+      "example": {
+        "problem": "A family logs Weekend Chores (Lawn, Dishes, Laundry) by Day (Saturday, Sunday). Saturday has 15 Lawn, ? Dishes, 12 Laundry, Row Total 44. Sunday has ? Lawn, 21 Dishes, ? Laundry, Row Total ?. Column Totals are 29 Lawn, 38 Dishes, 28 Laundry. Find every missing number.",
+        "steps": [
+          {
+            "say": "Solve Saturday Dishes from the Saturday row: 44 − (15 + 12) = 44 − 27 = 17.",
+            "why": "Saturday has two known counts (15 and 12) and total 44, leaving only Dishes blank."
+          },
+          {
+            "say": "Solve Sunday Lawn (29 − 15 = 14) and Sunday Laundry (28 − 12 = 16) from their columns.",
+            "why": "Both the Lawn and Laundry columns now have only one missing cell."
+          },
+          {
+            "say": "Check the Dishes column: 17 + 21 = 38 ✓. Now find Sunday Row Total: 14 + 21 + 16 = 51.",
+            "why": "Adding across the filled Sunday row gives the Sunday total."
+          },
+          {
+            "say": "Find Grand Total: 44 + 51 = 95, and cross-check Column Totals: 29 + 38 + 28 = 95. ✓",
+            "why": "Matching grand totals prove every single subtraction and addition is right."
+          }
+        ],
+        "answer": "Saturday Dishes = 17; Sunday Lawn = 14; Sunday Laundry = 16; Sunday Total = 51; Grand Total = 95."
+      },
+      "try_it": [
+        {
+          "question": "In a 2×3 lunch side survey (Apple, Carrots, Pretzels) by Grade 7 vs. Grade 8, Grade 7 has 22 Apple, 15 Carrots, ? Pretzels, and a Row Total of 56. Grade 8 has 18 Apple, ? Carrots, and 21 Pretzels. How many Grade 7 students chose Pretzels?",
+          "kind": "numeric",
+          "answer": "19",
+          "hints": [
+            "Look across the Grade 7 row: 22 + 15 + Pretzels = 56.",
+            "Add 22 + 15, then subtract from 56."
+          ],
+          "solution": [
+            "Known Grade 7 sides: 22 + 15 = 37.",
+            "Grade 7 Pretzels = 56 − 37 = 19 students."
+          ],
+          "wrong": [
+            {
+              "answer": "37",
+              "feedback": "37 is the sum of Apple and Carrots (22 + 15). Subtract 37 from the Grade 7 row total (56)."
+            },
+            {
+              "answer": "18",
+              "feedback": "18 is Grade 8 Apple, not Grade 7 Pretzels."
+            }
+          ]
+        },
+        {
+          "question": "A music program tracks Instrument Family (Strings, Brass, Woodwinds) by Level (Beginner, Advanced). Beginner has 16 Strings, ? Brass, 14 Woodwinds, and a Row Total of 42. Advanced has 19 Strings, ? Brass, and 18 Woodwinds. The Brass Column Total is 27. What is the Grand Total of students in the music program?",
+          "kind": "numeric",
+          "answer": "94",
+          "hints": [
+            "First find Beginner Brass from the Beginner row: 42 − (16 + 14), then use Brass Total (27) to find Advanced Brass.",
+            "Add the Advanced row to get the Advanced Total, then add Beginner Total (42) + Advanced Total."
+          ],
+          "solution": [
+            "Beginner Brass = 42 − (16 + 14) = 42 − 30 = 12.",
+            "Advanced Brass = 27 − 12 = 15.",
+            "Advanced Row Total = 19 + 15 + 18 = 52.",
+            "Grand Total = 42 + 52 = 94 students. (Check: Strings 35 + Brass 27 + Woodwinds 32 = 94 ✓.)"
+          ],
+          "wrong": [
+            {
+              "answer": "52",
+              "feedback": "52 is only the Advanced row total. Add the Beginner row total (42) too for the Grand Total."
+            },
+            {
+              "answer": "79",
+              "feedback": "79 forgot to include the 15 Advanced Brass players (or double-counted). Find Advanced Brass = 27 − 12 = 15 first."
+            }
+          ]
+        }
+      ],
+      "mentor": "With three columns, add the two known numbers in parentheses first before subtracting from the row total—it cuts mental-math slips in half!"
+    },
+    {
+      "heading": "Building and completing a table from word clues",
+      "read": [
+        "Often a problem gives you a short paragraph instead of a drawn grid. Turning those sentences into a blank grid first keeps every number in its proper place.",
+        "Follow three steps: (1) Set up rows for one variable, columns for the other, and **Total** margins; (2) Drop each given number carefully into either an **inner joint cell** (if it names *both* categories) or a **margin total** (if it names *only one* category or everyone); (3) Fill the remaining cells one solvable line at a time.",
+        "Watch closely for phrases like **\"the rest\"** or **\"in all\"**—they tell you which numbers belong on the margins!"
+      ],
+      "model": {
+        "caption": "Where word clues go in a grid",
+        "rows": [
+          ["Sample clue", "Where it goes", "Why"],
+          ["\"90 students in all\"", "Grand Total (bottom-right)", "Counts everyone across all rows and columns"],
+          ["\"52 are High School students\"", "High School Row Total", "Names only grade level, not bot type"],
+          ["\"48 built a Walking bot\"", "Walking Column Total", "Names only bot type, not grade level"],
+          ["\"34 High Schoolers built Wheeled\"", "High School + Wheeled cell", "Names BOTH grade level and bot type"]
+        ]
+      },
+      "example": {
+        "problem": "A robotics contest surveys 90 students about grade level (Middle School, High School) and bot type (Wheeled, Walking). There are 52 High School students in all, and 34 of them built a Wheeled bot. Across both grades, 48 students built a Walking bot. How many Middle School students built a Wheeled bot?",
+        "steps": [
+          {
+            "say": "Place the margin totals: Grand Total = 90, High School Total = 52, Walking Total = 48, and inner cell High School + Wheeled = 34.",
+            "why": "Separating margin totals from inner joint cells prevents putting a total inside a middle box."
+          },
+          {
+            "say": "Solve High School + Walking (52 − 34 = 18) and Middle School Total (90 − 52 = 38).",
+            "why": "Both the High School row and the Row Totals column have only one blank."
+          },
+          {
+            "say": "Solve Middle School + Walking from the Walking column: 48 − 18 = 30.",
+            "why": "Walking Total is 48 and High School Walking is 18."
+          },
+          {
+            "say": "Solve Middle School + Wheeled from the Middle School row: 38 − 30 = 8. (Cross-check: Wheeled Total = 90 − 48 = 42, and 42 − 34 = 8 ✓.)",
+            "why": "Subtracting across or down gives the exact same answer: 8."
+          }
+        ],
+        "answer": "8 Middle School students built a Wheeled bot."
+      },
+      "try_it": [
+        {
+          "question": "At a pet adoption fair with 80 animals, 46 are dogs and the rest are cats. Of the dogs, 28 are microchipped. In total, 50 animals at the fair are microchipped. How many cats are NOT microchipped?",
+          "kind": "numeric",
+          "answer": "12",
+          "hints": [
+            "Find the Cat row total (80 − 46), and find how many cats ARE microchipped (50 − 28).",
+            "Subtract microchipped cats from the total number of cats."
+          ],
+          "solution": [
+            "Total cats = 80 − 46 = 34.",
+            "Microchipped cats = 50 − 28 = 22.",
+            "Cats NOT microchipped = 34 − 22 = 12.",
+            "(Cross-check: Not microchipped total = 80 − 50 = 30; Dogs not microchipped = 46 − 28 = 18; 30 − 18 = 12 ✓.)"
+          ],
+          "wrong": [
+            {
+              "answer": "22",
+              "feedback": "22 is the number of cats that ARE microchipped. Subtract 22 from all 34 cats to find those NOT microchipped."
+            },
+            {
+              "answer": "18",
+              "feedback": "18 (46 − 28) is the number of dogs that are not microchipped, not cats."
+            }
+          ]
+        },
+        {
+          "question": "A theater club has 64 members in Grades 7 and 8 who work either Onstage or Backstage. There are 38 eighth graders in the club. Exactly 15 seventh graders work Onstage, and 28 club members in all work Backstage. How many eighth graders work Onstage?",
+          "kind": "numeric",
+          "answer": "21",
+          "hints": [
+            "First find the Grade 7 total (64 − 38), then subtract 15 Onstage to find Grade 7 Backstage.",
+            "Use Backstage total (28) to find Grade 8 Backstage, then subtract from 38 eighth graders (OR find Onstage total 64 − 28 first!)."
+          ],
+          "solution": [
+            "Onstage column total = 64 − 28 = 36.",
+            "Since 15 seventh graders work Onstage, 8th Grade Onstage = 36 − 15 = 21.",
+            "(Check: 7th total = 64 − 38 = 26 → 7th Backstage = 11 → 8th Backstage = 28 − 11 = 17 → 8th Onstage = 38 − 17 = 21 ✓.)"
+          ],
+          "wrong": [
+            {
+              "answer": "17",
+              "feedback": "17 is the number of 8th graders working Backstage, not Onstage."
+            },
+            {
+              "answer": "11",
+              "feedback": "11 is the number of 7th graders working Backstage."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how there are often two paths to the same missing box—picking the faster path AND checking with the second path guarantees accuracy!"
+    }
+  ],
+  "mistake": {
+    "problem": "For a sports camp of 75 students (Soccer vs. Track, Morning vs. Afternoon), the clues stated: \"40 students chose Soccer, and 18 Morning students chose Track.\" Ava put 40 in the Morning + Soccer box.",
+    "work": [
+      "Morning + Soccer = 40",
+      "Morning + Track = 18",
+      "Morning Total = 40 + 18 = 58"
+    ],
+    "what_went_wrong": "\"40 students chose Soccer\" names ONLY one category (Soccer), so 40 is the Soccer COLUMN TOTAL, not the Morning + Soccer inner box!",
+    "fix": "Put 40 at the bottom of the Soccer column (Soccer Column Total = 40). Then Track Column Total = 75 − 40 = 35, and Afternoon + Track = 35 − 18 = 17."
+  },
+  "summary": [
+    "Always start with a solvable row or column that has only one missing value, then use each solved box to unlock the next line.",
+    "For 3-column or 3-row tables, add the known values in a line first and subtract their sum from that line's total.",
+    "When translating word clues into a grid, separate single-category margin totals from two-category inner cells, and cross-check that row totals and column totals match the grand total."
+  ],
+  "faith": "Careful record-keeping helps us plan wisely and tell the truth about what the numbers show (Proverbs 27:23).",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "In a two-way table of Sport (Soccer, Tennis) by Team (Boys, Girls), the Boys row has 26 Soccer, ? Tennis, and a Row Total of 43. How many Boys play Tennis?",
+      "kind": "numeric",
+      "answer": "17",
+      "hints": [
+        "In the Boys row, Soccer + Tennis = 43.",
+        "Subtract 43 − 26."
+      ],
+      "solution": [
+        "Boys Tennis = 43 − 26 = 17."
+      ],
+      "wrong": [
+        {
+          "answer": "69",
+          "feedback": "43 is the total of both sports for Boys, so subtract 26 from 43 instead of adding."
+        },
+        {
+          "answer": "26",
+          "feedback": "26 is the number of Boys playing Soccer. Subtract 26 from 43."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "In a two-way table of Grade (6th, 7th) vs. Ride (Bus, Bike) for 92 students, 6th Grade has 31 Bus and 14 Bike, and 7th Grade has ? Bus and 19 Bike. How many 7th graders ride the Bus?",
+      "kind": "numeric",
+      "answer": "28",
+      "hints": [
+        "Find the 6th Grade row total (31 + 14) and subtract from 92 to get the 7th Grade row total.",
+        "Then subtract 19 Bike riders from the 7th Grade total."
+      ],
+      "solution": [
+        "6th Grade Total = 31 + 14 = 45.",
+        "7th Grade Total = 92 − 45 = 47.",
+        "7th Grade Bus = 47 − 19 = 28 students.",
+        "(Cross-check: Bike total = 14 + 19 = 33 → Bus total = 92 − 33 = 59 → 7th Bus = 59 − 31 = 28 ✓.)"
+      ],
+      "wrong": [
+        {
+          "answer": "47",
+          "feedback": "47 is the entire 7th Grade row total. Subtract the 19 Bike riders."
+        },
+        {
+          "answer": "33",
+          "feedback": "33 (14 + 19) is the Bike column total across both grades."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "In a 2×3 café table (Salad, Soup, Sandwich) by Shift (Lunch A, Lunch B), Lunch A has 19 Salad, ? Soup, 24 Sandwich, and a Row Total of 61. How many Soup orders came in during Lunch A?",
+      "kind": "numeric",
+      "answer": "18",
+      "hints": [
+        "Add the two known Lunch A counts: 19 + 24.",
+        "Subtract that sum from the Lunch A Row Total (61)."
+      ],
+      "solution": [
+        "19 + 24 = 43.",
+        "Lunch A Soup = 61 − 43 = 18 orders."
+      ],
+      "wrong": [
+        {
+          "answer": "43",
+          "feedback": "43 is the sum of Salad and Sandwich (19 + 24). Subtract 43 from 61 to find Soup."
+        },
+        {
+          "answer": "37",
+          "feedback": "Subtract both 19 AND 24 from 61, rather than subtracting only 24."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A spirit-shirt order table tracks Color (Red, Blue, Gold) by Size (Small, Large). Small has 12 Red, 17 Blue, ? Gold, and Row Total 40. Large has 15 Red, ? Blue, 14 Gold, and Row Total 48. What is the Blue Column Total?",
+      "kind": "numeric",
+      "answer": "36",
+      "hints": [
+        "First find Large Blue from the Large row: 48 − (15 + 14).",
+        "Then add Small Blue (17) + Large Blue."
+      ],
+      "solution": [
+        "Large Blue = 48 − (15 + 14) = 48 − 29 = 19.",
+        "Blue Column Total = 17 + 19 = 36 shirts."
+      ],
+      "wrong": [
+        {
+          "answer": "19",
+          "feedback": "19 is only Large Blue. Add Small Blue (17) to get the Blue Column Total."
+        },
+        {
+          "answer": "31",
+          "feedback": "Check Large Blue: 15 + 14 = 29, and 48 − 29 = 19 (not 14)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A bike safety clinic checks 85 students from 6th and 7th grades to see whether they wear a helmet (Yes or No). There are 48 sixth graders, and 39 of them wear a helmet. In total, 68 students wear a helmet. How many 7th graders do NOT wear a helmet?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "Find the 7th Grade total (85 − 48), and find how many 7th graders DO wear a helmet (68 − 39).",
+        "Subtract 7th Grade Helmet = Yes from the 7th Grade total."
+      ],
+      "solution": [
+        "7th Grade Total = 85 − 48 = 37.",
+        "7th Grade Helmet = Yes: 68 − 39 = 29.",
+        "7th Grade Helmet = No: 37 − 29 = 8 students."
+      ],
+      "wrong": [
+        {
+          "answer": "29",
+          "feedback": "29 is the number of 7th graders who DO wear a helmet. Subtract 29 from the 37 seventh graders."
+        },
+        {
+          "answer": "17",
+          "feedback": "17 (85 − 68) is the total number of students across BOTH grades who do not wear a helmet."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "At a summer camp, 120 campers choose Kayaking or Canoeing, and are either Beginners or Experienced. Exactly 3/5 of the 120 campers chose Kayaking. There are 50 Beginners in all, and 44 Beginners chose Kayaking. How many Experienced campers chose Canoeing?",
+      "kind": "numeric",
+      "answer": "42",
+      "hints": [
+        "First find 3/5 of 120 to get the Kayaking total, then subtract from 120 to get the Canoeing total.",
+        "Find Beginner Canoeing (50 − 44), then subtract from the Canoeing total."
+      ],
+      "solution": [
+        "Kayaking total = (3/5) × 120 = 72; Canoeing total = 120 − 72 = 48.",
+        "Beginner Canoeing = 50 − 44 = 6.",
+        "Experienced Canoeing = 48 − 6 = 42 campers.",
+        "(Cross-check: Experienced total = 120 − 50 = 70; Experienced Kayaking = 72 − 44 = 28; 28 + 42 = 70 ✓.)"
+      ],
+      "wrong": [
+        {
+          "answer": "48",
+          "feedback": "48 is the total number of Canoeing campers across both skill levels. Subtract the 6 Beginners who chose Canoeing."
+        },
+        {
+          "answer": "28",
+          "feedback": "28 (72 − 44) is the number of Experienced campers who chose Kayaking, not Canoeing."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school bake sale sells 135 items across Morning and Afternoon in three types: Cookies, Brownies, and Muffins. Morning sells 24 Cookies, 18 Brownies, and 20 Muffins. Afternoon sells 28 Cookies and 19 Muffins (plus some Brownies). How many Brownies were sold in all across both shifts?",
+      "kind": "numeric",
+      "answer": "44",
+      "hints": [
+        "Find the Morning total (24 + 18 + 20) and subtract from 135 to get the Afternoon total.",
+        "Find Afternoon Brownies from the Afternoon total minus (28 + 19), then add Morning Brownies (18)."
+      ],
+      "solution": [
+        "Morning Total = 24 + 18 + 20 = 62.",
+        "Afternoon Total = 135 − 62 = 73.",
+        "Afternoon Brownies = 73 − (28 + 19) = 73 − 47 = 26.",
+        "Total Brownies sold = 18 + 26 = 44 Brownies."
+      ],
+      "wrong": [
+        {
+          "answer": "26",
+          "feedback": "26 is only the Afternoon Brownies. Add the 18 Morning Brownies to get all Brownies sold."
+        },
+        {
+          "answer": "73",
+          "feedback": "73 is the entire Afternoon row total (Cookies, Brownies, and Muffins combined)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "In a partially filled 2×2 table, the Top row has TWO blank cells (Top-Left and Top-Right) and its Row Total is 50. Meanwhile, the Left column has Bottom-Left = 18 and Column Total = 42 (only Top-Left is blank). What must you solve FIRST?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Solve Top-Left first using the Left column (42 − 18), because that column has only one blank.",
+        "Split the Top row total in half (25 and 25) to fill both blanks at once.",
+        "Solve Top-Right first using 50 − 18.",
+        "Nothing can be solved until the Right column total is also given."
+      ],
+      "answer": "Solve Top-Left first using the Left column (42 − 18), because that column has only one blank.",
+      "hints": [
+        "Which line—the Top row or the Left column—has only ONE missing box?",
+        "Once Top-Left is known, how many blanks remain in the Top row?"
+      ],
+      "solution": [
+        "A row with two blanks cannot be solved directly yet.",
+        "The Left column has only Top-Left missing (42 − 18 = 24), which immediately unlocks Top-Right (50 − 24 = 26)."
+      ],
+      "wrong": [
+        {
+          "answer": "Split the Top row total in half (25 and 25) to fill both blanks at once.",
+          "feedback": "Two cells in a row do not have to be equal—use a line that has only one missing box instead."
+        },
+        {
+          "answer": "Solve Top-Right first using 50 − 18.",
+          "feedback": "18 is in the Bottom-Left cell, not in the Top row—you cannot subtract 18 from the Top row total of 50."
+        },
+        {
+          "answer": "Nothing can be solved until the Right column total is also given.",
+          "feedback": "The Left column already has only one blank, and solving it immediately unlocks the Top row!"
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "After completing a 2×3 two-way table, why should you add all the row totals AND add all the column totals as a final cross-check?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Both sums add the exact same six inner cells in two different orders, so if the two sums disagree, there is an arithmetic mistake somewhere in the table.",
+        "Every row total must equal every column total one by one.",
+        "Because row totals count one variable and column totals count a completely different set of people.",
+        "Adding both sums together gives the real grand total."
+      ],
+      "answer": "Both sums add the exact same six inner cells in two different orders, so if the two sums disagree, there is an arithmetic mistake somewhere in the table.",
+      "hints": [
+        "Both summing across rows and summing down columns should land on the Grand Total.",
+        "If row sums give 98 and column sums give 96, what does that tell you?"
+      ],
+      "solution": [
+        "Row totals sum the inner cells horizontally; column totals sum the exact same inner cells vertically.",
+        "If the two totals match, your row and column totals agree on the grand total; if they differ, an arithmetic error happened."
+      ],
+      "wrong": [
+        {
+          "answer": "Every row total must equal every column total one by one.",
+          "feedback": "Individual rows and columns usually have different totals—only the sum of all row totals equals the sum of all column totals."
+        },
+        {
+          "answer": "Because row totals count one variable and column totals count a completely different set of people.",
+          "feedback": "A two-way table classifies the EXACT same group of people on two variables at once."
+        },
+        {
+          "answer": "Adding both sums together gives the real grand total.",
+          "feedback": "Adding row sums + column sums would double-count every person in the table!"
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A complete two-way table surveys 90 students on Grade (7th, 8th) and Elective (Band, Art): 7th Grade has 22 Band and 23 Art; 8th Grade has 28 Band and 17 Art. How many students in total chose Band?",
+      "kind": "numeric",
+      "answer": "50",
+      "hints": [
+        "Look down the Band column across both grades.",
+        "Add 22 + 28."
+      ],
+      "solution": [
+        "Band column total = 22 + 28 = 50 students."
+      ],
+      "wrong": [
+        {
+          "answer": "45",
+          "feedback": "45 is the 7th Grade row total (22 + 23), or the 8th Grade row total (28 + 17)."
+        },
+        {
+          "answer": "40",
+          "feedback": "40 is the Art column total (23 + 17), not Band."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Using the same complete survey (7th Grade: 22 Band, 23 Art, total 45; 8th Grade: 28 Band, 17 Art, total 45; Band total 50, Art total 40, Grand Total 90), what percent of Band students are in 8th grade?",
+      "kind": "multiple_choice",
+      "choices": [
+        "56%",
+        "62.2%",
+        "31.1%",
+        "44%"
+      ],
+      "answer": "56%",
+      "hints": [
+        "\"Of Band students\" tells you to divide by the Band column total (50).",
+        "Compute 28 ÷ 50 as a percent."
+      ],
+      "solution": [
+        "8th graders in Band = 28.",
+        "Total Band students = 50.",
+        "28 ÷ 50 = 56/100 = 56%."
+      ],
+      "wrong": [
+        {
+          "answer": "62.2%",
+          "feedback": "62.2% (28 ÷ 45) divided by the 8th Grade row total instead of the Band column total (50)."
+        },
+        {
+          "answer": "31.1%",
+          "feedback": "31.1% (28 ÷ 90) divided by the grand total instead of the Band column total (50)."
+        },
+        {
+          "answer": "44%",
+          "feedback": "44% (22 ÷ 50) is the percent of Band students in 7th grade, not 8th grade."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A community center surveys 150 members on their favorite fitness class (Yoga, Spin, Swim) and age group (Teen, Adult). There are twice as many Adult members as Teen members. Exactly 20 Teens chose Yoga and 18 Teens chose Spin. Across both age groups, 54 members chose Swim and 46 members chose Spin. How many Adults chose Yoga?",
+      "kind": "numeric",
+      "answer": "30",
+      "hints": [
+        "Split 150 so Adult = 2 × Teen: 3 equal parts give 50 Teens and 100 Adults.",
+        "Find Teen Swim (50 − 20 − 18), then use the Swim (54) and Spin (46) totals to find Adult Swim and Adult Spin before solving Adult Yoga."
+      ],
+      "solution": [
+        "With twice as many Adults as Teens out of 150: Teen total = 50, Adult total = 100.",
+        "Teen Swim = 50 − (20 + 18) = 12.",
+        "Adult Swim = 54 − 12 = 42, and Adult Spin = 46 − 18 = 28.",
+        "Adult Yoga = 100 − (42 + 28) = 100 − 70 = 30 Adults.",
+        "(Cross-check: Yoga total = 20 + 30 = 50; 50 + 46 + 54 = 150 ✓.)"
+      ],
+      "wrong": [
+        {
+          "answer": "28",
+          "feedback": "28 is the number of Adults who chose Spin (46 − 18), not Yoga."
+        },
+        {
+          "answer": "42",
+          "feedback": "42 is the number of Adults who chose Swim (54 − 12), not Yoga."
+        }
+      ]
+    }
+  ]
+}

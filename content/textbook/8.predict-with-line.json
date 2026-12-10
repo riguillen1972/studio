@@ -1,0 +1,738 @@
+{
+  "version": 2,
+  "skill_id": "8.predict-with-line",
+  "title": "Predict with a line of fit",
+  "hook": "An indoor climbing gym tracks route difficulty level (x) and minutes to reach the top (y), modeling the pattern with y = 2.4x + 3. How can you use that single equation to predict how long a Level 7 route will take, find which level takes about 22 minutes, and translate 2.4 and 3 into plain English for the coaches?",
+  "goal": "I can use the equation of a line of fit to make predictions, and interpret its slope and y-intercept in context.",
+  "vocabulary": [
+    {
+      "term": "line of fit",
+      "meaning": "a straight-line equation y = mx + b that models the overall linear trend of paired scatter plot data",
+      "example": "y = 2.4x + 3 models climbing minutes y from difficulty level x."
+    },
+    {
+      "term": "predicted value",
+      "meaning": "an estimated y-value (or x-value) found by substituting a known value into the line of fit equation",
+      "example": "Plugging x = 5 into y = 2.4x + 3 gives a predicted time of 15 minutes."
+    },
+    {
+      "term": "slope (m)",
+      "meaning": "the predicted change in y for each 1-unit increase in x, stated with direction and both units",
+      "example": "In y = 2.4x + 3, slope 2.4 means climbing time rises by about 2.4 minutes per difficulty level."
+    },
+    {
+      "term": "y-intercept (b)",
+      "meaning": "the predicted value of y when x = 0; realistic only when x = 0 makes sense inside or near the data",
+      "example": "In y = 2.4x + 3, b = 3 means 3 minutes predicted at difficulty 0."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A greenhouse models a sunflower's height y (in cm) after x weeks with the line of fit y = 3.2x + 15. What height (in cm) does the line predict at Week 5?",
+      "kind": "numeric",
+      "answer": "31",
+      "hints": [
+        "Substitute x = 5 into y = 3.2x + 15.",
+        "Multiply 3.2 × 5 first, then add 15."
+      ],
+      "solution": [
+        "Substitute x = 5: y = 3.2(5) + 15.",
+        "3.2 × 5 = 16, and 16 + 15 = 31 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "18.2",
+          "feedback": "Multiply 3.2 by 5 before adding 15, rather than adding 3.2 + 15."
+        },
+        {
+          "answer": "47",
+          "feedback": "Check 3.2 × 5: 3 × 5 = 15 and 0.2 × 5 = 1, giving 16 (not 32)."
+        }
+      ]
+    },
+    {
+      "question": "A hiking guide models (hours hiked x, miles left to the summit y) with y = -4x + 28. What does the slope -4 mean in this situation?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The remaining distance decreases by about 4 miles for each hour hiked.",
+        "The hike starts 4 miles from the summit.",
+        "It takes 4 hours to reach the summit.",
+        "The hiker walks 28 miles every 4 hours."
+      ],
+      "answer": "The remaining distance decreases by about 4 miles for each hour hiked.",
+      "hints": [
+        "Slope m = -4 is negative, so miles left go down as hours increase.",
+        "Match y-units (miles left) per 1 x-unit (1 hour hiked)."
+      ],
+      "solution": [
+        "m = -4 means for every +1 hour hiked (x), remaining distance (y) drops by about 4 miles."
+      ],
+      "wrong": [
+        {
+          "answer": "The hike starts 4 miles from the summit.",
+          "feedback": "The starting distance at x = 0 hours is the y-intercept (28 miles), not the slope (-4)."
+        },
+        {
+          "answer": "It takes 4 hours to reach the summit.",
+          "feedback": "Slope is a rate in miles per hour, not the total time (which is 28 ÷ 4 = 7 hours)."
+        },
+        {
+          "answer": "The hiker walks 28 miles every 4 hours.",
+          "feedback": "28 is the starting distance in miles at 0 hours, while 4 is the distance covered per hour."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Predicting y from x and solving for x from y",
+      "read": [
+        "A **line of fit** (`y = mx + b`) works in **both directions** to make predictions:",
+        "- **Given `x`, find `y`:** substitute the known `x` into `y = mx + b` and simplify.\n- **Given a target `y`, find `x`:** substitute the target `y` on the left side and solve the two-step equation for `x`.",
+        "Always check whether your `x`-value sits inside the observed data (**interpolation**, usually reliable) or far beyond it (**extrapolation**, where straight-line predictions can turn unrealistic)."
+      ],
+      "model": {
+        "caption": "Predictions from y = 2.4x + 3 (route difficulty 1–8 vs. minutes)",
+        "rows": [
+          ["Goal", "Known value", "Equation step", "Result"],
+          ["Predict time for Level 5", "x = 5", "y = 2.4(5) + 3 = 12 + 3", "15 minutes (interpolation)"],
+          ["Find level taking 22.2 min", "y = 22.2", "22.2 = 2.4x + 3 → 19.2 = 2.4x", "Level 8"],
+          ["Predict time for Level 50", "x = 50", "y = 2.4(50) + 3 = 123", "123 min (unreliable extrapolation!)"]
+        ]
+      },
+      "example": {
+        "problem": "During a storm, a rain barrel's water level follows y = 1.8x + 12, where x is hours of rain (from 0 to 10 hours) and y is gallons in the barrel. (a) Predict gallons after 6 hours. (b) After how many hours does the line predict 26.4 gallons?",
+        "steps": [
+          {
+            "say": "For (a), 6 hours is x, so plug x = 6 into y = 1.8x + 12: y = 1.8(6) + 12.",
+            "why": "x measures hours of rain, so substitute 6 in place of x."
+          },
+          {
+            "say": "Compute: 1.8 × 6 = 10.8, and 10.8 + 12 = 22.8 gallons.",
+            "why": "Follow order of operations: multiply before adding."
+          },
+          {
+            "say": "For (b), 26.4 gallons is y, so write 26.4 = 1.8x + 12 and subtract 12 from both sides: 14.4 = 1.8x.",
+            "why": "Undo adding 12 first to isolate the 1.8x term."
+          },
+          {
+            "say": "Divide both sides by 1.8: x = 14.4 ÷ 1.8 = 8 hours.",
+            "why": "Both x = 6 and x = 8 lie inside the 0–10 hour data range, so both are solid predictions."
+          }
+        ],
+        "answer": "(a) 22.8 gallons predicted after 6 hours; (b) 8 hours for 26.4 gallons."
+      },
+      "try_it": [
+        {
+          "question": "A video game tracks (player level x, points needed to advance in hundreds y) using the line of fit y = 4.5x + 8. How many hundred points does the line predict for Level 12?",
+          "kind": "numeric",
+          "answer": "62",
+          "hints": [
+            "Level 12 is an x-value, so substitute x = 12 into y = 4.5x + 8.",
+            "Multiply 4.5 × 12 first, then add 8."
+          ],
+          "solution": [
+            "Substitute x = 12: y = 4.5(12) + 8.",
+            "4.5 × 12 = 54.",
+            "54 + 8 = 62 (hundred points)."
+          ],
+          "wrong": [
+            {
+              "answer": "54",
+              "feedback": "54 is 4.5 × 12. Do not forget to add the y-intercept (+ 8)."
+            },
+            {
+              "answer": "24.5",
+              "feedback": "4.5x means 4.5 multiplied by x, not 4.5 + 12 + 8."
+            }
+          ]
+        },
+        {
+          "question": "A bird-feeder bag follows y = -3.5x + 84, where x is days since opening the bag and y is ounces of seed left. After how many days does the line predict 42 ounces left?",
+          "kind": "numeric",
+          "answer": "12",
+          "hints": [
+            "42 ounces is y, so write 42 = -3.5x + 84.",
+            "Subtract 84 from both sides to get -42 = -3.5x, then divide by -3.5."
+          ],
+          "solution": [
+            "Substitute y = 42: 42 = -3.5x + 84.",
+            "Subtract 84 from both sides: -42 = -3.5x.",
+            "Divide by -3.5: x = -42 ÷ -3.5 = 12 days."
+          ],
+          "wrong": [
+            {
+              "answer": "36",
+              "feedback": "To undo + 84, subtract 84 from 42 rather than adding 84 + 42."
+            },
+            {
+              "answer": "-12",
+              "feedback": "A negative divided by a negative gives a positive number of days."
+            }
+          ]
+        }
+      ],
+      "mentor": "Check your units before substituting: x-units go into x on the right, and y-units go into y on the left!"
+    },
+    {
+      "heading": "Interpreting slope and y-intercept in context",
+      "read": [
+        "Every line of fit `y = mx + b` tells two plain-English facts about the data:",
+        "- **Slope `m`:** how much `y` is predicted to **increase or decrease** for **every 1-unit increase in `x`**. Always include the sign (rises/drops), the word **\"about\"**, and **both units** (`y`-units per `x`-unit).\n- **y-intercept `b`:** the predicted value of `y` when **`x = 0`**, in `y`-units.",
+        "Check whether **`x = 0` makes physical sense**: starting gallons at 0 hours of rain makes complete sense, while predicting `-110` pounds at `0` inches tall is a mathematical anchor with no literal physical meaning!"
+      ],
+      "model": {
+        "caption": "Reading slope m and y-intercept b in real stories",
+        "rows": [
+          ["Equation (x, y)", "Slope m in context", "y-intercept b (and realism)"],
+          ["y = 1.8x + 12 (rain hrs, barrel gal)", "Rises ~1.8 gal per hour of rain", "12 gal at 0 hrs (realistic starting water)"],
+          ["y = -6.5x + 98 (min cooling, tea °C)", "Drops ~6.5°C per minute", "98°C at 0 min (realistic initial temp)"],
+          ["y = 3.2x − 110 (height in, weight lbs)", "Rises ~3.2 lbs per inch of height", "-110 lbs at 0 in (not physically meaningful)"]
+        ]
+      },
+      "example": {
+        "problem": "A river outfitter models (daily rental price in dollars x, kayaks rented y) for prices from $15 to $45 with y = -1.6x + 88. Interpret both -1.6 and 88 in context, and state whether 88 is realistic.",
+        "steps": [
+          {
+            "say": "Read slope m = -1.6: the minus sign means kayak rentals drop as price rises.",
+            "why": "Slope tells the predicted change in y per +1 unit of x."
+          },
+          {
+            "say": "Attach both units: for each $1 increase in rental price, predicted rentals decrease by about 1.6 kayaks per day.",
+            "why": "Including direction, \"about,\" and both units makes the meaning exact."
+          },
+          {
+            "say": "Read y-intercept b = 88: when x = $0 (free rentals), the line predicts 88 kayaks rented.",
+            "why": "Setting x = 0 gives the y-intercept."
+          },
+          {
+            "say": "Check realism: $0 is well below the $15–$45 price data (and free rentals might cause a huge rush limited only by how many kayaks the shop owns), so 88 is an extrapolation rather than a reliable real-world guarantee.",
+            "why": "Always check if x = 0 sits near the real data."
+          }
+        ],
+        "answer": "Slope -1.6: rentals drop by about 1.6 kayaks per $1 price increase. y-intercept 88: predicted 88 rentals at $0, which is unrealistic extrapolation far outside $15–$45."
+      },
+      "try_it": [
+        {
+          "question": "A marathon aid station models (air temperature in °F x, water bottles used per runner y) for temperatures from 50°F to 90°F with y = 0.08x − 1.2. What does the slope 0.08 mean?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Water usage increases by about 0.08 bottles per runner for each 1°F rise in temperature.",
+            "At 0°F, runners use 0.08 water bottles.",
+            "Water usage drops by 0.08 bottles for every 1°F rise in temperature.",
+            "Runners drink 1.2 bottles every 0.08 degrees."
+          ],
+          "answer": "Water usage increases by about 0.08 bottles per runner for each 1°F rise in temperature.",
+          "hints": [
+            "0.08 is positive, so water usage goes UP as temperature increases.",
+            "Match y-units (bottles per runner) per 1 x-unit (1°F)."
+          ],
+          "solution": [
+            "Slope m = 0.08 means predicted y increases by about 0.08 bottles per runner for each +1°F increase in x."
+          ],
+          "wrong": [
+            {
+              "answer": "At 0°F, runners use 0.08 water bottles.",
+              "feedback": "The value at x = 0 is the y-intercept (-1.2), not the slope (0.08)."
+            },
+            {
+              "answer": "Water usage drops by 0.08 bottles for every 1°F rise in temperature.",
+              "feedback": "Since 0.08 is positive, water usage rises rather than drops."
+            },
+            {
+              "answer": "Runners drink 1.2 bottles every 0.08 degrees.",
+              "feedback": "Slope is the change in y (0.08 bottles) per 1 unit of x (1°F), and 1.2 comes from the y-intercept."
+            }
+          ]
+        },
+        {
+          "question": "Using that same marathon model y = 0.08x − 1.2 (for temperatures 50°F to 90°F), what does -1.2 represent and is it physically realistic?",
+          "kind": "multiple_choice",
+          "choices": [
+            "It is the predicted water usage at 0°F (-1.2 bottles), which is not physically realistic because 0°F is outside the data and negative bottles are impossible.",
+            "It means each runner loses 1.2 bottles every 1°F warmer.",
+            "It is realistic because runners always return 1.2 extra bottles at 50°F.",
+            "It means the minimum temperature on race day was -1.2°F."
+          ],
+          "answer": "It is the predicted water usage at 0°F (-1.2 bottles), which is not physically realistic because 0°F is outside the data and negative bottles are impossible.",
+          "hints": [
+            "-1.2 is the y-intercept b, which corresponds to x = 0°F.",
+            "Can a runner drink -1.2 bottles of water, and was 0°F in the 50°F–90°F data?"
+          ],
+          "solution": [
+            "At x = 0°F, y = 0.08(0) − 1.2 = -1.2 bottles.",
+            "Because 0°F is far below the 50°F–90°F range and -1.2 bottles cannot happen, b has no literal physical meaning here."
+          ],
+          "wrong": [
+            {
+              "answer": "It means each runner loses 1.2 bottles every 1°F warmer.",
+              "feedback": "The rate per 1°F is the slope (0.08), not the y-intercept (-1.2)."
+            },
+            {
+              "answer": "It is realistic because runners always return 1.2 extra bottles at 50°F.",
+              "feedback": "At 50°F, y = 0.08(50) − 1.2 = 2.8 bottles; -1.2 belongs to x = 0°F."
+            },
+            {
+              "answer": "It means the minimum temperature on race day was -1.2°F.",
+              "feedback": "-1.2 is a y-value (water bottles), not a temperature (x)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Say it out loud: \"As [x-unit] increases by 1, [y-unit] changes by about [m].\" And if x = 0 sounds absurd in real life, say so!"
+    },
+    {
+      "heading": "Comparing actual vs. predicted and predicting changes",
+      "read": [
+        "Because a line of fit runs down the middle of scattered points, an **actual data point** often lands a little above or below the **predicted value** on the line. Subtracting **`actual y − predicted y`** tells you how far above (positive) or below (negative) the prediction that point landed.",
+        "Here is a neat shortcut when a question asks how much **`y` changes** between two `x`-values: you can plug both `x`-values in and subtract—OR multiply **`slope × change in x`**!",
+        "For example, if slope is `2.5` points per hour and `x` increases by `6` hours, predicted `y` changes by `2.5 × 6 = 15` points—no extra intercept arithmetic needed!"
+      ],
+      "model": {
+        "caption": "Actual vs. predicted with y = 2.5x + 30 (practice throws x, score y)",
+        "rows": [
+          ["Check", "Work", "Result"],
+          ["Actual vs. predicted at x = 10", "Predicted: 2.5(10) + 30 = 55; Actual: 59", "59 − 55 = +4 (4 pts above line)"],
+          ["Actual vs. predicted at x = 16", "Predicted: 2.5(16) + 30 = 70; Actual: 67", "67 − 70 = -3 (3 pts below line)"],
+          ["Change from x = 10 to x = 16", "Δx = 6, so Δy = 2.5 × 6 (or 70 − 55)", "+15 points predicted increase"]
+        ]
+      },
+      "example": {
+        "problem": "A theater models (popcorn combo price in dollars x, combos sold per night y) with y = -12x + 210. (a) If the theater raises the price by $3, how does predicted sales change? (b) At $9, they actually sell 110 combos. How many combos above or below the prediction is that?",
+        "steps": [
+          {
+            "say": "For (a), multiply the slope (-12 combos per dollar) by the price change (+$3): -12 × 3 = -36.",
+            "why": "Every +$1 drops sales by 12, so +$3 drops predicted sales by 36 combos."
+          },
+          {
+            "say": "For (b), predict combos sold at x = 9: y = -12(9) + 210 = -108 + 210 = 102.",
+            "why": "Find the line's prediction at $9 before comparing to the actual sales."
+          },
+          {
+            "say": "Compare actual to predicted: 110 − 102 = 8 combos above the predicted amount.",
+            "why": "Actual minus predicted shows how much higher or lower the real night was."
+          }
+        ],
+        "answer": "(a) Predicted sales decrease by 36 combos; (b) 8 combos above the prediction."
+      },
+      "try_it": [
+        {
+          "question": "A pool heater warms water according to the line of fit y = 1.75x + 64, where x is hours heated and y is water temperature in °F. How many degrees °F warmer is the water predicted to be after 8 hours than after 2 hours?",
+          "kind": "numeric",
+          "answer": "10.5",
+          "hints": [
+            "Either find the predicted temperature at x = 8 and x = 2 and subtract, OR multiply slope (1.75) by (8 − 2).",
+            "Compute 1.75 × 6."
+          ],
+          "solution": [
+            "Change in hours = 8 − 2 = 6 hours.",
+            "Predicted temperature rise = 1.75 × 6 = 10.5°F.",
+            "(Check: at 8 hrs, 1.75(8) + 64 = 78°F; at 2 hrs, 1.75(2) + 64 = 67.5°F; 78 − 67.5 = 10.5°F.)"
+          ],
+          "wrong": [
+            {
+              "answer": "78",
+              "feedback": "78°F is the predicted temperature at 8 hours. Subtract the temperature at 2 hours (67.5°F) to find how much warmer."
+            },
+            {
+              "answer": "14",
+              "feedback": "14 = 1.75 × 8 is the warming from 0 hours to 8 hours. Only 6 hours pass between Hour 2 and Hour 8."
+            }
+          ]
+        },
+        {
+          "question": "A gardener models (fertilizer scoops x, tomatoes per plant y) with y = 4.5x + 14. One plant receives 6 scoops and actually produces 45 tomatoes. How many tomatoes MORE than predicted did that plant produce?",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "First predict the tomatoes for x = 6 scoops: 4.5(6) + 14.",
+            "Subtract the predicted number from the actual 45 tomatoes."
+          ],
+          "solution": [
+            "Predicted at x = 6: y = 4.5(6) + 14 = 27 + 14 = 41 tomatoes.",
+            "Actual minus predicted: 45 − 41 = 4 more tomatoes than predicted."
+          ],
+          "wrong": [
+            {
+              "answer": "41",
+              "feedback": "41 is the predicted number of tomatoes. Now find how many MORE than 41 the plant actually produced (45)."
+            },
+            {
+              "answer": "-4",
+              "feedback": "Since actual (45) is higher than predicted (41), subtract predicted from actual (45 − 41) so the difference is positive."
+            }
+          ]
+        }
+      ],
+      "mentor": "Slope is your shortcut for change: whenever x steps by k, y changes by m × k!"
+    }
+  ],
+  "mistake": {
+    "problem": "A kitchen timer tracks cooling soup with y = -2.5x + 95 (x = minutes cooling, y = temperature in °F). Carlos wanted to predict when the soup reaches 60°F, so he plugged 60 in for x.",
+    "work": [
+      "y = -2.5(60) + 95",
+      "y = -150 + 95 = -55",
+      "Answer: -55 minutes"
+    ],
+    "what_went_wrong": "Carlos substituted 60°F for x (minutes) instead of y (temperature)! Getting -55 minutes is a huge warning sign that the variables were swapped.",
+    "fix": "Substitute y = 60 on the left side: 60 = -2.5x + 95. Subtract 95 (-35 = -2.5x), then divide by -2.5 to get x = 14 minutes."
+  },
+  "summary": [
+    "Use a line of fit y = mx + b forward (plug in x to predict y) or backward (plug in a target y and solve for x), watching out for unrealistic extrapolation.",
+    "In context, slope m is the predicted change in y per 1-unit increase in x (with direction and units), and y-intercept b is the predicted value of y at x = 0.",
+    "To compare a real point to the line, compute actual − predicted; to predict a change across k units of x, multiply slope m × k."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A swim team models (laps swum x, calories burned y) with y = 3.6x + 14. How many calories does the line predict for 15 laps?",
+      "kind": "numeric",
+      "answer": "68",
+      "hints": [
+        "15 laps is x, so substitute x = 15 into y = 3.6x + 14.",
+        "Compute 3.6 × 15 first, then add 14."
+      ],
+      "solution": [
+        "y = 3.6(15) + 14 = 54 + 14 = 68 calories."
+      ],
+      "wrong": [
+        {
+          "answer": "54",
+          "feedback": "54 is 3.6 × 15. Add the y-intercept (+ 14) too."
+        },
+        {
+          "answer": "40",
+          "feedback": "Check the sign in front of 14: the equation adds 14 rather than subtracting 14."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A road-trip tracker models (hours driven x, miles left to destination y) with y = -5x + 140. After how many hours driven does the line predict 45 miles left?",
+      "kind": "numeric",
+      "answer": "19",
+      "hints": [
+        "45 miles left is y, so write 45 = -5x + 140.",
+        "Subtract 140 from both sides to get -95 = -5x, then divide by -5."
+      ],
+      "solution": [
+        "45 = -5x + 140",
+        "Subtract 140: -95 = -5x",
+        "Divide by -5: x = 19 hours."
+      ],
+      "wrong": [
+        {
+          "answer": "-19",
+          "feedback": "Dividing -95 by -5 gives a positive number of hours."
+        },
+        {
+          "answer": "37",
+          "feedback": "Subtract 140 from 45 rather than adding 45 + 140."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A repair lab models (phone age in months x, battery life per charge in hours y) with y = -0.4x + 18. What does the slope -0.4 mean?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Battery life decreases by about 0.4 hours for each additional month of phone age.",
+        "A brand-new phone lasts 0.4 hours per charge.",
+        "The battery completely dies after 0.4 months.",
+        "Battery life increases by 0.4 hours every 18 months."
+      ],
+      "answer": "Battery life decreases by about 0.4 hours for each additional month of phone age.",
+      "hints": [
+        "Slope m = -0.4 is negative, so battery life drops as months increase.",
+        "Attach y-units (hours) per 1 x-unit (1 month)."
+      ],
+      "solution": [
+        "Slope -0.4 means each +1 month of age (x) reduces predicted battery life (y) by about 0.4 hours."
+      ],
+      "wrong": [
+        {
+          "answer": "A brand-new phone lasts 0.4 hours per charge.",
+          "feedback": "Battery life at age 0 months is the y-intercept (18 hours), not the slope (-0.4)."
+        },
+        {
+          "answer": "The battery completely dies after 0.4 months.",
+          "feedback": "Slope is a rate of hours lost per month, not the total lifespan of the phone."
+        },
+        {
+          "answer": "Battery life increases by 0.4 hours every 18 months.",
+          "feedback": "The negative sign means battery life decreases, and 18 is the starting hours at month 0."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A music school models (years of piano lessons x, sight-reading score y) with y = 6.5x + 32. What does 32 mean in this model?",
+      "kind": "multiple_choice",
+      "choices": [
+        "A student with 0 years of piano lessons is predicted to score about 32.",
+        "Each year of piano lessons raises a student's score by 32 points.",
+        "Every student must take 32 years of lessons.",
+        "The highest possible sight-reading score is 32."
+      ],
+      "answer": "A student with 0 years of piano lessons is predicted to score about 32.",
+      "hints": [
+        "32 is the y-intercept b, which gives the predicted y when x = 0.",
+        "Substitute x = 0 years of lessons into y = 6.5x + 32."
+      ],
+      "solution": [
+        "At x = 0 years, y = 6.5(0) + 32 = 32, so 32 is the predicted starting score with 0 years of lessons."
+      ],
+      "wrong": [
+        {
+          "answer": "Each year of piano lessons raises a student's score by 32 points.",
+          "feedback": "The gain per year is the slope (6.5 points per year), not 32."
+        },
+        {
+          "answer": "Every student must take 32 years of lessons.",
+          "feedback": "32 is a y-value (score), not an x-value (years)."
+        },
+        {
+          "answer": "The highest possible sight-reading score is 32.",
+          "feedback": "32 is the starting prediction at x = 0; scores rise above 32 as years of lessons increase."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A science class models (cups of ice x, minutes to melt completely y) with y = 6.4x + 18. One batch with 5 cups of ice actually took 56 minutes to melt. How many minutes LONGER than predicted did it take?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "First predict the melting time for x = 5 cups using y = 6.4(5) + 18.",
+        "Subtract the predicted minutes from the actual 56 minutes."
+      ],
+      "solution": [
+        "Predicted time at x = 5: y = 6.4(5) + 18 = 32 + 18 = 50 minutes.",
+        "Actual minus predicted: 56 − 50 = 6 minutes longer than predicted."
+      ],
+      "wrong": [
+        {
+          "answer": "50",
+          "feedback": "50 minutes is the predicted melting time. Subtract 50 from 56 to find how many minutes longer."
+        },
+        {
+          "answer": "-6",
+          "feedback": "Since actual (56) is higher than predicted (50), subtract predicted from actual (56 − 50) so the difference is positive."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A rooftop solar panel models (sunlight hours x, kilowatt-hours generated y) with y = 1.4x + 0.6. How many MORE kilowatt-hours are predicted on a 9-hour sunny day than on a 3-hour cloudy day?",
+      "kind": "numeric",
+      "answer": "8.4",
+      "hints": [
+        "Find predicted energy at x = 9 and at x = 3 and subtract, OR multiply slope (1.4) by (9 − 3).",
+        "Compute 1.4 × 6."
+      ],
+      "solution": [
+        "Difference in sunlight = 9 − 3 = 6 hours.",
+        "Difference in predicted energy = 1.4 × 6 = 8.4 kilowatt-hours.",
+        "(Check: 1.4(9) + 0.6 = 13.2 and 1.4(3) + 0.6 = 4.8; 13.2 − 4.8 = 8.4.)"
+      ],
+      "wrong": [
+        {
+          "answer": "13.2",
+          "feedback": "13.2 is the total predicted energy on a 9-hour day. Subtract the 3-hour day prediction (4.8)."
+        },
+        {
+          "answer": "12.6",
+          "feedback": "12.6 is 1.4 × 9. Only 6 extra hours separate a 9-hour day from a 3-hour day."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Park rangers track a pond during a dry summer with y = -2.2x + 76, where x is days since the drought began and y is water depth in inches. Which interpretation explains BOTH numbers accurately?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The pond started at about 76 inches deep on Day 0, and water depth drops by about 2.2 inches each day of the drought.",
+        "The pond started at 2.2 inches deep and gains 76 inches every day.",
+        "The pond drops 76 inches every 2.2 days.",
+        "At Day 0 the pond was -2.2 inches deep and reached 76 inches after 1 day."
+      ],
+      "answer": "The pond started at about 76 inches deep on Day 0, and water depth drops by about 2.2 inches each day of the drought.",
+      "hints": [
+        "Match b = 76 to x = 0 (start of drought) and m = -2.2 to the change per 1 day.",
+        "Notice the negative sign on -2.2 means depth decreases."
+      ],
+      "solution": [
+        "y-intercept b = 76 gives the predicted starting depth (76 inches) at Day 0.",
+        "Slope m = -2.2 gives the daily rate of change: depth decreases by about 2.2 inches per day."
+      ],
+      "wrong": [
+        {
+          "answer": "The pond started at 2.2 inches deep and gains 76 inches every day.",
+          "feedback": "You swapped m and b, and missed the minus sign on -2.2."
+        },
+        {
+          "answer": "The pond drops 76 inches every 2.2 days.",
+          "feedback": "76 is the starting depth at Day 0, while 2.2 is the drop in inches per 1 day."
+        },
+        {
+          "answer": "At Day 0 the pond was -2.2 inches deep and reached 76 inches after 1 day.",
+          "feedback": "At Day 0, plugging x = 0 gives y = 76 inches (not -2.2)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A housing website models apartment rent (y, in dollars) from floor area (x, in hundreds of sq ft between 5 and 15) with y = 115x − 40. Why does the y-intercept -40 have NO literal real-world meaning here?",
+      "kind": "multiple_choice",
+      "choices": [
+        "x = 0 means a 0-square-foot apartment, which does not exist—and a landlord would not pay you $40 per month for zero space.",
+        "Because -40 is a whole number and y-intercepts must be decimals.",
+        "Because x cannot be multiplied by 115.",
+        "Because apartment rents can never be modeled with linear equations."
+      ],
+      "answer": "x = 0 means a 0-square-foot apartment, which does not exist—and a landlord would not pay you $40 per month for zero space.",
+      "hints": [
+        "Plug x = 0 into the story: what is a 0-square-foot apartment, and what does y = -40 dollars mean?",
+        "Notice x = 0 sits far outside the 5–15 hundred sq ft data range."
+      ],
+      "solution": [
+        "b = -40 predicts -$40 rent when x = 0 (0 square feet), which is impossible both physically and outside the 500–1,500 sq ft data."
+      ],
+      "wrong": [
+        {
+          "answer": "Because -40 is a whole number and y-intercepts must be decimals.",
+          "feedback": "y-intercepts can be any real number—what fails here is that 0 square feet and -$40 rent make no physical sense."
+        },
+        {
+          "answer": "Because x cannot be multiplied by 115.",
+          "feedback": "$115 per 100 sq ft is a completely valid slope."
+        },
+        {
+          "answer": "Because apartment rents can never be modeled with linear equations.",
+          "feedback": "Lines of fit work well inside the observed 500–1,500 sq ft range—only extrapolating down to x = 0 breaks down."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A video-streaming app fits y = -8x + 100 to tablet battery percent (y) during x hours of streaming, based on tests from 1 to 8 hours. Why is using this equation to predict battery percent at x = 20 hours unreliable?",
+      "kind": "multiple_choice",
+      "choices": [
+        "x = 20 is far beyond the 1–8 hour data (extrapolation) and predicts an impossible -60% battery.",
+        "Because a negative slope means the line cannot predict values past 10 hours.",
+        "Because 100% is too high for a y-intercept.",
+        "Because plugging 20 into -8x + 100 gives 160%."
+      ],
+      "answer": "x = 20 is far beyond the 1–8 hour data (extrapolation) and predicts an impossible -60% battery.",
+      "hints": [
+        "Plug x = 20 into y = -8(20) + 100.",
+        "Can a battery charge drop below 0%?"
+      ],
+      "solution": [
+        "At x = 20 hours, y = -8(20) + 100 = -60%.",
+        "Once a battery hits 0% (around 12.5 hours), it shuts off, so extrapolating to 20 hours is meaningless."
+      ],
+      "wrong": [
+        {
+          "answer": "Because a negative slope means the line cannot predict values past 10 hours.",
+          "feedback": "At 10 hours, y = -8(10) + 100 = 20%, which is completely possible—the issue is pushing past 0% to 20 hours."
+        },
+        {
+          "answer": "Because 100% is too high for a y-intercept.",
+          "feedback": "Starting at 100% charge at 0 hours is totally realistic."
+        },
+        {
+          "answer": "Because plugging 20 into -8x + 100 gives 160%.",
+          "feedback": "Check the sign: -8(20) + 100 = -160 + 100 = -60, not +160."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A line of best fit passes through the two trend points (4, 19) and (10, 43). Which equation represents this line?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = 4x + 3",
+        "y = 4x + 19",
+        "y = 6x − 5",
+        "y = (1/4)x + 18"
+      ],
+      "answer": "y = 4x + 3",
+      "hints": [
+        "First find slope m = (43 − 19) ÷ (10 − 4).",
+        "Plug m = 4 and (4, 19) into y = mx + b to solve for b."
+      ],
+      "solution": [
+        "m = (43 − 19) / (10 − 4) = 24 / 6 = 4.",
+        "19 = 4(4) + b → 19 = 16 + b → b = 3.",
+        "Equation: y = 4x + 3."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 4x + 19",
+          "feedback": "19 is the y-value at x = 4, not at x = 0. Solve 19 = 4(4) + b for b."
+        },
+        {
+          "answer": "y = 6x − 5",
+          "feedback": "Check the slope: (43 − 19) ÷ (10 − 4) = 24 ÷ 6 = 4, not 6."
+        },
+        {
+          "answer": "y = (1/4)x + 18",
+          "feedback": "Put change in y (24) on top and change in x (6) on the bottom: 24 / 6 = 4."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A line of best fit has slope m = -2.5 and passes through (6, 35). What is its y-intercept b?",
+      "kind": "numeric",
+      "answer": "50",
+      "hints": [
+        "Plug m = -2.5, x = 6, and y = 35 into y = mx + b.",
+        "Solve 35 = -2.5(6) + b for b."
+      ],
+      "solution": [
+        "35 = -2.5(6) + b",
+        "35 = -15 + b",
+        "Add 15 to both sides: b = 50."
+      ],
+      "wrong": [
+        {
+          "answer": "20",
+          "feedback": "To undo -15 in 35 = -15 + b, ADD 15 to 35 rather than subtracting 15."
+        },
+        {
+          "answer": "35",
+          "feedback": "35 is the y-value when x = 6, not when x = 0."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A school theater fundraiser models (tickets sold x, net profit in dollars y) for 20 to 80 tickets with y = 7.5x − 120. On Friday they sold enough tickets for a predicted profit of $330. On Saturday they sold 14 MORE tickets than on Friday, and Saturday's actual profit beat the line's prediction by $25. What was Saturday's actual profit, in dollars?",
+      "kind": "numeric",
+      "answer": "460",
+      "hints": [
+        "First solve 330 = 7.5x − 120 to find Friday's ticket count, then add 14 for Saturday's tickets.",
+        "Plug Saturday's ticket count (74) into y = 7.5x − 120, then add $25."
+      ],
+      "solution": [
+        "Friday tickets: 330 = 7.5x − 120 → 450 = 7.5x → x = 60 tickets.",
+        "Saturday tickets: 60 + 14 = 74 tickets.",
+        "Saturday predicted profit: 7.5(74) − 120 = 555 − 120 = $435.",
+        "Actual Saturday profit: 435 + 25 = $460."
+      ],
+      "wrong": [
+        {
+          "answer": "435",
+          "feedback": "435 is Saturday's predicted profit. Remember Saturday's actual profit beat the prediction by $25."
+        },
+        {
+          "answer": "355",
+          "feedback": "355 only added $25 to Friday's $330 profit. Account for the 14 extra tickets sold on Saturday (14 × $7.50) too."
+        }
+      ]
+    }
+  ]
+}

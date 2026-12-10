@@ -1,0 +1,809 @@
+{
+  "version": 2,
+  "skill_id": "8.outliers-clusters",
+  "title": "Outliers and clusters in scatter plots",
+  "hook": "A school greenhouse logs daily sunlight hours and tomato plant height for its garden beds. Almost every plant climbs steadily with more sun—except one potted plant that received 9 hours of sunlight and stayed tiny, while another set of seed trays splits into two packed groups with empty space between them. How can you spot outliers and clusters right from a table of (x, y) pairs and tell the real story behind them?",
+  "goal": "I can identify outliers and clusters in paired data given as a table of points, and explain what they mean in context.",
+  "vocabulary": [
+    {
+      "term": "outlier",
+      "meaning": "a data point (x, y) that lies far away from the main pattern followed by the rest of the points",
+      "example": "In (2, 14), (4, 20), (6, 26), (8, 32), (9, 11), (10, 38), the point (9, 11) is an outlier."
+    },
+    {
+      "term": "cluster",
+      "meaning": "a tight bunch of points grouped in one region of (x, y) values and separated by an empty gap from other points",
+      "example": "Points packed around (10–12 m, 42–45 pts) and another group around (28–31 m, 20–24 pts) form two clusters."
+    },
+    {
+      "term": "gap",
+      "meaning": "an empty span along x or y with zero data points between two clusters",
+      "example": "If x-values appear at 10–12 and 28–31, there is a wide gap from 12 to 28."
+    },
+    {
+      "term": "overall pattern",
+      "meaning": "the main direction and shape (such as positive linear) that most points follow, used as the baseline to spot surprises",
+      "example": "Knowing plants grow about 3 cm taller per extra hour of sun lets you spot (9, 11) as unusually low."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A kayak club records (hours paddled, miles traveled): (1, 2.8), (2, 6.1), (3, 8.9), (4, 12.2), (5, 15.0). Which best describes the association?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Positive and linear",
+        "Positive and nonlinear",
+        "Negative and linear",
+        "No association"
+      ],
+      "answer": "Positive and linear",
+      "hints": [
+        "Watch what happens to miles y as hours x go from 1 to 5.",
+        "Each +1 hour adds about 3 miles (+3.3, +2.8, +3.3, +2.8)—nearly a steady rate."
+      ],
+      "solution": [
+        "As hours increase from 1 to 5, miles rise steadily by about 3 miles per hour.",
+        "Because y rises at a nearly constant rate as x increases, the association is positive and linear."
+      ],
+      "wrong": [
+        {
+          "answer": "Positive and nonlinear",
+          "feedback": "Real measurements wobble slightly around +3 miles per hour, yet they stay tight along one straight line."
+        },
+        {
+          "answer": "Negative and linear",
+          "feedback": "Miles traveled go UP from 2.8 to 15.0 as hours increase, so the direction is positive."
+        },
+        {
+          "answer": "No association",
+          "feedback": "There is a strong, steady upward trend from 2.8 miles to 15.0 miles."
+        }
+      ]
+    },
+    {
+      "question": "A physics lab measures (ramp speed in m/s, stopping distance in m): (2, 4), (4, 16), (6, 36), (8, 64), (10, 100). Which best describes the association?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Positive and nonlinear",
+        "Positive and linear",
+        "Negative and nonlinear",
+        "No association"
+      ],
+      "answer": "Positive and nonlinear",
+      "hints": [
+        "Check how much y grows for each +2 m/s step in x.",
+        "The jumps in y are +12, +20, +28, and +36—growing larger every step!"
+      ],
+      "solution": [
+        "As speed x increases, stopping distance y increases (positive).",
+        "Because the y-jumps (+12, +20, +28, +36) keep speeding up instead of staying steady, the association is nonlinear."
+      ],
+      "wrong": [
+        {
+          "answer": "Positive and linear",
+          "feedback": "A linear pattern has roughly equal y-jumps per equal x-step. Here the jumps grow from +12 to +36."
+        },
+        {
+          "answer": "Negative and nonlinear",
+          "feedback": "Stopping distance increases from 4 m to 100 m as speed rises, so the direction is positive."
+        },
+        {
+          "answer": "No association",
+          "feedback": "Stopping distance follows a tight upward curve (y = x^2), which is a strong nonlinear association."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Spotting outliers from a table of pairs",
+      "read": [
+        "You do not need graph paper in front of you to catch an **outlier** in paired data. Scan the `(x, y)` pairs in order from smallest `x` to largest `x` and notice the **main pattern**.",
+        "Check how much `y` changes from one neighbor to the next. Most points will follow a steady climb, a steady drop, or a smooth curve. An **outlier** is a point that breaks sharply away from what its nearby `x`-neighbors predict.",
+        "Always check **both coordinates**: an outlier usually has an unexpected `y`-value for its `x`-value (far too high or far too low compared with neighbors on either side)."
+      ],
+      "model": {
+        "caption": "Tomato plants: (daily sunlight hours x, height in cm y)",
+        "rows": [
+          ["x (sunlight hrs)", "y (height cm)", "Expected from neighbors", "Fits trend?"],
+          ["2", "14", "about 14", "Yes"],
+          ["4", "20", "about 20 (+3 cm/hr)", "Yes"],
+          ["6", "26", "about 26 (+3 cm/hr)", "Yes"],
+          ["8", "32", "about 32 (+3 cm/hr)", "Yes"],
+          ["9", "11", "about 35 (halfway between 32 and 38)", "Outlier! Far below trend"],
+          ["10", "38", "about 38 (+3 cm/hr)", "Yes"]
+        ]
+      },
+      "example": {
+        "problem": "A PE class records (warm-up minutes, jump-rope skips in 1 minute): (2, 48), (4, 56), (6, 63), (8, 72), (10, 31), (12, 87). Find the outlier and explain why it stands out.",
+        "steps": [
+          {
+            "say": "Track the main pattern as warm-up time grows by 2 minutes: skips climb by about +8 (+8, +7, +9).",
+            "why": "Finding the typical step between neighbors sets the baseline pattern."
+          },
+          {
+            "say": "Predict what 10 minutes should give: about 72 + 8 = 80 skips, right between (8, 72) and (12, 87).",
+            "why": "Comparing a point to its immediate left and right neighbors makes surprises pop out."
+          },
+          {
+            "say": "Check the actual point at x = 10: (10, 31) is almost 50 skips below the trend.",
+            "why": "A drop down to 31 breaks cleanly away from the upward line of the other five points."
+          }
+        ],
+        "answer": "(10, 31) is the outlier—far below the ~80 skips predicted by the upward trend."
+      },
+      "try_it": [
+        {
+          "question": "An English class tracks (pages read per day, vocabulary quiz score): (5, 64), (10, 70), (15, 76), (20, 82), (25, 45), (30, 94). Which point is the outlier?",
+          "kind": "multiple_choice",
+          "choices": [
+            "(25, 45)",
+            "(5, 64)",
+            "(15, 76)",
+            "(30, 94)"
+          ],
+          "answer": "(25, 45)",
+          "hints": [
+            "Look at how quiz scores grow for every +5 pages read: +6, +6, +6.",
+            "At 25 pages, the pattern predicts around 88. Which point drops way below 88?"
+          ],
+          "solution": [
+            "Five points climb steadily by +6 points per 5 pages: 64, 70, 76, 82, [88], 94.",
+            "The point (25, 45) falls 43 points below the trend, making it the outlier."
+          ],
+          "wrong": [
+            {
+              "answer": "(5, 64)",
+              "feedback": "(5, 64) starts the steady +6 climb right in line with (10, 70) and (15, 76)."
+            },
+            {
+              "answer": "(15, 76)",
+              "feedback": "(15, 76) sits squarely on the line between (10, 70) and (20, 82)."
+            },
+            {
+              "answer": "(30, 94)",
+              "feedback": "(30, 94) lands right where the +6 per 5 pages trend leads."
+            }
+          ]
+        },
+        {
+          "question": "A repair shop logs (tablet age in months, battery hours per charge): (2, 11.5), (6, 10.5), (10, 9.5), (14, 2.0), (18, 7.5), (22, 6.5). What is the tablet age (x-value, in months) of the outlier?",
+          "kind": "numeric",
+          "answer": "14",
+          "hints": [
+            "Follow the battery life every +4 months: 11.5 → 10.5 → 9.5 → ? → 7.5 → 6.5.",
+            "Which age dropped way below the steady 1-hour-per-4-months drop?"
+          ],
+          "solution": [
+            "The main pattern loses 1.0 hour every 4 months, predicting 8.5 hours at 14 months.",
+            "Instead, (14, 2.0) dropped to 2.0 hours, so the outlier's x-value is 14 months."
+          ],
+          "wrong": [
+            {
+              "answer": "2",
+              "feedback": "2.0 is the y-value (battery hours) of the outlier, or the youngest age (2, 11.5). The question asks for the outlier's age (x-value)."
+            },
+            {
+              "answer": "22",
+              "feedback": "(22, 6.5) fits right on the steady -1.0 hour per 4 months pattern."
+            }
+          ]
+        }
+      ],
+      "mentor": "Scan the x-values in order and mentally connect the neighbors—any point that forces your pen to make a sharp detour is an outlier!"
+    },
+    {
+      "heading": "Spotting clusters and empty gaps",
+      "read": [
+        "Instead of spreading smoothly from left to right, paired data sometimes bunches into two or more **clusters** separated by an empty **gap**.",
+        "In a table of `(x, y)` pairs, watch for **two clues together**: (1) several points crowded tightly inside a narrow window of `x` and `y`, and (2) a large jump in `x` (and often `y`) with **zero points** in between.",
+        "Why do clusters happen? Usually the table combines **two distinct subgroups**—such as sprinters vs. distance swimmers, small fish tanks vs. large fish tanks, or kids' meals vs. adult meals."
+      ],
+      "model": {
+        "caption": "Swim team practice: (lap distance in m, finish time in sec)",
+        "rows": [
+          ["Group in table", "Data points (x, y)", "Range of x and y"],
+          ["Cluster 1 (Sprint laps)", "(25, 16), (25, 18), (28, 19), (30, 20)", "x: 25–30 m, y: 16–20 sec"],
+          ["Empty Gap", "No points between x = 30 and x = 95", "Wide empty span (65 m gap!)"],
+          ["Cluster 2 (Distance laps)", "(95, 72), (100, 75), (100, 78), (105, 81)", "x: 95–105 m, y: 72–81 sec"]
+        ]
+      },
+      "example": {
+        "problem": "A pet store logs (aquarium length in inches, fish count): (12, 4), (14, 5), (15, 6), (16, 5), (36, 18), (38, 20), (40, 21), (42, 23). Identify the clusters, the gap, and what they show.",
+        "steps": [
+          {
+            "say": "Group nearby x-values: the first four tanks are 12–16 inches long (holding 4–6 fish).",
+            "why": "Those four points pack tightly in both length and fish count."
+          },
+          {
+            "say": "Spot the empty gap: there are zero tanks between 16 inches and 36 inches (and zero with 7–17 fish).",
+            "why": "A 20-inch empty span separates the data into two distinct bunches."
+          },
+          {
+            "say": "Name the second cluster: four tanks at 36–42 inches (holding 18–23 fish)—the store stocks small desktop tanks and large floor tanks, with no medium sizes in between.",
+            "why": "Clusters usually reveal two separate categories mixed into one table."
+          }
+        ],
+        "answer": "Two clusters: small tanks at 12–16 in (4–6 fish) and large tanks at 36–42 in (18–23 fish), separated by a gap from 16 to 36 in."
+      },
+      "try_it": [
+        {
+          "question": "An archery club records (target distance in m, arrow score out of 50): (10, 44), (11, 43), (12, 42), (12, 45), (28, 24), (29, 22), (30, 21), (31, 20). Where are the two clusters located?",
+          "kind": "multiple_choice",
+          "choices": [
+            "One cluster near 10–12 m (scores 42–45) and one near 28–31 m (scores 20–24)",
+            "One cluster near 10–31 m and one near 20–45 m",
+            "There is one single cluster because all eight scores go down",
+            "Every point is an outlier because no two points are identical"
+          ],
+          "answer": "One cluster near 10–12 m (scores 42–45) and one near 28–31 m (scores 20–24)",
+          "hints": [
+            "Look at the distances x: 10, 11, 12, 12, then an empty jump all the way to 28, 29, 30, 31.",
+            "Match each tight distance group with its tight score range."
+          ],
+          "solution": [
+            "Four points bunch at 10–12 m with high scores (42–45).",
+            "Four points bunch at 28–31 m with lower scores (20–24), with no shots between 12 m and 28 m."
+          ],
+          "wrong": [
+            {
+              "answer": "One cluster near 10–31 m and one near 20–45 m",
+              "feedback": "10–31 m spans the entire range of x-values, and 20–45 spans all y-values—check where the points actually bunch with a gap between them."
+            },
+            {
+              "answer": "There is one single cluster because all eight scores go down",
+              "feedback": "Having a negative trend does not prevent clusters: look at the 16-meter empty gap between 12 m and 28 m."
+            },
+            {
+              "answer": "Every point is an outlier because no two points are identical",
+              "feedback": "Points packed closely around (11, 43) or (29.5, 22) form clusters, not outliers."
+            }
+          ]
+        },
+        {
+          "question": "A café records (minutes spent in line, pastries bought): (2, 3), (3, 4), (3, 3), (4, 4), (10, 7), (11, 8), (12, 8), (12, 9). Which empty gap separates the two clusters?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Between 4 and 10 minutes in line (and between 4 and 7 pastries)",
+            "Between 2 and 4 minutes in line",
+            "Between 10 and 12 minutes in line",
+            "There is no gap because the values step up by 1 everywhere"
+          ],
+          "answer": "Between 4 and 10 minutes in line (and between 4 and 7 pastries)",
+          "hints": [
+            "List all x-values in order: 2, 3, 3, 4, then 10, 11, 12, 12.",
+            "Where is the big empty jump where no customers appear?"
+          ],
+          "solution": [
+            "Wait times pack at 2–4 minutes (3–4 pastries) and again at 10–12 minutes (7–9 pastries).",
+            "Nothing appears between 4 and 10 minutes in line (or between 4 and 7 pastries)."
+          ],
+          "wrong": [
+            {
+              "answer": "Between 2 and 4 minutes in line",
+              "feedback": "2–4 minutes is where the first cluster IS located, not the empty gap."
+            },
+            {
+              "answer": "Between 10 and 12 minutes in line",
+              "feedback": "10–12 minutes is where the second cluster IS located, not the empty gap."
+            },
+            {
+              "answer": "There is no gap because the values step up by 1 everywhere",
+              "feedback": "Check between 4 and 10 minutes: 5, 6, 7, 8, and 9 minutes are all completely empty!"
+            }
+          ]
+        }
+      ],
+      "mentor": "When x-values pack tightly, vanish for a wide stretch, and then pack tightly again, you are looking at two clusters!"
+    },
+    {
+      "heading": "Describing what outliers and clusters mean",
+      "read": [
+        "Spotting `(x, y)` in a table is step one; explaining **what it means in the story** is where data analysis gets useful.",
+        "When you describe an **outlier**, state (1) its coordinates with units, (2) how it differs from the overall pattern, and (3) a realistic cause—such as a special event, a different subgroup, or a measurement/recording mistake. **Never silently throw out an outlier** without checking and reporting it!",
+        "When you describe **clusters**, state (1) the `x` and `y` ranges of each cluster, (2) the empty gap between them, and (3) what real-world groups explain why the points split apart."
+      ],
+      "model": {
+        "caption": "Connecting features to real-world explanations",
+        "rows": [
+          ["Data feature", "What it looks like", "Real-world meaning"],
+          ["High outlier", "Far above the trend line at its x", "Unexpected boost (e.g., viral video day or holiday rush)"],
+          ["Low outlier", "Far below the trend line at its x", "Unusual setback (e.g., rainstorm, injury, or typo)"],
+          ["Two clusters", "Two packed groups with a gap", "Two distinct populations (e.g., youth vs. adult, weekday vs. weekend)"]
+        ]
+      },
+      "example": {
+        "problem": "A trail club records (elevation gain in feet, hike time in minutes): (200, 45), (400, 62), (600, 78), (800, 95), (1000, 112), (450, 165). Spot the outlier and give two realistic reasons for it.",
+        "steps": [
+          {
+            "say": "Check the main pattern: every +200 ft of climb adds about 17 minutes (from 45 min at 200 ft to 112 min at 1000 ft).",
+            "why": "Establishing the trend shows that 450 ft of climb normally takes around 66 minutes."
+          },
+          {
+            "say": "Name the outlier: (450, 165)—this hike had only 450 ft of gain yet took 165 minutes (nearly 100 minutes longer than expected!).",
+            "why": "State both coordinates and how far it sits from the trend."
+          },
+          {
+            "say": "Give plausible real-world reasons: either the hikers stopped for a long lunch/photo break, took a muddy or rocky trail, or someone mistyped 65 as 165.",
+            "why": "Outliers can come from real events on the trail or data-entry mistakes."
+          }
+        ],
+        "answer": "(450, 165) is an outlier: a moderate 450 ft climb took 165 minutes (far above ~66 min), possibly due to a long rest stop, rough terrain, or a recording typo."
+      },
+      "try_it": [
+        {
+          "question": "A music app analyzes (song tempo in beats per minute, song length in seconds) for 10 tracks: five cluster around (70–80 BPM, 240–270 sec) and five cluster around (135–145 BPM, 175–195 sec). What does this tell the music team?",
+          "kind": "multiple_choice",
+          "choices": [
+            "The playlist mixes two distinct styles—slower, longer songs (70–80 BPM, ~4 min) and faster, shorter songs (135–145 BPM, ~3 min).",
+            "Every song on the app is exactly 200 seconds long.",
+            "There is a single outlier at 135 BPM.",
+            "Faster songs are always longer than slower songs."
+          ],
+          "answer": "The playlist mixes two distinct styles—slower, longer songs (70–80 BPM, ~4 min) and faster, shorter songs (135–145 BPM, ~3 min).",
+          "hints": [
+            "Look at the two separated groups: 70–80 BPM vs. 135–145 BPM.",
+            "Compare both tempo and length in each cluster."
+          ],
+          "solution": [
+            "There is a wide empty gap from 80 to 135 BPM.",
+            "One cluster holds slower, ~4-minute songs (240–270 sec) and the other holds faster, ~3-minute songs (175–195 sec)."
+          ],
+          "wrong": [
+            {
+              "answer": "Every song on the app is exactly 200 seconds long.",
+              "feedback": "Song lengths sit in two separate ranges (240–270 sec and 175–195 sec)—none are 200 seconds."
+            },
+            {
+              "answer": "There is a single outlier at 135 BPM.",
+              "feedback": "Five songs group around 135–145 BPM, forming a whole second cluster rather than one lone outlier."
+            },
+            {
+              "answer": "Faster songs are always longer than slower songs.",
+              "feedback": "Here the faster cluster (135–145 BPM) has SHORTER lengths (175–195 sec) than the slower cluster."
+            }
+          ]
+        },
+        {
+          "question": "An earth-science class measures (quartz sample volume in mL, mass in grams) for 6 samples: (5, 13), (10, 26), (15, 39), (20, 52), (25, 98), (30, 78). What is the best real-world explanation for (25, 98)?",
+          "kind": "multiple_choice",
+          "choices": [
+            "It is an outlier—likely a misread scale or a denser mineral mixed into the quartz tray, since quartz follows about 2.6 g per mL.",
+            "It proves quartz suddenly becomes lighter above 20 mL.",
+            "It forms a second cluster with (30, 78) and (20, 52).",
+            "It fits right on the line of 2.6 grams per mL."
+          ],
+          "answer": "It is an outlier—likely a misread scale or a denser mineral mixed into the quartz tray, since quartz follows about 2.6 g per mL.",
+          "hints": [
+            "Check the ratio mass ÷ volume for the other five samples: 13/5 = 2.6, 26/10 = 2.6, 39/15 = 2.6...",
+            "At 25 mL, quartz should have a mass of 25 × 2.6 = 65 g, yet (25, 98) weighs 98 g!"
+          ],
+          "solution": [
+            "Five samples follow 2.6 g per mL exactly (predicting 65 g at 25 mL).",
+            "(25, 98) is 33 grams too heavy, pointing to a measurement mistake or a different heavier mineral."
+          ],
+          "wrong": [
+            {
+              "answer": "It proves quartz suddenly becomes lighter above 20 mL.",
+              "feedback": "98 g is heavier than expected (65 g), not lighter—and (30, 78) returns right back to 2.6 g/mL."
+            },
+            {
+              "answer": "It forms a second cluster with (30, 78) and (20, 52).",
+              "feedback": "Volumes step evenly by 5 mL with no gap, and (20, 52) and (30, 78) sit right on the main line."
+            },
+            {
+              "answer": "It fits right on the line of 2.6 grams per mL.",
+              "feedback": "2.6 × 25 = 65 g, while this sample measured 98 g."
+            }
+          ]
+        }
+      ],
+      "mentor": "Numbers tell stories: a lone outlier asks \"What unusual thing happened here?\" while clusters ask \"What two groups did we mix together?\""
+    }
+  ],
+  "mistake": {
+    "problem": "Leo examined the paired data (2, 10), (3, 12), (3, 11), (4, 13), (12, 30), (13, 31), (13, 33), (14, 34) and wrote: \"(12, 30) is an outlier because there is a huge jump after x = 4.\"",
+    "work": [
+      "First points: x = 2, 3, 3, 4",
+      "Then big jump to (12, 30)",
+      "Conclusion: (12, 30) is an outlier"
+    ],
+    "what_went_wrong": "Leo noticed the gap after x = 4 and called (12, 30) a lone outlier without checking the points right beside it: (13, 31), (13, 33), and (14, 34) sit right next to (12, 30)!",
+    "fix": "Because four points pack tightly around x = 12–14 and y = 30–34, (12, 30) is part of a second cluster, NOT an outlier. The data has two clusters separated by a gap from x = 4 to x = 12."
+  },
+  "summary": [
+    "An outlier is a single point lying far away from the main trend formed by neighboring (x, y) pairs.",
+    "Clusters are tight groups of points separated by an empty gap in x and/or y, often revealing two distinct subgroups in the data.",
+    "Always describe what outliers and clusters mean in context—never erase an outlier without investigating and reporting it."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A baking club records (cups of sugar used, cookies baked): (1, 24), (2, 48), (3, 72), (4, 30), (5, 120), (6, 144). Which point is the outlier?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(4, 30)",
+        "(1, 24)",
+        "(3, 72)",
+        "(6, 144)"
+      ],
+      "answer": "(4, 30)",
+      "hints": [
+        "Follow the pattern for each +1 cup of sugar: 24, 48, 72, ?, 120, 144.",
+        "Each cup normally makes 24 cookies—which point broke that pattern?"
+      ],
+      "solution": [
+        "Each cup of sugar makes 24 cookies, predicting 4 × 24 = 96 cookies at 4 cups.",
+        "(4, 30) sits far below 96, so it is the outlier."
+      ],
+      "wrong": [
+        {
+          "answer": "(1, 24)",
+          "feedback": "(1, 24) fits the 24-cookies-per-cup rule."
+        },
+        {
+          "answer": "(3, 72)",
+          "feedback": "3 × 24 = 72, so (3, 72) sits right on the line."
+        },
+        {
+          "answer": "(6, 144)",
+          "feedback": "6 × 24 = 144, so (6, 144) fits the main pattern."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A weather station tracks (hours of shade over a pool, water temperature in °F): (1, 84), (2, 82), (3, 80), (4, 65), (5, 76), (6, 74). What is the temperature (y-coordinate, in °F) of the outlier?",
+      "kind": "numeric",
+      "answer": "65",
+      "hints": [
+        "Watch how temperature drops each hour of shade: 84 → 82 → 80 → ? → 76 → 74.",
+        "At 4 hours, the steady -2°F-per-hour pattern predicts 78°F. What actual temperature is recorded there?"
+      ],
+      "solution": [
+        "Five points drop steadily by 2°F per hour (predicting 78°F at 4 hours).",
+        "The outlier is (4, 65), whose y-coordinate is 65°F."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "4 is the x-coordinate (hours of shade). The question asks for the temperature (y-coordinate)."
+        },
+        {
+          "answer": "74",
+          "feedback": "(6, 74) fits right on the steady -2°F-per-hour pattern."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A forestry crew records (tree age in years, trunk width in cm): (5, 6), (6, 8), (7, 9), (8, 10), (24, 31), (25, 33), (26, 34), (28, 36). Which description matches the clusters and gap?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Two clusters: young trees (5–8 yrs, 6–10 cm) and mature trees (24–28 yrs, 31–36 cm), with a gap from 8 to 24 years",
+        "One cluster from 5 to 28 years with no gaps",
+        "A single outlier at (24, 31)",
+        "Two clusters separated by a gap between 24 and 28 years"
+      ],
+      "answer": "Two clusters: young trees (5–8 yrs, 6–10 cm) and mature trees (24–28 yrs, 31–36 cm), with a gap from 8 to 24 years",
+      "hints": [
+        "Check the tree ages: four trees are 5–8 years old, and four are 24–28 years old.",
+        "Notice zero trees are between 8 and 24 years old."
+      ],
+      "solution": [
+        "Four trees cluster at ages 5–8 years (6–10 cm) and four cluster at ages 24–28 years (31–36 cm).",
+        "No trees appear between 8 and 24 years, creating a 16-year gap."
+      ],
+      "wrong": [
+        {
+          "answer": "One cluster from 5 to 28 years with no gaps",
+          "feedback": "Check between age 8 and age 24—there are zero trees across those 16 years!"
+        },
+        {
+          "answer": "A single outlier at (24, 31)",
+          "feedback": "(24, 31) sits right next to (25, 33), (26, 34), and (28, 36) in a 4-point cluster."
+        },
+        {
+          "answer": "Two clusters separated by a gap between 24 and 28 years",
+          "feedback": "24–28 years is the second cluster itself, not the gap."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Look at the paired data (x, y): (1, 15), (2, 19), (3, 24), (4, 28), (5, 33), (6, 37). Which feature appears in this table?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Neither outliers nor clusters—the points step smoothly along a positive linear trend",
+        "An outlier at (6, 37)",
+        "Two distinct clusters separated by a wide gap",
+        "An outlier at (1, 15)"
+      ],
+      "answer": "Neither outliers nor clusters—the points step smoothly along a positive linear trend",
+      "hints": [
+        "Check the x-steps (1, 2, 3, 4, 5, 6) and the y-jumps (+4, +5, +4, +5, +4).",
+        "Is there any empty gap in x or any point breaking off the line?"
+      ],
+      "solution": [
+        "x increases steadily by 1 each step with no gap (so no clusters).",
+        "y increases steadily by 4 or 5 each step (so no outliers)."
+      ],
+      "wrong": [
+        {
+          "answer": "An outlier at (6, 37)",
+          "feedback": "Adding 4 to 33 gives 37, so (6, 37) continues the exact same straight-line pattern."
+        },
+        {
+          "answer": "Two distinct clusters separated by a wide gap",
+          "feedback": "Every integer from x = 1 to x = 6 is present with no gap."
+        },
+        {
+          "answer": "An outlier at (1, 15)",
+          "feedback": "(1, 15) is 4 below (2, 19), matching the steady +4 to +5 pace of every other step."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school snack bar tracks (days after opening, smoothies sold): (1, 32), (2, 36), (3, 40), (4, 45), (5, 11), (6, 53), (7, 57). On Day 5 there was a snow-delay early dismissal. How does that context match the table?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(5, 11) is a low outlier caused by the early dismissal cutting afternoon sales short.",
+        "(5, 11) is the start of a second cluster from Day 5 to Day 7.",
+        "(7, 57) is an outlier because sales should have dropped back down.",
+        "There is no outlier because every day had at least 10 smoothies sold."
+      ],
+      "answer": "(5, 11) is a low outlier caused by the early dismissal cutting afternoon sales short.",
+      "hints": [
+        "Follow the sales trend on Days 1–4 and Days 6–7: +4 or +5 smoothies per day.",
+        "Compare Day 5's actual sales (11) to what the trend predicts (~49)."
+      ],
+      "solution": [
+        "Sales rise steadily by about +4 per day (32, 36, 40, 45, [~49], 53, 57).",
+        "Day 5's drop to 11 smoothies makes (5, 11) a clear outlier explained by the early dismissal."
+      ],
+      "wrong": [
+        {
+          "answer": "(5, 11) is the start of a second cluster from Day 5 to Day 7.",
+          "feedback": "Days 6 and 7 bounce right back up to 53 and 57 on the original line—only Day 5 dropped."
+        },
+        {
+          "answer": "(7, 57) is an outlier because sales should have dropped back down.",
+          "feedback": "(7, 57) sits right on the upward line (+4 from Day 6's 53)."
+        },
+        {
+          "answer": "There is no outlier because every day had at least 10 smoothies sold.",
+          "feedback": "An outlier is judged against the main trend (~49 expected on Day 5), not against zero."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A pottery club tracks (clay weight in ounces, drying hours needed): (4, 8), (6, 12), (8, 16), (10, 35), (12, 24), (14, 28). Based on the main pattern, find how many drying hours 10 ounces of clay should take, then find how many hours HIGHER the outlier (10, 35) actually took.",
+      "kind": "numeric",
+      "answer": "15",
+      "hints": [
+        "Look at the regular rule linking clay weight x to drying hours y: 4 → 8, 6 → 12, 8 → 16, 12 → 24, 14 → 28.",
+        "Multiply 10 × 2 to find the expected hours, then subtract from 35."
+      ],
+      "solution": [
+        "Every non-outlier follows y = 2x (2 drying hours per ounce of clay).",
+        "Expected drying time for 10 ounces: 2 × 10 = 20 hours.",
+        "Outlier difference: 35 − 20 = 15 hours higher than expected."
+      ],
+      "wrong": [
+        {
+          "answer": "20",
+          "feedback": "20 hours is the expected drying time for 10 ounces. Subtract 20 from the outlier's 35 hours."
+        },
+        {
+          "answer": "35",
+          "feedback": "35 is the outlier's total hours. The question asks how many hours HIGHER it is than expected."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A nature club records (bird wingspan in cm, typical cruising speed in km/h): (18, 28), (20, 31), (22, 33), (24, 34), (95, 68), (102, 72), (108, 75), (112, 78). What real-world conclusion do the clusters support?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The club observed two distinct bird groups—small songbirds (18–24 cm, 28–34 km/h) and large raptors (95–112 cm, 68–78 km/h)—with no medium-sized birds recorded.",
+        "Birds with wingspans between 24 cm and 95 cm cannot fly.",
+        "Larger wingspans cause slower flight speeds.",
+        "All eight birds belong to the exact same species."
+      ],
+      "answer": "The club observed two distinct bird groups—small songbirds (18–24 cm, 28–34 km/h) and large raptors (95–112 cm, 68–78 km/h)—with no medium-sized birds recorded.",
+      "hints": [
+        "Notice the wide gap between 24 cm and 95 cm.",
+        "Both clusters show smaller birds flying slower and much larger birds flying faster."
+      ],
+      "solution": [
+        "The four small birds (18–24 cm) fly at 28–34 km/h, and the four large birds (95–112 cm) fly at 68–78 km/h.",
+        "The empty gap from 24 to 95 cm reflects two separate types of birds observed."
+      ],
+      "wrong": [
+        {
+          "answer": "Birds with wingspans between 24 cm and 95 cm cannot fly.",
+          "feedback": "A gap in your sample means none were recorded in this survey, not that medium birds cannot fly."
+        },
+        {
+          "answer": "Larger wingspans cause slower flight speeds.",
+          "feedback": "The larger-wingspan cluster flies faster (68–78 km/h vs. 28–34 km/h)."
+        },
+        {
+          "answer": "All eight birds belong to the exact same species.",
+          "feedback": "A 71-cm gap between two packed clusters points to two different bird groups rather than one uniform species."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "During a science experiment, a student spots one outlier in the data table and deletes it before turning in the lab report without mentioning it. Why is this a mistake?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Outliers can reveal an important real event or measurement error and should be investigated and reported honestly, not hidden.",
+        "Deleting one point automatically turns a negative trend into a positive trend.",
+        "Every scatter plot is required to have at least one outlier to be valid.",
+        "An outlier always has the largest x-value in the data set."
+      ],
+      "answer": "Outliers can reveal an important real event or measurement error and should be investigated and reported honestly, not hidden.",
+      "hints": [
+        "Think about what an outlier might be telling a scientist (a broken sensor, a surprise reaction, or a real exception).",
+        "Should data ever be erased silently?"
+      ],
+      "solution": [
+        "Silently erasing data hides real information—an outlier might point to a lab mistake worth fixing or an interesting real-world exception worth noting."
+      ],
+      "wrong": [
+        {
+          "answer": "Deleting one point automatically turns a negative trend into a positive trend.",
+          "feedback": "One outlier does not flip the overall direction of all the other points."
+        },
+        {
+          "answer": "Every scatter plot is required to have at least one outlier to be valid.",
+          "feedback": "Many real data sets follow a tight trend with zero outliers."
+        },
+        {
+          "answer": "An outlier always has the largest x-value in the data set.",
+          "feedback": "An outlier can occur at any x-value—at the beginning, middle, or end of the table."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "How can you tell the difference between a **cluster** and an **outlier** when reading a table of paired data?",
+      "kind": "multiple_choice",
+      "choices": [
+        "An outlier is a lone point (or tiny exception) far from any pattern, while a cluster is a tight crowd of multiple points packed together with a gap separating them from other points.",
+        "An outlier always has negative coordinates, while a cluster has positive coordinates.",
+        "Clusters only happen when there is no association, while outliers only happen in linear data.",
+        "An outlier appears only in two-way tables, while clusters appear only in scatter plots."
+      ],
+      "answer": "An outlier is a lone point (or tiny exception) far from any pattern, while a cluster is a tight crowd of multiple points packed together with a gap separating them from other points.",
+      "hints": [
+        "Compare how many points belong to an outlier vs. a cluster.",
+        "Check whether neighboring points surround it or leave it isolated."
+      ],
+      "solution": [
+        "Outliers sit alone far off the main trend; clusters are groups of several points bunched tightly in one neighborhood and separated by a gap."
+      ],
+      "wrong": [
+        {
+          "answer": "An outlier always has negative coordinates, while a cluster has positive coordinates.",
+          "feedback": "Both outliers and clusters happen in everyday positive measurements like test scores, prices, and heights."
+        },
+        {
+          "answer": "Clusters only happen when there is no association, while outliers only happen in linear data.",
+          "feedback": "Clusters frequently show a clear overall trend between two groups, and outliers can occur in curved or scattered data too."
+        },
+        {
+          "answer": "An outlier appears only in two-way tables, while clusters appear only in scatter plots.",
+          "feedback": "Both outliers and clusters are features of scatter plots (paired numerical data)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A survey records (student shoe size, spelling quiz score out of 20): (6, 18), (7, 12), (8, 19), (9, 13), (10, 17), (11, 11). What type of association does this paired data show?",
+      "kind": "multiple_choice",
+      "choices": [
+        "No association",
+        "Positive linear association",
+        "Negative linear association",
+        "Positive nonlinear association"
+      ],
+      "answer": "No association",
+      "hints": [
+        "Follow y as shoe size x grows from 6 to 11: 18, 12, 19, 13, 17, 11.",
+        "Do quiz scores climb steadily, drop steadily, or bounce high and low?"
+      ],
+      "solution": [
+        "Quiz scores bounce back and forth between 11 and 19 across all shoe sizes with no upward or downward trend.",
+        "There is no association between shoe size and spelling score."
+      ],
+      "wrong": [
+        {
+          "answer": "Positive linear association",
+          "feedback": "The scores drop from 18 to 12, jump to 19, drop to 13, and end at 11—there is no upward climb."
+        },
+        {
+          "answer": "Negative linear association",
+          "feedback": "Although (11, 11) is low, (8, 19) and (10, 17) jump right back up—there is no consistent downward trend."
+        },
+        {
+          "answer": "Positive nonlinear association",
+          "feedback": "Jumping high-low-high-low across 18, 12, 19, 13, 17, 11 is random scatter, not an upward curve."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A hiker tracks (altitude in thousands of feet, boiling point of water in °F): (0, 212), (2, 208), (4, 205), (6, 201), (8, 198). Which best describes the association?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Negative and linear",
+        "Positive and linear",
+        "Negative and nonlinear",
+        "No association"
+      ],
+      "answer": "Negative and linear",
+      "hints": [
+        "Watch boiling point y as altitude x increases from 0 to 8.",
+        "Check the drop per +2 thousand feet: -4, -3, -4, -3 (steady!)."
+      ],
+      "solution": [
+        "As altitude increases, boiling point decreases steadily by about 3.5°F every 2,000 feet (-4, -3, -4, -3).",
+        "So the association is negative and linear."
+      ],
+      "wrong": [
+        {
+          "answer": "Positive and linear",
+          "feedback": "Boiling point drops from 212°F down to 198°F as altitude increases, so the direction is negative."
+        },
+        {
+          "answer": "Negative and nonlinear",
+          "feedback": "Changes of -4, -3, -4, -3 per +2 step in x stay right along one straight line."
+        },
+        {
+          "answer": "No association",
+          "feedback": "Every +2 step in altitude lowers the boiling point cleanly and steadily."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A reading coach records (minutes read nightly, comprehension score out of 100): (10, 58), (12, 62), (14, 60), (15, 64), (35, 86), (36, 89), (38, 91), (40, 52), (41, 93). Which statement accurately describes BOTH the clusters and the outlier?",
+      "kind": "multiple_choice",
+      "choices": [
+        "There are two clusters—around 10–15 min (scores 58–64) and 35–41 min (scores 86–93)—with a gap from 15 to 35 min and one outlier at (40, 52).",
+        "There are two clusters—around 10–15 min and 35–41 min—with an outlier at (14, 60).",
+        "There is one big cluster from 10 to 41 min and two outliers at (35, 86) and (41, 93).",
+        "There are no clusters because (40, 52) fills the middle between 15 and 35."
+      ],
+      "answer": "There are two clusters—around 10–15 min (scores 58–64) and 35–41 min (scores 86–93)—with a gap from 15 to 35 min and one outlier at (40, 52).",
+      "hints": [
+        "Check the x-values first: 10–15 minutes, empty gap from 15 to 35, then 35–41 minutes.",
+        "Inside the 35–41 minute group, four students scored 86–93 while one student scored 52!"
+      ],
+      "solution": [
+        "Four points pack at 10–15 minutes (scores 58–64) and four pack at 35–41 minutes (scores 86–93), with a wide empty gap from 15 to 35 minutes.",
+        "At x = 40 minutes, (40, 52) drops 38+ points below its cluster's 86–93 scores, making (40, 52) a clear outlier."
+      ],
+      "wrong": [
+        {
+          "answer": "There are two clusters—around 10–15 min and 35–41 min—with an outlier at (14, 60).",
+          "feedback": "(14, 60) sits right inside the 58–64 score cluster. Look at the 35–41 min group for the point that broke away."
+        },
+        {
+          "answer": "There is one big cluster from 10 to 41 min and two outliers at (35, 86) and (41, 93).",
+          "feedback": "Notice the 20-minute empty gap between 15 and 35 minutes, and notice four points in the 86–93 group!"
+        },
+        {
+          "answer": "There are no clusters because (40, 52) fills the middle between 15 and 35.",
+          "feedback": "Its x-value is 40 (inside the upper cluster), not between 15 and 35—so the x-gap is still completely empty."
+        }
+      ]
+    }
+  ]
+}
