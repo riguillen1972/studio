@@ -1,0 +1,369 @@
+{
+  "version": 2,
+  "skill_id": "6.gcf-lcm",
+  "title": "Greatest Common Factor and Least Common Multiple",
+  "hook": "You are packing trail-mix bags for a school hike with 24 granola bars and 36 apple slices, and every bag needs the exact same mix with nothing left over. Meanwhile, two park shuttle buses leave the trailhead together—one loops every 8 minutes and the other every 12 minutes—and you want to know when they'll pull in together again. How do you find the biggest shared group size and the first time two schedules meet?",
+  "goal": "I can find the greatest common factor (GCF) of two numbers up to 100 and the least common multiple (LCM) of two numbers up to 12, and use them to solve word problems.",
+  "vocabulary": [
+    { "term": "common factor", "meaning": "a whole number that divides two or more numbers evenly", "example": "1, 2, 3, and 6 are common factors of 18 and 24." },
+    { "term": "greatest common factor (GCF)", "meaning": "the largest whole number that divides two or more numbers evenly", "example": "The GCF of 24 and 36 is 12." },
+    { "term": "common multiple", "meaning": "a multiple shared by two or more numbers", "example": "24 and 48 are common multiples of 8 and 12." },
+    { "term": "least common multiple (LCM)", "meaning": "the smallest nonzero multiple shared by two or more numbers", "example": "The LCM of 8 and 12 is 24." }
+  ],
+  "warm_up": [
+    {
+      "question": "Which is the prime factorization of 36?",
+      "kind": "multiple_choice",
+      "choices": ["2^2 × 3^2", "2 × 3^2", "2^2 × 9", "4 × 3^2"],
+      "answer": "2^2 × 3^2",
+      "hints": ["Start by splitting 36 into 4 × 9.", "Break both 4 and 9 into prime numbers."],
+      "solution": ["36 = 4 × 9", "4 = 2 × 2 = 2^2 and 9 = 3 × 3 = 3^2.", "Prime factorization: 2^2 × 3^2."],
+      "wrong": [
+        { "answer": "2 × 3^2", "feedback": "Check the product: 2 × 9 = 18, not 36. Count how many 2s divide into 36." },
+        { "answer": "2^2 × 9", "feedback": "9 is composite (3 × 3). Every factor in a prime factorization must be prime." },
+        { "answer": "4 × 3^2", "feedback": "4 is composite (2 × 2), so break 4 into prime factors too." }
+      ]
+    },
+    {
+      "question": "What is the 5th multiple of 9?",
+      "kind": "numeric",
+      "answer": "45",
+      "hints": ["Multiples of 9 start at 9 × 1 = 9, 9 × 2 = 18, …", "Multiply 9 × 5."],
+      "solution": ["9 × 5 = 45 (9, 18, 27, 36, 45)."],
+      "wrong": [
+        { "answer": "14", "feedback": "Multiples come from multiplying 9 × 5, not adding 9 + 5." },
+        { "answer": "36", "feedback": "36 is the 4th multiple (9 × 4). Count one more 9 for the 5th multiple." }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Finding the greatest common factor (GCF)",
+      "read": [
+        "The **greatest common factor (GCF)** of two numbers is the biggest whole number that divides both of them with zero remainder. It can never be larger than the smaller of the two numbers.",
+        "For smaller numbers, **list the factors** of each number in pairs, circle the factors that appear in both lists, and pick the largest one.",
+        "For larger numbers up to 100, **prime factorization** is fast and reliable: write each number as a product of primes, then multiply the prime factors they **both share** (if a prime appears in both with different exponents, use the smaller exponent)."
+      ],
+      "model": {
+        "caption": "Two ways to find the GCF of 24 and 36",
+        "rows": [
+          ["Method", "Work for 24", "Work for 36", "GCF"],
+          ["List factors", "1, 2, 3, 4, 6, 8, 12, 24", "1, 2, 3, 4, 6, 9, 12, 18, 36", "12 (largest in both lists)"],
+          ["Prime factorization", "2^3 × 3", "2^2 × 3^2", "2^2 × 3 = 12 (shared primes)"]
+        ]
+      },
+      "example": {
+        "problem": "Find the GCF of 48 and 72.",
+        "steps": [
+          { "say": "Find the prime factorization of 48: 48 = 16 × 3 = 2^4 × 3.", "why": "Breaking big numbers into primes keeps you from missing a factor." },
+          { "say": "Find the prime factorization of 72: 72 = 8 × 9 = 2^3 × 3^2.", "why": "Now both numbers are written with prime building blocks." },
+          { "say": "Pick the shared primes with the smaller exponent: three 2s (2^3) and one 3.", "why": "Both 48 and 72 contain at least three 2s and one 3." },
+          { "say": "Multiply the shared primes: 2^3 × 3 = 8 × 3 = 24.", "why": "Check: 48 ÷ 24 = 2 and 72 ÷ 24 = 3, with no common factor left between 2 and 3. ✓" }
+        ],
+        "answer": "The GCF of 48 and 72 is 24."
+      },
+      "try_it": [
+        {
+          "question": "Find the GCF of 28 and 42.",
+          "kind": "numeric",
+          "answer": "14",
+          "hints": ["Find all factor pairs of 28 starting with 1 × 28.", "Check which factors of 28 also divide 42 evenly, starting from the largest."],
+          "solution": ["Factors of 28: 1, 2, 4, 7, 14, 28.", "Factors of 42: 1, 2, 3, 6, 7, 14, 21, 42.", "The largest factor in both lists is 14."],
+          "wrong": [
+            { "answer": "7", "feedback": "7 divides both 28 and 42, yet there is a larger common factor. Check 28 ÷ 2." },
+            { "answer": "2", "feedback": "2 is a common factor, not the greatest common factor. Keep checking larger factors of 28." },
+            { "answer": "84", "feedback": "84 is a multiple of 28 and 42, not a factor. A GCF cannot be bigger than 28." }
+          ]
+        },
+        {
+          "question": "Find the GCF of 60 and 96.",
+          "kind": "numeric",
+          "answer": "12",
+          "hints": ["Write the prime factorizations of 60 and 96.", "60 = 2^2 × 3 × 5 and 96 = 2^5 × 3. Multiply the prime factors they share."],
+          "solution": ["60 = 2^2 × 3 × 5 and 96 = 2^5 × 3.", "Shared prime factors: two 2s (2^2) and one 3.", "GCF = 2^2 × 3 = 4 × 3 = 12."],
+          "wrong": [
+            { "answer": "6", "feedback": "6 divides both 60 and 96, yet both numbers also share another factor of 2. Multiply all shared prime factors." },
+            { "answer": "24", "feedback": "24 divides 96 evenly, yet 60 ÷ 24 leaves a remainder. Check the prime factorization of 60." },
+            { "answer": "4", "feedback": "4 divides both numbers, yet they also share a factor of 3." }
+          ]
+        }
+      ],
+      "mentor": "Here's a quick check after finding a GCF: divide both numbers by your answer. If the two quotients still share any factor bigger than 1, your GCF can go higher!"
+    },
+    {
+      "heading": "Finding the least common multiple (LCM)",
+      "read": [
+        "The **least common multiple (LCM)** of two numbers is the smallest nonzero number that is a multiple of both. It is always at least as big as the larger number.",
+        "A fast way to find the LCM of numbers up to 12 is to **list multiples of the larger number** one by one, and stop at the very first one the smaller number divides evenly.",
+        "You can also check with prime factorizations: multiply **every** prime factor that appears in either number, using the **larger exponent** when a prime is in both. Notice that if two numbers have GCF = 1 (like 5 and 9), their LCM is their product (`5 × 9 = 45`)."
+      ],
+      "model": {
+        "caption": "Multiples of 8 and 12: first match is the LCM",
+        "rows": [
+          ["Number", "1st", "2nd", "3rd", "4th", "5th"],
+          ["8", "8", "16", "24", "32", "40"],
+          ["12", "12", "24", "36", "48", "60"]
+        ]
+      },
+      "example": {
+        "problem": "Find the LCM of 9 and 12.",
+        "steps": [
+          { "say": "Start listing multiples of the larger number, 12: 12, 24, 36, …", "why": "Counting by the larger number gives fewer numbers to test." },
+          { "say": "Test each multiple to see if 9 divides it evenly: 12 ÷ 9 (no), 24 ÷ 9 (no), 36 ÷ 9 = 4 (yes!).", "why": "The first multiple of 12 that 9 divides evenly is the least common multiple." },
+          { "say": "Double-check with primes: 9 = 3^2 and 12 = 2^2 × 3, so take 2^2 × 3^2 = 4 × 9 = 36. ✓", "why": "Using the larger exponent for each prime guarantees both 9 and 12 divide the result." }
+        ],
+        "answer": "The LCM of 9 and 12 is 36."
+      },
+      "try_it": [
+        {
+          "question": "Find the LCM of 6 and 10.",
+          "kind": "numeric",
+          "answer": "30",
+          "hints": ["List multiples of 10 starting at 10, 20, …", "Find the first multiple in that list that 6 divides evenly."],
+          "solution": ["Multiples of 10: 10, 20, 30…", "6 does not divide 10 or 20 evenly, and 30 ÷ 6 = 5.", "The LCM of 6 and 10 is 30."],
+          "wrong": [
+            { "answer": "60", "feedback": "60 is a common multiple, yet not the least common multiple. Check earlier multiples of 10 before 60." },
+            { "answer": "2", "feedback": "2 is the GCF of 6 and 10, not the LCM. A multiple must be at least as big as 10." }
+          ]
+        },
+        {
+          "question": "Find the LCM of 8 and 10.",
+          "kind": "numeric",
+          "answer": "40",
+          "hints": ["List multiples of 10 starting at 10, 20, 30, …", "Stop at the first number that 8 divides evenly."],
+          "solution": ["Multiples of 10: 10, 20, 30, 40…", "8 divides 40 evenly (40 ÷ 8 = 5).", "The LCM of 8 and 10 is 40."],
+          "wrong": [
+            { "answer": "80", "feedback": "80 is a common multiple, yet 8 divides an earlier multiple of 10. Check earlier multiples: 10, 20, 30, …" },
+            { "answer": "2", "feedback": "2 is the GCF of 8 and 10. For the LCM, list multiples of 10." }
+          ]
+        }
+      ],
+      "mentor": "Notice how multiplying 8 × 10 gives 80, which is too big because 8 and 10 share a factor of 2! Listing multiples of the larger number catches the true LCM right away."
+    },
+    {
+      "heading": "Choosing GCF or LCM in word problems",
+      "read": [
+        "In a word problem, don't guess between GCF and LCM—ask what the problem is doing with the numbers.",
+        "If you are **splitting** items into the greatest number of identical bags, rows, or equal pieces with nothing left over, you need a number that divides both amounts, so use the **GCF**. Your answer will be smaller than or equal to the starting numbers.",
+        "If two **repeating cycles** or events start together and you want to know when they line up again—or you are buying packs of different sizes to get equal totals—you need a number both counts can reach, so use the **LCM**. Your answer will be greater than or equal to the starting numbers."
+      ],
+      "model": {
+        "caption": "GCF vs. LCM in story problems",
+        "rows": [
+          ["What the story does", "Size of the answer", "Which to use"],
+          ["Split items into identical groups with none left over (most/greatest)", "≤ the starting numbers", "GCF"],
+          ["Line up repeating events or match pack sizes (next/fewest/equal total)", "≥ the starting numbers", "LCM"]
+        ]
+      },
+      "example": {
+        "problem": "Hot dog buns come in packs of 8, and hot dogs come in packs of 12. What is the fewest number of hot dogs you can buy so you have an equal number of hot dogs and buns with none left over?",
+        "steps": [
+          { "say": "Ask what the problem wants: we are buying whole packs of 8 and 12 until both totals match.", "why": "Matching totals from packs of 8 and 12 must be a multiple of 8 and a multiple of 12." },
+          { "say": "Because we want the fewest equal total, find the LCM of 8 and 12.", "why": "'Fewest' shared total means least common multiple." },
+          { "say": "Multiples of 12: 12, 24. Check 24 ÷ 8 = 3.", "why": "24 is the smallest number both 8 and 12 reach (2 packs of hot dogs and 3 packs of buns)." }
+        ],
+        "answer": "The fewest number of hot dogs is 24."
+      },
+      "try_it": [
+        {
+          "question": "Coach Rivera has 36 soccer cones and 48 practice vests. She wants to set up identical drill stations with the same number of cones and vests at each station, using everything. What is the greatest number of stations she can make?",
+          "kind": "numeric",
+          "answer": "12",
+          "hints": ["Are we splitting items into equal groups or lining up repeating events?", "Splitting 36 cones and 48 vests evenly asks for the GCF of 36 and 48."],
+          "solution": ["Splitting into the greatest number of identical stations uses the GCF of 36 and 48.", "Factors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36. Factors of 48: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48.", "GCF = 12 stations (3 cones and 4 vests per station)."],
+          "wrong": [
+            { "answer": "6", "feedback": "6 stations work, yet the coach wants the GREATEST number of identical stations. Look for a larger common factor." },
+            { "answer": "144", "feedback": "144 is the LCM. You cannot split 36 cones into 144 stations!" }
+          ]
+        },
+        {
+          "question": "Two lighthouse beacons flash together at midnight. One flashes every 9 seconds and the other flashes every 12 seconds. After how many seconds will they flash together again?",
+          "kind": "numeric",
+          "answer": "36",
+          "hints": ["Each beacon flashes on its multiples (9, 18, 27… and 12, 24…).", "Find the LCM of 9 and 12."],
+          "solution": ["Multiples of 12: 12, 24, 36…", "9 divides 36 evenly (36 ÷ 9 = 4).", "They flash together again after 36 seconds."],
+          "wrong": [
+            { "answer": "3", "feedback": "3 is the GCF. Two beacons flashing every 9 and 12 seconds cannot meet again before 9 seconds pass." },
+            { "answer": "108", "feedback": "They will flash together at 108 seconds too, yet they meet earlier. Find the LEAST common multiple." }
+          ]
+        }
+      ],
+      "mentor": "Whenever you read a GCF or LCM story, pause and ask: 'Am I splitting things apart (GCF) or waiting for things to match up (LCM)?' That one check points you in the right direction."
+    }
+  ],
+  "mistake": {
+    "problem": "Devon found the LCM of 6 and 8 by multiplying 6 × 8.",
+    "work": [
+      "6 × 8 = 48",
+      "Both 6 and 8 divide 48 evenly.",
+      "LCM of 6 and 8 = 48"
+    ],
+    "what_went_wrong": "48 is a common multiple of 6 and 8, yet it is NOT the least common multiple. Multiplying two numbers always gives a common multiple, yet whenever the numbers share a factor larger than 1 (6 and 8 share 2), a smaller common multiple exists.",
+    "fix": "List multiples of the larger number (8, 16, 24, …) and stop at the first one 6 divides evenly: 24 ÷ 6 = 4. The LCM of 6 and 8 is 24."
+  },
+  "summary": [
+    "The greatest common factor (GCF) is the largest number that divides two numbers evenly; find it by listing factor pairs or multiplying the prime factors both numbers share.",
+    "The least common multiple (LCM) is the smallest nonzero multiple two numbers share; list multiples of the larger number until the smaller number divides one evenly.",
+    "Use GCF to split items into the greatest number of identical groups (answer ≤ starting numbers), and use LCM to find when repeating cycles or pack sizes match (answer ≥ starting numbers)."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Find the GCF of 32 and 56.",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": ["List all factor pairs of 32 starting from 1 × 32.", "Check from largest to smallest which factor of 32 divides 56 evenly."],
+      "solution": ["Factors of 32: 1, 2, 4, 8, 16, 32.", "32 and 16 do not divide 56 evenly, and 56 ÷ 8 = 7.", "GCF = 8."],
+      "wrong": [
+        { "answer": "4", "feedback": "4 divides both 32 and 56, yet a larger factor of 32 also divides 56. Check the larger factors of 32." },
+        { "answer": "16", "feedback": "16 divides 32, yet 56 ÷ 16 leaves a remainder." }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the GCF of 54 and 90.",
+      "kind": "numeric",
+      "answer": "18",
+      "hints": ["Write both numbers as prime factorizations: 54 = 2 × 3^3 and 90 = 2 × 3^2 × 5.", "Multiply the prime factors that 54 and 90 share."],
+      "solution": ["54 = 2 × 3^3 and 90 = 2 × 3^2 × 5.", "Shared primes: one 2 and two 3s (2 × 3^2).", "GCF = 2 × 9 = 18."],
+      "wrong": [
+        { "answer": "9", "feedback": "9 divides both numbers, yet both numbers are also even, so they share a factor of 2 as well." },
+        { "answer": "6", "feedback": "6 divides both numbers, yet they share a second factor of 3 too." }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the LCM of 4 and 10.",
+      "kind": "numeric",
+      "answer": "20",
+      "hints": ["List multiples of 10 starting at 10, …", "Which one does 4 divide evenly first?"],
+      "solution": ["Multiples of 10: 10 (not divisible by 4), 20 (20 ÷ 4 = 5).", "LCM = 20."],
+      "wrong": [
+        { "answer": "40", "feedback": "40 is a common multiple, yet 4 divides an earlier multiple of 10." },
+        { "answer": "2", "feedback": "2 is the GCF of 4 and 10, not the LCM." }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the LCM of 9 and 11.",
+      "kind": "numeric",
+      "answer": "99",
+      "hints": ["Do 9 and 11 share any factor other than 1?", "When two numbers have GCF = 1, their LCM is their product."],
+      "solution": ["9 = 3^2 and 11 is prime, so they share no common prime factors.", "LCM = 9 × 11 = 99."],
+      "wrong": [
+        { "answer": "1", "feedback": "1 is the GCF of 9 and 11. The LCM must be a multiple of both 9 and 11." },
+        { "answer": "20", "feedback": "Multiples come from multiplying, not adding 9 + 11." }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Elena is making first-aid kits with 45 bandages and 75 alcohol wipes. Every kit must have the exact same contents with nothing left over. What is the greatest number of kits she can make?",
+      "kind": "numeric",
+      "answer": "15",
+      "hints": ["Splitting items into the greatest number of identical kits uses the GCF.", "Find the GCF of 45 and 75."],
+      "solution": ["45 = 3^2 × 5 and 75 = 3 × 5^2.", "Shared prime factors: 3 × 5 = 15.", "She can make 15 kits (3 bandages and 5 wipes each)."],
+      "wrong": [
+        { "answer": "5", "feedback": "5 kits work, yet 45 and 75 also share a factor of 3. Find the greatest common factor." },
+        { "answer": "3", "feedback": "3 kits work, yet they also share a factor of 5. Multiply all shared prime factors." }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "At a community garden, sprinklers turn on every 6 hours and misting fans turn on every 8 hours. Both turn on at 7:00 a.m. How many hours later will both turn on together again?",
+      "kind": "numeric",
+      "answer": "24",
+      "hints": ["Sprinklers run at 6, 12, 18… hours; fans run at 8, 16… hours.", "Find the LCM of 6 and 8."],
+      "solution": ["Multiples of 8: 8, 16, 24…", "24 ÷ 6 = 4, so both turn on together again 24 hours later."],
+      "wrong": [
+        { "answer": "48", "feedback": "They turn on together at 48 hours too, yet they meet once earlier. Check multiples of 8 before 48." },
+        { "answer": "2", "feedback": "2 is the GCF of 6 and 8, not when the two schedules line up." }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Pencils come in boxes of 12 and erasers come in packs of 8. Sam wants to buy the smallest equal number of pencils and erasers so every pencil gets one eraser. How many boxes of pencils should Sam buy?",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": ["First find the LCM of 12 and 8 to get the smallest equal number of pencils and erasers.", "Once you know how many pencils Sam needs in all, divide by 12 pencils per box."],
+      "solution": ["Multiples of 12: 12, 24. 24 ÷ 8 = 3, so the LCM is 24 items of each.", "Boxes of pencils: 24 ÷ 12 = 2 boxes."],
+      "wrong": [
+        { "answer": "24", "feedback": "24 is the total number of pencils, not the number of boxes. Divide by 12 pencils per box." },
+        { "answer": "3", "feedback": "3 is the number of packs of erasers (24 ÷ 8). The question asks how many boxes of pencils." },
+        { "answer": "4", "feedback": "4 boxes is 48 pencils, which isn't the smallest equal number." }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which pair of numbers has a GCF of 1 and an LCM equal to their product?",
+      "kind": "multiple_choice",
+      "choices": ["7 and 12", "6 and 9", "8 and 12", "10 and 15"],
+      "answer": "7 and 12",
+      "hints": ["Find the GCF of each pair.", "Look for the pair that shares no factor larger than 1."],
+      "solution": ["6 and 9 share 3; 8 and 12 share 4; 10 and 15 share 5.", "7 and 12 have GCF = 1, so their LCM is 7 × 12 = 84."],
+      "wrong": [
+        { "answer": "6 and 9", "feedback": "6 and 9 share a common factor of 3, so their GCF is 3 and their LCM is 18, not 54." },
+        { "answer": "8 and 12", "feedback": "8 and 12 share a common factor of 4, so their LCM is 24, not 96." },
+        { "answer": "10 and 15", "feedback": "10 and 15 share a common factor of 5, so their LCM is 30, not 150." }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Priya says the GCF of 18 and 30 is 90, and her partner says it is 6. Who is right, and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Her partner is right (6), because a factor of 18 and 30 must divide both numbers and cannot be bigger than 18.",
+        "Priya is right (90), because 90 is the largest number connected to 18 and 30.",
+        "Priya is right (90), because both 18 and 30 divide evenly into 90.",
+        "Neither is right, because 18 and 30 have no common factors."
+      ],
+      "answer": "Her partner is right (6), because a factor of 18 and 30 must divide both numbers and cannot be bigger than 18.",
+      "hints": ["Remember the difference between a factor (divides into the number) and a multiple (reached by counting up).", "90 is the LCM of 18 and 30, not the GCF."],
+      "solution": ["Factors of 18: 1, 2, 3, 6, 9, 18. Factors of 30: 1, 2, 3, 5, 6, 10, 15, 30.", "The GCF is 6; 90 is their LCM (a multiple)."],
+      "wrong": [
+        { "answer": "Priya is right (90), because 90 is the largest number connected to 18 and 30.", "feedback": "A factor must divide 18 and 30 evenly, so it can never be larger than 18." },
+        { "answer": "Priya is right (90), because both 18 and 30 divide evenly into 90.", "feedback": "That makes 90 a common MULTIPLE (the LCM), not a common factor." },
+        { "answer": "Neither is right, because 18 and 30 have no common factors.", "feedback": "Both 18 and 30 are divisible by 1, 2, 3, and 6." }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which is the prime factorization of 90?",
+      "kind": "multiple_choice",
+      "choices": ["2 × 3^2 × 5", "2^2 × 3 × 5", "2 × 9 × 5", "3^2 × 10"],
+      "answer": "2 × 3^2 × 5",
+      "hints": ["Split 90 into 9 × 10 first.", "Break both 9 and 10 into prime numbers."],
+      "solution": ["90 = 9 × 10 = (3 × 3) × (2 × 5) = 2 × 3^2 × 5."],
+      "wrong": [
+        { "answer": "2^2 × 3 × 5", "feedback": "Multiply back: 4 × 3 × 5 = 60, not 90." },
+        { "answer": "2 × 9 × 5", "feedback": "9 is composite (3 × 3). Keep splitting until every factor is prime." },
+        { "answer": "3^2 × 10", "feedback": "10 is composite (2 × 5). Every base must be prime." }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "How many factors does 40 have?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": ["List factor pairs of 40 starting at 1 × 40.", "Test whole numbers from 1 up to 6 and count every distinct factor you find."],
+      "solution": ["Factor pairs: 1 × 40, 2 × 20, 4 × 10, 5 × 8.", "Factors: 1, 2, 4, 5, 8, 10, 20, 40 (8 factors)."],
+      "wrong": [
+        { "answer": "6", "feedback": "Don't forget 1 and 40—every number has 1 and itself as factors." },
+        { "answer": "4", "feedback": "There are 4 factor pairs, and each pair has 2 distinct numbers." }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A florist has 64 red roses and 80 white roses to make identical centerpieces using every rose. How many white roses will go into each centerpiece if she makes the greatest possible number of centerpieces?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": ["First find the greatest possible number of centerpieces using the GCF of 64 and 80.", "Once you know the number of centerpieces, divide the 80 white roses evenly among them."],
+      "solution": ["64 = 2^6 and 80 = 2^4 × 5, so GCF(64, 80) = 2^4 = 16 centerpieces.", "White roses per centerpiece: 80 ÷ 16 = 5."],
+      "wrong": [
+        { "answer": "16", "feedback": "16 is the greatest number of centerpieces. Divide the 80 white roses by 16 to find how many white roses go in each." },
+        { "answer": "4", "feedback": "4 is the number of red roses per centerpiece (64 ÷ 16). Check which color the question asks for." },
+        { "answer": "9", "feedback": "9 is the total number of red and white roses together in each centerpiece. Divide only the 80 white roses by the GCF." }
+      ]
+    }
+  ]
+}

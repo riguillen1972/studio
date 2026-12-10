@@ -1,0 +1,386 @@
+{
+  "version": 2,
+  "skill_id": "6.factor-sums-gcf",
+  "title": "Factoring Sums with the GCF",
+  "hook": "Two sixth-grade homerooms are setting up trays for a school bake sale: Room A baked 24 brownies and Room B baked 60 brownies. You want the greatest number of identical booths, each getting the same number of Room A brownies and Room B brownies—written as booths × (A per booth + B per booth). How can you use the greatest common factor and the distributive property to rewrite a sum like 24 + 60 in factored form?",
+  "goal": "I can use the greatest common factor (GCF) and the distributive property to rewrite a sum of two whole numbers as a product, like 24 + 60 = 12(2 + 5).",
+  "vocabulary": [
+    { "term": "distributive property", "meaning": "multiplying a sum by a number gives the same result as multiplying each addend by that number and adding: a(b + c) = a × b + a × c", "example": "4(9 + 2) = 4 × 9 + 4 × 2 = 36 + 8." },
+    { "term": "factor an expression", "meaning": "rewrite a sum as a product of a common factor and a sum inside parentheses", "example": "Factoring 36 + 8 gives 4(9 + 2)." },
+    { "term": "relatively prime", "meaning": "two numbers whose greatest common factor is 1 (they share no common factor greater than 1)", "example": "2 and 5 are relatively prime, so 12(2 + 5) cannot be factored further." }
+  ],
+  "warm_up": [
+    {
+      "question": "What is the greatest common factor (GCF) of 24 and 40?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": ["List all factor pairs of 24 starting with 1 × 24.", "Find the largest number in that list that also divides 40 evenly."],
+      "solution": ["Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24.", "Factors of 40: 1, 2, 4, 5, 8, 10, 20, 40.", "GCF = 8."],
+      "wrong": [
+        { "answer": "4", "feedback": "4 divides both 24 and 40, yet there is a larger common factor. Check 24 ÷ 3." },
+        { "answer": "12", "feedback": "12 divides 24, yet 40 ÷ 12 leaves a remainder." }
+      ]
+    },
+    {
+      "question": "What is the least common multiple (LCM) of 6 and 9?",
+      "kind": "numeric",
+      "answer": "18",
+      "hints": ["List multiples of 9 starting at 9, …", "Stop at the first multiple of 9 that 6 divides evenly."],
+      "solution": ["Multiples of 9: 9 (not divisible by 6), 18 (18 ÷ 6 = 3).", "LCM = 18."],
+      "wrong": [
+        { "answer": "54", "feedback": "54 is a common multiple, yet 6 divides an earlier multiple of 9." },
+        { "answer": "3", "feedback": "3 is the GCF of 6 and 9, not the LCM." }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "The distributive property in reverse",
+      "read": [
+        "You already know the **distributive property** going forward: `4(9 + 2) = 4 × 9 + 4 × 2 = 36 + 8`. Now we run that exact same rule in **reverse**!",
+        "Start with a sum like `36 + 8`. Look for a **common factor** that divides both numbers (here, `4`), place `4` outside parentheses, and put the two quotients (`36 ÷ 4 = 9` and `8 ÷ 4 = 2`) inside: `4(9 + 2)`.",
+        "Always check by distributing back: multiply the outside number by **both** numbers inside parentheses to be sure you get the original two addends."
+      ],
+      "model": {
+        "caption": "Distributing vs. factoring",
+        "rows": [
+          ["Direction", "Start with", "Steps", "Result"],
+          ["Distribute (forward)", "4(9 + 2)", "4 × 9 + 4 × 2", "36 + 8"],
+          ["Factor (reverse)", "36 + 8", "Pull out 4: 36 ÷ 4 = 9, 8 ÷ 4 = 2", "4(9 + 2)"]
+        ]
+      },
+      "example": {
+        "problem": "Rewrite 18 + 27 as a product by factoring out a common factor.",
+        "steps": [
+          { "say": "Find a common factor of 18 and 27: 9 divides both 18 and 27.", "why": "The number outside the parentheses must divide both addends evenly." },
+          { "say": "Divide each addend by 9: 18 ÷ 9 = 2 and 27 ÷ 9 = 3.", "why": "Those quotients are the two numbers that go inside the parentheses." },
+          { "say": "Write the product: 9(2 + 3).", "why": "Now 9 multiplies the whole sum (2 + 3)." },
+          { "say": "Check by distributing: 9 × 2 + 9 × 3 = 18 + 27 = 45, and 9 × 5 = 45. ✓", "why": "Both forms give the exact same value." }
+        ],
+        "answer": "18 + 27 = 9(2 + 3)"
+      },
+      "try_it": [
+        {
+          "question": "Which expression is equal to 21 + 35?",
+          "kind": "multiple_choice",
+          "choices": ["7(3 + 5)", "7(3 + 35)", "3(7 + 5)", "7(14 + 28)"],
+          "answer": "7(3 + 5)",
+          "hints": ["Find a common factor of 21 and 35.", "Divide BOTH 21 and 35 by 7 to find what goes inside the parentheses."],
+          "solution": ["GCF of 21 and 35 is 7.", "21 ÷ 7 = 3 and 35 ÷ 7 = 5.", "So 21 + 35 = 7(3 + 5)."],
+          "wrong": [
+            { "answer": "7(3 + 35)", "feedback": "Don't forget to divide the second number by 7 too! Check 7 × 35 = 245, not 35." },
+            { "answer": "3(7 + 5)", "feedback": "Check by distributing: 3 × 5 = 15, not 35." },
+            { "answer": "7(14 + 28)", "feedback": "Divide each addend by 7 instead of subtracting 7." }
+          ]
+        },
+        {
+          "question": "Fill in the missing number: 36 + 24 = 12(3 + ___). What number goes in the blank?",
+          "kind": "numeric",
+          "answer": "2",
+          "hints": ["12 times the missing number must equal 24.", "Divide 24 ÷ 12."],
+          "solution": ["36 ÷ 12 = 3 and 24 ÷ 12 = 2.", "Check: 12(3 + 2) = 12 × 3 + 12 × 2 = 36 + 24."],
+          "wrong": [
+            { "answer": "12", "feedback": "Divide 24 by 12 instead of subtracting 12 from 24." },
+            { "answer": "24", "feedback": "You must divide 24 by the 12 outside the parentheses; 12 × 24 = 288, not 24." }
+          ]
+        }
+      ],
+      "mentor": "Think of factoring as un-multiplying. Always distribute back in your head—does the outside number times BOTH inside numbers rebuild your original sum?"
+    },
+    {
+      "heading": "Factoring out the GCF completely",
+      "read": [
+        "Many sums have more than one common factor. Look at `24 + 60`: you could pull out `2` to get `2(12 + 30)`, or pull out `6` to get `6(4 + 10)`. Both are equal to `84`, yet neither uses the **greatest common factor (GCF)**.",
+        "When you pull out the **GCF** (`12`), you get `12(2 + 5)`. Notice the clue that tells you you are completely done: `2` and `5` are **relatively prime**—their GCF is `1`!",
+        "If the two numbers left inside the parentheses are both even or still share any factor larger than `1`, you can pull out an even bigger factor."
+      ],
+      "model": {
+        "caption": "Checking whether 24 + 60 is factored using the GCF",
+        "rows": [
+          ["Factor pulled out", "Factored form", "GCF of numbers inside", "Uses the GCF?"],
+          ["2", "2(12 + 30)", "GCF(12, 30) = 6", "No — can pull out more"],
+          ["6", "6(4 + 10)", "GCF(4, 10) = 2", "No — can pull out more"],
+          ["12 (GCF)", "12(2 + 5)", "GCF(2, 5) = 1", "Yes — factored completely"]
+        ]
+      },
+      "example": {
+        "problem": "Rewrite 42 + 70 using the GCF and the distributive property.",
+        "steps": [
+          { "say": "Find the GCF of 42 and 70: 42 = 2 × 3 × 7 and 70 = 2 × 5 × 7, so GCF = 2 × 7 = 14.", "why": "Pulling out the GCF factors the sum in one step." },
+          { "say": "Divide each addend by 14: 42 ÷ 14 = 3 and 70 ÷ 14 = 5.", "why": "These quotients belong inside the parentheses." },
+          { "say": "Write the factored sum: 14(3 + 5).", "why": "Check the inside numbers: 3 and 5 have GCF = 1, so nothing more can be factored out." },
+          { "say": "Check value: 14 × 3 + 14 × 5 = 42 + 70 = 112. ✓", "why": "Distributing confirms the expression equals 42 + 70." }
+        ],
+        "answer": "42 + 70 = 14(3 + 5)"
+      },
+      "try_it": [
+        {
+          "question": "Which expression rewrites 36 + 54 using the GCF?",
+          "kind": "multiple_choice",
+          "choices": ["18(2 + 3)", "9(4 + 6)", "6(6 + 9)", "18(2 + 54)"],
+          "answer": "18(2 + 3)",
+          "hints": ["Find the GCF of 36 and 54 (it is larger than 9).", "Check the numbers inside parentheses: only one choice leaves relatively prime numbers inside."],
+          "solution": ["36 = 2^2 × 3^2 and 54 = 2 × 3^3, so GCF(36, 54) = 2 × 3^2 = 18.", "36 ÷ 18 = 2 and 54 ÷ 18 = 3 → 18(2 + 3)."],
+          "wrong": [
+            { "answer": "9(4 + 6)", "feedback": "9(4 + 6) equals 36 + 54, yet 4 and 6 still share a common factor of 2. Use the GCF!" },
+            { "answer": "6(6 + 9)", "feedback": "6(6 + 9) equals 36 + 54, yet 6 and 9 still share a common factor of 3." },
+            { "answer": "18(2 + 54)", "feedback": "Remember to divide 54 by 18 too! 18 × 54 is way larger than 54." }
+          ]
+        },
+        {
+          "question": "When 45 + 75 is rewritten using the GCF in the form GCF(a + b), what is the sum of the two numbers inside the parentheses (a + b)?",
+          "kind": "numeric",
+          "answer": "8",
+          "hints": ["First find the GCF of 45 and 75.", "Divide 45 and 75 by their GCF to get a and b, then add a + b."],
+          "solution": ["GCF(45, 75) = 15.", "45 ÷ 15 = 3 and 75 ÷ 15 = 5, so 45 + 75 = 15(3 + 5).", "The sum inside the parentheses is 3 + 5 = 8."],
+          "wrong": [
+            { "answer": "15", "feedback": "15 is the GCF outside the parentheses. The question asks for the sum of the two numbers INSIDE the parentheses." },
+            { "answer": "24", "feedback": "24 comes from factoring out only 5: 5(9 + 15). Factor out the GCF (15) instead!" },
+            { "answer": "120", "feedback": "120 is 45 + 75 before factoring out the GCF." }
+          ]
+        }
+      ],
+      "mentor": "Peek inside the parentheses when you finish: if both numbers are even or share any factor bigger than 1, keep pulling out factors until their GCF is 1!"
+    },
+    {
+      "heading": "Using factored sums in real problems",
+      "read": [
+        "Factoring a sum with the GCF does more than rearrange symbols—it tells you **how to organize equal groups** at a glance!",
+        "Suppose you have `36` stickers and `48` stamps. Factoring `36 + 48` as `12(3 + 4)` shows two things right away: the **number outside (`12`)** is the greatest number of identical packs you can make, and the **numbers inside (`3 + 4`)** show how many stickers and stamps go in each pack (`7` items per pack).",
+        "It also works in geometry: two rectangles placed side by side with the same width share that width as a common factor of their areas: `Area 1 + Area 2 = width × (length 1 + length 2)`."
+      ],
+      "model": {
+        "caption": "Reading a factored sum in a grouping problem: 36 stickers + 48 stamps = 12(3 + 4)",
+        "rows": [
+          ["Part of 12(3 + 4)", "What it means in the story"],
+          ["12 (GCF outside)", "Greatest number of identical packs (12 packs)"],
+          ["3 and 4 (inside)", "3 stickers and 4 stamps in each pack"],
+          ["3 + 4 = 7", "Total items inside each pack (12 × 7 = 84 items in all)"]
+        ]
+      },
+      "example": {
+        "problem": "A pet shelter puts 32 cans of dog food and 56 dog treats into the greatest number of identical adoption bags, using everything. Write an expression in GCF(a + b) form for the items, and find how many items go in each bag.",
+        "steps": [
+          { "say": "Find the GCF of 32 and 56: 32 = 2^5 and 56 = 2^3 × 7, so GCF = 2^3 = 8.", "why": "The GCF gives the greatest number of identical bags." },
+          { "say": "Divide each item count by 8: 32 ÷ 8 = 4 cans and 56 ÷ 8 = 7 treats.", "why": "Each bag gets 4 cans and 7 treats." },
+          { "say": "Write the expression: 8(4 + 7).", "why": "4 and 7 are relatively prime, confirming 8 is the GCF." },
+          { "say": "Add the items inside one bag: 4 + 7 = 11 items per bag.", "why": "Check: 8 bags × 11 items = 88 items, and 32 + 56 = 88. ✓" }
+        ],
+        "answer": "8(4 + 7), with 11 items in each bag."
+      },
+      "try_it": [
+        {
+          "question": "A school band has 28 flutes and 42 clarinets marching in identical rows, with every row having the same mix of flutes and clarinets. Which factored expression shows the greatest number of rows and the flutes + clarinets in each row?",
+          "kind": "multiple_choice",
+          "choices": ["14(2 + 3)", "7(4 + 6)", "2(14 + 21)", "14(2 + 42)"],
+          "answer": "14(2 + 3)",
+          "hints": ["Find the GCF of 28 and 42.", "Divide both 28 and 42 by their GCF."],
+          "solution": ["GCF(28, 42) = 14 rows.", "28 ÷ 14 = 2 flutes and 42 ÷ 14 = 3 clarinets per row.", "Expression: 14(2 + 3)."],
+          "wrong": [
+            { "answer": "7(4 + 6)", "feedback": "7 rows work, yet 4 and 6 still share a factor of 2. The question asks for the GREATEST number of rows." },
+            { "answer": "2(14 + 21)", "feedback": "2 rows work, yet 14 and 21 still share a factor of 7." },
+            { "answer": "14(2 + 42)", "feedback": "Divide 42 by 14 as well to find the clarinets in each row." }
+          ]
+        },
+        {
+          "question": "Using the factored form 15(3 + 4) for 45 + 60, how many total items are in each of the 15 equal groups?",
+          "kind": "numeric",
+          "answer": "7",
+          "hints": ["In GCF(a + b), the outside number is the number of groups.", "The two numbers inside the parentheses tell how many of each item go into ONE group."],
+          "solution": ["15 is the number of equal groups.", "Each group has 3 of the first item and 4 of the second, for 3 + 4 = 7 items in all."],
+          "wrong": [
+            { "answer": "15", "feedback": "15 is the number of groups, not the number of items inside each group." },
+            { "answer": "105", "feedback": "105 is the total across all 15 groups (45 + 60). The question asks for the items in ONE group." }
+          ]
+        }
+      ],
+      "mentor": "Notice how clean that connection is: in GCF(a + b), the GCF tells how many equal groups, and (a + b) tells what's inside one group."
+    }
+  ],
+  "mistake": {
+    "problem": "Noah factored 36 + 54 using the GCF.",
+    "work": [
+      "Common factor of 36 and 54: 9",
+      "36 ÷ 9 = 4 and 54 ÷ 9 = 6",
+      "Answer: 9(4 + 6)"
+    ],
+    "what_went_wrong": "9(4 + 6) does equal 36 + 54, yet 9 is not the greatest common factor! Look inside the parentheses: 4 and 6 are both even, so they still share a common factor of 2.",
+    "fix": "Pull out that extra factor of 2 (9 × 2 = 18): the GCF of 36 and 54 is 18. Dividing gives 36 ÷ 18 = 2 and 54 ÷ 18 = 3, so the factored form is 18(2 + 3)."
+  },
+  "summary": [
+    "To factor a sum with the distributive property, divide both addends by a common factor and place that factor outside parentheses: a × b + a × c = a(b + c).",
+    "To factor using the GCF, make sure the two numbers left inside the parentheses are relatively prime (their GCF is 1).",
+    "Always check a factored expression by multiplying the outside number times each number inside to confirm it equals the original sum."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Which expression rewrites 16 + 24 using the GCF?",
+      "kind": "multiple_choice",
+      "choices": ["8(2 + 3)", "4(4 + 6)", "2(8 + 12)", "8(2 + 24)"],
+      "answer": "8(2 + 3)",
+      "hints": ["Find the GCF of 16 and 24.", "Divide both 16 and 24 by the GCF."],
+      "solution": ["GCF(16, 24) = 8.", "16 ÷ 8 = 2 and 24 ÷ 8 = 3 → 8(2 + 3)."],
+      "wrong": [
+        { "answer": "4(4 + 6)", "feedback": "4 and 6 inside parentheses still share a factor of 2. Pull out the greatest common factor." },
+        { "answer": "2(8 + 12)", "feedback": "8 and 12 inside parentheses still share a factor of 4. Use the GCF." },
+        { "answer": "8(2 + 24)", "feedback": "Remember to divide 24 by 8 as well." }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which expression rewrites 36 + 8 using the GCF?",
+      "kind": "multiple_choice",
+      "choices": ["4(9 + 2)", "2(18 + 4)", "4(9 + 8)", "8(4 + 1)"],
+      "answer": "4(9 + 2)",
+      "hints": ["What is the largest number that divides both 36 and 8 evenly?", "Divide both 36 and 8 by that GCF."],
+      "solution": ["Factors of 8 are 1, 2, 4, 8. 8 does not divide 36, and 4 divides 36 (36 ÷ 4 = 9).", "GCF = 4, giving 4(9 + 2)."],
+      "wrong": [
+        { "answer": "2(18 + 4)", "feedback": "18 and 4 still share a factor of 2, so 2 is not the GCF." },
+        { "answer": "4(9 + 8)", "feedback": "Divide 8 by 4 as well: 4 × 8 = 32, not 8." },
+        { "answer": "8(4 + 1)", "feedback": "Distribute back to check: 8 × 4 = 32, not 36." }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Rewrite 50 + 75 in the form GCF(a + b). What number goes outside the parentheses as the GCF?",
+      "kind": "numeric",
+      "answer": "25",
+      "hints": ["Think of quarters: what largest coin value divides both 50 and 75?", "Check that the quotients left inside parentheses share no factor other than 1."],
+      "solution": ["50 = 2 × 5^2 and 75 = 3 × 5^2.", "GCF = 5^2 = 25, giving 25(2 + 3)."],
+      "wrong": [
+        { "answer": "5", "feedback": "5 divides both 50 and 75, yet 50 ÷ 5 = 10 and 75 ÷ 5 = 15 still share another factor of 5." },
+        { "answer": "15", "feedback": "15 divides 75, yet 50 ÷ 15 leaves a remainder." }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which expression rewrites 48 + 72 using the GCF?",
+      "kind": "multiple_choice",
+      "choices": ["24(2 + 3)", "12(4 + 6)", "8(6 + 9)", "24(2 + 72)"],
+      "answer": "24(2 + 3)",
+      "hints": ["Find the GCF of 48 and 72 (48 = 2^4 × 3 and 72 = 2^3 × 3^2).", "Check that the numbers inside parentheses share no factor greater than 1."],
+      "solution": ["GCF(48, 72) = 2^3 × 3 = 24.", "48 ÷ 24 = 2 and 72 ÷ 24 = 3 → 24(2 + 3)."],
+      "wrong": [
+        { "answer": "12(4 + 6)", "feedback": "4 and 6 still share a factor of 2, so 12 is not the GCF." },
+        { "answer": "8(6 + 9)", "feedback": "6 and 9 still share a factor of 3, so 8 is not the GCF." },
+        { "answer": "24(2 + 72)", "feedback": "Divide 72 by 24 too! 24 × 72 is far bigger than 72." }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A volunteer packs 30 juice boxes and 45 granola bars into the greatest possible number of identical snack packs, using every item. Which expression shows the number of packs and the juice boxes + granola bars in each pack?",
+      "kind": "multiple_choice",
+      "choices": ["15(2 + 3)", "5(6 + 9)", "3(10 + 15)", "15(3 + 2)"],
+      "answer": "15(2 + 3)",
+      "hints": ["Find the GCF of 30 and 45 for the number outside.", "Match 30 ÷ GCF first (juice boxes) and 45 ÷ GCF second (granola bars)."],
+      "solution": ["GCF(30, 45) = 15 snack packs.", "30 ÷ 15 = 2 juice boxes and 45 ÷ 15 = 3 granola bars → 15(2 + 3)."],
+      "wrong": [
+        { "answer": "5(6 + 9)", "feedback": "5 packs work, yet 6 and 9 still share a factor of 3. You can make more identical packs." },
+        { "answer": "3(10 + 15)", "feedback": "10 and 15 still share a factor of 5, so 3 is not the greatest number of packs." },
+        { "answer": "15(3 + 2)", "feedback": "Watch the order: 15 × 3 = 45 (granola bars), not 30 (juice boxes)." }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two side-by-side garden beds share the same width (the GCF of their areas). Their areas are 28 square feet and 49 square feet, written as 28 + 49 = width × (length 1 + length 2). What is the shared width in feet?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": ["Find the GCF of 28 and 49.", "Check what lengths go inside parentheses when you divide both areas by the GCF."],
+      "solution": ["28 = 4 × 7 and 49 = 7 × 7.", "GCF(28, 49) = 7, giving 7(4 + 7). The shared width is 7 feet."],
+      "wrong": [
+        { "answer": "11", "feedback": "11 is the sum of the two lengths inside the parentheses, not the shared width outside." },
+        { "answer": "4", "feedback": "4 divides 28, yet 49 ÷ 4 leaves a remainder." }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A trail-mix recipe uses 36 ounces of almonds and 60 ounces of raisins, split into the greatest number of identical trail packs using GCF(almonds + raisins). How many ounces does ONE trail pack weigh?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": ["First find the GCF of 36 and 60 to rewrite 36 + 60 in GCF(a + b) form.", "Once you have GCF(a + b), add a + b to get the ounces in one pack."],
+      "solution": ["GCF(36, 60) = 12 packs.", "36 ÷ 12 = 3 ounces of almonds and 60 ÷ 12 = 5 ounces of raisins → 12(3 + 5).", "One trail pack weighs 3 + 5 = 8 ounces."],
+      "wrong": [
+        { "answer": "12", "feedback": "12 is the number of trail packs (the GCF outside), not the weight of one pack." },
+        { "answer": "96", "feedback": "96 is the total weight of all 12 packs together (36 + 60). The question asks for ONE pack." },
+        { "answer": "16", "feedback": "16 comes from factoring out 6 instead of the GCF 12: 6(6 + 10). Use the GCF!" }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Without multiplying everything out, how can you tell right away that 6(6 + 10) was NOT factored using the GCF?",
+      "kind": "multiple_choice",
+      "choices": [
+        "6 and 10 inside the parentheses still share a common factor of 2.",
+        "6 + 10 equals 16, which is an even number.",
+        "The number outside the parentheses must always be odd.",
+        "6 × 6 = 36 is greater than 10."
+      ],
+      "answer": "6 and 10 inside the parentheses still share a common factor of 2.",
+      "hints": ["What must be true about the GCF of the two numbers left inside the parentheses?", "Check whether 6 and 10 are relatively prime."],
+      "solution": ["When a sum is factored using the GCF, the numbers inside the parentheses have a GCF of 1.", "Because 6 and 10 are both divisible by 2, a larger factor (12) can still be pulled out: 12(3 + 5)."],
+      "wrong": [
+        { "answer": "6 + 10 equals 16, which is an even number.", "feedback": "Sums inside parentheses can be even—for instance, 3 + 5 = 8 is even in 12(3 + 5), yet 3 and 5 share no common factor." },
+        { "answer": "The number outside the parentheses must always be odd.", "feedback": "The GCF of two even numbers is always even, like 12 in 12(3 + 5)." },
+        { "answer": "6 × 6 = 36 is greater than 10.", "feedback": "Comparing 6 × 6 with 10 does not test common factors." }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why is 8(3 + 5) NOT equal to 8 × 3 + 5?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The distributive property requires multiplying 8 by BOTH 3 and 5, giving 24 + 40 instead of 24 + 5.",
+        "You are supposed to add 8 + 3 first, then multiply by 5.",
+        "8(3 + 5) means 8 + 3 + 5.",
+        "Because 3 and 5 are odd, 8 only multiplies the 3."
+      ],
+      "answer": "The distributive property requires multiplying 8 by BOTH 3 and 5, giving 24 + 40 instead of 24 + 5.",
+      "hints": ["Evaluate 8(3 + 5) = 8 × 8 = 64, and compare with 8 × 3 + 5 = 24 + 5 = 29.", "What happened to the 5 when distributing 8?"],
+      "solution": ["8(3 + 5) = 8 × 3 + 8 × 5 = 24 + 40 = 64.", "In 8 × 3 + 5, the 8 was multiplied only by 3 and not distributed to 5."],
+      "wrong": [
+        { "answer": "You are supposed to add 8 + 3 first, then multiply by 5.", "feedback": "Parentheses group (3 + 5) together; 8 multiplies the sum inside parentheses." },
+        { "answer": "8(3 + 5) means 8 + 3 + 5.", "feedback": "A number right next to parentheses means multiplication, not addition." },
+        { "answer": "Because 3 and 5 are odd, 8 only multiplies the 3.", "feedback": "The distributive property multiplies the outside factor by every term inside, whether odd or even." }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the GCF of 56 and 84.",
+      "kind": "numeric",
+      "answer": "28",
+      "hints": ["Write prime factorizations: 56 = 2^3 × 7 and 84 = 2^2 × 3 × 7.", "Multiply the prime factors that 56 and 84 share."],
+      "solution": ["56 = 2^3 × 7 and 84 = 2^2 × 3 × 7.", "Shared primes: 2^2 × 7 = 4 × 7 = 28."],
+      "wrong": [
+        { "answer": "14", "feedback": "14 divides both 56 and 84, yet they share a second factor of 2 as well (2^2 × 7)." },
+        { "answer": "7", "feedback": "7 is a shared prime factor, and both numbers are also divisible by 4." }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the LCM of 8 and 12.",
+      "kind": "numeric",
+      "answer": "24",
+      "hints": ["List multiples of 12 starting at 12, …", "Find the first multiple of 12 that 8 divides evenly."],
+      "solution": ["Multiples of 12: 12 (not divisible by 8), 24 (24 ÷ 8 = 3).", "LCM = 24."],
+      "wrong": [
+        { "answer": "4", "feedback": "4 is the GCF of 8 and 12, not the LCM." },
+        { "answer": "96", "feedback": "96 is a common multiple, yet 8 divides a much earlier multiple of 12." }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A baker has 54 chocolate-chip cookies and 90 oatmeal cookies. He factors 54 + 90 using the GCF to pack the greatest number of identical gift boxes. How many total cookies go into each gift box?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": ["First find the GCF of 54 and 90 to see how many gift boxes he can make.", "Divide 54 and 90 by the GCF, then add those two numbers to get the total cookies in one box."],
+      "solution": ["54 = 2 × 3^3 and 90 = 2 × 3^2 × 5, so GCF(54, 90) = 2 × 3^2 = 18 boxes.", "54 ÷ 18 = 3 chocolate-chip cookies and 90 ÷ 18 = 5 oatmeal cookies → 18(3 + 5).", "Total cookies per gift box: 3 + 5 = 8."],
+      "wrong": [
+        { "answer": "18", "feedback": "18 is the greatest number of gift boxes, not the number of cookies inside each box." },
+        { "answer": "16", "feedback": "16 comes from factoring out 9 instead of the GCF 18: 9(6 + 10). Use the GCF!" },
+        { "answer": "144", "feedback": "144 is the total number of cookies in all 18 boxes combined (54 + 90)." }
+      ]
+    }
+  ]
+}

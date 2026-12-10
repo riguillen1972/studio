@@ -1,0 +1,404 @@
+{
+  "version": 2,
+  "skill_id": "6.divisibility-rules",
+  "title": "Divisibility Rules",
+  "hook": "Your class collected 3,456 bottle caps for a gym mural and wants to pack them into equal bags of 3, 4, 6, or 9 with zero leftover. Do you have to work through four long-division problems to see which bag sizes work? Not at all—fast mental checks called divisibility rules let you test every divisor in seconds, and even solve missing-digit puzzles.",
+  "goal": "I can use divisibility rules for 2, 3, 4, 5, 6, 9, and 10 to test whether a number divides evenly without dividing, and find a missing digit that makes a number divisible.",
+  "vocabulary": [
+    { "term": "divisible", "meaning": "a whole number is divisible by another if dividing leaves a remainder of 0", "example": "36 is divisible by 4 because 36 ÷ 4 = 9 with no remainder." },
+    { "term": "ones digit", "meaning": "the rightmost digit of a whole number", "example": "In 742, the ones digit is 2." },
+    { "term": "digit sum", "meaning": "the sum obtained by adding every single digit of a number together", "example": "The digit sum of 438 is 4 + 3 + 8 = 15." }
+  ],
+  "warm_up": [
+    {
+      "question": "What is 43 × 18?",
+      "kind": "numeric",
+      "answer": "774",
+      "hints": ["Multiply 43 × 10 and 43 × 8, then add.", "43 × 10 = 430 and 43 × 8 = 344."],
+      "solution": ["43 × 10 = 430", "43 × 8 = 344", "430 + 344 = 774."],
+      "wrong": [
+        { "answer": "387", "feedback": "Remember to shift the tens row: 43 × 10 is 430, not 43." },
+        { "answer": "764", "feedback": "Check 3 × 8 = 24 and carry the 2 when computing 43 × 8 = 344." }
+      ]
+    },
+    {
+      "question": "What is 125 × 24?",
+      "kind": "numeric",
+      "answer": "3000",
+      "hints": ["Multiply 125 × 20 and 125 × 4, then add.", "125 × 20 = 2,500 and 125 × 4 = 500."],
+      "solution": ["125 × 20 = 2,500", "125 × 4 = 500", "2,500 + 500 = 3,000."],
+      "wrong": [
+        { "answer": "750", "feedback": "Shift the tens row: 125 × 20 = 2,500, not 250." },
+        { "answer": "2900", "feedback": "Check the carried thousand when adding 2,500 + 500." }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Last-digit rules: 2, 5, 10, and 4",
+      "read": [
+        "Four divisibility rules look **only at the end** of a number:",
+        "- **Divisible by 2:** the **ones digit** is even (`0, 2, 4, 6, or 8`).\n- **Divisible by 5:** the **ones digit** is `0` or `5`.\n- **Divisible by 10:** the **ones digit** is `0`.",
+        "For **4**, look at the **last two digits** together as a two-digit number! Because `100` is divisible by `4` (`100 = 4 × 25`), every hundred, thousand, and higher place already divides evenly by `4`. If `4` divides the last two digits evenly, `4` divides the entire number."
+      ],
+      "model": {
+        "caption": "End-of-number divisibility rules",
+        "rows": [
+          ["Divisor", "Look at…", "Rule", "Example"],
+          ["2", "Ones digit", "Ends in 0, 2, 4, 6, or 8", "3,724 ends in 4 → Yes"],
+          ["5", "Ones digit", "Ends in 0 or 5", "3,724 ends in 4 → No"],
+          ["10", "Ones digit", "Ends in 0", "3,724 ends in 4 → No"],
+          ["4", "Last TWO digits", "Last two digits divisible by 4", "3,724 → 24 ÷ 4 = 6 → Yes"]
+        ]
+      },
+      "example": {
+        "problem": "Test whether 5,860 is divisible by 2, 4, 5, and 10.",
+        "steps": [
+          { "say": "Check 2: 5,860 ends in 0 (even), so it is divisible by 2.", "why": "Any number ending in 0, 2, 4, 6, or 8 is divisible by 2." },
+          { "say": "Check 4: the last two digits are 60, and 60 ÷ 4 = 15, so it is divisible by 4.", "why": "Only the last two digits determine divisibility by 4." },
+          { "say": "Check 5: 5,860 ends in 0, so it is divisible by 5.", "why": "Multiples of 5 end in 0 or 5." },
+          { "say": "Check 10: 5,860 ends in 0, so it is divisible by 10.", "why": "Multiples of 10 always end in 0." }
+        ],
+        "answer": "5,860 is divisible by 2, 4, 5, and 10."
+      },
+      "try_it": [
+        {
+          "question": "Which number is divisible by 4?",
+          "kind": "multiple_choice",
+          "choices": ["5,318", "2,732", "4,126", "9,014"],
+          "answer": "2,732",
+          "hints": ["Ignore the thousands and hundreds digits—look at the last TWO digits of each choice.", "Which two-digit ending divides evenly by 4?"],
+          "solution": ["18 ÷ 4 leaves 2; 26 ÷ 4 leaves 2; 14 ÷ 4 leaves 2.", "For 2,732, the last two digits are 32, and 32 ÷ 4 = 8, so 2,732 is divisible by 4."],
+          "wrong": [
+            { "answer": "5,318", "feedback": "Being even isn't enough for 4! Check the last two digits: 18 ÷ 4 = 4 R 2." },
+            { "answer": "4,126", "feedback": "Check the last two digits: 26 is not a multiple of 4 (4 × 6 = 24, 4 × 7 = 28)." },
+            { "answer": "9,014", "feedback": "Don't look at the 4 at the end alone—check the last two digits (14), which is not divisible by 4." }
+          ]
+        },
+        {
+          "question": "Which number is divisible by 2 and 5, yet NOT by 4?",
+          "kind": "multiple_choice",
+          "choices": ["1,250", "1,240", "1,260", "1,235"],
+          "answer": "1,250",
+          "hints": ["A number divisible by BOTH 2 and 5 must end in 0.", "Among the numbers ending in 0, find the one whose last two digits are NOT divisible by 4."],
+          "solution": ["1,235 is odd, so it fails 2.", "1,240 ends in 40 (40 ÷ 4 = 10) and 1,260 ends in 60 (60 ÷ 4 = 15).", "1,250 ends in 0 (divisible by 2 and 5), and 50 ÷ 4 = 12 R 2 (not divisible by 4)."],
+          "wrong": [
+            { "answer": "1,240", "feedback": "1,240 is divisible by 2 and 5, AND 40 ÷ 4 = 10, so it is also divisible by 4." },
+            { "answer": "1,260", "feedback": "1,260 is divisible by 2 and 5, AND 60 ÷ 4 = 15, so it is also divisible by 4." },
+            { "answer": "1,235", "feedback": "1,235 is divisible by 5, yet it is odd so it is not divisible by 2." }
+          ]
+        }
+      ],
+      "mentor": "For 2, 5, and 10, check only the very last digit. For 4, grab the last TWO digits together and test if 4 divides them."
+    },
+    {
+      "heading": "Digit-sum and combo rules: 3, 9, and 6",
+      "read": [
+        "For **3** and **9**, the last digit doesn't tell you anything—add **all the digits** together instead!",
+        "- **Divisible by 3:** the **digit sum** is divisible by `3`.\n- **Divisible by 9:** the **digit sum** is divisible by `9`. Notice that every number divisible by `9` is also divisible by `3`, yet a number divisible by `3` isn't always divisible by `9` (like `15`).",
+        "What about **6**? Because `6 = 2 × 3`, a number is divisible by `6` when it passes **both** the rule for `2` (it is even) **and** the rule for `3` (its digit sum is divisible by `3`)."
+      ],
+      "model": {
+        "caption": "Testing 2,538 and 2,535 for 3, 9, and 6",
+        "rows": [
+          ["Divisor", "Rule", "2,538 (sum = 2+5+3+8 = 18)", "2,535 (sum = 2+5+3+5 = 15)"],
+          ["3", "Digit sum divisible by 3", "18 ÷ 3 = 6 → Yes", "15 ÷ 3 = 5 → Yes"],
+          ["9", "Digit sum divisible by 9", "18 ÷ 9 = 2 → Yes", "15 ÷ 9 leaves 6 → No"],
+          ["6", "Passes BOTH 2 (even) and 3", "Even + div by 3 → Yes", "Odd (ends in 5) → No"]
+        ]
+      },
+      "example": {
+        "problem": "Is 4,728 divisible by 3, 6, and 9?",
+        "steps": [
+          { "say": "Find the digit sum: 4 + 7 + 2 + 8 = 21.", "why": "Both 3 and 9 depend on the sum of all digits." },
+          { "say": "Test 3: 21 ÷ 3 = 7, so 4,728 is divisible by 3.", "why": "The digit sum is a multiple of 3." },
+          { "say": "Test 9: 21 is not a multiple of 9 (9 × 2 = 18, 9 × 3 = 27), so 4,728 is NOT divisible by 9.", "why": "Passing the test for 3 does not guarantee passing 9." },
+          { "say": "Test 6: 4,728 ends in 8 (even, so divisible by 2) AND passed 3, so 4,728 is divisible by 6.", "why": "Divisibility by 6 requires passing both 2 and 3." }
+        ],
+        "answer": "4,728 is divisible by 3 and 6, yet not by 9."
+      },
+      "try_it": [
+        {
+          "question": "Which number is divisible by 6?",
+          "kind": "multiple_choice",
+          "choices": ["4,125", "3,214", "5,142", "2,318"],
+          "answer": "5,142",
+          "hints": ["First cross out any odd number (it fails the 2 test).", "Add the digits of the even numbers to find which one has a digit sum divisible by 3."],
+          "solution": ["4,125 is odd (fails 2).", "3 + 2 + 1 + 4 = 10 (fails 3); 2 + 3 + 1 + 8 = 14 (fails 3).", "5,142 is even AND 5 + 1 + 4 + 2 = 12 (12 ÷ 3 = 4), so 5,142 is divisible by 6."],
+          "wrong": [
+            { "answer": "4,125", "feedback": "4 + 1 + 2 + 5 = 12 is divisible by 3, yet 4,125 is odd so it is not divisible by 2 or 6." },
+            { "answer": "3,214", "feedback": "3,214 is even, yet its digit sum 3 + 2 + 1 + 4 = 10 is not divisible by 3." },
+            { "answer": "2,318", "feedback": "2,318 is even, yet its digit sum 2 + 3 + 1 + 8 = 14 is not divisible by 3." }
+          ]
+        },
+        {
+          "question": "Which number is divisible by BOTH 4 and 9?",
+          "kind": "multiple_choice",
+          "choices": ["1,512", "1,516", "1,521", "1,530"],
+          "answer": "1,512",
+          "hints": ["Check the last two digits for 4 first to rule out choices fast.", "Then add all the digits of the remaining numbers to check for 9."],
+          "solution": ["Check 4 (last two digits): 21 is odd (no) and 30 ÷ 4 leaves 2 (no); 12 and 16 are divisible by 4.", "Check 9 (digit sum): 1 + 5 + 1 + 6 = 13 (no); 1 + 5 + 1 + 2 = 9 (yes!).", "1,512 is divisible by both 4 and 9."],
+          "wrong": [
+            { "answer": "1,516", "feedback": "16 is divisible by 4, yet the digit sum 1 + 5 + 1 + 6 = 13 is not divisible by 9." },
+            { "answer": "1,521", "feedback": "1 + 5 + 2 + 1 = 9 is divisible by 9, yet 1,521 is odd so it cannot be divisible by 4." },
+            { "answer": "1,530", "feedback": "1 + 5 + 3 + 0 = 9 is divisible by 9, yet the last two digits 30 are not divisible by 4." }
+          ]
+        }
+      ],
+      "mentor": "Think of 6 as a two-lock door: you need BOTH keys—even (for 2) AND digit sum divisible by 3—to unlock it."
+    },
+    {
+      "heading": "Missing-digit puzzles",
+      "read": [
+        "Divisibility rules let you solve missing-digit puzzles like finding a single digit `d` (from `0` to `9`) in `6,d32` without guessing blindly.",
+        "When the rule uses a **digit sum** (`3` or `9`), add the digits you already see, then find what digit `0` through `9` brings the total to a multiple of `3` or `9`.",
+        "When **two rules** apply at the same time (like divisible by `6`, or by `4` and `9`), handle the **last-digit rule first** because it narrows the digits down to a small list, then check the digit sum. And if a problem asks for the **least** or **greatest** digit, list every digit from `0` to `9` that works before choosing."
+      ],
+      "model": {
+        "caption": "Finding all digits d (0–9) that make 2,7d4 divisible by 3",
+        "rows": [
+          ["Known digit sum", "Try digit d", "Total sum", "Divisible by 3?"],
+          ["2 + 7 + 4 = 13", "d = 0 or 1", "13 or 14", "No"],
+          ["2 + 7 + 4 = 13", "d = 2", "15", "Yes (15 ÷ 3 = 5)"],
+          ["2 + 7 + 4 = 13", "d = 5", "18", "Yes (18 ÷ 3 = 6)"],
+          ["2 + 7 + 4 = 13", "d = 8", "21", "Yes (21 ÷ 3 = 7)"]
+        ]
+      },
+      "example": {
+        "problem": "Find the single digit d (from 0 to 9) that makes the four-digit number 6,d32 divisible by 9.",
+        "steps": [
+          { "say": "Add the known digits: 6 + 3 + 2 = 11.", "why": "The digit sum of 6,d32 is 11 + d." },
+          { "say": "Since d is between 0 and 9, 11 + d must be between 11 and 20.", "why": "Checking the range tells you which multiples of 9 are possible." },
+          { "say": "The only multiple of 9 between 11 and 20 is 18.", "why": "9 is too small and 27 is too large (11 + 16 = 27, not a single digit)." },
+          { "say": "Solve 11 + d = 18 → d = 7. Check: 6,732 has digit sum 18 and 6,732 ÷ 9 = 748. ✓", "why": "Always verify the final number." }
+        ],
+        "answer": "d = 7"
+      },
+      "try_it": [
+        {
+          "question": "Find the single digit d (from 0 to 9) that makes 8,4d5 divisible by 9.",
+          "kind": "numeric",
+          "answer": "1",
+          "hints": ["Add the known digits: 8 + 4 + 5.", "What multiple of 9 comes right after 17?"],
+          "solution": ["8 + 4 + 5 = 17, so the digit sum is 17 + d.", "The only multiple of 9 between 17 and 26 is 18.", "17 + d = 18 gives d = 1 (8,415 ÷ 9 = 935)."],
+          "wrong": [
+            { "answer": "0", "feedback": "8 + 4 + 0 + 5 = 17, which is not a multiple of 9." },
+            { "answer": "9", "feedback": "8 + 4 + 9 + 5 = 26, which is not a multiple of 9." },
+            { "answer": "2", "feedback": "8 + 4 + 2 + 5 = 19, which is one past 18." }
+          ]
+        },
+        {
+          "question": "What is the GREATEST digit d (from 0 to 9) that makes 2,7d4 divisible by 3?",
+          "kind": "numeric",
+          "answer": "8",
+          "hints": ["Add the known digits: 2 + 7 + 4 = 13.", "List ALL single digits d from 0 to 9 that make 13 + d a multiple of 3, then pick the greatest."],
+          "solution": ["2 + 7 + 4 = 13, so 13 + d must be a multiple of 3 between 13 and 22.", "Possible multiples: 15 (d = 2), 18 (d = 5), and 21 (d = 8).", "The greatest digit that works is 8."],
+          "wrong": [
+            { "answer": "2", "feedback": "2 works (sum = 15), yet the question asks for the GREATEST digit from 0 to 9 that works." },
+            { "answer": "5", "feedback": "5 works (sum = 18), yet check if a larger single digit gives 21." },
+            { "answer": "9", "feedback": "2 + 7 + 9 + 4 = 22, which is not divisible by 3." }
+          ]
+        }
+      ],
+      "mentor": "Notice how 3 often has two or three digits that work (like 2, 5, and 8), so whenever a question says 'least' or 'greatest,' check all digits up to 9 before picking!"
+    }
+  ],
+  "mistake": {
+    "problem": "Chloe checked whether 4,218 is divisible by 4 and by 9.",
+    "work": [
+      "For 4: the last digit is 8, and 8 ÷ 4 = 2, so 4,218 is divisible by 4.",
+      "For 9: 4 + 2 + 1 + 8 = 15, and 15 ÷ 3 = 5, so 4,218 is divisible by 9."
+    ],
+    "what_went_wrong": "Chloe mixed up two rules! For 4, checking only the last digit (8) isn't enough—you must check the last TWO digits (18). And for 9, the digit sum must be divisible by 9, not 3.",
+    "fix": "Check the last two digits for 4: 18 is not divisible by 4, so 4,218 is NOT divisible by 4. Check the digit sum for 9: 15 is not divisible by 9, so 4,218 is NOT divisible by 9 (it is divisible by 3 and 6)."
+  },
+  "summary": [
+    "Check the end of a number for 2 (even ones digit), 5 (ends in 0 or 5), 10 (ends in 0), and 4 (last two digits divisible by 4).",
+    "Check the digit sum for 3 (sum divisible by 3) and 9 (sum divisible by 9); a number is divisible by 6 when it passes BOTH 2 (even) and 3.",
+    "To solve missing-digit puzzles, satisfy last-digit rules first, then test which digits from 0 to 9 make the digit sum a multiple of 3 or 9."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Which number is divisible by 4?",
+      "kind": "multiple_choice",
+      "choices": ["7,124", "7,122", "7,126", "7,130"],
+      "answer": "7,124",
+      "hints": ["Look at the last two digits of each number.", "Which two-digit ending is a multiple of 4?"],
+      "solution": ["Last two digits: 24 ÷ 4 = 6 (yes), while 22, 26, and 30 leave a remainder of 2 when divided by 4."],
+      "wrong": [
+        { "answer": "7,122", "feedback": "Being even is the rule for 2, not 4. Check the last two digits: 22 ÷ 4 leaves 2." },
+        { "answer": "7,126", "feedback": "Check the last two digits: 26 ÷ 4 = 6 R 2, so it is not divisible by 4." },
+        { "answer": "7,130", "feedback": "Ending in 0 works for 2, 5, and 10, yet for 4 check the last two digits: 30 is not divisible by 4." }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which number is divisible by 9?",
+      "kind": "multiple_choice",
+      "choices": ["5,346", "5,343", "5,348", "5,342"],
+      "answer": "5,346",
+      "hints": ["Add all four digits of each number.", "Pick the number whose digit sum is a multiple of 9."],
+      "solution": ["5 + 3 + 4 + 6 = 18 (18 ÷ 9 = 2), so 5,346 is divisible by 9."],
+      "wrong": [
+        { "answer": "5,343", "feedback": "5 + 3 + 4 + 3 = 15 is divisible by 3, not by 9." },
+        { "answer": "5,348", "feedback": "5 + 3 + 4 + 8 = 20, which is not divisible by 9." },
+        { "answer": "5,342", "feedback": "5 + 3 + 4 + 2 = 14, which is not divisible by 9." }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which number is divisible by 6?",
+      "kind": "multiple_choice",
+      "choices": ["8,412", "8,415", "8,414", "8,416"],
+      "answer": "8,412",
+      "hints": ["A number divisible by 6 must be BOTH even and divisible by 3.", "Check each even choice's digit sum."],
+      "solution": ["8,415 is odd (fails 2).", "8 + 4 + 1 + 4 = 17 (fails 3); 8 + 4 + 1 + 6 = 19 (fails 3).", "8,412 is even AND 8 + 4 + 1 + 2 = 15 (15 ÷ 3 = 5), so 8,412 is divisible by 6."],
+      "wrong": [
+        { "answer": "8,415", "feedback": "8 + 4 + 1 + 5 = 18 is divisible by 3, yet 8,415 is odd so it is not divisible by 2 or 6." },
+        { "answer": "8,414", "feedback": "8,414 is even, yet 8 + 4 + 1 + 4 = 17 is not divisible by 3." },
+        { "answer": "8,416", "feedback": "Ending in 6 does not make a number divisible by 6! Check the digit sum: 8 + 4 + 1 + 6 = 19." }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "What single digit d (from 0 to 9) makes 3,d62 divisible by 9?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": ["Add the known digits: 3 + 6 + 2.", "Find the digit d that brings 11 + d to the next multiple of 9."],
+      "solution": ["3 + 6 + 2 = 11.", "The multiple of 9 between 11 and 20 is 18.", "11 + d = 18 gives d = 7 (3,762 ÷ 9 = 418)."],
+      "wrong": [
+        { "answer": "1", "feedback": "3 + 1 + 6 + 2 = 12 is divisible by 3, not 9. Aim for a digit sum of 18." },
+        { "answer": "4", "feedback": "3 + 4 + 6 + 2 = 15 is divisible by 3, not 9." },
+        { "answer": "9", "feedback": "3 + 9 + 6 + 2 = 20, which is not divisible by 9." }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school auditorium has 1,458 seats and wants to rope them off into equal sections of 9 seats each with none left over. Using divisibility rules, is that possible?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Yes, because 1 + 4 + 5 + 8 = 18 is divisible by 9 (making 162 sections).",
+        "No, because 1,458 ends in 8, not 9.",
+        "Yes, because the last two digits 58 are divisible by 9.",
+        "No, because 1 + 4 + 5 + 8 = 18 is only divisible by 3, not 9."
+      ],
+      "answer": "Yes, because 1 + 4 + 5 + 8 = 18 is divisible by 9 (making 162 sections).",
+      "hints": ["Use the divisibility rule for 9 on 1,458.", "Add the digits 1 + 4 + 5 + 8."],
+      "solution": ["Digit sum: 1 + 4 + 5 + 8 = 18.", "Because 18 is divisible by 9 (18 ÷ 9 = 2), 1,458 is divisible by 9 (1,458 ÷ 9 = 162)."],
+      "wrong": [
+        { "answer": "No, because 1,458 ends in 8, not 9.", "feedback": "The ones digit doesn't tell you divisibility by 9—add all the digits together." },
+        { "answer": "Yes, because the last two digits 58 are divisible by 9.", "feedback": "58 is not divisible by 9, and checking the last two digits is the rule for 4, not 9." },
+        { "answer": "No, because 1 + 4 + 5 + 8 = 18 is only divisible by 3, not 9.", "feedback": "Check 18 ÷ 9: 9 × 2 = 18, so 18 IS divisible by 9." }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A baker makes 1,344 muffins for a festival and wants to pack them into boxes of 6 with zero muffins left over. Can she do it, and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Yes, because 1,344 is even (ends in 4) and its digit sum 1 + 3 + 4 + 4 = 12 is divisible by 3.",
+        "No, because 1,344 does not end in 6.",
+        "Yes, because 1,344 ends in 4 and 4 is divisible by 2.",
+        "No, because the last two digits 44 are not divisible by 6."
+      ],
+      "answer": "Yes, because 1,344 is even (ends in 4) and its digit sum 1 + 3 + 4 + 4 = 12 is divisible by 3.",
+      "hints": ["Recall the rule for 6: a number must pass BOTH 2 and 3.", "Check whether 1,344 is even and find 1 + 3 + 4 + 4."],
+      "solution": ["1,344 ends in 4 (even, so divisible by 2).", "1 + 3 + 4 + 4 = 12 (divisible by 3).", "Passing both 2 and 3 proves 1,344 is divisible by 6 (1,344 ÷ 6 = 224 boxes)."],
+      "wrong": [
+        { "answer": "No, because 1,344 does not end in 6.", "feedback": "Multiples of 6 can end in 0, 2, 4, 6, or 8; test 2 and 3 instead of the last digit alone." },
+        { "answer": "Yes, because 1,344 ends in 4 and 4 is divisible by 2.", "feedback": "Being divisible by 2 isn't enough for 6—you must ALSO check the digit sum for 3." },
+        { "answer": "No, because the last two digits 44 are not divisible by 6.", "feedback": "Checking the last two digits is the rule for 4, not 6." }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A delivery van's 4-digit route code 4,53d is divisible by BOTH 4 and 9. What is the last digit d?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": ["Use the rule for 4 first: which digits d (0–9) make the last two digits 3d divisible by 4?", "Test those candidates with the rule for 9 (digit sum 4 + 5 + 3 + d must be divisible by 9)."],
+      "solution": ["For 4: 32 (d = 2) and 36 (d = 6) are the only two-digit numbers in the 30s divisible by 4.", "For 9: 4 + 5 + 3 + d = 12 + d. If d = 2, sum is 14 (no); if d = 6, sum is 18 (yes!).", "So d = 6 (4,536 ÷ 4 = 1,134 and 4,536 ÷ 9 = 504)."],
+      "wrong": [
+        { "answer": "2", "feedback": "4,532 is divisible by 4 (32 ÷ 4 = 8), yet its digit sum 4 + 5 + 3 + 2 = 14 is not divisible by 9." },
+        { "answer": "0", "feedback": "4 + 5 + 3 + 0 = 12 is not divisible by 9, and 30 is not divisible by 4." },
+        { "answer": "4", "feedback": "34 is not divisible by 4, and 4 + 5 + 3 + 4 = 16 is not divisible by 9." }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Every number divisible by 9 is also divisible by 3, yet not every number divisible by 3 is divisible by 9. Why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because 9 = 3 × 3, every multiple of 9 is a multiple of 3, while multiples of 3 like 15 are not multiples of 9.",
+        "Because the rule for 9 uses the last digit and the rule for 3 uses the digit sum.",
+        "Because 3 is even and 9 is odd.",
+        "Because numbers divisible by 3 can only be two digits long."
+      ],
+      "answer": "Because 9 = 3 × 3, every multiple of 9 is a multiple of 3, while multiples of 3 like 15 are not multiples of 9.",
+      "hints": ["Think about the factors of 9.", "Test a number like 15 or 21 with both 3 and 9."],
+      "solution": ["Since 3 divides 9 evenly (9 = 3 × 3), any number divisible by 9 can be regrouped into 3s.", "Conversely, a multiple of 3 such as 15 or 21 does not always contain two factors of 3, so it isn't divisible by 9."],
+      "wrong": [
+        { "answer": "Because the rule for 9 uses the last digit and the rule for 3 uses the digit sum.", "feedback": "Both 3 and 9 use the digit sum of all digits." },
+        { "answer": "Because 3 is even and 9 is odd.", "feedback": "Both 3 and 9 are odd numbers." },
+        { "answer": "Because numbers divisible by 3 can only be two digits long.", "feedback": "Numbers of any length (like 102 or 1,233) can be divisible by 3." }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does checking ONLY the last two digits tell you whether ANY huge number like 876,524 is divisible by 4?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because 100 is divisible by 4 (100 = 4 × 25), the hundreds, thousands, and higher places always divide by 4 evenly, leaving only the last two digits.",
+        "Because 4 is an even number, like 2.",
+        "Because adding the last two digits gives the same result as adding all the digits.",
+        "Because every number ending in 4 is divisible by 4."
+      ],
+      "answer": "Because 100 is divisible by 4 (100 = 4 × 25), the hundreds, thousands, and higher places always divide by 4 evenly, leaving only the last two digits.",
+      "hints": ["Split 876,524 into 876,500 + 24.", "Notice 876,500 = 8,765 × 100. Does 4 divide 100 evenly?"],
+      "solution": ["876,524 = 8,765 × 100 + 24.", "Since 100 ÷ 4 = 25, 4 divides 8,765 × 100 with zero remainder, so only 24 needs to be checked."],
+      "wrong": [
+        { "answer": "Because 4 is an even number, like 2.", "feedback": "Being even lets 2 look at the last ONE digit because 10 is divisible by 2; 10 is not divisible by 4, while 100 is." },
+        { "answer": "Because adding the last two digits gives the same result as adding all the digits.", "feedback": "The rule for 4 does not add digits—it treats the last two digits as a two-digit number." },
+        { "answer": "Because every number ending in 4 is divisible by 4.", "feedback": "14 and 34 end in 4, yet neither is divisible by 4." }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "What is 208 × 35?",
+      "kind": "numeric",
+      "answer": "7280",
+      "hints": ["Multiply 208 × 30 and 208 × 5, then add.", "208 × 30 = 6,240 and 208 × 5 = 1,040."],
+      "solution": ["208 × 30 = 6,240", "208 × 5 = 1,040", "6,240 + 1,040 = 7,280."],
+      "wrong": [
+        { "answer": "1664", "feedback": "Shift the tens row: 208 × 30 is 6,240, not 624." },
+        { "answer": "7240", "feedback": "Check 208 × 5: 200 × 5 = 1,000 and 8 × 5 = 40, then add 6,240 + 1,040." }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "What is 346 × 19?",
+      "kind": "numeric",
+      "answer": "6574",
+      "hints": ["Multiply 346 × 10 and 346 × 9, then add (or compute 346 × 20 − 346).", "346 × 10 = 3,460 and 346 × 9 = 3,114."],
+      "solution": ["346 × 10 = 3,460", "346 × 9 = 3,114", "3,460 + 3,114 = 6,574."],
+      "wrong": [
+        { "answer": "3460", "feedback": "3,460 is only 346 × 10. Remember to add 346 × 9 = 3,114." },
+        { "answer": "6564", "feedback": "Check the tens digit when adding 3,460 + 3,114." }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Find the GREATEST single digit d (from 0 to 9) that makes the 5-digit number 54,51d divisible by 6.",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": ["To be divisible by 6, 54,51d must be EVEN (so d can only be 0, 2, 4, 6, or 8).", "Test each even digit from 0 to 8 to see which ones make the digit sum 5 + 4 + 5 + 1 + d divisible by 3, then pick the greatest."],
+      "solution": ["For 2: d must be 0, 2, 4, 6, or 8.", "Known digit sum: 5 + 4 + 5 + 1 = 15, so 15 + d must be divisible by 3.", "Test even digits: d = 0 gives 15 (yes), d = 2 gives 17 (no), d = 4 gives 19 (no), d = 6 gives 21 (yes), d = 8 gives 23 (no).", "The greatest digit that works is 6 (54,516 ÷ 6 = 9,086)."],
+      "wrong": [
+        { "answer": "9", "feedback": "54,519 has digit sum 24 (divisible by 3), yet it is odd so it fails the 2 rule and is not divisible by 6." },
+        { "answer": "0", "feedback": "0 works (54,510 ÷ 6 = 9,085), yet check if a larger even digit also makes the digit sum divisible by 3." },
+        { "answer": "8", "feedback": "54,518 is even, yet 5 + 4 + 5 + 1 + 8 = 23 is not divisible by 3." }
+      ]
+    }
+  ]
+}
