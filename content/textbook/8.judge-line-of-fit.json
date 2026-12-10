@@ -1,0 +1,761 @@
+{
+  "version": 2,
+  "skill_id": "8.judge-line-of-fit",
+  "title": "Judge a line of fit",
+  "hook": "Two lab partners, Maya and Leo, each draw a different straight line through the same science data comparing candle burn time and wax height. Both lines slope downward, yet Maya's line passes right through the middle of the points while Leo's sits high above most of them. How can you test two competing lines with numbers to prove which one fits better—and how do you spot predictions that stretch too far beyond the data?",
+  "goal": "I can compare two lines of fit by checking how close the data points sit to each line, and spot predictions that go too far beyond the data.",
+  "vocabulary": [
+    {
+      "term": "line of fit",
+      "meaning": "a straight line that models the linear trend of paired data so that points sit close to the line on both sides",
+      "example": "A line with roughly half the points above it and half below it down the middle is a good line of fit."
+    },
+    {
+      "term": "vertical distance (absolute residual)",
+      "meaning": "the positive difference between a data point's actual y-value and the line's predicted y-value: |actual y − predicted y|",
+      "example": "If a data point is (3, 17) and a line predicts y = 15 at x = 3, the vertical distance is |17 − 15| = 2."
+    },
+    {
+      "term": "total vertical distance",
+      "meaning": "the sum of |actual y − predicted y| across all points in the data set; a smaller sum means a closer overall fit",
+      "example": "If Line A has vertical distances 0, 1, 1, 1 (total 3) and Line B has 2, 0, 1, 2 (total 5), Line A fits closer."
+    },
+    {
+      "term": "extrapolation",
+      "meaning": "using a line of fit to predict an x-value outside the observed data range, which often breaks down when pushed too far",
+      "example": "Using data from hours 1 to 6 to predict candle height at hour 12 gives a negative height—unrealistic extrapolation."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A bike-rental shop models (hours rented x, total cost in dollars y) with the line of fit y = 6x + 10. What total cost does the line predict for a 4.5-hour rental?",
+      "kind": "numeric",
+      "answer": "37",
+      "hints": [
+        "Plug x = 4.5 into y = 6x + 10.",
+        "Multiply 6 × 4.5 = 27, then add 10."
+      ],
+      "solution": [
+        "Substitute x = 4.5: y = 6(4.5) + 10.",
+        "6 × 4.5 = 27, and 27 + 10 = 37 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "27",
+          "feedback": "27 is 6 × 4.5. Don't forget to add the 10-dollar starting fee."
+        },
+        {
+          "answer": "34",
+          "feedback": "Check 6 × 4.5: 6 × 4 = 24 and 6 × 0.5 = 3, so 24 + 3 = 27, then add 10."
+        }
+      ]
+    },
+    {
+      "question": "A school pantry tracks (weeks since opening x, boxes of cereal left y) with the line of fit y = -2.5x + 48. What does the slope -2.5 mean in this context?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The pantry gives out about 2.5 boxes of cereal each week.",
+        "The pantry started with 2.5 boxes of cereal.",
+        "The pantry adds 2.5 boxes of cereal every week.",
+        "After 48 weeks, 2.5 boxes of cereal remain."
+      ],
+      "answer": "The pantry gives out about 2.5 boxes of cereal each week.",
+      "hints": [
+        "Slope measures the change in y (boxes left) for each 1-unit increase in x (each week).",
+        "A negative slope (-2.5) means the number of boxes decreases by 2.5 per week."
+      ],
+      "solution": [
+        "In y = mx + b, m = -2.5 is the rate of change: y drops by 2.5 boxes for every 1 week that passes.",
+        "48 is the y-intercept (starting number of boxes at Week 0)."
+      ],
+      "wrong": [
+        {
+          "answer": "The pantry started with 2.5 boxes of cereal.",
+          "feedback": "The starting amount at x = 0 is the y-intercept (48), not the slope (-2.5)."
+        },
+        {
+          "answer": "The pantry adds 2.5 boxes of cereal every week.",
+          "feedback": "The slope is negative (-2.5), so the stock decreases by 2.5 boxes per week rather than increasing."
+        },
+        {
+          "answer": "After 48 weeks, 2.5 boxes of cereal remain.",
+          "feedback": "48 is the starting number of boxes at Week 0, and -2.5 is the weekly decrease."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Balancing points above and below the line",
+      "read": [
+        "Before calculating anything, look at where a line sits compared with the data points. A good **line of fit** runs right **down the middle** of the points, staying close across the whole data range.",
+        "About **half the points** should sit **above** the line (actual `y` > predicted `y`) and about **half below** (actual `y` < predicted `y`).",
+        "If almost every point falls on **one side** of a line, that line is shifted too high or too low. And if points sit above at one end and below at the other end, the **slope** needs adjusting!"
+      ],
+      "model": {
+        "caption": "Comparing two lines on (1, 10), (2, 13), (3, 19), (4, 22)",
+        "rows": [
+          ["Point (x, y)", "Line A: y = 4x + 6", "Actual vs. Line A", "Line B: y = 4x + 9", "Actual vs. Line B"],
+          ["(1, 10)", "10", "On line (0)", "13", "3 below (−3)"],
+          ["(2, 13)", "14", "1 below (−1)", "17", "4 below (−4)"],
+          ["(3, 19)", "18", "1 above (+1)", "21", "2 below (−2)"],
+          ["(4, 22)", "22", "On line (0)", "25", "3 below (−3)"]
+        ]
+      },
+      "example": {
+        "problem": "For the data points (1, 12), (2, 15), (3, 21), (4, 24), which line fits better: Line P (y = 4x + 8) or Line Q (y = 4x + 11)?",
+        "steps": [
+          {
+            "say": "Plug x = 1, 2, 3, 4 into Line P (y = 4x + 8): predicted values are 12, 16, 20, 24.",
+            "why": "Compare each predicted y against the actual y to see which side of the line the points fall on."
+          },
+          {
+            "say": "Compare actual y to Line P: 12 = 12 (on), 15 < 16 (1 below), 21 > 20 (1 above), 24 = 24 (on).",
+            "why": "Line P passes right through the middle with 1 point above and 1 point below, never more than 1 unit away."
+          },
+          {
+            "say": "Plug x = 1, 2, 3, 4 into Line Q (y = 4x + 11): predicted values are 15, 19, 23, 27.",
+            "why": "Every actual y (12, 15, 21, 24) is below Line Q by 2 to 4 units."
+          },
+          {
+            "say": "Conclude: Line P fits much better because it balances points above and below instead of sitting above every point.",
+            "why": "A line shifted completely above all the data misses the center of the pattern."
+          }
+        ],
+        "answer": "Line P (y = 4x + 8) fits better."
+      },
+      "try_it": [
+        {
+          "question": "Data points are (1, 7), (2, 9), (3, 13), (4, 14). Compare Line 1 (y = 2.5x + 4.5) and Line 2 (y = 2.5x + 7). Which line fits better and why?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Line 1, because points sit close on both sides (above and below) instead of all falling below the line",
+            "Line 2, because its y-intercept is larger",
+            "Line 2, because all four points stay safely below it",
+            "Both fit equally well because they have the same slope"
+          ],
+          "answer": "Line 1, because points sit close on both sides (above and below) instead of all falling below the line",
+          "hints": [
+            "Plug x = 1, 2, 3, 4 into Line 1 (7, 9.5, 12, 14.5) and Line 2 (9.5, 12, 14.5, 17).",
+            "Notice where the actual y-values (7, 9, 13, 14) land compared with each line."
+          ],
+          "solution": [
+            "Line 1 predicts 7, 9.5, 12, 14.5—some points are slightly below (9 < 9.5, 14 < 14.5) and one is above (13 > 12).",
+            "Line 2 predicts 9.5, 12, 14.5, 17—all four actual points sit below Line 2 by 1.5 to 3 units.",
+            "So Line 1 fits down the middle of the data."
+          ],
+          "wrong": [
+            {
+              "answer": "Line 2, because its y-intercept is larger",
+              "feedback": "A larger y-intercept pushes Line 2 completely above every data point, leaving the center of the data."
+            },
+            {
+              "answer": "Line 2, because all four points stay safely below it",
+              "feedback": "A good line of fit goes through the middle of the points rather than acting as a ceiling above all of them."
+            },
+            {
+              "answer": "Both fit equally well because they have the same slope",
+              "feedback": "Slope is only half of the line—the y-intercept shifts Line 2 too high above all four points."
+            }
+          ]
+        },
+        {
+          "question": "Data points are (2, 11), (4, 19), (6, 25), (8, 33). A student tests the line y = 3.5x + 4.5. How many of the four data points lie **above** this line?",
+          "kind": "numeric",
+          "answer": "2",
+          "hints": [
+            "Find the predicted y for x = 2, 4, 6, and 8 using y = 3.5x + 4.5.",
+            "Check which points have actual y > predicted y."
+          ],
+          "solution": [
+            "At x = 2: predicted y = 3.5(2) + 4.5 = 11.5 (actual 11 is below).",
+            "At x = 4: predicted y = 3.5(4) + 4.5 = 18.5 (actual 19 is above).",
+            "At x = 6: predicted y = 3.5(6) + 4.5 = 25.5 (actual 25 is below).",
+            "At x = 8: predicted y = 3.5(8) + 4.5 = 32.5 (actual 33 is above).",
+            "Exactly 2 points lie above the line (and 2 lie below, so the line is well balanced)."
+          ],
+          "wrong": [
+            {
+              "answer": "4",
+              "feedback": "Compare actual y to predicted y carefully at x = 2 (11 vs. 11.5) and x = 6 (25 vs. 25.5)—both are slightly below."
+            },
+            {
+              "answer": "1",
+              "feedback": "Check both x = 4 (19 vs. 18.5) and x = 8 (33 vs. 32.5)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Think of a line of fit like a balance beam running right between the points—if every point sits on one side, the line is off-center."
+    },
+    {
+      "heading": "Measuring vertical distances to pick the better line",
+      "read": [
+        "What if **two different lines** both pass through the middle of the points? Then we compare **how close** the points are to each line using numbers.",
+        "For each data point `(x, y)`, compute the **vertical distance**: **`|actual y − predicted y|`**. Taking the absolute value keeps every distance positive so misses above and misses below cannot cancel each other out.",
+        "Add up all the vertical distances for Line 1, then add them up for Line 2. The line with the **smaller total vertical distance** fits the data closer overall."
+      ],
+      "model": {
+        "caption": "Total vertical distance on (1, 7), (2, 11), (3, 12), (4, 17)",
+        "rows": [
+          ["Point", "Line A: y = 3x + 4 (pred)", "Line A distance", "Line B: y = 2x + 7 (pred)", "Line B distance"],
+          ["(1, 7)", "7", "|7 − 7| = 0", "9", "|7 − 9| = 2"],
+          ["(2, 11)", "10", "|11 − 10| = 1", "11", "|11 − 11| = 0"],
+          ["(3, 12)", "13", "|12 − 13| = 1", "13", "|12 − 13| = 1"],
+          ["(4, 17)", "16", "|17 − 16| = 1", "15", "|17 − 15| = 2"],
+          ["Total", "—", "0 + 1 + 1 + 1 = 3 (closer!)", "—", "2 + 0 + 1 + 2 = 5"]
+        ]
+      },
+      "example": {
+        "problem": "Use total vertical distance to decide which line fits (1, 5), (2, 9), (3, 11), (4, 16) better: Line M (y = 3.5x + 1.5) or Line N (y = 3x + 3).",
+        "steps": [
+          {
+            "say": "Find Line M's predictions (y = 3.5x + 1.5) at x = 1, 2, 3, 4: 5, 8.5, 12, 15.5.",
+            "why": "Plug each x-coordinate into Line M's equation first."
+          },
+          {
+            "say": "Find Line M's vertical distances |actual − predicted|: |5 − 5| = 0, |9 − 8.5| = 0.5, |11 − 12| = 1, |16 − 15.5| = 0.5. Sum = 2.",
+            "why": "Use absolute values so negative and positive misses don't cancel."
+          },
+          {
+            "say": "Find Line N's predictions (y = 3x + 3): 6, 9, 12, 15. Vertical distances: |5 − 6| = 1, |9 − 9| = 0, |11 − 12| = 1, |16 − 15| = 1. Sum = 3.",
+            "why": "Repeat the exact same step for the competing line."
+          },
+          {
+            "say": "Compare totals: Line M has total distance 2, while Line N has total distance 3. Since 2 < 3, Line M fits closer.",
+            "why": "The line with the smaller total vertical distance is the better fit."
+          }
+        ],
+        "answer": "Line M (total vertical distance 2) fits better than Line N (total vertical distance 3)."
+      },
+      "try_it": [
+        {
+          "question": "Find the total vertical distance (sum of |actual y − predicted y|) for the line y = 5x + 2 on the four points (1, 8), (2, 11), (3, 17), (4, 24).",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "First find predicted y at x = 1, 2, 3, 4: 7, 12, 17, 22.",
+            "Find |actual − predicted| at each point, then add the four positive distances."
+          ],
+          "solution": [
+            "At x = 1: predicted 7, distance |8 − 7| = 1.",
+            "At x = 2: predicted 12, distance |11 − 12| = 1.",
+            "At x = 3: predicted 17, distance |17 − 17| = 0.",
+            "At x = 4: predicted 22, distance |24 − 22| = 2.",
+            "Total vertical distance = 1 + 1 + 0 + 2 = 4."
+          ],
+          "wrong": [
+            {
+              "answer": "2",
+              "feedback": "Check whether you let −1 at x = 2 cancel out +1 at x = 1. Every vertical distance is positive (use absolute value)."
+            },
+            {
+              "answer": "3",
+              "feedback": "Check x = 4 carefully: y = 5(4) + 2 = 22, and |24 − 22| = 2."
+            }
+          ]
+        },
+        {
+          "question": "Using those same four points (1, 8), (2, 11), (3, 17), (4, 24), a second line y = 4x + 5 predicts 9, 13, 17, and 21. Compare y = 5x + 2 and y = 4x + 5: which line fits closer?",
+          "kind": "multiple_choice",
+          "choices": [
+            "y = 5x + 2, because its total vertical distance (4) is smaller than 6",
+            "y = 4x + 5, because its total vertical distance (6) is larger",
+            "y = 4x + 5, because it touches (3, 17) exactly",
+            "Both fit equally well because both pass through (3, 17)"
+          ],
+          "answer": "y = 5x + 2, because its total vertical distance (4) is smaller than 6",
+          "hints": [
+            "Find the vertical distances for y = 4x + 5: |8 − 9|, |11 − 13|, |17 − 17|, |24 − 21|.",
+            "Compare that sum to 4."
+          ],
+          "solution": [
+            "For y = 4x + 5, vertical distances are 1 + 2 + 0 + 3 = 6.",
+            "For y = 5x + 2, total vertical distance is 4.",
+            "Because 4 < 6, y = 5x + 2 keeps the points closer overall."
+          ],
+          "wrong": [
+            {
+              "answer": "y = 4x + 5, because its total vertical distance (6) is larger",
+              "feedback": "We want the line with the SMALLER total error, meaning points sit closer to the line."
+            },
+            {
+              "answer": "y = 4x + 5, because it touches (3, 17) exactly",
+              "feedback": "Both lines touch (3, 17), and touching one point does not tell you how close the other three points are."
+            },
+            {
+              "answer": "Both fit equally well because both pass through (3, 17)",
+              "feedback": "Look at the other three points too—y = 4x + 5 misses (4, 24) by 3 units, while y = 5x + 2 misses it by 2."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always take absolute values before adding vertical distances—that way a miss above and a miss below both count as distance from the line!"
+    },
+    {
+      "heading": "Spotting predictions that go too far",
+      "read": [
+        "Even the sharpest line of fit only models the pattern **inside or right next to** the observed `x`-values (**interpolation**). Predicting far beyond the observed data is called **extrapolation**, and it often goes wrong.",
+        "Why? First, real-world situations hit physical limits—a candle runs out of wax, a phone battery tops out at `100%`, and a runner cannot finish a race in negative minutes.",
+        "Second, even a tiny slope difference grows huge over a long stretch of `x`, so a line that works nicely from `x = 1` to `6` can give nonsense at `x = 30`."
+      ],
+      "model": {
+        "caption": "Candle height y = -1.5x + 12 (observed burn time x = 1 to 6 hours)",
+        "rows": [
+          ["Prediction at…", "Calculated height y", "Reliable or too far?"],
+          ["x = 3 hours", "-1.5(3) + 12 = 7.5 in", "Reliable (inside observed data)"],
+          ["x = 6.5 hours", "-1.5(6.5) + 12 = 2.25 in", "Reasonable (barely outside 1–6 hours)"],
+          ["x = 12 hours", "-1.5(12) + 12 = -6 in", "Too far! A candle cannot have negative height"]
+        ]
+      },
+      "example": {
+        "problem": "A swim team tracks swimmers over Weeks 1 to 10 and fits y = -0.5x + 32 (where x is weeks of practice and y is 50-meter time in seconds). Judge predictions for Week 6 and Week 70.",
+        "steps": [
+          {
+            "say": "Check Week 6 (x = 6): y = -0.5(6) + 32 = 29 seconds.",
+            "why": "Week 6 sits inside the observed data (Weeks 1 to 10), so interpolation gives a realistic 29-second swim time."
+          },
+          {
+            "say": "Check Week 70 (x = 70): y = -0.5(70) + 32 = -3 seconds.",
+            "why": "Week 70 stretches 60 weeks past the data and predicts a negative race time, which is impossible."
+          },
+          {
+            "say": "Explain why: swimmers eventually level off near physical speed limits rather than dropping 0.5 seconds every week forever.",
+            "why": "Linear models break down when pushed far beyond the data range."
+          }
+        ],
+        "answer": "Week 6 (29 sec) is reliable; Week 70 (-3 sec) goes far too far beyond the data and is impossible."
+      },
+      "try_it": [
+        {
+          "question": "An outdoor water park tracks (daily high temperature °F x, bottles of sunscreen sold y) for temperatures from 65°F to 95°F and fits y = 4x − 200. Which prediction stretches too far beyond the data and gives an impossible result?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Predicting sales on a 40°F day (y = -40 bottles)",
+            "Predicting sales on a 75°F day (y = 100 bottles)",
+            "Predicting sales on an 88°F day (y = 152 bottles)",
+            "Predicting sales on a 95°F day (y = 180 bottles)"
+          ],
+          "answer": "Predicting sales on a 40°F day (y = -40 bottles)",
+          "hints": [
+            "Compare each temperature to the observed range of 65°F to 95°F.",
+            "Can a store sell −40 bottles of sunscreen?"
+          ],
+          "solution": [
+            "75°F, 88°F, and 95°F are all inside the observed 65°F–95°F range and give sensible positive counts.",
+            "40°F is 25 degrees below the data range and predicts −40 bottles sold, which is impossible."
+          ],
+          "wrong": [
+            {
+              "answer": "Predicting sales on a 75°F day (y = 100 bottles)",
+              "feedback": "75°F sits right inside the 65°F–95°F data range and predicts a realistic 100 bottles."
+            },
+            {
+              "answer": "Predicting sales on an 88°F day (y = 152 bottles)",
+              "feedback": "88°F is inside the observed range (interpolation) and gives a realistic count."
+            },
+            {
+              "answer": "Predicting sales on a 95°F day (y = 180 bottles)",
+              "feedback": "95°F is at the upper edge of the observed data and gives a reasonable 180 bottles."
+            }
+          ]
+        },
+        {
+          "question": "A science class tracks young maple tree height from age 1 to 5 years and fits y = 2.4x + 1.2 (height in feet). Why is using this line to predict the tree's height at age 60 risky?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Age 60 is far beyond the 1–5 year data, and tree growth slows down over decades instead of keeping the exact sapling rate forever.",
+            "The line cannot predict values for even numbers like 60.",
+            "The y-intercept 1.2 makes every prediction negative after age 10.",
+            "A tree can only grow for 5 years."
+          ],
+          "answer": "Age 60 is far beyond the 1–5 year data, and tree growth slows down over decades instead of keeping the exact sapling rate forever.",
+          "hints": [
+            "Check how far age 60 is outside the observed ages 1 to 5.",
+            "Does a mature oak or maple keep adding 2.4 feet every year for 60 years?"
+          ],
+          "solution": [
+            "Plugging x = 60 predicts 2.4(60) + 1.2 = 145.2 feet—way taller than a typical maple—because tree growth slows down after the young sapling years.",
+            "Predicting far outside the observed 1–5 year window assumes the straight-line trend never bends."
+          ],
+          "wrong": [
+            {
+              "answer": "The line cannot predict values for even numbers like 60.",
+              "feedback": "You can plug any number into the equation mathematically; the trouble is whether the real tree follows that same linear trend far into the future."
+            },
+            {
+              "answer": "The y-intercept 1.2 makes every prediction negative after age 10.",
+              "feedback": "Because both 2.4 and 1.2 are positive, predictions grow larger, not negative—they become unrealistically huge."
+            },
+            {
+              "answer": "A tree can only grow for 5 years.",
+              "feedback": "Trees keep growing well past 5 years, though their yearly growth rate changes over time."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always ask two questions before trusting a prediction: is x near the observed data, and does the answer make physical sense?"
+    }
+  ],
+  "mistake": {
+    "problem": "Jordan compared Line 1 (y = 3x + 1) and Line 2 (y = 2x + 4) on the points (1, 5), (2, 7), (3, 10), (4, 14) by adding (actual y − predicted y) without absolute values.",
+    "work": [
+      "Line 1 predicted: 4, 7, 10, 13 → differences: +1 + 0 + 0 + 1 = 2",
+      "Line 2 predicted: 6, 8, 10, 12 → differences: (−1) + (−1) + 0 + 2 = 0",
+      "Jordan wrote: 'Line 2 has 0 total error, so Line 2 fits better!'"
+    ],
+    "what_went_wrong": "Positive and negative misses canceled each other out! Line 2 missed three of the four points (by 1, 1, and 2), yet (−1) + (−1) + 2 = 0 hid all that error.",
+    "fix": "Take the absolute value |actual y − predicted y| before adding. Line 1 has total vertical distance 1 + 0 + 0 + 1 = 2, while Line 2 has 1 + 1 + 0 + 2 = 4. Since 2 < 4, Line 1 fits twice as close!"
+  },
+  "summary": [
+    "A good line of fit passes down the middle of the data with roughly equal points above and below, rather than sitting off to one side.",
+    "To compare two lines numerically, find the vertical distance |actual y − predicted y| for every point and add them up—the smaller total distance wins.",
+    "Predictions inside or near the observed x-values are reliable, while extrapolating far beyond the data can produce impossible or inaccurate results."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A line of fit is y = 3x + 4, and one actual data point is (5, 22). What is the vertical distance |actual y − predicted y| for this point?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Plug x = 5 into y = 3x + 4 to find the predicted y.",
+        "Find |22 − predicted y|."
+      ],
+      "solution": [
+        "Predicted y at x = 5: y = 3(5) + 4 = 19.",
+        "Vertical distance = |22 − 19| = 3."
+      ],
+      "wrong": [
+        {
+          "answer": "19",
+          "feedback": "19 is the predicted y-value on the line. Subtract 19 from the actual y-value (22) to find the vertical distance."
+        },
+        {
+          "answer": "5",
+          "feedback": "5 is the x-coordinate. Plug x = 5 into y = 3x + 4, then compare with 22."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the total vertical distance (sum of |actual y − predicted y|) for the line y = 2x + 5 on the four points (1, 8), (2, 8), (3, 13), (4, 12).",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Compute predicted y at x = 1, 2, 3, 4: 7, 9, 11, 13.",
+        "Take the positive difference |actual − predicted| for each point, then add all four distances."
+      ],
+      "solution": [
+        "x = 1: predicted 7, |8 − 7| = 1.",
+        "x = 2: predicted 9, |8 − 9| = 1.",
+        "x = 3: predicted 11, |13 − 11| = 2.",
+        "x = 4: predicted 13, |12 − 13| = 1.",
+        "Total vertical distance = 1 + 1 + 2 + 1 = 5."
+      ],
+      "wrong": [
+        {
+          "answer": "1",
+          "feedback": "Don't let negative differences cancel positive ones (+1 − 1 + 2 − 1 = 1). Make every distance positive first."
+        },
+        {
+          "answer": "4",
+          "feedback": "Check all four points carefully: distances are 1, 1, 2, and 1."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Data points are (1, 5), (2, 9), (3, 11), (4, 16). Which line sits through the middle of the points instead of above all of them?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = 3.5x + 1.5",
+        "y = 3.5x + 4",
+        "y = 3.5x + 6",
+        "y = 3.5x − 3"
+      ],
+      "answer": "y = 3.5x + 1.5",
+      "hints": [
+        "Test x = 1 and x = 2 in each line and compare with actual y = 5 and 9.",
+        "Which line has some points slightly above and some slightly below?"
+      ],
+      "solution": [
+        "y = 3.5x + 1.5 predicts 5, 8.5, 12, 15.5—points sit above at (2, 9) and (4, 16), below at (3, 11), and right on (1, 5).",
+        "y = 3.5x + 4 and y = 3.5x + 6 lie completely above all four points, and y = 3.5x − 3 lies completely below them."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 3.5x + 4",
+          "feedback": "At x = 1, 2, 3, 4 this line predicts 7.5, 11, 14.5, 18—every single data point is below the line."
+        },
+        {
+          "answer": "y = 3.5x + 6",
+          "feedback": "This line sits even higher above all four points (9.5, 13, 16.5, 20)."
+        },
+        {
+          "answer": "y = 3.5x − 3",
+          "feedback": "At x = 1, 2, 3, 4 this line predicts 0.5, 4, 7.5, 11—every single data point sits far above the line."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "On the points (1, 7), (2, 9), (3, 15), (4, 18), compare Line A (y = 4x + 2) and Line B (y = 3x + 5). Which line fits closer by total vertical distance?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Line A (total distance 3 < 5)",
+        "Line B (total distance 3 < 5)",
+        "Line A (total distance 4 < 6)",
+        "Both lines have the exact same total distance"
+      ],
+      "answer": "Line A (total distance 3 < 5)",
+      "hints": [
+        "Line A predicts 6, 10, 14, 18. Find |actual − predicted| for each.",
+        "Line B predicts 8, 11, 14, 17. Add its four vertical distances too."
+      ],
+      "solution": [
+        "Line A predictions: 6, 10, 14, 18 → distances |7−6|=1, |9−10|=1, |15−14|=1, |18−18|=0 → total = 3.",
+        "Line B predictions: 8, 11, 14, 17 → distances |7−8|=1, |9−11|=2, |15−14|=1, |18−17|=1 → total = 5.",
+        "Line A fits closer because 3 < 5."
+      ],
+      "wrong": [
+        {
+          "answer": "Line B (total distance 3 < 5)",
+          "feedback": "Check which line got total distance 3: Line A predicts 6, 10, 14, 18, giving 1 + 1 + 1 + 0 = 3."
+        },
+        {
+          "answer": "Line A (total distance 4 < 6)",
+          "feedback": "Recheck Line A at x = 4: 4(4) + 2 = 18, which matches (4, 18) with distance 0, making the total 3."
+        },
+        {
+          "answer": "Both lines have the exact same total distance",
+          "feedback": "Compute both sums again: Line A's distances add to 3 while Line B's add to 5."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "In a science-fair evaporation test, a line of fit predicts remaining water in milliliters after x hours as y = -1.5x + 30. The actual measurements are (2, 26), (4, 25), (6, 22), (8, 17). What is the total vertical distance across all four measurements?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "First plug x = 2, 4, 6, 8 into y = -1.5x + 30 to get the predicted water levels.",
+        "Predicted levels are 27, 24, 21, 18. Find how far each actual reading is from its prediction, then add."
+      ],
+      "solution": [
+        "At x = 2: predicted -1.5(2) + 30 = 27; distance |26 − 27| = 1.",
+        "At x = 4: predicted -1.5(4) + 30 = 24; distance |25 − 24| = 1.",
+        "At x = 6: predicted -1.5(6) + 30 = 21; distance |22 − 21| = 1.",
+        "At x = 8: predicted -1.5(8) + 30 = 18; distance |17 − 18| = 1.",
+        "Total vertical distance = 1 + 1 + 1 + 1 = 4."
+      ],
+      "wrong": [
+        {
+          "answer": "0",
+          "feedback": "Wait—don't add signed differences (−1 + 1 + 1 − 1 = 0). Vertical distances are always positive."
+        },
+        {
+          "answer": "1",
+          "feedback": "1 is the vertical distance at a single point. Add the distances from all four measurements."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "At an arcade, four players record (games played x, prize tickets won y): (2, 14), (4, 21), (6, 29), (8, 35). Maya fits y = 3.5x + 7 and Leo fits y = 4x + 4. Whose line fits the data better, and what is its total vertical distance?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Maya's line, with total vertical distance 1",
+        "Leo's line, with total vertical distance 1",
+        "Maya's line, with total vertical distance 5",
+        "Leo's line, with total vertical distance 3"
+      ],
+      "answer": "Maya's line, with total vertical distance 1",
+      "hints": [
+        "Compute Maya's predictions at x = 2, 4, 6, 8: 14, 21, 28, 35.",
+        "Compute Leo's predictions too: 12, 20, 28, 36. Sum |actual − predicted| for both."
+      ],
+      "solution": [
+        "Maya's predictions: 14, 21, 28, 35 → distances 0 + 0 + |29 − 28| + 0 = 1.",
+        "Leo's predictions: 12, 20, 28, 36 → distances |14−12| + |21−20| + |29−28| + |35−36| = 2 + 1 + 1 + 1 = 5.",
+        "Maya's line fits much closer with total distance 1."
+      ],
+      "wrong": [
+        {
+          "answer": "Leo's line, with total vertical distance 1",
+          "feedback": "Check Leo's predictions (12, 20, 28, 36): his distances are 2, 1, 1, 1, adding up to 5."
+        },
+        {
+          "answer": "Maya's line, with total vertical distance 5",
+          "feedback": "5 is Leo's total vertical distance. Maya's line hits three of the four points exactly and misses (6, 29) by 1."
+        },
+        {
+          "answer": "Leo's line, with total vertical distance 3",
+          "feedback": "Recheck all four points for Leo: |14−12|=2, |21−20|=1, |29−28|=1, |35−36|=1, which sums to 5."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A student records phone battery percent (y) while charging for x = 5 to 40 minutes and fits y = 1.8x + 12. Why is using this line to predict battery percent at x = 80 minutes unreliable?",
+      "kind": "multiple_choice",
+      "choices": [
+        "It extrapolates far past 40 minutes and predicts 156%, which is impossible for a battery.",
+        "It gives a negative percent at x = 80 minutes.",
+        "80 minutes is inside the 5–40 minute data range.",
+        "A battery charges faster after reaching 100%."
+      ],
+      "answer": "It extrapolates far past 40 minutes and predicts 156%, which is impossible for a battery.",
+      "hints": [
+        "Plug x = 80 into y = 1.8x + 12.",
+        "Can a phone battery charge above 100%?"
+      ],
+      "solution": [
+        "At x = 80: y = 1.8(80) + 12 = 144 + 12 = 156%.",
+        "A battery stops at 100%, so extending the line twice as far as the observed 5–40 minute data produces an impossible prediction."
+      ],
+      "wrong": [
+        {
+          "answer": "It gives a negative percent at x = 80 minutes.",
+          "feedback": "Compute 1.8(80) + 12: both terms are positive, giving 156%, not a negative number."
+        },
+        {
+          "answer": "80 minutes is inside the 5–40 minute data range.",
+          "feedback": "80 is well outside the observed 5 to 40 minute range."
+        },
+        {
+          "answer": "A battery charges faster after reaching 100%.",
+          "feedback": "Once a battery reaches 100%, it is full and stops gaining charge."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why do we use absolute value |actual y − predicted y| when measuring how well a line fits data?",
+      "kind": "multiple_choice",
+      "choices": [
+        "So points missed above the line (+) and points missed below the line (−) don't cancel out and make a bad line look like it has zero error.",
+        "Because predicted y-values are always negative.",
+        "To make the slope of the line positive.",
+        "So that outliers are erased from the calculation."
+      ],
+      "answer": "So points missed above the line (+) and points missed below the line (−) don't cancel out and make a bad line look like it has zero error.",
+      "hints": [
+        "Suppose a line misses one point by +5 and another point by −5. What is (+5) + (−5)?",
+        "Does (+5) + (−5) = 0 mean the line hit both points?"
+      ],
+      "solution": [
+        "Without absolute values, a miss of +5 above and −5 below add up to 0, hiding a 10-unit total miss.",
+        "Using |actual y − predicted y| treats every miss as a positive distance."
+      ],
+      "wrong": [
+        {
+          "answer": "Because predicted y-values are always negative.",
+          "feedback": "Predicted y-values can be positive or negative—absolute value is taken on the difference (actual − predicted)."
+        },
+        {
+          "answer": "To make the slope of the line positive.",
+          "feedback": "Negative-slope lines still use |actual y − predicted y|; absolute value measures miss distance, not slope sign."
+        },
+        {
+          "answer": "So that outliers are erased from the calculation.",
+          "feedback": "Outliers actually give very large vertical distances—absolute value keeps them visible rather than erasing them."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Nadia draws a line that passes exactly through 2 of her 10 data points, while Omar draws a line that touches 0 points exactly yet stays within 1 unit of every single point. Which statement is right?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Omar's line can fit much better—touching 2 points does not prevent a line from missing the other 8 points badly.",
+        "Nadia's line must be better because it touches more exact points.",
+        "A valid line of fit is required to pass through at least 2 data points.",
+        "Omar's line has a total vertical distance of 0."
+      ],
+      "answer": "Omar's line can fit much better—touching 2 points does not prevent a line from missing the other 8 points badly.",
+      "hints": [
+        "Could Nadia's line connect two points on the edge (or an outlier) and leave the rest far away?",
+        "What actually defines the better fit: how many points it touches, or the total distance across ALL 10 points?"
+      ],
+      "solution": [
+        "A line of fit does not need to touch any exact data points—it balances all points closely.",
+        "Omar's line has at most 10 units of total distance across all 10 points, whereas Nadia's could miss the other 8 points by large amounts."
+      ],
+      "wrong": [
+        {
+          "answer": "Nadia's line must be better because it touches more exact points.",
+          "feedback": "A line through 2 extreme points can leave the remaining 8 points far away, giving a much larger total vertical distance."
+        },
+        {
+          "answer": "A valid line of fit is required to pass through at least 2 data points.",
+          "feedback": "Often the best line of fit passes through the center of the cloud without landing exactly on any data point."
+        },
+        {
+          "answer": "Omar's line has a total vertical distance of 0.",
+          "feedback": "If Omar's line touches 0 points exactly, every point has a small nonzero distance (up to 1 unit each)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A music-app user tracks (months subscribed x, total saved songs y) with the line of fit y = 14x + 25. What does the y-intercept 25 represent?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The user started with about 25 saved songs at month 0.",
+        "The user saves 25 new songs every month.",
+        "The user will have 25 songs after 14 months.",
+        "The subscription costs $25 per month."
+      ],
+      "answer": "The user started with about 25 saved songs at month 0.",
+      "hints": [
+        "The y-intercept is the value of y when x = 0.",
+        "Plug x = 0 into y = 14x + 25 and read what y stands for."
+      ],
+      "solution": [
+        "When x = 0 months, y = 14(0) + 25 = 25 saved songs.",
+        "14 is the slope (about 14 new songs saved per month), and 25 is the starting number of saved songs."
+      ],
+      "wrong": [
+        {
+          "answer": "The user saves 25 new songs every month.",
+          "feedback": "The monthly rate of change is the slope (14 songs per month), not 25."
+        },
+        {
+          "answer": "The user will have 25 songs after 14 months.",
+          "feedback": "14 is the slope per month, not the number of months."
+        },
+        {
+          "answer": "The subscription costs $25 per month.",
+          "feedback": "The y-variable measures saved songs, not dollars."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Four data points are (1, 6), (2, 9), (3, 11), (4, 15). A student tests two lines: y = 3.2x + 2 and y = 3.2x + 1.8. What is the **smaller** of the two total vertical distances?",
+      "kind": "numeric",
+      "answer": "2.2",
+      "hints": [
+        "Find predicted values for y = 3.2x + 2 at x = 1, 2, 3, 4: 5.2, 8.4, 11.6, 14.8.",
+        "Then find predicted values for y = 3.2x + 1.8 (5.0, 8.2, 11.4, 14.6), sum |actual − predicted| for both lines, and pick the smaller sum."
+      ],
+      "solution": [
+        "For y = 3.2x + 2: predictions are 5.2, 8.4, 11.6, 14.8. Distances: |6−5.2| = 0.8, |9−8.4| = 0.6, |11−11.6| = 0.6, |15−14.8| = 0.2. Sum = 0.8 + 0.6 + 0.6 + 0.2 = 2.2.",
+        "For y = 3.2x + 1.8: predictions are 5.0, 8.2, 11.4, 14.6. Distances: |6−5.0| = 1.0, |9−8.2| = 0.8, |11−11.4| = 0.4, |15−14.6| = 0.4. Sum = 1.0 + 0.8 + 0.4 + 0.4 = 2.6.",
+        "The smaller total vertical distance is 2.2 (for y = 3.2x + 2)."
+      ],
+      "wrong": [
+        {
+          "answer": "2.6",
+          "feedback": "2.6 is the total vertical distance for y = 3.2x + 1.8. Check y = 3.2x + 2—it gets an even smaller total."
+        },
+        {
+          "answer": "1",
+          "feedback": "Remember to take absolute values so positive and negative differences don't cancel out."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,697 @@
+{
+  "version": 2,
+  "skill_id": "8.relative-frequency",
+  "title": "Relative frequency and association",
+  "hook": "At Pineview Middle School, 36 seventh graders and 24 eighth graders sign up to join a robotics club. Does that mean seventh graders are more interested in robotics—or were there only more seventh graders in the survey? Raw counts can fool you when group sizes are uneven, so how do relative frequencies turn counts into fair comparisons that reveal whether two categories are associated?",
+  "goal": "I can find row or column relative frequencies in a two-way table and use them to decide whether two categories are associated.",
+  "vocabulary": [
+    {
+      "term": "relative frequency",
+      "meaning": "a count divided by a total, written as a fraction, decimal, or percent to show a share out of a group",
+      "example": "36 out of 90 students is 36/90 = 0.40, or 40%."
+    },
+    {
+      "term": "row relative frequency",
+      "meaning": "a cell count divided by its row total, used to compare distributions across horizontal rows",
+      "example": "Dividing 7th Grade Robotics (36) by the 7th Grade row total (90) gives 0.40 (40%)."
+    },
+    {
+      "term": "column relative frequency",
+      "meaning": "a cell count divided by its column total, used to compare distributions down vertical columns",
+      "example": "Dividing 7th Grade Pizza orders (27) by the Pizza column total (45) gives 0.60 (60%)."
+    },
+    {
+      "term": "association (in a two-way table)",
+      "meaning": "a relationship where relative frequencies differ noticeably across groups; if shares stay equal or nearly equal, there is no association",
+      "example": "If 70% of Track athletes practice in the morning compared to 30% of Swim athletes, sport and practice time are associated."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A music survey records Grade (7th, 8th) and Group (Band, Chorus). 7th Grade has 19 Band and 21 Chorus; 8th Grade has 26 Band and 14 Chorus. How many students in total chose Band?",
+      "kind": "numeric",
+      "answer": "45",
+      "hints": [
+        "Find the Band count in the 7th Grade row and in the 8th Grade row.",
+        "Add 19 + 26."
+      ],
+      "solution": [
+        "Band column total = 19 + 26 = 45 students."
+      ],
+      "wrong": [
+        {
+          "answer": "40",
+          "feedback": "40 is the 7th Grade row total (19 + 21) and also the 8th Grade row total (26 + 14). Add down the Band column instead."
+        },
+        {
+          "answer": "35",
+          "feedback": "35 is the Chorus column total (21 + 14), not Band."
+        }
+      ]
+    },
+    {
+      "question": "A summer camp records 100 campers by Session (Morning, Afternoon) and Activity (Canoeing, Archery). Morning has 28 Canoeing and a Row Total of 52. Afternoon has ? Canoeing and 26 Archery. How many Afternoon campers chose Canoeing?",
+      "kind": "numeric",
+      "answer": "22",
+      "hints": [
+        "First find the Afternoon Row Total: 100 − 52.",
+        "Then subtract the 26 Archery campers from the Afternoon Row Total."
+      ],
+      "solution": [
+        "Afternoon Row Total = 100 − 52 = 48 campers.",
+        "Afternoon Canoeing = 48 − 26 = 22 campers."
+      ],
+      "wrong": [
+        {
+          "answer": "48",
+          "feedback": "48 is the entire Afternoon Row Total (Canoeing + Archery). Subtract the 26 Archery campers."
+        },
+        {
+          "answer": "24",
+          "feedback": "24 is the number of Morning Archery campers (52 − 28), not Afternoon Canoeing."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Finding row relative frequencies",
+      "read": [
+        "To compare groups fairly when row sizes are different, divide each cell count by its **row total**. That gives the **row relative frequency**, and every row adds up to `1.00` (`100%`).",
+        "Look for phrasing like *'of the 7th graders'* or *'within each grade'*—when rows represent grades, those words tell you the **row total** goes in the denominator.",
+        "Watch how our opening hook works out below: `36` seventh graders vs. `24` eighth graders looked different as raw counts, yet dividing by each grade's row total reveals `40%` in **both** grades!"
+      ],
+      "model": {
+        "caption": "Robotics Club interest: raw counts vs. row relative frequencies",
+        "rows": [
+          ["Grade", "Robotics: Yes", "Robotics: No", "Row Total"],
+          ["7th Grade", "36 (36/90 = 0.40 or 40%)", "54 (54/90 = 0.60 or 60%)", "90 (100%)"],
+          ["8th Grade", "24 (24/60 = 0.40 or 40%)", "36 (36/60 = 0.60 or 60%)", "60 (100%)"]
+        ]
+      },
+      "example": {
+        "problem": "A school movie night survey tracks Grade (6th, 7th) and Movie Choice (Comedy, Adventure). 6th Grade has 16 Comedy and 24 Adventure (Row Total 40). 7th Grade has 33 Comedy and 17 Adventure (Row Total 50). Find the row relative frequency of Comedy for each grade as a decimal and percent.",
+        "steps": [
+          {
+            "say": "For 6th Grade, divide 6th Grade Comedy (16) by the 6th Grade row total (40): 16 ÷ 40 = 0.40 (40%).",
+            "why": "Row relative frequency always uses that row's own total as the denominator."
+          },
+          {
+            "say": "Check the rest of the 6th Grade row: 24 ÷ 40 = 0.60 (60%), and 40% + 60% = 100%.",
+            "why": "Every row's relative frequencies must sum to 1 (or 100%)."
+          },
+          {
+            "say": "For 7th Grade, divide 7th Grade Comedy (33) by the 7th Grade row total (50): 33 ÷ 50 = 0.66 (66%).",
+            "why": "Dividing by 50 scales cleanly to hundredths (33/50 = 66/100)."
+          }
+        ],
+        "answer": "6th Grade Comedy: 0.40 (40%); 7th Grade Comedy: 0.66 (66%)."
+      },
+      "try_it": [
+        {
+          "question": "In a library survey, 60 seventh graders were asked whether they read e-books: 21 said Yes and 39 said No. What is the row relative frequency of seventh graders who read e-books? Write your answer as a decimal.",
+          "kind": "numeric",
+          "answer": "0.35",
+          "hints": [
+            "Divide the Yes count (21) by the 7th Grade row total (60).",
+            "Simplify 21/60 by dividing top and bottom by 3 to get 7/20, then convert to hundredths."
+          ],
+          "solution": [
+            "Row relative frequency = 21 ÷ 60.",
+            "21/60 = 7/20 = 35/100 = 0.35."
+          ],
+          "wrong": [
+            {
+              "answer": "0.65",
+              "feedback": "0.65 (39 ÷ 60) is the relative frequency of seventh graders who said No, not Yes."
+            },
+            {
+              "answer": "0.21",
+              "feedback": "There were 60 seventh graders surveyed, not 100. Divide 21 by 60."
+            }
+          ]
+        },
+        {
+          "question": "A neighborhood survey records Pet Type (Cat Owners, Dog Owners) and Park Travel (Walk, Drive). Cat Owners has 18 Walk and 42 Drive (Row Total 60). Dog Owners has 36 Walk and 14 Drive (Row Total 50). What percent of **Dog Owners** walk to the park?",
+          "kind": "multiple_choice",
+          "choices": ["72%", "28%", "66.7%", "36%"],
+          "answer": "72%",
+          "hints": [
+            "The question asks 'of Dog Owners', so use the Dog Owners row total (50) as the denominator.",
+            "Convert 36/50 to a percent."
+          ],
+          "solution": [
+            "Dog Owners Walk = 36, and Dog Owners Row Total = 50.",
+            "36/50 = 72/100 = 72%."
+          ],
+          "wrong": [
+            {
+              "answer": "28%",
+              "feedback": "28% (14/50) is the percent of Dog Owners who Drive, not Walk."
+            },
+            {
+              "answer": "66.7%",
+              "feedback": "66.7% (36/54) divided by the Walk column total instead of the Dog Owners row total."
+            },
+            {
+              "answer": "36%",
+              "feedback": "36 is the raw count out of 50 Dog Owners, not out of 100. Divide 36 by 50."
+            }
+          ]
+        }
+      ],
+      "mentor": "The secret to row relative frequency is the denominator: lock onto the row total for that single row, never the grand total!"
+    },
+    {
+      "heading": "Finding column relative frequencies",
+      "read": [
+        "Sometimes you want to slice the table **vertically** down each column instead of across each row. A **column relative frequency** divides a cell count by its **column total**.",
+        "Each column's relative frequencies add up to `1.00` (`100%`).",
+        "Watch the wording carefully: if Lunch Choice (Pizza vs. Taco) is along the columns and someone asks, *'Among students who ordered **Pizza**, what share are 6th graders?'*, divide by the **Pizza column total**."
+      ],
+      "model": {
+        "caption": "Lunch orders: column relative frequencies (dividing down each column)",
+        "rows": [
+          ["Grade", "Pizza", "Taco"],
+          ["6th Grade", "27 (27/45 = 0.60 or 60%)", "14 (14/40 = 0.35 or 35%)"],
+          ["7th Grade", "18 (18/45 = 0.40 or 40%)", "26 (26/40 = 0.65 or 65%)"],
+          ["Column Total", "45 (100%)", "40 (100%)"]
+        ]
+      },
+      "example": {
+        "problem": "A school arts survey tracks Time (Morning, Afternoon) as rows and Event (School Play, Talent Show) as columns. School Play has 22 Morning and 18 Afternoon (Column Total 40). Talent Show has 12 Morning and 48 Afternoon (Column Total 60). Find the column relative frequency of Afternoon guests inside each event.",
+        "steps": [
+          {
+            "say": "In the School Play column, divide Afternoon (18) by the School Play column total (40): 18 ÷ 40 = 0.45 (45%).",
+            "why": "Use the School Play column total because we are finding the share within School Play guests."
+          },
+          {
+            "say": "In the Talent Show column, divide Afternoon (48) by the Talent Show column total (60): 48 ÷ 60 = 0.80 (80%).",
+            "why": "Use the Talent Show column total for the Talent Show column."
+          },
+          {
+            "say": "Check that the other entries in each column complement to 100%: 22/40 = 55% (55% + 45% = 100%) and 12/60 = 20% (20% + 80% = 100%).",
+            "why": "Every column's relative frequencies must sum to 1 (100%)."
+          }
+        ],
+        "answer": "Afternoon share is 0.45 (45%) of School Play guests and 0.80 (80%) of Talent Show guests."
+      },
+      "try_it": [
+        {
+          "question": "A school tracks Bus Rider (Yes, No) as rows and Backpack Color (Blue, Red) as columns. The Blue column has 28 Bus Riders and 12 Non-Bus Riders (Column Total 40). What is the column relative frequency of Bus Riders among Blue backpacks? Write your answer as a decimal.",
+          "kind": "numeric",
+          "answer": "0.7",
+          "hints": [
+            "Look down the Blue backpack column: 28 Bus Riders out of 40 total Blue backpacks.",
+            "Compute 28 ÷ 40."
+          ],
+          "solution": [
+            "Column relative frequency = 28 ÷ 40.",
+            "28/40 = 7/10 = 0.7."
+          ],
+          "wrong": [
+            {
+              "answer": "0.3",
+              "feedback": "0.3 (12 ÷ 40) is the column relative frequency of Non-Bus Riders among Blue backpacks."
+            },
+            {
+              "answer": "0.28",
+              "feedback": "Divide by the Blue column total (40), not by 100."
+            }
+          ]
+        },
+        {
+          "question": "In a music table with Grade (7th, 8th) as rows and Instrument (Guitar, Drums) as columns, Guitar has 15 seventh graders and 35 eighth graders (Column Total 50). Drums has 21 seventh graders and 9 eighth graders (Column Total 30). Out of students who play **Drums**, what percent are 7th graders?",
+          "kind": "multiple_choice",
+          "choices": ["70%", "30%", "58.3%", "26.3%"],
+          "answer": "70%",
+          "hints": [
+            "'Out of students who play Drums' points to the Drums column total (30).",
+            "Compute 21 ÷ 30 as a percent."
+          ],
+          "solution": [
+            "7th Grade Drums = 21, and Drums Column Total = 30.",
+            "21/30 = 7/10 = 70%."
+          ],
+          "wrong": [
+            {
+              "answer": "30%",
+              "feedback": "30% (9/30) is the percent of Drums players who are 8th graders."
+            },
+            {
+              "answer": "58.3%",
+              "feedback": "58.3% (21/36) divided by the 7th Grade row total instead of the Drums column total."
+            },
+            {
+              "answer": "26.3%",
+              "feedback": "26.3% (21/80) divided by the grand total of all students instead of the Drums column total."
+            }
+          ]
+        }
+      ],
+      "mentor": "Row vs. column comes down to one question: WHICH group is after 'of' or 'among'? Put that group's total in the denominator."
+    },
+    {
+      "heading": "Using relative frequencies to spot an association",
+      "read": [
+        "Once you compute row relative frequencies (or column relative frequencies), compare the percents from one group to the next.",
+        "If the relative frequencies stay **the same or nearly the same** across rows (like `40%` vs. `40%`, or `51%` vs. `49%`), knowing the first category gives no clue about the second—there is **no association**.",
+        "If the relative frequencies **jump noticeably** from row to row (like `30%` vs. `72%`), the two categories are **associated**. Always compare **percents or decimals**, never raw counts alone!"
+      ],
+      "model": {
+        "caption": "No association vs. clear association",
+        "rows": [
+          ["Comparison", "Group 1 share", "Group 2 share", "Conclusion"],
+          ["Robotics Club by Grade", "7th Grade: 36/90 = 40% Yes", "8th Grade: 24/60 = 40% Yes", "No association (identical shares)"],
+          ["Park Walk by Pet Type", "Cat owners: 18/60 = 30% Walk", "Dog owners: 36/50 = 72% Walk", "Strong association (30% vs. 72%)"]
+        ]
+      },
+      "example": {
+        "problem": "A survey checks whether Grade (7th, 8th) is associated with Favorite Season (Summer, Winter). 7th Grade has 36 Summer and 14 Winter (Row Total 50). 8th Grade has 16 Summer and 24 Winter (Row Total 40). Use row relative frequencies to decide if there is an association.",
+        "steps": [
+          {
+            "say": "Find 7th Grade row relative frequencies: Summer = 36/50 = 72%, Winter = 14/50 = 28%.",
+            "why": "Convert 7th Grade counts into percents of 7th graders."
+          },
+          {
+            "say": "Find 8th Grade row relative frequencies: Summer = 16/40 = 40%, Winter = 24/40 = 60%.",
+            "why": "Convert 8th Grade counts into percents of 8th graders so group sizes (50 vs. 40) don't distort the comparison."
+          },
+          {
+            "say": "Compare: 72% of 7th graders picked Summer vs. only 40% of 8th graders (a 32-percentage-point gap).",
+            "why": "A large gap between row relative frequencies means knowing the grade helps predict season preference."
+          }
+        ],
+        "answer": "Yes, there is an association: 72% of 7th graders prefer Summer compared to 40% of 8th graders."
+      },
+      "try_it": [
+        {
+          "question": "A movie theater checks whether Age Group (Kids, Adults) is associated with Snack Choice (Popcorn, Candy). Kids: 32 Popcorn, 48 Candy (Row Total 80). Adults: 20 Popcorn, 30 Candy (Row Total 50). Is there an association?",
+          "kind": "multiple_choice",
+          "choices": [
+            "No association, because 40% of Kids and 40% of Adults chose Popcorn",
+            "Yes, because 32 Kids chose Popcorn compared to only 20 Adults",
+            "Yes, because 80 Kids were surveyed compared to 50 Adults",
+            "No association, because both groups preferred Popcorn over Candy"
+          ],
+          "answer": "No association, because 40% of Kids and 40% of Adults chose Popcorn",
+          "hints": [
+            "Compute Popcorn row relative frequency for Kids (32/80) and for Adults (20/50).",
+            "Compare the two percents!"
+          ],
+          "solution": [
+            "Kids Popcorn share: 32 ÷ 80 = 0.40 = 40% (and Candy = 60%).",
+            "Adults Popcorn share: 20 ÷ 50 = 0.40 = 40% (and Candy = 60%).",
+            "Because both age groups have the exact same 40% / 60% split, there is no association."
+          ],
+          "wrong": [
+            {
+              "answer": "Yes, because 32 Kids chose Popcorn compared to only 20 Adults",
+              "feedback": "32 vs. 20 is a raw count difference caused by surveying 80 Kids vs. 50 Adults. Check the percents: 32/80 and 20/50."
+            },
+            {
+              "answer": "Yes, because 80 Kids were surveyed compared to 50 Adults",
+              "feedback": "Different row totals do not create an association—compare the relative frequencies inside each row."
+            },
+            {
+              "answer": "No association, because both groups preferred Popcorn over Candy",
+              "feedback": "Actually both groups preferred Candy (60% Candy vs. 40% Popcorn)—and the reason there is no association is that the percents match across rows."
+            }
+          ]
+        },
+        {
+          "question": "A school checks whether Sports Team (Track, Swim) is associated with Morning Practice (Yes, No). Track has 42 Yes and 18 No (Row Total 60). Swim has 12 Yes and 28 No (Row Total 40). Which conclusion is right?",
+          "kind": "multiple_choice",
+          "choices": [
+            "There is an association: 70% of Track athletes have morning practice compared to 30% of Swim athletes.",
+            "There is no association: 42 + 18 = 60 and 12 + 28 = 40.",
+            "There is an association because Track has 60 athletes and Swim has 40.",
+            "There is no association because both teams have some athletes who practice in the morning."
+          ],
+          "answer": "There is an association: 70% of Track athletes have morning practice compared to 30% of Swim athletes.",
+          "hints": [
+            "Find the Yes row relative frequency for Track (42/60) and for Swim (12/40).",
+            "Compare 70% vs. 30%."
+          ],
+          "solution": [
+            "Track Morning Practice: 42 ÷ 60 = 0.70 = 70%.",
+            "Swim Morning Practice: 12 ÷ 40 = 0.30 = 30%.",
+            "Because 70% and 30% differ sharply, team and morning practice are associated."
+          ],
+          "wrong": [
+            {
+              "answer": "There is no association: 42 + 18 = 60 and 12 + 28 = 40.",
+              "feedback": "Those are row totals, not relative frequencies. Divide 42/60 and 12/40 to compare shares."
+            },
+            {
+              "answer": "There is an association because Track has 60 athletes and Swim has 40.",
+              "feedback": "Team size alone doesn't prove association—the 70% vs. 30% gap in morning practice rates does."
+            },
+            {
+              "answer": "There is no association because both teams have some athletes who practice in the morning.",
+              "feedback": "An association does not require 100% vs. 0%—a big jump from 70% down to 30% shows a clear association."
+            }
+          ]
+        }
+      ],
+      "mentor": "Equal counts can hide an association, and unequal counts can have zero association—always convert to relative frequencies before deciding!"
+    }
+  ],
+  "mistake": {
+    "problem": "Taylor tested whether Grade (6th, 7th) is associated with Band vs. Art. 6th Grade has 24 Band and 6 Art (Row Total 30). 7th Grade has 24 Band and 36 Art (Row Total 60).",
+    "work": [
+      "6th Grade in Band = 24 students",
+      "7th Grade in Band = 24 students",
+      "Taylor wrote: 'Since 24 equals 24, Band and Grade have no association!'"
+    ],
+    "what_went_wrong": "Taylor compared raw counts (24 vs. 24) instead of relative frequencies, ignoring that 6th Grade only had 30 students while 7th Grade had 60 students.",
+    "fix": "Divide by each grade's row total: 6th Grade Band is 24/30 = 80%, while 7th Grade Band is 24/60 = 40%. Since 80% is double 40%, Grade and Club choice are strongly associated!"
+  },
+  "summary": [
+    "A row relative frequency divides a cell by its row total; a column relative frequency divides a cell by its column total.",
+    "Read carefully to pick the denominator: the group after 'of' or 'among' gives the total to divide by.",
+    "Compare relative frequencies across rows (or columns): equal or nearly equal shares mean no association, while noticeably different shares mean an association."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "In a school bus survey, 45 eighth graders responded: 18 take the early bus and 27 take the late bus. What is the row relative frequency of eighth graders who take the early bus? Write your answer as a decimal.",
+      "kind": "numeric",
+      "answer": "0.4",
+      "hints": [
+        "Divide the early-bus count (18) by the 8th Grade row total (45).",
+        "Simplify 18/45 by dividing top and bottom by 9."
+      ],
+      "solution": [
+        "Row relative frequency = 18 ÷ 45.",
+        "18/45 = 2/5 = 0.4."
+      ],
+      "wrong": [
+        {
+          "answer": "0.6",
+          "feedback": "0.6 (27 ÷ 45) is the relative frequency for the late bus, not the early bus."
+        },
+        {
+          "answer": "0.18",
+          "feedback": "There are 45 eighth graders in the row, not 100. Divide 18 by 45."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A school library table tracks Grade (7th, 8th) as rows and Book Genre (Graphic Novel, Biography) as columns. The Graphic Novel column has 27 seventh graders and 33 eighth graders (Column Total 60). What is the column relative frequency of seventh graders among Graphic Novel readers? Write your answer as a decimal.",
+      "kind": "numeric",
+      "answer": "0.45",
+      "hints": [
+        "Divide 7th Grade Graphic Novel readers (27) by the Graphic Novel column total (60).",
+        "Simplify 27/60 by dividing top and bottom by 3."
+      ],
+      "solution": [
+        "Column relative frequency = 27 ÷ 60.",
+        "27/60 = 9/20 = 45/100 = 0.45."
+      ],
+      "wrong": [
+        {
+          "answer": "0.55",
+          "feedback": "0.55 (33 ÷ 60) is the column relative frequency for eighth graders, not seventh graders."
+        },
+        {
+          "answer": "0.27",
+          "feedback": "Divide by the Graphic Novel column total (60), not by 100."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "An after-school program records Grade (6th, 7th) and Choice (Art, Sports). 6th Grade has 12 Art and 36 Sports (Row Total 48). 7th Grade has 15 Art and 45 Sports (Row Total 60). Are Grade and Choice associated?",
+      "kind": "multiple_choice",
+      "choices": [
+        "No association, because 25% of 6th graders and 25% of 7th graders chose Art",
+        "Yes, because 7th Grade has 45 Sports students while 6th Grade has 36",
+        "Yes, because 60 students are in 7th Grade vs. 48 in 6th Grade",
+        "No association, because 12 + 15 = 27"
+      ],
+      "answer": "No association, because 25% of 6th graders and 25% of 7th graders chose Art",
+      "hints": [
+        "Find the row relative frequency of Art in 6th Grade (12/48) and in 7th Grade (15/60).",
+        "Compare the two percents!"
+      ],
+      "solution": [
+        "6th Grade Art: 12 ÷ 48 = 1/4 = 0.25 (25%), Sports = 75%.",
+        "7th Grade Art: 15 ÷ 60 = 1/4 = 0.25 (25%), Sports = 75%.",
+        "Because both grades have the exact same 25% / 75% split, there is no association."
+      ],
+      "wrong": [
+        {
+          "answer": "Yes, because 7th Grade has 45 Sports students while 6th Grade has 36",
+          "feedback": "36/48 = 75% and 45/60 = 75%—those counts only look different because 7th Grade had more students surveyed."
+        },
+        {
+          "answer": "Yes, because 60 students are in 7th Grade vs. 48 in 6th Grade",
+          "feedback": "Unequal group sizes don't mean an association—convert each row to percents first."
+        },
+        {
+          "answer": "No association, because 12 + 15 = 27",
+          "feedback": "27 is the Art column total, which doesn't tell you whether the two grades chose Art at different rates."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A camp records Weather (Rainy, Sunny) and Recess (Indoor, Outdoor). Rainy Days have 48 Indoor and 12 Outdoor (Row Total 60). Sunny Days have 7 Indoor and 33 Outdoor (Row Total 40). What do the row relative frequencies show?",
+      "kind": "multiple_choice",
+      "choices": [
+        "There is a strong association: 80% of Rainy Days are Indoor compared to 17.5% of Sunny Days.",
+        "There is no association because both Rainy and Sunny days have Indoor and Outdoor counts.",
+        "There is a strong association because Rainy Days have 60 days vs. 40 Sunny Days.",
+        "There is no association because 48 + 12 = 60."
+      ],
+      "answer": "There is a strong association: 80% of Rainy Days are Indoor compared to 17.5% of Sunny Days.",
+      "hints": [
+        "Find the Indoor row relative frequency for Rainy Days (48/60) and Sunny Days (7/40).",
+        "Compare 80% with 17.5%."
+      ],
+      "solution": [
+        "Rainy Days Indoor: 48 ÷ 60 = 0.80 = 80%.",
+        "Sunny Days Indoor: 7 ÷ 40 = 0.175 = 17.5%.",
+        "Because 80% and 17.5% are far apart, Weather and Recess location are strongly associated."
+      ],
+      "wrong": [
+        {
+          "answer": "There is no association because both Rainy and Sunny days have Indoor and Outdoor counts.",
+          "feedback": "Zero counts are not needed for an association—compare the percents (80% vs. 17.5%)."
+        },
+        {
+          "answer": "There is a strong association because Rainy Days have 60 days vs. 40 Sunny Days.",
+          "feedback": "The association comes from the big gap in Indoor shares (80% vs. 17.5%), not the row totals."
+        },
+        {
+          "answer": "There is no association because 48 + 12 = 60.",
+          "feedback": "48 + 12 = 60 only checks the row sum; compare 48/60 (80%) to 7/40 (17.5%)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A neighborhood cafe sells 80 Cold Drinks on Saturday: 52 are Iced Tea and the rest are Lemonade. What is the row relative frequency of Lemonade among Cold Drinks? Write your answer as a decimal.",
+      "kind": "numeric",
+      "answer": "0.35",
+      "hints": [
+        "First find how many Lemonades were sold: 80 − 52.",
+        "Then divide the Lemonade count by the Cold Drinks total (80)."
+      ],
+      "solution": [
+        "Lemonade count = 80 − 52 = 28.",
+        "Row relative frequency = 28 ÷ 80 = 7/20 = 0.35."
+      ],
+      "wrong": [
+        {
+          "answer": "0.65",
+          "feedback": "0.65 (52 ÷ 80) is the relative frequency of Iced Tea, not Lemonade."
+        },
+        {
+          "answer": "28",
+          "feedback": "28 is the raw count of Lemonades. Divide 28 by 80 to get the relative frequency."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A science teacher checks 120 students' Study Method (Flashcards, Practice Quiz) and Passing Score (Yes, No). Flashcards has 27 Yes and 33 No. Practice Quiz has 51 Yes and 9 No. Compare the row relative frequencies of passing—is there an association?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Yes: 85% passed with Practice Quizzes compared to 45% with Flashcards.",
+        "No: 27 + 33 = 60 and 51 + 9 = 60, so both groups had the same size.",
+        "Yes: 45% passed with Practice Quizzes compared to 85% with Flashcards.",
+        "No: both study methods had students who passed."
+      ],
+      "answer": "Yes: 85% passed with Practice Quizzes compared to 45% with Flashcards.",
+      "hints": [
+        "First find each row total: Flashcards = 27 + 33 = 60; Practice Quiz = 51 + 9 = 60.",
+        "Divide Yes counts by 60 for each row: 27/60 and 51/60."
+      ],
+      "solution": [
+        "Flashcards row total = 27 + 33 = 60; pass rate = 27/60 = 0.45 = 45%.",
+        "Practice Quiz row total = 51 + 9 = 60; pass rate = 51/60 = 0.85 = 85%.",
+        "Because 85% is much higher than 45%, study method and passing score are associated."
+      ],
+      "wrong": [
+        {
+          "answer": "No: 27 + 33 = 60 and 51 + 9 = 60, so both groups had the same size.",
+          "feedback": "Equal row totals (60 each) make comparing quick to check, and the passing shares (45% vs. 85%) are far apart!"
+        },
+        {
+          "answer": "Yes: 45% passed with Practice Quizzes compared to 85% with Flashcards.",
+          "feedback": "You swapped the two groups: 51/60 = 85% is Practice Quizzes, and 27/60 = 45% is Flashcards."
+        },
+        {
+          "answer": "No: both study methods had students who passed.",
+          "feedback": "Compare the passing rates (45% vs. 85%)—a 40-percentage-point difference shows a strong association."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A park counts 150 visitors by Time (Morning, Afternoon) as rows and Travel (Bike, Walk) as columns. Morning has 45 Bike and 30 Walk. Afternoon has 25 Bike and 50 Walk. What is the **column relative frequency** of Morning visitors among all **Walk** visitors? Write your answer as a decimal.",
+      "kind": "numeric",
+      "answer": "0.375",
+      "hints": [
+        "First find the Walk column total: 30 Morning Walk + 50 Afternoon Walk.",
+        "Then divide Morning Walk (30) by the Walk column total (80)."
+      ],
+      "solution": [
+        "Walk column total = 30 + 50 = 80.",
+        "Column relative frequency of Morning among Walk = 30 ÷ 80 = 3/8 = 0.375."
+      ],
+      "wrong": [
+        {
+          "answer": "0.4",
+          "feedback": "0.4 (30 ÷ 75) is the row relative frequency of Walkers among Morning visitors, not the Walk column share."
+        },
+        {
+          "answer": "0.2",
+          "feedback": "0.2 (30 ÷ 150) divided by the grand total instead of the Walk column total (80)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why should you convert two-way table counts into relative frequencies before checking for an association when row totals are unequal?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because a larger group naturally produces bigger raw counts even when both groups behave at the exact same rate.",
+        "Because raw counts are always wrong unless you multiply by 100.",
+        "Because relative frequencies turn categorical variables into a scatter plot.",
+        "Because row totals and column totals never add up to the same grand total."
+      ],
+      "answer": "Because a larger group naturally produces bigger raw counts even when both groups behave at the exact same rate.",
+      "hints": [
+        "Remember our 7th vs. 8th Robotics Club example: 36 out of 90 vs. 24 out of 60.",
+        "Did 36 vs. 24 mean a different rate, or only a bigger surveyed group?"
+      ],
+      "solution": [
+        "Dividing each count by its group total puts every group on the same 0%–100% scale.",
+        "That prevents larger group sizes from tricking you into seeing an association that isn't there (or hiding one that is)."
+      ],
+      "wrong": [
+        {
+          "answer": "Because raw counts are always wrong unless you multiply by 100.",
+          "feedback": "Raw counts accurately show how many people answered, yet relative frequencies are needed for fair rate comparisons."
+        },
+        {
+          "answer": "Because relative frequencies turn categorical variables into a scatter plot.",
+          "feedback": "Two-way tables stay two-way tables—relative frequencies still live inside rows and columns."
+        },
+        {
+          "answer": "Because row totals and column totals never add up to the same grand total.",
+          "feedback": "Row totals and column totals always sum to the exact same grand total."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A pizza shop table has Grade (7th, 8th) as rows and Order (Cheese, Pepperoni) as columns. Leo wants to answer: 'Out of all **Pepperoni** orders, what fraction came from **8th graders**?' He divides (8th Grade Pepperoni) by (8th Grade Row Total). What mistake did Leo make?",
+      "kind": "multiple_choice",
+      "choices": [
+        "He found a row relative frequency instead of a column relative frequency—he should divide by the Pepperoni column total.",
+        "He should divide by the grand total of all orders.",
+        "He forgot to add Cheese and Pepperoni together in the numerator.",
+        "He should put the 8th Grade row total in the numerator."
+      ],
+      "answer": "He found a row relative frequency instead of a column relative frequency—he should divide by the Pepperoni column total.",
+      "hints": [
+        "Look at the group after 'Out of all': Pepperoni orders.",
+        "Is Pepperoni a row or a column in this table?"
+      ],
+      "solution": [
+        "'Out of all Pepperoni orders' makes Pepperoni the whole group (denominator).",
+        "Since Pepperoni is a column, Leo needs the column relative frequency: (8th Grade Pepperoni) ÷ (Pepperoni Column Total)."
+      ],
+      "wrong": [
+        {
+          "answer": "He should divide by the grand total of all orders.",
+          "feedback": "The question asks 'Out of all Pepperoni orders', not out of all orders in the entire table."
+        },
+        {
+          "answer": "He forgot to add Cheese and Pepperoni together in the numerator.",
+          "feedback": "The numerator is only 8th Grade Pepperoni orders; the denominator needs fixing."
+        },
+        {
+          "answer": "He should put the 8th Grade row total in the numerator.",
+          "feedback": "A relative frequency is part ÷ whole, so the smaller joint cell (8th Grade Pepperoni) stays in the numerator."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A team orders 130 T-shirts sorted by Grade (7th, 8th) and Size (S, M, L). 7th Grade has 18 Small, 24 Medium, ? Large, and a Row Total of 65. 8th Grade has 12 Small, 28 Medium, 25 Large, and a Row Total of 65. How many 7th graders ordered size Large?",
+      "kind": "numeric",
+      "answer": "23",
+      "hints": [
+        "In the 7th Grade row, Small + Medium + Large = 65.",
+        "Add 18 + 24 first, then subtract that sum from 65."
+      ],
+      "solution": [
+        "Known 7th Grade shirts = 18 + 24 = 42.",
+        "7th Grade Large = 65 − 42 = 23."
+      ],
+      "wrong": [
+        {
+          "answer": "42",
+          "feedback": "42 is the sum of Small and Medium (18 + 24). Subtract 42 from the 7th Grade row total (65)."
+        },
+        {
+          "answer": "25",
+          "feedback": "25 is the number of 8th graders who ordered Large. Solve using the 7th Grade row total (65)."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A diner serves 200 customers sorted by Day (Weekday, Weekend) and Meal (Dine-In, Takeout). There are 120 Weekday customers, and 35% of Weekday customers choose Dine-In. Overall, 92 customers across the whole week choose Dine-In. What is the **row relative frequency** of Weekend customers who choose Dine-In? Write your answer as a decimal.",
+      "kind": "numeric",
+      "answer": "0.625",
+      "hints": [
+        "First find Weekday Dine-In (35% of 120) and the Weekend row total (200 − 120).",
+        "Subtract Weekday Dine-In from total Dine-In (92) to get Weekend Dine-In, then divide by the Weekend row total."
+      ],
+      "solution": [
+        "Weekday Dine-In = 0.35 × 120 = 42.",
+        "Weekend Dine-In = 92 − 42 = 50.",
+        "Weekend Row Total = 200 − 120 = 80.",
+        "Row relative frequency for Weekend Dine-In = 50 ÷ 80 = 5/8 = 0.625."
+      ],
+      "wrong": [
+        {
+          "answer": "0.25",
+          "feedback": "0.25 (50 ÷ 200) divided by the grand total instead of the Weekend row total (80)."
+        },
+        {
+          "answer": "0.543",
+          "feedback": "50 ÷ 92 divides by the Dine-In column total (column relative frequency) instead of the Weekend row total (row relative frequency)."
+        }
+      ]
+    }
+  ]
+}

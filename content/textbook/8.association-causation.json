@@ -1,0 +1,831 @@
+{
+  "version": 2,
+  "skill_id": "8.association-causation",
+  "title": "Association vs causation",
+  "hook": "Every July at Seaside Park, ice cream cone sales and sunburn cases climb together in a neat upward line on a scatter plot. A local blog runs the headline: 'Eating ice cream causes sunburns!' Obviously cones don't burn your skin—so what IS linking them, and how do you tell when paired data supports a true cause versus an observational pattern?",
+  "goal": "I can decide whether a conclusion from paired data is justified, separate association from causation, and name possible hidden factors.",
+  "vocabulary": [
+    {
+      "term": "association",
+      "meaning": "a pattern in paired data where two variables tend to rise or fall together",
+      "example": "As ice cream sales rise across the months of the year, sunburn cases also rise—a positive association."
+    },
+    {
+      "term": "causation",
+      "meaning": "when changing one variable directly forces the other variable to change",
+      "example": "Turning up an oven's temperature causes cookies to bake faster."
+    },
+    {
+      "term": "confounding variable (hidden factor)",
+      "meaning": "an unmeasured third factor that drives both variables at the same time, creating an association without direct cause",
+      "example": "Hot, sunny summer weather increases both ice cream sales and sunburns."
+    },
+    {
+      "term": "justified conclusion",
+      "meaning": "a claim that matches the evidence—reporting association for observational data, and reserving 'causes' for controlled experiments",
+      "example": "Saying 'sleep and quiz scores are positively associated' is justified from a survey; saying 'extra sleep guarantees higher scores for all teens' goes too far."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A dog walker tracks (minutes spent walking, steps counted on a watch): (10, 1100), (20, 2150), (30, 3250), (40, 4300), (50, 5400). Which best describes the association?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Positive and linear",
+        "Negative and linear",
+        "Positive and nonlinear",
+        "No association"
+      ],
+      "answer": "Positive and linear",
+      "hints": [
+        "Watch what happens to steps counted as walking minutes increase from 10 to 50.",
+        "Every extra 10 minutes adds roughly 1,050 to 1,100 steps."
+      ],
+      "solution": [
+        "As walking time increases from 10 to 50 minutes, steps rise steadily from 1,100 to 5,400 (+1,050, +1,100, +1,050, +1,100).",
+        "Because y grows at a steady rate as x increases, the association is positive and linear."
+      ],
+      "wrong": [
+        {
+          "answer": "Negative and linear",
+          "feedback": "Steps go UP from 1,100 to 5,400 as minutes increase, so the association is positive."
+        },
+        {
+          "answer": "Positive and nonlinear",
+          "feedback": "Adding about 1,075 steps every 10 minutes stays very steady along a straight line."
+        },
+        {
+          "answer": "No association",
+          "feedback": "The step counts climb cleanly with every 10-minute increase."
+        }
+      ]
+    },
+    {
+      "question": "A weather log records (hours of daylight, afternoon high temperature in °F): (8, 42), (9, 46), (10, 51), (11, 56), (12, 29), (13, 66). Which point is an outlier?",
+      "kind": "multiple_choice",
+      "choices": ["(12, 29)", "(8, 42)", "(13, 66)", "(10, 51)"],
+      "answer": "(12, 29)",
+      "hints": [
+        "Follow the pattern of temperatures as daylight grows from 8 to 13 hours.",
+        "Between 11 hours (56°F) and 13 hours (66°F), you expect around 61°F—which point drops way down instead?"
+      ],
+      "solution": [
+        "Temperatures climb steadily from 42°F to 66°F (+4°F or +5°F per hour of daylight).",
+        "At 12 hours, 29°F sits more than 30 degrees below the pattern (~61°F), making (12, 29) a clear outlier."
+      ],
+      "wrong": [
+        {
+          "answer": "(8, 42)",
+          "feedback": "(8, 42) sits right at the start of the steady upward line (42, 46, 51, 56)."
+        },
+        {
+          "answer": "(13, 66)",
+          "feedback": "(13, 66) fits the upward trend (+5°F per hour from 56°F at 11 hours)."
+        },
+        {
+          "answer": "(10, 51)",
+          "feedback": "(10, 51) lies right in the middle of the linear pattern."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Association does not prove causation",
+      "read": [
+        "When a scatter plot shows two variables rising or falling together, that pattern is an **association**. **Causation** goes much further: it means changing the first variable **directly forces** the second variable to change.",
+        "Listen for **cause words** in headlines and claims: *causes, makes, leads to, boosts, reduces, prevents*. Observational data—where researchers observe pairs without assigning treatments—can show an **association**, never proof of **causation** on its own.",
+        "Always check whether a statement sticks to what the data shows (*'is associated with'*) or jumps to an unsupported claim (*'makes'* or *'causes'*)."
+      ],
+      "model": {
+        "caption": "Separating association from causation in real observations",
+        "rows": [
+          ["Paired observation", "Association?", "Does X cause Y?", "Careful, accurate wording"],
+          ["Shoe size & reading vocabulary (ages 5–14)", "Positive", "No (bigger shoes don't teach words)", "Larger shoe sizes are associated with larger vocabularies."],
+          ["Minutes jogging & calories burned", "Positive", "Yes (movement uses body energy)", "Jogging longer causes more calories to be burned."],
+          ["Firefighters at a fire & building damage ($)", "Positive", "No (firefighters fight the fire)", "Larger fires bring more firefighters and cause more damage."]
+        ]
+      },
+      "example": {
+        "problem": "A school survey finds a positive association between backpack weight and math quiz scores across grades 3 through 8. A student claims: 'Carrying a heavier backpack causes higher math scores, so everyone should pack extra bricks.' Is this conclusion justified?",
+        "steps": [
+          {
+            "say": "Check the data type: this is observational survey data showing a positive association between two variables.",
+            "why": "Observational data can reveal patterns, not direct cause."
+          },
+          {
+            "say": "Test the causal claim: adding bricks to a backpack does not teach math skills.",
+            "why": "Older students in higher grades carry heavier textbooks AND know more math—grade level/age drives both."
+          },
+          {
+            "say": "Rewrite as a justified conclusion: 'In this school survey, heavier backpacks are associated with higher math quiz scores.'",
+            "why": "Association wording reports the pattern honestly without inventing a false cause."
+          }
+        ],
+        "answer": "Not justified. The survey shows an association, not that heavy backpacks cause higher math scores."
+      },
+      "try_it": [
+        {
+          "question": "A city notices a strong positive association between the number of umbrellas sold each week and the number of puddle splashes reported. Which conclusion is justified?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Umbrella sales and puddle splashes are positively associated—both rise on rainy weeks.",
+            "Selling more umbrellas causes more puddles to form on sidewalks.",
+            "Banning umbrella sales will keep streets dry.",
+            "People splash in puddles in order to sell more umbrellas."
+          ],
+          "answer": "Umbrella sales and puddle splashes are positively associated—both rise on rainy weeks.",
+          "hints": [
+            "Does opening an umbrella create rain puddles?",
+            "Pick the choice that states the association without making a false causal claim."
+          ],
+          "solution": [
+            "Umbrella sales do not create rain or puddles; rain drives both variables up at the same time.",
+            "Saying they are positively associated reports the observed pattern accurately."
+          ],
+          "wrong": [
+            {
+              "answer": "Selling more umbrellas causes more puddles to form on sidewalks.",
+              "feedback": "Buying an umbrella doesn't make it rain—that confuses association with causation."
+            },
+            {
+              "answer": "Banning umbrella sales will keep streets dry.",
+              "feedback": "Removing umbrellas won't stop rainstorms! Both are driven by rainy weather."
+            },
+            {
+              "answer": "People splash in puddles in order to sell more umbrellas.",
+              "feedback": "Neither variable causes the other here; rainy weather causes both."
+            }
+          ]
+        },
+        {
+          "question": "A researcher observes 100 eighth graders and finds a negative association between nightly TV hours and quiz scores. Which claim goes TOO FAR beyond what observational data proves?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Turning off the TV causes every eighth grader's quiz score to jump by 15 points.",
+            "Among these 100 students, more nightly TV is associated with lower quiz scores.",
+            "Students in this survey who watched less TV tended to have higher quiz scores.",
+            "Other factors like study habits or bedtime might explain part of the link."
+          ],
+          "answer": "Turning off the TV causes every eighth grader's quiz score to jump by 15 points.",
+          "hints": [
+            "Look for strong causal language ('causes') or claims about EVERY student.",
+            "Observational surveys show trends in the sample, not guaranteed results of a change."
+          ],
+          "solution": [
+            "Saying turning off TV 'causes every eighth grader's score to jump by 15 points' asserts direct causation and generalizes beyond the sample.",
+            "The other three statements accurately describe the observed association and mention possible hidden factors."
+          ],
+          "wrong": [
+            {
+              "answer": "Among these 100 students, more nightly TV is associated with lower quiz scores.",
+              "feedback": "This statement sticks carefully to 'associated with' and stays within the 100 observed students."
+            },
+            {
+              "answer": "Students in this survey who watched less TV tended to have higher quiz scores.",
+              "feedback": "'Tended to' accurately describes a negative association without claiming causation."
+            },
+            {
+              "answer": "Other factors like study habits or bedtime might explain part of the link.",
+              "feedback": "Pointing out possible hidden factors is careful statistical thinking, not overreaching."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you see a word like 'causes', 'makes', or 'boosts' next to a survey or scatter plot, hit the brakes and check if it's really an association!"
+    },
+    {
+      "heading": "Finding hidden (confounding) factors",
+      "read": [
+        "When two variables rise or fall together without one causing the other, ask two detective questions:",
+        "1. **Is there a hidden third factor (a confounding variable) pushing both?** Hot summer sun pushes up both ice cream sales and sunburns. Age pushes up both shoe size and vocabulary.",
+        "2. **Could the cause actually run backward (reverse direction)?** For example, people with worse headaches take more pain relievers—the headache caused the medicine, not the other way around!"
+      ],
+      "model": {
+        "caption": "Detective check: common hidden factors and reversed causes",
+        "rows": [
+          ["Variable X", "Variable Y", "Why X doesn't cause Y", "Hidden factor or reverse direction"],
+          ["Ice cream sales", "Sunburn cases", "Ice cream doesn't burn skin", "Hidden factor: hot, sunny summer days"],
+          ["Firefighters sent", "Property damage ($)", "Firefighters stop damage", "Hidden factor: size of the fire"],
+          ["Pain pills taken", "Headache severity", "Pills relieve pain", "Reverse direction: worse headaches lead people to take more pills"]
+        ]
+      },
+      "example": {
+        "problem": "A middle school fitness log finds a negative association between (how often students carry a reusable water bottle) and (1-mile run time in minutes). Does carrying a water bottle make students run faster, or is there a hidden factor?",
+        "steps": [
+          {
+            "say": "Check the association: students who carry water bottles more often tend to finish the mile in fewer minutes (faster).",
+            "why": "First confirm what the negative association says in context."
+          },
+          {
+            "say": "Test direct causation: holding a water bottle during the school day doesn't train your lungs or leg muscles.",
+            "why": "Ask physically how X could force Y to happen."
+          },
+          {
+            "say": "Name a likely confounding variable: regular sports practice or overall fitness habits.",
+            "why": "Athletes and active students often carry water bottles AND run faster miles—one hidden habit drives both."
+          }
+        ],
+        "answer": "Likely hidden factor: sports participation or overall fitness habits (students on teams both carry water bottles and run faster)."
+      },
+      "try_it": [
+        {
+          "question": "A city tracks neighborhoods and finds a strong positive association between the number of playground swings and the number of bicycle thefts. What is the most likely hidden factor?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Population size: neighborhoods with more residents and kids have more playgrounds AND more bikes.",
+            "Playground swings secretly encourage people to steal bikes.",
+            "Bicycle thieves come to neighborhoods specifically to ride swings.",
+            "Swings and bicycles are made in the same factories."
+          ],
+          "answer": "Population size: neighborhoods with more residents and kids have more playgrounds AND more bikes.",
+          "hints": [
+            "What makes a neighborhood build lots of playgrounds AND have lots of bicycles around?",
+            "Think about how many people and families live there."
+          ],
+          "solution": [
+            "Larger, more populated neighborhoods (especially with many families and kids) have more playground swings and more bicycles.",
+            "Population size is a confounding variable driving both counts upward together."
+          ],
+          "wrong": [
+            {
+              "answer": "Playground swings secretly encourage people to steal bikes.",
+              "feedback": "Swings don't cause theft—look for a third factor that increases both counts."
+            },
+            {
+              "answer": "Bicycle thieves come to neighborhoods specifically to ride swings.",
+              "feedback": "Look for a realistic shared cause, such as how many people live in each neighborhood."
+            },
+            {
+              "answer": "Swings and bicycles are made in the same factories.",
+              "feedback": "Where items are manufactured wouldn't link playground counts to neighborhood bike thefts."
+            }
+          ]
+        },
+        {
+          "question": "Data collected from students ages 6 to 16 shows a strong positive association between arm span (in inches) and multiplication speed (problems per minute). What hidden factor explains this?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Age and years of growth: older students have longer arms AND more years of math practice.",
+            "Longer arms help students write multiplication answers faster.",
+            "Doing multiplication stretches arm bones.",
+            "Teachers assign harder math only to tall students."
+          ],
+          "answer": "Age and years of growth: older students have longer arms AND more years of math practice.",
+          "hints": [
+            "The data spans ages 6 to 16.",
+            "What happens to both body size and math skill as kids grow from age 6 to 16?"
+          ],
+          "solution": [
+            "As students grow from age 6 to age 16, their arms grow longer AND they complete more years of schooling.",
+            "Age is the confounding variable connecting arm span and multiplication speed."
+          ],
+          "wrong": [
+            {
+              "answer": "Longer arms help students write multiplication answers faster.",
+              "feedback": "Writing speed on a small sheet of paper comes from practice with math facts, not arm length."
+            },
+            {
+              "answer": "Doing multiplication stretches arm bones.",
+              "feedback": "Math practice cannot physically lengthen bones—both grow as age increases."
+            },
+            {
+              "answer": "Teachers assign harder math only to tall students.",
+              "feedback": "Math curriculum follows grade level and age, not height."
+            }
+          ]
+        }
+      ],
+      "mentor": "Ask 'What third thing could be changing BOTH at the same time?'—nine times out of ten, that question uncovers the hidden factor right away."
+    },
+    {
+      "heading": "Judging whether a conclusion is justified",
+      "read": [
+        "How CAN researchers prove causation? By running a **controlled experiment** with **random assignment**: randomly splitting subjects into two groups, changing only one factor for the treatment group, and keeping all other conditions balanced.",
+        "When you judge a conclusion from data, check three things:\n- **Pattern:** Does the data actually show a positive, negative, or zero association?\n- **Causation:** Did they run a randomized controlled experiment, or did they observe existing pairs? Without random assignment, only report **association**.\n- **Group studied:** Does the claim stick to the group in the study, or stretch to everyone everywhere?"
+      ],
+      "model": {
+        "caption": "Three-point check for judging any data conclusion",
+        "rows": [
+          ["Check", "Justified when…", "Overreaches when…"],
+          ["1. Pattern", "Matches the real direction (positive, negative, none)", "Claims a strong trend from scattered or zero-trend points"],
+          ["2. Cause vs. link", "Says 'causes' ONLY after a randomized experiment", "Says 'causes' or 'makes' from an observational survey"],
+          ["3. Group studied", "Applies to the people/items actually studied", "Claims 'every kid in the country' from 25 local volunteers"]
+        ]
+      },
+      "example": {
+        "problem": "A school observes 120 eighth graders' sleep hours and morning quiz scores and finds a positive association. Judge two conclusions: (A) 'Among these 120 eighth graders, getting more sleep is associated with higher quiz scores.' (B) 'Sleeping 9 hours causes every teenager in the country to get an A.'",
+        "steps": [
+          {
+            "say": "Check (A): It uses 'associated with' (no causal claim) and stays within 'these 120 eighth graders'.",
+            "why": "Both the wording and the group match what an observational survey can support."
+          },
+          {
+            "say": "Check (B): It claims 'causes' from observational data (without ruling out hidden factors like stress or homework load) AND stretches to 'every teenager in the country'.",
+            "why": "Two overreaches: claiming causation without an experiment, and generalizing far past one school's sample."
+          },
+          {
+            "say": "Verdict: Conclusion (A) is justified; Conclusion (B) is not justified.",
+            "why": "Honest data conclusions fit both the study method and the sample."
+          }
+        ],
+        "answer": "Conclusion (A) is justified; Conclusion (B) is not justified."
+      },
+      "try_it": [
+        {
+          "question": "A track coach randomly splits 40 sprinters into two equal groups: Group A does dynamic warm-ups before sprints, while Group B sits quietly. Every runner wears the same shoes on the same track, and Group A averages 0.4 seconds faster. Which conclusion is justified?",
+          "kind": "multiple_choice",
+          "choices": [
+            "For these 40 sprinters, doing dynamic warm-ups caused faster sprint times than sitting quietly.",
+            "No causal conclusion is possible because sprint times are numerical.",
+            "Dynamic warm-ups guarantee a world record for every athlete in all sports.",
+            "There is no difference between Group A and Group B."
+          ],
+          "answer": "For these 40 sprinters, doing dynamic warm-ups caused faster sprint times than sitting quietly.",
+          "hints": [
+            "Notice the words 'randomly splits'—is this an observational survey or a controlled experiment?",
+            "Does the right choice also stick sensibly to the sprinters studied?"
+          ],
+          "solution": [
+            "Randomly assigning runners into treatment (dynamic warm-up) and control (sitting quietly) groups balances out hidden factors like natural speed.",
+            "Therefore, a causal conclusion for these sprinters is justified—without stretching to 'every athlete in all sports'."
+          ],
+          "wrong": [
+            {
+              "answer": "No causal conclusion is possible because sprint times are numerical.",
+              "feedback": "Numerical measurements work great in experiments! Random assignment is what allows causal conclusions."
+            },
+            {
+              "answer": "Dynamic warm-ups guarantee a world record for every athlete in all sports.",
+              "feedback": "That stretches far beyond 40 sprinters and exaggerates a 0.4-second improvement."
+            },
+            {
+              "answer": "There is no difference between Group A and Group B.",
+              "feedback": "Group A averaged 0.4 seconds faster, which is a real difference in sprint races."
+            }
+          ]
+        },
+        {
+          "question": "A blogger surveys 35 shoppers at a comic shop and finds that customers who buy more comics also spend more on snacks, concluding: 'Reading comics makes every middle schooler hungrier.' What is wrong with this conclusion?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Both: the survey is observational (so it cannot prove reading comics causes hunger) AND comic-shop shoppers do not represent all middle schoolers.",
+            "Nothing is wrong—35 people is enough to prove causation for everyone.",
+            "Only the sample size is too small; if she surveyed 350 comic shoppers, it would prove comics cause hunger.",
+            "Snack spending and comic purchases cannot both be numerical."
+          ],
+          "answer": "Both: the survey is observational (so it cannot prove reading comics causes hunger) AND comic-shop shoppers do not represent all middle schoolers.",
+          "hints": [
+            "Check two things: (1) Was there a randomized experiment? (2) Were all middle schoolers sampled?",
+            "Could spending more time inside the shop (or having more pocket money) be a hidden factor?"
+          ],
+          "solution": [
+            "First, observing shoppers shows an association (likely driven by time spent in the store or spending money), not causation.",
+            "Second, 35 comic-shop visitors are not a random sample of all middle schoolers."
+          ],
+          "wrong": [
+            {
+              "answer": "Nothing is wrong—35 people is enough to prove causation for everyone.",
+              "feedback": "Observational surveys never prove causation, no matter the wording, and comic-shop shoppers are a biased group for 'all middle schoolers'."
+            },
+            {
+              "answer": "Only the sample size is too small; if she surveyed 350 comic shoppers, it would prove comics cause hunger.",
+              "feedback": "Even 35,000 observational surveys still cannot separate hidden factors like pocket money or time in the shop without an experiment."
+            },
+            {
+              "answer": "Snack spending and comic purchases cannot both be numerical.",
+              "feedback": "Dollars spent on snacks and number of comics bought are both numerical variables."
+            }
+          ]
+        }
+      ],
+      "mentor": "Random assignment is the key: without an experiment that randomly assigns groups, stick to 'associated' and never jump to 'causes'!"
+    }
+  ],
+  "mistake": {
+    "problem": "Sam read a table of (tutoring hours per month, math test score) for 20 students: (0, 92), (1, 88), (2, 81), (3, 75), (4, 68).",
+    "work": [
+      "As tutoring hours go up (0 → 4), test scores go down (92 → 68).",
+      "Pattern: negative association.",
+      "Sam concluded: 'Tutoring hurts your math grade! Going to tutoring causes test scores to drop!'"
+    ],
+    "what_went_wrong": "Sam got the association right (negative), then flipped the cause backward! Students don't lose points because of tutoring—students who are already struggling with a hard unit sign up for more hours of tutoring.",
+    "fix": "Report the association honestly and check the direction: 'More tutoring hours are associated with lower test scores here, likely because students needing extra help attend more tutoring.'"
+  },
+  "summary": [
+    "An association means two variables change together; causation means one directly forces the other to change.",
+    "Observational data cannot prove causation on its own—watch for confounding variables (hidden third factors driving both) and reversed cause.",
+    "A justified conclusion uses association language for observational data, reserves 'causes' for randomized controlled experiments, and stays faithful to the group studied."
+  ],
+  "faith": "Honest thinking means checking the evidence before jumping to a cause—as Proverbs 14:15 reminds us, the prudent give thought to their steps.",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A town finds a positive association between weekly library checkouts and weekly raincoat sales. Which statement is right?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Library checkouts and raincoat sales are positively associated, likely because rainy weather keeps people indoors reading and wearing raincoats.",
+        "Borrowing library books causes rainstorms.",
+        "Buying a raincoat makes people read more books.",
+        "There is no association if one does not cause the other."
+      ],
+      "answer": "Library checkouts and raincoat sales are positively associated, likely because rainy weather keeps people indoors reading and wearing raincoats.",
+      "hints": [
+        "Can two variables have a real association even when neither causes the other?",
+        "What weather condition encourages both indoor reading and raincoat shopping?"
+      ],
+      "solution": [
+        "Two variables can have a clear positive association without direct causation when a hidden factor (rainy weather) drives both."
+      ],
+      "wrong": [
+        {
+          "answer": "Borrowing library books causes rainstorms.",
+          "feedback": "Library books don't affect the weather—rainy days are the hidden factor behind both."
+        },
+        {
+          "answer": "Buying a raincoat makes people read more books.",
+          "feedback": "Neither action causes the other; rainy weather drives both up together."
+        },
+        {
+          "answer": "There is no association if one does not cause the other.",
+          "feedback": "An association can be very real even without causation! Association means they change together."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Across the 12 months of the year, a town sees a positive association between the number of swimming lessons offered and the number of mosquito bites reported. What is the most likely hidden factor?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Warm summer weather, when outdoor pools open and mosquitoes are most active",
+        "Chlorine in swimming pools attracts mosquitoes all year",
+        "Mosquitoes teach swimming lessons",
+        "People swim to get more mosquito bites"
+      ],
+      "answer": "Warm summer weather, when outdoor pools open and mosquitoes are most active",
+      "hints": [
+        "What changes across the 12 months of the year that affects both swimming and mosquitoes?",
+        "Think about the seasons."
+      ],
+      "solution": [
+        "Warm summer weather increases both outdoor swimming lessons and mosquito activity—making summer season the confounding variable."
+      ],
+      "wrong": [
+        {
+          "answer": "Chlorine in swimming pools attracts mosquitoes all year",
+          "feedback": "Mosquitoes thrive in warm weather, not in winter chlorinated indoor pools—the seasonal temperature is the shared driver."
+        },
+        {
+          "answer": "Mosquitoes teach swimming lessons",
+          "feedback": "Look for a real-world third factor that increases both swimming lessons and mosquito bites."
+        },
+        {
+          "answer": "People swim to get more mosquito bites",
+          "feedback": "Both events increase during the warm summer months rather than one causing the other."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A survey of 80 cyclists shows that riders who own bike helmets with brighter colors also log more miles per week. Which conclusion is justified?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Among these 80 cyclists, brighter helmet color is associated with more weekly miles.",
+        "Painting an old helmet bright neon will cause any cyclist to ride twice as far.",
+        "Bright helmet colors give riders extra leg strength.",
+        "Every cyclist in the world with a dark helmet rides fewer miles."
+      ],
+      "answer": "Among these 80 cyclists, brighter helmet color is associated with more weekly miles.",
+      "hints": [
+        "Look for a conclusion that reports the link without claiming paint causes mileage.",
+        "Notice which choice stays within the 80 surveyed cyclists."
+      ],
+      "solution": [
+        "Serious road cyclists often buy bright safety gear AND ride long distances (confounding factor: riding experience/safety focus).",
+        "Stating that bright helmets and weekly miles are associated among these 80 cyclists is accurate and honest."
+      ],
+      "wrong": [
+        {
+          "answer": "Painting an old helmet bright neon will cause any cyclist to ride twice as far.",
+          "feedback": "Helmet color does not force anyone's legs to pedal farther—that mistakes association for causation."
+        },
+        {
+          "answer": "Bright helmet colors give riders extra leg strength.",
+          "feedback": "Paint color has no physical effect on muscle strength."
+        },
+        {
+          "answer": "Every cyclist in the world with a dark helmet rides fewer miles.",
+          "feedback": "A survey of 80 cyclists cannot make an absolute rule about every cyclist in the world."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A clinic logs (number of cough drops eaten that day, throat soreness rating 1–10) and finds a positive association: people who ate more cough drops reported worse sore throats. Which explanation makes the most sense?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Reverse direction: having a worse sore throat leads people to eat more cough drops, not the other way around.",
+        "Cough drops cause sore throats.",
+        "Because the association is positive, eating zero cough drops guarantees zero sore throats.",
+        "There must be a calculation mistake whenever medicine is positively associated with symptoms."
+      ],
+      "answer": "Reverse direction: having a worse sore throat leads people to eat more cough drops, not the other way around.",
+      "hints": [
+        "Who reaches for a pack of cough drops—someone feeling fine, or someone with a really scratchy throat?",
+        "Check whether Y causes X here instead of X causing Y."
+      ],
+      "solution": [
+        "People with worse sore throats eat more cough drops to feel better.",
+        "That creates a positive association where the symptom causes the treatment (reverse direction), rather than cough drops causing sore throats."
+      ],
+      "wrong": [
+        {
+          "answer": "Cough drops cause sore throats.",
+          "feedback": "Think about the order in real life: people take cough drops AFTER their throat hurts."
+        },
+        {
+          "answer": "Because the association is positive, eating zero cough drops guarantees zero sore throats.",
+          "feedback": "Even without cough drops, viruses still cause sore throats—association does not mean causation."
+        },
+        {
+          "answer": "There must be a calculation mistake whenever medicine is positively associated with symptoms.",
+          "feedback": "Sick people naturally take more medicine, so a positive association between symptoms and medicine happens all the time without any math error."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A survey of families with school-age children logs (number of musical instruments in the home, student math score): (0, 74), (1, 79), (2, 85), (3, 89), (4, 93). A headline says: 'Buying four instruments makes kids better at math!' Which analysis is accurate?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The table shows a positive association, yet buying instruments doesn't directly cause math skill—family income, home study support, or music lessons are likely hidden factors.",
+        "The table shows a negative association, so instruments hurt math scores.",
+        "The headline is proven because the points go up steadily by 4 or 5 points each step.",
+        "The table shows no association."
+      ],
+      "answer": "The table shows a positive association, yet buying instruments doesn't directly cause math skill—family income, home study support, or music lessons are likely hidden factors.",
+      "hints": [
+        "First describe the table's trend as x goes from 0 to 4: 74, 79, 85, 89, 93.",
+        "Then ask: if a family leaves four dusty guitars in a closet, does their child automatically learn algebra?"
+      ],
+      "solution": [
+        "Step 1: As instruments go from 0 to 4, math scores climb steadily from 74 to 93 (positive linear association).",
+        "Step 2: Merely owning instruments does not cause higher math scores; hidden factors like household resources, tutoring, or music training are likely behind both."
+      ],
+      "wrong": [
+        {
+          "answer": "The table shows a negative association, so instruments hurt math scores.",
+          "feedback": "Math scores rise from 74 to 93 as instruments go from 0 to 4, which is a positive association."
+        },
+        {
+          "answer": "The headline is proven because the points go up steadily by 4 or 5 points each step.",
+          "feedback": "Even a super steady straight-line association in observational data never proves causation by itself."
+        },
+        {
+          "answer": "The table shows no association.",
+          "feedback": "74 → 79 → 85 → 89 → 93 is a strong upward trend."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school garden club wants to prove whether compost actually causes tomato plants to grow taller. Which study design justifies a causal conclusion?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Plant 20 identical seedlings in matching pots, randomly pick 10 to receive compost and 10 to receive plain soil with the same sun and water, and compare heights.",
+        "Visit 20 backyards around town, measure tomato plants, and ask homeowners whether they used compost.",
+        "Give compost only to the sunny south beds and plain soil to the shady north beds.",
+        "Ask 50 gardeners in a survey whether they think compost helps."
+      ],
+      "answer": "Plant 20 identical seedlings in matching pots, randomly pick 10 to receive compost and 10 to receive plain soil with the same sun and water, and compare heights.",
+      "hints": [
+        "To isolate compost as the cause, every other factor (sunlight, water, soil) must be balanced.",
+        "Which option uses random assignment and keeps sunlight and water equal?"
+      ],
+      "solution": [
+        "Randomly assigning matching seedlings to compost vs. plain soil while keeping sun and water identical removes confounding factors like extra sun or better watering.",
+        "Only a randomized controlled experiment justifies a causal claim."
+      ],
+      "wrong": [
+        {
+          "answer": "Visit 20 backyards around town, measure tomato plants, and ask homeowners whether they used compost.",
+          "feedback": "That is an observational study—gardeners who buy compost might also water more carefully or have sunnier yards."
+        },
+        {
+          "answer": "Give compost only to the sunny south beds and plain soil to the shady north beds.",
+          "feedback": "Putting compost only in the sunny beds mixes up compost with sunlight—you wouldn't know which one caused taller plants!"
+        },
+        {
+          "answer": "Ask 50 gardeners in a survey whether they think compost helps.",
+          "feedback": "Surveying opinions does not test causation with controlled measurements."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A middle school wellness survey of 140 students logs (hours of late-night screen time, tardies per month) and finds a positive association. Which conclusion is MOST justified?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Among these 140 students, more late-night screen time is associated with more tardies, though hidden factors like bedtime routines or early bus schedules may also contribute.",
+        "Taking away screens will eliminate 100% of tardies at every middle school.",
+        "Being tardy causes students to buy more phones.",
+        "Late-night screen time and tardies have a negative association."
+      ],
+      "answer": "Among these 140 students, more late-night screen time is associated with more tardies, though hidden factors like bedtime routines or early bus schedules may also contribute.",
+      "hints": [
+        "Check the direction first: positive association means more screen time goes with MORE tardies.",
+        "Pick the conclusion that avoids overpromising causation and respects the 140-student survey."
+      ],
+      "solution": [
+        "A positive association means higher screen hours pair with higher tardy counts in these 140 students.",
+        "Because it is an observational survey, noting the association and recognizing possible hidden factors is the most justified conclusion."
+      ],
+      "wrong": [
+        {
+          "answer": "Taking away screens will eliminate 100% of tardies at every middle school.",
+          "feedback": "Even if screen time plays a role, cars break down, alarms fail, and bus schedules vary—observational surveys cannot promise 100% elimination everywhere."
+        },
+        {
+          "answer": "Being tardy causes students to buy more phones.",
+          "feedback": "Tardiness does not force anyone to purchase a phone."
+        },
+        {
+          "answer": "Late-night screen time and tardies have a negative association.",
+          "feedback": "The survey found a positive association (both go up together), not a negative one."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why doesn't a nearly perfect straight line on a scatter plot of observational data prove that x causes y?",
+      "kind": "multiple_choice",
+      "choices": [
+        "A hidden confounding variable can drive both x and y along very clean straight lines at the same time—or y could be causing x.",
+        "Because straight lines only apply to geometry, not statistics.",
+        "Because observational data can never show a strong positive or negative pattern.",
+        "Only curved scatter plots can show causation."
+      ],
+      "answer": "A hidden confounding variable can drive both x and y along very clean straight lines at the same time—or y could be causing x.",
+      "hints": [
+        "Think about two quantities that both grow linearly with age or time (like shoe size and height, or years since 2010 and phone speed).",
+        "How tightly do two variables driven by the same third clock line up?"
+      ],
+      "solution": [
+        "Two variables driven by the same third factor (like age, season, or city size) can line up in a tight straight line without one ever causing the other.",
+        "Strength of association tells how closely points follow a pattern; study design (random assignment) tells whether x causes y."
+      ],
+      "wrong": [
+        {
+          "answer": "Because straight lines only apply to geometry, not statistics.",
+          "feedback": "Lines of fit are central in statistics—the catch is that closeness to a line measures association strength, not causation."
+        },
+        {
+          "answer": "Because observational data can never show a strong positive or negative pattern.",
+          "feedback": "Observational data often shows very strong patterns (like temperature and daylight hours); it still cannot prove causation alone."
+        },
+        {
+          "answer": "Only curved scatter plots can show causation.",
+          "feedback": "Both linear and nonlinear patterns can come from causation OR from hidden factors—shape alone doesn't prove cause."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Maya plots (number of baby teeth lost so far, height in inches) for children ages 5 to 12 and says: 'Losing teeth makes kids grow taller!' What mistake did Maya make?",
+      "kind": "multiple_choice",
+      "choices": [
+        "She mistook an association caused by a hidden factor (age) for direct causation.",
+        "She used a scatter plot instead of a two-way table for numerical data.",
+        "She mixed up positive association and negative association.",
+        "She forgot to compute the grand total."
+      ],
+      "answer": "She mistook an association caused by a hidden factor (age) for direct causation.",
+      "hints": [
+        "Both losing baby teeth and growing taller happen as children get older.",
+        "Did losing a tooth physically stretch a child's legs, or did age drive both?"
+      ],
+      "solution": [
+        "Both variables (teeth lost and height) are numerical, so a scatter plot is right, and they do have a positive association.",
+        "Maya's mistake is claiming causation: age is the confounding variable driving both teeth lost and height."
+      ],
+      "wrong": [
+        {
+          "answer": "She used a scatter plot instead of a two-way table for numerical data.",
+          "feedback": "Number of teeth lost and height in inches are both numerical, so a scatter plot is the right display."
+        },
+        {
+          "answer": "She mixed up positive association and negative association.",
+          "feedback": "As children age, both teeth lost and height increase together (positive association)."
+        },
+        {
+          "answer": "She forgot to compute the grand total.",
+          "feedback": "Grand totals belong to two-way tables, not scatter plots."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Paired data tracks (side length of a square tile in inches, area of the tile in square inches): (2, 4), (4, 16), (6, 36), (8, 64), (10, 100). Which best describes the association?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Positive and nonlinear",
+        "Positive and linear",
+        "Negative and nonlinear",
+        "No association"
+      ],
+      "answer": "Positive and nonlinear",
+      "hints": [
+        "Check whether y goes up or down as x increases from 2 to 10.",
+        "Check the jumps in y for each +2 step in x: +12, +20, +28, +36. Are those jumps constant or growing?"
+      ],
+      "solution": [
+        "As side length x rises from 2 to 10, area y rises from 4 to 100 (positive).",
+        "The increases (+12, +20, +28, +36) grow larger every step instead of staying constant, so the relationship is curved (nonlinear)."
+      ],
+      "wrong": [
+        {
+          "answer": "Positive and linear",
+          "feedback": "Check the jumps: +12, +20, +28, +36. Because the rate of increase keeps growing, the graph curves upward (nonlinear)."
+        },
+        {
+          "answer": "Negative and nonlinear",
+          "feedback": "Area goes UP from 4 to 100 as side length grows, making the direction positive."
+        },
+        {
+          "answer": "No association",
+          "feedback": "Area follows an exact curved formula (y = x^2), which is a strong association."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A wildlife club logs (wing span in cm, flight speed in km/h) for birds at a park: (15, 22), (16, 24), (17, 23), (18, 25), (62, 58), (64, 61), (65, 59), (66, 62). What feature appears in this paired data?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Two clusters (small songbirds around 15–18 cm and large hawks around 62–66 cm) separated by a wide gap",
+        "A negative association where larger birds fly slower",
+        "One single cluster with no gaps",
+        "No association at all"
+      ],
+      "answer": "Two clusters (small songbirds around 15–18 cm and large hawks around 62–66 cm) separated by a wide gap",
+      "hints": [
+        "Look at the wingspans: 15–18 cm, then nothing between 18 and 62, then 62–66 cm.",
+        "When points pack tightly in two separate regions with an empty span between them, what is that called?"
+      ],
+      "solution": [
+        "Four points pack tightly around (15–18 cm, 22–25 km/h) and four points pack tightly around (62–66 cm, 58–62 km/h).",
+        "Between 18 cm and 62 cm there is an empty gap, forming two distinct clusters."
+      ],
+      "wrong": [
+        {
+          "answer": "A negative association where larger birds fly slower",
+          "feedback": "The larger-wingspan group flies around 60 km/h while the smaller group flies around 23 km/h—speed rises with wingspan."
+        },
+        {
+          "answer": "One single cluster with no gaps",
+          "feedback": "There is a huge gap from 18 cm to 62 cm with zero points."
+        },
+        {
+          "answer": "No association at all",
+          "feedback": "The larger birds clearly fly faster overall, and the points form two clear clusters."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A magazine analyzes 500 cities and reports: 'Cities with more coffee shops also have more bike lanes (strong positive association). Therefore, opening 10 new coffee shops in any town will cause the city to build more bike lanes.' Which critique catches EVERY flaw in this argument?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Observational city data shows association, not causation: hidden factors like city population, walkable layout, or commuter culture can drive both, and bike-friendly streets could also attract coffee shops (reverse direction)—so adding coffee shops won't force bike lanes to appear.",
+        "The only flaw is that 500 cities is too few cities; surveying 5,000 cities would prove coffee shops cause bike lanes.",
+        "Because the association is strong and positive, opening coffee shops probably causes bike lanes, except maybe in rainy cities.",
+        "Coffee shops and bike lanes are categorical variables, so they cannot be compared on a scatter plot."
+      ],
+      "answer": "Observational city data shows association, not causation: hidden factors like city population, walkable layout, or commuter culture can drive both, and bike-friendly streets could also attract coffee shops (reverse direction)—so adding coffee shops won't force bike lanes to appear.",
+      "hints": [
+        "Check three things: (1) Can observational city data prove causation? (2) What hidden city traits create both coffee shops and bike lanes? (3) Could the arrow run from bike-friendly streets to coffee shops?",
+        "Pick the critique that explains association vs. causation, confounding variables, AND reverse direction."
+      ],
+      "solution": [
+        "First, observing 500 cities gives observational data (association only, no randomized experiment).",
+        "Second, confounding variables like city population, budget, or active commuter culture increase both coffee shops and bike lanes.",
+        "Third, bike-friendly neighborhoods attract foot and bike traffic, encouraging cafes to open there (reverse direction).",
+        "So opening 10 coffee shops will not force a city to build bike lanes."
+      ],
+      "wrong": [
+        {
+          "answer": "The only flaw is that 500 cities is too few cities; surveying 5,000 cities would prove coffee shops cause bike lanes.",
+          "feedback": "500 cities is a huge sample, and adding 4,500 more cities still gives observational data that cannot rule out hidden factors."
+        },
+        {
+          "answer": "Because the association is strong and positive, opening coffee shops probably causes bike lanes, except maybe in rainy cities.",
+          "feedback": "No matter how strong a positive association is, observational data never proves that opening coffee shops causes bike lanes."
+        },
+        {
+          "answer": "Coffee shops and bike lanes are categorical variables, so they cannot be compared on a scatter plot.",
+          "feedback": "Number of coffee shops and number of bike lanes (or miles of bike lanes) are numerical counts, so a scatter plot is completely valid—the mistake is the causal conclusion."
+        }
+      ]
+    }
+  ]
+}
