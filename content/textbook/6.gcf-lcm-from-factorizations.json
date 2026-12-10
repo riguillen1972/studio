@@ -1,0 +1,729 @@
+{
+  "version": 2,
+  "skill_id": "6.gcf-lcm-from-factorizations",
+  "title": "GCF and LCM from Prime Factorizations",
+  "hook": "The school marching band is organizing 360 drumsticks and 504 practice pads into matching kits, and three stadium lights blink every 24, 36, and 60 seconds. Listing every factor of 360 and 504 or skip-counting by 60 dozens of times takes forever. How can prime factorizations written with exponents reveal both the GCF and the LCM right away?",
+  "goal": "I can find the GCF and LCM of two or three numbers using their prime factorizations written with exponents.",
+  "vocabulary": [
+    {
+      "term": "prime factorization",
+      "meaning": "writing a whole number as a product of prime numbers with exponents",
+      "example": "72 = 2^3 × 3^2."
+    },
+    {
+      "term": "greatest common factor (GCF)",
+      "meaning": "the largest whole number that divides two or more numbers evenly",
+      "example": "The GCF of 2^3 × 3 and 2^2 × 3^2 is 2^2 × 3 = 12."
+    },
+    {
+      "term": "least common multiple (LCM)",
+      "meaning": "the smallest nonzero whole number that is a multiple of two or more numbers",
+      "example": "The LCM of 2^3 × 3 and 2^2 × 3^2 is 2^3 × 3^2 = 72."
+    },
+    {
+      "term": "shared prime factor",
+      "meaning": "a prime base that appears in every number's prime factorization",
+      "example": "In 2^3 × 3 × 5 and 2 × 3^2 × 7, the shared prime factors are 2 and 3."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Which is the prime factorization of 90?",
+      "kind": "multiple_choice",
+      "choices": [
+        "2 × 3^2 × 5",
+        "2^2 × 3 × 5",
+        "2 × 9 × 5",
+        "3^2 × 10"
+      ],
+      "answer": "2 × 3^2 × 5",
+      "hints": [
+        "Start by splitting 90 into 9 × 10.",
+        "Break both 9 and 10 into prime numbers."
+      ],
+      "solution": [
+        "90 = 9 × 10.",
+        "9 = 3 × 3 = 3^2 and 10 = 2 × 5.",
+        "In order from least to greatest: 2 × 3^2 × 5."
+      ],
+      "wrong": [
+        {
+          "answer": "2^2 × 3 × 5",
+          "feedback": "Multiply back to check: 4 × 3 × 5 = 60, not 90."
+        },
+        {
+          "answer": "2 × 9 × 5",
+          "feedback": "9 is composite (3 × 3), so keep splitting until every base is prime."
+        },
+        {
+          "answer": "3^2 × 10",
+          "feedback": "10 is composite (2 × 5). Every factor in a prime factorization must be prime."
+        }
+      ]
+    },
+    {
+      "question": "Find the LCM of 8 and 10.",
+      "kind": "numeric",
+      "answer": "40",
+      "hints": [
+        "List multiples of the larger number: 10, 20, 30…",
+        "Stop at the first multiple that 8 divides evenly."
+      ],
+      "solution": [
+        "Multiples of 10: 10, 20, 30, 40…",
+        "8 divides 40 evenly (8 × 5 = 40), so the LCM is 40."
+      ],
+      "wrong": [
+        {
+          "answer": "80",
+          "feedback": "80 is a common multiple, yet there is a smaller multiple shared by 8 and 10."
+        },
+        {
+          "answer": "2",
+          "feedback": "2 is the GCF (greatest common factor), not the least common multiple."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Finding the GCF with exponents",
+      "read": [
+        "Think of a number's prime factorization as the bag of prime building blocks inside it. Any **common factor** of two numbers can only use prime blocks that are inside **both** numbers, and no more copies of a prime than the smaller bag holds.",
+        "That gives a clean rule for the **GCF from prime factorizations**: keep **only the shared primes** (primes appearing in EVERY number), and for each shared prime pick the **smallest exponent**. Then multiply.",
+        "Watch two quick cases: if a prime has no written exponent, its exponent is `1` (so `3` means `3^1`). And if two numbers have **no** shared primes at all, their GCF is `1`!"
+      ],
+      "model": {
+        "caption": "GCF of 2^3 × 3^2 × 5 (360) and 2^2 × 3^3 × 7 (756)",
+        "rows": [
+          ["Prime base", "In 360", "In 756", "Keep for GCF?"],
+          ["2", "2^3", "2^2", "Yes, smallest exponent: 2^2"],
+          ["3", "3^2", "3^3", "Yes, smallest exponent: 3^2"],
+          ["5", "5^1", "none", "No, not shared"],
+          ["7", "none", "7^1", "No, not shared"],
+          ["GCF", "—", "—", "2^2 × 3^2 = 4 × 9 = 36"]
+        ]
+      },
+      "example": {
+        "problem": "Find the GCF of 2^4 × 3 × 5^2 and 2^2 × 3^2 × 7.",
+        "steps": [
+          {
+            "say": "List the prime bases that appear in BOTH numbers: 2 and 3.",
+            "why": "5 is only in the first number and 7 is only in the second, so neither can divide both numbers."
+          },
+          {
+            "say": "Compare the exponents of 2: 2^4 and 2^2. Pick the smaller exponent, 2^2.",
+            "why": "Both numbers contain at least two 2s, while the second number doesn't have four 2s."
+          },
+          {
+            "say": "Compare the exponents of 3: 3^1 and 3^2. Pick the smaller exponent, 3^1 (or 3).",
+            "why": "Remember an unwritten exponent is 1, and 1 is smaller than 2."
+          },
+          {
+            "say": "Multiply the kept powers: 2^2 × 3 = 4 × 3 = 12.",
+            "why": "Multiplying the shared prime powers gives the GCF as a whole number."
+          }
+        ],
+        "answer": "The GCF is 2^2 × 3 = 12."
+      },
+      "try_it": [
+        {
+          "question": "Two numbers have prime factorizations 2^3 × 3^2 × 5 and 2^2 × 3 × 5^2. What is their GCF as a whole number?",
+          "kind": "numeric",
+          "answer": "60",
+          "hints": [
+            "Which primes appear in both numbers? All three: 2, 3, and 5.",
+            "Pick the smallest exponent for each prime: 2^2 × 3 × 5, then multiply."
+          ],
+          "solution": [
+            "Shared primes: 2, 3, and 5.",
+            "Smallest exponents: 2^2, 3^1, and 5^1.",
+            "GCF = 2^2 × 3 × 5 = 4 × 3 × 5 = 60."
+          ],
+          "wrong": [
+            {
+              "answer": "12",
+              "feedback": "Both numbers also share a factor of 5! Include 5^1 in your product."
+            },
+            {
+              "answer": "180",
+              "feedback": "For the GCF, pick the SMALLER exponent on 3 (3^1, not 3^2)."
+            },
+            {
+              "answer": "1800",
+              "feedback": "1,800 is the LCM (largest exponents), not the GCF (smallest exponents)."
+            }
+          ]
+        },
+        {
+          "question": "Find the GCF of 2^4 × 5 × 7 and 2^2 × 3^2 × 5.",
+          "kind": "numeric",
+          "answer": "20",
+          "hints": [
+            "Check which prime bases appear in BOTH factorizations.",
+            "Only 2 and 5 are shared. Take the smaller exponent on each."
+          ],
+          "solution": [
+            "Shared primes: 2 and 5 (3 and 7 appear in only one number).",
+            "Smallest exponents: 2^2 and 5.",
+            "GCF = 2^2 × 5 = 4 × 5 = 20."
+          ],
+          "wrong": [
+            {
+              "answer": "140",
+              "feedback": "7 is not in the second number, so leave 7 out of the GCF."
+            },
+            {
+              "answer": "80",
+              "feedback": "Use the smaller exponent on 2 (2^2, not 2^4)."
+            }
+          ]
+        }
+      ],
+      "mentor": "For the GCF, think 'strict club': a prime only gets in if BOTH numbers have it, and you take the smaller exponent."
+    },
+    {
+      "heading": "Finding the LCM with exponents",
+      "read": [
+        "Now flip the question: what does a **common multiple** need? To be a multiple of both numbers, it must hold **every** prime block from the first number **and** every prime block from the second number.",
+        "That gives the rule for the **LCM from prime factorizations**: include **every prime** that appears in EITHER number, and for each prime pick the **largest exponent**. Then multiply.",
+        "Don't **add** the exponents! If one number has `2^3` and the other has `2^2`, `2^3` already contains three `2`s—more than enough to cover two `2`s—so you pick `2^3`, not `2^5`."
+      ],
+      "model": {
+        "caption": "Comparing GCF and LCM for 2^3 × 3 (24) and 2 × 3^2 × 5 (90)",
+        "rows": [
+          ["Measure", "Which primes?", "Which exponent?", "Result"],
+          ["GCF", "Only shared primes (2, 3)", "Smallest exponent", "2^1 × 3^1 = 6"],
+          ["LCM", "Every prime in either (2, 3, 5)", "Largest exponent", "2^3 × 3^2 × 5 = 360"]
+        ]
+      },
+      "example": {
+        "problem": "Find the LCM of 2^3 × 3 and 2 × 3^2 × 5.",
+        "steps": [
+          {
+            "say": "List every prime base that appears in either number: 2, 3, and 5.",
+            "why": "Every prime factor from both numbers must be inside a common multiple."
+          },
+          {
+            "say": "For 2, compare 2^3 and 2^1: pick the larger exponent, 2^3.",
+            "why": "2^3 covers both three 2s and one 2."
+          },
+          {
+            "say": "For 3, compare 3^1 and 3^2: pick the larger exponent, 3^2. Keep 5^1.",
+            "why": "A multiple of the second number needs at least two 3s and one 5."
+          },
+          {
+            "say": "Multiply: 2^3 × 3^2 × 5 = 8 × 9 × 5 = 360.",
+            "why": "Check: 360 ÷ 24 = 15 and 360 ÷ 90 = 4, with no smaller multiple possible. ✓"
+          }
+        ],
+        "answer": "The LCM is 2^3 × 3^2 × 5 = 360."
+      },
+      "try_it": [
+        {
+          "question": "Which expression gives the LCM of 2^2 × 3 × 5 and 2 × 3^3 × 7?",
+          "kind": "multiple_choice",
+          "choices": [
+            "2^2 × 3^3 × 5 × 7",
+            "2 × 3",
+            "2^3 × 3^4 × 5 × 7",
+            "2^2 × 3^3"
+          ],
+          "answer": "2^2 × 3^3 × 5 × 7",
+          "hints": [
+            "The LCM needs EVERY prime that appears in either number: 2, 3, 5, and 7.",
+            "Pick the larger exponent for each prime—do not add the exponents."
+          ],
+          "solution": [
+            "All primes present: 2, 3, 5, 7.",
+            "Largest exponents: 2^2, 3^3, 5, 7.",
+            "LCM = 2^2 × 3^3 × 5 × 7."
+          ],
+          "wrong": [
+            {
+              "answer": "2 × 3",
+              "feedback": "2 × 3 is the GCF (shared primes, smallest exponents). The LCM uses all primes and the largest exponents."
+            },
+            {
+              "answer": "2^3 × 3^4 × 5 × 7",
+              "feedback": "Pick the LARGER exponent on 2 and 3 rather than adding the exponents together."
+            },
+            {
+              "answer": "2^2 × 3^3",
+              "feedback": "Don't leave out 5 and 7! Every prime from either number must be in the LCM."
+            }
+          ]
+        },
+        {
+          "question": "Find the LCM of 2^3 × 3^2 and 2^2 × 5 as a whole number.",
+          "kind": "numeric",
+          "answer": "360",
+          "hints": [
+            "Include all primes: 2, 3, and 5, with the largest exponent for each.",
+            "Multiply 2^3 × 3^2 × 5 = 8 × 9 × 5."
+          ],
+          "solution": [
+            "Primes: 2, 3, 5.",
+            "Largest exponents: 2^3, 3^2, 5.",
+            "LCM = 8 × 9 × 5 = 360."
+          ],
+          "wrong": [
+            {
+              "answer": "4",
+              "feedback": "4 is the GCF. For the LCM, use every prime and the largest exponent on each."
+            },
+            {
+              "answer": "72",
+              "feedback": "72 leaves out the factor of 5 from the second number."
+            },
+            {
+              "answer": "180",
+              "feedback": "Use the larger exponent on 2: 2^3 = 8, not 2^2 = 4."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice the opposite rule: GCF takes shared primes and smallest exponents; LCM takes ALL primes and largest exponents—and never adds exponents!"
+    },
+    {
+      "heading": "Three numbers and factoring first",
+      "read": [
+        "The exact same exponent rules work for **three numbers**! For the **GCF** of three numbers, a prime must appear in **all three** factorizations (use the smallest of the three exponents). For the **LCM**, include **every** prime from any of the three numbers (use the largest exponent).",
+        "If the numbers are given as ordinary whole numbers like `36`, `54`, and `90`, write each number's **prime factorization** first, line up the matching prime bases, and then read off the GCF or LCM."
+      ],
+      "model": {
+        "caption": "GCF and LCM of three numbers: 24, 36, and 60",
+        "rows": [
+          ["Number", "Prime factorization", "Notes"],
+          ["24", "2^3 × 3", "No 5"],
+          ["36", "2^2 × 3^2", "No 5"],
+          ["60", "2^2 × 3 × 5", "Has 5"],
+          ["GCF", "2^2 × 3 = 12", "2 and 3 are in all three; smallest exponents"],
+          ["LCM", "2^3 × 3^2 × 5 = 360", "All primes (2, 3, 5); largest exponents"]
+        ]
+      },
+      "example": {
+        "problem": "Find the GCF and LCM of 36, 54, and 90.",
+        "steps": [
+          {
+            "say": "Write each prime factorization: 36 = 2^2 × 3^2, 54 = 2 × 3^3, and 90 = 2 × 3^2 × 5.",
+            "why": "Once all three numbers are broken into prime powers, you can compare exponents directly."
+          },
+          {
+            "say": "Find GCF: only 2 and 3 appear in all three numbers. Smallest exponents are 2^1 and 3^2 → 2 × 9 = 18.",
+            "why": "5 is only in 90, so it cannot be part of the GCF."
+          },
+          {
+            "say": "Find LCM: all primes present are 2, 3, and 5. Largest exponents are 2^2, 3^3, and 5 → 4 × 27 × 5 = 540.",
+            "why": "Every prime from any of the three numbers is covered by its largest power."
+          },
+          {
+            "say": "Check: 18 divides 36, 54, and 90; 540 is divisible by 36 (×15), 54 (×10), and 90 (×6). ✓",
+            "why": "Quick division checks prove both answers."
+          }
+        ],
+        "answer": "GCF = 18, LCM = 540"
+      },
+      "try_it": [
+        {
+          "question": "What is the GCF of 2^3 × 3^2 × 5, 2^2 × 3 × 7, and 2^4 × 3^2?",
+          "kind": "numeric",
+          "answer": "12",
+          "hints": [
+            "A prime is only in the GCF if it appears in ALL THREE numbers.",
+            "Only 2 and 3 are in all three. Pick the smallest exponent on 2 and the smallest exponent on 3."
+          ],
+          "solution": [
+            "Primes in all three numbers: 2 and 3 (5 and 7 are missing from at least one).",
+            "Smallest exponents: 2^2 and 3^1.",
+            "GCF = 2^2 × 3 = 4 × 3 = 12."
+          ],
+          "wrong": [
+            {
+              "answer": "36",
+              "feedback": "Check the second number: it only has 3^1, so the smallest exponent on 3 is 1, not 2."
+            },
+            {
+              "answer": "60",
+              "feedback": "5 only appears in the first number, so it cannot be in the GCF of all three."
+            },
+            {
+              "answer": "24",
+              "feedback": "The second number has 2^2, so 2^2 is the smallest exponent on 2."
+            }
+          ]
+        },
+        {
+          "question": "What is the LCM of 18, 24, and 30?",
+          "kind": "numeric",
+          "answer": "360",
+          "hints": [
+            "Write prime factorizations first: 18 = 2 × 3^2, 24 = 2^3 × 3, and 30 = 2 × 3 × 5.",
+            "Use the largest exponent for 2, 3, and 5, then multiply."
+          ],
+          "solution": [
+            "18 = 2 × 3^2, 24 = 2^3 × 3, 30 = 2 × 3 × 5.",
+            "Largest exponents: 2^3, 3^2, and 5.",
+            "LCM = 8 × 9 × 5 = 360."
+          ],
+          "wrong": [
+            {
+              "answer": "72",
+              "feedback": "72 is not a multiple of 30—don't forget the factor of 5 from 30."
+            },
+            {
+              "answer": "180",
+              "feedback": "24 = 2^3 × 3 needs 2^3 = 8, not 2^2 = 4. Check 180 ÷ 24."
+            },
+            {
+              "answer": "6",
+              "feedback": "6 is the GCF of 18, 24, and 30. The LCM is a multiple, at least as big as 30."
+            }
+          ]
+        }
+      ],
+      "mentor": "With three numbers, make a quick row for each number so you can scan down each prime column without missing anything."
+    }
+  ],
+  "mistake": {
+    "problem": "Talia found the LCM of 2^3 × 3 and 2^2 × 3^2 × 5.",
+    "work": [
+      "Primes present: 2, 3, 5",
+      "Add the exponents: 2^(3+2) × 3^(1+2) × 5",
+      "LCM = 2^5 × 3^3 × 5 = 4,320"
+    ],
+    "what_went_wrong": "Talia added the exponents of 2 and 3 instead of picking the largest exponent for each prime. Multiplying 2^3 × 2^2 counts the shared factors twice!",
+    "fix": "Take the largest exponent for each prime: 2^3 (not 2^5), 3^2 (not 3^3), and 5. The LCM is 2^3 × 3^2 × 5 = 8 × 9 × 5 = 360."
+  },
+  "summary": [
+    "To find the GCF from prime factorizations, multiply only the primes shared by EVERY number, using the smallest exponent on each (if none are shared, the GCF is 1).",
+    "To find the LCM from prime factorizations, multiply EVERY prime appearing in ANY number, using the largest exponent on each—never add exponents.",
+    "For whole numbers not yet factored, write each prime factorization with exponents first, then line up the prime bases."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Find the GCF of 2^3 × 3^2 × 7 and 2^2 × 3^3 × 5 as a whole number.",
+      "kind": "numeric",
+      "answer": "36",
+      "hints": [
+        "Pick only the primes that appear in BOTH numbers: 2 and 3.",
+        "Take the smaller exponent on each: 2^2 × 3^2."
+      ],
+      "solution": [
+        "Shared primes: 2 and 3 (5 and 7 are each in only one number).",
+        "Smallest exponents: 2^2 and 3^2.",
+        "GCF = 4 × 9 = 36."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "Check the exponent on 2: both numbers have at least 2^2."
+        },
+        {
+          "answer": "72",
+          "feedback": "The second number has 2^2, so use 2^2 rather than 2^3."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the LCM of 2^2 × 3^2 and 2^3 × 5 as a whole number.",
+      "kind": "numeric",
+      "answer": "360",
+      "hints": [
+        "Include every prime in either number: 2, 3, and 5.",
+        "Pick the largest exponent on each: 2^3 × 3^2 × 5."
+      ],
+      "solution": [
+        "All primes present: 2, 3, 5.",
+        "Largest exponents: 2^3, 3^2, 5.",
+        "LCM = 8 × 9 × 5 = 360."
+      ],
+      "wrong": [
+        {
+          "answer": "180",
+          "feedback": "Use the larger exponent on 2: 2^3 = 8, not 2^2 = 4."
+        },
+        {
+          "answer": "72",
+          "feedback": "Include the 5 from the second number too."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the GCF of 2^4 × 3 × 5^2, 2^2 × 3^3 × 5, and 2^3 × 3^2 × 7 as a whole number.",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "Check which primes appear in ALL THREE numbers.",
+        "5 is missing from the third number and 7 is missing from the first two. Use the smallest exponents on 2 and 3."
+      ],
+      "solution": [
+        "Primes in all three: 2 and 3.",
+        "Smallest exponents: 2^2 and 3^1.",
+        "GCF = 4 × 3 = 12."
+      ],
+      "wrong": [
+        {
+          "answer": "60",
+          "feedback": "5 does not divide the third number, so leave 5 out of the GCF."
+        },
+        {
+          "answer": "36",
+          "feedback": "The first number has 3^1, so the smallest exponent on 3 is 1, not 2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the LCM of 16, 24, and 36.",
+      "kind": "numeric",
+      "answer": "144",
+      "hints": [
+        "Write each number's prime factorization: 16 = 2^4, 24 = 2^3 × 3, 36 = 2^2 × 3^2.",
+        "Take the largest exponent on 2 and the largest exponent on 3."
+      ],
+      "solution": [
+        "16 = 2^4, 24 = 2^3 × 3, 36 = 2^2 × 3^2.",
+        "Largest exponents: 2^4 and 3^2.",
+        "LCM = 16 × 9 = 144."
+      ],
+      "wrong": [
+        {
+          "answer": "72",
+          "feedback": "72 is not divisible by 16! You need 2^4 = 16 from 16."
+        },
+        {
+          "answer": "48",
+          "feedback": "48 is not divisible by 36! Include 3^2 = 9 from 36."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 is the GCF of 16, 24, and 36. The LCM must be a multiple of all three."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "The art club is packing identical supply kits using 144 markers (2^4 × 3^2), 180 colored pencils (2^2 × 3^2 × 5), and 216 stickers (2^3 × 3^3), with nothing left over. What is the greatest number of kits they can make?",
+      "kind": "numeric",
+      "answer": "36",
+      "hints": [
+        "Splitting supplies evenly into the greatest number of kits asks for the GCF of 144, 180, and 216.",
+        "Use the shared primes (2 and 3) with their smallest exponents."
+      ],
+      "solution": [
+        "Find GCF of 2^4 × 3^2, 2^2 × 3^2 × 5, and 2^3 × 3^3.",
+        "Shared primes: 2 and 3. Smallest exponents: 2^2 and 3^2.",
+        "GCF = 4 × 9 = 36 kits."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "All three numbers share 3^2 = 9, not only 3^1 = 3."
+        },
+        {
+          "answer": "72",
+          "feedback": "180 only has 2^2, so 72 (which needs 2^3) does not divide 180 evenly."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Three automatic garden sprinklers start together at noon. Sprinkler A runs every 15 minutes, Sprinkler B every 20 minutes, and Sprinkler C every 24 minutes. After how many minutes will all three sprinklers start together again?",
+      "kind": "numeric",
+      "answer": "120",
+      "hints": [
+        "When repeating schedules line up again, find the LCM of 15, 20, and 24.",
+        "15 = 3 × 5, 20 = 2^2 × 5, and 24 = 2^3 × 3."
+      ],
+      "solution": [
+        "15 = 3 × 5, 20 = 2^2 × 5, 24 = 2^3 × 3.",
+        "Largest exponents for 2, 3, and 5: 2^3 × 3 × 5.",
+        "LCM = 8 × 3 × 5 = 120 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "60",
+          "feedback": "60 works for 15 and 20, yet 24 does not divide 60 evenly. Check 2^3 = 8."
+        },
+        {
+          "answer": "240",
+          "feedback": "240 is a common multiple, yet there is a smaller time when all three line up."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A bakery packs 84 blueberry muffins and 126 banana muffins into the greatest possible number of identical boxes, with no muffins left over. How many total muffins are inside ONE box?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "First find the greatest number of boxes by finding the GCF of 84 (2^2 × 3 × 7) and 126 (2 × 3^2 × 7).",
+        "GCF = 42 boxes. Now divide each type of muffin by 42 and add them!"
+      ],
+      "solution": [
+        "84 = 2^2 × 3 × 7 and 126 = 2 × 3^2 × 7.",
+        "GCF = 2 × 3 × 7 = 42 boxes.",
+        "Blueberry per box: 84 ÷ 42 = 2. Banana per box: 126 ÷ 42 = 3.",
+        "Total muffins in one box: 2 + 3 = 5."
+      ],
+      "wrong": [
+        {
+          "answer": "42",
+          "feedback": "42 is the number of boxes! The question asks for the total number of muffins in ONE box."
+        },
+        {
+          "answer": "10",
+          "feedback": "If you used 21 boxes instead of the greatest number (42), each box holds twice as many. Use the GCF."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why do we pick the LARGEST exponent for each prime when finding the LCM, instead of adding the exponents together?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because the largest power already contains enough copies of that prime to be divisible by every smaller power of that prime.",
+        "Because adding exponents always creates a prime number.",
+        "Because the LCM is always smaller than both original numbers.",
+        "Because you can never multiply powers that have the same base."
+      ],
+      "answer": "Because the largest power already contains enough copies of that prime to be divisible by every smaller power of that prime.",
+      "hints": [
+        "Think about 2^3 = 8 and 2^2 = 4: does 8 already divide evenly by 4?",
+        "The LCM is the LEAST (smallest) common multiple, so we don't want extra unnecessary factors."
+      ],
+      "solution": [
+        "For example, 2^3 = 8 is already a multiple of 2^2 = 4.",
+        "Adding exponents gives 2^5 = 32, which adds extra copies of 2 that aren't needed for the smallest common multiple."
+      ],
+      "wrong": [
+        {
+          "answer": "Because adding exponents always creates a prime number.",
+          "feedback": "Adding exponents creates a larger composite power, not a prime number."
+        },
+        {
+          "answer": "Because the LCM is always smaller than both original numbers.",
+          "feedback": "The LCM is a multiple, so it is always at least as large as the largest original number."
+        },
+        {
+          "answer": "Because you can never multiply powers that have the same base.",
+          "feedback": "You can multiply powers with the same base—that would give a common multiple, though not the least one."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Two numbers are A = 2^3 × 5 and B = 3^2 × 7. What is their GCF, and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "1, because A and B share no prime factors, so 1 is the only whole number that divides both.",
+        "0, because there are no shared prime bases to multiply.",
+        "2 × 3 = 6, because 2 and 3 are the smallest primes present.",
+        "2^3 × 3^2 × 5 × 7, because you multiply every prime present."
+      ],
+      "answer": "1, because A and B share no prime factors, so 1 is the only whole number that divides both.",
+      "hints": [
+        "Can 0 ever be a factor of 40 or 63? (40 ÷ 0 is undefined!)",
+        "Every whole number has 1 as a factor, even when two numbers share no prime factors."
+      ],
+      "solution": [
+        "A = 40 and B = 63 share no prime factors (2 and 5 vs. 3 and 7).",
+        "1 divides every whole number, so when there are no shared primes, the GCF is 1."
+      ],
+      "wrong": [
+        {
+          "answer": "0, because there are no shared prime bases to multiply.",
+          "feedback": "0 is never a divisor of any number. When no primes are shared, the GCF is 1."
+        },
+        {
+          "answer": "2 × 3 = 6, because 2 and 3 are the smallest primes present.",
+          "feedback": "A common factor must divide BOTH numbers—3 does not divide A and 2 does not divide B."
+        },
+        {
+          "answer": "2^3 × 3^2 × 5 × 7, because you multiply every prime present.",
+          "feedback": "Multiplying every prime gives the LCM, not the GCF."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "What whole number has the prime factorization 2^2 × 3 × 7^2?",
+      "kind": "numeric",
+      "answer": "588",
+      "hints": [
+        "Evaluate the exponents first: 2^2 = 4 and 7^2 = 49.",
+        "Multiply 4 × 3 × 49 = 12 × 49."
+      ],
+      "solution": [
+        "2^2 = 4 and 7^2 = 49.",
+        "4 × 3 = 12, and 12 × 49 = 588."
+      ],
+      "wrong": [
+        {
+          "answer": "84",
+          "feedback": "Check 7^2: it means 7 × 7 = 49, not 7."
+        },
+        {
+          "answer": "168",
+          "feedback": "7^2 = 49, not 7 × 2 = 14."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Two city buses leave Central Station at 9:00 AM. Route A loops every 9 minutes and Route B loops every 12 minutes. After how many minutes do both buses meet at Central Station again?",
+      "kind": "numeric",
+      "answer": "36",
+      "hints": [
+        "List multiples of 12 starting with 12, 24…",
+        "Pick the first multiple of 12 that 9 divides evenly."
+      ],
+      "solution": [
+        "Multiples of 12: 12, 24, 36.",
+        "9 divides 36 evenly (9 × 4 = 36), so they meet after 36 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "3 is the GCF of 9 and 12. Look for the first time both loops finish together (the LCM)."
+        },
+        {
+          "answer": "108",
+          "feedback": "108 is a common multiple, yet they meet earlier! List multiples of 12 starting at 12."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "The GCF of two numbers is 2^2 × 3 and their LCM is 2^4 × 3^2 × 5. One of the two numbers is 2^4 × 3. What is the other number?",
+      "kind": "numeric",
+      "answer": "180",
+      "hints": [
+        "Look at each prime (2, 3, 5) one by one. For 2: the GCF has 2^2 and the first number has 2^4, so what power of 2 must the other number have?",
+        "For 3: GCF has 3^1, LCM has 3^2, first number has 3^1 → other number needs 3^2. And where did the 5 in the LCM come from?"
+      ],
+      "solution": [
+        "Compare prime by prime with the first number (2^4 × 3):",
+        "Prime 2: GCF has 2^2 (smaller exponent), so the other number must have 2^2.",
+        "Prime 3: LCM has 3^2 (larger exponent) and the first number only has 3^1, so the other number must have 3^2.",
+        "Prime 5: LCM has 5 and the first number doesn't, so the other number must have 5.",
+        "Other number: 2^2 × 3^2 × 5 = 4 × 9 × 5 = 180."
+      ],
+      "wrong": [
+        {
+          "answer": "36",
+          "feedback": "Check the prime 5 in the LCM! Since the first number has no 5, the second number must contain 5."
+        },
+        {
+          "answer": "60",
+          "feedback": "Check the exponent on 3: the LCM has 3^2 while the first number only has 3^1, so the second number needs 3^2."
+        }
+      ]
+    }
+  ]
+}
