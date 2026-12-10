@@ -1,0 +1,759 @@
+{
+  "version": 2,
+  "skill_id": "6.prime-composite",
+  "title": "Prime and Composite Numbers",
+  "hook": "You are setting up 24 folding chairs for a school talent show, and you can arrange them in neat equal rows of 4 × 6, 3 × 8, or 2 × 12. Then 5 more parents arrive, giving you 29 chairs—and suddenly the only equal-row layout is one long row of 29! Why do some numbers break into lots of equal groups while others refuse to split at all?",
+  "goal": "I can decide whether any whole number up to 100 is prime, composite, or neither, explain why, and find all the prime numbers in a given range.",
+  "vocabulary": [
+    {
+      "term": "prime number",
+      "meaning": "a whole number greater than 1 with exactly two factors: 1 and itself",
+      "example": "17 is prime because its only factors are 1 and 17."
+    },
+    {
+      "term": "composite number",
+      "meaning": "a whole number greater than 1 with more than two factors",
+      "example": "21 is composite because its factors are 1, 3, 7, and 21."
+    },
+    {
+      "term": "factor",
+      "meaning": "a whole number that divides another whole number evenly with zero remainder",
+      "example": "5 is a factor of 35 because 35 ÷ 5 = 7 with no remainder."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Without dividing all the way through, which number is divisible by BOTH 3 and 4?",
+      "kind": "multiple_choice",
+      "choices": ["216", "218", "225", "310"],
+      "answer": "216",
+      "hints": [
+        "Use the digit sum to test 3, and look at the last two digits to test 4.",
+        "Which choice has digits that add to a multiple of 3 AND ends in a two-digit number divisible by 4?"
+      ],
+      "solution": [
+        "Test 3 (digit sum): 2 + 1 + 6 = 9 (divisible by 3).",
+        "Test 4 (last two digits): 16 ÷ 4 = 4 (divisible by 4).",
+        "216 passes both tests, so 216 is divisible by both 3 and 4."
+      ],
+      "wrong": [
+        {
+          "answer": "218",
+          "feedback": "Check both tests: 2 + 1 + 8 = 11 is not divisible by 3, and 18 is not divisible by 4."
+        },
+        {
+          "answer": "225",
+          "feedback": "225 is divisible by 3 (2 + 2 + 5 = 9), yet it is odd, so 4 cannot divide 25."
+        },
+        {
+          "answer": "310",
+          "feedback": "3 + 1 + 0 = 4 is not divisible by 3, and 10 is not divisible by 4."
+        }
+      ]
+    },
+    {
+      "question": "What single digit in the blank makes the four-digit number 5,4_2 divisible by 9?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "For 9, add all the digits together—their sum must be a multiple of 9.",
+        "5 + 4 + 2 = 11. What single digit from 0 to 9 added to 11 gives 18?"
+      ],
+      "solution": [
+        "Add the known digits: 5 + 4 + 2 = 11.",
+        "The next multiple of 9 after 11 is 18.",
+        "18 − 11 = 7, so the missing digit is 7 (5,472 ÷ 9 = 608)."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "With 2 in the blank, the digit sum is 5 + 4 + 2 + 2 = 13, which is not a multiple of 9."
+        },
+        {
+          "answer": "9",
+          "feedback": "A 9 in the ones or tens place doesn't guarantee divisibility by 9—the sum of ALL digits (5 + 4 + 9 + 2 = 20) must be a multiple of 9."
+        },
+        {
+          "answer": "1",
+          "feedback": "With 1 in the blank, the digit sum is 12, which is divisible by 3, not by 9."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Prime, composite, or neither?",
+      "read": [
+        "Picture arranging counters into neat rectangular rows. A **prime number** is a whole number greater than `1` that has **exactly two factors**: `1` and itself. You can only line it up in one long row, with no smaller equal rows possible.",
+        "A **composite number** is a whole number greater than `1` that has **more than two factors**—so you can split it into smaller equal rows, like `15 = 3 × 5`.",
+        "Watch out for two special numbers: **1 is neither prime nor composite** because it only has one factor (`1`). And **2 is the only even prime number**—its only factors are `1` and `2`, while every even number greater than `2` has `2` as an extra factor."
+      ],
+      "model": {
+        "caption": "How factor counts sort whole numbers",
+        "rows": [
+          ["Number", "All factors", "How many factors?", "Classification"],
+          ["1", "1", "1", "Neither prime nor composite"],
+          ["2", "1, 2", "2", "Prime (only even prime)"],
+          ["13", "1, 13", "2", "Prime"],
+          ["15", "1, 3, 5, 15", "4", "Composite (15 = 3 × 5)"]
+        ]
+      },
+      "example": {
+        "problem": "Classify 1, 2, and 39 as prime, composite, or neither, and give a reason for each.",
+        "steps": [
+          {
+            "say": "Check 1: its only factor is 1, so 1 is neither prime nor composite.",
+            "why": "A prime number needs exactly two different factors, and 1 only has one."
+          },
+          {
+            "say": "Check 2: its factors are 1 and 2, so 2 is prime.",
+            "why": "2 has exactly two factors (1 and itself), making it the only even prime."
+          },
+          {
+            "say": "Check 39: add its digits (3 + 9 = 12), which is divisible by 3, so 39 = 3 × 13.",
+            "why": "Finding even one factor besides 1 and 39 proves it has more than two factors."
+          },
+          {
+            "say": "So 39 is composite because its factors include 1, 3, 13, and 39.",
+            "why": "Naming a factor pair other than 1 × 39 gives a clear reason."
+          }
+        ],
+        "answer": "1 is neither, 2 is prime, and 39 is composite (3 × 13)."
+      },
+      "try_it": [
+        {
+          "question": "Which statement about the number 1 is true?",
+          "kind": "multiple_choice",
+          "choices": [
+            "1 is neither prime nor composite because it has only one factor.",
+            "1 is prime because only 1 divides it.",
+            "1 is composite because 1 × 1 = 1.",
+            "1 is prime because it is an odd number."
+          ],
+          "answer": "1 is neither prime nor composite because it has only one factor.",
+          "hints": [
+            "Count how many different whole numbers divide 1 evenly.",
+            "Remember that a prime number needs EXACTLY two factors, and a composite number needs MORE than two."
+          ],
+          "solution": [
+            "The only factor of 1 is 1 itself, so it has 1 factor.",
+            "Therefore, 1 is neither prime nor composite."
+          ],
+          "wrong": [
+            {
+              "answer": "1 is prime because only 1 divides it.",
+              "feedback": "A prime number must have two DIFFERENT factors (1 and itself). With only one factor, 1 doesn't qualify."
+            },
+            {
+              "answer": "1 is composite because 1 × 1 = 1.",
+              "feedback": "1 × 1 uses the same factor twice, so 1 still has only one factor, not more than two."
+            },
+            {
+              "answer": "1 is prime because it is an odd number.",
+              "feedback": "Being odd does not make a number prime (think of 9 or 15), and 1 has only one factor."
+            }
+          ]
+        },
+        {
+          "question": "Why is 52 a composite number?",
+          "kind": "multiple_choice",
+          "choices": [
+            "It is an even number greater than 2, so 2 is a factor besides 1 and 52.",
+            "It is greater than 50, and all numbers over 50 are composite.",
+            "Its digits add up to 7, which is a prime number.",
+            "It ends in 2, and every number ending in 2 is prime."
+          ],
+          "answer": "It is an even number greater than 2, so 2 is a factor besides 1 and 52.",
+          "hints": [
+            "Look at the ones digit of 52.",
+            "Every even number larger than 2 has 2 as a factor (52 = 2 × 26)."
+          ],
+          "solution": [
+            "52 ends in 2, so it is even and divisible by 2 (52 = 2 × 26).",
+            "Since 52 has more than two factors, it is composite."
+          ],
+          "wrong": [
+            {
+              "answer": "It is greater than 50, and all numbers over 50 are composite.",
+              "feedback": "Many numbers over 50 are prime, such as 53 and 59."
+            },
+            {
+              "answer": "Its digits add up to 7, which is a prime number.",
+              "feedback": "Adding the digits tests for divisibility by 3 and 9, not whether a number is prime."
+            },
+            {
+              "answer": "It ends in 2, and every number ending in 2 is prime.",
+              "feedback": "2 is the ONLY prime number ending in 2—every larger number ending in 2 is even and divisible by 2."
+            }
+          ]
+        }
+      ],
+      "mentor": "Remember the two famous edge cases right away: 1 is neither prime nor composite, and 2 is the only even prime!"
+    },
+    {
+      "heading": "Testing numbers up to 100",
+      "read": [
+        "Odd numbers like `69`, `77`, or `93` can look prime at first glance. How do you know for sure whether a number up to `100` is prime or composite without testing every single divisor?",
+        "Here's the trick: for any whole number up to `100`, you only need to test four prime divisors: **2, 3, 5, and 7**! Use your divisibility rules for `2`, `3`, and `5`, and then divide by `7` to check.",
+        "Why can we stop at `7`? The next prime is `11`, and `11 × 11 = 121`, which is bigger than `100`. So if a number up to `100` has a factor of `11` or larger, its partner factor must be `9` or smaller—meaning `2`, `3`, `5`, or `7` would already catch it!"
+      ],
+      "model": {
+        "caption": "Four-prime test for any whole number up to 100",
+        "rows": [
+          ["Test prime", "How to check quickly", "Watch-out catch"],
+          ["2", "Ones digit is 0, 2, 4, 6, or 8", "68 ends in 8 → 2 × 34 (composite)"],
+          ["3", "Digit sum is divisible by 3", "93 → 9 + 3 = 12 → 3 × 31 (composite)"],
+          ["5", "Ones digit is 0 or 5", "85 ends in 5 → 5 × 17 (composite)"],
+          ["7", "Divide by 7 (or check nearby 7-facts)", "77 ÷ 7 = 11 → 7 × 11 (composite)"]
+        ]
+      },
+      "example": {
+        "problem": "Decide whether 73 and 77 are prime or composite, and explain why.",
+        "steps": [
+          {
+            "say": "Test 73 with 2 and 5: 73 ends in 3, so neither 2 nor 5 divides 73.",
+            "why": "Multiples of 2 are even, and multiples of 5 end in 0 or 5."
+          },
+          {
+            "say": "Test 73 with 3 and 7: 7 + 3 = 10 (not divisible by 3), and 7 × 10 = 70 leaves 3 (7 doesn't divide 73).",
+            "why": "Since 73 is under 100 and passed 2, 3, 5, and 7, no other prime test is needed: 73 is prime."
+          },
+          {
+            "say": "Now test 77 with 2, 3, and 5: 77 is odd, 7 + 7 = 14 (not divisible by 3), and it doesn't end in 5.",
+            "why": "Passing 2, 3, and 5 doesn't finish the check—you must test 7 too."
+          },
+          {
+            "say": "Test 77 with 7: 77 ÷ 7 = 11, so 77 = 7 × 11.",
+            "why": "77 has factors besides 1 and 77, so 77 is composite."
+          }
+        ],
+        "answer": "73 is prime, and 77 is composite (7 × 11)."
+      },
+      "try_it": [
+        {
+          "question": "Which number is composite?",
+          "kind": "multiple_choice",
+          "choices": ["61", "71", "83", "93"],
+          "answer": "93",
+          "hints": [
+            "Every choice is odd and doesn't end in 5, so check the digit sum for 3 first.",
+            "Add the digits of each number: which sum is divisible by 3?"
+          ],
+          "solution": [
+            "6 + 1 = 7, 7 + 1 = 8, and 8 + 3 = 11 (none divisible by 3, 5, or 7).",
+            "For 93, 9 + 3 = 12, which is divisible by 3: 93 = 3 × 31, so 93 is composite."
+          ],
+          "wrong": [
+            {
+              "answer": "61",
+              "feedback": "61 is not divisible by 2, 3 (6 + 1 = 7), 5, or 7 (7 × 8 = 56, 7 × 9 = 63), so 61 is prime."
+            },
+            {
+              "answer": "71",
+              "feedback": "71 fails 2, 3 (7 + 1 = 8), 5, and 7 (7 × 10 = 70), so 71 is prime."
+            },
+            {
+              "answer": "83",
+              "feedback": "83 fails 2, 3 (8 + 3 = 11), 5, and 7 (7 × 12 = 84), so 83 is prime."
+            }
+          ]
+        },
+        {
+          "question": "You are checking whether 89 is prime. You test 2, 3, 5, and 7, and none of them divide 89 evenly. What can you conclude?",
+          "kind": "multiple_choice",
+          "choices": [
+            "89 is prime, because any composite number up to 100 is divisible by 2, 3, 5, or 7.",
+            "You still need to test 11 and 13 before you can decide.",
+            "89 is composite because it ends in 9.",
+            "89 is neither prime nor composite."
+          ],
+          "answer": "89 is prime, because any composite number up to 100 is divisible by 2, 3, 5, or 7.",
+          "hints": [
+            "Think about why 11 × 11 = 121 lets us stop after testing 7.",
+            "If 89 had a factor of 11 or bigger, its partner factor would have to be 8 or smaller."
+          ],
+          "solution": [
+            "Since 11 × 11 = 121 > 100, any composite number under 100 must have at least one factor smaller than 11.",
+            "Passing 2, 3, 5, and 7 proves 89 is prime."
+          ],
+          "wrong": [
+            {
+              "answer": "You still need to test 11 and 13 before you can decide.",
+              "feedback": "If 11 or 13 divided 89, the other factor would be smaller than 9—so 2, 3, 5, or 7 would already have divided it."
+            },
+            {
+              "answer": "89 is composite because it ends in 9.",
+              "feedback": "Numbers ending in 9 can be prime (like 19, 29, 59, 79, and 89) or composite (like 9, 39, 49, and 69)."
+            },
+            {
+              "answer": "89 is neither prime nor composite.",
+              "feedback": "Only 1 (and 0) is neither prime nor composite. Every whole number greater than 1 is either prime or composite."
+            }
+          ]
+        }
+      ],
+      "mentor": "Most odd traps up to 100 hide a factor of 3 or 7. Always check the digit sum and divide by 7 before calling an odd number prime!"
+    },
+    {
+      "heading": "Finding all primes in a range",
+      "read": [
+        "When a problem asks for **all the prime numbers in a range** (like from `21` to `30`), work in order instead of guessing.",
+        "First, cross out `1` (if it's in your range) and cross out every **even** number except `2`. That cuts your list in half right away!",
+        "Next, test each remaining odd number using **3, 5, and 7**. Cross out any that have a factor of `3`, `5`, or `7`. Every number still standing is prime!"
+      ],
+      "model": {
+        "caption": "Filtering numbers from 21 to 30",
+        "rows": [
+          ["Number", "Check", "Prime or composite?"],
+          ["21", "2 + 1 = 3 → 3 × 7", "Composite"],
+          ["22, 24, 26, 28, 30", "Even numbers > 2", "Composite"],
+          ["23", "Fails 2, 3, 5, 7", "Prime"],
+          ["25", "Ends in 5 → 5 × 5", "Composite"],
+          ["27", "2 + 7 = 9 → 3 × 9", "Composite"],
+          ["29", "Fails 2, 3, 5, 7", "Prime"]
+        ]
+      },
+      "example": {
+        "problem": "Find all prime numbers between 30 and 45, and find their sum.",
+        "steps": [
+          {
+            "say": "List only the odd numbers between 30 and 45: 31, 33, 35, 37, 39, 41, 43.",
+            "why": "Every even number in this range is greater than 2, so all of them are composite."
+          },
+          {
+            "say": "Cross out multiples of 3 (using digit sums): 33 (3 + 3 = 6) and 39 (3 + 9 = 12).",
+            "why": "33 = 3 × 11 and 39 = 3 × 13, so both are composite."
+          },
+          {
+            "say": "Cross out multiples of 5 and 7: 35 ends in 5 (and 35 = 5 × 7). None of 31, 37, 41, or 43 is divisible by 5 or 7.",
+            "why": "Nearby 7-facts are 28, 35, and 42, so 31, 37, 41, and 43 all miss 7."
+          },
+          {
+            "say": "Add the remaining primes: 31 + 37 + 41 + 43 = 152.",
+            "why": "Every number left passed 2, 3, 5, and 7, so there are 4 primes in this range."
+          }
+        ],
+        "answer": "The primes are 31, 37, 41, and 43, and their sum is 152."
+      },
+      "try_it": [
+        {
+          "question": "How many prime numbers are between 20 and 40?",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "Start with the odd numbers between 20 and 40: 21, 23, 25, 27, 29, 31, 33, 35, 37, 39.",
+            "Cross out every number divisible by 3, 5, or 7, then count how many are left."
+          ],
+          "solution": [
+            "Odd numbers from 21 to 39: 21, 23, 25, 27, 29, 31, 33, 35, 37, 39.",
+            "Composite odds: 21 (3 × 7), 25 (5 × 5), 27 (3 × 9), 33 (3 × 11), 35 (5 × 7), 39 (3 × 13).",
+            "The primes are 23, 29, 31, and 37—that's 4 primes."
+          ],
+          "wrong": [
+            {
+              "answer": "5",
+              "feedback": "One of the odd numbers you kept is composite—check digit sums for 3 (21, 27, 33, 39) and 5 or 7 (25, 35)."
+            },
+            {
+              "answer": "3",
+              "feedback": "Check every odd number in the range again: there are two primes in the 20s and two primes in the 30s."
+            },
+            {
+              "answer": "6",
+              "feedback": "Check 21, 27, 33, and 39 with the rule for 3, and 25 and 35 with the rule for 5."
+            }
+          ]
+        },
+        {
+          "question": "What is the sum of all prime numbers from 1 to 10?",
+          "kind": "numeric",
+          "answer": "17",
+          "hints": [
+            "List the numbers from 1 to 10 and remember the two special rules for 1 and 2.",
+            "1 is neither prime nor composite, 2 IS prime, and 9 = 3 × 3 is composite."
+          ],
+          "solution": [
+            "Check 1 to 10: 1 is neither; 2, 3, 5, and 7 are prime; 4, 6, 8, 9, and 10 are composite.",
+            "Add the primes: 2 + 3 + 5 + 7 = 17."
+          ],
+          "wrong": [
+            {
+              "answer": "18",
+              "feedback": "It looks like you included 1. Remember, 1 has only one factor, so it is neither prime nor composite."
+            },
+            {
+              "answer": "15",
+              "feedback": "Don't skip 2! Even though 2 is even, its only factors are 1 and 2, so 2 is prime."
+            },
+            {
+              "answer": "26",
+              "feedback": "Check 9 carefully: 9 = 3 × 3, so 9 is composite and doesn't belong in the sum."
+            }
+          ]
+        }
+      ],
+      "mentor": "Crossing out evens first, then checking 3, 5, and 7 in order, keeps you from missing a prime—or accidentally keeping a sneaky composite like 39."
+    }
+  ],
+  "mistake": {
+    "problem": "Nadia listed all the prime numbers from 45 to 55.",
+    "work": [
+      "Skip all even numbers: 46, 48, 50, 52, 54.",
+      "Cross out 45 and 55 because they end in 5.",
+      "Remaining numbers are prime: 47, 49, 51, 53."
+    ],
+    "what_went_wrong": "Nadia only checked divisibility by 2 and 5, so two sneaky composite odd numbers slipped through: 49 = 7 × 7 and 51 = 3 × 17 (5 + 1 = 6).",
+    "fix": "Always test 3 and 7 as well as 2 and 5. Crossing out 49 and 51 leaves only 47 and 53 as the prime numbers from 45 to 55."
+  },
+  "summary": [
+    "A prime number has exactly two factors (1 and itself), a composite number has more than two factors, 1 is neither, and 2 is the only even prime.",
+    "To decide whether any whole number up to 100 is prime or composite, test divisibility by 2, 3, 5, and 7.",
+    "To find all primes in a range, skip even numbers greater than 2 (and 1), then cross out multiples of 3, 5, and 7."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Which number is prime?",
+      "kind": "multiple_choice",
+      "choices": ["33", "49", "53", "65"],
+      "answer": "53",
+      "hints": [
+        "Test each choice for divisibility by 2, 3, 5, and 7.",
+        "Check 33 with 3, 49 with 7, and 65 with 5."
+      ],
+      "solution": [
+        "33 = 3 × 11, 49 = 7 × 7, and 65 = 5 × 13 (all composite).",
+        "53 is not divisible by 2, 3, 5, or 7, so 53 is prime."
+      ],
+      "wrong": [
+        {
+          "answer": "33",
+          "feedback": "3 + 3 = 6 is divisible by 3 (33 = 3 × 11), so 33 is composite."
+        },
+        {
+          "answer": "49",
+          "feedback": "Check 7: 49 = 7 × 7, so 49 has more than two factors."
+        },
+        {
+          "answer": "65",
+          "feedback": "65 ends in 5, so 5 divides it (65 = 5 × 13)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which number is composite?",
+      "kind": "multiple_choice",
+      "choices": ["29", "41", "69", "83"],
+      "answer": "69",
+      "hints": [
+        "All four numbers are odd and don't end in 5—check the digit sum of each one.",
+        "Which number has digits that add up to a multiple of 3?"
+      ],
+      "solution": [
+        "For 69, 6 + 9 = 15, which is divisible by 3 (69 = 3 × 23).",
+        "29, 41, and 83 fail 2, 3, 5, and 7, so 69 is the composite number."
+      ],
+      "wrong": [
+        {
+          "answer": "29",
+          "feedback": "29 is not divisible by 2, 3 (2 + 9 = 11), 5, or 7 (7 × 4 = 28), so 29 is prime."
+        },
+        {
+          "answer": "41",
+          "feedback": "41 is not divisible by 2, 3 (4 + 1 = 5), 5, or 7 (7 × 6 = 42), so 41 is prime."
+        },
+        {
+          "answer": "83",
+          "feedback": "83 is not divisible by 2, 3 (8 + 3 = 11), 5, or 7 (7 × 12 = 84), so 83 is prime."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "How many prime numbers are between 60 and 80?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "List the odd numbers between 60 and 80: 61, 63, 65, 67, 69, 71, 73, 75, 77, 79.",
+        "Cross out multiples of 3 (check digit sums for 63, 69, and 75), multiples of 7 (63 and 77), and check 65 using the ones-digit rule."
+      ],
+      "solution": [
+        "Odd numbers from 61 to 79: 61, 63, 65, 67, 69, 71, 73, 75, 77, 79.",
+        "Cross out composites: 63 (3 × 21), 65 (5 × 13), 69 (3 × 23), 75 (3 × 25), 77 (7 × 11).",
+        "The remaining primes are 61, 67, 71, 73, and 79—that's 5 primes."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "Check 77 and 69 carefully—one of the numbers you counted has a factor of 3 or 7."
+        },
+        {
+          "answer": "4",
+          "feedback": "Did you cross out a prime by mistake? Check 61, 67, 71, 73, and 79 with 3 and 7."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "What is the largest prime number less than 100?",
+      "kind": "numeric",
+      "answer": "97",
+      "hints": [
+        "Count backward from 99, skipping even numbers and 95.",
+        "Skip 99 (9 + 9 = 18 is divisible by 3), then test the next smaller odd number using 2, 3, 5, and 7."
+      ],
+      "solution": [
+        "99 = 9 × 11 (composite), 98 is even, 96 is even, 95 = 5 × 19.",
+        "Check 97: not even, 9 + 7 = 16 (not divisible by 3), doesn't end in 0 or 5, and 97 ÷ 7 = 13 R 6.",
+        "The largest prime less than 100 is 97."
+      ],
+      "wrong": [
+        {
+          "answer": "99",
+          "feedback": "99 is odd, yet 9 + 9 = 18, so 99 = 3 × 33 = 9 × 11 is composite."
+        },
+        {
+          "answer": "91",
+          "feedback": "There is a larger odd number in the 90s that passes 2, 3, 5, and 7 (and remember 91 = 7 × 13 is composite!)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A marching band has 51 drummers and wants to arrange them in equal rows, with more than 1 row and more than 1 drummer in each row. If they choose the smallest possible number of rows greater than 1, how many rows will they have?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Find the smallest factor of 51 that is greater than 1.",
+        "51 is odd, so 2 won't work. Try the digit-sum test (5 + 1) to check the next prime divisor."
+      ],
+      "solution": [
+        "51 is odd, so 2 rows won't work.",
+        "Check 3: 5 + 1 = 6, which is divisible by 3 (51 = 3 × 17).",
+        "The smallest number of equal rows greater than 1 is 3 rows (of 17 drummers)."
+      ],
+      "wrong": [
+        {
+          "answer": "17",
+          "feedback": "17 rows works, yet the problem asks for the SMALLEST possible number of rows greater than 1. Test smaller divisors starting from 2."
+        },
+        {
+          "answer": "1",
+          "feedback": "The band needs more than 1 row. Test small divisors starting from 2, and try the digit-sum test on 51."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "On a soccer team, players pick jersey numbers 21, 29, 37, 49, 51, and 61. How many of those six jersey numbers are prime?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Test each of the six numbers with 2, 3, 5, and 7.",
+        "Check 21, 49, and 51 carefully for factors of 3 or 7."
+      ],
+      "solution": [
+        "Composite: 21 = 3 × 7, 49 = 7 × 7, and 51 = 3 × 17.",
+        "Prime: 29, 37, and 61 (none are divisible by 2, 3, 5, or 7).",
+        "That gives 3 prime jersey numbers."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "Check 51 and 49 again: 5 + 1 = 6 (divisible by 3) and 49 = 7 × 7."
+        },
+        {
+          "answer": "2",
+          "feedback": "Test 29, 37, and 61 again—all three pass 2, 3, 5, and 7."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "In a video game, you earn a bonus chest every time you finish a level whose number is prime. How many bonus chests do you earn from Level 1 through Level 15 (including Level 1 and Level 15)?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "List the numbers from 1 to 15 and decide which ones are prime.",
+        "Remember: 1 is neither prime nor composite, 2 IS prime, and 9 and 15 are composite."
+      ],
+      "solution": [
+        "1 is neither prime nor composite.",
+        "Even numbers > 2 are composite; 9 = 3 × 3 and 15 = 3 × 5 are composite.",
+        "The prime levels from 1 to 15 are 2, 3, 5, 7, 11, and 13—that's 6 bonus chests."
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "Did you count Level 1 or Level 9? Remember 1 is neither prime nor composite, and 9 = 3 × 3 is composite."
+        },
+        {
+          "answer": "5",
+          "feedback": "Don't forget Level 2! 2 has only two factors (1 and 2), so 2 is prime."
+        },
+        {
+          "answer": "8",
+          "feedback": "Watch out for 1, 9, and 15—none of those three is prime."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Liam says, 'Every prime number greater than 2 is odd, so every odd number greater than 2 must be prime.' Which example proves Liam wrong?",
+      "kind": "multiple_choice",
+      "choices": [
+        "27, because 27 is odd and 27 = 3 × 9.",
+        "2, because 2 is even and prime.",
+        "29, because 29 is odd and prime.",
+        "1, because 1 is odd and prime."
+      ],
+      "answer": "27, because 27 is odd and 27 = 3 × 9.",
+      "hints": [
+        "To prove 'every odd number greater than 2 is prime' wrong, find an odd number greater than 2 that is composite.",
+        "Look for an odd number in the choices that has more than two factors."
+      ],
+      "solution": [
+        "27 is an odd number greater than 2, yet 27 = 3 × 9 has factors 1, 3, 9, and 27.",
+        "That counterexample proves Liam's statement is false."
+      ],
+      "wrong": [
+        {
+          "answer": "2, because 2 is even and prime.",
+          "feedback": "2 is not greater than 2, and Liam's claim is about odd numbers greater than 2."
+        },
+        {
+          "answer": "29, because 29 is odd and prime.",
+          "feedback": "29 fits Liam's claim rather than proving it wrong."
+        },
+        {
+          "answer": "1, because 1 is odd and prime.",
+          "feedback": "1 is neither prime nor composite, and it is not greater than 2."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why don't you need to test dividing by 11 or 13 to decide whether 97 is prime?",
+      "kind": "multiple_choice",
+      "choices": [
+        "If 97 had a factor of 11 or larger, its partner factor would be smaller than 10, so 2, 3, 5, or 7 would already have caught it.",
+        "No whole number under 100 can ever be divided by 11 or 13.",
+        "Any number ending in 7 is automatically prime.",
+        "Because 11 and 13 are composite numbers."
+      ],
+      "answer": "If 97 had a factor of 11 or larger, its partner factor would be smaller than 10, so 2, 3, 5, or 7 would already have caught it.",
+      "hints": [
+        "Since 11 × 11 = 121 is greater than 97, can both numbers in a factor pair of 97 be 11 or larger?",
+        "Think about the smaller number in any factor pair of 97."
+      ],
+      "solution": [
+        "11 × 11 = 121 > 97, so any factor pair of 97 would need one factor smaller than 11.",
+        "Every number from 2 to 10 is divisible by 2, 3, 5, or 7, so testing those four primes is enough."
+      ],
+      "wrong": [
+        {
+          "answer": "No whole number under 100 can ever be divided by 11 or 13.",
+          "feedback": "Many numbers under 100 are divisible by 11 or 13 (like 77 = 7 × 11 and 91 = 7 × 13)—and notice 7 caught both of them!"
+        },
+        {
+          "answer": "Any number ending in 7 is automatically prime.",
+          "feedback": "Numbers ending in 7 can be composite, like 27 (3 × 9), 57 (3 × 19), and 77 (7 × 11)."
+        },
+        {
+          "answer": "Because 11 and 13 are composite numbers.",
+          "feedback": "Both 11 and 13 are prime numbers, not composite."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "What is the smallest digit you can put in the blank so that the three-digit number 7_6 is divisible by 4?",
+      "kind": "numeric",
+      "answer": "1",
+      "hints": [
+        "A number is divisible by 4 if its last TWO digits form a number divisible by 4.",
+        "Test _6 with digits starting at 0: is 06 divisible by 4? What about 16?"
+      ],
+      "solution": [
+        "Check the last two digits: 06 is not divisible by 4.",
+        "Try 1: 16 ÷ 4 = 4, so 716 is divisible by 4 (716 ÷ 4 = 179).",
+        "The smallest digit that works is 1."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "736 is divisible by 4 (36 ÷ 4 = 9), yet there is a smaller digit that makes the last two digits divisible by 4."
+        },
+        {
+          "answer": "0",
+          "feedback": "With 0, the last two digits are 06, and 6 is not divisible by 4."
+        },
+        {
+          "answer": "2",
+          "feedback": "With 2, the last two digits are 26, and 26 ÷ 4 leaves a remainder of 2."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which number is divisible by BOTH 6 and 9?",
+      "kind": "multiple_choice",
+      "choices": ["234", "246", "315", "408"],
+      "answer": "234",
+      "hints": [
+        "To be divisible by 6, a number must be even and divisible by 3.",
+        "To ALSO be divisible by 9, its digit sum must be a multiple of 9."
+      ],
+      "solution": [
+        "315 is odd, so it is not divisible by 6.",
+        "246 (sum 12) and 408 (sum 12) are divisible by 6, yet not by 9.",
+        "234 is even and 2 + 3 + 4 = 9, so 234 is divisible by both 6 (39) and 9 (26)."
+      ],
+      "wrong": [
+        {
+          "answer": "246",
+          "feedback": "246 is divisible by 6 (even, digit sum 12), yet 12 is not divisible by 9."
+        },
+        {
+          "answer": "315",
+          "feedback": "315 is divisible by 9 (3 + 1 + 5 = 9), yet it is odd, so 6 cannot divide it."
+        },
+        {
+          "answer": "408",
+          "feedback": "408 is divisible by 6 (even, digit sum 12), yet 12 is not divisible by 9."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "What is the sum of the smallest two-digit prime number and the largest two-digit prime number?",
+      "kind": "numeric",
+      "answer": "108",
+      "hints": [
+        "Find the smallest prime number that is 10 or greater, and the largest prime number that is 99 or smaller.",
+        "Test 10 and 11 at the bottom end, and count down from 99 at the top end, testing 2, 3, 5, and 7."
+      ],
+      "solution": [
+        "10 is even, and 11 is prime (not divisible by 2, 3, 5, or 7), so 11 is the smallest two-digit prime.",
+        "99 = 9 × 11 and 98 is even; 97 fails 2, 3, 5, and 7, so 97 is the largest two-digit prime.",
+        "Sum: 11 + 97 = 108."
+      ],
+      "wrong": [
+        {
+          "answer": "110",
+          "feedback": "Check 99 carefully: 9 + 9 = 18, so 99 is composite (9 × 11), not prime!"
+        },
+        {
+          "answer": "102",
+          "feedback": "Check the largest two-digit prime: 91 = 7 × 13 is composite, and there is a prime in the upper 90s."
+        },
+        {
+          "answer": "99",
+          "feedback": "2 is a one-digit prime, while the question asks for the smallest TWO-digit prime."
+        }
+      ]
+    }
+  ]
+}

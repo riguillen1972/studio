@@ -1,0 +1,723 @@
+{
+  "version": 2,
+  "skill_id": "6.gcf-lcm-word-problems",
+  "title": "Choose GCF or LCM in Word Problems",
+  "hook": "Two problems sit side by side on a math contest: one asks you to pack 36 solar panels and 54 copper wires into the most identical robotics kits possible, while the other asks when two basketball shot clocks—beeping every 9 seconds and 12 seconds—will beep together again. Neither problem says 'use GCF' or 'use LCM' in bold print! How can you tell which tool a story needs and make sure you answer the exact question asked?",
+  "goal": "I can decide whether a word problem calls for the GCF or the LCM, explain why, and solve one-step and multi-step word problems accurately.",
+  "vocabulary": [
+    {
+      "term": "greatest common factor (GCF)",
+      "meaning": "the largest whole number that divides two or more numbers evenly, used when splitting amounts into equal groups or lengths with nothing left over",
+      "example": "Packing 36 panels and 54 wires into the most identical kits uses GCF(36, 54) = 18."
+    },
+    {
+      "term": "least common multiple (LCM)",
+      "meaning": "the smallest nonzero multiple shared by two or more numbers, used when repeating cycles line up or pack sizes match",
+      "example": "Clocks beeping every 9 seconds and 12 seconds beep together again at LCM(9, 12) = 36 seconds."
+    },
+    {
+      "term": "multi-step problem",
+      "meaning": "a word problem where finding the GCF or LCM gives an intermediate number, and you must take one more step to answer the question",
+      "example": "After finding GCF(36, 54) = 18 kits, divide 36 ÷ 18 = 2 panels per kit."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Find the greatest common factor (GCF) of 42 and 70.",
+      "kind": "numeric",
+      "answer": "14",
+      "hints": [
+        "Write the prime factorizations of 42 and 70 (or list factor pairs of 42).",
+        "42 = 2 × 3 × 7 and 70 = 2 × 5 × 7. Multiply the prime factors they share."
+      ],
+      "solution": [
+        "42 = 2 × 3 × 7 and 70 = 2 × 5 × 7.",
+        "Shared prime factors: 2 and 7.",
+        "GCF(42, 70) = 2 × 7 = 14."
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "7 divides both 42 and 70, yet both numbers are also even, so they share a factor of 2 as well."
+        },
+        {
+          "answer": "2",
+          "feedback": "2 divides both numbers, yet they also share a factor of 7. Multiply all shared prime factors."
+        },
+        {
+          "answer": "210",
+          "feedback": "210 is the LCM of 42 and 70, not the GCF. A factor cannot be larger than 42."
+        }
+      ]
+    },
+    {
+      "question": "Find the least common multiple (LCM) of 8 and 12.",
+      "kind": "numeric",
+      "answer": "24",
+      "hints": [
+        "List multiples of the larger number, 12, starting with 12, …",
+        "Stop at the very first multiple that 8 divides evenly."
+      ],
+      "solution": [
+        "Multiples of 12: 12 (not divisible by 8), 24 (24 ÷ 8 = 3).",
+        "LCM(8, 12) = 24."
+      ],
+      "wrong": [
+        {
+          "answer": "96",
+          "feedback": "96 is a common multiple, yet 8 divides an earlier multiple of 12 before 96."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 is the GCF of 8 and 12, not the LCM. A multiple must be at least 12."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Splitting apart (GCF) vs. lining up (LCM)",
+      "read": [
+        "The secret to choosing between **GCF** and **LCM** is to picture what is happening in the story instead of hunting for one magic word.",
+        "Are you **splitting** given items into the **greatest** number of identical groups, or cutting boards/ribbons into the **longest** equal pieces with zero leftover? You need a divisor of both numbers, so use the **GCF**. Your GCF is always **less than or equal to** the smaller starting number.",
+        "Are two **repeating events** meeting again, or are you buying whole **packs of different sizes** to reach the **fewest equal total**? You need a multiple both numbers can reach, so use the **LCM**. Your LCM is always **greater than or equal to** the larger starting number."
+      ],
+      "model": {
+        "caption": "How to tell GCF and LCM problems apart",
+        "rows": [
+          ["What the story does", "Size of GCF or LCM", "Tool to use", "Example"],
+          ["Split items into equal groups or cut into equal lengths (most/longest, none left)", "≤ smaller number", "GCF", "Split 48 arrows & 72 targets into identical bins"],
+          ["Line up repeating cycles or match pack sizes (together again / fewest equal total)", "≥ larger number", "LCM", "Water every 6 days and every 10 days"]
+        ]
+      },
+      "example": {
+        "problem": "A summer camp has 48 archery arrows and 72 targets to place into the greatest possible number of identical station bins, using everything. Should you use GCF or LCM, and how many bins can the camp fill?",
+        "steps": [
+          {
+            "say": "Ask what the story does: we are splitting 48 arrows and 72 targets evenly into identical bins with none left over.",
+            "why": "The number of bins must divide both 48 and 72 evenly, so it cannot be larger than 48."
+          },
+          {
+            "say": "Because we want the GREATEST number of bins, choose the GCF of 48 and 72.",
+            "why": "Splitting into the greatest number of equal groups always uses the GCF."
+          },
+          {
+            "say": "Factor 48 = 2^4 × 3 and 72 = 2^3 × 3^2, so shared primes are 2^3 × 3 = 8 × 3 = 24.",
+            "why": "Check: 48 ÷ 24 = 2 arrows and 72 ÷ 24 = 3 targets per bin, with no common factor left between 2 and 3."
+          }
+        ],
+        "answer": "Use GCF: the camp can fill 24 bins."
+      },
+      "try_it": [
+        {
+          "question": "Maya waters her cactus every 6 days and her fern every 10 days. She waters both plants today. Which tool finds when she will next water both plants on the same day, and what is the answer?",
+          "kind": "multiple_choice",
+          "choices": ["LCM: 30 days", "GCF: 2 days", "LCM: 60 days", "GCF: 30 days"],
+          "answer": "LCM: 30 days",
+          "hints": [
+            "Maya waters on multiples of 6 (6, 12, 18…) and multiples of 10 (10, 20, 30…).",
+            "Find the smallest number in both lists."
+          ],
+          "solution": [
+            "Repeating schedules lining up again require the LCM.",
+            "Multiples of 10: 10, 20, 30. Since 30 ÷ 6 = 5, LCM(6, 10) = 30 days."
+          ],
+          "wrong": [
+            {
+              "answer": "GCF: 2 days",
+              "feedback": "2 is the GCF, yet Maya does not water her cactus every 2 days—events meet on a common multiple, not a factor."
+            },
+            {
+              "answer": "LCM: 60 days",
+              "feedback": "She waters both at 60 days too, yet there is an earlier day! Check multiples of 10 before 60."
+            },
+            {
+              "answer": "GCF: 30 days",
+              "feedback": "30 is the right number of days, yet it is the LCM (a multiple of 6 and 10), not the GCF."
+            }
+          ]
+        },
+        {
+          "question": "A craft teacher has a 45-inch blue ribbon and a 60-inch silver ribbon. She cuts both into equal pieces that are as long as possible, with zero ribbon wasted. How many inches long should each piece be?",
+          "kind": "numeric",
+          "answer": "15",
+          "hints": [
+            "Cutting given lengths into equal pieces with none wasted uses a common factor (GCF), not a multiple.",
+            "Find the GCF of 45 and 60."
+          ],
+          "solution": [
+            "45 = 3^2 × 5 and 60 = 2^2 × 3 × 5.",
+            "Shared primes: 3 × 5 = 15.",
+            "Each piece should be 15 inches long (3 blue pieces and 4 silver pieces)."
+          ],
+          "wrong": [
+            {
+              "answer": "5",
+              "feedback": "5-inch pieces work without waste, yet they are not as LONG as possible! Both 45 and 60 also share a factor of 3."
+            },
+            {
+              "answer": "3",
+              "feedback": "3-inch pieces work, yet 45 and 60 also share a factor of 5. Find the greatest common factor."
+            },
+            {
+              "answer": "180",
+              "feedback": "180 is the LCM—you cannot cut a 45-inch ribbon into 180-inch pieces!"
+            }
+          ]
+        }
+      ],
+      "mentor": "Do a sanity check on the size of your answer every time: can you split 45 inches into 180-inch pieces? Never! That check catches GCF/LCM swaps on the spot."
+    },
+    {
+      "heading": "Don't stop too early: multi-step questions",
+      "read": [
+        "In challenge word problems, finding the GCF or LCM is often **Step 1**, not the final answer! Always re-read the last sentence of the problem before typing your answer.",
+        "In a **GCF** problem, the GCF tells you the number of identical groups (or the length of each cut piece). If the question asks *how many of one item go in each group*, divide that item's total by the GCF.",
+        "In an **LCM** problem, the LCM tells you the smallest equal total (or how many minutes pass until two cycles align). If the question asks *how many packs to buy*, divide the LCM by the pack size. If it gives a later arrival time, subtract from the meeting time!"
+      ],
+      "model": {
+        "caption": "What Step 2 asks after you find GCF or LCM",
+        "rows": [
+          ["Tool used", "What Step 1 gives you", "Common Step 2 question", "How to finish"],
+          ["GCF", "Number of groups (or piece length)", "How many of Item A per group? / How many pieces?", "Divide starting amount(s) ÷ GCF"],
+          ["LCM", "Smallest equal total (or meeting minutes)", "How many packs of Item A to buy?", "Divide LCM ÷ pack size"],
+          ["LCM", "Minutes until events meet again", "Wait time from a later arrival", "Meeting time − arrival time"]
+        ]
+      },
+      "example": {
+        "problem": "Granola cups come in packs of 8 and juice boxes come in packs of 6. Coach Kim wants to buy the smallest equal number of cups and boxes so every player gets one of each, with none left over. How many packs of granola cups should Coach Kim buy?",
+        "steps": [
+          {
+            "say": "Step 1 — Choose GCF or LCM: buying whole packs of 8 and 6 until both totals match uses the LCM.",
+            "why": "The total number of cups and boxes must be a multiple of both 8 and 6."
+          },
+          {
+            "say": "Find LCM(8, 6): multiples of 8 are 8, 16, 24, and 24 ÷ 6 = 4, so the smallest equal total is 24 of each.",
+            "why": "24 is the fewest items Coach Kim can buy so every cup matches a juice box."
+          },
+          {
+            "say": "Step 2 — Re-read the question: it asks how many PACKS of granola cups (8 per pack), so divide 24 ÷ 8 = 3.",
+            "why": "24 is the number of cups, not the number of packs."
+          }
+        ],
+        "answer": "Coach Kim should buy 3 packs of granola cups."
+      },
+      "try_it": [
+        {
+          "question": "A bakery packs 48 oatmeal cookies and 64 peanut butter cookies into the greatest possible number of identical gift boxes, using every cookie. How many cookies IN ALL (both kinds combined) go into each gift box?",
+          "kind": "numeric",
+          "answer": "7",
+          "hints": [
+            "First find the greatest number of gift boxes using GCF(48, 64).",
+            "Once you know there are 16 gift boxes, find how many oatmeal cookies and peanut butter cookies go in ONE box, then add them."
+          ],
+          "solution": [
+            "Step 1: 48 = 2^4 × 3 and 64 = 2^6, so GCF(48, 64) = 2^4 = 16 gift boxes.",
+            "Step 2: Oatmeal per box = 48 ÷ 16 = 3; peanut butter per box = 64 ÷ 16 = 4.",
+            "Total cookies in each box: 3 + 4 = 7."
+          ],
+          "wrong": [
+            {
+              "answer": "16",
+              "feedback": "16 is the number of gift boxes, not the number of cookies inside each box. Divide both 48 and 64 by 16."
+            },
+            {
+              "answer": "3",
+              "feedback": "3 is only the number of oatmeal cookies in each box. Include the peanut butter cookies too!"
+            },
+            {
+              "answer": "4",
+              "feedback": "4 is only the number of peanut butter cookies in each box. Include the oatmeal cookies too!"
+            }
+          ]
+        },
+        {
+          "question": "At an aquarium, the penguin feeding starts every 8 minutes and the seal show starts every 12 minutes. Both start together at 1:00 p.m. If a visitor arrives at 1:15 p.m., how many minutes must the visitor wait until BOTH events start together next?",
+          "kind": "numeric",
+          "answer": "9",
+          "hints": [
+            "First find LCM(8, 12) to see when both events next happen together after 1:00 p.m.",
+            "That next double-event time is 1:24 p.m. How many minutes is that after 1:15 p.m.?"
+          ],
+          "solution": [
+            "Step 1: LCM(8, 12) = 24 minutes, so both events start together next at 1:24 p.m.",
+            "Step 2: From 1:15 p.m. to 1:24 p.m. is 24 − 15 = 9 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "24",
+              "feedback": "24 minutes after 1:00 p.m. is 1:24 p.m., yet the visitor arrives at 1:15 p.m.—subtract the 15 minutes that already passed."
+            },
+            {
+              "answer": "33",
+              "feedback": "Check when both events meet: LCM(8, 12) = 24 minutes after 1:00 p.m., then subtract the 1:15 p.m. arrival time."
+            },
+            {
+              "answer": "4",
+              "feedback": "4 is the GCF of 8 and 12. Events line up at their LCM (24 minutes after 1:00 p.m.)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Circle the exact unit the question wants—packs, boxes, items per bag, or minutes to wait—before you do Step 1 so you never stop halfway!"
+    },
+    {
+      "heading": "Three numbers and counting repeats",
+      "read": [
+        "What if a story has **three** repeating events or **three** items to pack into identical bundles? The same rules work—every group or cycle must fit all three numbers!",
+        "For the **GCF of three numbers**, find the largest number that divides **all three** evenly. For the **LCM of three numbers**, list multiples of the largest number until **both** of the other two numbers divide it evenly.",
+        "And if a problem asks *how many times* events line up during a longer stretch of time (like 2 hours = 120 minutes), first find the LCM (the cycle length), then divide the total time by the LCM!"
+      ],
+      "model": {
+        "caption": "Solving challenge twists with GCF and LCM",
+        "rows": [
+          ["Twist", "What to do", "Example"],
+          ["Three items to split", "Find GCF of all three numbers", "24, 36, 60 → GCF = 12"],
+          ["Three cycles lining up", "List multiples of largest until all three divide it", "4, 6, 9 → 9, 18, 27, 36 → LCM = 36"],
+          ["How many times in a time span?", "Find LCM, then divide total time ÷ LCM", "Every 40 min in 120 min → 120 ÷ 40 = 3 times"]
+        ]
+      },
+      "example": {
+        "problem": "Three neon signs on a theater marquee blink on together: Sign A blinks every 4 seconds, Sign B every 6 seconds, and Sign C every 9 seconds. How many seconds pass before all three signs blink together again?",
+        "steps": [
+          {
+            "say": "Choose GCF or LCM: three repeating blink cycles lining up again require the LCM of 4, 6, and 9.",
+            "why": "All three signs must blink at the same future second, which must be a multiple of 4, 6, and 9."
+          },
+          {
+            "say": "List multiples of the largest number, 9: 9, 18, 27, 36, …",
+            "why": "Testing multiples of 9 saves time and keeps the list short."
+          },
+          {
+            "say": "Check when both 4 and 6 divide the multiple: 18 ÷ 6 = 3 (yet 4 doesn't divide 18); 36 ÷ 4 = 9 and 36 ÷ 6 = 6!",
+            "why": "18 works for 6 and 9, yet fails 4; 36 is the first multiple all three share."
+          }
+        ],
+        "answer": "All three signs blink together again after 36 seconds."
+      },
+      "try_it": [
+        {
+          "question": "A florist has 24 daisies, 36 tulips, and 60 lilies. She wants to make the greatest number of identical bouquets using every flower. How many bouquets can she make?",
+          "kind": "numeric",
+          "answer": "12",
+          "hints": [
+            "Splitting three flower counts into the greatest number of identical bouquets uses GCF(24, 36, 60).",
+            "Test the factors of 24 from largest to smallest (starting at 24) and find the biggest one that divides BOTH 36 and 60."
+          ],
+          "solution": [
+            "Factors of 24: 24, 12, 8, 6, 4, 3, 2, 1.",
+            "24 does not divide 36, yet 12 divides 24 (2), 36 (3), and 60 (5).",
+            "So GCF(24, 36, 60) = 12 bouquets."
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "6 bouquets work, yet 24, 36, and 60 share a larger common factor! Test the next factor of 24 larger than 6."
+            },
+            {
+              "answer": "4",
+              "feedback": "4 divides 24, 36, and 60, yet they also share a factor of 3."
+            },
+            {
+              "answer": "24",
+              "feedback": "24 divides 24, yet neither 36 nor 60 is divisible by 24."
+            }
+          ]
+        },
+        {
+          "question": "Two geysers erupt together at noon. One erupts every 8 minutes and the other every 10 minutes. How many times do they erupt together during the next 2 hours (not counting the noon eruption)?",
+          "kind": "numeric",
+          "answer": "3",
+          "hints": [
+            "First find LCM(8, 10) to see how many minutes pass between joint eruptions.",
+            "Convert 2 hours to 120 minutes, then divide 120 by the LCM."
+          ],
+          "solution": [
+            "Step 1: Multiples of 10 are 10, 20, 30, 40; 40 ÷ 8 = 5, so LCM(8, 10) = 40 minutes.",
+            "Step 2: 2 hours = 120 minutes.",
+            "120 ÷ 40 = 3 times (at 12:40, 1:20, and 2:00)."
+          ],
+          "wrong": [
+            {
+              "answer": "40",
+              "feedback": "40 minutes is how long between joint eruptions—the question asks HOW MANY TIMES they erupt together in 2 hours (120 minutes)."
+            },
+            {
+              "answer": "4",
+              "feedback": "The problem says NOT counting the noon eruption, so count only 12:40, 1:20, and 2:00."
+            },
+            {
+              "answer": "6",
+              "feedback": "Check LCM(8, 10): 20 is not divisible by 8, so the geysers meet every 40 minutes, not every 20 minutes."
+            }
+          ]
+        }
+      ],
+      "mentor": "With three cycles, don't stop at a number that only works for two of them! Every single number in the problem has to divide the LCM (or be divided by the GCF)."
+    }
+  ],
+  "mistake": {
+    "problem": "Tyler solved: 'A chef has 54 strawberries and 72 blueberries to put into the greatest number of identical fruit cups using every berry. How many strawberries go into each cup?'",
+    "work": [
+      "Splitting items into identical groups → use GCF.",
+      "GCF(54, 72) = 18.",
+      "Answer: 18 strawberries."
+    ],
+    "what_went_wrong": "Tyler correctly chose GCF and found GCF(54, 72) = 18—yet 18 is the greatest number of CUPS, not the number of strawberries per cup!",
+    "fix": "Take the second step: divide the 54 strawberries among the 18 cups (54 ÷ 18 = 3). Each cup gets 3 strawberries (and 72 ÷ 18 = 4 blueberries)."
+  },
+  "summary": [
+    "Use GCF when splitting items into the greatest number of identical groups or cutting into the longest equal lengths (answer ≤ smaller number); use LCM when cycles align or pack sizes match (answer ≥ larger number).",
+    "Always check whether the question wants the GCF/LCM itself OR a follow-up step like items per group, number of packs, or wait time.",
+    "With three numbers, make sure your GCF divides all three numbers or your LCM is a multiple of all three numbers."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "You want to cut a 28-foot rope and a 42-foot rope into equal pieces that are as long as possible, with nothing left over. Which tool should you use, and how long is each piece?",
+      "kind": "multiple_choice",
+      "choices": ["GCF: 14 feet", "LCM: 84 feet", "GCF: 7 feet", "LCM: 14 feet"],
+      "answer": "GCF: 14 feet",
+      "hints": [
+        "You are cutting ropes into shorter equal lengths that divide both 28 and 42 evenly.",
+        "Find the greatest common factor of 28 and 42."
+      ],
+      "solution": [
+        "Cutting into the longest equal pieces uses GCF(28, 42).",
+        "Factors of 28: 1, 2, 4, 7, 14, 28. Since 42 ÷ 14 = 3, GCF = 14 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "LCM: 84 feet",
+          "feedback": "84 feet is longer than the ropes themselves! Cutting ropes into pieces requires a factor (GCF), not a multiple."
+        },
+        {
+          "answer": "GCF: 7 feet",
+          "feedback": "7 divides both 28 and 42, yet 14 is a larger common factor—and the pieces must be as long as possible."
+        },
+        {
+          "answer": "LCM: 14 feet",
+          "feedback": "14 feet is the right length, yet 14 is the GCF of 28 and 42, not the LCM."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Bus A arrives at your stop every 9 minutes and Bus B arrives every 12 minutes. Both buses are at the stop now. Which tool finds when both arrive together next, and what is the answer?",
+      "kind": "multiple_choice",
+      "choices": ["LCM: 36 minutes", "GCF: 3 minutes", "LCM: 108 minutes", "GCF: 36 minutes"],
+      "answer": "LCM: 36 minutes",
+      "hints": [
+        "Repeating arrival times line up on multiples of 9 and 12.",
+        "Find the smallest positive multiple of both 9 and 12."
+      ],
+      "solution": [
+        "Repeating schedules meeting again require the LCM.",
+        "Multiples of 12: 12, 24, 36. Since 36 ÷ 9 = 4, LCM(9, 12) = 36 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "GCF: 3 minutes",
+          "feedback": "3 minutes is shorter than either bus loop! Repeating cycles align at their LCM."
+        },
+        {
+          "answer": "LCM: 108 minutes",
+          "feedback": "108 is 9 × 12, yet the buses meet earlier! Check multiples of 12 before 108."
+        },
+        {
+          "answer": "GCF: 36 minutes",
+          "feedback": "36 minutes is right, yet 36 is the LCM of 9 and 12, not the GCF."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A science lab has 32 test tubes and 48 beakers to arrange on the greatest possible number of identical lab trays, using every item. How many lab trays can they make?",
+      "kind": "numeric",
+      "answer": "16",
+      "hints": [
+        "Splitting items into the greatest number of identical trays uses GCF(32, 48).",
+        "Test the factors of 32 from largest to smallest (starting with 32) and find the largest that divides 48."
+      ],
+      "solution": [
+        "Factors of 32: 1, 2, 4, 8, 16, 32.",
+        "32 does not divide 48, and 48 ÷ 16 = 3.",
+        "GCF(32, 48) = 16 trays (2 test tubes and 3 beakers each)."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "8 trays work, yet 32 and 48 share an even larger factor! Check 32 ÷ 2."
+        },
+        {
+          "answer": "96",
+          "feedback": "96 is the LCM—you cannot split 32 test tubes among 96 trays."
+        },
+        {
+          "answer": "5",
+          "feedback": "5 is the total number of items on each tray (2 + 3), while the question asks how many TRAYS."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "At a skate park, a water mister sprays every 6 minutes and a warning bell chimes every 8 minutes. Both happen at 2:00 p.m. How many minutes after 2:00 p.m. will both happen together again?",
+      "kind": "numeric",
+      "answer": "24",
+      "hints": [
+        "Repeating cycles lining up again use the LCM of 6 and 8.",
+        "List multiples of 8 until 6 divides one evenly."
+      ],
+      "solution": [
+        "Multiples of 8: 8, 16, 24.",
+        "24 ÷ 6 = 4, so LCM(6, 8) = 24 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "48",
+          "feedback": "Both happen together at 48 minutes too, yet they meet earlier! Check multiples of 8 before 48."
+        },
+        {
+          "answer": "2",
+          "feedback": "2 is the GCF of 6 and 8, not when the cycles align."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school choir has 36 sopranos and 45 altos. They want to stand in the greatest possible number of equal rows so every row has the same number of sopranos and the same number of altos. How many altos will stand in each row?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Step 1: Find the greatest number of rows using GCF(36, 45).",
+        "Step 2: Divide the 45 altos evenly among those rows."
+      ],
+      "solution": [
+        "Step 1: 36 = 2^2 × 3^2 and 45 = 3^2 × 5, so GCF(36, 45) = 9 rows.",
+        "Step 2: Altos per row = 45 ÷ 9 = 5."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "9 is the greatest number of ROWS. Divide the 45 altos by 9 to find how many altos stand in each row."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 is the number of sopranos in each row (36 ÷ 9). Check which section the question asks for."
+        },
+        {
+          "answer": "3",
+          "feedback": "3 rows isn't the greatest number of rows (GCF is 9), and the question asks for altos per row."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Paper plates come in packs of 10 and napkins come in packs of 12. Priya wants to buy the smallest equal number of plates and napkins with none left over. How many packs of paper plates should she buy?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Step 1: Find LCM(10, 12) to get the smallest equal number of plates and napkins.",
+        "Step 2: Divide that total by 10 plates per pack."
+      ],
+      "solution": [
+        "Step 1: Multiples of 12: 12, 24, 36, 48, 60 (60 ÷ 10 = 6), so LCM(10, 12) = 60 items of each.",
+        "Step 2: Packs of plates = 60 ÷ 10 = 6 packs."
+      ],
+      "wrong": [
+        {
+          "answer": "60",
+          "feedback": "60 is the total number of plates, not the number of PACKS. Divide 60 by 10 plates per pack."
+        },
+        {
+          "answer": "5",
+          "feedback": "5 is the number of packs of napkins (60 ÷ 12). The question asks for packs of paper plates."
+        },
+        {
+          "answer": "12",
+          "feedback": "12 packs gives 120 plates, which is twice as many as needed."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A carpenter has two wooden boards: one is 56 inches long and one is 70 inches long. He cuts both into equal shelves that are as long as possible, with zero waste. How many shelves does he get IN ALL from both boards?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "Step 1: Find the longest equal shelf length using GCF(56, 70).",
+        "Step 2: Find how many shelves come from the 56-inch board and how many from the 70-inch board, then add."
+      ],
+      "solution": [
+        "Step 1: 56 = 2^3 × 7 and 70 = 2 × 5 × 7, so GCF(56, 70) = 2 × 7 = 14 inches per shelf.",
+        "Step 2: 56 ÷ 14 = 4 shelves and 70 ÷ 14 = 5 shelves.",
+        "Total shelves: 4 + 5 = 9."
+      ],
+      "wrong": [
+        {
+          "answer": "14",
+          "feedback": "14 inches is the length of ONE shelf, not the total number of shelves."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 shelves come from the 56-inch board alone—include the shelves cut from the 70-inch board too."
+        },
+        {
+          "answer": "5",
+          "feedback": "5 shelves come from the 70-inch board alone—include the shelves cut from the 56-inch board too."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Hot cocoa packets come in boxes of 8 and marshmallow packs come in bags of 12. You want the fewest equal number of packets and marshmallow packs. Why does this problem need the LCM instead of the GCF?",
+      "kind": "multiple_choice",
+      "choices": [
+        "You are buying whole packs until two totals match, so the total must be a multiple of both 8 and 12 (at least 12).",
+        "You are splitting items into smaller groups, so the total must be smaller than 8.",
+        "Because 8 and 12 have no common factors.",
+        "You always use the LCM whenever a problem mentions food."
+      ],
+      "answer": "You are buying whole packs until two totals match, so the total must be a multiple of both 8 and 12 (at least 12).",
+      "hints": [
+        "Notice what happens when you buy 1, 2, 3… boxes of 8 and bags of 12.",
+        "Are your totals growing upward (multiples) or splitting downward (factors)?"
+      ],
+      "solution": [
+        "Buying whole boxes of 8 gives 8, 16, 24… and whole bags of 12 gives 12, 24…",
+        "Matching totals require the least common multiple (LCM = 24), not a factor."
+      ],
+      "wrong": [
+        {
+          "answer": "You are splitting items into smaller groups, so the total must be smaller than 8.",
+          "feedback": "You cannot buy fewer than 8 cocoa packets if they only come in boxes of 8!"
+        },
+        {
+          "answer": "Because 8 and 12 have no common factors.",
+          "feedback": "8 and 12 share common factors of 1, 2, and 4—the reason we use LCM is that the story matches pack totals upward."
+        },
+        {
+          "answer": "You always use the LCM whenever a problem mentions food.",
+          "feedback": "Plenty of food problems use GCF (like packing cookies into identical gift boxes). Always look at the action in the story."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Jordan packs 40 granola bars and 64 juice boxes into the greatest number of identical snack bags using everything, and finds GCF(40, 64) = 8. What does the number 8 represent?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The greatest number of identical snack bags Jordan can make.",
+        "The number of granola bars in each bag.",
+        "The total number of items in each bag.",
+        "The number of juice boxes left over."
+      ],
+      "answer": "The greatest number of identical snack bags Jordan can make.",
+      "hints": [
+        "Both 40 granola bars and 64 juice boxes are divided evenly by 8.",
+        "When you divide 40 ÷ 8 = 5 and 64 ÷ 8 = 8, what are the 8 equal sets?"
+      ],
+      "solution": [
+        "Dividing 40 bars and 64 juice boxes into 8 equal sets gives 8 snack bags, each containing 5 bars and 8 juice boxes.",
+        "So GCF(40, 64) = 8 is the greatest number of snack bags."
+      ],
+      "wrong": [
+        {
+          "answer": "The number of granola bars in each bag.",
+          "feedback": "Granola bars per bag is 40 ÷ 8 = 5, not 8."
+        },
+        {
+          "answer": "The total number of items in each bag.",
+          "feedback": "Total items per bag is 5 bars + 8 juice boxes = 13 items."
+        },
+        {
+          "answer": "The number of juice boxes left over.",
+          "feedback": "Nothing is left over because 8 divides both 40 and 64 evenly."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the greatest common factor (GCF) of 56 and 84.",
+      "kind": "numeric",
+      "answer": "28",
+      "hints": [
+        "Write prime factorizations: 56 = 2^3 × 7 and 84 = 2^2 × 3 × 7.",
+        "Multiply the prime factors that both 56 and 84 share."
+      ],
+      "solution": [
+        "56 = 2^3 × 7 and 84 = 2^2 × 3 × 7.",
+        "Shared primes: two 2s (2^2) and one 7.",
+        "GCF(56, 84) = 4 × 7 = 28."
+      ],
+      "wrong": [
+        {
+          "answer": "14",
+          "feedback": "14 divides both 56 and 84, yet both quotients (4 and 6) are still even! They share another factor of 2."
+        },
+        {
+          "answer": "7",
+          "feedback": "7 divides both numbers, yet they also share two factors of 2 (4)."
+        },
+        {
+          "answer": "168",
+          "feedback": "168 is the LCM of 56 and 84, not the GCF."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the least common multiple (LCM) of 7 and 12.",
+      "kind": "numeric",
+      "answer": "84",
+      "hints": [
+        "Do 7 and 12 share any common factor greater than 1?",
+        "When GCF(7, 12) = 1, their LCM is their product."
+      ],
+      "solution": [
+        "7 is prime and does not divide 12, so GCF(7, 12) = 1.",
+        "LCM(7, 12) = 7 × 12 = 84."
+      ],
+      "wrong": [
+        {
+          "answer": "1",
+          "feedback": "1 is the GCF of 7 and 12, not the LCM."
+        },
+        {
+          "answer": "19",
+          "feedback": "Multiples come from multiplying, not adding 7 + 12."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Three arcade machines play a bonus jingle on repeat: Machine A every 6 minutes, Machine B every 8 minutes, and Machine C every 12 minutes. All three jingles play together when the arcade opens at 10:00 a.m. How many times do all three jingles play together between 10:01 a.m. and 12:00 p.m. (including 12:00 p.m.)?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Step 1: Find LCM(6, 8, 12) to see how often all three jingles line up together.",
+        "Step 2: 10:00 a.m. to 12:00 p.m. is 2 hours (120 minutes). Divide 120 by the LCM."
+      ],
+      "solution": [
+        "Step 1: Multiples of 12 are 12 (not divisible by 8), 24 (24 ÷ 6 = 4 and 24 ÷ 8 = 3), so LCM(6, 8, 12) = 24 minutes.",
+        "Step 2: 2 hours = 120 minutes.",
+        "120 ÷ 24 = 5 times (at 10:24, 10:48, 11:12, 11:36, and 12:00 p.m.)."
+      ],
+      "wrong": [
+        {
+          "answer": "24",
+          "feedback": "24 minutes is how often the three jingles line up—the question asks HOW MANY TIMES they play together by 12:00 p.m."
+        },
+        {
+          "answer": "6",
+          "feedback": "6 counts the 10:00 a.m. opening too, yet the question asks for times between 10:01 a.m. and 12:00 p.m."
+        },
+        {
+          "answer": "10",
+          "feedback": "Check LCM(6, 8, 12): 12 is not divisible by 8, so all three only line up every 24 minutes, not every 12 minutes."
+        }
+      ]
+    }
+  ]
+}
