@@ -1,0 +1,800 @@
+{
+  "version": 2,
+  "skill_id": "8.residuals",
+  "title": "How far from the line?",
+  "hook": "For five school movie nights, the student council tracks tickets sold (x) and popcorn bags sold (y), using the line of fit y = 0.6x + 8. On Friday, 50 tickets are sold, so the line predicts 38 bags—but the stand actually sells 45 bags! How do we measure how far off a prediction is, what does a positive or negative gap tell us, and how do we judge which night fit the line worst?",
+  "goal": "I can calculate a residual (actual value minus predicted value), explain what its sign means, and judge which points fit a line of fit worst.",
+  "vocabulary": [
+    {
+      "term": "predicted value",
+      "meaning": "the y-value a line of fit gives when you plug in a point's x-value",
+      "example": "For y = 0.6x + 8 at x = 50, the predicted value is 0.6(50) + 8 = 38."
+    },
+    {
+      "term": "actual value",
+      "meaning": "the real y-value observed in the data point (x, y)",
+      "example": "In the data point (50, 45), the actual value is 45."
+    },
+    {
+      "term": "residual",
+      "meaning": "the signed vertical difference between an actual value and the predicted value: residual = actual y − predicted y",
+      "example": "At (50, 45) with predicted 38, the residual is 45 − 38 = +7."
+    },
+    {
+      "term": "absolute residual",
+      "meaning": "the size of a residual without its sign (|residual|), measuring how far a point sits from the line",
+      "example": "A residual of -8 has an absolute residual of |-8| = 8, which is farther from the line than +5."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A middle school garden club tracks a pumpkin vine's length y (in inches) after x weeks with the line of fit y = 4.5x + 6. What length (in inches) does the line predict at Week 8?",
+      "kind": "numeric",
+      "answer": "42",
+      "hints": [
+        "Plug x = 8 into the equation y = 4.5x + 6.",
+        "Multiply 4.5 × 8 first, then add 6."
+      ],
+      "solution": [
+        "Substitute x = 8: y = 4.5(8) + 6.",
+        "4.5 × 8 = 36, and 36 + 6 = 42 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "36",
+          "feedback": "36 is 4.5 × 8. Do not forget to add the y-intercept (+ 6)."
+        },
+        {
+          "answer": "18.5",
+          "feedback": "4.5x means 4.5 multiplied by x, rather than adding 4.5 + 8 + 6."
+        },
+        {
+          "answer": "50",
+          "feedback": "Check 4.5 × 8 carefully: 4 × 8 = 32 and 0.5 × 8 = 4, giving 36 before adding 6."
+        }
+      ]
+    },
+    {
+      "question": "A phone repair shop models (phone age in months x, remaining battery health percent y) with y = -0.8x + 98. What does the slope -0.8 mean in this situation?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Battery health drops by about 0.8 percentage points for each additional month.",
+        "A brand-new phone starts at 0.8% battery health.",
+        "Battery health rises by 0.8 percentage points every month.",
+        "After 98 months, the battery has 0.8% health left."
+      ],
+      "answer": "Battery health drops by about 0.8 percentage points for each additional month.",
+      "hints": [
+        "In y = mx + b, the slope m = -0.8 is negative, so y decreases as x increases by 1.",
+        "Match y-units (battery health percent) per 1 x-unit (1 month)."
+      ],
+      "solution": [
+        "Slope m = -0.8 tells the predicted change in y per +1 unit of x.",
+        "Each extra month (x), battery health (y) drops by about 0.8 percentage points."
+      ],
+      "wrong": [
+        {
+          "answer": "A brand-new phone starts at 0.8% battery health.",
+          "feedback": "The starting value at x = 0 months is the y-intercept (98%), not the slope (-0.8)."
+        },
+        {
+          "answer": "Battery health rises by 0.8 percentage points every month.",
+          "feedback": "Look at the minus sign on -0.8: battery health decreases over time rather than rising."
+        },
+        {
+          "answer": "After 98 months, the battery has 0.8% health left.",
+          "feedback": "98 is the starting percent at x = 0 months, and -0.8 is the monthly rate of change."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Finding a residual: actual minus predicted",
+      "read": [
+        "A line of fit runs down the middle of scattered points, so most real data points sit a little bit off the line. The vertical gap between what really happened and what the line predicted is called a **residual**.",
+        "To find a residual, always subtract in this exact order: **`residual = actual y − predicted y`**. Here is a memory trick: **A comes before P** in the alphabet, so **Actual** always comes before **Predicted**!",
+        "Flipping the order gives the opposite sign. Every time you calculate a residual, follow two steps: first plug `x` into the line equation to get **predicted y**, then subtract **`actual y − predicted y`**."
+      ],
+      "model": {
+        "caption": "Residuals for movie-night popcorn: y = 0.6x + 8",
+        "rows": [
+          ["Point (tickets x, bags y)", "Predicted y = 0.6x + 8", "Actual y − Predicted y", "Residual"],
+          ["(20, 23)", "0.6(20) + 8 = 20", "23 − 20", "+3"],
+          ["(30, 24)", "0.6(30) + 8 = 26", "24 − 26", "-2"],
+          ["(40, 32)", "0.6(40) + 8 = 32", "32 − 32", "0"],
+          ["(50, 45)", "0.6(50) + 8 = 38", "45 − 38", "+7"]
+        ]
+      },
+      "example": {
+        "problem": "A bowling alley models (games bowled x, total snack-bar bill in dollars y) with y = 3.5x + 4. One Saturday, Malik's group bowls 6 games and spends $21.50. What is the residual for Malik's group?",
+        "steps": [
+          {
+            "say": "Plug x = 6 into y = 3.5x + 4 to find the predicted bill: 3.5(6) + 4 = 21 + 4 = 25.",
+            "why": "You need the line's predicted y-value at x = 6 before you can compare it with the actual bill."
+          },
+          {
+            "say": "Read the actual y-value from the story: Malik's group spent $21.50.",
+            "why": "The observed data point is (6, 21.50), so actual y = 21.50."
+          },
+          {
+            "say": "Subtract actual minus predicted: 21.50 − 25 = -3.5.",
+            "why": "A comes before P: actual y − predicted y. Because 21.50 is less than 25, the residual is negative."
+          }
+        ],
+        "answer": "The residual is -3.5 (or -$3.50)."
+      },
+      "try_it": [
+        {
+          "question": "A science teacher models (minutes spent reviewing flashcards x, quiz score y) with y = 1.4x + 52. Priya reviews for 15 minutes and scores 79. What is the residual for Priya's data point?",
+          "kind": "numeric",
+          "answer": "6",
+          "hints": [
+            "First plug x = 15 into y = 1.4x + 52 to find Priya's predicted score.",
+            "Now subtract: actual score (79) − predicted score."
+          ],
+          "solution": [
+            "Predicted score at x = 15: 1.4(15) + 52 = 21 + 52 = 73.",
+            "Actual score: 79.",
+            "Residual = actual − predicted = 79 − 73 = 6."
+          ],
+          "wrong": [
+            {
+              "answer": "-6",
+              "feedback": "Check the subtraction order: A comes before P, so subtract actual minus predicted rather than predicted minus actual."
+            },
+            {
+              "answer": "73",
+              "feedback": "73 is the predicted score at x = 15. Subtract that predicted score from Priya's actual score of 79."
+            },
+            {
+              "answer": "27",
+              "feedback": "Make sure you multiply 1.4 × 15 before adding 52 to find the predicted score."
+            }
+          ]
+        },
+        {
+          "question": "A bakery models (outside temperature in °F x, loaves of soup-bread sold y) with y = -0.5x + 68. On a 64°F day, the bakery sells 31 loaves. What is the residual for that day?",
+          "kind": "numeric",
+          "answer": "-5",
+          "hints": [
+            "Plug x = 64 into y = -0.5x + 68. Watch the minus sign on -0.5.",
+            "Predicted loaves = -32 + 68 = 36. Now compute actual − predicted."
+          ],
+          "solution": [
+            "Predicted loaves at x = 64: -0.5(64) + 68 = -32 + 68 = 36.",
+            "Actual loaves sold: 31.",
+            "Residual = actual − predicted = 31 − 36 = -5."
+          ],
+          "wrong": [
+            {
+              "answer": "5",
+              "feedback": "Remember A before P: actual minus predicted! Since 31 is less than the predicted 36, the residual must be negative."
+            },
+            {
+              "answer": "36",
+              "feedback": "36 is the predicted number of loaves. Subtract predicted from the actual 31 loaves."
+            },
+            {
+              "answer": "-69",
+              "feedback": "Check -0.5 × 64 + 68: half of 64 is 32, so -32 + 68 = 36, not 100."
+            }
+          ]
+        }
+      ],
+      "mentor": "Lock in one habit right now: A comes before P, so residual is always Actual minus Predicted!"
+    },
+    {
+      "heading": "What the sign of a residual tells you",
+      "read": [
+        "The **sign** of a residual tells you where a point sits on the scatter plot and how reality compared with the line's prediction.",
+        "When a residual is **positive (`> 0`)**, `actual y > predicted y`, so the data point sits **above** the line. When a residual is **negative (`< 0`)**, `actual y < predicted y`, so the point sits **below** the line. When a residual is **zero (`0`)**, the point sits **right on** the line.",
+        "One twist in real life: \"below the line\" does not always mean \"worse\"! For race times, golf scores, or electric bills, a negative residual means faster, lower, or cheaper than predicted. You can also work backward from a residual: since `residual = actual − predicted`, adding **`predicted + residual`** recovers the actual value."
+      ],
+      "model": {
+        "caption": "Reading the sign of a residual (example: y = 2x + 10 at x = 5, predicted = 20)",
+        "rows": [
+          ["Residual sign", "Actual vs. predicted", "Position on graph", "Example at x = 5"],
+          ["Positive (+)", "actual > predicted", "Above the line", "(5, 24) → 24 − 20 = +4 (4 units above)"],
+          ["Zero (0)", "actual = predicted", "Right on the line", "(5, 20) → 20 − 20 = 0 (on the line)"],
+          ["Negative (−)", "actual < predicted", "Below the line", "(5, 17) → 17 − 20 = -3 (3 units below)"]
+        ]
+      },
+      "example": {
+        "problem": "A track coach models (weeks of training x, 400-meter dash time in seconds y) with y = -0.8x + 68. At Week 10, Elena runs a 57.5-second race. Find her residual, tell where her point sits on the scatter plot, and explain what it means for her race.",
+        "steps": [
+          {
+            "say": "Find predicted time at Week 10: y = -0.8(10) + 68 = -8 + 68 = 60 seconds.",
+            "why": "Plug x = 10 into the line of fit equation."
+          },
+          {
+            "say": "Compute residual = actual − predicted = 57.5 − 60 = -2.5 seconds.",
+            "why": "Always subtract predicted from actual."
+          },
+          {
+            "say": "Read the negative sign: Elena's point (10, 57.5) sits 2.5 units below the line on the scatter plot.",
+            "why": "Negative residuals mean actual y is smaller than predicted y, placing the point below the line."
+          },
+          {
+            "say": "Interpret in context: Elena ran 2.5 seconds faster (less time) than the line predicted for Week 10.",
+            "why": "In racing, a smaller time is faster, so being below the line is a strong run."
+          }
+        ],
+        "answer": "The residual is -2.5 seconds; the point sits 2.5 units below the line, meaning Elena ran 2.5 seconds faster than predicted."
+      },
+      "try_it": [
+        {
+          "question": "A school library models (book-fair days x, total books sold y) with y = 24x + 15. On Day 4, the actual data point has a residual of -9. Which statement is true about Day 4?",
+          "kind": "multiple_choice",
+          "choices": [
+            "The library sold 9 fewer books than predicted (102 instead of 111), so the point sits below the line.",
+            "The library sold 9 more books than predicted (120 instead of 111), so the point sits above the line.",
+            "The library sold 9 books in total on Day 4, sitting below the line.",
+            "The library's sales dropped by 9 books per day."
+          ],
+          "answer": "The library sold 9 fewer books than predicted (102 instead of 111), so the point sits below the line.",
+          "hints": [
+            "First find the predicted books at x = 4: 24(4) + 15.",
+            "A negative residual (-9) means actual sales were lower than predicted sales."
+          ],
+          "solution": [
+            "Predicted books on Day 4: 24(4) + 15 = 96 + 15 = 111.",
+            "Since residual = actual − predicted = -9, actual books = 111 + (-9) = 102.",
+            "Because actual (102) < predicted (111), the point sits 9 units below the line."
+          ],
+          "wrong": [
+            {
+              "answer": "The library sold 9 more books than predicted (120 instead of 111), so the point sits above the line.",
+              "feedback": "A negative residual means actual is LESS than predicted, not more."
+            },
+            {
+              "answer": "The library sold 9 books in total on Day 4, sitting below the line.",
+              "feedback": "-9 is the difference from the prediction, not the total number of books sold."
+            },
+            {
+              "answer": "The library's sales dropped by 9 books per day.",
+              "feedback": "The daily rate of change is the slope (24 books per day), whereas a residual compares one day's actual count to its prediction."
+            }
+          ]
+        },
+        {
+          "question": "A pet shelter models (weekend adoption hours x, dogs adopted y) with y = 2.5x + 3. Last Saturday, the shelter stayed open for 6 hours and had a residual of +4. How many dogs were actually adopted?",
+          "kind": "numeric",
+          "answer": "22",
+          "hints": [
+            "First find the predicted number of dogs adopted at x = 6.",
+            "A residual of +4 means actual − predicted = 4, so actual is 4 more than predicted."
+          ],
+          "solution": [
+            "Predicted dogs at x = 6: 2.5(6) + 3 = 15 + 3 = 18.",
+            "Residual = actual − predicted → 4 = actual − 18.",
+            "Actual dogs adopted = 18 + 4 = 22."
+          ],
+          "wrong": [
+            {
+              "answer": "14",
+              "feedback": "A positive residual (+4) means actual was MORE than predicted, so add 4 to the predicted count instead of subtracting."
+            },
+            {
+              "answer": "18",
+              "feedback": "18 is the predicted number of dogs adopted. Use the +4 residual to find the actual count."
+            },
+            {
+              "answer": "10",
+              "feedback": "Check 2.5(6) + 3 first: 2.5 × 6 = 15, plus 3 gives 18 before adding the residual."
+            }
+          ]
+        }
+      ],
+      "mentor": "Negative means below the line, positive means above—and in real stories like race times, below the line can be great news!"
+    },
+    {
+      "heading": "Judging which points fit worst",
+      "read": [
+        "How do you judge which data point fits a line of fit **worst**? Compare the **absolute residual (`|residual|`)** for each point—ignore the minus sign and look at pure vertical distance from the line.",
+        "Watch out for a common trap: a residual of `-8` is **farther** from the line than a residual of `+4`, because `|-8| = 8` is bigger than `|+4| = 4`. The point with the **largest `|residual|`** fits worst, and the point closest to `0` fits best.",
+        "Checking **all the residuals together** also tells you if a straight line works for the data. A good line of fit has small residuals scattered randomly above and below `0`. If the residuals form a **curved U-shape** (for instance, positive at both ends and negative in the middle), a **curve** would fit better than a straight line!"
+      ],
+      "model": {
+        "caption": "Comparing fit quality with |residual| for y = 4x + 10",
+        "rows": [
+          ["Point (x, y)", "Predicted y", "Residual (actual − pred)", "|Residual| (distance)", "Fit verdict"],
+          ["(1, 16)", "14", "+2", "2", "Close"],
+          ["(2, 17)", "18", "-1", "1", "Best fit (closest to 0)"],
+          ["(3, 15)", "22", "-7", "7", "Worst fit (farthest from line!)"],
+          ["(4, 29)", "26", "+3", "3", "Close"]
+        ]
+      },
+      "example": {
+        "problem": "A skate shop tracks (daily high temperature in °C x, skateboards rented y) and fits y = 2x − 12 for four days: (15, 22), (18, 23), (22, 24), (25, 40). Which point fits the line worst, and which fits best?",
+        "steps": [
+          {
+            "say": "Compute predicted y and residual at (15, 22) and (18, 23): at x = 15, pred = 2(15) − 12 = 18, residual = 22 − 18 = +4. At x = 18, pred = 2(18) − 12 = 24, residual = 23 − 24 = -1.",
+            "why": "Find residual = actual − predicted for the first two points."
+          },
+          {
+            "say": "Compute for (22, 24) and (25, 40): at x = 22, pred = 2(22) − 12 = 32, residual = 24 − 32 = -8. At x = 25, pred = 2(25) − 12 = 38, residual = 40 − 38 = +2.",
+            "why": "Finish computing residuals for every point before judging."
+          },
+          {
+            "say": "Take absolute values |residual|: 4, 1, 8, and 2.",
+            "why": "Distance from the line ignores + and − signs."
+          },
+          {
+            "say": "Compare distances: 8 is largest and 1 is smallest, so (22, 24) fits worst and (18, 23) fits best.",
+            "why": "Even though -8 is negative, 8 units away is farther from the line than +4 or +2."
+          }
+        ],
+        "answer": "(22, 24) fits worst (residual -8, distance 8); (18, 23) fits best (residual -1, distance 1)."
+      },
+      "try_it": [
+        {
+          "question": "A youth soccer league models (minutes practiced x, passes completed y) with y = 0.5x + 6. Here are four players' points: (10, 14), (20, 15), (30, 14), (40, 29). Which point fits the line worst?",
+          "kind": "multiple_choice",
+          "choices": [
+            "(10, 14)",
+            "(20, 15)",
+            "(30, 14)",
+            "(40, 29)"
+          ],
+          "answer": "(30, 14)",
+          "hints": [
+            "Compute predicted y = 0.5x + 6 for each x-value (10, 20, 30, 40).",
+            "Find residual = actual − predicted for each point, then compare |residual| without the minus signs."
+          ],
+          "solution": [
+            "At (10, 14): predicted = 0.5(10) + 6 = 11, residual = 14 − 11 = +3 (distance 3).",
+            "At (20, 15): predicted = 0.5(20) + 6 = 16, residual = 15 − 16 = -1 (distance 1).",
+            "At (30, 14): predicted = 0.5(30) + 6 = 21, residual = 14 − 21 = -7 (distance 7).",
+            "At (40, 29): predicted = 0.5(40) + 6 = 26, residual = 29 − 26 = +3 (distance 3).",
+            "The largest |residual| is 7, so (30, 14) fits the line worst."
+          ],
+          "wrong": [
+            {
+              "answer": "(10, 14)",
+              "feedback": "At x = 10, predicted y is 11, so its distance from the line is 3. Another point is much farther from the line."
+            },
+            {
+              "answer": "(20, 15)",
+              "feedback": "At x = 20, predicted y is 16, so the residual is -1 (distance 1)—that is actually the closest fit, not the worst!"
+            },
+            {
+              "answer": "(40, 29)",
+              "feedback": "At x = 40, predicted y is 26, giving a distance of 3. Remember to ignore the minus sign when comparing how far a point sits from the line."
+            }
+          ]
+        },
+        {
+          "question": "A student fits a straight line to six data points ordered from x = 1 to x = 6 and gets these residuals in order: +8, +2, -5, -6, +1, +9. What do these residuals tell you?",
+          "kind": "multiple_choice",
+          "choices": [
+            "The residuals follow a U-shaped curve (positive at the ends, negative in the middle), so a straight line is not a good fit.",
+            "Because there are both positive and negative residuals, a straight line is definitely the best possible fit.",
+            "Only the positive residuals matter, so only four points miss the line.",
+            "The line must have a negative slope because two residuals are negative."
+          ],
+          "answer": "The residuals follow a U-shaped curve (positive at the ends, negative in the middle), so a straight line is not a good fit.",
+          "hints": [
+            "Trace the signs from x = 1 to x = 6: positive, positive, negative, negative, positive, positive.",
+            "If points sit above the line at both ends and dip below in the middle, what shape is the data making?"
+          ],
+          "solution": [
+            "For a good straight-line fit, residuals should scatter randomly above and below 0.",
+            "Going from +8, +2 down to -5, -6 and back up to +1, +9 shows a clear U-shaped pattern, meaning the real data is curved."
+          ],
+          "wrong": [
+            {
+              "answer": "Because there are both positive and negative residuals, a straight line is definitely the best possible fit.",
+              "feedback": "Having both signs is not enough—the order matters! Going from positive to negative and back to positive shows a curved pattern."
+            },
+            {
+              "answer": "Only the positive residuals matter, so only four points miss the line.",
+              "feedback": "Both positive and negative residuals measure misses from the line; every nonzero residual misses the line."
+            },
+            {
+              "answer": "The line must have a negative slope because two residuals are negative.",
+              "feedback": "Negative residuals show points sitting below the line, not whether the line itself slopes up or down."
+            }
+          ]
+        }
+      ],
+      "mentor": "Never let a minus sign fool you when judging fit: a residual of -8 is twice as far from the line as +4!"
+    }
+  ],
+  "mistake": {
+    "problem": "Tessa found the residual for the point (4, 19) using the line of fit y = 3.5x + 8.",
+    "work": [
+      "1. Plug in x = 4: predicted y = 3.5(4) + 8 = 14 + 8 = 22.",
+      "2. Subtract: 22 − 19 = +3.",
+      "3. Since +3 is positive, (4, 19) sits 3 units above the line."
+    ],
+    "what_went_wrong": "Tessa subtracted in reverse order (predicted − actual instead of actual − predicted). That flipped the sign from negative to positive and made her think (4, 19) sits above the line when 19 is actually below 22.",
+    "fix": "Always subtract actual y − predicted y (A before P): 19 − 22 = -3. The residual is -3, so (4, 19) sits 3 units below the line of fit."
+  },
+  "summary": [
+    "To find a residual, plug x into the line of fit to get predicted y, then subtract actual y − predicted y (A comes before P).",
+    "A positive residual means the point sits above the line (actual > predicted); a negative residual means it sits below the line (actual < predicted); zero means it sits right on the line.",
+    "To judge which point fits worst, compare |residual| (distance from the line, ignoring signs). A good line of fit has small residuals scattered randomly above and below 0 with no curved pattern."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "For the line of fit y = 5x + 7, what is the residual for the data point (3, 26)?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Plug x = 3 into y = 5x + 7 to get the predicted value.",
+        "Subtract: actual y (26) − predicted y."
+      ],
+      "solution": [
+        "Predicted y at x = 3: 5(3) + 7 = 15 + 7 = 22.",
+        "Residual = actual − predicted = 26 − 22 = 4."
+      ],
+      "wrong": [
+        {
+          "answer": "-4",
+          "feedback": "Check the order: subtract actual y minus predicted y (A before P), not predicted minus actual."
+        },
+        {
+          "answer": "22",
+          "feedback": "22 is the predicted y-value at x = 3. Subtract 22 from the actual y-value (26)."
+        },
+        {
+          "answer": "19",
+          "feedback": "Make sure you multiply 5 × 3 before adding 7 to find the predicted y-value."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "For the line of fit y = -2.5x + 40, what is the residual for the data point (6, 21)?",
+      "kind": "numeric",
+      "answer": "-4",
+      "hints": [
+        "Plug x = 6 into y = -2.5x + 40. Remember -2.5 × 6 is negative.",
+        "Subtract: actual y (21) − predicted y."
+      ],
+      "solution": [
+        "Predicted y at x = 6: -2.5(6) + 40 = -15 + 40 = 25.",
+        "Residual = actual − predicted = 21 − 25 = -4."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "Watch the order: actual (21) is less than predicted (25), so actual − predicted must be negative."
+        },
+        {
+          "answer": "25",
+          "feedback": "25 is the predicted y-value. Subtract 25 from the actual y-value (21)."
+        },
+        {
+          "answer": "-34",
+          "feedback": "Watch the negative slope: -2.5 × 6 = -15, so -15 + 40 = 25 (not 55)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A data point at x = 8 has a residual of -5 for the line of fit y = 3x + 12. What is the actual y-value of that data point?",
+      "kind": "numeric",
+      "answer": "31",
+      "hints": [
+        "First find the predicted y-value when x = 8.",
+        "A residual of -5 means actual y is 5 less than predicted y."
+      ],
+      "solution": [
+        "Predicted y at x = 8: 3(8) + 12 = 24 + 12 = 36.",
+        "Residual = actual − predicted → -5 = actual − 36.",
+        "Actual y = 36 − 5 = 31."
+      ],
+      "wrong": [
+        {
+          "answer": "41",
+          "feedback": "A negative residual (-5) means the actual point sits BELOW the line, so subtract 5 from the predicted value instead of adding."
+        },
+        {
+          "answer": "36",
+          "feedback": "36 is the predicted y-value at x = 8. Use the -5 residual to find the actual y-value."
+        },
+        {
+          "answer": "19",
+          "feedback": "Check 3(8) + 12 = 36 before applying the residual."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Using the line of fit y = 2x + 5, which of these four data points fits the line worst?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(1, 9)",
+        "(2, 8)",
+        "(4, 6)",
+        "(5, 19)"
+      ],
+      "answer": "(4, 6)",
+      "hints": [
+        "Find predicted y = 2x + 5 and residual = actual − predicted for each of the four points.",
+        "Compare |residual| (ignoring minus signs) to see which point is farthest from the line."
+      ],
+      "solution": [
+        "At (1, 9): predicted = 7, residual = 9 − 7 = +2 (distance 2).",
+        "At (2, 8): predicted = 9, residual = 8 − 9 = -1 (distance 1).",
+        "At (4, 6): predicted = 13, residual = 6 − 13 = -7 (distance 7).",
+        "At (5, 19): predicted = 15, residual = 19 − 15 = +4 (distance 4).",
+        "The largest |residual| is 7, so (4, 6) fits the line worst."
+      ],
+      "wrong": [
+        {
+          "answer": "(1, 9)",
+          "feedback": "At x = 1, predicted y is 7, so the residual is +2 (distance 2). Check the points at x = 4 and x = 5."
+        },
+        {
+          "answer": "(2, 8)",
+          "feedback": "At x = 2, predicted y is 9, so the residual is -1 (distance 1)—that is the best-fitting point here, not the worst!"
+        },
+        {
+          "answer": "(5, 19)",
+          "feedback": "At x = 5, predicted y is 15, giving a distance of 4. Compare |residual| without the minus sign for the other points."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A middle school cooking club tracks (oven preheat minutes x, oven temperature in °F y) and fits y = 22x + 70. After 9 minutes, a thermometer reads 259°F. What is the residual (in °F) for that reading?",
+      "kind": "numeric",
+      "answer": "-9",
+      "hints": [
+        "Plug x = 9 into y = 22x + 70 to find the predicted temperature.",
+        "Subtract actual temperature (259) − predicted temperature."
+      ],
+      "solution": [
+        "Predicted temperature at x = 9: 22(9) + 70 = 198 + 70 = 268°F.",
+        "Actual temperature: 259°F.",
+        "Residual = 259 − 268 = -9°F."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "Check the order: actual (259) is cooler than predicted (268), so actual − predicted is negative."
+        },
+        {
+          "answer": "268",
+          "feedback": "268 is the predicted temperature. Subtract 268 from the actual reading of 259."
+        },
+        {
+          "answer": "189",
+          "feedback": "Make sure you multiply 22 × 9 and add 70 to find the full predicted temperature first."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A video streaming app models (episode length in minutes x, completion rate percent y) with y = -0.4x + 92. A 30-minute episode has a completion rate of 84%, and a 45-minute episode has a completion rate of 67%. How much larger is the absolute residual of the 45-minute episode than the absolute residual of the 30-minute episode?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Find the residual at x = 30 and the residual at x = 45 using y = -0.4x + 92.",
+        "Take the absolute value of each residual (drop any minus sign), then subtract the smaller distance from the larger one."
+      ],
+      "solution": [
+        "At x = 30: predicted = -0.4(30) + 92 = -12 + 92 = 80%. Residual = 84 − 80 = +4, so |residual| = 4.",
+        "At x = 45: predicted = -0.4(45) + 92 = -18 + 92 = 74%. Residual = 67 − 74 = -7, so |residual| = 7.",
+        "Difference in absolute residuals: 7 − 4 = 3."
+      ],
+      "wrong": [
+        {
+          "answer": "11",
+          "feedback": "Use absolute residuals (positive distances from the line) before subtracting, rather than computing 4 − (-7)."
+        },
+        {
+          "answer": "-11",
+          "feedback": "Take the absolute value of -7 before comparing the two distances from the line."
+        },
+        {
+          "answer": "7",
+          "feedback": "7 is the absolute residual of the 45-minute episode by itself. Subtract the 30-minute episode's absolute residual too."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A household tracks (average monthly temperature in °F x, heating bill in dollars y) with the line of fit y = -2.5x + 210. In January, the average temperature was 32°F and the actual bill was $118. Which statement best interprets this residual?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The residual is -$12, meaning the actual heating bill was $12 less than predicted.",
+        "The residual is +$12, meaning the actual heating bill was $12 more than predicted.",
+        "The residual is -$12, meaning the heating bill drops $12 for every 1°F warmer.",
+        "The residual is -$130, meaning the family saved $130 compared to December."
+      ],
+      "answer": "The residual is -$12, meaning the actual heating bill was $12 less than predicted.",
+      "hints": [
+        "Plug x = 32 into y = -2.5x + 210 to find the predicted January bill.",
+        "Subtract actual ($118) − predicted, and check whether the actual bill was higher or lower."
+      ],
+      "solution": [
+        "Predicted bill at x = 32°F: -2.5(32) + 210 = -80 + 210 = $130.",
+        "Residual = actual − predicted = 118 − 130 = -$12.",
+        "A residual of -$12 means the actual heating bill was $12 less than the line predicted."
+      ],
+      "wrong": [
+        {
+          "answer": "The residual is +$12, meaning the actual heating bill was $12 more than predicted.",
+          "feedback": "Predicted is $130 and actual is $118. Since 118 < 130, the actual bill was less than predicted and the residual is negative."
+        },
+        {
+          "answer": "The residual is -$12, meaning the heating bill drops $12 for every 1°F warmer.",
+          "feedback": "The rate per 1°F is the slope (-$2.50 per °F), while a residual measures how far one month's actual bill differed from its prediction."
+        },
+        {
+          "answer": "The residual is -$130, meaning the family saved $130 compared to December.",
+          "feedback": "$130 is the predicted January bill. Subtract $130 from the actual $118 bill to find the residual."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "For the same line of fit, Point A has a residual of -9 and Point B has a residual of +5. Which point fits the line worse, and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Point A fits worse because |-9| = 9 is greater than |+5| = 5, so Point A is farther from the line.",
+        "Point B fits worse because +5 is greater than -9.",
+        "Point A fits worse because negative residuals always mean the line is wrong.",
+        "Both fit equally well because one sits above the line and one sits below."
+      ],
+      "answer": "Point A fits worse because |-9| = 9 is greater than |+5| = 5, so Point A is farther from the line.",
+      "hints": [
+        "How far is each point from the line in vertical units?",
+        "Compare distances using absolute values rather than comparing -9 and +5 on a number line."
+      ],
+      "solution": [
+        "Distance from the line equals |residual|.",
+        "Point A is |-9| = 9 units below the line, while Point B is |+5| = 5 units above the line.",
+        "Because 9 > 5, Point A is farther from the line and fits worse."
+      ],
+      "wrong": [
+        {
+          "answer": "Point B fits worse because +5 is greater than -9.",
+          "feedback": "Signs show direction (above or below), not distance. Take the absolute value of each residual before comparing."
+        },
+        {
+          "answer": "Point A fits worse because negative residuals always mean the line is wrong.",
+          "feedback": "A good line of fit has both positive and negative residuals; what matters for worst fit is which point is farthest from 0."
+        },
+        {
+          "answer": "Both fit equally well because one sits above the line and one sits below.",
+          "feedback": "Opposite sides do not mean equal distances—9 units below is much farther from the line than 5 units above."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A student draws a line of fit through a scatter plot and calculates the residuals. Every single residual is negative except for one small positive residual. What does this tell you about the line?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The line sits too high, above almost all of the data points.",
+        "The line sits too low, below almost all of the data points.",
+        "The line is a great fit because negative numbers are smaller than positive numbers.",
+        "The data points have no correlation at all."
+      ],
+      "answer": "The line sits too high, above almost all of the data points.",
+      "hints": [
+        "When a residual is negative, is the actual data point above or below the line?",
+        "If almost every data point sits below the line, where is the line itself?"
+      ],
+      "solution": [
+        "A negative residual means actual y < predicted y, so the point lies below the line.",
+        "If almost all points sit below the line, the line is positioned too high instead of running through the middle of the points."
+      ],
+      "wrong": [
+        {
+          "answer": "The line sits too low, below almost all of the data points.",
+          "feedback": "Careful: a negative residual means the POINT is below the line—which means the LINE is above the points."
+        },
+        {
+          "answer": "The line is a great fit because negative numbers are smaller than positive numbers.",
+          "feedback": "Large negative residuals like -10 are still far from the line, and a good line balances points above and below."
+        },
+        {
+          "answer": "The data points have no correlation at all.",
+          "feedback": "Even strongly correlated data can have mostly negative residuals if someone drew the line too high."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A drone delivery company models (package weight in pounds x, battery percent used per trip y) with the line of fit y = 3.5x + 14. For what package weight (in pounds) does the line predict 49% battery used?",
+      "kind": "numeric",
+      "answer": "10",
+      "hints": [
+        "49% battery used is a y-value, so write 49 = 3.5x + 14.",
+        "Subtract 14 from both sides, then divide by 3.5."
+      ],
+      "solution": [
+        "Substitute y = 49: 49 = 3.5x + 14.",
+        "Subtract 14 from both sides: 35 = 3.5x.",
+        "Divide by 3.5: x = 35 ÷ 3.5 = 10 pounds."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "To undo + 14 on the right side, subtract 14 from 49 instead of adding 49 + 14."
+        },
+        {
+          "answer": "14",
+          "feedback": "Subtract the y-intercept (14) from 49 before dividing by 3.5."
+        },
+        {
+          "answer": "185.5",
+          "feedback": "49% is a y-value (battery used), not a package weight (x). Solve 49 = 3.5x + 14 for x."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A youth art camp models (campers registered x, total supply cost in dollars y) for 10 to 40 campers with y = 12x + 85. What does the y-intercept 85 represent?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The predicted fixed supply cost of $85 when 0 campers are registered (extrapolated below the 10–40 camper data).",
+        "Each extra camper adds $85 to the total supply cost.",
+        "The camp always has 85 campers registered.",
+        "The supply cost increases by $12 every 85 days."
+      ],
+      "answer": "The predicted fixed supply cost of $85 when 0 campers are registered (extrapolated below the 10–40 camper data).",
+      "hints": [
+        "The y-intercept b is the predicted value of y when x = 0.",
+        "Match x = 0 (0 campers) with y-units (dollars of supply cost), and check if 0 sits inside 10–40 campers."
+      ],
+      "solution": [
+        "At x = 0 campers, y = 12(0) + 85 = $85.",
+        "Because 0 campers is outside the 10–40 camper range, $85 is an extrapolated fixed cost at x = 0."
+      ],
+      "wrong": [
+        {
+          "answer": "Each extra camper adds $85 to the total supply cost.",
+          "feedback": "The cost per additional camper is the slope ($12), not the y-intercept ($85)."
+        },
+        {
+          "answer": "The camp always has 85 campers registered.",
+          "feedback": "85 is a y-value (dollars of cost at x = 0), not a number of campers (x)."
+        },
+        {
+          "answer": "The supply cost increases by $12 every 85 days.",
+          "feedback": "Here x counts campers, not days, and 85 is the predicted y-value when x = 0."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A physics club tracks (ramp height in cm x, marble roll distance in cm y) with the line of fit y = 3.5x + 15. One trial rolls 50 cm and has a residual of -7 cm. What was the ramp height (in cm) for that trial?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "Use residual = actual − predicted: -7 = 50 − predicted. Is the predicted distance greater than or less than 50 cm?",
+        "Once you find predicted y = 57 cm, plug 57 into y = 3.5x + 15 and solve for x."
+      ],
+      "solution": [
+        "Use residual = actual − predicted: -7 = 50 − predicted.",
+        "Add predicted and 7: predicted = 50 + 7 = 57 cm.",
+        "Substitute y = 57 into y = 3.5x + 15: 57 = 3.5x + 15.",
+        "Subtract 15: 42 = 3.5x.",
+        "Divide by 3.5: x = 42 ÷ 3.5 = 12 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "Check how you found predicted distance from the residual: -7 = 50 − predicted means predicted is GREATER than 50, not 50 − 7."
+        },
+        {
+          "answer": "10",
+          "feedback": "50 cm is the actual roll distance, not the predicted distance. Use the -7 residual to find the predicted distance before solving for x."
+        },
+        {
+          "answer": "57",
+          "feedback": "57 cm is the predicted roll distance. Now plug 57 into y = 3.5x + 15 and solve for the ramp height x."
+        }
+      ]
+    }
+  ]
+}
