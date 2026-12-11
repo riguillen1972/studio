@@ -1,0 +1,784 @@
+{
+  "version": 2,
+  "skill_id": "6.tables-to-equations",
+  "title": "Write an Equation from a Table",
+  "hook": "You find a crumpled table from a bake sale: 2 boxes hold 16 cookies, 5 boxes hold 40 cookies, and 8 boxes hold 64 cookies. Another table tracks your little brother's age and yours: when he is 4, you are 11; when he is 9, you are 16. One table works by multiplying, and the other works by adding! Today you'll learn how to uncover the hidden rule in any input-output table and write its equation, like y = 8x or y = x + 7.",
+  "goal": "I can examine a table of x and y values, decide whether the rule uses a constant multiplier or a constant difference, and write the matching equation.",
+  "vocabulary": [
+    {
+      "term": "constant multiplier",
+      "meaning": "a fixed number k that multiplies every x value to give y, written y = kx",
+      "example": "In (2, 16), (5, 40), (8, 64), the constant multiplier is 8, so y = 8x."
+    },
+    {
+      "term": "constant difference",
+      "meaning": "a fixed number c added to or subtracted from every x value to give y, written y = x + c or y = x − c",
+      "example": "In (4, 11), (9, 16), (15, 22), y is always 7 more than x, so y = x + 7."
+    },
+    {
+      "term": "table rule",
+      "meaning": "an equation linking x and y that holds true for every pair in the table",
+      "example": "Testing two or more rows confirms whether y = 4x or y = x + 9 is the real table rule."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A lawn-mowing service charges $25 per lawn (c = 25n). Which is the dependent variable?",
+      "kind": "multiple_choice",
+      "choices": [
+        "c (total charge)",
+        "n (number of lawns)",
+        "25 (dollars per lawn)",
+        "Both c and n"
+      ],
+      "answer": "c (total charge)",
+      "hints": [
+        "Ask: which quantity depends on the other?",
+        "In c = 25n, the variable alone on the left side is the output."
+      ],
+      "solution": [
+        "Total charge c depends on how many lawns n are mowed.",
+        "So c is the dependent variable."
+      ],
+      "wrong": [
+        {
+          "answer": "n (number of lawns)",
+          "feedback": "Number of lawns n is the input (independent variable). The question asks for the dependent variable."
+        },
+        {
+          "answer": "25 (dollars per lawn)",
+          "feedback": "25 is a fixed rate, not a variable."
+        },
+        {
+          "answer": "Both c and n",
+          "feedback": "One variable is independent (n) and the other is dependent (c)."
+        }
+      ]
+    },
+    {
+      "question": "Using the equation d = 60t, what is d when t = 4.5?",
+      "kind": "numeric",
+      "answer": "270",
+      "hints": [
+        "Substitute 4.5 for t: d = 60 × 4.5.",
+        "Multiply 60 × 4 and 60 × 0.5, then add them."
+      ],
+      "solution": [
+        "d = 60 × 4.5.",
+        "60 × 4 = 240 and 60 × 0.5 = 30, so d = 240 + 30 = 270."
+      ],
+      "wrong": [
+        {
+          "answer": "64.5",
+          "feedback": "60t means 60 × t, not 60 + t. Multiply 60 by 4.5."
+        },
+        {
+          "answer": "240",
+          "feedback": "240 is 60 × 4. Include the extra 0.5 of 60 too."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Spotting a multiplying rule (y = kx)",
+      "read": [
+        "To find the equation for an `(x, y)` table, look **across each row** from `x` to `y` and ask: **How does x turn into y?**",
+        "First test for a **constant multiplier** by dividing `y ÷ x` in at least **two rows**. If `y ÷ x` gives the exact same number `k` in every row (with `x ≠ 0`), then every `y` is `k` times `x`, and the equation is `y = kx`.",
+        "Why test at least two rows? Because a single pair like `(2, 14)` fits BOTH `y = 7x` (`2 × 7 = 14`) AND `y = x + 12` (`2 + 12 = 14`). Checking a second row like `(5, 35)` breaks the tie right away! Also, `k` can be a decimal or fraction—if `y` is smaller than `x`, like `(4, 1)` and `(8, 2)`, then `y ÷ x = 1/4`, giving `y = (1/4)x`."
+      ],
+      "model": {
+        "caption": "Testing row by row for a constant multiplier",
+        "rows": [
+          ["x", "y", "Divide y ÷ x"],
+          ["2", "16", "16 ÷ 2 = 8"],
+          ["5", "40", "40 ÷ 5 = 8"],
+          ["8", "64", "64 ÷ 8 = 8"],
+          ["Rule", "Every y is 8 times x", "y = 8x"]
+        ]
+      },
+      "example": {
+        "problem": "Write an equation for the table of (x, y) pairs: (3, 13.5), (6, 27), (10, 45).",
+        "steps": [
+          {
+            "say": "Divide y ÷ x in the first row: 13.5 ÷ 3 = 4.5.",
+            "why": "Testing y ÷ x checks whether x multiplies by a constant to make y."
+          },
+          {
+            "say": "Divide y ÷ x in the other rows: 27 ÷ 6 = 4.5 and 45 ÷ 10 = 4.5.",
+            "why": "Getting the same quotient 4.5 in every row proves there is a constant multiplier."
+          },
+          {
+            "say": "Write the equation: y = 4.5x.",
+            "why": "Every output y equals 4.5 times the input x."
+          }
+        ],
+        "answer": "y = 4.5x"
+      },
+      "try_it": [
+        {
+          "question": "A table shows (x, y) pairs: (2, 14), (5, 35), (9, 63). Which equation matches the table?",
+          "kind": "multiple_choice",
+          "choices": [
+            "y = 7x",
+            "y = x + 12",
+            "y = x + 7",
+            "x = 7y"
+          ],
+          "answer": "y = 7x",
+          "hints": [
+            "Divide y ÷ x in the first row (14 ÷ 2) and second row (35 ÷ 5).",
+            "Make sure your equation works for ALL three rows, not only (2, 14)."
+          ],
+          "solution": [
+            "Check y ÷ x: 14 ÷ 2 = 7, 35 ÷ 5 = 7, and 63 ÷ 9 = 7.",
+            "The constant multiplier is 7, so the equation is y = 7x."
+          ],
+          "wrong": [
+            {
+              "answer": "y = x + 12",
+              "feedback": "y = x + 12 works for (2, 14), yet for x = 5 it gives 5 + 12 = 17 instead of 35!"
+            },
+            {
+              "answer": "y = x + 7",
+              "feedback": "Check (2, 14): 2 + 7 = 9, not 14. Multiply by 7 instead of adding 7."
+            },
+            {
+              "answer": "x = 7y",
+              "feedback": "Plug in (2, 14): 2 does not equal 7 × 14. The larger number y equals 7 times x."
+            }
+          ]
+        },
+        {
+          "question": "A table shows (x, y) pairs: (4, 1), (8, 2), (12, 3), (20, 5). Which equation matches the table?",
+          "kind": "multiple_choice",
+          "choices": [
+            "y = (1/4)x",
+            "y = 4x",
+            "y = x − 3",
+            "y = x + 4"
+          ],
+          "answer": "y = (1/4)x",
+          "hints": [
+            "Compute y ÷ x for the first two rows: 1 ÷ 4 and 2 ÷ 8.",
+            "y is one-fourth of x in every row."
+          ],
+          "solution": [
+            "1 ÷ 4 = 1/4, 2 ÷ 8 = 1/4, 3 ÷ 12 = 1/4, and 5 ÷ 20 = 1/4.",
+            "Every y equals 1/4 times x, so y = (1/4)x."
+          ],
+          "wrong": [
+            {
+              "answer": "y = 4x",
+              "feedback": "Plug in (4, 1): 4 × 4 = 16, not 1! Here y is smaller than x, so divide by 4 (multiply by 1/4)."
+            },
+            {
+              "answer": "y = x − 3",
+              "feedback": "y = x − 3 works for (4, 1), yet for x = 8 it gives 8 − 3 = 5 instead of 2."
+            },
+            {
+              "answer": "y = x + 4",
+              "feedback": "Adding 4 makes y bigger than x, whereas here y is smaller than x."
+            }
+          ]
+        }
+      ],
+      "mentor": "One row can fool you because (2, 14) fits both × 7 and + 12. Always test at least two rows!"
+    },
+    {
+      "heading": "Spotting an adding or subtracting rule (y = x + c or y = x − c)",
+      "read": [
+        "What happens if you test `y ÷ x` and get *different* quotients in different rows? Then there is **no constant multiplier**, so test for a **constant difference** instead!",
+        "Subtract `y − x` across each row. If `y` is always the same amount **more** than `x`, then `y − x = c` is constant and the equation is `y = x + c`.",
+        "If `y` is always the same amount **less** than `x`, check how much smaller `y` is than `x` (`x − y = c`), and write `y = x − c`. Again, test at least two rows to be sure!"
+      ],
+      "model": {
+        "caption": "Testing row by row for a constant difference",
+        "rows": [
+          ["x", "y", "Compare y − x"],
+          ["4", "11", "11 − 4 = 7"],
+          ["9", "16", "16 − 9 = 7"],
+          ["15", "22", "22 − 15 = 7"],
+          ["Rule", "Every y is 7 more than x", "y = x + 7"]
+        ]
+      },
+      "example": {
+        "problem": "Write an equation for the table of (x, y) pairs: (10, 6.5), (14, 10.5), (21, 17.5).",
+        "steps": [
+          {
+            "say": "Check multiplication first: 6.5 ÷ 10 = 0.65 while 10.5 ÷ 14 = 0.75, which are different.",
+            "why": "Since y ÷ x is not constant, the rule is not y = kx."
+          },
+          {
+            "say": "Check the difference across each row: y is smaller than x, so find x − y: 10 − 6.5 = 3.5, 14 − 10.5 = 3.5, 21 − 17.5 = 3.5.",
+            "why": "Every y is 3.5 less than x."
+          },
+          {
+            "say": "Write the equation: y = x − 3.5.",
+            "why": "Check: 10 − 3.5 = 6.5, 14 − 3.5 = 10.5, and 21 − 3.5 = 17.5. ✓"
+          }
+        ],
+        "answer": "y = x − 3.5"
+      },
+      "try_it": [
+        {
+          "question": "A table shows (x, y) pairs: (3, 12), (8, 17), (15, 24). Which equation matches the table?",
+          "kind": "multiple_choice",
+          "choices": [
+            "y = x + 9",
+            "y = 4x",
+            "y = x − 9",
+            "y = 9x"
+          ],
+          "answer": "y = x + 9",
+          "hints": [
+            "Compare y ÷ x in row 1 (12 ÷ 3 = 4) and row 2 (17 ÷ 8). Since they differ, check y − x.",
+            "Subtract 12 − 3, 17 − 8, and 24 − 15."
+          ],
+          "solution": [
+            "12 ÷ 3 = 4, yet 4 × 8 = 32 ≠ 17, so it is not y = 4x.",
+            "Subtract across each row: 12 − 3 = 9, 17 − 8 = 9, 24 − 15 = 9.",
+            "Every y is 9 more than x, so y = x + 9."
+          ],
+          "wrong": [
+            {
+              "answer": "y = 4x",
+              "feedback": "y = 4x matches (3, 12), yet for x = 8 it gives 32 instead of 17! Always test a second row."
+            },
+            {
+              "answer": "y = x − 9",
+              "feedback": "Look at the numbers: y is larger than x in every row, so add 9 rather than subtracting 9."
+            },
+            {
+              "answer": "y = 9x",
+              "feedback": "Check (3, 12): 9 × 3 = 27, not 12."
+            }
+          ]
+        },
+        {
+          "question": "A table shows (x, y) pairs: (12, 7), (19, 14), (25, 20). Which equation matches the table?",
+          "kind": "multiple_choice",
+          "choices": [
+            "y = x − 5",
+            "y = x + 5",
+            "y = 5x",
+            "y = x − 7"
+          ],
+          "answer": "y = x − 5",
+          "hints": [
+            "In every row, is y bigger or smaller than x, and by how much?",
+            "Find 12 − 7, 19 − 14, and 25 − 20."
+          ],
+          "solution": [
+            "12 − 7 = 5, 19 − 14 = 5, and 25 − 20 = 5.",
+            "Every y is 5 less than x, so y = x − 5."
+          ],
+          "wrong": [
+            {
+              "answer": "y = x + 5",
+              "feedback": "Each y is smaller than x, not larger. Subtract 5 from x instead of adding 5."
+            },
+            {
+              "answer": "y = 5x",
+              "feedback": "Check (12, 7): 5 × 12 = 60, not 7."
+            },
+            {
+              "answer": "y = x − 7",
+              "feedback": "7 is the first y-value, not the difference! Subtract 12 − 7 = 5."
+            }
+          ]
+        }
+      ],
+      "mentor": "Don't stare only down the y-column—always compare x to y across the same row!"
+    },
+    {
+      "heading": "Avoiding the down-the-column trap and predicting new values",
+      "read": [
+        "When `x` increases by `1` in each row (`1, 2, 3, 4`), a very common trap is looking **down the y-column** (`6, 12, 18, 24`), seeing `+ 6` from one row to the next, and writing `y = x + 6` by mistake!",
+        "Look across the row instead: `1 → 6`, `2 → 12`, `3 → 18`, `5 → 30`. Every `y` is **6 times `x`**, so the real equation is `y = 6x`! Why did the `y`-column go up by `6`? Because every time you add `1` more `x`, you add `1` more group of `6`!",
+        "Once you find and check your equation on all rows, you can plug in **any new `x`** (even `x = 100`) to predict `y`, or plug in `y` and solve backward for `x`."
+      ],
+      "model": {
+        "caption": "Why looking ACROSS the row beats looking DOWN the y-column",
+        "rows": [
+          ["x", "y", "Down the y-column (trap!)", "Across the row (true rule!)"],
+          ["1", "6", "Starts at 6", "6 ÷ 1 = 6 → 6(1) = 6"],
+          ["2", "12", "+6 from previous y", "12 ÷ 2 = 6 → 6(2) = 12"],
+          ["3", "18", "+6 from previous y", "18 ÷ 3 = 6 → 6(3) = 18"],
+          ["5", "30", "Jumped +12 when x jumped +2!", "30 ÷ 5 = 6 → 6(5) = 30 (y = 6x)"]
+        ]
+      },
+      "example": {
+        "problem": "A table tracks bonus points in a trivia game: (2, 11), (5, 14), (10, 19). Write the equation, then find y when x = 28.",
+        "steps": [
+          {
+            "say": "Test multiplication across two rows: 11 ÷ 2 = 5.5, while 14 ÷ 5 = 2.8. Not constant!",
+            "why": "Since y ÷ x changes, try a constant difference."
+          },
+          {
+            "say": "Test subtraction across all rows: 11 − 2 = 9, 14 − 5 = 9, 19 − 10 = 9.",
+            "why": "Every y is 9 more than x."
+          },
+          {
+            "say": "Write the equation: y = x + 9.",
+            "why": "Add 9 to every x to get y."
+          },
+          {
+            "say": "Substitute x = 28: y = 28 + 9 = 37.",
+            "why": "The equation lets you jump straight to x = 28 without listing every row in between."
+          }
+        ],
+        "answer": "y = x + 9; when x = 28, y = 37."
+      },
+      "try_it": [
+        {
+          "question": "A table shows (x, y) pairs: (1, 9), (2, 18), (3, 27), (5, 45). Which equation matches?",
+          "kind": "multiple_choice",
+          "choices": [
+            "y = 9x",
+            "y = x + 9",
+            "y = x + 8",
+            "y = 8x"
+          ],
+          "answer": "y = 9x",
+          "hints": [
+            "Look across each row (1 → 9, 2 → 18, 3 → 27), not down the y-column.",
+            "Test your choice with x = 2 and x = 5!"
+          ],
+          "solution": [
+            "Check across each row: 9 ÷ 1 = 9, 18 ÷ 2 = 9, 27 ÷ 3 = 9, and 45 ÷ 5 = 9.",
+            "Every y is 9 times x, so y = 9x."
+          ],
+          "wrong": [
+            {
+              "answer": "y = x + 9",
+              "feedback": "Notice +9 is how much y jumps when x goes up by 1, NOT how x turns into y! Check x = 1: 1 + 9 = 10 ≠ 9."
+            },
+            {
+              "answer": "y = x + 8",
+              "feedback": "y = x + 8 works for (1, 9), yet for x = 2 it gives 2 + 8 = 10 instead of 18."
+            },
+            {
+              "answer": "y = 8x",
+              "feedback": "8 × 1 = 8, not 9. Check y ÷ x across the rows."
+            }
+          ]
+        },
+        {
+          "question": "A table has (x, y) pairs (4, 14), (7, 24.5), (10, 35). Find the table's equation, then use it to find y when x = 16.",
+          "kind": "numeric",
+          "answer": "56",
+          "hints": [
+            "First check whether y ÷ x or y − x is constant across (4, 14) and (10, 35).",
+            "14 ÷ 4 = 3.5 and 35 ÷ 10 = 3.5, so y = 3.5x. Now substitute x = 16."
+          ],
+          "solution": [
+            "Check y ÷ x: 14 ÷ 4 = 3.5, 24.5 ÷ 7 = 3.5, and 35 ÷ 10 = 3.5.",
+            "Equation: y = 3.5x.",
+            "When x = 16: y = 3.5 × 16 = 48 + 8 = 56."
+          ],
+          "wrong": [
+            {
+              "answer": "26",
+              "feedback": "26 comes from using y = x + 10 (which only fits the first row (4, 14), not (10, 35))."
+            },
+            {
+              "answer": "45.5",
+              "feedback": "Check 3.5 × 16 carefully: 3 × 16 = 48 and 0.5 × 16 = 8."
+            }
+          ]
+        }
+      ],
+      "mentor": "An equation connects x to y across each row. Look across, test two rows, and you won't confuse × k with + c."
+    }
+  ],
+  "mistake": {
+    "problem": "Leo looked at this table of (x, y) pairs: (1, 5), (2, 10), (3, 15), (4, 20) and wrote the equation.",
+    "work": [
+      "Look down the y-column: 5 → 10 → 15 → 20 adds 5 each time.",
+      "So the equation is y = x + 5."
+    ],
+    "what_went_wrong": "Leo looked down the y-column instead of comparing x to y across each row. Plugging in x = 1 gives 1 + 5 = 6 (not 5), and x = 2 gives 2 + 5 = 7 (not 10)!",
+    "fix": "Compare x to y across each row: 5 ÷ 1 = 5, 10 ÷ 2 = 5, 15 ÷ 3 = 5, and 20 ÷ 4 = 5. Every y is 5 times x, so the equation is y = 5x."
+  },
+  "summary": [
+    "Always compare x and y across the same row—never down the y-column alone—and test at least two rows before choosing a rule.",
+    "If y ÷ x equals the same number k in every row, write a multiplying equation: y = kx.",
+    "If y − x equals the same number c in every row, write an adding or subtracting equation: y = x + c or y = x − c."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Which equation matches the table of (x, y) pairs: (2, 24), (5, 60), (7, 84)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = 12x",
+        "y = x + 22",
+        "y = x + 12",
+        "y = 24x"
+      ],
+      "answer": "y = 12x",
+      "hints": [
+        "Divide y ÷ x in the first two rows: 24 ÷ 2 and 60 ÷ 5.",
+        "Test your equation on (7, 84) as well."
+      ],
+      "solution": [
+        "24 ÷ 2 = 12, 60 ÷ 5 = 12, and 84 ÷ 7 = 12.",
+        "The constant multiplier is 12, so y = 12x."
+      ],
+      "wrong": [
+        {
+          "answer": "y = x + 22",
+          "feedback": "y = x + 22 fits (2, 24), yet for x = 5 it gives 27 instead of 60."
+        },
+        {
+          "answer": "y = x + 12",
+          "feedback": "Check (2, 24): 2 + 12 = 14, not 24."
+        },
+        {
+          "answer": "y = 24x",
+          "feedback": "24 is the first y-value, not the multiplier. Divide 24 by 2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which equation matches the table of (x, y) pairs: (6, 19), (10, 23), (15, 28)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = x + 13",
+        "y = x − 13",
+        "y = 13x",
+        "y = x + 4"
+      ],
+      "answer": "y = x + 13",
+      "hints": [
+        "Check y ÷ x: 19 ÷ 6 is not a whole number and differs from 23 ÷ 10, so test y − x instead.",
+        "Find 19 − 6, 23 − 10, and 28 − 15."
+      ],
+      "solution": [
+        "19 − 6 = 13, 23 − 10 = 13, and 28 − 15 = 13.",
+        "Every y is 13 more than x, so y = x + 13."
+      ],
+      "wrong": [
+        {
+          "answer": "y = x − 13",
+          "feedback": "In every row y is bigger than x, so add 13 instead of subtracting 13."
+        },
+        {
+          "answer": "y = 13x",
+          "feedback": "Check (6, 19): 13 × 6 = 78, not 19."
+        },
+        {
+          "answer": "y = x + 4",
+          "feedback": "4 is the jump from 19 to 23 down the y-column, not across the row from x to y! Compare 6 to 19."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which equation matches the table of (x, y) pairs: (8, 2.5), (12, 6.5), (20, 14.5)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = x − 5.5",
+        "y = x + 5.5",
+        "y = 5.5x",
+        "y = x − 4"
+      ],
+      "answer": "y = x − 5.5",
+      "hints": [
+        "Compare x and y in each row: y is smaller than x.",
+        "Subtract x − y in each row: 8 − 2.5, 12 − 6.5, and 20 − 14.5."
+      ],
+      "solution": [
+        "8 − 2.5 = 5.5, 12 − 6.5 = 5.5, and 20 − 14.5 = 5.5.",
+        "Every y is 5.5 less than x, so y = x − 5.5."
+      ],
+      "wrong": [
+        {
+          "answer": "y = x + 5.5",
+          "feedback": "Each y is smaller than x, not larger, so subtract 5.5."
+        },
+        {
+          "answer": "y = 5.5x",
+          "feedback": "5.5 × 8 = 44, not 2.5."
+        },
+        {
+          "answer": "y = x − 4",
+          "feedback": "4 is the jump between 8 and 12 in the x-column, not the difference between x and y."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which equation matches the table of (x, y) pairs: (6, 2), (12, 4), (21, 7)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = (1/3)x",
+        "y = 3x",
+        "y = x − 4",
+        "y = x ÷ 4"
+      ],
+      "answer": "y = (1/3)x",
+      "hints": [
+        "Compute y ÷ x for each row: 2 ÷ 6, 4 ÷ 12, and 7 ÷ 21.",
+        "Simplify those fractions to find the constant multiplier."
+      ],
+      "solution": [
+        "2 ÷ 6 = 1/3, 4 ÷ 12 = 1/3, and 7 ÷ 21 = 1/3.",
+        "Every y is 1/3 of x, so y = (1/3)x."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 3x",
+          "feedback": "3 × 6 = 18, not 2! Because y is smaller than x, multiply by 1/3 (divide by 3), not 3."
+        },
+        {
+          "answer": "y = x − 4",
+          "feedback": "y = x − 4 fits (6, 2), yet for x = 12 it gives 8 instead of 4."
+        },
+        {
+          "answer": "y = x ÷ 4",
+          "feedback": "Check (6, 2): 6 ÷ 4 = 1.5, not 2."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A music app tracks songs downloaded s and storage used m in megabytes: (3, 10.5), (6, 21), (10, 35). Which equation models this table?",
+      "kind": "multiple_choice",
+      "choices": [
+        "m = 3.5s",
+        "m = s + 7.5",
+        "s = 3.5m",
+        "m = 10.5s"
+      ],
+      "answer": "m = 3.5s",
+      "hints": [
+        "Divide m ÷ s in each row: 10.5 ÷ 3, 21 ÷ 6, and 35 ÷ 10.",
+        "Check which variable is alone on the left: megabytes m depends on songs s."
+      ],
+      "solution": [
+        "10.5 ÷ 3 = 3.5, 21 ÷ 6 = 3.5, and 35 ÷ 10 = 3.5.",
+        "Each song takes 3.5 megabytes, so m = 3.5s."
+      ],
+      "wrong": [
+        {
+          "answer": "m = s + 7.5",
+          "feedback": "m = s + 7.5 fits (3, 10.5), yet for s = 6 it gives 13.5 instead of 21."
+        },
+        {
+          "answer": "s = 3.5m",
+          "feedback": "Check (6, 21): 6 does not equal 3.5 × 21! Storage m is 3.5 times songs s."
+        },
+        {
+          "answer": "m = 10.5s",
+          "feedback": "10.5 MB is the total for 3 songs, not 1 song. Divide 10.5 by 3."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A gym teacher tracks daily push-ups done by Mia (m) and Noah (n): (12, 19), (18, 25), (23, 30). If the pattern continues, how many push-ups m did Mia do on a day Noah did 42?",
+      "kind": "numeric",
+      "answer": "35",
+      "hints": [
+        "Compare m and n across each row to write an equation: how many more push-ups does Noah do than Mia?",
+        "Since n = m + 7, plug in n = 42 and solve for m."
+      ],
+      "solution": [
+        "Across each row, 19 − 12 = 7, 25 − 18 = 7, and 30 − 23 = 7, so n = m + 7.",
+        "Substitute n = 42: 42 = m + 7.",
+        "Subtract 7: m = 42 − 7 = 35 push-ups."
+      ],
+      "wrong": [
+        {
+          "answer": "49",
+          "feedback": "42 is Noah's count n (the larger number), not Mia's m! Subtract 7 instead of adding 7."
+        },
+        {
+          "answer": "36",
+          "feedback": "Check the subtraction carefully: regroup 4 tens into 3 tens and 12 ones to find 42 − 7."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A bakery's table shows bags of bagels b and total bagels t: (3, 18), (7, 42), (11, 66). Using the table's rule, how many more bagels are in 15 bags than in 9 bags?",
+      "kind": "numeric",
+      "answer": "36",
+      "hints": [
+        "First find the table rule relating b and t: divide t ÷ b in each row.",
+        "Use t = 6b to find the bagels in 15 bags and in 9 bags, then subtract."
+      ],
+      "solution": [
+        "Step 1: Find the rule: 18 ÷ 3 = 6, 42 ÷ 7 = 6, 66 ÷ 11 = 6, so t = 6b.",
+        "Step 2: 15 bags have 6 × 15 = 90 bagels; 9 bags have 6 × 9 = 54 bagels.",
+        "Difference: 90 − 54 = 36 more bagels."
+      ],
+      "wrong": [
+        {
+          "answer": "90",
+          "feedback": "90 is the total bagels in 15 bags. Subtract the bagels in 9 bags (54) to find how many more."
+        },
+        {
+          "answer": "6",
+          "feedback": "6 is the difference in bags (15 − 9) and also the bagels per bag. Multiply 6 bags × 6 bagels per bag."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A table starts with the row x = 3, y = 12. Why isn't one row enough to write the table's equation?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because (3, 12) fits multiple rules—such as y = 4x and y = x + 9—so you need a second row to tell them apart.",
+        "Because x = 3 is too small to use in an equation.",
+        "Because every table rule must include both multiplication and addition.",
+        "Because one row only tells you the y-intercept."
+      ],
+      "answer": "Because (3, 12) fits multiple rules—such as y = 4x and y = x + 9—so you need a second row to tell them apart.",
+      "hints": [
+        "Plug x = 3 into both y = 4x and y = x + 9.",
+        "What happens when you test a second value like x = 5?"
+      ],
+      "solution": [
+        "For x = 3, both 4(3) = 12 and 3 + 9 = 12 are true.",
+        "You need at least one more row to see whether the constant multiplier 4 or constant difference 9 stays true."
+      ],
+      "wrong": [
+        {
+          "answer": "Because x = 3 is too small to use in an equation.",
+          "feedback": "Small numbers like 3 work fine—the problem is having only one pair, not the size of 3."
+        },
+        {
+          "answer": "Because every table rule must include both multiplication and addition.",
+          "feedback": "Many tables follow a one-step rule like y = 4x or y = x + 9 alone."
+        },
+        {
+          "answer": "Because one row only tells you the y-intercept.",
+          "feedback": "(3, 12) is not even at x = 0, and the real issue is that different rules can pass through the same single pair."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A student checks the table (1, 8), (2, 16), (3, 24) and writes y = x + 8 because the y values go up by 8. Which statement shows why y = x + 8 is wrong?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Plugging in x = 1 gives 1 + 8 = 9 (not 8) and x = 2 gives 2 + 8 = 10 (not 16); the true rule across each row is y = 8x.",
+        "The y values go up by 1, not 8.",
+        "Adding rules always use subtraction instead of addition.",
+        "y = x + 8 works for (1, 8) and (2, 16), and only fails at (3, 24)."
+      ],
+      "answer": "Plugging in x = 1 gives 1 + 8 = 9 (not 8) and x = 2 gives 2 + 8 = 10 (not 16); the true rule across each row is y = 8x.",
+      "hints": [
+        "Substitute x = 1 and x = 2 into y = x + 8.",
+        "Then compare x and y across each row: 8 ÷ 1, 16 ÷ 2, 24 ÷ 3."
+      ],
+      "solution": [
+        "y = x + 8 fails right away: 1 + 8 = 9 ≠ 8 and 2 + 8 = 10 ≠ 16.",
+        "Across every row, y ÷ x = 8, so the rule is y = 8x."
+      ],
+      "wrong": [
+        {
+          "answer": "The y values go up by 1, not 8.",
+          "feedback": "The x values go up by 1 while the y values go up by 8; the mistake is confusing the down-the-column step (+8) with the across-the-row rule (×8)."
+        },
+        {
+          "answer": "Adding rules always use subtraction instead of addition.",
+          "feedback": "Adding rules like y = x + 7 are completely valid—though not for this multiplying table."
+        },
+        {
+          "answer": "y = x + 8 works for (1, 8) and (2, 16), and only fails at (3, 24).",
+          "feedback": "Test x = 1 in y = x + 8: 1 + 8 = 9, so it doesn't even work for the very first row!"
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A bike courier earns $18 per delivery (e = 18d). Which variable is the independent variable?",
+      "kind": "multiple_choice",
+      "choices": [
+        "d (number of deliveries)",
+        "e (total earnings)",
+        "18 (dollars per delivery)",
+        "Both d and e"
+      ],
+      "answer": "d (number of deliveries)",
+      "hints": [
+        "Which quantity depends on the other?",
+        "In e = 18d, the variable inside 18d is the input (independent variable)."
+      ],
+      "solution": [
+        "Total earnings e depend on the number of deliveries d.",
+        "So d is the independent variable."
+      ],
+      "wrong": [
+        {
+          "answer": "e (total earnings)",
+          "feedback": "Total earnings e depend on deliveries d, making e the dependent variable."
+        },
+        {
+          "answer": "18 (dollars per delivery)",
+          "feedback": "18 is a constant rate, not a variable."
+        },
+        {
+          "answer": "Both d and e",
+          "feedback": "Only one variable is the input (independent) while the other is the output (dependent)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Using the equation w = 2.4p (weight w in pounds for p packages), how many packages p weigh 19.2 pounds?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "19.2 is the weight w, so substitute w = 19.2: 19.2 = 2.4p.",
+        "Divide 19.2 by 2.4 (same as 192 ÷ 24)."
+      ],
+      "solution": [
+        "Substitute w = 19.2: 19.2 = 2.4p.",
+        "Divide both sides by 2.4: p = 19.2 ÷ 2.4 = 192 ÷ 24 = 8.",
+        "Check: 2.4 × 8 = 19.2. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "46.08",
+          "feedback": "19.2 is the total weight w, not p. Solve 19.2 = 2.4p by dividing by 2.4."
+        },
+        {
+          "answer": "7",
+          "feedback": "Check 2.4 × 7 = 16.8, which is less than 19.2. Try one more package."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A table of (x, y) pairs shows (2 1/2, 6 1/4), (4, 10), and (7, 17 1/2). Use the table's equation to find y when x = 12.",
+      "kind": "numeric",
+      "answer": "30",
+      "hints": [
+        "Use the cleaner row (4, 10) first to test y ÷ x and y − x, then confirm on the other rows.",
+        "10 ÷ 4 = 2.5 (or 2 1/2). Check 2.5 × 2.5 = 6.25 = 6 1/4 and 2.5 × 7 = 17.5 = 17 1/2, then plug in x = 12."
+      ],
+      "solution": [
+        "Test y ÷ x: 10 ÷ 4 = 2.5; 6 1/4 ÷ 2 1/2 = (25/4) ÷ (5/2) = 5/2 = 2.5; 17.5 ÷ 7 = 2.5.",
+        "The table's equation is y = 2.5x.",
+        "Substitute x = 12: y = 2.5 × 12 = 30."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "18 comes from y = x + 6 (which fits (4, 10), yet fails (7, 17 1/2) because 7 + 6 = 13 ≠ 17 1/2)."
+        },
+        {
+          "answer": "24",
+          "feedback": "The constant multiplier is 2.5 (not 2). Multiply 2.5 × 12."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,841 @@
+{
+  "version": 2,
+  "skill_id": "6.inequality-situations",
+  "title": "Inequalities for Real Situations",
+  "hook": "A robotics tournament allows no more than 6 students on a team, a runner aims to finish a race in under 4.5 hours, and an ice-cream freezer must stay at -18 °C or colder. Each rule can be written as an inequality—yet can a team have 5.5 students or a freezer warm up to -15 °C? Today you'll translate tricky real-world limits into inequalities, test values including boundaries and negatives, and decide when only whole numbers make sense.",
+  "goal": "I can write an inequality for a real-world limit, test values (including boundaries, decimals, and negatives) to see if they fit, and decide whether only whole numbers make sense in the situation.",
+  "vocabulary": [
+    {
+      "term": "constraint",
+      "meaning": "a real-world limit or rule that restricts which values are allowed",
+      "example": "\"A bridge holds no more than 12.5 tons\" gives the constraint w ≤ 12.5."
+    },
+    {
+      "term": "boundary value",
+      "meaning": "the exact cutoff number in an inequality, which is included for ≤ or ≥ and excluded for < or >",
+      "example": "In x ≥ 13, 13 is the boundary value and is included."
+    },
+    {
+      "term": "whole-number solution",
+      "meaning": "a solution restricted to counting numbers (0, 1, 2, 3, …) because the situation counts indivisible items",
+      "example": "If team size s ≤ 6, only 0, 1, 2, 3, 4, 5, or 6 students make sense—never 4.5."
+    },
+    {
+      "term": "continuous solution",
+      "meaning": "a solution that can take decimal or fractional values because the situation measures time, length, weight, money, or temperature",
+      "example": "If pack weight w < 15.5 pounds, 14.75 pounds and 12 1/2 pounds both make sense."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "How is the inequality x > 7 graphed on a number line?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Open circle at 7, shaded to the right",
+        "Closed circle at 7, shaded to the right",
+        "Open circle at 7, shaded to the left",
+        "Closed circle at 7, shaded to the left"
+      ],
+      "answer": "Open circle at 7, shaded to the right",
+      "hints": [
+        "Does > include 7 itself, or leave 7 out?",
+        "Numbers greater than 7 lie to the right of 7 on a number line."
+      ],
+      "solution": [
+        "Because > does not include 7, draw an open circle at 7.",
+        "Values greater than 7 are to the right, so shade to the right."
+      ],
+      "wrong": [
+        {
+          "answer": "Closed circle at 7, shaded to the right",
+          "feedback": "A closed circle is used for ≥ or ≤ when the boundary number is included. For >, use an open circle."
+        },
+        {
+          "answer": "Open circle at 7, shaded to the left",
+          "feedback": "Shading to the left shows numbers less than 7 (x < 7). Greater than 7 goes to the right."
+        },
+        {
+          "answer": "Closed circle at 7, shaded to the left",
+          "feedback": "That describes x ≤ 7. Check both the symbol (no equals bar) and the direction (> means greater)."
+        }
+      ]
+    },
+    {
+      "question": "Which number is a solution to n ≤ -3?",
+      "kind": "multiple_choice",
+      "choices": [
+        "-5",
+        "-2",
+        "0",
+        "3"
+      ],
+      "answer": "-5",
+      "hints": [
+        "On a number line, numbers to the left of -3 are less than -3.",
+        "Which choice is colder (further below zero) than -3?"
+      ],
+      "solution": [
+        "Plug in each choice: -5 ≤ -3 is true because -5 is to the left of -3.",
+        "-2, 0, and 3 are all greater than -3, so -5 is the solution."
+      ],
+      "wrong": [
+        {
+          "answer": "-2",
+          "feedback": "Careful with negatives! -2 is to the right of -3 on the number line, so -2 is greater than -3."
+        },
+        {
+          "answer": "0",
+          "feedback": "0 is greater than any negative number, so 0 ≤ -3 is false."
+        },
+        {
+          "answer": "3",
+          "feedback": "3 is positive and greater than -3, so 3 ≤ -3 is false."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Reading tricky limit words carefully",
+      "read": [
+        "Real-world rules rarely say \"x is greater than or equal to 13.\" Instead they use everyday limit phrases like **\"at least\"**, **\"no more than\"**, **\"cannot exceed\"**, or **\"under\"**.",
+        "Two phrases trip students up most often. **\"No more than 25\"** has the word \"more\" in it, yet it means 25 is the ceiling—anything *more* is forbidden, so `x ≤ 25`. **\"No less than 13\"** has the word \"less\" in it, yet it means 13 is the floor—anything *less* is forbidden, so `x ≥ 13`.",
+        "A quick test works every time: try **1 above** the boundary and **1 below** the boundary in the sentence. Whichever direction still obeys the rule tells you which way the inequality points! Then test **the boundary itself** to decide if it gets the `=` bar."
+      ],
+      "model": {
+        "caption": "Limit phrases that trick people—and what they mean",
+        "rows": [
+          ["Phrase", "What the rule means", "Boundary included?", "Inequality"],
+          ["at least 13 / no less than 13", "13 or greater (cannot drop below 13)", "Yes", "x ≥ 13"],
+          ["no more than 25 / cannot exceed 25", "25 or smaller (cannot go above 25)", "Yes", "x ≤ 25"],
+          ["under 50 / fewer than 50", "strictly below 50 (50 does not count)", "No", "x < 50"],
+          ["over 100 / exceeds 100", "strictly above 100 (100 does not count)", "No", "x > 100"],
+          ["colder than -18 °C", "below -18 on the thermometer", "No", "t < -18"]
+        ]
+      },
+      "example": {
+        "problem": "A drone battery must stay at a temperature t no higher than 40 °C, and a deep-freeze storage unit must be -18 °C or colder. Write an inequality for each.",
+        "steps": [
+          {
+            "say": "For the drone battery, \"no higher than 40\" means 40 is allowed, 35 is allowed, and 41 is too hot.",
+            "why": "Testing 1 below (39) and 1 above (41) shows the allowed values are ≤ 40."
+          },
+          {
+            "say": "Write the battery inequality: t ≤ 40.",
+            "why": "40 itself is \"no higher than 40,\" so include the equals bar."
+          },
+          {
+            "say": "For the freezer, \"-18 °C or colder\" means -18 is allowed, -22 works, and -15 is too warm.",
+            "why": "Colder temperatures are lower numbers (further left on a number line)."
+          },
+          {
+            "say": "Write the freezer inequality: f ≤ -18.",
+            "why": "Numbers colder than or equal to -18 are less than or equal to -18."
+          }
+        ],
+        "answer": "Battery: t ≤ 40; freezer: f ≤ -18"
+      },
+      "try_it": [
+        {
+          "question": "To qualify for free shipping, your online order total p must be no less than $35. Which inequality matches this rule?",
+          "kind": "multiple_choice",
+          "choices": [
+            "p ≥ 35",
+            "p > 35",
+            "p ≤ 35",
+            "p < 35"
+          ],
+          "answer": "p ≥ 35",
+          "hints": [
+            "If you spend $35, do you qualify? What if you spend $40 or $30?",
+            "\"No less than 35\" means 35 or more."
+          ],
+          "solution": [
+            "$35 is \"no less than $35,\" so 35 is included.",
+            "$40 qualifies while $30 does not, so p ≥ 35."
+          ],
+          "wrong": [
+            {
+              "answer": "p > 35",
+              "feedback": "\"No less than $35\" allows an exact $35 order, so include the equals bar."
+            },
+            {
+              "answer": "p ≤ 35",
+              "feedback": "Don't let the word \"less\" fool you—\"no less than\" means 35 is the minimum, so 40 works and 30 does not."
+            },
+            {
+              "answer": "p < 35",
+              "feedback": "If p < 35, a $40 order would not qualify. Test 40 and 30 in the rule."
+            }
+          ]
+        },
+        {
+          "question": "An elevator's load w in pounds cannot exceed 1,800 pounds. Which inequality represents safe loads?",
+          "kind": "multiple_choice",
+          "choices": [
+            "w ≤ 1,800",
+            "w < 1,800",
+            "w ≥ 1,800",
+            "w > 1,800"
+          ],
+          "answer": "w ≤ 1,800",
+          "hints": [
+            "\"Cannot exceed 1,800\" means it cannot go over 1,800.",
+            "Is exactly 1,800 pounds allowed without exceeding 1,800?"
+          ],
+          "solution": [
+            "\"Cannot exceed 1,800\" means 1,800 is the maximum allowed load.",
+            "Values of 1,800 or less are safe, so w ≤ 1,800."
+          ],
+          "wrong": [
+            {
+              "answer": "w < 1,800",
+              "feedback": "1,800 pounds does not exceed 1,800, so the exact boundary 1,800 is included."
+            },
+            {
+              "answer": "w ≥ 1,800",
+              "feedback": "That would mean the elevator must carry 1,800 pounds or more! Safe loads are 1,800 or less."
+            },
+            {
+              "answer": "w > 1,800",
+              "feedback": "Safe loads stay at or below 1,800 pounds, not above 1,800."
+            }
+          ]
+        }
+      ],
+      "mentor": "Don't let words like \"no more than\" or \"no less than\" fool you—test 1 above and 1 below the boundary in the story first."
+    },
+    {
+      "heading": "Testing boundaries, fractions, and negatives",
+      "read": [
+        "To check whether a number is a solution to an inequality, substitute the number for the variable and see whether the statement is true.",
+        "Pay close attention to the **boundary value**! In `w < 15.5`, plugging in `15.5` gives `15.5 < 15.5`, which is **false**—a number cannot be strictly less than itself. In `w ≤ 15.5`, `15.5` makes the inequality **true**.",
+        "With **negative numbers**, always picture a vertical thermometer or horizontal number line. Because `-22` is farther left (colder) than `-18`, `-22 ≤ -18` is **true**, while `-14 ≤ -18` is **false**."
+      ],
+      "model": {
+        "caption": "Testing values in t ≤ -18 (freezer temperature in °C)",
+        "rows": [
+          ["Value tested", "Statement", "True or false?", "Why"],
+          ["-22", "-22 ≤ -18", "True", "-22 is colder (further left on the number line)"],
+          ["-18", "-18 ≤ -18", "True", "The boundary -18 is included because of ≤"],
+          ["-14", "-14 ≤ -18", "False", "-14 is warmer (greater) than -18"]
+        ]
+      },
+      "example": {
+        "problem": "A trail guide says a backpack's weight w must be under 15.5 kg (w < 15.5). Test the weights 15.5 kg, 15 1/4 kg, and 16 kg.",
+        "steps": [
+          {
+            "say": "Test 15.5: is 15.5 < 15.5? No, false.",
+            "why": "Strict < leaves out the boundary 15.5 itself."
+          },
+          {
+            "say": "Test 15 1/4: rewrite as 15.25. Is 15.25 < 15.5? Yes, true.",
+            "why": "Comparing decimals in the tenths place (2 tenths < 5 tenths) shows 15 1/4 is under the limit."
+          },
+          {
+            "say": "Test 16: is 16 < 15.5? No, false.",
+            "why": "16 kg is heavier than the 15.5 kg limit."
+          }
+        ],
+        "answer": "Only 15 1/4 kg makes w < 15.5 true."
+      },
+      "try_it": [
+        {
+          "question": "A cold-storage truck must keep vaccines at a temperature t ≤ -20 °C. Which list of temperatures ALL meet the rule?",
+          "kind": "multiple_choice",
+          "choices": [
+            "-25 °C, -20 °C, -21.5 °C",
+            "-25 °C, -20 °C, -18 °C",
+            "-19 °C, -15 °C, -10 °C",
+            "-22 °C, -19.5 °C, -20 °C"
+          ],
+          "answer": "-25 °C, -20 °C, -21.5 °C",
+          "hints": [
+            "t ≤ -20 means -20 °C or colder (numbers to the left of -20, or equal to -20).",
+            "Check every temperature in each list against -20: -18 and -19.5 are warmer than -20."
+          ],
+          "solution": [
+            "-25 ≤ -20 is true, -20 ≤ -20 is true, and -21.5 ≤ -20 is true.",
+            "Every other list contains at least one number warmer (greater) than -20, such as -18, -19, or -19.5."
+          ],
+          "wrong": [
+            {
+              "answer": "-25 °C, -20 °C, -18 °C",
+              "feedback": "-18 °C is warmer than -20 °C, so -18 ≤ -20 is false."
+            },
+            {
+              "answer": "-19 °C, -15 °C, -10 °C",
+              "feedback": "All three of these are warmer (greater) than -20 °C."
+            },
+            {
+              "answer": "-22 °C, -19.5 °C, -20 °C",
+              "feedback": "Check -19.5 °C: it sits to the right of -20 on the number line, so it is warmer than -20 °C."
+            }
+          ]
+        },
+        {
+          "question": "A community pool requires swimmers in the deep lane to swim at least 200 meters without stopping (d ≥ 200). Which value does NOT meet the rule?",
+          "kind": "multiple_choice",
+          "choices": [
+            "199.5",
+            "200",
+            "200.5",
+            "250"
+          ],
+          "answer": "199.5",
+          "hints": [
+            "Substitute each choice into d ≥ 200.",
+            "Is the boundary 200 allowed when the symbol is ≥?"
+          ],
+          "solution": [
+            "200 ≥ 200 is true, 200.5 ≥ 200 is true, and 250 ≥ 200 is true.",
+            "199.5 ≥ 200 is false, so 199.5 does NOT meet the rule."
+          ],
+          "wrong": [
+            {
+              "answer": "200",
+              "feedback": "Because ≥ includes the boundary, 200 ≥ 200 is true."
+            },
+            {
+              "answer": "200.5",
+              "feedback": "200.5 is greater than 200, so it meets d ≥ 200."
+            },
+            {
+              "answer": "250",
+              "feedback": "250 is greater than 200, so it meets d ≥ 200."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always test the boundary number first, and with negatives remember: a more negative number is smaller, not larger!"
+    },
+    {
+      "heading": "Whole numbers only, or fractions and decimals too?",
+      "read": [
+        "On a number line, an inequality like `x ≥ 4` has infinitely many solutions—including fractions, decimals, and huge numbers. In a real situation, though, you must ask: **What does x actually stand for?**",
+        "If `x` counts **people, pets, tickets, boxes, or books**, only **whole numbers** (`0, 1, 2, 3, …`) make sense. You cannot put `4.5` students on a bus or sell `-3` tickets! These are **whole-number solutions**.",
+        "If `x` measures **time, distance, weight, money, or temperature**, fractions and decimals make sense too (`3.75` pounds, `14 1/2` minutes)—those are **continuous solutions**. Also watch negatives: temperatures and elevation can be negative, while counts, weights, and lengths cannot go below `0`."
+      ],
+      "model": {
+        "caption": "Deciding which solutions make sense in real life",
+        "rows": [
+          ["Situation and inequality", "What the variable measures", "Whole numbers only?", "Realistic examples"],
+          ["People on a committee: p ≥ 13", "Count of people", "Yes (whole numbers ≥ 13)", "13, 14, 15 (not 13.5)"],
+          ["Books on a shelf: b ≤ 8", "Count of books", "Yes (0 to 8 whole numbers)", "0, 3, 8 (not -2 or 4.2)"],
+          ["Quiz time in minutes: t < 50", "Time (measurement)", "No (decimals/fractions work)", "32.5, 49 3/4 (and t ≥ 0)"],
+          ["Greenhouse temperature (°C): h ≥ -5", "Temperature", "No (decimals and negatives work)", "-5, -2.5, 18.4"]
+        ]
+      },
+      "example": {
+        "problem": "A camp cabin can sleep no more than 12 campers (c ≤ 12). Explain which values are realistic solutions.",
+        "steps": [
+          {
+            "say": "Check whether fractions make sense: c counts campers, and you cannot have half a camper.",
+            "why": "People can only be counted in whole numbers."
+          },
+          {
+            "say": "Check whether negatives make sense: a cabin cannot have -3 campers.",
+            "why": "Counts of people start at 0."
+          },
+          {
+            "say": "List the realistic solutions: whole numbers from 0 through 12 (0, 1, 2, …, 12).",
+            "why": "12 is included because \"no more than 12\" means c ≤ 12."
+          }
+        ],
+        "answer": "Only the whole numbers 0, 1, 2, …, 12 make sense."
+      },
+      "try_it": [
+        {
+          "question": "In which situation do ONLY whole numbers make sense as solutions?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Number of chaperones c ≥ 4 needed for a field trip",
+            "Water depth d < 6.5 feet in a swimming pool",
+            "Time t ≤ 45 minutes allowed for a music recital",
+            "Outside temperature k > -10 °C for a snow hike"
+          ],
+          "answer": "Number of chaperones c ≥ 4 needed for a field trip",
+          "hints": [
+            "Ask which quantity counts individual people or objects rather than measuring feet, minutes, or degrees.",
+            "Can you bring 4.5 chaperones on a trip?"
+          ],
+          "solution": [
+            "Depth, time, and temperature are measurements that can take decimal or fractional values.",
+            "Chaperones are people, so only whole numbers (4, 5, 6, …) make sense."
+          ],
+          "wrong": [
+            {
+              "answer": "Water depth d < 6.5 feet in a swimming pool",
+              "feedback": "Water depth is a length measurement, so values like 5.25 feet make complete sense."
+            },
+            {
+              "answer": "Time t ≤ 45 minutes allowed for a music recital",
+              "feedback": "Time can be fractional, such as 38.5 minutes or 42 1/2 minutes."
+            },
+            {
+              "answer": "Outside temperature k > -10 °C for a snow hike",
+              "feedback": "Temperature can take both decimals and negative numbers, like -4.5 °C."
+            }
+          ]
+        },
+        {
+          "question": "A school backpack should weigh less than 15 pounds (w < 15). Which list contains ONLY realistic solutions?",
+          "kind": "multiple_choice",
+          "choices": [
+            "4.5, 10, 14 3/4",
+            "-2, 5, 12",
+            "8, 14.5, 15",
+            "0.5, 15, 16"
+          ],
+          "answer": "4.5, 10, 14 3/4",
+          "hints": [
+            "Weight can be a fraction or decimal, cannot be negative, and must be strictly less than 15.",
+            "Check whether -2 or 15 belongs in w < 15 for a weight."
+          ],
+          "solution": [
+            "Weight is continuous (decimals and fractions work) and cannot be negative.",
+            "4.5, 10, and 14 3/4 are all positive and strictly less than 15."
+          ],
+          "wrong": [
+            {
+              "answer": "-2, 5, 12",
+              "feedback": "Even though -2 < 15 mathematically, a backpack cannot weigh -2 pounds!"
+            },
+            {
+              "answer": "8, 14.5, 15",
+              "feedback": "The inequality w < 15 is strictly less than 15, so 15 itself is not a solution."
+            },
+            {
+              "answer": "0.5, 15, 16",
+              "feedback": "Both 15 and 16 fail w < 15."
+            }
+          ]
+        }
+      ],
+      "mentor": "Math symbols don't know if x is a puppy or a pound of flour—always look at the story to decide if fractions or negatives make sense."
+    }
+  ],
+  "mistake": {
+    "problem": "Toby was asked to list realistic solutions for: \"A basketball van holds at most 14 players (p ≤ 14).\"",
+    "work": [
+      "Check -2: -2 ≤ 14 (true)",
+      "Check 7.5: 7.5 ≤ 14 (true)",
+      "Check 14: 14 ≤ 14 (true)",
+      "Toby's answer: -2, 7.5, and 14 are all realistic solutions."
+    ],
+    "what_went_wrong": "Toby checked the math inequality p ≤ 14 without checking the real-world meaning of p. Since p counts players, -2 players and 7.5 players are impossible!",
+    "fix": "When p counts players and p ≤ 14, only nonnegative whole numbers are realistic solutions: 0, 1, 2, …, 14."
+  },
+  "summary": [
+    "Translate limit phrases by testing 1 above, 1 below, and the boundary: \"at least\" and \"no less than\" give ≥; \"at most,\" \"no more than,\" and \"cannot exceed\" give ≤; \"under\" and \"over\" use < and >.",
+    "Substitute values to test inequalities—remember ≤ and ≥ include the boundary, and more negative numbers are smaller.",
+    "Check what the variable stands for in real life to decide whether only whole numbers make sense and whether negative values are impossible."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A movie theater discounts tickets for seniors age 65 and older. Which inequality represents the ages a that qualify?",
+      "kind": "multiple_choice",
+      "choices": [
+        "a ≥ 65",
+        "a > 65",
+        "a ≤ 65",
+        "a < 65"
+      ],
+      "answer": "a ≥ 65",
+      "hints": [
+        "Does a 65-year-old qualify? Does a 70-year-old qualify?",
+        "\"65 and older\" includes 65 and everything greater."
+      ],
+      "solution": [
+        "65 itself qualifies (\"65 and older\"), and ages above 65 qualify too.",
+        "The matching inequality is a ≥ 65."
+      ],
+      "wrong": [
+        {
+          "answer": "a > 65",
+          "feedback": "a > 65 leaves out 65-year-olds. Include the equals bar for \"65 and older.\""
+        },
+        {
+          "answer": "a ≤ 65",
+          "feedback": "a ≤ 65 means 65 and younger, which is the opposite of 65 and older."
+        },
+        {
+          "answer": "a < 65",
+          "feedback": "Senior discounts start at 65 and go up, not under 65."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A shipping box can hold no more than 32.5 pounds. Which inequality represents the allowed weight w in pounds?",
+      "kind": "multiple_choice",
+      "choices": [
+        "w ≤ 32.5",
+        "w < 32.5",
+        "w ≥ 32.5",
+        "w > 32.5"
+      ],
+      "answer": "w ≤ 32.5",
+      "hints": [
+        "\"No more than 32.5\" means 32.5 is the maximum.",
+        "Can the box hold 32.5 pounds? Can it hold 20 pounds?"
+      ],
+      "solution": [
+        "\"No more than 32.5\" includes 32.5 and allows anything lighter.",
+        "The inequality is w ≤ 32.5."
+      ],
+      "wrong": [
+        {
+          "answer": "w < 32.5",
+          "feedback": "Exactly 32.5 pounds is \"no more than 32.5,\" so include the equals bar."
+        },
+        {
+          "answer": "w ≥ 32.5",
+          "feedback": "Don't let the word \"more\" trick you—\"no more than\" puts a ceiling at 32.5, so weights stay at or below 32.5."
+        },
+        {
+          "answer": "w > 32.5",
+          "feedback": "Weights over 32.5 pounds would break the \"no more than 32.5\" limit."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which number is NOT a solution to x > -6?",
+      "kind": "multiple_choice",
+      "choices": [
+        "-8",
+        "-5.5",
+        "0",
+        "4"
+      ],
+      "answer": "-8",
+      "hints": [
+        "x > -6 means numbers to the right of -6 on a number line.",
+        "Which choice lies to the left of -6?"
+      ],
+      "solution": [
+        "-5.5, 0, and 4 are all to the right of -6 (greater than -6).",
+        "-8 is to the left of -6, so -8 > -6 is false."
+      ],
+      "wrong": [
+        {
+          "answer": "-5.5",
+          "feedback": "-5.5 is to the right of -6 on the number line, so -5.5 > -6 is true."
+        },
+        {
+          "answer": "0",
+          "feedback": "0 is greater than -6, so 0 is a solution."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 is positive and greater than -6, so 4 is a solution."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A library book club must have at least 5 members and fewer than 12 members. Which number of members m satisfies BOTH rules?",
+      "kind": "multiple_choice",
+      "choices": [
+        "5",
+        "4",
+        "12",
+        "6.5"
+      ],
+      "answer": "5",
+      "hints": [
+        "Write both rules: m ≥ 5 and m < 12, and remember m counts people.",
+        "Check boundaries (is 5 allowed? is 12 allowed?) and eliminate decimals."
+      ],
+      "solution": [
+        "\"At least 5\" includes 5 (5 ≥ 5 is true), and \"fewer than 12\" allows 5 (5 < 12 is true).",
+        "4 is too small, 12 is not fewer than 12, and 6.5 is not a whole number of people."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "4 does not meet \"at least 5 members.\""
+        },
+        {
+          "answer": "12",
+          "feedback": "\"Fewer than 12\" means strictly less than 12 (m < 12), so 12 is one too many."
+        },
+        {
+          "answer": "6.5",
+          "feedback": "You cannot have 6.5 club members—only whole numbers make sense for people."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "An ice rink keeps its ice temperature t below -3.5 °C (t < -3.5). Which temperature is safe for the ice?",
+      "kind": "multiple_choice",
+      "choices": [
+        "-4.2 °C",
+        "-3.5 °C",
+        "-2.8 °C",
+        "0 °C"
+      ],
+      "answer": "-4.2 °C",
+      "hints": [
+        "\"Below -3.5 °C\" means strictly colder (further left on the number line) than -3.5.",
+        "Does t < -3.5 allow the exact boundary -3.5?"
+      ],
+      "solution": [
+        "-4.2 is colder (further left) than -3.5, so -4.2 < -3.5 is true.",
+        "-3.5 is not strictly less than -3.5, and -2.8 and 0 are warmer than -3.5."
+      ],
+      "wrong": [
+        {
+          "answer": "-3.5 °C",
+          "feedback": "The inequality t < -3.5 is strictly below -3.5, so -3.5 itself does not satisfy <."
+        },
+        {
+          "answer": "-2.8 °C",
+          "feedback": "-2.8 °C is warmer (closer to 0) than -3.5 °C, so -2.8 < -3.5 is false."
+        },
+        {
+          "answer": "0 °C",
+          "feedback": "0 °C is warmer than -3.5 °C."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A baker needs at least 18 cupcakes for an order and packs them in full boxes of 6 (at least 3 boxes, b ≥ 3). Which set shows ONLY realistic values for b?",
+      "kind": "multiple_choice",
+      "choices": [
+        "3, 4, 5",
+        "2.5, 3, 4",
+        "-3, 3, 6",
+        "3, 3.5, 4"
+      ],
+      "answer": "3, 4, 5",
+      "hints": [
+        "Each value must satisfy b ≥ 3 AND represent a whole number of full boxes.",
+        "Check each list for numbers below 3, negative numbers, or decimals."
+      ],
+      "solution": [
+        "Full boxes must be whole numbers that are at least 3.",
+        "3, 4, and 5 are all whole numbers ≥ 3."
+      ],
+      "wrong": [
+        {
+          "answer": "2.5, 3, 4",
+          "feedback": "2.5 is less than 3 and is not a whole number of full boxes."
+        },
+        {
+          "answer": "-3, 3, 6",
+          "feedback": "You cannot have -3 boxes of cupcakes, and -3 is less than 3."
+        },
+        {
+          "answer": "3, 3.5, 4",
+          "feedback": "3.5 is not a whole number of full boxes."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school club has $120 to spend on T-shirts that cost $14 each, plus a $22 setup fee. What is the greatest whole number of T-shirts t the club can buy?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "First subtract the $22 setup fee from the $120 budget to find how much money is left for T-shirts.",
+        "Divide the remaining $98 by $14 per shirt."
+      ],
+      "solution": [
+        "Step 1: Money left after the $22 setup fee: 120 − 22 = 98 dollars.",
+        "Step 2: Divide by $14 per shirt: 14t ≤ 98 → t ≤ 98 ÷ 14 = 7.",
+        "The greatest whole number of T-shirts is 7 (7 × $14 + $22 = $120)."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "8 shirts would cost 8 × $14 = $112, and adding the $22 setup fee gives $134, which is over the $120 budget."
+        },
+        {
+          "answer": "6",
+          "feedback": "Check 6 × $14 + $22 = $106—there is still $14 left in the budget for one more shirt!"
+        },
+        {
+          "answer": "10",
+          "feedback": "Subtract the $22 setup fee first before dividing by $14."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why are 4.5 and -2 solutions to x < 10 on a number line, yet NOT valid answers when x is the number of dogs at a park?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Both 4.5 and -2 are less than 10, but a park can only have a nonnegative whole number of dogs.",
+        "Because 4.5 and -2 are actually greater than 10.",
+        "Because x < 10 never allows decimals or negatives in math.",
+        "Because 10 is the only valid solution to x < 10."
+      ],
+      "answer": "Both 4.5 and -2 are less than 10, but a park can only have a nonnegative whole number of dogs.",
+      "hints": [
+        "Are 4.5 < 10 and -2 < 10 true as pure math statements?",
+        "Now ask whether you can see 4.5 dogs or -2 dogs in a real park."
+      ],
+      "solution": [
+        "Mathematically, 4.5 < 10 and -2 < 10 are both true on a number line.",
+        "In the real world, counting dogs allows only whole numbers 0, 1, 2, …, 9."
+      ],
+      "wrong": [
+        {
+          "answer": "Because 4.5 and -2 are actually greater than 10.",
+          "feedback": "Both 4.5 and -2 are smaller than 10, not greater than 10."
+        },
+        {
+          "answer": "Because x < 10 never allows decimals or negatives in math.",
+          "feedback": "On a math number line, x < 10 includes all decimals and negative numbers below 10—it is the real-world story that rules them out."
+        },
+        {
+          "answer": "Because 10 is the only valid solution to x < 10.",
+          "feedback": "10 is not even a solution to x < 10 (10 < 10 is false), and there are many valid whole-number counts from 0 to 9."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Devon reads \"You must wait more than 15 minutes\" and writes m ≥ 15. What is Devon's mistake?",
+      "kind": "multiple_choice",
+      "choices": [
+        "\"More than 15\" does not include 15 itself, so the symbol should be > (m > 15), not ≥.",
+        "\"More than 15\" means less than 15, so it should be m < 15.",
+        "He forgot that minutes can only be whole numbers.",
+        "He should have written m ≤ 15 because 15 is the maximum wait."
+      ],
+      "answer": "\"More than 15\" does not include 15 itself, so the symbol should be > (m > 15), not ≥.",
+      "hints": [
+        "If someone waits exactly 15 minutes, did they wait MORE than 15 minutes?",
+        "Compare the meanings of \"more than\" and \"at least.\""
+      ],
+      "solution": [
+        "\"More than 15\" means strictly greater than 15, leaving out 15 itself.",
+        "So the right inequality is m > 15 (whereas m ≥ 15 would match \"at least 15\")."
+      ],
+      "wrong": [
+        {
+          "answer": "\"More than 15\" means less than 15, so it should be m < 15.",
+          "feedback": "\"More than\" means greater than, not less than—the direction of Devon's symbol is right, only the equals bar is extra."
+        },
+        {
+          "answer": "He forgot that minutes can only be whole numbers.",
+          "feedback": "Minutes can be fractions or decimals (like 15.5 minutes), and that does not explain why ≥ was used."
+        },
+        {
+          "answer": "He should have written m ≤ 15 because 15 is the maximum wait.",
+          "feedback": "\"More than 15\" means longer than 15 minutes, not 15 or shorter."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which number-line description matches x ≤ -4?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Closed circle at -4, shaded to the left",
+        "Open circle at -4, shaded to the left",
+        "Closed circle at -4, shaded to the right",
+        "Open circle at -4, shaded to the right"
+      ],
+      "answer": "Closed circle at -4, shaded to the left",
+      "hints": [
+        "Does ≤ include -4? That tells you open or closed circle.",
+        "Numbers less than -4 lie to the left of -4."
+      ],
+      "solution": [
+        "Because ≤ includes -4, use a closed circle at -4.",
+        "Numbers less than or equal to -4 are to the left, so shade to the left."
+      ],
+      "wrong": [
+        {
+          "answer": "Open circle at -4, shaded to the left",
+          "feedback": "An open circle leaves out -4 (for <). Because of ≤, use a closed circle."
+        },
+        {
+          "answer": "Closed circle at -4, shaded to the right",
+          "feedback": "Numbers to the right of -4 (like -3 and 0) are greater than -4, not ≤ -4."
+        },
+        {
+          "answer": "Open circle at -4, shaded to the right",
+          "feedback": "That matches x > -4, not x ≤ -4."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which inequality matches the statement: \"A bike lane is under 3.5 miles long\"?",
+      "kind": "multiple_choice",
+      "choices": [
+        "L < 3.5",
+        "L ≤ 3.5",
+        "L > 3.5",
+        "L ≥ 3.5"
+      ],
+      "answer": "L < 3.5",
+      "hints": [
+        "\"Under 3.5\" means shorter than 3.5.",
+        "Does \"under 3.5\" include an exact length of 3.5 miles?"
+      ],
+      "solution": [
+        "\"Under 3.5\" means strictly less than 3.5, so L < 3.5."
+      ],
+      "wrong": [
+        {
+          "answer": "L ≤ 3.5",
+          "feedback": "\"Under 3.5\" excludes 3.5 itself, whereas \"at most 3.5\" would use ≤."
+        },
+        {
+          "answer": "L > 3.5",
+          "feedback": "\"Under\" means less than, not greater than."
+        },
+        {
+          "answer": "L ≥ 3.5",
+          "feedback": "L ≥ 3.5 means at least 3.5 miles, the opposite of under 3.5."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A science kit needs liquid at a temperature t (in °C) that is colder than -4 °C and at least -11 °C. Which list contains ONLY valid temperatures?",
+      "kind": "multiple_choice",
+      "choices": [
+        "-11 °C, -8.5 °C, -4.5 °C",
+        "-11 °C, -8 °C, -4 °C",
+        "-12 °C, -9 °C, -5 °C",
+        "-10 °C, -4 °C, -3 °C"
+      ],
+      "answer": "-11 °C, -8.5 °C, -4.5 °C",
+      "hints": [
+        "Write both rules: t < -4 (colder than -4, boundary excluded) and t ≥ -11 (at least -11, boundary included).",
+        "Test every temperature in each list against BOTH rules, watching the boundaries -11 and -4."
+      ],
+      "solution": [
+        "Valid temperatures must satisfy -11 ≤ t < -4.",
+        "-11 °C meets t ≥ -11 (boundary included) and -11 < -4.",
+        "-8.5 °C and -4.5 °C are both between -11 and -4.",
+        "Every other list contains -4 °C (not colder than -4), -12 °C (below -11), or -3 °C (warmer than -4)."
+      ],
+      "wrong": [
+        {
+          "answer": "-11 °C, -8 °C, -4 °C",
+          "feedback": "Check -4 °C: the rule says \"colder than -4 °C\" (t < -4), so -4 °C itself is not cold enough."
+        },
+        {
+          "answer": "-12 °C, -9 °C, -5 °C",
+          "feedback": "Check -12 °C: -12 is colder (less) than -11, so it fails \"at least -11 °C\" (t ≥ -11)."
+        },
+        {
+          "answer": "-10 °C, -4 °C, -3 °C",
+          "feedback": "Both -4 °C and -3 °C fail \"colder than -4 °C.\""
+        }
+      ]
+    }
+  ]
+}
