@@ -1,0 +1,696 @@
+{
+  "version": 2,
+  "skill_id": "6.percent-whole",
+  "title": "Find the Whole from a Part and Percent",
+  "hook": "Your soccer team won 18 games this season, which was 75% of all the games you played. How many games did the team play in total? And if 9 out of 25 students in your class play an instrument, what percent is that? Today you will learn how to work backward from a part and a percent to find the whole, and how to find what percent one number is of another.",
+  "goal": "I can find the whole when a part and a percent are given, and find what percent one number is of another.",
+  "vocabulary": [
+    {
+      "term": "percent",
+      "meaning": "a ratio that compares a number to 100 ('per hundred')",
+      "example": "30% means 30 out of 100, or 30/100."
+    },
+    {
+      "term": "part",
+      "meaning": "the portion of the whole that matches the given percent",
+      "example": "In '12 is 30% of 40', the part is 12."
+    },
+    {
+      "term": "whole",
+      "meaning": "the complete 100% amount",
+      "example": "In '12 is 30% of 40', the whole is 40."
+    },
+    {
+      "term": "percent proportion",
+      "meaning": "an equation comparing part/whole to percent/100 as equivalent ratios",
+      "example": "12/40 = 30/100."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "What is 40% of 85?",
+      "kind": "numeric",
+      "answer": "34",
+      "hints": [
+        "Write 40% as a decimal (0.40) and multiply by 85, or find 10% of 85 first.",
+        "10% of 85 is 8.5. Multiply 8.5 by 4."
+      ],
+      "solution": [
+        "10% of 85 = 8.5.",
+        "40% of 85 = 4 × 8.5 = 34.",
+        "(Check with decimals: 0.40 × 85 = 34.)"
+      ],
+      "wrong": [
+        {
+          "answer": "340",
+          "feedback": "Check the decimal point: 40% is less than half of 85 (42.5), so 340 is ten times too large."
+        },
+        {
+          "answer": "212.5",
+          "feedback": "It looks like you divided 85 by 0.40 instead of multiplying. '40% of 85' asks for part of 85, so multiply 0.40 × 85."
+        }
+      ]
+    },
+    {
+      "question": "A backpack costs $45 and is on sale for 20% off. How many dollars do you save?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "Find 10% of 45 by dividing by 10.",
+        "20% is twice 10%, so double 4.5."
+      ],
+      "solution": [
+        "10% of $45 = $4.50.",
+        "20% of $45 = 2 × $4.50 = $9."
+      ],
+      "wrong": [
+        {
+          "answer": "36",
+          "feedback": "36 is the sale price after subtracting the discount from $45. The question asks how many dollars you save."
+        },
+        {
+          "answer": "25",
+          "feedback": "20% off does not mean subtracting $20. Find 20% of $45."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Finding the whole with a ratio table",
+      "read": [
+        "When a question asks **'12 is 30% of what number?'**, check which piece is missing: `12` is the **part** (matching `30%`), and the **whole** (`100%`) is what we need to find.",
+        "You can solve this in a **ratio table** by scaling your given percent up to **100%**! If your percent doesn't divide evenly into `100%`, scale down first to a friendly stepping-stone like **10%**, **5%**, or **1%**, then scale up to **100%**."
+      ],
+      "model": {
+        "caption": "Using a ratio table for '12 is 30% of what number?'",
+        "rows": [
+          ["Percent", "30%", "10% (÷ 3)", "100% (× 10)"],
+          ["Amount", "12", "4 (÷ 3)", "40 (× 10)"]
+        ]
+      },
+      "example": {
+        "problem": "18 is 75% of what number?",
+        "steps": [
+          {
+            "say": "Match the part to its percent in a ratio table: 75% pairs with 18, and we want 100%.",
+            "why": "The unknown whole always equals 100%."
+          },
+          {
+            "say": "Divide both 75% and 18 by 3 to reach 25%: 75% ÷ 3 = 25% and 18 ÷ 3 = 6.",
+            "why": "25% divides cleanly into 100% (four quarters make a whole)."
+          },
+          {
+            "say": "Multiply both 25% and 6 by 4 to reach 100%: 25% × 4 = 100% and 6 × 4 = 24.",
+            "why": "Scaling both rows by 4 keeps the ratio equivalent."
+          },
+          {
+            "say": "Check: 75% of 24 = 0.75 × 24 = 18. ✓",
+            "why": "Finding 75% of the whole brings us right back to 18."
+          }
+        ],
+        "answer": "18 is 75% of 24."
+      },
+      "try_it": [
+        {
+          "question": "12 is 30% of what number?",
+          "kind": "numeric",
+          "answer": "40",
+          "hints": [
+            "Set up 30% → 12, then divide both by 3 to find 10%.",
+            "Once you know 10% of the number, multiply by 10 to reach 100%."
+          ],
+          "solution": [
+            "30% → 12.",
+            "Divide both by 3: 10% → 4.",
+            "Multiply both by 10: 100% → 40."
+          ],
+          "wrong": [
+            {
+              "answer": "3.6",
+              "feedback": "3.6 is 30% OF 12. Here 12 is already the 30% part, so the 100% whole must be larger than 12."
+            },
+            {
+              "answer": "360",
+              "feedback": "Multiplying 12 × 30 gives a number far too large. Divide 12 by 3 to find 10%, then multiply by 10."
+            }
+          ]
+        },
+        {
+          "question": "A video download shows 21 MB finished, which is 35% of the full file. How many megabytes is the full file?",
+          "kind": "numeric",
+          "answer": "60",
+          "hints": [
+            "Divide both 35% and 21 by 7 to find what 5% equals.",
+            "Since 5% × 20 = 100%, multiply your 5% value by 20."
+          ],
+          "solution": [
+            "35% → 21 MB.",
+            "Divide both by 7: 5% → 3 MB.",
+            "Multiply both by 20: 100% → 60 MB."
+          ],
+          "wrong": [
+            {
+              "answer": "7.35",
+              "feedback": "You found 35% of 21. Remember 21 MB is the 35% part—the full 100% file is larger than 21 MB."
+            },
+            {
+              "answer": "14",
+              "feedback": "Subtracting 35 − 21 doesn't scale percents. Divide by 7 to find 5%, then multiply by 20."
+            }
+          ]
+        }
+      ],
+      "mentor": "Stepping down to 10%, 25%, or 5% in a ratio table turns tricky percents into clean mental multiplication!"
+    },
+    {
+      "heading": "Finding the whole by dividing by the percent",
+      "read": [
+        "What if the percent is something like `16%` or `45%`, where scaling in your head takes more steps? Remember how finding a part works: **part = (percent as a decimal) × whole**.",
+        "Since division undoes multiplication, you can always find the **whole** in one step by dividing the part by the percent written as a decimal: **whole = part ÷ (percent as a decimal)**."
+      ],
+      "model": {
+        "caption": "Dividing to find the whole when 24 is 16% of a number",
+        "rows": [
+          ["Step", "Calculation", "Why"],
+          ["1. Write percent as decimal", "16% = 0.16", "Divide 16 by 100"],
+          ["2. Divide part by decimal", "24 ÷ 0.16 = 2,400 ÷ 16 = 150", "Multiply both by 100 to clear the decimal"],
+          ["3. Check", "0.16 × 150 = 24 ✓", "Confirm the part matches"]
+        ]
+      },
+      "example": {
+        "problem": "A club spent $54 on art supplies, which was 45% of its budget. How much was the club's full budget?",
+        "steps": [
+          {
+            "say": "Identify the pieces: $54 is the part, and 45% is the percent.",
+            "why": "We are looking for the 100% whole budget."
+          },
+          {
+            "say": "Write 45% as a decimal: 45% = 0.45.",
+            "why": "Dividing by 100 shifts the decimal point 2 places left."
+          },
+          {
+            "say": "Divide the part by the decimal: 54 ÷ 0.45. Multiply both by 100 to divide whole numbers: 5,400 ÷ 45 = 120.",
+            "why": "Multiplying both dividend and divisor by 100 keeps the quotient unchanged."
+          },
+          {
+            "say": "Check: 0.45 × 120 = 54. ✓ (And since 45% is close to half, $54 being a little less than half of $120 makes sense!)",
+            "why": "Estimating against 50% catches decimal-point slips right away."
+          }
+        ],
+        "answer": "The club's full budget was $120."
+      },
+      "try_it": [
+        {
+          "question": "24 is 16% of what number?",
+          "kind": "numeric",
+          "answer": "150",
+          "hints": [
+            "Write 16% as the decimal 0.16, then divide 24 ÷ 0.16.",
+            "Clear the decimal by multiplying both numbers by 100: 2,400 ÷ 16."
+          ],
+          "solution": [
+            "16% = 0.16.",
+            "24 ÷ 0.16 = 2,400 ÷ 16 = 150.",
+            "Check: 0.16 × 150 = 24."
+          ],
+          "wrong": [
+            {
+              "answer": "3.84",
+              "feedback": "You multiplied 24 × 0.16 instead of dividing. Since 24 is the 16% part, divide 24 by 0.16."
+            },
+            {
+              "answer": "15",
+              "feedback": "Check the decimal placement: 0.16 × 15 is only 2.4. Multiplying both 24 and 0.16 by 100 gives 2,400 ÷ 16."
+            }
+          ]
+        },
+        {
+          "question": "A hiker has walked 34 miles, which is 85% of a trail. How many miles long is the entire trail?",
+          "kind": "numeric",
+          "answer": "40",
+          "hints": [
+            "Write 85% as 0.85 and divide 34 ÷ 0.85.",
+            "Multiply both by 100 to compute 3,400 ÷ 85."
+          ],
+          "solution": [
+            "85% = 0.85.",
+            "34 ÷ 0.85 = 3,400 ÷ 85 = 40 miles.",
+            "(Or in a ratio table: divide 85% and 34 by 17 to get 5% → 2 miles, then × 20 → 40 miles.)"
+          ],
+          "wrong": [
+            {
+              "answer": "28.9",
+              "feedback": "You multiplied 34 × 0.85. Since 34 is 85% of the trail, the entire 100% trail must be longer than 34 miles."
+            },
+            {
+              "answer": "4",
+              "feedback": "Check the place value: 85 × 4 = 340, while 34 ÷ 0.85 = 3,400 ÷ 85."
+            }
+          ]
+        }
+      ],
+      "mentor": "Ask yourself before moving on: 'Should my answer be BIGGER than the part?' Whenever the given percent is under 100%, the whole is always bigger!"
+    },
+    {
+      "heading": "Finding what percent one number is of another",
+      "read": [
+        "Sometimes you know both the **part** and the **whole**, and the question asks **'what percent?'**—like `'9 is what percent of 25?'`",
+        "Write the ratio **part / whole** as a fraction. Then use either move: **scale the denominator to 100** (when it goes into `100` cleanly), or **divide part ÷ whole** to get a decimal and multiply by `100` (shift the decimal point `2` places right)."
+      ],
+      "model": {
+        "caption": "Two ways to find what percent 18 is of 40",
+        "rows": [
+          ["Method", "Steps", "Percent"],
+          ["Scale to 100", "18/40 reduces (÷ 2) to 9/20, then × 5 gives 45/100", "45%"],
+          ["Divide part ÷ whole", "18 ÷ 40 = 0.45, then × 100 (shift 2 places right)", "45%"]
+        ]
+      },
+      "example": {
+        "problem": "At a school talent show, 27 out of 60 seats in the front section are filled. What percent of the front-section seats are filled?",
+        "steps": [
+          {
+            "say": "Write part over whole: 27/60.",
+            "why": "27 filled seats is the part, and 60 total seats is the whole."
+          },
+          {
+            "say": "Reduce 27/60 by dividing both numerator and denominator by 3: 9/20.",
+            "why": "20 divides cleanly into 100."
+          },
+          {
+            "say": "Scale the denominator to 100 by multiplying both numbers by 5: 45/100.",
+            "why": "A fraction out of 100 gives the percent directly."
+          },
+          {
+            "say": "Write 45/100 as 45%. (Check by dividing: 27 ÷ 60 = 0.45 = 45%. ✓)",
+            "why": "Both methods give the exact same percent."
+          }
+        ],
+        "answer": "45% of the front-section seats are filled."
+      },
+      "try_it": [
+        {
+          "question": "9 is what percent of 25?",
+          "kind": "multiple_choice",
+          "choices": ["36%", "25%", "9%", "45%"],
+          "answer": "36%",
+          "hints": [
+            "Write the fraction 9/25.",
+            "Multiply both 9 and 25 by 4 so the denominator becomes 100."
+          ],
+          "solution": [
+            "9/25 = (9 × 4)/(25 × 4) = 36/100.",
+            "36/100 = 36%."
+          ],
+          "wrong": [
+            {
+              "answer": "25%",
+              "feedback": "25 is the whole (the denominator), not the percent."
+            },
+            {
+              "answer": "9%",
+              "feedback": "9% means 9 out of 100. Here it is 9 out of 25, so scale 25 up to 100."
+            },
+            {
+              "answer": "45%",
+              "feedback": "Check 9 × 4: 25 × 4 = 100, and 9 × 4 is less than 40."
+            }
+          ]
+        },
+        {
+          "question": "Out of 80 free throws, Maya made 68 shots. What percent of her free throws did Maya make?",
+          "kind": "multiple_choice",
+          "choices": ["85%", "68%", "15%", "80%"],
+          "answer": "85%",
+          "hints": [
+            "Write 68/80 and reduce by dividing both numbers by 4 (or divide 68 ÷ 80).",
+            "68/80 reduces to 17/20. Multiply numerator and denominator by 5 to reach 100."
+          ],
+          "solution": [
+            "68/80 ÷ 4 = 17/20.",
+            "17/20 × 5 = 85/100 = 85%."
+          ],
+          "wrong": [
+            {
+              "answer": "68%",
+              "feedback": "68 is the number of shots out of 80, not out of 100. Scale 68/80 to a denominator of 100."
+            },
+            {
+              "answer": "15%",
+              "feedback": "15% is the percent of shots Maya MISSED (12 out of 80). The question asks what percent she MADE."
+            },
+            {
+              "answer": "80%",
+              "feedback": "80 is the total number of shots (the whole), not the percent."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how every percent question uses the same three pieces—part, whole, and percent—and you only need two of them to find the third!"
+    }
+  ],
+  "mistake": {
+    "problem": "Carter solved: '15 is 25% of what number?'",
+    "work": [
+      "25% = 0.25",
+      "Multiply: 0.25 × 15 = 3.75",
+      "Answer: 3.75"
+    ],
+    "what_went_wrong": "Carter multiplied as if 15 were the whole ('25% of 15'). Here, 15 is the 25% part, so the 100% whole must be larger than 15.",
+    "fix": "Scale 25% up to 100% (multiply by 4), or divide 15 ÷ 0.25: 15 × 4 = 60. The whole is 60."
+  },
+  "summary": [
+    "When a part and its percent are known, put them in a ratio table and scale to 100% (stepping through 10%, 5%, or 25% when needed).",
+    "You can also find the whole by dividing the part by the percent written as a decimal: whole = part ÷ (percent as a decimal).",
+    "To find what percent one number is of another, write part/whole and either scale the denominator to 100 or divide part ÷ whole and multiply by 100."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "16 is 40% of what number?",
+      "kind": "numeric",
+      "answer": "40",
+      "hints": [
+        "Divide both 40% and 16 by 4 to find 10%.",
+        "Multiply your 10% value by 10 to reach 100%."
+      ],
+      "solution": [
+        "40% → 16.",
+        "Divide both by 4: 10% → 4.",
+        "Multiply both by 10: 100% → 40."
+      ],
+      "wrong": [
+        {
+          "answer": "6.4",
+          "feedback": "6.4 is 40% of 16. Here 16 is the 40% part, so the whole is larger than 16."
+        },
+        {
+          "answer": "25",
+          "feedback": "Check 40% of 25: 0.40 × 25 = 10, not 16. Try dividing 16 ÷ 0.40."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "27 is 45% of what number?",
+      "kind": "numeric",
+      "answer": "60",
+      "hints": [
+        "Divide both 45% and 27 by 9 to find 5% (or compute 27 ÷ 0.45).",
+        "If 5% is 3, multiply by 20 to reach 100%."
+      ],
+      "solution": [
+        "45% → 27.",
+        "Divide both by 9: 5% → 3.",
+        "Multiply both by 20: 100% → 60. (Check: 27 ÷ 0.45 = 60.)"
+      ],
+      "wrong": [
+        {
+          "answer": "12.15",
+          "feedback": "You multiplied 27 × 0.45. Divide the part by 0.45 instead."
+        },
+        {
+          "answer": "30",
+          "feedback": "45% of 30 is 13.5, not 27. Since 5% is 3, remember 5% × 20 = 100%."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "14 is what percent of 35?",
+      "kind": "multiple_choice",
+      "choices": ["40%", "35%", "25%", "14%"],
+      "answer": "40%",
+      "hints": [
+        "Write the fraction 14/35 and reduce by dividing both numbers by 7.",
+        "Turn your reduced fraction into hundredths (out of 100)."
+      ],
+      "solution": [
+        "14/35 ÷ 7 = 2/5.",
+        "2/5 × 20 = 40/100 = 40%."
+      ],
+      "wrong": [
+        {
+          "answer": "35%",
+          "feedback": "35 is the whole, not the percent. Write 14/35 and convert it to a percent."
+        },
+        {
+          "answer": "25%",
+          "feedback": "25% is 1/4, while 14/35 reduces to 2/5."
+        },
+        {
+          "answer": "14%",
+          "feedback": "14 is the part out of 35, not out of 100."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "63 is 70% of what number?",
+      "kind": "numeric",
+      "answer": "90",
+      "hints": [
+        "Divide both 70% and 63 by 7 to find 10%.",
+        "Multiply your 10% value by 10 to get 100%."
+      ],
+      "solution": [
+        "70% → 63.",
+        "Divide both by 7: 10% → 9.",
+        "Multiply both by 10: 100% → 90."
+      ],
+      "wrong": [
+        {
+          "answer": "44.1",
+          "feedback": "You multiplied 63 × 0.70. Since 63 is 70% of the whole, divide 63 by 0.70."
+        },
+        {
+          "answer": "9",
+          "feedback": "9 is 10% of the number. Multiply by 10 to reach 100%."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school band sold 144 concert tickets, which is 72% of the seats in the auditorium. How many seats are in the entire auditorium?",
+      "kind": "numeric",
+      "answer": "200",
+      "hints": [
+        "144 seats is the 72% part. Divide 144 by 0.72 (or find 1% first by dividing 144 by 72).",
+        "If 1% of the seats is 2, how many seats is 100%?"
+      ],
+      "solution": [
+        "72% → 144 seats.",
+        "Divide both by 72: 1% → 2 seats.",
+        "Multiply by 100: 100% → 200 seats. (Check: 144 ÷ 0.72 = 200.)"
+      ],
+      "wrong": [
+        {
+          "answer": "103.68",
+          "feedback": "You multiplied 144 × 0.72. The entire auditorium must hold more than the 144 tickets sold."
+        },
+        {
+          "answer": "2",
+          "feedback": "2 seats is 1% of the auditorium. Multiply by 100 for all seats."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "On a 40-point science quiz, Noah missed 6 points. What percent of the points did Noah earn?",
+      "kind": "multiple_choice",
+      "choices": ["85%", "15%", "34%", "80%"],
+      "answer": "85%",
+      "hints": [
+        "First find how many points Noah EARNED: 40 − 6.",
+        "Write earned/40 as a fraction, reduce by 2, and scale the denominator to 100."
+      ],
+      "solution": [
+        "Points earned: 40 − 6 = 34.",
+        "34/40 reduces (÷ 2) to 17/20.",
+        "17/20 × 5 = 85/100 = 85%."
+      ],
+      "wrong": [
+        {
+          "answer": "15%",
+          "feedback": "15% is the percent Noah MISSED (6/40 = 15%). The question asks what percent he EARNED."
+        },
+        {
+          "answer": "34%",
+          "feedback": "34 is the number of points earned out of 40, not out of 100."
+        },
+        {
+          "answer": "80%",
+          "feedback": "80% of 40 is 32 points, while Noah earned 34 points."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A water tank currently holds 180 gallons, which is 60% of its full capacity. How many MORE gallons are needed to fill the tank completely?",
+      "kind": "numeric",
+      "answer": "120",
+      "hints": [
+        "First find the full 100% capacity of the tank using 60% → 180 gallons.",
+        "Once you know the full capacity, subtract the 180 gallons already in the tank."
+      ],
+      "solution": [
+        "60% → 180 gallons, so 10% → 30 gallons and 100% → 300 gallons.",
+        "Gallons still needed: 300 − 180 = 120 gallons."
+      ],
+      "wrong": [
+        {
+          "answer": "300",
+          "feedback": "300 gallons is the full capacity of the tank. The question asks how many MORE gallons are needed."
+        },
+        {
+          "answer": "108",
+          "feedback": "108 is 60% of 180. Find the full 100% capacity first, then subtract 180."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Without calculating, how do you know that the answer to '28 is 35% of what number?' must be greater than 28?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because 28 is only 35% of the whole, and 100% is larger than 35%.",
+        "Because percent answers are always larger than 100.",
+        "Because 35 is greater than 28.",
+        "Because multiplying 28 × 35 makes a bigger number."
+      ],
+      "answer": "Because 28 is only 35% of the whole, and 100% is larger than 35%.",
+      "hints": [
+        "Compare 35% with 100%.",
+        "If 35% of something is 28, must the full 100% be larger or smaller than 28?"
+      ],
+      "solution": [
+        "Since 35% is less than 100%, the 35% part (28) is smaller than the 100% whole.",
+        "So the whole must be greater than 28 (in fact, 80)."
+      ],
+      "wrong": [
+        {
+          "answer": "Because percent answers are always larger than 100.",
+          "feedback": "A whole doesn't have to be larger than 100—for example, 18 is 75% of 24."
+        },
+        {
+          "answer": "Because 35 is greater than 28.",
+          "feedback": "Even if the part were 70 (70 is 35% of what number?), the whole would still be larger than 70 because 35% < 100%."
+        },
+        {
+          "answer": "Because multiplying 28 × 35 makes a bigger number.",
+          "feedback": "You don't multiply 28 × 35 to find the whole—you divide 28 by 0.35."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which expression correctly finds the whole when 42 is 24% of a number?",
+      "kind": "multiple_choice",
+      "choices": ["42 ÷ 0.24", "42 × 0.24", "0.24 ÷ 42", "42 ÷ 24"],
+      "answer": "42 ÷ 0.24",
+      "hints": [
+        "Start from the rule: part = (percent as a decimal) × whole.",
+        "What calculation undoes multiplying the whole by 0.24?"
+      ],
+      "solution": [
+        "Since 42 = 0.24 × whole, divide both sides by 0.24: whole = 42 ÷ 0.24 (= 175)."
+      ],
+      "wrong": [
+        {
+          "answer": "42 × 0.24",
+          "feedback": "42 × 0.24 finds 24% OF 42 (which gives a number smaller than 42), not the whole."
+        },
+        {
+          "answer": "0.24 ÷ 42",
+          "feedback": "The division is backwards: divide the part (42) by the decimal (0.24)."
+        },
+        {
+          "answer": "42 ÷ 24",
+          "feedback": "42 ÷ 24 gives 1% of the number! To get 100%, divide by 0.24 (or multiply 42 ÷ 24 by 100)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "What is 65% of 120?",
+      "kind": "numeric",
+      "answer": "78",
+      "hints": [
+        "Break 65% into 50% + 10% + 5% (or multiply 0.65 × 120).",
+        "50% of 120 is 60, 10% is 12, and 5% is 6."
+      ],
+      "solution": [
+        "50% of 120 = 60.",
+        "10% of 120 = 12.",
+        "5% of 120 = 6.",
+        "60 + 12 + 6 = 78."
+      ],
+      "wrong": [
+        {
+          "answer": "72",
+          "feedback": "72 is 60% of 120. Add the extra 5% (half of 12)."
+        },
+        {
+          "answer": "42",
+          "feedback": "42 is 35% of 120. Check 65% = 50% + 10% + 5%."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A skateboard normally costs $80 and is on sale for 15% off. What is the sale price, in dollars?",
+      "kind": "numeric",
+      "answer": "68",
+      "hints": [
+        "First find the 15% discount (10% of 80 plus 5% of 80).",
+        "Subtract that discount from the $80 regular price."
+      ],
+      "solution": [
+        "10% of $80 = $8, and 5% of $80 = $4.",
+        "15% discount = $8 + $4 = $12.",
+        "Sale price: $80 − $12 = $68."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 is the dollar discount you save. Subtract $12 from $80 to find the sale price."
+        },
+        {
+          "answer": "65",
+          "feedback": "15% off does not mean $15 off. Find 15% of $80 first, then subtract."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "In a school survey, 54 sixth graders chose soccer as their favorite sport, which was 36% of all sixth graders surveyed. Twice as many sixth graders chose basketball as chose tennis, and all remaining students chose either basketball or tennis. How many sixth graders chose basketball?",
+      "kind": "numeric",
+      "answer": "64",
+      "hints": [
+        "First find the total number of sixth graders surveyed using 54 is 36% of what number.",
+        "Subtract the 54 soccer fans from the total, then split the remaining students into 3 equal parts (2 parts basketball, 1 part tennis)."
+      ],
+      "solution": [
+        "Total surveyed: 54 ÷ 0.36 = 5,400 ÷ 36 = 150 students.",
+        "Remaining students (basketball + tennis): 150 − 54 = 96 students.",
+        "Ratio of basketball to tennis is 2 : 1 (3 equal parts): 96 ÷ 3 = 32 students chose tennis.",
+        "Basketball: 2 × 32 = 64 students."
+      ],
+      "wrong": [
+        {
+          "answer": "150",
+          "feedback": "150 is the total number of sixth graders surveyed. Subtract 54 soccer fans and find basketball."
+        },
+        {
+          "answer": "32",
+          "feedback": "32 is the number of students who chose tennis. Twice as many chose basketball."
+        },
+        {
+          "answer": "96",
+          "feedback": "96 is basketball and tennis combined. Split 96 so basketball is twice tennis."
+        }
+      ]
+    }
+  ]
+}
