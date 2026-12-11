@@ -1,0 +1,716 @@
+{
+  "version": 2,
+  "skill_id": "6.relationship-graphs",
+  "title": "Relationships Shown on Graphs",
+  "hook": "A school garden club tracks a rain barrel on a graph, plotting (1, 6), (2, 12), and (3, 18) for hours of rain and gallons collected. Meanwhile, a video game rewards 5 starter badges plus 1 badge per level, giving points (2, 7), (5, 10), and (8, 13). Even without seeing the grid lines, how can you read what a point means, uncover the graph's rule, and predict points far off the chart?",
+  "goal": "I can explain what a point on a graph means in a real situation, find the rule from a list of ordered pairs, and predict other points on the graph.",
+  "vocabulary": [
+    {
+      "term": "graph rule",
+      "meaning": "the pattern—such as multiplying x by a number or adding a number to x—that connects every point (x, y) on a graph",
+      "example": "The points (1, 6), (2, 12), and (3, 18) follow the rule y = 6x."
+    },
+    {
+      "term": "ordered pair",
+      "meaning": "two numbers (x, y) locating a point on a graph, where x matches the horizontal axis and y matches the vertical axis",
+      "example": "If x is hours and y is gallons, (3, 18) means 3 hours collect 18 gallons."
+    },
+    {
+      "term": "prediction",
+      "meaning": "using the rule found from known points on a graph to find another point that fits the same pattern",
+      "example": "From (1, 6), (2, 12), and (3, 18), we predict (5, 30) is also on the graph."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Using the equation c = 3.5n, what is n when c = 21?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Substitute 21 for c: 21 = 3.5n.",
+        "Divide 21 by 3.5 (notice 3.5 × 2 = 7)."
+      ],
+      "solution": [
+        "21 = 3.5n.",
+        "n = 21 ÷ 3.5 = 210 ÷ 35 = 6.",
+        "Check: 3.5 × 6 = 21."
+      ],
+      "wrong": [
+        {
+          "answer": "73.5",
+          "feedback": "73.5 is 3.5 × 21. Here 21 is c, so divide by 3.5 to find n."
+        },
+        {
+          "answer": "17.5",
+          "feedback": "To undo multiplying by 3.5, divide rather than subtracting."
+        }
+      ]
+    },
+    {
+      "question": "What is the distance, in units, between the points (4, -3) and (4, 9) on a coordinate plane?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "Both points have the same x-coordinate (4), so look at the y-coordinates: -3 and 9.",
+        "They are on opposite sides of the x-axis: 3 units below 0 and 9 units above 0."
+      ],
+      "solution": [
+        "From -3 to 0 is 3 units.",
+        "From 0 to 9 is 9 units.",
+        "Total distance: 3 + 9 = 12 units."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "Watch the negative sign! -3 and 9 are on opposite sides of 0, so add their distances from 0."
+        },
+        {
+          "answer": "-12",
+          "feedback": "Distance between two points is always a positive number of units."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Saying what a plotted point means",
+      "read": [
+        "Every point `(x, y)` on a graph tells a short story from the labels on its axes. The **first number** (`x`) always belongs to the **horizontal x-axis**, and the **second number** (`y`) always belongs to the **vertical y-axis**.",
+        "Before you describe a point in words, match each coordinate to its axis label. Swapping the two numbers flips the story into something completely different!"
+      ],
+      "model": {
+        "caption": "Reading real meanings from (x, y) points",
+        "rows": [
+          ["Horizontal axis (x)", "Vertical axis (y)", "Point", "What the point means"],
+          ["Minutes", "Jumping jacks", "(3, 120)", "120 jumping jacks in 3 minutes"],
+          ["Tickets bought", "Cost in dollars", "(4, 28)", "4 tickets cost $28"],
+          ["Weeks", "Savings in dollars", "(5, 45)", "$45 saved after 5 weeks"]
+        ]
+      },
+      "example": {
+        "problem": "On a graph of a charity swim, the x-axis shows laps swum and the y-axis shows dollars raised. A point on the graph is (6, 48). What does (6, 48) mean, and what does (1, 8) tell you?",
+        "steps": [
+          {
+            "say": "Match the first coordinate x = 6 to the x-axis: 6 laps swum.",
+            "why": "The x-coordinate always goes with the horizontal axis."
+          },
+          {
+            "say": "Match the second coordinate y = 48 to the y-axis: 48 dollars raised.",
+            "why": "The y-coordinate always goes with the vertical axis."
+          },
+          {
+            "say": "Put them together: (6, 48) means swimming 6 laps raises $48, and (1, 8) means 1 lap raises $8.",
+            "why": "Dividing 48 ÷ 6 = 8 shows the unit rate at x = 1."
+          }
+        ],
+        "answer": "(6, 48) means 6 laps raise $48, and (1, 8) means 1 lap raises $8."
+      },
+      "try_it": [
+        {
+          "question": "On a graph of a school car wash, x is cars washed and y is dollars earned. One point on the graph is (7, 56). What does (7, 56) mean?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Washing 7 cars earns $56.",
+            "Washing 56 cars earns $7.",
+            "Each car costs $56.",
+            "Washing 7 cars earns $8."
+          ],
+          "answer": "Washing 7 cars earns $56.",
+          "hints": [
+            "Match x = 7 to cars washed and y = 56 to dollars earned.",
+            "Read (7, 56) as (cars, dollars)."
+          ],
+          "solution": [
+            "x = 7 stands for 7 cars washed.",
+            "y = 56 stands for $56 earned.",
+            "So (7, 56) means washing 7 cars earns $56."
+          ],
+          "wrong": [
+            {
+              "answer": "Washing 56 cars earns $7.",
+              "feedback": "That swaps the axes! The first number (7) is cars, and the second number (56) is dollars."
+            },
+            {
+              "answer": "Each car costs $56.",
+              "feedback": "x is 7, not 1. $56 is the total for 7 cars (which is $8 per car)."
+            },
+            {
+              "answer": "Washing 7 cars earns $8.",
+              "feedback": "$8 is the earnings for 1 car (56 ÷ 7), while (7, 56) shows $56 for 7 cars."
+            }
+          ]
+        },
+        {
+          "question": "On a graph comparing two sisters' ages, x is Tessa's age in years and y is Ruby's age in years. One point on the graph is (9, 14). What does (9, 14) mean?",
+          "kind": "multiple_choice",
+          "choices": [
+            "When Tessa is 9 years old, Ruby is 14 years old.",
+            "When Ruby is 9 years old, Tessa is 14 years old.",
+            "Ruby is 9 years older than Tessa.",
+            "Together their ages add up to 9."
+          ],
+          "answer": "When Tessa is 9 years old, Ruby is 14 years old.",
+          "hints": [
+            "Match x = 9 to Tessa's age and y = 14 to Ruby's age.",
+            "Keep the order (Tessa, Ruby)."
+          ],
+          "solution": [
+            "x = 9 is Tessa's age (9 years old).",
+            "y = 14 is Ruby's age (14 years old).",
+            "So when Tessa is 9, Ruby is 14."
+          ],
+          "wrong": [
+            {
+              "answer": "When Ruby is 9 years old, Tessa is 14 years old.",
+              "feedback": "The coordinates are reversed: x (9) is Tessa's age and y (14) is Ruby's age."
+            },
+            {
+              "answer": "Ruby is 9 years older than Tessa.",
+              "feedback": "The difference in their ages is 14 − 9 = 5 years, not 9 years."
+            },
+            {
+              "answer": "Together their ages add up to 9.",
+              "feedback": "Each coordinate is one sister's age, not a sum."
+            }
+          ]
+        }
+      ],
+      "mentor": "Saying the axis labels out loud—like 'x is laps, y is dollars'—keeps you from ever reading a point backward."
+    },
+    {
+      "heading": "Finding the rule from graphed points",
+      "read": [
+        "When you're given points from a straight-line graph, put them in `(x, y)` order and test how each `x` turns into its `y`.",
+        "First check if `y ÷ x` gives the exact same number for every point—that means a **multiplying rule** (like `y = 6x`). If `y ÷ x` changes from point to point, check `y − x` instead—that reveals an **adding or subtracting rule** (like `y = x + 5` or `y = x − 2`).",
+        "Always test **at least two points**! A single point like `(2, 10)` fits both `y = 5x` and `y = x + 8`, so a second point is what breaks the tie."
+      ],
+      "model": {
+        "caption": "Comparing two graph rules from their ordered pairs",
+        "rows": [
+          ["Graph", "Given points", "Test y ÷ x", "Test y − x", "Rule"],
+          ["Rain barrel", "(1, 6), (2, 12), (3, 18)", "6, 6, 6 (same!)", "5, 10, 15 (changes)", "Multiply x by 6 (y = 6x)"],
+          ["Game badges", "(2, 7), (5, 10), (8, 13)", "3.5, 2, 1.625 (changes)", "5, 5, 5 (same!)", "Add 5 to x (y = x + 5)"]
+        ]
+      },
+      "example": {
+        "problem": "Points on a graph are (2, 9), (4, 18), and (6, 27). Find the rule that connects x and y.",
+        "steps": [
+          {
+            "say": "Test y ÷ x on the first point (2, 9): 9 ÷ 2 = 4.5.",
+            "why": "Check first whether y is a constant multiple of x."
+          },
+          {
+            "say": "Test the other points: 18 ÷ 4 = 4.5 and 27 ÷ 6 = 4.5.",
+            "why": "Getting 4.5 for every point proves the rule multiplies by 4.5."
+          },
+          {
+            "say": "State the rule: multiply x by 4.5 (y = 4.5x).",
+            "why": "2 × 4.5 = 9, 4 × 4.5 = 18, and 6 × 4.5 = 27 all hold."
+          }
+        ],
+        "answer": "Multiply x by 4.5 (y = 4.5x)."
+      },
+      "try_it": [
+        {
+          "question": "A graph passes through (3, 11), (6, 14), and (10, 18). Which rule connects x and y?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Add 8 to x (y = x + 8)",
+            "Multiply x by 3 (y = 3x)",
+            "Subtract 8 from x (y = x − 8)",
+            "Multiply x by 2 (y = 2x)"
+          ],
+          "answer": "Add 8 to x (y = x + 8)",
+          "hints": [
+            "Notice 11 ÷ 3 is not a whole number and 14 ÷ 6 is different, so test y − x instead.",
+            "Compute 11 − 3, 14 − 6, and 18 − 10."
+          ],
+          "solution": [
+            "Test y − x: 11 − 3 = 8, 14 − 6 = 8, and 18 − 10 = 8.",
+            "Because y is always 8 more than x, the rule is add 8 to x (y = x + 8)."
+          ],
+          "wrong": [
+            {
+              "answer": "Multiply x by 3 (y = 3x)",
+              "feedback": "Test x = 3: 3 × 3 = 9, not 11. Look at the difference y − x instead."
+            },
+            {
+              "answer": "Subtract 8 from x (y = x − 8)",
+              "feedback": "Test x = 3: 3 − 8 is negative, not 11. Each y is 8 more than x, not 8 less."
+            },
+            {
+              "answer": "Multiply x by 2 (y = 2x)",
+              "feedback": "Test x = 3: 2 × 3 = 6, not 11. Check y − x at each point."
+            }
+          ]
+        },
+        {
+          "question": "A graph passes through (2, 14), (5, 35), and (8, 56). Which rule connects x and y?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Multiply x by 7 (y = 7x)",
+            "Add 12 to x (y = x + 12)",
+            "Divide x by 7",
+            "Add 21 to x (y = x + 21)"
+          ],
+          "answer": "Multiply x by 7 (y = 7x)",
+          "hints": [
+            "Divide y ÷ x for each point: 14 ÷ 2, 35 ÷ 5, and 56 ÷ 8.",
+            "Do all three points give the same multiplier?"
+          ],
+          "solution": [
+            "14 ÷ 2 = 7, 35 ÷ 5 = 7, and 56 ÷ 8 = 7.",
+            "Every y is 7 times x, so the rule is multiply x by 7 (y = 7x)."
+          ],
+          "wrong": [
+            {
+              "answer": "Add 12 to x (y = x + 12)",
+              "feedback": "Add 12 works for (2, 14) only! Check (5, 35): 5 + 12 = 17, not 35."
+            },
+            {
+              "answer": "Divide x by 7",
+              "feedback": "Since y is larger than x, multiply x by 7 rather than dividing."
+            },
+            {
+              "answer": "Add 21 to x (y = x + 21)",
+              "feedback": "21 is how much y grew between x = 2 and x = 5, not the rule from x to y."
+            }
+          ]
+        }
+      ],
+      "mentor": "Never stop after checking one point! Testing two points takes five seconds and protects you from the classic adding-vs-multiplying trap."
+    },
+    {
+      "heading": "Predicting new points on the graph",
+      "read": [
+        "Once you know a graph's rule, you can **predict** new points anywhere on the line—even numbers too big to fit on the grid!",
+        "To predict `y` from a new `x`, apply the rule forward to `x`. To predict `x` when you already know `y`, apply the inverse rule backward from `y`."
+      ],
+      "model": {
+        "caption": "Predicting points forward and backward from a rule",
+        "rows": [
+          ["Rule from points", "Predict y when x = 10", "Predict x when y = 42"],
+          ["y = 6x", "6 × 10 = 60 → (10, 60)", "42 ÷ 6 = 7 → (7, 42)"],
+          ["y = x + 4", "10 + 4 = 14 → (10, 14)", "42 − 4 = 38 → (38, 42)"]
+        ]
+      },
+      "example": {
+        "problem": "A reading marathon graph (x = days, y = chapters read) passes through (2, 5), (4, 10), and (6, 15). Predict how many chapters are read on day 12, and find which day reaches 40 chapters.",
+        "steps": [
+          {
+            "say": "Find the rule: 5 ÷ 2 = 2.5, 10 ÷ 4 = 2.5, and 15 ÷ 6 = 2.5, so y = 2.5x.",
+            "why": "Checking multiple points confirms a constant multiplier of 2.5."
+          },
+          {
+            "say": "Predict for day 12 (x = 12): y = 2.5 × 12 = 30 chapters, giving (12, 30).",
+            "why": "2 × 12 = 24 and 0.5 × 12 = 6, so 24 + 6 = 30."
+          },
+          {
+            "say": "Predict which day reaches 40 chapters (y = 40): 40 = 2.5x → x = 40 ÷ 2.5 = 16, giving (16, 40).",
+            "why": "Dividing by 2.5 works backward from y to x (check: 2.5 × 16 = 40)."
+          }
+        ],
+        "answer": "30 chapters on day 12, and 40 chapters on day 16."
+      },
+      "try_it": [
+        {
+          "question": "Points on a graph are (3, 12), (5, 20), and (7, 28). If (11, y) is also on the graph, what is y?",
+          "kind": "numeric",
+          "answer": "44",
+          "hints": [
+            "Find the rule first by dividing y ÷ x on two points: 12 ÷ 3 and 20 ÷ 5.",
+            "Apply that multiplier to x = 11."
+          ],
+          "solution": [
+            "Rule: 12 ÷ 3 = 4, 20 ÷ 5 = 4, 28 ÷ 7 = 4, so y = 4x.",
+            "For x = 11: y = 4 × 11 = 44."
+          ],
+          "wrong": [
+            {
+              "answer": "20",
+              "feedback": "12 − 3 = 9 fits (3, 12) only. Check (5, 20): 5 + 9 = 14, not 20! The rule multiplies by 4."
+            },
+            {
+              "answer": "32",
+              "feedback": "From 7 to 11, x increased by 4, so y increases by 4 × 4 = 16, not 4."
+            }
+          ]
+        },
+        {
+          "question": "Points on a graph are (4, 13), (7, 16), and (12, 21). If (x, 34) is also on the graph, what is x?",
+          "kind": "numeric",
+          "answer": "25",
+          "hints": [
+            "Check y − x for each point: 13 − 4, 16 − 7, and 21 − 12.",
+            "Once you know y = x + 9, work backward from y = 34."
+          ],
+          "solution": [
+            "13 − 4 = 9, 16 − 7 = 9, and 21 − 12 = 9, so the rule is y = x + 9.",
+            "For y = 34: 34 = x + 9 → x = 34 − 9 = 25."
+          ],
+          "wrong": [
+            {
+              "answer": "43",
+              "feedback": "43 adds 9 to 34, treating 34 as x. Here 34 is y, so subtract 9."
+            }
+          ]
+        }
+      ],
+      "mentor": "Find the rule first, predict second. That way any point—whether x is 11 or 1,000—follows the exact same step."
+    }
+  ],
+  "mistake": {
+    "problem": "Leo saw the point (3, 12) on a graph and predicted (5, 20), even though the other points on the graph were (5, 14) and (8, 17).",
+    "work": [
+      "12 ÷ 3 = 4",
+      "5 × 4 = 20",
+      "Predicted point: (5, 20)"
+    ],
+    "what_went_wrong": "Leo checked only one point (3, 12). One point fits both 'multiply by 4' (3 × 4 = 12) and 'add 9' (3 + 9 = 12). Looking at (5, 14) and (8, 17) shows y is 9 more than x, not 4 times x.",
+    "fix": "Test at least two points before predicting: 12 − 3 = 9, 14 − 5 = 9, and 17 − 8 = 9. The rule is y = x + 9, so the point at x = 5 is (5, 14)."
+  },
+  "summary": [
+    "To say what a point (x, y) means, match x to the horizontal axis label and y to the vertical axis label without swapping them.",
+    "Test at least two points to find the graph's rule: check y ÷ x for a multiplying rule, or y − x for an adding or subtracting rule.",
+    "Apply the rule forward to predict y from x, and use the inverse operation backward to predict x from y."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "On a graph of a basketball game, x is baskets made and y is points scored. What does the point (8, 24) mean?",
+      "kind": "multiple_choice",
+      "choices": [
+        "8 baskets score 24 points.",
+        "24 baskets score 8 points.",
+        "Each basket is worth 24 points.",
+        "8 baskets score 16 points."
+      ],
+      "answer": "8 baskets score 24 points.",
+      "hints": [
+        "Match x = 8 to baskets made and y = 24 to points scored.",
+        "Read the coordinates in (x, y) order."
+      ],
+      "solution": [
+        "x = 8 means 8 baskets made.",
+        "y = 24 means 24 points scored.",
+        "So (8, 24) means 8 baskets score 24 points."
+      ],
+      "wrong": [
+        {
+          "answer": "24 baskets score 8 points.",
+          "feedback": "That switches the axes! The first number (x) is baskets and the second number (y) is points."
+        },
+        {
+          "answer": "Each basket is worth 24 points.",
+          "feedback": "24 is the total for 8 baskets, which is 24 ÷ 8 = 3 points per basket."
+        },
+        {
+          "answer": "8 baskets score 16 points.",
+          "feedback": "Look at the y-coordinate directly: y is 24, not 24 − 8."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A graph passes through (2, 11), (6, 33), and (8, 44). Which rule describes the points?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Multiply x by 5.5",
+        "Add 9 to x",
+        "Multiply x by 5",
+        "Add 22 to x"
+      ],
+      "answer": "Multiply x by 5.5",
+      "hints": [
+        "Divide y ÷ x at each point: 11 ÷ 2, 33 ÷ 6, and 44 ÷ 8.",
+        "Does every division give the same quotient?"
+      ],
+      "solution": [
+        "11 ÷ 2 = 5.5, 33 ÷ 6 = 5.5, and 44 ÷ 8 = 5.5.",
+        "Every y is 5.5 times x, so the rule is multiply x by 5.5."
+      ],
+      "wrong": [
+        {
+          "answer": "Add 9 to x",
+          "feedback": "Add 9 works on (2, 11), yet 6 + 9 = 15, not 33."
+        },
+        {
+          "answer": "Multiply x by 5",
+          "feedback": "2 × 5 = 10, which is 1 short of 11. Divide 11 ÷ 2 carefully."
+        },
+        {
+          "answer": "Add 22 to x",
+          "feedback": "2 + 22 = 24, not 11. Test your rule on every point."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A graph passes through (3, 19), (5, 21), and (9, 25). If (15, y) is on the same graph, what is y?",
+      "kind": "numeric",
+      "answer": "31",
+      "hints": [
+        "Find y − x for each point: 19 − 3, 21 − 5, and 25 − 9.",
+        "Add that constant difference to x = 15."
+      ],
+      "solution": [
+        "19 − 3 = 16, 21 − 5 = 16, and 25 − 9 = 16.",
+        "The rule is y = x + 16.",
+        "For x = 15: y = 15 + 16 = 31."
+      ],
+      "wrong": [
+        {
+          "answer": "95",
+          "feedback": "19 ÷ 3 isn't the rule here—check (5, 21) too. The constant pattern is adding 16."
+        },
+        {
+          "answer": "29",
+          "feedback": "Check the difference: 19 − 3 = 16 (not 14), so add 16 to 15."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A graph passes through (4, 14), (6, 21), and (10, 35). If (x, 49) is on the same graph, what is x?",
+      "kind": "numeric",
+      "answer": "14",
+      "hints": [
+        "Find the rule by dividing y ÷ x: 14 ÷ 4, 21 ÷ 6, and 35 ÷ 10.",
+        "Once you have y = 3.5x, divide 49 by 3.5."
+      ],
+      "solution": [
+        "14 ÷ 4 = 3.5, 21 ÷ 6 = 3.5, and 35 ÷ 10 = 3.5, so y = 3.5x.",
+        "For y = 49: 49 = 3.5x → x = 49 ÷ 3.5 = 490 ÷ 35 = 14.",
+        "Check: 3.5 × 14 = 49."
+      ],
+      "wrong": [
+        {
+          "answer": "39",
+          "feedback": "14 − 4 = 10 works for (4, 14) only. Check (6, 21): 6 + 10 = 16, not 21."
+        },
+        {
+          "answer": "171.5",
+          "feedback": "171.5 multiplies 49 × 3.5. Here 49 is y, so divide by 3.5 to find x."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A graph tracks a drone's climb, where x is seconds and y is height in feet. The points (2, 16), (5, 40), and (9, 72) lie on the graph. How many feet high will the drone be after 15 seconds?",
+      "kind": "numeric",
+      "answer": "120",
+      "hints": [
+        "Divide y ÷ x to find the feet per second: 16 ÷ 2 and 40 ÷ 5.",
+        "Multiply that rate by 15 seconds."
+      ],
+      "solution": [
+        "16 ÷ 2 = 8, 40 ÷ 5 = 8, and 72 ÷ 9 = 8, so y = 8x (8 feet per second).",
+        "At x = 15 seconds: y = 8 × 15 = 120 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "29",
+          "feedback": "2 + 14 = 16 fits only the first point. Notice 40 ÷ 5 = 8, so the drone climbs 8 feet each second."
+        },
+        {
+          "answer": "80",
+          "feedback": "80 feet is the height at 10 seconds. Multiply 8 by 15 seconds."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A graph shows x = boxes of markers ordered by an art teacher and y = total markers. The points (3, 36) and (7, 84) lie on the graph. The class needs 132 markers in all, and 4 boxes have already arrived. How many more boxes does the teacher still need?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "First find the markers per box from (3, 36) and (7, 84), then find how many total boxes make 132 markers.",
+        "Subtract the 4 boxes that already arrived from the total boxes needed."
+      ],
+      "solution": [
+        "36 ÷ 3 = 12 and 84 ÷ 7 = 12, so there are 12 markers per box (y = 12x).",
+        "Total boxes needed for 132 markers: 132 ÷ 12 = 11 boxes.",
+        "Boxes still needed: 11 − 4 = 7 more boxes."
+      ],
+      "wrong": [
+        {
+          "answer": "11",
+          "feedback": "11 is the total number of boxes needed. Remember 4 boxes have already arrived!"
+        },
+        {
+          "answer": "48",
+          "feedback": "48 is how many markers are in the 4 boxes that arrived, not the boxes still needed."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A loyalty card graph shows x = smoothies bought and y = total reward stars earned, with points (2, 12), (5, 15), and (9, 19). How many smoothies must you buy to reach 28 stars?",
+      "kind": "numeric",
+      "answer": "18",
+      "hints": [
+        "Check y − x for the points: 12 − 2, 15 − 5, and 19 − 9.",
+        "Use the rule y = x + 10 to find x when y = 28."
+      ],
+      "solution": [
+        "12 − 2 = 10, 15 − 5 = 10, and 19 − 9 = 10, so y = x + 10 (10 starter stars plus 1 per smoothie).",
+        "For y = 28: 28 = x + 10 → x = 28 − 10 = 18 smoothies."
+      ],
+      "wrong": [
+        {
+          "answer": "38",
+          "feedback": "38 adds 10 to 28, treating 28 as smoothies bought. Here 28 is stars, so subtract 10."
+        },
+        {
+          "answer": "10",
+          "feedback": "10 is the starter bonus of stars, not the number of smoothies needed for 28 stars."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why can't a single point (4, 12) tell you whether a graph's rule is y = 3x or y = x + 8?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because (4, 12) makes both rules true (3 × 4 = 12 and 4 + 8 = 12), so you need a second point to tell them apart.",
+        "Because graphs can never have a point at x = 4.",
+        "Because (4, 12) only works if you swap 4 and 12.",
+        "Because y = x + 8 does not form a straight line."
+      ],
+      "answer": "Because (4, 12) makes both rules true (3 × 4 = 12 and 4 + 8 = 12), so you need a second point to tell them apart.",
+      "hints": [
+        "Plug x = 4 into both y = 3x and y = x + 8.",
+        "What happens when you test a second x-value, like x = 5?"
+      ],
+      "solution": [
+        "At x = 4, 3 × 4 = 12 AND 4 + 8 = 12, so (4, 12) lies on both graphs.",
+        "Only a second point (such as (5, 15) vs. (5, 13)) reveals which rule is right."
+      ],
+      "wrong": [
+        {
+          "answer": "Because graphs can never have a point at x = 4.",
+          "feedback": "Any positive x-value can appear on a graph; the issue is that two different rules cross at (4, 12)."
+        },
+        {
+          "answer": "Because (4, 12) only works if you swap 4 and 12.",
+          "feedback": "Swapping to (12, 4) breaks both y = 3x and y = x + 8."
+        },
+        {
+          "answer": "Because y = x + 8 does not form a straight line.",
+          "feedback": "Both y = 3x and y = x + 8 form straight lines that intersect at (4, 12)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A graph of a bike ride puts time in minutes on the x-axis and distance in miles on the y-axis. Which point shows a faster speed than (10, 2)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(10, 3)",
+        "(15, 2)",
+        "(10, 1)",
+        "(20, 4)"
+      ],
+      "answer": "(10, 3)",
+      "hints": [
+        "Compare distance y divided by time x, or look at points that take the same 10 minutes.",
+        "In 10 minutes, traveling more than 2 miles means a faster speed."
+      ],
+      "solution": [
+        "(10, 2) means 2 miles in 10 minutes (0.2 miles per minute).",
+        "(10, 3) means 3 miles in the same 10 minutes (0.3 miles per minute), which is faster."
+      ],
+      "wrong": [
+        {
+          "answer": "(15, 2)",
+          "feedback": "(15, 2) takes 15 minutes to go 2 miles—more time for the same distance is slower."
+        },
+        {
+          "answer": "(10, 1)",
+          "feedback": "(10, 1) goes only 1 mile in 10 minutes, which is half as fast."
+        },
+        {
+          "answer": "(20, 4)",
+          "feedback": "(20, 4) is 4 ÷ 20 = 0.2 miles per minute, the exact same speed as (10, 2)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "On a coordinate plane, Point A is at (-5, 6) and Point B is at (-5, -8). What is the distance in units between Point A and Point B?",
+      "kind": "numeric",
+      "answer": "14",
+      "hints": [
+        "Both points share x = -5, so find the vertical distance between y = 6 and y = -8.",
+        "Point A is 6 units above the x-axis, and Point B is 8 units below it."
+      ],
+      "solution": [
+        "From 6 down to 0 is 6 units.",
+        "From 0 down to -8 is 8 units.",
+        "Total distance: 6 + 8 = 14 units."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "6 and -8 are on opposite sides of 0, so add their distances from 0 rather than subtracting 8 − 6."
+        },
+        {
+          "answer": "-2",
+          "feedback": "Distance is always positive, and 6 and -8 sit on opposite sides of 0—add 6 and 8 to find how many units separate them."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Using the equation c = 2.5n, what is n when c = 42.5?",
+      "kind": "numeric",
+      "answer": "17",
+      "hints": [
+        "Substitute 42.5 for c: 42.5 = 2.5n.",
+        "Divide 42.5 by 2.5 (same as 425 ÷ 25)."
+      ],
+      "solution": [
+        "42.5 = 2.5n.",
+        "n = 42.5 ÷ 2.5 = 425 ÷ 25 = 17.",
+        "Check: 2.5 × 17 = 42.5."
+      ],
+      "wrong": [
+        {
+          "answer": "40",
+          "feedback": "c = 2.5n multiplies n by 2.5, so divide 42.5 by 2.5 instead of subtracting 2.5."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "On a fundraiser graph, Booth A has points (4, 14) and (10, 35) where x is tickets sold and y is dollars raised. Booth B has points (4, 19) and (10, 25). At what number of tickets x do BOTH booths have the exact same dollar total y?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Find the rule for each booth: divide y ÷ x for Booth A, and check y − x for Booth B.",
+        "Booth A follows y = 3.5x and Booth B follows y = x + 15. Test values of x starting at 5 to see where both give the same y."
+      ],
+      "solution": [
+        "Booth A: 14 ÷ 4 = 3.5 and 35 ÷ 10 = 3.5, so y = 3.5x.",
+        "Booth B: 19 − 4 = 15 and 25 − 10 = 15, so y = x + 15.",
+        "Test x = 6: Booth A gives 3.5 × 6 = 21 dollars, and Booth B gives 6 + 15 = 21 dollars.",
+        "Both booths reach $21 at x = 6 tickets."
+      ],
+      "wrong": [
+        {
+          "answer": "21",
+          "feedback": "21 is the dollar total y when they match. The question asks for the number of tickets x."
+        },
+        {
+          "answer": "5",
+          "feedback": "Check x = 5: Booth A gives 3.5 × 5 = 17.5 and Booth B gives 5 + 15 = 20, not equal yet."
+        },
+        {
+          "answer": "8",
+          "feedback": "Check x = 8: Booth A gives 3.5 × 8 = 28 and Booth B gives 8 + 15 = 23, so Booth A already passed Booth B."
+        }
+      ]
+    }
+  ]
+}

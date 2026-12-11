@@ -1,0 +1,777 @@
+{
+  "version": 2,
+  "skill_id": "6.graph-to-equation",
+  "title": "Write an Equation from a Graph",
+  "hook": "At robotics club, two teams test toy rovers on a track and plot their distance against time. Rover A's line passes through (1, 4), (3, 12), and (5, 20). Rover B's line passes through (1, 4), (3, 6), and (5, 8) because it began 3 feet ahead of the start line! Both lines share the point (1, 4), yet their equations are completely different. Today you'll learn how to turn coordinates on a line into an equation like y = 4x or y = x + 3, and tell what any point means in the story.",
+  "goal": "I can write an equation like y = 4x or y = x + 3 from points on a line given as coordinates, and explain what a point on the line means in the situation.",
+  "vocabulary": [
+    {
+      "term": "multiplicative relationship",
+      "meaning": "a linear relationship where every y equals a constant number k times x, written y = kx",
+      "example": "Points (1, 4), (3, 12), and (5, 20) follow the multiplicative equation y = 4x."
+    },
+    {
+      "term": "additive relationship",
+      "meaning": "a linear relationship where a constant number b is added to or subtracted from x, written y = x + b or y = x − b",
+      "example": "Points (1, 4), (3, 6), and (5, 8) follow the additive equation y = x + 3."
+    },
+    {
+      "term": "origin",
+      "meaning": "the point (0, 0) where the axes cross; multiplicative lines pass through (0, 0), while additive lines with b ≠ 0 do not",
+      "example": "y = 4x passes through (0, 0), whereas y = x + 3 passes through (0, 3)."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A table lists (x, y) pairs: (2, 11), (6, 15), and (9, 18). Which equation matches the table?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = x + 9",
+        "y = 9x",
+        "y = x − 9",
+        "y = 2x + 7"
+      ],
+      "answer": "y = x + 9",
+      "hints": [
+        "Compare each x and y: how much larger is y than x?",
+        "Check 11 − 2, 15 − 6, and 18 − 9."
+      ],
+      "solution": [
+        "11 − 2 = 9, 15 − 6 = 9, and 18 − 9 = 9.",
+        "Every y is 9 more than x, so the equation is y = x + 9."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 9x",
+          "feedback": "Test x = 2: 9 × 2 = 18, not 11. Look at the constant difference instead."
+        },
+        {
+          "answer": "y = x − 9",
+          "feedback": "y is 9 larger than x, not 9 smaller."
+        },
+        {
+          "answer": "y = 2x + 7",
+          "feedback": "2(2) + 7 = 11 works for the first row only; check x = 6: 2(6) + 7 = 19, not 15."
+        }
+      ]
+    },
+    {
+      "question": "On a graph, x is hours worked and y is dollars earned. The graph passes through (2, 26), (4, 52), and (6, 78). If (9, y) is on the graph, what is y?",
+      "kind": "numeric",
+      "answer": "117",
+      "hints": [
+        "Find the hourly rate by dividing y ÷ x: 26 ÷ 2.",
+        "Multiply 13 dollars per hour by 9 hours."
+      ],
+      "solution": [
+        "26 ÷ 2 = 13, 52 ÷ 4 = 13, and 78 ÷ 6 = 13 dollars per hour.",
+        "For x = 9: y = 13 × 9 = 117."
+      ],
+      "wrong": [
+        {
+          "answer": "81",
+          "feedback": "From 6 to 9 hours, x goes up by 3 hours, so y goes up by 3 × 13 = 39, not 3."
+        },
+        {
+          "answer": "33",
+          "feedback": "26 − 2 = 24 works for (2, 26) only, not (4, 52). Check y ÷ x."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Writing y = kx from points on a line",
+      "read": [
+        "When points on a line come from a **multiplicative relationship**, dividing `y ÷ x` gives the **same constant multiplier `k`** at every point (except `(0, 0)`), and the line passes through the **origin `(0, 0)`**.",
+        "To write the equation, pick a point `(x, y)` with `x ≠ 0` and divide `k = y ÷ x`. Check a **second point** with that same `k`. If both match, write **`y = kx`**—or use the exact variable letters named in the problem, like `c = 3.5n`."
+      ],
+      "model": {
+        "caption": "Finding y = kx from graphed coordinates",
+        "rows": [
+          ["Point (x, y)", "Divide y ÷ x", "Check k × x = y"],
+          ["(2, 7)", "7 ÷ 2 = 3.5", "3.5 × 2 = 7 ✓"],
+          ["(4, 14)", "14 ÷ 4 = 3.5", "3.5 × 4 = 14 ✓"],
+          ["(6, 21)", "21 ÷ 6 = 3.5", "3.5 × 6 = 21 ✓"],
+          ["Equation", "Constant k = 3.5", "y = 3.5x"]
+        ]
+      },
+      "example": {
+        "problem": "A line passes through (3, 12), (5, 20), and (8, 32). Write the equation of the line.",
+        "steps": [
+          {
+            "say": "Divide y ÷ x at the first point (3, 12): 12 ÷ 3 = 4.",
+            "why": "If the line is multiplicative, 4 will be the constant multiplier k."
+          },
+          {
+            "say": "Test the other two points: 20 ÷ 5 = 4 and 32 ÷ 8 = 4.",
+            "why": "Every point gives the exact same quotient 4, proving k = 4."
+          },
+          {
+            "say": "Write the equation: y = 4x.",
+            "why": "Every y-coordinate equals 4 times its x-coordinate."
+          }
+        ],
+        "answer": "y = 4x"
+      },
+      "try_it": [
+        {
+          "question": "A line passes through (2, 13), (4, 26), and (6, 39). Which equation matches the line?",
+          "kind": "multiple_choice",
+          "choices": [
+            "y = 6.5x",
+            "y = x + 11",
+            "y = 6x",
+            "y = 13x"
+          ],
+          "answer": "y = 6.5x",
+          "hints": [
+            "Divide y ÷ x at each point: 13 ÷ 2, 26 ÷ 4, and 39 ÷ 6.",
+            "Put that constant multiplier k into y = kx."
+          ],
+          "solution": [
+            "13 ÷ 2 = 6.5, 26 ÷ 4 = 6.5, and 39 ÷ 6 = 6.5.",
+            "So k = 6.5 and the equation is y = 6.5x."
+          ],
+          "wrong": [
+            {
+              "answer": "y = x + 11",
+              "feedback": "y = x + 11 fits (2, 13) only! Test (4, 26): 4 + 11 = 15, not 26."
+            },
+            {
+              "answer": "y = 6x",
+              "feedback": "6 × 2 = 12, which misses 13 by 1. Divide 13 ÷ 2 carefully."
+            },
+            {
+              "answer": "y = 13x",
+              "feedback": "13 is the y-value when x = 2, not when x = 1. Divide 13 by 2 to get k."
+            }
+          ]
+        },
+        {
+          "question": "A graph has n = notebooks bought on the horizontal axis and c = cost in dollars on the vertical axis. The line passes through (3, 10.5), (6, 21), and (8, 28). Which equation represents the graph?",
+          "kind": "multiple_choice",
+          "choices": [
+            "c = 3.5n",
+            "n = 3.5c",
+            "c = n + 7.5",
+            "c = 3n"
+          ],
+          "answer": "c = 3.5n",
+          "hints": [
+            "Divide the vertical value c by the horizontal value n: 21 ÷ 6.",
+            "Remember the vertical variable (c) sits alone on the left: c = k × n."
+          ],
+          "solution": [
+            "10.5 ÷ 3 = 3.5, 21 ÷ 6 = 3.5, and 28 ÷ 8 = 3.5.",
+            "Since c is the vertical output and n is the horizontal input, c = 3.5n."
+          ],
+          "wrong": [
+            {
+              "answer": "n = 3.5c",
+              "feedback": "The variables are swapped! Test (6, 21): 3.5 × 21 is not 6, whereas 3.5 × 6 = 21."
+            },
+            {
+              "answer": "c = n + 7.5",
+              "feedback": "n + 7.5 fits (3, 10.5) only, not (6, 21) where 6 + 7.5 = 13.5."
+            },
+            {
+              "answer": "c = 3n",
+              "feedback": "3 × 6 = 18, not 21. Divide 21 ÷ 6 carefully."
+            }
+          ]
+        }
+      ],
+      "mentor": "Divide y by x on two different points first. When both give the same k, you've nailed y = kx!"
+    },
+    {
+      "heading": "Writing y = x + b or y = x − b from points on a line",
+      "read": [
+        "What if `y ÷ x` is different at each point? Then the line is not `y = kx`—check for an **additive relationship** by comparing `y − x` at each point!",
+        "If `y − x` equals the **same positive number `b`** for every point, the equation is **`y = x + b`**. If `y` is smaller than `x` by a fixed amount `b` (check `x − y`), the equation is **`y = x − b`**. When `x = 0`, `y` lands above or below `(0, 0)` instead of on the origin."
+      ],
+      "model": {
+        "caption": "Finding y = x + b and y = x − b from coordinates",
+        "rows": [
+          ["Points on the line", "Compare y and x", "Constant difference", "Equation"],
+          ["(1, 4), (3, 6), (5, 8)", "4−1=3, 6−3=3, 8−5=3", "y is 3 more than x", "y = x + 3"],
+          ["(7, 2), (10, 5), (14, 9)", "7−2=5, 10−5=5, 14−9=5", "y is 5 less than x", "y = x − 5"]
+        ]
+      },
+      "example": {
+        "problem": "A line passes through (4, 11), (7, 14), and (12, 19). Write the equation of the line.",
+        "steps": [
+          {
+            "say": "Test y ÷ x first: 11 ÷ 4 = 2.75 and 14 ÷ 7 = 2.",
+            "why": "The quotients are different, so the line is not multiplicative."
+          },
+          {
+            "say": "Test y − x at each point: 11 − 4 = 7, 14 − 7 = 7, and 19 − 12 = 7.",
+            "why": "Every y-coordinate is 7 more than its x-coordinate."
+          },
+          {
+            "say": "Write the equation: y = x + 7.",
+            "why": "Check: 4 + 7 = 11, 7 + 7 = 14, and 12 + 7 = 19. ✓"
+          }
+        ],
+        "answer": "y = x + 7"
+      },
+      "try_it": [
+        {
+          "question": "A line passes through (3, 11), (6, 14), and (11, 19). Which equation describes this line?",
+          "kind": "multiple_choice",
+          "choices": [
+            "y = x + 8",
+            "y = x − 8",
+            "y = 2x + 5",
+            "y = 3x + 2"
+          ],
+          "answer": "y = x + 8",
+          "hints": [
+            "Compute y − x at each point: 11 − 3, 14 − 6, and 19 − 11.",
+            "Is y greater than x or less than x?"
+          ],
+          "solution": [
+            "11 − 3 = 8, 14 − 6 = 8, and 19 − 11 = 8.",
+            "Every y is 8 more than x, so y = x + 8."
+          ],
+          "wrong": [
+            {
+              "answer": "y = x − 8",
+              "feedback": "Test (3, 11): 3 − 8 is negative, not 11. Each y is 8 more than x."
+            },
+            {
+              "answer": "y = 2x + 5",
+              "feedback": "2(3) + 5 = 11 fits (3, 11) only; check (6, 14): 2(6) + 5 = 17, not 14."
+            },
+            {
+              "answer": "y = 3x + 2",
+              "feedback": "3(3) + 2 = 11 fits (3, 11) only; check (6, 14): 3(6) + 2 = 20, not 14."
+            }
+          ]
+        },
+        {
+          "question": "A line passes through (8, 2), (12, 6), and (19, 13). Which equation describes this line?",
+          "kind": "multiple_choice",
+          "choices": [
+            "y = x − 6",
+            "y = x + 6",
+            "y = (1/4)x",
+            "y = 6x"
+          ],
+          "answer": "y = x − 6",
+          "hints": [
+            "Notice every y is smaller than x. Compare 8 and 2, 12 and 6, 19 and 13.",
+            "How much smaller is y than x?"
+          ],
+          "solution": [
+            "8 − 2 = 6, 12 − 6 = 6, and 19 − 13 = 6.",
+            "Every y is 6 less than x, so y = x − 6."
+          ],
+          "wrong": [
+            {
+              "answer": "y = x + 6",
+              "feedback": "Test (8, 2): 8 + 6 = 14, not 2. Here y is smaller than x."
+            },
+            {
+              "answer": "y = (1/4)x",
+              "feedback": "(1/4)(8) = 2 fits (8, 2) only; check (12, 6): (1/4)(12) = 3, not 6."
+            },
+            {
+              "answer": "y = 6x",
+              "feedback": "6 × 8 = 48, not 2. Notice y is 6 less than x, not 6 times x."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how y = x + 3 and y = x − 5 have x by itself plus or minus a steady gap—so checking the gap at two points settles it right away."
+    },
+    {
+      "heading": "Telling what a point and equation mean in the situation",
+      "read": [
+        "Every equation and point on a situation graph carries a real-world meaning! Match `x` to the horizontal axis label and `y` to the vertical axis label before putting a point `(x, y)` into words.",
+        "Look at what the number in the equation tells you too: in `y = kx`, `k` is the **unit rate** (cost per item, miles per hour). In `y = x + b`, `b` is the **starting head start or fixed difference** between the two quantities."
+      ],
+      "model": {
+        "caption": "Connecting equations and points to real stories",
+        "rows": [
+          ["Equation", "Axes", "Sample point", "What the point and number mean"],
+          ["c = 4n", "n = hats, c = dollars", "(5, 20)", "5 hats cost $20; each hat costs $4"],
+          ["s = g + 3", "g = games, s = points", "(5, 8)", "5 games give 8 points; you started with 3 bonus points"]
+        ]
+      },
+      "example": {
+        "problem": "On a track fundraiser graph, x is miles run and y is dollars donated. The line passes through (2, 18), (5, 45), and (8, 72). Write the equation and explain what (5, 45) means.",
+        "steps": [
+          {
+            "say": "Divide y ÷ x at two points: 18 ÷ 2 = 9 and 45 ÷ 5 = 9 (and 72 ÷ 8 = 9).",
+            "why": "Every point gives the same quotient 9, so the relationship is multiplicative."
+          },
+          {
+            "say": "Write the equation: y = 9x.",
+            "why": "Dollars donated y equals $9 per mile times miles run x."
+          },
+          {
+            "say": "Interpret (5, 45) using the axes: running 5 miles raises $45 (at $9 per mile).",
+            "why": "The first number (5) is miles on the x-axis, and the second number (45) is dollars on the y-axis."
+          }
+        ],
+        "answer": "y = 9x; the point (5, 45) means running 5 miles raises $45."
+      },
+      "try_it": [
+        {
+          "question": "A graph shows x = age of a puppy in months and y = weight in pounds, passing through (2, 7), (6, 11), and (10, 15). Which statement is true?",
+          "kind": "multiple_choice",
+          "choices": [
+            "The equation is y = x + 5, and (6, 11) means at 6 months the puppy weighs 11 pounds.",
+            "The equation is y = 3.5x, and (6, 11) means 6 pounds at 11 months.",
+            "The equation is y = x + 5, and (6, 11) means at 11 months the puppy weighs 6 pounds.",
+            "The equation is y = x − 5, and (6, 11) means at 6 months the puppy weighs 11 pounds."
+          ],
+          "answer": "The equation is y = x + 5, and (6, 11) means at 6 months the puppy weighs 11 pounds.",
+          "hints": [
+            "Check y − x for all three points: 7 − 2, 11 − 6, and 15 − 10.",
+            "Remember x is months and y is pounds."
+          ],
+          "solution": [
+            "7 − 2 = 5, 11 − 6 = 5, and 15 − 10 = 5, so the equation is y = x + 5.",
+            "In (6, 11), x = 6 months and y = 11 pounds."
+          ],
+          "wrong": [
+            {
+              "answer": "The equation is y = 3.5x, and (6, 11) means 6 pounds at 11 months.",
+              "feedback": "y = 3.5x fails at (6, 11) because 3.5 × 6 = 21, and the axes are also swapped."
+            },
+            {
+              "answer": "The equation is y = x + 5, and (6, 11) means at 11 months the puppy weighs 6 pounds.",
+              "feedback": "The equation is right, yet (6, 11) puts x = 6 months first and y = 11 pounds second."
+            },
+            {
+              "answer": "The equation is y = x − 5, and (6, 11) means at 6 months the puppy weighs 11 pounds.",
+              "feedback": "Test x = 6 in x − 5: 6 − 5 = 1, not 11. Each y is 5 more than x."
+            }
+          ]
+        },
+        {
+          "question": "On a graph of bike rentals (x = hours, y = cost in dollars), the line passes through (2, 15), (4, 30), and (6, 45). What is the rental rate in dollars per hour (the k in y = kx)?",
+          "kind": "numeric",
+          "answer": "7.5",
+          "hints": [
+            "Divide y ÷ x at any point on the line, such as (2, 15) or (4, 30).",
+            "Divide 15 by 2 (or 30 by 4) to find the dollars for 1 hour."
+          ],
+          "solution": [
+            "15 ÷ 2 = 7.5, 30 ÷ 4 = 7.5, and 45 ÷ 6 = 7.5.",
+            "The equation is y = 7.5x, so the hourly rental rate is 7.5 ($7.50 per hour)."
+          ],
+          "wrong": [
+            {
+              "answer": "15",
+              "feedback": "$15 is the cost for 2 hours, not 1 hour. Divide 15 by 2."
+            },
+            {
+              "answer": "13",
+              "feedback": "15 − 2 = 13 doesn't match (4, 30), where 30 − 4 = 26. Divide y by x (such as 15 ÷ 2) instead of subtracting."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how the equation and the point always agree: in y = 9x, every point (x, y) says 'x miles raise 9x dollars'!"
+    }
+  ],
+  "mistake": {
+    "problem": "Priya wrote an equation for the line passing through (2, 8), (5, 11), and (9, 15).",
+    "work": [
+      "8 ÷ 2 = 4",
+      "Equation: y = 4x"
+    ],
+    "what_went_wrong": "Priya checked only the first point (2, 8) and didn't test the others. At (5, 11), 4 × 5 = 20, not 11!",
+    "fix": "Always test at least two points: 8 − 2 = 6, 11 − 5 = 6, and 15 − 9 = 6. The constant difference is 6, so the equation is y = x + 6."
+  },
+  "summary": [
+    "Test at least two points on a line: if y ÷ x equals the same number k for every point, write y = kx.",
+    "If y − x equals the same number b for every point, write y = x + b (or y = x − b when y is smaller than x).",
+    "Every point (x, y) states a specific fact matching the axis labels, while k or b tells the unit rate or constant gap."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A line passes through (3, 21), (5, 35), and (8, 56). Which equation matches the line?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = 7x",
+        "y = x + 18",
+        "y = 6x",
+        "y = x + 7"
+      ],
+      "answer": "y = 7x",
+      "hints": [
+        "Divide y ÷ x for each point: 21 ÷ 3, 35 ÷ 5, and 56 ÷ 8.",
+        "Put that constant multiplier k into y = kx."
+      ],
+      "solution": [
+        "21 ÷ 3 = 7, 35 ÷ 5 = 7, and 56 ÷ 8 = 7.",
+        "The equation is y = 7x."
+      ],
+      "wrong": [
+        {
+          "answer": "y = x + 18",
+          "feedback": "x + 18 fits (3, 21) only, not (5, 35) where 5 + 18 = 23."
+        },
+        {
+          "answer": "y = 6x",
+          "feedback": "6 × 3 = 18, not 21. Check 21 ÷ 3."
+        },
+        {
+          "answer": "y = x + 7",
+          "feedback": "3 + 7 = 10, not 21. Here y is 7 times x, not x plus 7."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A line passes through (4, 15), (7, 18), and (11, 22). Which equation matches the line?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = x + 11",
+        "y = x − 11",
+        "y = 3.75x",
+        "y = 2x + 7"
+      ],
+      "answer": "y = x + 11",
+      "hints": [
+        "Notice 15 ÷ 4 = 3.75 while 18 ÷ 7 is not 3.75, so check y − x instead.",
+        "Compute 15 − 4, 18 − 7, and 22 − 11."
+      ],
+      "solution": [
+        "15 − 4 = 11, 18 − 7 = 11, and 22 − 11 = 11.",
+        "Every y is 11 more than x, so y = x + 11."
+      ],
+      "wrong": [
+        {
+          "answer": "y = x − 11",
+          "feedback": "Test x = 4: 4 − 11 is negative, not 15."
+        },
+        {
+          "answer": "y = 3.75x",
+          "feedback": "3.75x works for (4, 15) only; at x = 7, 3.75 × 7 = 26.25, not 18."
+        },
+        {
+          "answer": "y = 2x + 7",
+          "feedback": "2(4) + 7 = 15 fits (4, 15) only; at x = 7, 2(7) + 7 = 21, not 18."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A line passes through (12, 3), (16, 4), and (24, 6). Which equation matches the line?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = (1/4)x",
+        "y = 4x",
+        "y = x − 9",
+        "y = x + 9"
+      ],
+      "answer": "y = (1/4)x",
+      "hints": [
+        "Divide y ÷ x at each point: 3 ÷ 12, 4 ÷ 16, and 6 ÷ 24.",
+        "Simplify the fraction 3/12."
+      ],
+      "solution": [
+        "3 ÷ 12 = 1/4, 4 ÷ 16 = 1/4, and 6 ÷ 24 = 1/4.",
+        "Every y is 1/4 of x, so y = (1/4)x."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 4x",
+          "feedback": "4 × 12 = 48, not 3. Here y is smaller than x, so divide x by 4 (multiply by 1/4)."
+        },
+        {
+          "answer": "y = x − 9",
+          "feedback": "x − 9 fits (12, 3) only; at x = 16, 16 − 9 = 7, not 4."
+        },
+        {
+          "answer": "y = x + 9",
+          "feedback": "12 + 9 = 21, not 3."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A line passes through (10, 2), (15, 7), and (21, 13). Which equation matches the line?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = x − 8",
+        "y = x + 8",
+        "y = (1/5)x",
+        "y = 5x"
+      ],
+      "answer": "y = x − 8",
+      "hints": [
+        "Each y is smaller than x, and 2 ÷ 10 ≠ 7 ÷ 15, so compare x − y.",
+        "Compute 10 − 2, 15 − 7, and 21 − 13."
+      ],
+      "solution": [
+        "10 − 2 = 8, 15 − 7 = 8, and 21 − 13 = 8.",
+        "Every y is 8 less than x, so y = x − 8."
+      ],
+      "wrong": [
+        {
+          "answer": "y = x + 8",
+          "feedback": "10 + 8 = 18, not 2. Here y is 8 less than x."
+        },
+        {
+          "answer": "y = (1/5)x",
+          "feedback": "(1/5)(10) = 2 fits (10, 2) only; at x = 15, (1/5)(15) = 3, not 7."
+        },
+        {
+          "answer": "y = 5x",
+          "feedback": "5 × 10 = 50, not 2."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "On a graph of a school bake sale, x is brownies sold and y is dollars earned. The line passes through (4, 10), (6, 15), and (10, 25). Which statement gives BOTH the right equation and the right meaning for (6, 15)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = 2.5x, and (6, 15) means selling 6 brownies earns $15.",
+        "y = x + 6, and (6, 15) means selling 6 brownies earns $15.",
+        "y = 2.5x, and (6, 15) means selling 15 brownies earns $6.",
+        "x = 2.5y, and (6, 15) means selling 6 brownies earns $15."
+      ],
+      "answer": "y = 2.5x, and (6, 15) means selling 6 brownies earns $15.",
+      "hints": [
+        "Test y ÷ x: 10 ÷ 4, 15 ÷ 6, and 25 ÷ 10.",
+        "Match x = 6 to brownies sold and y = 15 to dollars earned."
+      ],
+      "solution": [
+        "10 ÷ 4 = 2.5, 15 ÷ 6 = 2.5, and 25 ÷ 10 = 2.5, so y = 2.5x.",
+        "In (6, 15), x = 6 brownies and y = 15 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "y = x + 6, and (6, 15) means selling 6 brownies earns $15.",
+          "feedback": "x + 6 fits (4, 10) only; at (6, 15), 6 + 6 = 12, not 15."
+        },
+        {
+          "answer": "y = 2.5x, and (6, 15) means selling 15 brownies earns $6.",
+          "feedback": "The equation is right, yet (6, 15) swaps the axes in words: x = 6 is brownies and y = 15 is dollars."
+        },
+        {
+          "answer": "x = 2.5y, and (6, 15) means selling 6 brownies earns $15.",
+          "feedback": "Check (6, 15) in x = 2.5y: 2.5 × 15 = 37.5, not 6. The equation is y = 2.5x."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A graph tracks a bus route (x = hours, y = miles driven) with points (2, 104) and (5, 260). How many miles will the bus drive in 8 hours?",
+      "kind": "numeric",
+      "answer": "416",
+      "hints": [
+        "First write the equation by finding y ÷ x: 104 ÷ 2 and 260 ÷ 5.",
+        "Plug x = 8 into y = 52x."
+      ],
+      "solution": [
+        "104 ÷ 2 = 52 and 260 ÷ 5 = 52, so the equation is y = 52x.",
+        "At x = 8 hours: y = 52 × 8 = 416 miles."
+      ],
+      "wrong": [
+        {
+          "answer": "110",
+          "feedback": "104 − 2 = 102 fits (2, 104) only, not (5, 260). The bus moves at 52 miles per hour."
+        },
+        {
+          "answer": "364",
+          "feedback": "364 miles is for 7 hours (52 × 7). Multiply 52 by 8 hours."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A graph compares Owen's and Caleb's reading totals (x = Owen's pages, y = Caleb's pages) with points (18, 30) and (25, 37). When Caleb has read 60 pages (y = 60), how many pages has Owen read (x)?",
+      "kind": "numeric",
+      "answer": "48",
+      "hints": [
+        "First find the equation from (18, 30) and (25, 37) by checking y − x.",
+        "Use y = x + 12 to work backward from y = 60."
+      ],
+      "solution": [
+        "30 − 18 = 12 and 37 − 25 = 12, so y = x + 12.",
+        "When y = 60: 60 = x + 12 → x = 60 − 12 = 48 pages."
+      ],
+      "wrong": [
+        {
+          "answer": "72",
+          "feedback": "72 adds 12 to 60, treating 60 as Owen's pages x. Here 60 is Caleb's pages y, so subtract 12."
+        },
+        {
+          "answer": "36",
+          "feedback": "Check the difference: 30 − 18 = 12, so subtract 12 from 60 (not 24)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which set of graphed points (x, y) follows a multiplicative equation y = kx passing through (0, 0)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(2, 9), (4, 18), (6, 27)",
+        "(2, 9), (4, 11), (6, 13)",
+        "(3, 1), (5, 3), (8, 6)",
+        "(1, 5), (3, 7), (6, 10)"
+      ],
+      "answer": "(2, 9), (4, 18), (6, 27)",
+      "hints": [
+        "In a multiplicative equation y = kx, dividing y ÷ x gives the exact same number for every point.",
+        "Test y ÷ x on each choice."
+      ],
+      "solution": [
+        "For (2, 9), (4, 18), (6, 27): 9 ÷ 2 = 4.5, 18 ÷ 4 = 4.5, and 27 ÷ 6 = 4.5, giving y = 4.5x.",
+        "The other three sets are additive: y = x + 7, y = x − 2, and y = x + 4."
+      ],
+      "wrong": [
+        {
+          "answer": "(2, 9), (4, 11), (6, 13)",
+          "feedback": "Here 9 − 2 = 7, 11 − 4 = 7, and 13 − 6 = 7, which is y = x + 7 (additive, not multiplicative)."
+        },
+        {
+          "answer": "(3, 1), (5, 3), (8, 6)",
+          "feedback": "Here every y is 2 less than x, which is y = x − 2 (additive)."
+        },
+        {
+          "answer": "(1, 5), (3, 7), (6, 10)",
+          "feedback": "Here every y is 4 more than x, which is y = x + 4 (additive)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A line passes through (4, 12) and (8, 16). Why must its equation be y = x + 8 and NOT y = 3x?",
+      "kind": "multiple_choice",
+      "choices": [
+        "At (8, 16), 3 × 8 = 24 rather than 16, whereas 8 + 8 = 16 matches both points.",
+        "Because 16 is bigger than 8.",
+        "Because multiplicative lines never pass through x = 4.",
+        "Because 12 ÷ 4 equals 8."
+      ],
+      "answer": "At (8, 16), 3 × 8 = 24 rather than 16, whereas 8 + 8 = 16 matches both points.",
+      "hints": [
+        "Plug BOTH points (4, 12) and (8, 16) into y = 3x and into y = x + 8.",
+        "Which equation works for both points?"
+      ],
+      "solution": [
+        "Both equations work at (4, 12): 3(4) = 12 and 4 + 8 = 12.",
+        "At (8, 16), y = 3x gives 24 (wrong), while y = x + 8 gives 8 + 8 = 16 (right)."
+      ],
+      "wrong": [
+        {
+          "answer": "Because 16 is bigger than 8.",
+          "feedback": "y is also bigger than x in y = 3x. You have to check whether the rule works on both points."
+        },
+        {
+          "answer": "Because multiplicative lines never pass through x = 4.",
+          "feedback": "Multiplicative lines like y = 3x pass through (4, 12) at x = 4."
+        },
+        {
+          "answer": "Because 12 ÷ 4 equals 8.",
+          "feedback": "12 ÷ 4 is 3, not 8—it is 12 − 4 that equals 8!"
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Points on a graph are (3, 13.5), (5, 22.5), and (8, 36). If (x, 54) is also on the graph, what is x?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "Find the rule by dividing y ÷ x: 13.5 ÷ 3 and 36 ÷ 8.",
+        "Use y = 4.5x to solve 54 = 4.5x."
+      ],
+      "solution": [
+        "13.5 ÷ 3 = 4.5, 22.5 ÷ 5 = 4.5, and 36 ÷ 8 = 4.5, so y = 4.5x.",
+        "54 = 4.5x → x = 54 ÷ 4.5 = 540 ÷ 45 = 12."
+      ],
+      "wrong": [
+        {
+          "answer": "243",
+          "feedback": "243 multiplies 54 × 4.5. Here 54 is y, so divide by 4.5 to find x."
+        },
+        {
+          "answer": "43.5",
+          "feedback": "13.5 − 3 = 10.5 works for (3, 13.5) only, not (8, 36). Divide 54 by 4.5."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A table pairs (4, 10), (8, 20), and (12, 30). Which equation represents the table?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = 2.5x",
+        "y = x + 6",
+        "y = 4x",
+        "y = x + 10"
+      ],
+      "answer": "y = 2.5x",
+      "hints": [
+        "Divide y ÷ x across the rows: 10 ÷ 4, 20 ÷ 8, and 30 ÷ 12.",
+        "Write y = kx using that constant quotient."
+      ],
+      "solution": [
+        "10 ÷ 4 = 2.5, 20 ÷ 8 = 2.5, and 30 ÷ 12 = 2.5.",
+        "So the equation is y = 2.5x."
+      ],
+      "wrong": [
+        {
+          "answer": "y = x + 6",
+          "feedback": "x + 6 works on (4, 10) only; at (8, 20), 8 + 6 = 14, not 20."
+        },
+        {
+          "answer": "y = 4x",
+          "feedback": "4 × 4 = 16, not 10. Check 10 ÷ 4 = 2.5."
+        },
+        {
+          "answer": "y = x + 10",
+          "feedback": "4 + 10 = 14, not 10."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "On a graph, Line A passes through (2, 7) and (6, 21), and Line B passes through (4, 15) and (9, 20). Which statement accurately compares the two lines at x = 10?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Line A has equation y = 3.5x and reaches (10, 35); Line B has equation y = x + 11 and reaches (10, 21).",
+        "Line A has equation y = x + 5 and reaches (10, 15); Line B has equation y = x + 11 and reaches (10, 21).",
+        "Line A has equation y = 3.5x and reaches (10, 35); Line B has equation y = 3.75x and reaches (10, 37.5).",
+        "Both lines meet at (10, 35)."
+      ],
+      "answer": "Line A has equation y = 3.5x and reaches (10, 35); Line B has equation y = x + 11 and reaches (10, 21).",
+      "hints": [
+        "Find Line A's equation using both (2, 7) and (6, 21), and Line B's equation using both (4, 15) and (9, 20).",
+        "Plug x = 10 into each line's equation."
+      ],
+      "solution": [
+        "Line A: 7 ÷ 2 = 3.5 and 21 ÷ 6 = 3.5, so y = 3.5x. At x = 10, y = 3.5 × 10 = 35 → (10, 35).",
+        "Line B: 15 − 4 = 11 and 20 − 9 = 11, so y = x + 11. At x = 10, y = 10 + 11 = 21 → (10, 21)."
+      ],
+      "wrong": [
+        {
+          "answer": "Line A has equation y = x + 5 and reaches (10, 15); Line B has equation y = x + 11 and reaches (10, 21).",
+          "feedback": "For Line A, x + 5 fits (2, 7) only—check (6, 21): 6 + 5 = 11, not 21."
+        },
+        {
+          "answer": "Line A has equation y = 3.5x and reaches (10, 35); Line B has equation y = 3.75x and reaches (10, 37.5).",
+          "feedback": "For Line B, 3.75x fits (4, 15) only—check (9, 20): 3.75 × 9 = 33.75, not 20."
+        },
+        {
+          "answer": "Both lines meet at (10, 35).",
+          "feedback": "At x = 10, Line A is at y = 35 while Line B is at y = 10 + 11 = 21."
+        }
+      ]
+    }
+  ]
+}
