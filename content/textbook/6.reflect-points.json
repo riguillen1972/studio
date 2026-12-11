@@ -1,0 +1,734 @@
+{
+  "version": 2,
+  "skill_id": "6.reflect-points",
+  "title": "Reflect Points Across the Axes",
+  "hook": "You're designing a symmetrical shield logo for your school's coding club on a coordinate grid centered at (0, 0). You place the top-left corner at (-4, 5) and want matching corners mirrored across the y-axis, across the x-axis, and across both axes. How can you find the exact coordinates and quadrant of a reflected point without even drawing the grid?",
+  "goal": "I can find the coordinates of a point after reflecting it across the x-axis, the y-axis, or both axes, and name the quadrant it lands in.",
+  "vocabulary": [
+    {
+      "term": "reflection",
+      "meaning": "a mirror flip of a point across a line, landing the exact same distance on the opposite side",
+      "example": "Reflecting (3, -2) across the x-axis gives (3, 2)."
+    },
+    {
+      "term": "line of reflection",
+      "meaning": "the mirror line you flip across—such as the x-axis or the y-axis",
+      "example": "When you flip across the y-axis, the y-axis is the line of reflection."
+    },
+    {
+      "term": "quadrant",
+      "meaning": "one of the four regions of the coordinate plane: I (+, +), II (-, +), III (-, -), and IV (+, -)",
+      "example": "(-5, -3) sits in Quadrant III because both coordinates are negative."
+    },
+    {
+      "term": "ordered pair",
+      "meaning": "two numbers (x, y) giving horizontal position x and vertical position y from the origin (0, 0)",
+      "example": "(4, -7) is 4 units right and 7 units down from (0, 0)."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Which quadrant contains the point (-7, 4)?",
+      "kind": "multiple_choice",
+      "choices": ["Quadrant I", "Quadrant II", "Quadrant III", "Quadrant IV"],
+      "answer": "Quadrant II",
+      "hints": [
+        "Look at the signs of (-7, 4): x is negative (left) and y is positive (up).",
+        "Quadrants go counterclockwise from top right: I (+,+), II (-,+), III (-,-), IV (+,-)."
+      ],
+      "solution": [
+        "x = -7 moves 7 units left, and y = 4 moves 4 units up.",
+        "The top-left region (-, +) is Quadrant II."
+      ],
+      "wrong": [
+        {
+          "answer": "Quadrant I",
+          "feedback": "Quadrant I has both coordinates positive (+, +). Here x = -7 is negative."
+        },
+        {
+          "answer": "Quadrant III",
+          "feedback": "Quadrant III has both coordinates negative (-, -). Here y = 4 is positive."
+        },
+        {
+          "answer": "Quadrant IV",
+          "feedback": "Quadrant IV is (+, -). Check which coordinate is negative in (-7, 4)."
+        }
+      ]
+    },
+    {
+      "question": "Two points sit at (-3, 5) and (6, 5) on a coordinate plane. How many units apart are they?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "Both points have y = 5, so count horizontally from x = -3 to x = 6.",
+        "From -3 to 0 is 3 units, and from 0 to 6 is 6 units."
+      ],
+      "solution": [
+        "Both points share y = 5, so they sit on a horizontal line.",
+        "Distance from -3 to 0 is 3, and from 0 to 6 is 6.",
+        "Total distance: 3 + 6 = 9 units."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "3 is the distance from (-3, 5) to the y-axis, or 6 - 3. Notice -3 is on the left side of 0 and 6 is on the right."
+        },
+        {
+          "answer": "10",
+          "feedback": "Check the sum of the two distances from 0: 3 units on the left plus 6 units on the right."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Reflecting across the x-axis",
+      "read": [
+        "The **x-axis** is the horizontal line running left and right. Imagine it as a mirror: flipping a point across a horizontal mirror moves it **straight up or straight down** to the opposite side.",
+        "Because the point moves only up or down, its left-right coordinate (**x**) **stays the same**, while its vertical coordinate (**y**) changes to its **opposite**: `(x, y) → (x, -y)`.",
+        "Watch out for points sitting directly on the x-axis, like `(7, 0)`. Since `y = 0` is already on the mirror (and the opposite of `0` is `0`), reflecting across the x-axis leaves `(7, 0)` right where it is!"
+      ],
+      "model": {
+        "caption": "Reflecting across the x-axis: keep x, take the opposite of y",
+        "rows": [
+          ["Original point", "Start quadrant", "Reflected across x-axis", "New quadrant"],
+          ["(4, 3)", "Quadrant I", "(4, -3)", "Quadrant IV"],
+          ["(-2, -6)", "Quadrant III", "(-2, 6)", "Quadrant II"],
+          ["(-5, 1)", "Quadrant II", "(-5, -1)", "Quadrant III"],
+          ["(7, 0)", "On the x-axis", "(7, 0)", "On the x-axis"]
+        ]
+      },
+      "example": {
+        "problem": "Reflect (-6, 4) across the x-axis. What are the new coordinates, and which quadrant does it land in?",
+        "steps": [
+          {
+            "say": "Keep the x-coordinate the same: x stays -6.",
+            "why": "Flipping across the horizontal x-axis moves the point vertically, not left or right."
+          },
+          {
+            "say": "Take the opposite of the y-coordinate: the opposite of 4 is -4.",
+            "why": "4 units above the x-axis flips to 4 units below the x-axis."
+          },
+          {
+            "say": "Write the new point (-6, -4) and check its signs (-, -).",
+            "why": "Both coordinates are negative, so (-6, -4) lands in Quadrant III."
+          }
+        ],
+        "answer": "(-6, -4), in Quadrant III."
+      },
+      "try_it": [
+        {
+          "question": "What are the coordinates of (5, -8) after reflecting across the x-axis?",
+          "kind": "multiple_choice",
+          "choices": ["(5, 8)", "(-5, -8)", "(-5, 8)", "(8, -5)"],
+          "answer": "(5, 8)",
+          "hints": [
+            "Across the x-axis, keep x and take the opposite of y.",
+            "Keep 5, and find the opposite of -8."
+          ],
+          "solution": [
+            "Keep x = 5.",
+            "Take the opposite of y = -8, which is 8.",
+            "New coordinates: (5, 8)."
+          ],
+          "wrong": [
+            {
+              "answer": "(-5, -8)",
+              "feedback": "You flipped x instead of y. Flipping across the x-axis keeps x the same and changes y."
+            },
+            {
+              "answer": "(-5, 8)",
+              "feedback": "Across the x-axis only y changes sign—do not flip x too."
+            },
+            {
+              "answer": "(8, -5)",
+              "feedback": "Reflections change the sign of a coordinate rather than swapping x and y."
+            }
+          ]
+        },
+        {
+          "question": "If (-3, 7) is reflected across the x-axis, what is the new y-coordinate?",
+          "kind": "numeric",
+          "answer": "-7",
+          "hints": [
+            "Reflecting across the x-axis flips the y-coordinate to its opposite.",
+            "What is the opposite of 7?"
+          ],
+          "solution": [
+            "Across the x-axis, (-3, 7) reflects to (-3, -7).",
+            "The new y-coordinate is -7."
+          ],
+          "wrong": [
+            {
+              "answer": "7",
+              "feedback": "7 is the starting y-coordinate; reflecting across the x-axis flips y to its opposite."
+            },
+            {
+              "answer": "3",
+              "feedback": "3 is the opposite of x = -3. Reflecting across the x-axis changes y, not x."
+            },
+            {
+              "answer": "-3",
+              "feedback": "-3 is the x-coordinate, which stays the same. The question asks for the new y-coordinate."
+            }
+          ]
+        }
+      ],
+      "mentor": "Flipping across the x-axis is an up-and-down flip: keep x, change the sign of y!"
+    },
+    {
+      "heading": "Reflecting across the y-axis",
+      "read": [
+        "Now turn the mirror sideways. The **y-axis** runs vertically (up and down), so flipping across the y-axis moves a point **straight left or straight right**.",
+        "Because the point stays at the same height, its vertical coordinate (**y**) **stays the same**, while its horizontal coordinate (**x**) changes to its **opposite**: `(x, y) → (-x, y)`.",
+        "Here is a quick trick to keep the two axes straight: **the coordinate that matches the mirror axis stays the same**. Across the **x**-axis, **x** stays the same; across the **y**-axis, **y** stays the same!"
+      ],
+      "model": {
+        "caption": "Comparing reflections of (4, -3) across the x-axis vs. the y-axis",
+        "rows": [
+          ["Reflection", "Rule", "Result for (4, -3)", "New quadrant"],
+          ["Across x-axis", "(x, y) → (x, -y)", "(4, 3) — x stays 4, y flips", "Quadrant I"],
+          ["Across y-axis", "(x, y) → (-x, y)", "(-4, -3) — x flips, y stays -3", "Quadrant III"]
+        ]
+      },
+      "example": {
+        "problem": "Reflect (7, -2) across the y-axis. What are the new coordinates, and which quadrant does it land in?",
+        "steps": [
+          {
+            "say": "Take the opposite of the x-coordinate: the opposite of 7 is -7.",
+            "why": "Flipping across the vertical y-axis moves the point to the opposite left-right side."
+          },
+          {
+            "say": "Keep the y-coordinate the same: y stays -2.",
+            "why": "The height above or below the x-axis does not change."
+          },
+          {
+            "say": "Write (-7, -2) and check its signs (-, -).",
+            "why": "Both coordinates are negative, so (-7, -2) lands in Quadrant III."
+          }
+        ],
+        "answer": "(-7, -2), in Quadrant III."
+      },
+      "try_it": [
+        {
+          "question": "What are the coordinates of (-9, 2) after reflecting across the y-axis?",
+          "kind": "multiple_choice",
+          "choices": ["(9, 2)", "(-9, -2)", "(9, -2)", "(2, -9)"],
+          "answer": "(9, 2)",
+          "hints": [
+            "Across the y-axis, y stays the same and x flips to its opposite.",
+            "Keep y = 2, and take the opposite of -9."
+          ],
+          "solution": [
+            "Opposite of x = -9 is 9.",
+            "Keep y = 2.",
+            "New coordinates: (9, 2)."
+          ],
+          "wrong": [
+            {
+              "answer": "(-9, -2)",
+              "feedback": "You flipped y instead of x. Across the y-axis, y stays the same and x changes sign."
+            },
+            {
+              "answer": "(9, -2)",
+              "feedback": "Across the y-axis only x flips—keep y as 2."
+            },
+            {
+              "answer": "(2, -9)",
+              "feedback": "Do not swap the coordinates; keep y second and flip the sign of x."
+            }
+          ]
+        },
+        {
+          "question": "A point at (-4, 6) is reflected across the y-axis. Which quadrant does the reflected point land in?",
+          "kind": "multiple_choice",
+          "choices": ["Quadrant I", "Quadrant II", "Quadrant III", "Quadrant IV"],
+          "answer": "Quadrant I",
+          "hints": [
+            "First find the coordinates after reflecting (-4, 6) across the y-axis.",
+            "The reflected point is (4, 6). Check the signs (+, +)."
+          ],
+          "solution": [
+            "Reflecting (-4, 6) across the y-axis flips x to 4 and keeps y = 6, giving (4, 6).",
+            "Since both coordinates are positive (+, +), (4, 6) is in Quadrant I."
+          ],
+          "wrong": [
+            {
+              "answer": "Quadrant II",
+              "feedback": "Quadrant II is where (-4, 6) started. Flipping across the y-axis moves it to the right side of the y-axis."
+            },
+            {
+              "answer": "Quadrant III",
+              "feedback": "Quadrant III has both signs negative (-, -). Flipping across the y-axis changes x from negative to positive while y stays positive."
+            },
+            {
+              "answer": "Quadrant IV",
+              "feedback": "Quadrant IV has a negative y-coordinate (+, -). Across the y-axis, y stays +6."
+            }
+          ]
+        }
+      ],
+      "mentor": "People often flip the wrong coordinate! Ask yourself: which axis is the mirror? The coordinate with THAT letter stays the same."
+    },
+    {
+      "heading": "Reflecting across both axes",
+      "read": [
+        "What happens when you reflect a point across **both** the x-axis and the y-axis, one after the other?",
+        "First, reflecting across the x-axis flips `y` to `-y`. Next, reflecting across the y-axis flips `x` to `-x`. Together, **both coordinates become their opposites**: `(x, y) → (-x, -y)`.",
+        "Notice two cool facts: the **order doesn't matter** (y-axis first, then x-axis lands at the exact same spot), and the point always jumps diagonally across the origin `(0, 0)`—so Quadrant I trades with Quadrant III, and Quadrant II trades with Quadrant IV."
+      ],
+      "model": {
+        "caption": "Reflecting (-3, 5) across both axes",
+        "rows": [
+          ["Step", "Coordinates", "Quadrant"],
+          ["Start", "(-3, 5)", "Quadrant II (-, +)"],
+          ["1. Reflect across x-axis", "(-3, -5)", "Quadrant III (-, -)"],
+          ["2. Reflect across y-axis", "(3, -5)", "Quadrant IV (+, -)"]
+        ]
+      },
+      "example": {
+        "problem": "Reflect (2, -9) across the x-axis, and then reflect that result across the y-axis. Where does it land, and in which quadrant?",
+        "steps": [
+          {
+            "say": "First, reflect (2, -9) across the x-axis: keep x = 2 and flip y to 9, giving (2, 9).",
+            "why": "Reflecting across the x-axis changes only the y-coordinate."
+          },
+          {
+            "say": "Next, reflect (2, 9) across the y-axis: flip x to -2 and keep y = 9, giving (-2, 9).",
+            "why": "Reflecting across the y-axis changes only the x-coordinate."
+          },
+          {
+            "say": "Check the signs of (-2, 9): (-, +) is Quadrant II.",
+            "why": "It jumped diagonally from Quadrant IV (2, -9) across the origin to Quadrant II (-2, 9). ✓"
+          }
+        ],
+        "answer": "(-2, 9), in Quadrant II."
+      },
+      "try_it": [
+        {
+          "question": "What are the coordinates of (6, -4) after reflecting across both the x-axis and the y-axis?",
+          "kind": "multiple_choice",
+          "choices": ["(-6, 4)", "(-6, -4)", "(6, 4)", "(-4, 6)"],
+          "answer": "(-6, 4)",
+          "hints": [
+            "Reflecting across both axes flips both x and y to their opposites.",
+            "Find the opposite of 6 and the opposite of -4."
+          ],
+          "solution": [
+            "Opposite of x = 6 is -6.",
+            "Opposite of y = -4 is 4.",
+            "New coordinates: (-6, 4)."
+          ],
+          "wrong": [
+            {
+              "answer": "(-6, -4)",
+              "feedback": "That only reflected across the y-axis. Make sure you also reflect across the x-axis by flipping y."
+            },
+            {
+              "answer": "(6, 4)",
+              "feedback": "That only reflected across the x-axis. Remember to also flip x across the y-axis."
+            },
+            {
+              "answer": "(-4, 6)",
+              "feedback": "Keep x first and y second—do not swap the two numbers."
+            }
+          ]
+        },
+        {
+          "question": "A point starts in Quadrant III and is reflected across both the x-axis and the y-axis. Which quadrant does it land in?",
+          "kind": "multiple_choice",
+          "choices": ["Quadrant I", "Quadrant II", "Quadrant III", "Quadrant IV"],
+          "answer": "Quadrant I",
+          "hints": [
+            "In Quadrant III, both x and y are negative (-, -).",
+            "Reflecting across both axes flips both signs to positive (+, +)."
+          ],
+          "solution": [
+            "Any point in Quadrant III has signs (-, -).",
+            "Reflecting across both axes flips both signs to (+, +), which is Quadrant I."
+          ],
+          "wrong": [
+            {
+              "answer": "Quadrant II",
+              "feedback": "Quadrant II (-, +) comes from reflecting across only the x-axis. Reflecting across both axes flips x as well."
+            },
+            {
+              "answer": "Quadrant III",
+              "feedback": "Reflecting across both axes flips both signs, moving the point out of Quadrant III."
+            },
+            {
+              "answer": "Quadrant IV",
+              "feedback": "Quadrant IV (+, -) comes from reflecting across only the y-axis. Reflecting across both axes flips y as well."
+            }
+          ]
+        }
+      ],
+      "mentor": "Reflecting across both axes flips BOTH signs—and lands diagonally across the origin from where you started."
+    }
+  ],
+  "mistake": {
+    "problem": "Devon reflected (4, -7) across the x-axis.",
+    "work": [
+      "Reflect across the x-axis means change the x-coordinate.",
+      "Opposite of 4 is -4; keep -7.",
+      "Answer: (-4, -7)"
+    ],
+    "what_went_wrong": "Devon flipped the x-coordinate instead of the y-coordinate. That gave a reflection across the y-axis, not the x-axis!",
+    "fix": "When the x-axis is the mirror, the point flips up and down—so x stays 4 and y flips from -7 to 7. The correct point is (4, 7)."
+  },
+  "summary": [
+    "Reflecting across the x-axis keeps x the same and takes the opposite of y: (x, y) → (x, -y).",
+    "Reflecting across the y-axis takes the opposite of x and keeps y the same: (x, y) → (-x, y).",
+    "Reflecting across both axes takes the opposite of both coordinates: (x, y) → (-x, -y), moving the point diagonally across the origin."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "What are the coordinates of (-8, -3) after reflecting across the x-axis?",
+      "kind": "multiple_choice",
+      "choices": ["(-8, 3)", "(8, -3)", "(8, 3)", "(-3, -8)"],
+      "answer": "(-8, 3)",
+      "hints": [
+        "Across the x-axis, keep x and flip y.",
+        "Keep -8 and take the opposite of -3."
+      ],
+      "solution": [
+        "Keep x = -8 and flip y = -3 to 3.",
+        "Reflected point: (-8, 3)."
+      ],
+      "wrong": [
+        {
+          "answer": "(8, -3)",
+          "feedback": "That reflects across the y-axis. Across the x-axis, x stays the same and y flips."
+        },
+        {
+          "answer": "(8, 3)",
+          "feedback": "Across the x-axis only y changes sign, not both coordinates."
+        },
+        {
+          "answer": "(-3, -8)",
+          "feedback": "Keep x first and y second; reflections do not swap the positions of x and y."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "What are the coordinates of (5, 11) after reflecting across the y-axis?",
+      "kind": "multiple_choice",
+      "choices": ["(-5, 11)", "(5, -11)", "(-5, -11)", "(11, 5)"],
+      "answer": "(-5, 11)",
+      "hints": [
+        "Across the y-axis, flip x and keep y.",
+        "Take the opposite of 5 and keep 11."
+      ],
+      "solution": [
+        "Opposite of x = 5 is -5; keep y = 11.",
+        "Reflected point: (-5, 11)."
+      ],
+      "wrong": [
+        {
+          "answer": "(5, -11)",
+          "feedback": "That reflects across the x-axis. Across the y-axis, y stays the same and x flips."
+        },
+        {
+          "answer": "(-5, -11)",
+          "feedback": "Across the y-axis only x flips, so y stays 11."
+        },
+        {
+          "answer": "(11, 5)",
+          "feedback": "Keep x first and y second; do not swap the two numbers."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "If (3.5, -2) is reflected across the y-axis, what is the new x-coordinate?",
+      "kind": "numeric",
+      "answer": "-3.5",
+      "hints": [
+        "Reflecting across the y-axis flips x to its opposite.",
+        "What is the opposite of 3.5?"
+      ],
+      "solution": [
+        "Reflecting (3.5, -2) across the y-axis gives (-3.5, -2).",
+        "The new x-coordinate is -3.5."
+      ],
+      "wrong": [
+        {
+          "answer": "3.5",
+          "feedback": "3.5 is the original x-coordinate; reflecting across the y-axis flips x to its opposite."
+        },
+        {
+          "answer": "2",
+          "feedback": "2 is the opposite of the y-coordinate. Across the y-axis, x flips and y stays -2."
+        },
+        {
+          "answer": "-2",
+          "feedback": "-2 is the y-coordinate; the question asks for the new x-coordinate."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "What are the coordinates of (-2, 9) after reflecting across both the x-axis and the y-axis?",
+      "kind": "multiple_choice",
+      "choices": ["(2, -9)", "(-2, -9)", "(2, 9)", "(9, -2)"],
+      "answer": "(2, -9)",
+      "hints": [
+        "Reflecting across both axes flips both x and y to their opposites.",
+        "Find the opposite of -2 and the opposite of 9."
+      ],
+      "solution": [
+        "Opposite of -2 is 2; opposite of 9 is -9.",
+        "Reflected point: (2, -9)."
+      ],
+      "wrong": [
+        {
+          "answer": "(-2, -9)",
+          "feedback": "You reflected across the x-axis only. Don't forget to also flip x across the y-axis."
+        },
+        {
+          "answer": "(2, 9)",
+          "feedback": "You reflected across the y-axis only. Don't forget to also flip y across the x-axis."
+        },
+        {
+          "answer": "(9, -2)",
+          "feedback": "Keep x first and y second; do not swap the coordinates."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "On a stage lighting map, a spotlight sits at (-6, 4). A designer places a second spotlight by reflecting (-6, 4) across the y-axis, and then places a third spotlight by reflecting that second spotlight across the x-axis. What are the coordinates of the third spotlight?",
+      "kind": "multiple_choice",
+      "choices": ["(6, -4)", "(6, 4)", "(-6, -4)", "(-4, 6)"],
+      "answer": "(6, -4)",
+      "hints": [
+        "First reflect (-6, 4) across the y-axis to place the second spotlight.",
+        "The second spotlight is at (6, 4). Now reflect (6, 4) across the x-axis."
+      ],
+      "solution": [
+        "Step 1 (across y-axis): (-6, 4) → (6, 4).",
+        "Step 2 (across x-axis): (6, 4) → (6, -4).",
+        "The third spotlight is at (6, -4)."
+      ],
+      "wrong": [
+        {
+          "answer": "(6, 4)",
+          "feedback": "(6, 4) is the second spotlight. Reflect it across the x-axis to find the third spotlight."
+        },
+        {
+          "answer": "(-6, -4)",
+          "feedback": "(-6, -4) reflects the first spotlight across the x-axis only, skipping the y-axis reflection."
+        },
+        {
+          "answer": "(-4, 6)",
+          "feedback": "Reflections change signs, not the order of x and y."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A drone starts at (3, -5), flies to the reflection of that point across the x-axis, and then flies 4 units right. What is the drone's final x-coordinate?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "First reflect (3, -5) across the x-axis.",
+        "After the reflection, the drone is at (3, 5). Moving 4 units right adds 4 to the x-coordinate."
+      ],
+      "solution": [
+        "Reflect (3, -5) across the x-axis → (3, 5).",
+        "Move 4 units right: x changes from 3 to 3 + 4 = 7, giving (7, 5).",
+        "The final x-coordinate is 7."
+      ],
+      "wrong": [
+        {
+          "answer": "1",
+          "feedback": "You either moved left instead of right, or flipped x to -3 when reflecting across the x-axis."
+        },
+        {
+          "answer": "9",
+          "feedback": "Moving 4 units right adds 4 to the x-coordinate (3), not the y-coordinate (5)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "On a campsite grid, your tent is at (4, -7). Your friend pitches a tent at the reflection of your tent across the x-axis. How many units apart are the two tents?",
+      "kind": "numeric",
+      "answer": "14",
+      "hints": [
+        "First find the coordinates of your friend's tent by reflecting (4, -7) across the x-axis.",
+        "Both tents have x = 4. One is 7 units below the x-axis and the other is 7 units above it."
+      ],
+      "solution": [
+        "Reflecting (4, -7) across the x-axis gives (4, 7).",
+        "From (4, -7) to the x-axis is 7 units, and from the x-axis to (4, 7) is 7 units.",
+        "Total distance: 7 + 7 = 14 units."
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "7 is the distance from one tent to the x-axis, not all the way across to the reflected tent."
+        },
+        {
+          "answer": "8",
+          "feedback": "The two tents share x = 4, so count vertically between y = -7 and y = 7."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Point P is at (0, -6). What happens when you reflect point P across the y-axis?",
+      "kind": "multiple_choice",
+      "choices": [
+        "It stays at (0, -6) because it sits directly on the y-axis.",
+        "It moves to (0, 6) in Quadrant I.",
+        "It moves to (-6, 0) on the x-axis.",
+        "It moves to (6, -6) in Quadrant IV."
+      ],
+      "answer": "It stays at (0, -6) because it sits directly on the y-axis.",
+      "hints": [
+        "Across the y-axis, y stays the same and x becomes its opposite.",
+        "What is the opposite of x = 0?"
+      ],
+      "solution": [
+        "Reflecting across the y-axis turns (x, y) into (-x, y).",
+        "The opposite of 0 is 0, so (0, -6) stays at (0, -6) right on the mirror line."
+      ],
+      "wrong": [
+        {
+          "answer": "It moves to (0, 6) in Quadrant I.",
+          "feedback": "Moving to (0, 6) is a reflection across the x-axis, not the y-axis (and points on axes aren't inside quadrants)."
+        },
+        {
+          "answer": "It moves to (-6, 0) on the x-axis.",
+          "feedback": "Reflections across an axis never swap x and y."
+        },
+        {
+          "answer": "It moves to (6, -6) in Quadrant IV.",
+          "feedback": "The opposite of x = 0 is 0, not 6."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Point A is reflected across the x-axis to land at (5, -9). Which quadrant did Point A start in, and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Quadrant I, because reversing an x-axis reflection keeps x = 5 and flips y back to 9.",
+        "Quadrant III, because both signs flip back.",
+        "Quadrant II, because reversing an x-axis reflection flips x to -5.",
+        "Quadrant IV, because reflecting across the x-axis keeps a point in the same quadrant."
+      ],
+      "answer": "Quadrant I, because reversing an x-axis reflection keeps x = 5 and flips y back to 9.",
+      "hints": [
+        "Reflecting across the x-axis undoes itself if you do it backwards.",
+        "Keep x = 5 and flip y = -9 back to its opposite."
+      ],
+      "solution": [
+        "To reverse an x-axis reflection from (5, -9), reflect back across the x-axis.",
+        "That gives Point A = (5, 9), whose signs (+, +) place it in Quadrant I."
+      ],
+      "wrong": [
+        {
+          "answer": "Quadrant III, because both signs flip back.",
+          "feedback": "An x-axis reflection changes only y, so reversing it changes only y."
+        },
+        {
+          "answer": "Quadrant II, because reversing an x-axis reflection flips x to -5.",
+          "feedback": "Across the x-axis, x never changes—only y flips."
+        },
+        {
+          "answer": "Quadrant IV, because reflecting across the x-axis keeps a point in the same quadrant.",
+          "feedback": "Flipping across the x-axis crosses from top to bottom (or bottom to top), so it changes quadrants."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which quadrant contains the point (6, -10)?",
+      "kind": "multiple_choice",
+      "choices": ["Quadrant I", "Quadrant II", "Quadrant III", "Quadrant IV"],
+      "answer": "Quadrant IV",
+      "hints": [
+        "Check the direction of (6, -10): 6 units right, then 10 units down.",
+        "The bottom-right region (+, -) is which quadrant?"
+      ],
+      "solution": [
+        "x = 6 is positive (right) and y = -10 is negative (down).",
+        "The (+, -) region in the bottom right is Quadrant IV."
+      ],
+      "wrong": [
+        {
+          "answer": "Quadrant I",
+          "feedback": "Quadrant I is (+, +), above the x-axis. Here y = -10 is below the x-axis."
+        },
+        {
+          "answer": "Quadrant II",
+          "feedback": "Quadrant II is (-, +). Check the signs of (6, -10)."
+        },
+        {
+          "answer": "Quadrant III",
+          "feedback": "Quadrant III is (-, -). Here x = 6 is positive."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "What is the distance between (-4, -2) and (-4, 7) on the coordinate plane?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "Both points have x = -4, so look at their y-coordinates: -2 and 7.",
+        "From -2 up to 0 is 2 units, and from 0 up to 7 is 7 units."
+      ],
+      "solution": [
+        "Both points share x = -4, so they sit on a vertical line.",
+        "Distance from -2 to 0 is 2, and from 0 to 7 is 7.",
+        "Total distance: 2 + 7 = 9 units."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "5 comes from 7 - 2, which would work if both points were above the x-axis. Since -2 is below 0 and 7 is above 0, add their distances from 0."
+        },
+        {
+          "answer": "4",
+          "feedback": "The two points share x = -4, so count vertically between y = -2 and y = 7."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Point R starts in Quadrant II. You reflect R across the x-axis to get S, and then reflect S across the y-axis to get T(6, -9). Finally, you reflect the original point R across the y-axis to get U. Which ordered pair names U?",
+      "kind": "multiple_choice",
+      "choices": ["(6, 9)", "(-6, 9)", "(-6, -9)", "(9, 6)"],
+      "answer": "(6, 9)",
+      "hints": [
+        "Work backwards from T(6, -9) to find S and then R: undo the y-axis reflection first, then undo the x-axis reflection.",
+        "Undoing both reflections gives R = (-6, 9), which is in Quadrant II. Now reflect R across the y-axis."
+      ],
+      "solution": [
+        "Work backwards from T(6, -9) across the y-axis: S = (-6, -9).",
+        "Work backwards from S(-6, -9) across the x-axis: R = (-6, 9). Check: (-6, 9) is in Quadrant II. ✓",
+        "Now reflect R(-6, 9) across the y-axis: flip x to 6 and keep y = 9, giving U = (6, 9)."
+      ],
+      "wrong": [
+        {
+          "answer": "(-6, 9)",
+          "feedback": "(-6, 9) is the starting point R. Remember the last step asks you to reflect R across the y-axis to get U."
+        },
+        {
+          "answer": "(-6, -9)",
+          "feedback": "(-6, -9) is point S, not U. Keep tracing back to R, then reflect R across the y-axis."
+        },
+        {
+          "answer": "(9, 6)",
+          "feedback": "Keep x first and y second—reflections flip signs without swapping the coordinates."
+        }
+      ]
+    }
+  ]
+}
