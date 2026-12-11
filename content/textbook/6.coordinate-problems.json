@@ -1,0 +1,747 @@
+{
+  "version": 2,
+  "skill_id": "6.coordinate-problems",
+  "title": "Coordinate Plane Word Problems",
+  "hook": "You are laying out booths for the school carnival on a coordinate map of the field, where each grid unit stands for 1 meter. Three corners of the Snack Tent are staked at (-4, 3), (5, 3), and (5, -2). Where does the fourth corner stake go, and how many meters of rope do you need to border the whole tent?",
+  "goal": "I can solve map and grid problems with coordinates: find a rectangle's missing fourth vertex, find its perimeter, and find total distance along a route.",
+  "vocabulary": [
+    {
+      "term": "vertex",
+      "meaning": "a corner point where two sides of a polygon meet (plural: vertices)",
+      "example": "A rectangle has 4 vertices, such as (-4, 3), (5, 3), (5, -2), and (-4, -2)."
+    },
+    {
+      "term": "perimeter",
+      "meaning": "the total distance around the outside of a closed shape",
+      "example": "A rectangle with length 9 and width 5 has perimeter 9 + 5 + 9 + 5 = 28 units."
+    },
+    {
+      "term": "grid route",
+      "meaning": "a path that moves horizontally and vertically along grid lines from one stop to the next",
+      "example": "Walking from (1, 2) to (4, 2) to (4, -3) covers 3 + 5 = 8 units."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Find the distance between (-6, 4) and (7, 4).",
+      "kind": "numeric",
+      "answer": "13",
+      "hints": [
+        "Both points share y = 4, so look at x = -6 and x = 7.",
+        "Since -6 and 7 sit on opposite sides of the y-axis, add |-6| + |7|."
+      ],
+      "solution": [
+        "Both points share y = 4, so the segment is horizontal.",
+        "-6 and 7 have opposite signs, so add their absolute values: |-6| + |7| = 6 + 7 = 13."
+      ],
+      "wrong": [
+        {
+          "answer": "1",
+          "feedback": "Subtracting 7 - 6 forgets that -6 is to the left of 0. Because the points are on opposite sides of the y-axis, add their distances from 0."
+        },
+        {
+          "answer": "-1",
+          "feedback": "Distance is never negative, and -6 and 7 are on opposite sides of 0—add |-6| + |7|."
+        }
+      ]
+    },
+    {
+      "question": "Find the distance between (3, -9) and (3, -2).",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "Both points share x = 3, so look at y = -9 and y = -2.",
+        "Both y-coordinates are negative (same quadrant), so subtract the smaller absolute value from the larger."
+      ],
+      "solution": [
+        "Both points share x = 3, so the segment is vertical.",
+        "-9 and -2 have the same sign, so subtract: |-9| - |-2| = 9 - 2 = 7."
+      ],
+      "wrong": [
+        {
+          "answer": "11",
+          "feedback": "You added |-9| + |-2|, which is for points on opposite sides of an axis. Here both points are below the x-axis, so subtract."
+        },
+        {
+          "answer": "-7",
+          "feedback": "Distance is always positive. Take the absolute values first, then subtract 9 - 2."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Finding the missing fourth vertex",
+      "read": [
+        "When a rectangle sits flat on a coordinate grid, its top and bottom sides are **horizontal** and its left and right sides are **vertical**. That means adjacent corners always share an **x-coordinate** or a **y-coordinate**.",
+        "Look at all four corners together: there are only **two different x-values** (the left side and the right side, each used twice) and **two different y-values** (the top side and the bottom side, each used twice).",
+        "So if you know three vertices, check which x-value appears only once and which y-value appears only once. Put those together to get the **missing fourth vertex**!"
+      ],
+      "model": {
+        "caption": "How the four corners of a rectangle share x- and y-coordinates",
+        "rows": [
+          ["Corner", "Coordinates", "What it shares"],
+          ["Top-left", "(-4, 3)", "Shares x = -4 with bottom-left, y = 3 with top-right"],
+          ["Top-right", "(5, 3)", "Shares x = 5 with bottom-right, y = 3 with top-left"],
+          ["Bottom-right", "(5, -2)", "Shares x = 5 with top-right, y = -2 with bottom-left"],
+          ["Bottom-left (missing)", "(-4, -2)", "Uses the unpaired x = -4 and unpaired y = -2"]
+        ]
+      },
+      "example": {
+        "problem": "Three corners of the Snack Tent on a coordinate map are (-4, 3), (5, 3), and (5, -2). What are the coordinates of the fourth corner?",
+        "steps": [
+          {
+            "say": "List the x-coordinates of the three known points: -4, 5, and 5.",
+            "why": "Every rectangle with vertical sides uses each x-value twice."
+          },
+          {
+            "say": "5 appears twice, while -4 appears only once—so the fourth corner must have x = -4.",
+            "why": "The missing corner lines up vertically with (-4, 3)."
+          },
+          {
+            "say": "List the y-coordinates: 3, 3, and -2. Here 3 appears twice and -2 appears once, so y = -2.",
+            "why": "The missing corner lines up horizontally with (5, -2)."
+          },
+          {
+            "say": "Combine them to get (-4, -2).",
+            "why": "Check: x-values are -4, -4, 5, 5 and y-values are 3, 3, -2, -2."
+          }
+        ],
+        "answer": "The fourth corner is at (-4, -2)."
+      },
+      "try_it": [
+        {
+          "question": "Three corners of a rectangular dog park on a grid are (-3, 4), (6, 4), and (-3, -1). What are the coordinates of the fourth corner?",
+          "kind": "multiple_choice",
+          "choices": ["(6, -1)", "(-1, 6)", "(6, 4)", "(-3, -4)"],
+          "answer": "(6, -1)",
+          "hints": [
+            "Check which x-coordinate appears only once among -3, 6, and -3.",
+            "Check which y-coordinate appears only once among 4, 4, and -1, then write (x, y)."
+          ],
+          "solution": [
+            "The x-coordinates are -3, 6, -3. The unpaired x is 6.",
+            "The y-coordinates are 4, 4, -1. The unpaired y is -1.",
+            "The fourth corner is (6, -1)."
+          ],
+          "wrong": [
+            {
+              "answer": "(-1, 6)",
+              "feedback": "You swapped x and y! In an ordered pair (x, y), the x-coordinate comes first and the y-coordinate comes second."
+            },
+            {
+              "answer": "(6, 4)",
+              "feedback": "(6, 4) is already one of the three given corners. Look for the x-value and y-value that each appear only once."
+            },
+            {
+              "answer": "(-3, -4)",
+              "feedback": "-3 already appears twice as an x-coordinate, and -4 is not one of the y-coordinates of the rectangle."
+            }
+          ]
+        },
+        {
+          "question": "Three vertices of a rectangular basketball court are (-8, -2), (-2, -2), and (-2, -7). What is the fourth vertex?",
+          "kind": "multiple_choice",
+          "choices": ["(-8, -7)", "(-7, -8)", "(8, -7)", "(-8, 2)"],
+          "answer": "(-8, -7)",
+          "hints": [
+            "Find the x-value that appears once: look at -8, -2, and -2.",
+            "Find the y-value that appears once: look at -2, -2, and -7."
+          ],
+          "solution": [
+            "x-coordinates: -8, -2, -2 → unpaired x is -8.",
+            "y-coordinates: -2, -2, -7 → unpaired y is -7.",
+            "The fourth vertex is (-8, -7)."
+          ],
+          "wrong": [
+            {
+              "answer": "(-7, -8)",
+              "feedback": "Careful with the order! x goes first (-8) and y goes second (-7)."
+            },
+            {
+              "answer": "(8, -7)",
+              "feedback": "Check the sign of x: the unpaired x-coordinate is -8, not positive 8."
+            },
+            {
+              "answer": "(-8, 2)",
+              "feedback": "Check the sign of y: the y-coordinates in the court are -2 and -7, not positive 2."
+            }
+          ]
+        }
+      ],
+      "mentor": "Here's a neat pattern: in any horizontal-and-vertical rectangle, every x-value and every y-value shows up in a pair. Spot the lonely x and the lonely y!"
+    },
+    {
+      "heading": "Perimeter of a rectangle from its vertices",
+      "read": [
+        "Once you know the vertices of a rectangle, you can find its **length** (horizontal side) and **width** (vertical side) using absolute value.",
+        "Remember the rule: if two coordinates have **opposite signs** (crossing an axis), **add** their absolute values. If they have the **same sign**, **subtract** the smaller absolute value from the larger.",
+        "Then find the **perimeter** by adding all four sides: `length + width + length + width`. In map problems, check the **scale** at the end—if each grid unit stands for `5` meters, multiply the grid perimeter by `5`!"
+      ],
+      "model": {
+        "caption": "Finding perimeter from (-4, 3), (5, 3), (5, -2), and (-4, -2)",
+        "rows": [
+          ["Side", "Endpoints", "How to calculate", "Length"],
+          ["Horizontal (length)", "(-4, 3) to (5, 3)", "Opposite signs in x: |-4| + |5| = 4 + 5", "9 units"],
+          ["Vertical (width)", "(5, 3) to (5, -2)", "Opposite signs in y: |3| + |-2| = 3 + 2", "5 units"],
+          ["Perimeter", "All 4 sides", "9 + 5 + 9 + 5 = 2 × (9 + 5)", "28 units"]
+        ]
+      },
+      "example": {
+        "problem": "A rectangular soccer drill zone has vertices (-6, 4), (2, 4), (2, -3), and (-6, -3). Each grid unit equals 5 meters. How many meters of cones outline the perimeter?",
+        "steps": [
+          {
+            "say": "Find the horizontal side length using (-6, 4) and (2, 4): |-6| + |2| = 6 + 2 = 8 units.",
+            "why": "-6 and 2 have opposite signs, so the side crosses the y-axis."
+          },
+          {
+            "say": "Find the vertical side width using (2, 4) and (2, -3): |4| + |-3| = 4 + 3 = 7 units.",
+            "why": "4 and -3 have opposite signs, so the side crosses the x-axis."
+          },
+          {
+            "say": "Find the perimeter in grid units: 8 + 7 + 8 + 7 = 30 units.",
+            "why": "A rectangle has two lengths and two widths."
+          },
+          {
+            "say": "Convert to meters using the scale (1 unit = 5 meters): 30 × 5 = 150 meters.",
+            "why": "Multiplying by the scale turns grid units into real-world meters."
+          }
+        ],
+        "answer": "150 meters of cones outline the perimeter."
+      },
+      "try_it": [
+        {
+          "question": "A rectangular vegetable garden on a grid has vertices (-3, 5), (6, 5), (6, -2), and (-3, -2). Each grid unit is 1 foot. What is the perimeter of the garden, in feet?",
+          "kind": "numeric",
+          "answer": "32",
+          "hints": [
+            "Find the horizontal length between x = -3 and x = 6, and the vertical width between y = 5 and y = -2.",
+            "Length is 9 and width is 7. Add all four sides of the rectangle."
+          ],
+          "solution": [
+            "Horizontal length: |-3| + |6| = 3 + 6 = 9 feet.",
+            "Vertical width: |5| + |-2| = 5 + 2 = 7 feet.",
+            "Perimeter: 9 + 7 + 9 + 7 = 32 feet."
+          ],
+          "wrong": [
+            {
+              "answer": "16",
+              "feedback": "16 is only half the perimeter (one length plus one width). A rectangle has four sides: double 16."
+            },
+            {
+              "answer": "63",
+              "feedback": "9 × 7 = 63 gives the area (inside space), not the perimeter (distance around the outside). Add all four sides instead."
+            },
+            {
+              "answer": "12",
+              "feedback": "Since -3 and 6 have opposite signs, and 5 and -2 have opposite signs, add their absolute values rather than subtracting."
+            }
+          ]
+        },
+        {
+          "question": "A rectangular mural frame has vertices (2, 1), (9, 1), (9, -4), and (2, -4). Each grid unit stands for 2 inches. How many inches of wood trim are needed for the perimeter?",
+          "kind": "numeric",
+          "answer": "48",
+          "hints": [
+            "Notice that 2 and 9 have the SAME sign, while 1 and -4 have OPPOSITE signs.",
+            "Length = 7 units and width = 5 units. Find the grid perimeter, then multiply by 2 inches per unit."
+          ],
+          "solution": [
+            "Horizontal length (same sign): |9| - |2| = 9 - 2 = 7 units.",
+            "Vertical width (opposite signs): |1| + |-4| = 1 + 4 = 5 units.",
+            "Grid perimeter: 7 + 5 + 7 + 5 = 24 units.",
+            "In inches: 24 × 2 = 48 inches."
+          ],
+          "wrong": [
+            {
+              "answer": "24",
+              "feedback": "24 is the perimeter in grid units. Don't forget to multiply by 2 inches per unit!"
+            },
+            {
+              "answer": "12",
+              "feedback": "12 is only one length plus one width in grid units. Include all four sides, then convert to inches."
+            },
+            {
+              "answer": "70",
+              "feedback": "7 × 5 = 35 finds area instead of perimeter. Add the four side lengths before multiplying by 2."
+            }
+          ]
+        }
+      ],
+      "mentor": "Two quick checks save lots of points: check whether each pair of coordinates has the same sign or opposite signs, and check the map scale!"
+    },
+    {
+      "heading": "Total distance along a grid route",
+      "read": [
+        "On a city or trail map, you often travel along grid streets from stop to stop. Each leg is either **horizontal** (same y) or **vertical** (same x).",
+        "To find the total distance, break the trip into **individual legs**. Use absolute value to find the length of each leg, then **add all the legs together**.",
+        "Read the end of the story carefully! Does the route stop at the last point, or does it return to the start? And does each grid unit stand for `1`, or for a scale like `100` feet?"
+      ],
+      "model": {
+        "caption": "Breaking a route (-5, 2) → (3, 2) → (3, -4) → (-1, -4) into legs",
+        "rows": [
+          ["Leg", "Shared coordinate", "Absolute value step", "Leg distance"],
+          ["(-5, 2) to (3, 2)", "y = 2", "Opposite signs: |-5| + |3| = 5 + 3", "8 units"],
+          ["(3, 2) to (3, -4)", "x = 3", "Opposite signs: |2| + |-4| = 2 + 4", "6 units"],
+          ["(3, -4) to (-1, -4)", "y = -4", "Opposite signs: |3| + |-1| = 3 + 1", "4 units"],
+          ["Total route", "All 3 legs", "8 + 6 + 4", "18 units"]
+        ]
+      },
+      "example": {
+        "problem": "On a town bike map (1 grid unit = 1 kilometer), Leo rides from Home (-4, 5) to the Library (2, 5), then to the Bakery (2, -3), and then to the Park (-3, -3). How many kilometers does he ride in all?",
+        "steps": [
+          {
+            "say": "Leg 1 from (-4, 5) to (2, 5): both share y = 5, and -4 and 2 have opposite signs, so |-4| + |2| = 6 km.",
+            "why": "Find one horizontal leg at a time."
+          },
+          {
+            "say": "Leg 2 from (2, 5) to (2, -3): both share x = 2, and 5 and -3 have opposite signs, so |5| + |-3| = 8 km.",
+            "why": "Find the vertical leg."
+          },
+          {
+            "say": "Leg 3 from (2, -3) to (-3, -3): both share y = -3, and 2 and -3 have opposite signs, so |2| + |-3| = 5 km.",
+            "why": "Find the final horizontal leg."
+          },
+          {
+            "say": "Add all three legs: 6 + 8 + 5 = 19 km.",
+            "why": "Total distance is the sum of every leg along the route."
+          }
+        ],
+        "answer": "Leo rides 19 kilometers in all."
+      },
+      "try_it": [
+        {
+          "question": "On a camp map (1 unit = 1 meter), Maya walks from her Tent (-2, -3) to the Mess Hall (6, -3), and then to the Boat Dock (6, 4). How many meters does she walk in total?",
+          "kind": "numeric",
+          "answer": "15",
+          "hints": [
+            "Find Leg 1 from (-2, -3) to (6, -3), then Leg 2 from (6, -3) to (6, 4).",
+            "Leg 1 is |-2| + |6| = 8 meters, and Leg 2 is |-3| + |4| = 7 meters. Add them."
+          ],
+          "solution": [
+            "Leg 1 from (-2, -3) to (6, -3): |-2| + |6| = 2 + 6 = 8 meters.",
+            "Leg 2 from (6, -3) to (6, 4): |-3| + |4| = 3 + 4 = 7 meters.",
+            "Total distance: 8 + 7 = 15 meters."
+          ],
+          "wrong": [
+            {
+              "answer": "5",
+              "feedback": "Subtracting 6 - 2 and 4 - 3 ignores the negative signs! Because each leg crosses an axis, add the absolute values."
+            },
+            {
+              "answer": "56",
+              "feedback": "Add the two leg distances together instead of multiplying them."
+            },
+            {
+              "answer": "30",
+              "feedback": "The problem asks for the one-way walk to the Boat Dock, not a round trip back to the Tent."
+            }
+          ]
+        },
+        {
+          "question": "A delivery drone flies along grid lines where 1 grid unit = 100 feet. It starts at (-5, -1), flies to (-5, 3), then to (4, 3), and finally to (4, -2). How many feet does the drone fly in all?",
+          "kind": "numeric",
+          "answer": "1800",
+          "hints": [
+            "Find the three legs in grid units first: (-5, -1) to (-5, 3), then (-5, 3) to (4, 3), then (4, 3) to (4, -2).",
+            "The legs are 4, 9, and 5 grid units. Add them, then multiply by 100 feet per unit."
+          ],
+          "solution": [
+            "Leg 1: |-1| + |3| = 1 + 3 = 4 units.",
+            "Leg 2: |-5| + |4| = 5 + 4 = 9 units.",
+            "Leg 3: |3| + |-2| = 3 + 2 = 5 units.",
+            "Total grid units: 4 + 9 + 5 = 18 units.",
+            "Total feet: 18 × 100 = 1,800 feet."
+          ],
+          "wrong": [
+            {
+              "answer": "18",
+              "feedback": "18 is the distance in grid units. Multiply by 100 feet per unit to answer in feet."
+            },
+            {
+              "answer": "400",
+              "feedback": "Check the legs carefully—make sure you added absolute values whenever a leg crossed an axis."
+            },
+            {
+              "answer": "1300",
+              "feedback": "Make sure you included all three legs of the flight before multiplying by 100."
+            }
+          ]
+        }
+      ],
+      "mentor": "Listing each leg on its own line keeps everything clear—even when a route zigzags through all four quadrants!"
+    }
+  ],
+  "mistake": {
+    "problem": "Noah found the perimeter of a rectangle with vertices (-4, 6), (3, 6), (3, -2), and (-4, -2).",
+    "work": [
+      "Horizontal length: 4 - 3 = 1 unit",
+      "Vertical width: 6 - 2 = 4 units",
+      "Perimeter: 1 + 4 + 1 + 4 = 10 units"
+    ],
+    "what_went_wrong": "Noah subtracted the absolute values even though the coordinates have opposite signs! Because (-4, 6) and (3, 6) are on opposite sides of the y-axis, and (3, 6) and (3, -2) are on opposite sides of the x-axis, subtracting gives a length that is way too short.",
+    "fix": "When differing coordinates have opposite signs, add their absolute values: length = |-4| + |3| = 7 units, and width = |6| + |-2| = 8 units. So the perimeter is 7 + 8 + 7 + 8 = 30 units."
+  },
+  "summary": [
+    "For a rectangle with horizontal and vertical sides, each x-value and each y-value appears twice—pair the unpaired x and y to find a missing fourth vertex.",
+    "To find a rectangle's perimeter from coordinates, find the horizontal length and vertical width using absolute value (add for opposite signs, subtract for same sign), then add all four sides.",
+    "For a grid route, find each horizontal or vertical leg separately, add all the legs together, and multiply by the map scale if 1 unit stands for more than 1."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Three vertices of a rectangle are (-7, 5), (2, 5), and (-7, -3). What are the coordinates of the fourth vertex?",
+      "kind": "multiple_choice",
+      "choices": ["(2, -3)", "(-3, 2)", "(-7, 5)", "(7, -3)"],
+      "answer": "(2, -3)",
+      "hints": [
+        "Find which x-coordinate appears only once among -7, 2, and -7.",
+        "Find which y-coordinate appears only once among 5, 5, and -3."
+      ],
+      "solution": [
+        "Unpaired x-coordinate: 2 (since -7 appears twice).",
+        "Unpaired y-coordinate: -3 (since 5 appears twice).",
+        "The fourth vertex is (2, -3)."
+      ],
+      "wrong": [
+        {
+          "answer": "(-3, 2)",
+          "feedback": "The coordinates are in the wrong order. Write x first (2) and y second (-3)."
+        },
+        {
+          "answer": "(-7, 5)",
+          "feedback": "(-7, 5) is already one of the given vertices. Look for the x and y that each appear only once."
+        },
+        {
+          "answer": "(7, -3)",
+          "feedback": "7 is not one of the x-coordinates of this rectangle—check the given x-values (-7 and 2)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A rectangle has vertices (-5, 4), (3, 4), (3, -1), and (-5, -1). What is its perimeter in grid units?",
+      "kind": "numeric",
+      "answer": "26",
+      "hints": [
+        "Find the horizontal length between -5 and 3, and the vertical width between 4 and -1.",
+        "Length = 8 and width = 5. Add all four sides."
+      ],
+      "solution": [
+        "Horizontal length: |-5| + |3| = 5 + 3 = 8 units.",
+        "Vertical width: |4| + |-1| = 4 + 1 = 5 units.",
+        "Perimeter: 8 + 5 + 8 + 5 = 26 units."
+      ],
+      "wrong": [
+        {
+          "answer": "13",
+          "feedback": "13 is only one length plus one width. Include all four sides of the rectangle."
+        },
+        {
+          "answer": "40",
+          "feedback": "8 × 5 = 40 is the area, not the perimeter. Add the four sides instead."
+        },
+        {
+          "answer": "10",
+          "feedback": "Because -5 and 3 have opposite signs, and 4 and -1 have opposite signs, add their absolute values instead of subtracting."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A rectangle in Quadrant I has vertices (1, 7), (8, 7), (8, 2), and (1, 2). What is its perimeter in grid units?",
+      "kind": "numeric",
+      "answer": "24",
+      "hints": [
+        "All coordinates are positive (same quadrant), so subtract to find each side length.",
+        "Length = 8 - 1 = 7 and width = 7 - 2 = 5. Now find the perimeter."
+      ],
+      "solution": [
+        "Horizontal length: |8| - |1| = 8 - 1 = 7 units.",
+        "Vertical width: |7| - |2| = 7 - 2 = 5 units.",
+        "Perimeter: 7 + 5 + 7 + 5 = 24 units."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 is half the perimeter (one length plus one width). Add all four sides."
+        },
+        {
+          "answer": "35",
+          "feedback": "7 × 5 = 35 is the area. Perimeter is the distance all the way around."
+        },
+        {
+          "answer": "36",
+          "feedback": "Because both points on each side sit in Quadrant I (same sign), subtract the absolute values instead of adding them."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A bug crawls along grid lines from (-6, 2) to (-1, 2), then to (-1, -5), and then to (4, -5). How many grid units does the bug crawl in total?",
+      "kind": "numeric",
+      "answer": "17",
+      "hints": [
+        "Notice the first leg stays in Quadrant II (both x-values are negative), while the second and third legs cross an axis.",
+        "The three leg lengths are 5, 7, and 5. Add them together."
+      ],
+      "solution": [
+        "Leg 1 from (-6, 2) to (-1, 2) (same sign): |-6| - |-1| = 6 - 1 = 5 units.",
+        "Leg 2 from (-1, 2) to (-1, -5) (opposite signs): |2| + |-5| = 2 + 5 = 7 units.",
+        "Leg 3 from (-1, -5) to (4, -5) (opposite signs): |-1| + |4| = 1 + 4 = 5 units.",
+        "Total distance: 5 + 7 + 5 = 17 units."
+      ],
+      "wrong": [
+        {
+          "answer": "21",
+          "feedback": "Check Leg 1: -6 and -1 have the same sign, so subtract 6 - 1 instead of adding 6 + 1."
+        },
+        {
+          "answer": "13",
+          "feedback": "Check Legs 2 and 3: both cross an axis (opposite signs), so add the absolute values on those legs."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "An architect draws a rectangular patio with corners at (-4, 5), (2, 5), (2, -4), and (-4, -4). Each grid unit on the blueprint equals 3 feet. What is the perimeter of the patio, in feet?",
+      "kind": "numeric",
+      "answer": "90",
+      "hints": [
+        "Find the length and width in grid units first, then find the grid perimeter.",
+        "Grid perimeter is 30 units. Multiply by 3 feet per unit."
+      ],
+      "solution": [
+        "Horizontal length: |-4| + |2| = 4 + 2 = 6 units.",
+        "Vertical width: |5| + |-4| = 5 + 4 = 9 units.",
+        "Grid perimeter: 6 + 9 + 6 + 9 = 30 units.",
+        "Real perimeter: 30 × 3 = 90 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "30",
+          "feedback": "30 is the perimeter in grid units. Multiply by the scale (3 feet per grid unit)."
+        },
+        {
+          "answer": "45",
+          "feedback": "45 feet comes from adding only one length and one width (15 × 3). A patio has four sides."
+        },
+        {
+          "answer": "162",
+          "feedback": "6 × 9 = 54 finds area, not perimeter. Add the four sides first, then multiply by 3."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "On a zoo map (1 grid unit = 25 meters), the shuttle drives from the Gate (0, -4) to the Lions (0, 4), then to the Penguins (6, 4), and finally to the Giraffes (6, -2). How many meters does the shuttle drive in all?",
+      "kind": "numeric",
+      "answer": "500",
+      "hints": [
+        "Find the three leg distances in grid units: Gate to Lions, Lions to Penguins, and Penguins to Giraffes.",
+        "The legs are 8, 6, and 6 grid units (20 units in all). Multiply by 25 meters per unit."
+      ],
+      "solution": [
+        "Leg 1 from (0, -4) to (0, 4): |-4| + |4| = 4 + 4 = 8 units.",
+        "Leg 2 from (0, 4) to (6, 4): 6 - 0 = 6 units.",
+        "Leg 3 from (6, 4) to (6, -2): |4| + |-2| = 4 + 2 = 6 units.",
+        "Total grid units: 8 + 6 + 6 = 20 units.",
+        "Total meters: 20 × 25 = 500 meters."
+      ],
+      "wrong": [
+        {
+          "answer": "20",
+          "feedback": "20 is the distance in grid units. Remember each grid unit stands for 25 meters."
+        },
+        {
+          "answer": "400",
+          "feedback": "Check Leg 3 from y = 4 to y = -2: because 4 and -2 have opposite signs, add |4| + |-2| = 6, not 4 - 2 = 2."
+        },
+        {
+          "answer": "300",
+          "feedback": "Check Leg 1 from y = -4 to y = 4: the distance across the x-axis from -4 to 4 is 8 units, not 0."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Three corners of a rectangular community garden are at (-3, -2), (5, -2), and (5, 6). Fencing costs $4 per grid unit. How many dollars does it cost to fence all four sides of the garden?",
+      "kind": "numeric",
+      "answer": "128",
+      "hints": [
+        "First find the fourth corner (or use the given corners to find the length and width).",
+        "Length = 8 units and width = 8 units, so the perimeter is 32 units. Multiply by $4 per unit."
+      ],
+      "solution": [
+        "The fourth corner is (-3, 6).",
+        "Horizontal side from (-3, -2) to (5, -2): |-3| + |5| = 8 units.",
+        "Vertical side from (5, -2) to (5, 6): |-2| + |6| = 8 units.",
+        "Perimeter: 8 + 8 + 8 + 8 = 32 units.",
+        "Total cost: 32 × 4 = 128 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "32",
+          "feedback": "32 is the perimeter in grid units. Multiply by $4 per unit to find the cost in dollars."
+        },
+        {
+          "answer": "64",
+          "feedback": "64 is the cost for only two sides (16 × 4). Fencing goes around all four sides."
+        },
+        {
+          "answer": "256",
+          "feedback": "8 × 8 = 64 finds the area inside the garden instead of the perimeter around it."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does every x-coordinate and every y-coordinate appear twice among the four vertices of a horizontal-and-vertical rectangle?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Vertical sides share the same x-coordinate at top and bottom, and horizontal sides share the same y-coordinate at left and right.",
+        "Every rectangle must have all four coordinates equal to each other.",
+        "Because a rectangle always sits with its center at (0, 0).",
+        "Because the perimeter is always an even number."
+      ],
+      "answer": "Vertical sides share the same x-coordinate at top and bottom, and horizontal sides share the same y-coordinate at left and right.",
+      "hints": [
+        "Think about two corners connected by a vertical side—which coordinate stays the same?",
+        "Now think about two corners connected by a horizontal side."
+      ],
+      "solution": [
+        "The two endpoints of a vertical side share the same x-coordinate (one on top, one on bottom).",
+        "The two endpoints of a horizontal side share the same y-coordinate (one on left, one on right).",
+        "That makes each x-value and each y-value appear twice."
+      ],
+      "wrong": [
+        {
+          "answer": "Every rectangle must have all four coordinates equal to each other.",
+          "feedback": "If all four vertices had identical coordinates, they would be the same single point, not a rectangle."
+        },
+        {
+          "answer": "Because a rectangle always sits with its center at (0, 0).",
+          "feedback": "A rectangle can sit anywhere on the coordinate plane, even completely inside Quadrant I."
+        },
+        {
+          "answer": "Because the perimeter is always an even number.",
+          "feedback": "Having an even perimeter is a result of 2 × (length + width), not the reason corners share coordinates."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Elena wants to find the distance from (-5, 3) to (-2, 3). She writes |-5| + |-2| = 7. What mistake did she make, and how should she fix it?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Both points are in the same quadrant (negative x-values), so she should subtract |-5| - |-2| to get 3.",
+        "She used the x-coordinates instead of adding the shared y-coordinate 3 + 3.",
+        "She forgot to make the distance negative: it should be -7.",
+        "She should multiply |-5| × |-2| to get 10."
+      ],
+      "answer": "Both points are in the same quadrant (negative x-values), so she should subtract |-5| - |-2| to get 3.",
+      "hints": [
+        "Check whether (-5, 3) and (-2, 3) are on opposite sides of the y-axis or on the same side.",
+        "Since -5 and -2 have the same sign, do we add or subtract their absolute values?"
+      ],
+      "solution": [
+        "Both points share y = 3, and both x-coordinates (-5 and -2) are negative (in Quadrant II).",
+        "When points lie on the same side of an axis, subtract the smaller absolute value from the larger: |-5| - |-2| = 5 - 2 = 3."
+      ],
+      "wrong": [
+        {
+          "answer": "She used the x-coordinates instead of adding the shared y-coordinate 3 + 3.",
+          "feedback": "When y = 3 stays the same, the points are separated horizontally—so you DO use the x-coordinates, not the y-coordinates."
+        },
+        {
+          "answer": "She forgot to make the distance negative: it should be -7.",
+          "feedback": "Distance is never negative, and -5 and -2 are on the same side of 0 anyway."
+        },
+        {
+          "answer": "She should multiply |-5| × |-2| to get 10.",
+          "feedback": "Distance along a line is found by adding or subtracting distances from 0, never multiplying."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the distance between (-9, -4) and (5, -4).",
+      "kind": "numeric",
+      "answer": "14",
+      "hints": [
+        "Both points share y = -4, so compare x = -9 and x = 5.",
+        "Since -9 and 5 have opposite signs, add |-9| + |5|."
+      ],
+      "solution": [
+        "Both points share y = -4.",
+        "-9 and 5 sit on opposite sides of the y-axis, so add: |-9| + |5| = 9 + 5 = 14."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "Subtracting 9 - 5 forgets that -9 and 5 sit on opposite sides of 0. Add their absolute values."
+        },
+        {
+          "answer": "-4",
+          "feedback": "Distance is never negative, and opposite signs mean you add |-9| + |5|."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the distance between (-3, -11) and (-3, -4).",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "Both points share x = -3, so compare y = -11 and y = -4.",
+        "Both y-coordinates are negative, so subtract the smaller absolute value from the larger."
+      ],
+      "solution": [
+        "Both points share x = -3.",
+        "-11 and -4 have the same sign (both in Quadrant III), so subtract: |-11| - |-4| = 11 - 4 = 7."
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "Adding 11 + 4 is for opposite signs. Because both y-values are negative, subtract."
+        },
+        {
+          "answer": "-7",
+          "feedback": "Distance is always positive. Subtract 11 - 4 after taking absolute values."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A charity fun-run loop on a map (1 grid unit = 0.5 miles) starts at (-4, 3), goes to (6, 3), then to (6, -5), then to (-4, -5), and straight back to (-4, 3). A runner completes 3 full loops. How many miles does the runner cover in all?",
+      "kind": "numeric",
+      "answer": "54",
+      "hints": [
+        "First find the perimeter of the rectangle in grid units: length from -4 to 6 and width from 3 to -5.",
+        "One loop is 36 grid units, which is 36 × 0.5 = 18 miles. Now multiply by 3 loops."
+      ],
+      "solution": [
+        "Horizontal length: |-4| + |6| = 4 + 6 = 10 units.",
+        "Vertical width: |3| + |-5| = 3 + 5 = 8 units.",
+        "Perimeter of 1 loop: 10 + 8 + 10 + 8 = 36 grid units.",
+        "Miles in 1 loop: 36 × 0.5 = 18 miles.",
+        "Miles in 3 loops: 18 × 3 = 54 miles."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "18 miles is 1 loop. Multiply by 3 to find the total for 3 full loops."
+        },
+        {
+          "answer": "108",
+          "feedback": "108 is 3 loops in grid units! Multiply by the scale of 0.5 miles per grid unit."
+        },
+        {
+          "answer": "27",
+          "feedback": "Check the perimeter of 1 loop: 10 + 8 = 18 is only half the rectangle. Include all four sides before converting to miles."
+        }
+      ]
+    }
+  ]
+}

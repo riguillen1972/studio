@@ -1,0 +1,791 @@
+{
+  "version": 2,
+  "skill_id": "6.repeating-decimals",
+  "title": "Terminating and Repeating Decimals",
+  "hook": "Suppose you and two friends split 2 giant cookies equally, so each person gets 2/3 of a cookie. If you type 2 ÷ 3 into a calculator, the screen fills with 0.6666666... without ever stopping! Why do some fractions like 3/8 stop cleanly, while others like 2/3 repeat forever?",
+  "goal": "I can convert a fraction to a decimal by dividing, and tell whether the decimal terminates or repeats.",
+  "vocabulary": [
+    {
+      "term": "terminating decimal",
+      "meaning": "a decimal that ends after a finite number of digits because long division reaches a remainder of 0",
+      "example": "3/8 = 0.375 is a terminating decimal."
+    },
+    {
+      "term": "repeating decimal",
+      "meaning": "a decimal where one digit or a block of digits repeats forever without ending, because a remainder repeats during division",
+      "example": "1/3 = 0.333... repeating (the digit 3 repeats forever)."
+    },
+    {
+      "term": "bar notation",
+      "meaning": "a short bar drawn above the repeating digit or digits in a repeating decimal (also written in words as '... repeating')",
+      "example": "0.272727... has a repeating block of 27 (0.272727... repeating)."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Find 1,008 ÷ 12.",
+      "kind": "numeric",
+      "answer": "84",
+      "hints": [
+        "12 doesn't fit into 1 or 10, so start with 100 ÷ 12.",
+        "12 × 8 = 96 leaves 4. Bring down the 8 to make 48."
+      ],
+      "solution": [
+        "100 ÷ 12 = 8 (12 × 8 = 96). 100 - 96 = 4.",
+        "Bring down 8 → 48. 48 ÷ 12 = 4.",
+        "Answer: 84."
+      ],
+      "wrong": [
+        {
+          "answer": "804",
+          "feedback": "There is no zero in the middle here: 100 - 96 = 4, and bringing down 8 makes 48, which 12 fits into 4 times."
+        },
+        {
+          "answer": "83",
+          "feedback": "Check 48 ÷ 12: 12 × 4 = 48, so the ones digit is 4."
+        }
+      ]
+    },
+    {
+      "question": "Write 7/20 as a decimal.",
+      "kind": "numeric",
+      "answer": "0.35",
+      "hints": [
+        "Scale the denominator 20 up to 100 by multiplying top and bottom by 5.",
+        "35/100 is 35 hundredths."
+      ],
+      "solution": [
+        "7/20 = 35/100 = 0.35."
+      ],
+      "wrong": [
+        {
+          "answer": "0.72",
+          "feedback": "Don't put the digits 7 and 2 after a decimal point. Scale 7/20 up to 35/100 first."
+        },
+        {
+          "answer": "0.035",
+          "feedback": "35/100 is 35 hundredths (two decimal places), not 35 thousandths."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Dividing numerator by denominator (terminating decimals)",
+      "read": [
+        "Every fraction `a/b` means **`a ÷ b`**. Always put the **numerator** (top number) inside the division house and the **denominator** (bottom number) outside.",
+        "When the numerator is smaller than the denominator—like `5/8`—write a decimal point and trailing zeros (`5.000 ÷ 8`), and bring the decimal point straight up into the quotient.",
+        "Keep dividing and bringing down `0`s. If the remainder eventually hits **`0`**, the division stops completely, and you have a **terminating decimal**!"
+      ],
+      "model": {
+        "caption": "Long division for 5/8 = 5 ÷ 8",
+        "rows": [
+          ["Step", "Division", "Quotient digit", "Remainder"],
+          ["Start", "8 doesn't fit into 5", "0.", "5 (add .0 → 50)"],
+          ["Tenths", "50 ÷ 8 (8 × 6 = 48)", "0.6", "2 (bring down 0 → 20)"],
+          ["Hundredths", "20 ÷ 8 (8 × 2 = 16)", "0.62", "4 (bring down 0 → 40)"],
+          ["Thousandths", "40 ÷ 8 (8 × 5 = 40)", "0.625", "0 (stops → terminating!)"]
+        ]
+      },
+      "example": {
+        "problem": "Convert 7/16 to a decimal by dividing.",
+        "steps": [
+          {
+            "say": "Set up 7 ÷ 16 as 7.0000 ÷ 16 and place 0. in the quotient.",
+            "why": "16 is larger than 7, so the decimal starts below 1."
+          },
+          {
+            "say": "70 ÷ 16 = 4 (16 × 4 = 64). Subtract: 70 - 64 = 6. Bring down 0 → 60.",
+            "why": "4 goes in the tenths place."
+          },
+          {
+            "say": "60 ÷ 16 = 3 (16 × 3 = 48). Subtract: 60 - 48 = 12. Bring down 0 → 120.",
+            "why": "3 goes in the hundredths place."
+          },
+          {
+            "say": "120 ÷ 16 = 7 (16 × 7 = 112). Subtract: 120 - 112 = 8. Bring down 0 → 80.",
+            "why": "7 goes in the thousandths place."
+          },
+          {
+            "say": "80 ÷ 16 = 5 (16 × 5 = 80). Remainder is 0, so the division terminates!",
+            "why": "Once the remainder is 0, no more digits follow."
+          }
+        ],
+        "answer": "7/16 = 0.4375 (terminating)."
+      },
+      "try_it": [
+        {
+          "question": "Convert 3/8 to a decimal.",
+          "kind": "numeric",
+          "answer": "0.375",
+          "hints": [
+            "Divide 3.000 by 8 (put 3 inside, 8 outside).",
+            "30 ÷ 8 = 3 (rem 6), then 60 ÷ 8 = 7 (rem 4), then 40 ÷ 8."
+          ],
+          "solution": [
+            "30 ÷ 8 = 3 (8 × 3 = 24), remainder 6.",
+            "60 ÷ 8 = 7 (8 × 7 = 56), remainder 4.",
+            "40 ÷ 8 = 5, remainder 0. So 3/8 = 0.375."
+          ],
+          "wrong": [
+            {
+              "answer": "0.38",
+              "feedback": "Don't place 3 and 8 side by side! Divide 3 ÷ 8 with long division."
+            },
+            {
+              "answer": "2.666",
+              "feedback": "Watch the order: 3/8 means 3 ÷ 8 (top divided by bottom), not 8 ÷ 3."
+            },
+            {
+              "answer": "0.325",
+              "feedback": "Check 60 ÷ 8: 8 × 7 = 56 fits into 60, so the hundredths digit is 7."
+            }
+          ]
+        },
+        {
+          "question": "Convert 9/16 to a decimal.",
+          "kind": "numeric",
+          "answer": "0.5625",
+          "hints": [
+            "Set up 9.0000 ÷ 16 and start with 90 ÷ 16.",
+            "16 × 5 = 80 leaves 10; 100 ÷ 16 = 6 (96) leaves 4; keep going until remainder 0."
+          ],
+          "solution": [
+            "90 ÷ 16 = 5 (80), rem 10 → 100.",
+            "100 ÷ 16 = 6 (96), rem 4 → 40.",
+            "40 ÷ 16 = 2 (32), rem 8 → 80.",
+            "80 ÷ 16 = 5 (80), rem 0. So 9/16 = 0.5625."
+          ],
+          "wrong": [
+            {
+              "answer": "0.56",
+              "feedback": "Keep dividing! After 100 - 96 = 4, there is still a remainder—add zeros and continue until the remainder is 0."
+            },
+            {
+              "answer": "0.525",
+              "feedback": "Check 100 ÷ 16: 16 × 6 = 96 fits into 100, giving 6 in the hundredths place and remainder 4."
+            }
+          ]
+        }
+      ],
+      "mentor": "Top goes INSIDE the division house, bottom goes OUTSIDE! Checking that one rule first keeps you from dividing upside down."
+    },
+    {
+      "heading": "Spotting repeating decimals",
+      "read": [
+        "Now try dividing `2 ÷ 3`. First `20 ÷ 3 = 6` with remainder **`2`**. Bring down `0` to get `20 ÷ 3 = 6` with remainder **`2`** again!",
+        "The moment a **nonzero remainder repeats**, the exact same steps will loop forever! So `2/3 = 0.666... repeating`, where the `6` never stops.",
+        "Sometimes **two digits** repeat as a block (like `5/11 = 0.454545... repeating`), and sometimes a digit appears **before** the repeating part starts (like `5/6 = 0.8333... repeating`, where only the `3` repeats). Watch which remainder comes back to tell which digits repeat!"
+      ],
+      "model": {
+        "caption": "Seeing the repeating remainder in long division",
+        "rows": [
+          ["Fraction", "Division steps & remainders", "Decimal in words", "What repeats"],
+          ["2/3", "20 ÷ 3 = 6 R 2 → 20 ÷ 3 = 6 R 2…", "0.666... repeating", "6 repeats"],
+          ["5/11", "50 ÷ 11 = 4 R 6 → 60 ÷ 11 = 5 R 5 → loops!", "0.454545... repeating", "block 45 repeats"],
+          ["5/6", "50 ÷ 6 = 8 R 2 → 20 ÷ 6 = 3 R 2 → loops!", "0.8333... repeating", "only 3 repeats"]
+        ]
+      },
+      "example": {
+        "problem": "Convert 7/12 to a decimal by dividing, and describe the repeating part.",
+        "steps": [
+          {
+            "say": "Start 7.000 ÷ 12: 70 ÷ 12 = 5 (12 × 5 = 60), remainder 10.",
+            "why": "Tenths digit is 5."
+          },
+          {
+            "say": "Bring down 0 → 100 ÷ 12 = 8 (12 × 8 = 96), remainder 4.",
+            "why": "Hundredths digit is 8."
+          },
+          {
+            "say": "Bring down 0 → 40 ÷ 12 = 3 (12 × 3 = 36), remainder 4.",
+            "why": "Notice the remainder 4 appeared two steps in a row!"
+          },
+          {
+            "say": "Because remainder 4 repeats, 40 ÷ 12 = 3 will repeat forever: 0.58333... repeating.",
+            "why": "The 5 and 8 happen once, and only the 3 repeats."
+          }
+        ],
+        "answer": "7/12 = 0.58333... repeating (only the 3 repeats)."
+      },
+      "try_it": [
+        {
+          "question": "Convert 4/9 to a decimal.",
+          "kind": "multiple_choice",
+          "choices": [
+            "0.444... repeating",
+            "0.4 (terminating)",
+            "0.4949... repeating",
+            "2.25 (terminating)"
+          ],
+          "answer": "0.444... repeating",
+          "hints": [
+            "Divide 4.000 by 9.",
+            "40 ÷ 9 = 4 with remainder 4. Bring down 0 and divide 40 ÷ 9 again!"
+          ],
+          "solution": [
+            "40 ÷ 9 = 4 (9 × 4 = 36), remainder 4.",
+            "Bring down 0 → 40 ÷ 9 = 4, remainder 4 again.",
+            "Since remainder 4 repeats immediately, 4/9 = 0.444... repeating."
+          ],
+          "wrong": [
+            {
+              "answer": "0.4 (terminating)",
+              "feedback": "Check the remainder: 9 × 4 = 36 leaves 4, not 0! Because a remainder of 4 is left, the 4s keep repeating."
+            },
+            {
+              "answer": "0.4949... repeating",
+              "feedback": "Don't put the denominator 9 into the quotient—divide 40 ÷ 9 to see which digit repeats."
+            },
+            {
+              "answer": "2.25 (terminating)",
+              "feedback": "2.25 is 9 ÷ 4 (upside down). Remember to divide top ÷ bottom: 4 ÷ 9."
+            }
+          ]
+        },
+        {
+          "question": "Convert 5/6 to a decimal.",
+          "kind": "multiple_choice",
+          "choices": [
+            "0.8333... repeating",
+            "0.83 (terminating)",
+            "0.8383... repeating",
+            "1.2 (terminating)"
+          ],
+          "answer": "0.8333... repeating",
+          "hints": [
+            "Divide 5.000 by 6: start with 50 ÷ 6.",
+            "50 ÷ 6 = 8 (48) leaves 2, then 20 ÷ 6 = 3 (18) leaves 2 again!"
+          ],
+          "solution": [
+            "50 ÷ 6 = 8 (6 × 8 = 48), remainder 2.",
+            "Bring down 0 → 20 ÷ 6 = 3 (6 × 3 = 18), remainder 2.",
+            "Remainder 2 repeats, so 3 repeats forever: 0.8333... repeating."
+          ],
+          "wrong": [
+            {
+              "answer": "0.83 (terminating)",
+              "feedback": "20 - 18 leaves remainder 2, not 0, so the division doesn't stop at 0.83."
+            },
+            {
+              "answer": "0.8383... repeating",
+              "feedback": "Watch which remainder repeated: remainder 2 appeared after 20 ÷ 6 = 3, so only the 3 repeats (not 83)."
+            },
+            {
+              "answer": "1.2 (terminating)",
+              "feedback": "1.2 is 6 ÷ 5. Divide numerator by denominator: 5 ÷ 6."
+            }
+          ]
+        }
+      ],
+      "mentor": "You don't need a page full of zeros to catch a repeating decimal—the second you see an old remainder return, you already know the pattern!"
+    },
+    {
+      "heading": "Predicting terminating vs. repeating decimals",
+      "read": [
+        "Want to know whether a fraction terminates or repeats **before** you finish long division? Here's a handy check for any fraction in **simplest form**.",
+        "Look at the prime factors of the **denominator**: if the ONLY prime factors are **`2` and/or `5`** (like `8 = 2^3` or `20 = 2^2 × 5`), the decimal **always terminates**. If the denominator has **any other prime factor** (`3, 7, 11, 13...`), the decimal **always repeats**!",
+        "**Watch the trap:** **Simplify first!** Take `6/15`: `15 = 3 × 5` looks like it has a `3`, yet `6/15` simplifies to **`2/5`**, whose denominator only has `5`—so `6/15 = 0.4` terminates!"
+      ],
+      "model": {
+        "caption": "Simplest form tells whether a decimal terminates or repeats",
+        "rows": [
+          ["Fraction", "Simplest form", "Prime factors of denominator", "Type", "Decimal"],
+          ["7/8", "7/8", "2 × 2 × 2 (only 2s)", "Terminating", "0.875"],
+          ["5/12", "5/12", "2 × 2 × 3 (has a 3)", "Repeating", "0.41666... repeating"],
+          ["6/15", "2/5", "5 (only 5)", "Terminating", "0.4"],
+          ["3/11", "3/11", "11 (not 2 or 5)", "Repeating", "0.272727... repeating"]
+        ]
+      },
+      "example": {
+        "problem": "Tell whether 9/24 gives a terminating or repeating decimal, and find its decimal value.",
+        "steps": [
+          {
+            "say": "First simplify 9/24 by dividing top and bottom by 3: 3/8.",
+            "why": "Always simplify before testing the denominator's prime factors."
+          },
+          {
+            "say": "Check the prime factors of 8: 8 = 2 × 2 × 2 (only 2s), so it terminates.",
+            "why": "Any simplified denominator made of only 2s and 5s produces a terminating decimal."
+          },
+          {
+            "say": "Divide 3 ÷ 8: 30 ÷ 8 = 3 R 6, 60 ÷ 8 = 7 R 4, 40 ÷ 8 = 5 R 0 → 0.375.",
+            "why": "Long division gives the exact terminating decimal."
+          }
+        ],
+        "answer": "9/24 gives a terminating decimal: 0.375."
+      },
+      "try_it": [
+        {
+          "question": "Convert 7/15 to a decimal and tell whether it terminates or repeats.",
+          "kind": "multiple_choice",
+          "choices": [
+            "0.4666... repeating",
+            "0.46 (terminating)",
+            "0.4646... repeating",
+            "0.47 (terminating)"
+          ],
+          "answer": "0.4666... repeating",
+          "hints": [
+            "7/15 is already in simplest form, and 15 = 3 × 5 has a prime factor of 3, so it will repeat.",
+            "Divide 7.000 ÷ 15: 70 ÷ 15 = 4 (rem 10), then 100 ÷ 15 = 6 (rem 10)."
+          ],
+          "solution": [
+            "7/15 is in simplest form and 15 = 3 × 5 includes 3, so it repeats.",
+            "70 ÷ 15 = 4 (60), remainder 10.",
+            "100 ÷ 15 = 6 (90), remainder 10 again!",
+            "So 7/15 = 0.4666... repeating."
+          ],
+          "wrong": [
+            {
+              "answer": "0.46 (terminating)",
+              "feedback": "Check the remainder after 100 ÷ 15: 15 × 6 = 90 leaves 10, not 0, so the 6 keeps repeating."
+            },
+            {
+              "answer": "0.4646... repeating",
+              "feedback": "Notice remainder 10 repeated right after 100 ÷ 15 = 6, so only the 6 repeats—not 46."
+            },
+            {
+              "answer": "0.47 (terminating)",
+              "feedback": "15 × 7 = 105 is bigger than 100, and 7/15 does not terminate."
+            }
+          ]
+        },
+        {
+          "question": "Does 6/15 turn into a terminating or repeating decimal?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Terminating (0.4)",
+            "Repeating (0.444... repeating)",
+            "Repeating (0.615... repeating)",
+            "Terminating (2.5)"
+          ],
+          "answer": "Terminating (0.4)",
+          "hints": [
+            "Simplify 6/15 first by dividing top and bottom by 3!",
+            "6/15 = 2/5. Now divide 2 ÷ 5."
+          ],
+          "solution": [
+            "Simplify: 6/15 = 2/5.",
+            "Divide: 2.0 ÷ 5 = 0.4 (remainder 0), so it terminates!"
+          ],
+          "wrong": [
+            {
+              "answer": "Repeating (0.444... repeating)",
+              "feedback": "Even though 15 has a factor of 3, simplifying 6/15 cancels the 3 (2/5), leaving 2 ÷ 5 = 0.4 with no remainder."
+            },
+            {
+              "answer": "Repeating (0.615... repeating)",
+              "feedback": "Don't combine the numerator 6 and denominator 15 as digits—divide 6 ÷ 15."
+            },
+            {
+              "answer": "Terminating (2.5)",
+              "feedback": "2.5 is 15 ÷ 6 (upside down). Divide 6 ÷ 15."
+            }
+          ]
+        }
+      ],
+      "mentor": "Don't forget to simplify BEFORE checking the denominator's prime factors—otherwise sneaky fractions like 6/15 or 9/12 can fool you!"
+    }
+  ],
+  "mistake": {
+    "problem": "Tessa converted 3/4 to a decimal.",
+    "work": [
+      "Set up 4 ÷ 3 (4 inside the division house, 3 outside)",
+      "4 ÷ 3 = 1 with remainder 1 → 10 ÷ 3 = 3 with remainder 1…",
+      "Answer: 1.333... repeating"
+    ],
+    "what_went_wrong": "Tessa put the numerator and denominator in the wrong places! The fraction 3/4 means 3 ÷ 4 (top divided by bottom), not 4 ÷ 3.",
+    "fix": "Put 3 inside and 4 outside (3.00 ÷ 4): 30 ÷ 4 = 7 (28) with remainder 2, and 20 ÷ 4 = 5 with remainder 0. So 3/4 = 0.75 (terminating)."
+  },
+  "summary": [
+    "To turn a fraction into a decimal, divide the numerator by the denominator (top ÷ bottom), adding a decimal point and zeros after the dividend.",
+    "If division ends with a remainder of 0, the decimal terminates; if a nonzero remainder repeats, the digits loop forever as a repeating decimal.",
+    "A simplified fraction terminates when its denominator has only 2 and 5 as prime factors, and repeats when any other prime factor appears."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Convert 5/8 to a decimal.",
+      "kind": "numeric",
+      "answer": "0.625",
+      "hints": [
+        "Divide 5.000 by 8.",
+        "50 ÷ 8 = 6 (8 × 6 = 48) with remainder 2. Bring down a 0 to make 20 and keep dividing."
+      ],
+      "solution": [
+        "50 ÷ 8 = 6 (48), remainder 2 → 20.",
+        "20 ÷ 8 = 2 (16), remainder 4 → 40.",
+        "40 ÷ 8 = 5, remainder 0. So 5/8 = 0.625."
+      ],
+      "wrong": [
+        {
+          "answer": "1.6",
+          "feedback": "1.6 is 8 ÷ 5 (upside down). Divide the numerator 5 by the denominator 8."
+        },
+        {
+          "answer": "0.58",
+          "feedback": "Don't place 5 and 8 next to each other after the decimal point—divide 5 ÷ 8."
+        },
+        {
+          "answer": "0.65",
+          "feedback": "Check the middle step: 20 ÷ 8 = 2 (16) leaves 4, and 40 ÷ 8 = 5, giving three decimal places."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Convert 5/9 to a decimal.",
+      "kind": "multiple_choice",
+      "choices": [
+        "0.555... repeating",
+        "0.5 (terminating)",
+        "0.5959... repeating",
+        "1.8 (terminating)"
+      ],
+      "answer": "0.555... repeating",
+      "hints": [
+        "Divide 5.000 by 9.",
+        "50 ÷ 9 = 5 with remainder 5. Notice the remainder!"
+      ],
+      "solution": [
+        "50 ÷ 9 = 5 (9 × 5 = 45), remainder 5.",
+        "Bring down 0 → 50 ÷ 9 = 5, remainder 5 again.",
+        "The digit 5 repeats forever: 0.555... repeating."
+      ],
+      "wrong": [
+        {
+          "answer": "0.5 (terminating)",
+          "feedback": "50 - 45 leaves remainder 5, not 0, so the division keeps going forever."
+        },
+        {
+          "answer": "0.5959... repeating",
+          "feedback": "Divide 50 ÷ 9 repeatedly—each step gives 5 with remainder 5, so only 5 repeats."
+        },
+        {
+          "answer": "1.8 (terminating)",
+          "feedback": "1.8 is 9 ÷ 5. Remember to divide top ÷ bottom: 5 ÷ 9."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Convert 3/11 to a decimal.",
+      "kind": "multiple_choice",
+      "choices": [
+        "0.272727... repeating",
+        "0.27 (terminating)",
+        "0.2777... repeating",
+        "3.666... repeating"
+      ],
+      "answer": "0.272727... repeating",
+      "hints": [
+        "Divide 3.0000 by 11: start with 30 ÷ 11.",
+        "30 ÷ 11 = 2 (rem 8), then 80 ÷ 11 = 7 (rem 3)—now you're right back at remainder 3!"
+      ],
+      "solution": [
+        "30 ÷ 11 = 2 (22), remainder 8 → 80.",
+        "80 ÷ 11 = 7 (77), remainder 3 → 30.",
+        "Since remainder 3 brings back 30 ÷ 11, the two-digit block 27 repeats forever: 0.272727... repeating."
+      ],
+      "wrong": [
+        {
+          "answer": "0.27 (terminating)",
+          "feedback": "After 80 ÷ 11 = 7, there is still a remainder of 3, so it doesn't terminate at 0.27."
+        },
+        {
+          "answer": "0.2777... repeating",
+          "feedback": "The remainder after 80 - 77 is 3 (not 8), so the next division is 30 ÷ 11 = 2, making 27 repeat together."
+        },
+        {
+          "answer": "3.666... repeating",
+          "feedback": "3.666... is 11 ÷ 3. Put 3 inside the division house and 11 outside."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Convert 11/16 to a decimal.",
+      "kind": "numeric",
+      "answer": "0.6875",
+      "hints": [
+        "Divide 11.0000 by 16: start with 110 ÷ 16.",
+        "16 × 6 = 96 leaves remainder 14. Bring down a 0 to divide 140 ÷ 16, and keep bringing down 0s until the remainder is 0."
+      ],
+      "solution": [
+        "110 ÷ 16 = 6 (96), rem 14 → 140.",
+        "140 ÷ 16 = 8 (128), rem 12 → 120.",
+        "120 ÷ 16 = 7 (112), rem 8 → 80.",
+        "80 ÷ 16 = 5 (80), rem 0. So 11/16 = 0.6875."
+      ],
+      "wrong": [
+        {
+          "answer": "0.68",
+          "feedback": "Don't stop after two digits! Keep adding zeros and dividing until the remainder reaches 0."
+        },
+        {
+          "answer": "0.687",
+          "feedback": "120 - 112 leaves 8, so bring down one more zero for 80 ÷ 16."
+        },
+        {
+          "answer": "1.45",
+          "feedback": "Make sure 11 is inside and 16 is outside (11 ÷ 16, not 16 ÷ 11)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Three friends share 2 large pizzas equally, so each friend gets 2/3 of a pizza. Written as a decimal, how much pizza does each friend get?",
+      "kind": "multiple_choice",
+      "choices": [
+        "0.666... repeating",
+        "0.6 (terminating)",
+        "0.23 (terminating)",
+        "1.5 (terminating)"
+      ],
+      "answer": "0.666... repeating",
+      "hints": [
+        "Divide 2 by 3 (2.000 ÷ 3).",
+        "20 ÷ 3 = 6 with remainder 2 every time!"
+      ],
+      "solution": [
+        "20 ÷ 3 = 6 (3 × 6 = 18), remainder 2.",
+        "Bring down 0 → 20 ÷ 3 = 6, remainder 2 again.",
+        "Each friend gets 0.666... repeating of a pizza."
+      ],
+      "wrong": [
+        {
+          "answer": "0.6 (terminating)",
+          "feedback": "20 - 18 leaves remainder 2, not 0, so the 6 keeps repeating."
+        },
+        {
+          "answer": "0.23 (terminating)",
+          "feedback": "Don't write the numerator and denominator side by side—divide 2 ÷ 3."
+        },
+        {
+          "answer": "1.5 (terminating)",
+          "feedback": "1.5 is 3 ÷ 2. Each friend gets less than 1 whole pizza when 3 friends share 2 pizzas."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "In a softball batting drill, Elena gets 7 hits in 12 turns at bat (7/12). What is her batting average as a decimal, rounded to the nearest thousandth?",
+      "kind": "numeric",
+      "answer": "0.583",
+      "hints": [
+        "Divide 7.0000 by 12 out to the ten-thousandths place (4 digits) so you can round to thousandths.",
+        "7 ÷ 12 = 0.58333... Look at the 4th digit after the decimal point to round to 3 decimal places."
+      ],
+      "solution": [
+        "70 ÷ 12 = 5 (60), rem 10 → 100 ÷ 12 = 8 (96), rem 4 → 40 ÷ 12 = 3 (36), rem 4.",
+        "So 7/12 = 0.58333... repeating.",
+        "The 4th decimal digit is 3 (less than 5), so rounding to the nearest thousandth gives 0.583."
+      ],
+      "wrong": [
+        {
+          "answer": "0.58",
+          "feedback": "0.58 is rounded to the nearest hundredth. The question asks for the nearest THOUSANDTH (3 decimal places)."
+        },
+        {
+          "answer": "0.584",
+          "feedback": "Look at the ten-thousandths digit (the 4th digit): it is 3, which rounds down (stays 3), not up."
+        },
+        {
+          "answer": "1.714",
+          "feedback": "1.714 is 12 ÷ 7. Divide hits by at-bats: 7 ÷ 12."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A woodworker measures two scrap pieces of trim: Piece A is 5/6 yard long and Piece B is 3/8 yard long. Which statement correctly converts both lengths to decimals?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Piece A is 0.8333... repeating (repeating) and Piece B is 0.375 (terminating).",
+        "Both Piece A and Piece B are terminating decimals.",
+        "Piece A is 0.83 (terminating) and Piece B is 0.375375... repeating.",
+        "Both Piece A and Piece B are repeating decimals."
+      ],
+      "answer": "Piece A is 0.8333... repeating (repeating) and Piece B is 0.375 (terminating).",
+      "hints": [
+        "Divide 5 ÷ 6 for Piece A and 3 ÷ 8 for Piece B.",
+        "Does 6 have a prime factor other than 2 and 5? Does 8?"
+      ],
+      "solution": [
+        "Piece A: 5 ÷ 6 = 0.8333... repeating (6 = 2 × 3, has a factor of 3).",
+        "Piece B: 3 ÷ 8 = 0.375 (8 = 2 × 2 × 2, only 2s, so it terminates)."
+      ],
+      "wrong": [
+        {
+          "answer": "Both Piece A and Piece B are terminating decimals.",
+          "feedback": "Check 5 ÷ 6: 50 ÷ 6 = 8 R 2, then 20 ÷ 6 = 3 R 2 forever, so Piece A repeats."
+        },
+        {
+          "answer": "Piece A is 0.83 (terminating) and Piece B is 0.375375... repeating.",
+          "feedback": "Check which one terminates: 3 ÷ 8 reaches remainder 0 at 0.375, while 5 ÷ 6 repeats forever."
+        },
+        {
+          "answer": "Both Piece A and Piece B are repeating decimals.",
+          "feedback": "For 3/8, 8 = 2 × 2 × 2 (only 2s), and 3 ÷ 8 reaches remainder 0 at 0.375."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does 9/12 become a terminating decimal even though 12 has a prime factor of 3?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because 9/12 simplifies to 3/4, and the denominator 4 has only 2 as a prime factor.",
+        "Because any fraction with 9 in the numerator always terminates.",
+        "Because 12 is an even number, and all even denominators terminate.",
+        "Because 3 is a prime factor that always makes decimals terminate."
+      ],
+      "answer": "Because 9/12 simplifies to 3/4, and the denominator 4 has only 2 as a prime factor.",
+      "hints": [
+        "Divide both the numerator and denominator of 9/12 by 3.",
+        "What is the simplified fraction, and what are the prime factors of its denominator?"
+      ],
+      "solution": [
+        "9/12 simplifies to 3/4 (dividing top and bottom by 3).",
+        "The denominator 4 = 2 × 2 has only 2 as a prime factor, so 9/12 = 3/4 = 0.75 terminates!"
+      ],
+      "wrong": [
+        {
+          "answer": "Because any fraction with 9 in the numerator always terminates.",
+          "feedback": "Counterexample: 9/14 repeats (0.642857... repeating) because 14 = 2 × 7 has a 7."
+        },
+        {
+          "answer": "Because 12 is an even number, and all even denominators terminate.",
+          "feedback": "Many even denominators repeat when simplified, such as 1/6 = 0.1666... repeating and 5/12 = 0.41666... repeating."
+        },
+        {
+          "answer": "Because 3 is a prime factor that always makes decimals terminate.",
+          "feedback": "A factor of 3 in a simplified denominator makes a decimal REPEAT (like 1/3 = 0.333... repeating)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "While dividing 4 ÷ 7 by hand, how can you tell for sure that the decimal will repeat instead of ending?",
+      "kind": "multiple_choice",
+      "choices": [
+        "A nonzero remainder you already saw appears again, starting the exact same cycle of digits over.",
+        "Because 4 is smaller than 7, any fraction less than 1 repeats.",
+        "Once you add a decimal point and a zero, the division can never reach remainder 0.",
+        "Because 7 is odd, and every odd denominator repeats."
+      ],
+      "answer": "A nonzero remainder you already saw appears again, starting the exact same cycle of digits over.",
+      "hints": [
+        "In long division, what determines the next step after you bring down a 0?",
+        "If you get the exact same remainder you had earlier, what happens to every digit after that?"
+      ],
+      "solution": [
+        "Since every new digit brings down a 0 next to the remainder, getting an earlier nonzero remainder again forces the exact same sequence of steps to repeat forever."
+      ],
+      "wrong": [
+        {
+          "answer": "Because 4 is smaller than 7, any fraction less than 1 repeats.",
+          "feedback": "1/2 = 0.5 and 3/4 = 0.75 are both less than 1 and both terminate!"
+        },
+        {
+          "answer": "Once you add a decimal point and a zero, the division can never reach remainder 0.",
+          "feedback": "Adding zeros lets many divisions reach remainder 0, like 3 ÷ 8 = 0.375."
+        },
+        {
+          "answer": "Because 7 is odd, and every odd denominator repeats.",
+          "feedback": "5 is odd, yet 1/5 = 0.2 and 3/25 = 0.12 both terminate."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A camp director packs 1,134 granola bars into boxes of 18. How many boxes can she fill?",
+      "kind": "numeric",
+      "answer": "63",
+      "hints": [
+        "Divide 1,134 by 18. Start with 113 ÷ 18.",
+        "18 × 6 = 108 leaves 5. Bring down the 4 to make 54."
+      ],
+      "solution": [
+        "113 ÷ 18 = 6 (18 × 6 = 108). 113 - 108 = 5.",
+        "Bring down 4 → 54. 54 ÷ 18 = 3.",
+        "Answer: 63 boxes."
+      ],
+      "wrong": [
+        {
+          "answer": "53",
+          "feedback": "Check 18 × 6 = 108, which still fits inside 113—so the tens digit is 6, not 5."
+        },
+        {
+          "answer": "62",
+          "feedback": "Check 54 ÷ 18: 18 × 3 = 54, so the ones digit is 3."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which list shows 5/8, 60%, and 0.65 in order from least to greatest?",
+      "kind": "multiple_choice",
+      "choices": [
+        "60%, 5/8, 0.65",
+        "5/8, 60%, 0.65",
+        "60%, 0.65, 5/8",
+        "0.65, 5/8, 60%"
+      ],
+      "answer": "60%, 5/8, 0.65",
+      "hints": [
+        "Convert 5/8 and 60% into decimals to thousandths.",
+        "60% = 0.600, 5/8 = 0.625, and 0.65 = 0.650."
+      ],
+      "solution": [
+        "60% = 0.600, 5/8 = 0.625, and 0.65 = 0.650.",
+        "From least to greatest: 60%, 5/8, 0.65."
+      ],
+      "wrong": [
+        {
+          "answer": "5/8, 60%, 0.65",
+          "feedback": "Convert 5/8 to a decimal: 5 ÷ 8 = 0.625 (62.5%), which is greater than 60% (0.600)."
+        },
+        {
+          "answer": "60%, 0.65, 5/8",
+          "feedback": "Compare 0.650 and 0.625 (5/8): 0.650 is greater than 0.625."
+        },
+        {
+          "answer": "0.65, 5/8, 60%",
+          "feedback": "That order is greatest to least! Read the question carefully: it asks for LEAST to GREATEST."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Which fraction equals 0.2777... repeating (where the 2 appears once and only the 7 repeats forever)?",
+      "kind": "multiple_choice",
+      "choices": ["5/18", "3/11", "27/100", "5/12"],
+      "answer": "5/18",
+      "hints": [
+        "Convert each fraction by dividing numerator ÷ denominator.",
+        "Check 5 ÷ 18: 50 ÷ 18 = 2 (rem 14), then 140 ÷ 18 = 7 (rem 14)."
+      ],
+      "solution": [
+        "5/18: 50 ÷ 18 = 2 (36), rem 14 → 140 ÷ 18 = 7 (126), rem 14 again! So 5/18 = 0.2777... repeating.",
+        "Checking the others: 3/11 = 0.272727... repeating; 27/100 = 0.27 (terminates); 5/12 = 0.41666... repeating."
+      ],
+      "wrong": [
+        {
+          "answer": "3/11",
+          "feedback": "Divide 3 ÷ 11 carefully: 30 ÷ 11 = 2 (rem 8), then 80 ÷ 11 = 7 (rem 3)—so 3/11 is 0.272727... repeating (both 2 and 7 repeat)."
+        },
+        {
+          "answer": "27/100",
+          "feedback": "27/100 = 0.27 terminates right after the 7; it does not repeat forever."
+        },
+        {
+          "answer": "5/12",
+          "feedback": "5 ÷ 12 = 0.41666... repeating, which starts with 0.41, not 0.27."
+        }
+      ]
+    }
+  ]
+}
