@@ -1,0 +1,827 @@
+{
+  "version": 2,
+  "skill_id": "6.expressions-from-words",
+  "title": "Write Expressions from Words",
+  "hook": "Your school's garden club builds raised flower beds that each hold b plants. In the second row, they plant 5 fewer than twice as many plants as in the first row. How can you turn phrases like \"5 fewer than twice a number\" into an exact math expression without flipping the order?",
+  "goal": "I can translate word phrases into algebraic expressions with variables, paying close attention to operation order and grouping.",
+  "vocabulary": [
+    {
+      "term": "variable",
+      "meaning": "a letter that stands for an unknown or changing number",
+      "example": "In 2n − 5, the variable n stands for the unknown number."
+    },
+    {
+      "term": "algebraic expression",
+      "meaning": "a math phrase made of numbers, variables, and operation signs, with no equals sign",
+      "example": "n/4 + 6 is an algebraic expression."
+    },
+    {
+      "term": "quotient",
+      "meaning": "the result when one number is divided by another",
+      "example": "The quotient of n and 4 is written n/4 or n ÷ 4."
+    },
+    {
+      "term": "coefficient",
+      "meaning": "the number multiplied right in front of a variable",
+      "example": "In 3x + 4, the coefficient of x is 3 (meaning 3 × x)."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Which numerical expression matches \"add 9 and 6, then multiply by 4\"?",
+      "kind": "multiple_choice",
+      "choices": [
+        "4 × (9 + 6)",
+        "4 × 9 + 6",
+        "9 + 6 × 4",
+        "(9 + 6) ÷ 4"
+      ],
+      "answer": "4 × (9 + 6)",
+      "hints": [
+        "You need to finish adding 9 and 6 before multiplying by 4.",
+        "Use parentheses around 9 + 6 so addition happens first."
+      ],
+      "solution": [
+        "First add 9 and 6: (9 + 6).",
+        "Then multiply that sum by 4: 4 × (9 + 6)."
+      ],
+      "wrong": [
+        {
+          "answer": "4 × 9 + 6",
+          "feedback": "Without parentheses, 4 multiplies only the 9 instead of the sum of 9 and 6."
+        },
+        {
+          "answer": "9 + 6 × 4",
+          "feedback": "Order of operations multiplies 6 × 4 first here, rather than adding 9 and 6 first."
+        },
+        {
+          "answer": "(9 + 6) ÷ 4",
+          "feedback": "The phrase says to multiply by 4, not divide by 4."
+        }
+      ]
+    },
+    {
+      "question": "Evaluate 3m + 4 when m = 5.",
+      "kind": "numeric",
+      "answer": "19",
+      "hints": [
+        "3m means 3 × m. Substitute 5 in place of m.",
+        "Multiply 3 × 5 first, then add 4."
+      ],
+      "solution": [
+        "Replace m with 5: 3(5) + 4.",
+        "Multiply: 3 × 5 = 15.",
+        "Add: 15 + 4 = 19."
+      ],
+      "wrong": [
+        {
+          "answer": "39",
+          "feedback": "3m means 3 multiplied by m, not putting digits 3 and 5 side by side to make 35."
+        },
+        {
+          "answer": "27",
+          "feedback": "Multiply 3 × 5 before adding 4; the 4 is not inside parentheses."
+        },
+        {
+          "answer": "12",
+          "feedback": "3m means 3 times m, not 3 + m."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Addition, multiplication, and clean algebra notation",
+      "read": [
+        "To write an **algebraic expression** from words, start by choosing or finding the **variable** for the unknown number. Then look for words that tell you which operation to use.",
+        "In algebra, we avoid writing `×` next to a variable because `×` looks too much like the letter `x`. Instead, write the **coefficient** right in front of the letter: \"twice a number n\" is **`2n`**, and \"the product of 6 and y\" is **`6y`**.",
+        "Phrases like \"7 more than k\" or \"k increased by 7\" mean addition (**`k + 7`**). Because adding or multiplying in either order gives the same result, `k + 7` and `7 + k` have the same value, though putting the variable term first (`3k + 9`) is the cleanest habit."
+      ],
+      "model": {
+        "caption": "Common addition and multiplication clues",
+        "rows": [
+          ["Word phrase", "Operation", "Expression"],
+          ["7 more than k", "Add 7 to k", "k + 7"],
+          ["A number y increased by 12", "Add 12 to y", "y + 12"],
+          ["Twice a number n", "Multiply n by 2", "2n"],
+          ["The product of 5 and p", "Multiply 5 and p", "5p"],
+          ["9 more than 3 times a number k", "Multiply k by 3, then add 9", "3k + 9"]
+        ]
+      },
+      "example": {
+        "problem": "Write an algebraic expression for: \"9 more than three times a number k.\"",
+        "steps": [
+          {
+            "say": "Identify the variable: k.",
+            "why": "The phrase names k as the unknown number."
+          },
+          {
+            "say": "Translate \"three times a number k\" as 3k.",
+            "why": "\"Times\" means multiply, and in algebra we write the number right in front of the variable."
+          },
+          {
+            "say": "Translate \"9 more than 3k\" by adding 9: 3k + 9.",
+            "why": "\"More than\" signals addition."
+          }
+        ],
+        "answer": "3k + 9"
+      },
+      "try_it": [
+        {
+          "question": "Which expression represents \"8 more than five times a number p\"?",
+          "kind": "multiple_choice",
+          "choices": [
+            "5p + 8",
+            "8p + 5",
+            "5(p + 8)",
+            "13p"
+          ],
+          "answer": "5p + 8",
+          "hints": [
+            "Translate \"five times a number p\" first.",
+            "Add 8 to that product."
+          ],
+          "solution": [
+            "\"Five times a number p\" is 5p.",
+            "\"8 more than 5p\" adds 8 to get 5p + 8."
+          ],
+          "wrong": [
+            {
+              "answer": "8p + 5",
+              "feedback": "Check which number multiplies p: the phrase says five times p, not 8 times p."
+            },
+            {
+              "answer": "5(p + 8)",
+              "feedback": "Parentheses multiply the whole sum (p + 8) by 5, rather than multiplying only p by 5 and then adding 8."
+            },
+            {
+              "answer": "13p",
+              "feedback": "5p and 8 cannot combine into 13p because 8 does not have a p attached to it."
+            }
+          ]
+        },
+        {
+          "question": "Which expression represents \"the product of 7 and a number y, increased by 4\"?",
+          "kind": "multiple_choice",
+          "choices": [
+            "7y + 4",
+            "7 + y + 4",
+            "4y + 7",
+            "7(y + 4)"
+          ],
+          "answer": "7y + 4",
+          "hints": [
+            "\"Product\" means the result of multiplying.",
+            "Write the product of 7 and y first, then increase it by 4."
+          ],
+          "solution": [
+            "\"The product of 7 and y\" is 7y.",
+            "\"Increased by 4\" adds 4: 7y + 4."
+          ],
+          "wrong": [
+            {
+              "answer": "7 + y + 4",
+              "feedback": "\"Product\" means multiply 7 and y, not add 7 + y."
+            },
+            {
+              "answer": "4y + 7",
+              "feedback": "7 is the factor multiplying y, and 4 is the number being added."
+            },
+            {
+              "answer": "7(y + 4)",
+              "feedback": "Here only y is multiplied by 7 first, then 4 is added to that product."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how writing 5p instead of 5 × p keeps things neat and avoids mixing up a times sign with the letter x!"
+    },
+    {
+      "heading": "Watch the order: \"less than\" and \"quotient of\"",
+      "read": [
+        "Addition and multiplication work in either order, but **subtraction** and **division** do not! Flipping `10 − 3` into `3 − 10` or `12 ÷ 4` into `4 ÷ 12` gives a completely different answer.",
+        "Here is the #1 subtraction trap: **\"5 less than a number x\"** means you start with `x` and take away `5`: **`x − 5`** (NOT `5 − x`). Check with a real number: 5 less than 20 is `20 − 5 = 15`, not `5 − 20`. Phrases like **\"5 fewer than x\"** and **\"5 subtracted from x\"** also put `− 5` at the end. In contrast, **\"5 minus x\"** or **\"the difference of 5 and x\"** stays in left-to-right order: `5 − x`.",
+        "For division, **\"the quotient of n and 4\"** always puts the **first-named number on top** (dividend) and the **second-named number on bottom** (divisor): **`n/4`** or **`n ÷ 4`**."
+      ],
+      "model": {
+        "caption": "Order rules for subtraction and division phrases",
+        "rows": [
+          ["Word phrase", "What comes first?", "Expression"],
+          ["5 less than x", "Start with x, then subtract 5", "x − 5"],
+          ["5 minus x", "Keep written order", "5 − x"],
+          ["5 less than twice n", "Start with 2n, then subtract 5", "2n − 5"],
+          ["The quotient of n and 4", "First named (n) divided by second (4)", "n/4"],
+          ["The quotient of 4 and n", "First named (4) divided by second (n)", "4/n"]
+        ]
+      },
+      "example": {
+        "problem": "Write an algebraic expression for: \"5 less than twice a number m.\"",
+        "steps": [
+          {
+            "say": "Translate \"twice a number m\" as 2m.",
+            "why": "\"Twice\" means multiply by 2."
+          },
+          {
+            "say": "Notice the phrase says \"5 less than 2m.\"",
+            "why": "\"Less than\" means subtract 5 FROM 2m, so 2m goes first."
+          },
+          {
+            "say": "Write the expression: 2m − 5.",
+            "why": "Test with m = 10 to be sure: twice 10 is 20, and 5 less than 20 is 20 − 5 = 15. ✓"
+          }
+        ],
+        "answer": "2m − 5"
+      },
+      "try_it": [
+        {
+          "question": "Which expression represents \"7 less than four times a number w\"?",
+          "kind": "multiple_choice",
+          "choices": [
+            "4w − 7",
+            "7 − 4w",
+            "4(w − 7)",
+            "4w + 7"
+          ],
+          "answer": "4w − 7",
+          "hints": [
+            "First write \"four times a number w\" as 4w.",
+            "Test with w = 10: what is 7 less than 40? Put 4w first, then subtract 7."
+          ],
+          "solution": [
+            "\"Four times a number w\" is 4w.",
+            "\"7 less than 4w\" subtracts 7 from 4w: 4w − 7."
+          ],
+          "wrong": [
+            {
+              "answer": "7 − 4w",
+              "feedback": "\"7 less than 4w\" means starting with 4w and taking away 7, not starting with 7."
+            },
+            {
+              "answer": "4(w − 7)",
+              "feedback": "Only w is multiplied by 4 here; 4(w − 7) means \"4 times the difference of w and 7.\""
+            },
+            {
+              "answer": "4w + 7",
+              "feedback": "\"Less than\" means subtraction, not addition."
+            }
+          ]
+        },
+        {
+          "question": "Which expression represents \"the quotient of a number n and 6\"?",
+          "kind": "multiple_choice",
+          "choices": [
+            "n/6",
+            "6/n",
+            "6n",
+            "n − 6"
+          ],
+          "answer": "n/6",
+          "hints": [
+            "\"Quotient\" means division.",
+            "In \"the quotient of A and B,\" the first number A goes on top (A ÷ B)."
+          ],
+          "solution": [
+            "\"The quotient of n and 6\" divides the first-named number (n) by the second (6).",
+            "As a fraction, that is n/6 (or n ÷ 6)."
+          ],
+          "wrong": [
+            {
+              "answer": "6/n",
+              "feedback": "The order is flipped! \"The quotient of n and 6\" puts n on top and 6 on the bottom."
+            },
+            {
+              "answer": "6n",
+              "feedback": "6n means product (multiplication), while \"quotient\" means division."
+            },
+            {
+              "answer": "n − 6",
+              "feedback": "\"Difference\" means subtraction; \"quotient\" means division."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you see \"less than,\" test it in your head with 20! Saying \"5 less than 20\" immediately reminds you that the 5 goes after the minus sign."
+    },
+    {
+      "heading": "When a phrase needs parentheses",
+      "read": [
+        "Sometimes an operation applies to a **whole sum or difference**, rather than a single number. Compare these two phrases: \"5 more than twice x\" is `2x + 5`, because you double `x` first and then add `5`. But **\"twice the sum of x and 5\"** means you add `x + 5` first and then double the entire sum: **`2(x + 5)`**.",
+        "Look for clue patterns like **\"times the sum of …\"**, **\"times the difference of …\"**, or **\"the sum of … divided by …\"**. Whenever a multiplier or divisor acts on a \"sum\" or \"difference,\" wrap that sum or difference in **parentheses**.",
+        "When dividing a sum or difference, parentheses keep the division bar clear in plain text: \"the sum of k and 8, divided by 3\" is written **`(k + 8) ÷ 3`**."
+      ],
+      "model": {
+        "caption": "Parentheses or no parentheses?",
+        "rows": [
+          ["Word phrase", "Grouping needed?", "Expression"],
+          ["5 more than twice x", "No — double x, then add 5", "2x + 5"],
+          ["Twice the sum of x and 5", "Yes — add x and 5 first, then double", "2(x + 5)"],
+          ["3 times the difference of y and 4", "Yes — subtract 4 from y first, then multiply by 3", "3(y − 4)"],
+          ["The sum of k and 8, divided by 3", "Yes — add k and 8 first, then divide by 3", "(k + 8) ÷ 3"]
+        ]
+      },
+      "example": {
+        "problem": "Write an algebraic expression for: \"4 times the difference of a number r and 3.\"",
+        "steps": [
+          {
+            "say": "Translate \"the difference of a number r and 3\" as r − 3.",
+            "why": "\"Difference of A and B\" keeps the written order: A − B."
+          },
+          {
+            "say": "Wrap r − 3 in parentheses because 4 multiplies the entire difference: (r − 3).",
+            "why": "Without parentheses, 4 would multiply only r."
+          },
+          {
+            "say": "Put 4 in front of the parentheses: 4(r − 3).",
+            "why": "In algebra, a number right before parentheses means multiply."
+          }
+        ],
+        "answer": "4(r − 3)"
+      },
+      "try_it": [
+        {
+          "question": "Which expression represents \"three times the sum of a number c and 10\"?",
+          "kind": "multiple_choice",
+          "choices": [
+            "3(c + 10)",
+            "3c + 10",
+            "3 + c + 10",
+            "c ÷ 3 + 10"
+          ],
+          "answer": "3(c + 10)",
+          "hints": [
+            "Write \"the sum of a number c and 10\" first.",
+            "Wrap that sum in parentheses so 3 multiplies the entire sum."
+          ],
+          "solution": [
+            "\"The sum of c and 10\" is (c + 10).",
+            "\"Three times\" that sum is 3(c + 10)."
+          ],
+          "wrong": [
+            {
+              "answer": "3c + 10",
+              "feedback": "Without parentheses, 3 multiplies only c, not the sum of c and 10."
+            },
+            {
+              "answer": "3 + c + 10",
+              "feedback": "\"Three times\" means multiply by 3, not add 3."
+            },
+            {
+              "answer": "c ÷ 3 + 10",
+              "feedback": "\"Three times\" means multiply by 3, not divide by 3."
+            }
+          ]
+        },
+        {
+          "question": "Which expression represents \"the difference of 20 and a number t, divided by 5\"?",
+          "kind": "multiple_choice",
+          "choices": [
+            "(20 − t) ÷ 5",
+            "20 − t ÷ 5",
+            "(t − 20) ÷ 5",
+            "5 ÷ (20 − t)"
+          ],
+          "answer": "(20 − t) ÷ 5",
+          "hints": [
+            "\"The difference of 20 and t\" keeps the order 20 − t.",
+            "Put parentheses around 20 − t so the entire difference is divided by 5."
+          ],
+          "solution": [
+            "\"The difference of 20 and t\" is (20 − t).",
+            "Dividing that entire difference by 5 gives (20 − t) ÷ 5."
+          ],
+          "wrong": [
+            {
+              "answer": "20 − t ÷ 5",
+              "feedback": "Without parentheses, only t gets divided by 5 instead of the entire difference."
+            },
+            {
+              "answer": "(t − 20) ÷ 5",
+              "feedback": "Check the order: \"the difference of 20 and t\" means 20 − t, not t − 20."
+            },
+            {
+              "answer": "5 ÷ (20 − t)",
+              "feedback": "The difference comes first and is divided by 5, so 5 goes after the division sign."
+            }
+          ]
+        }
+      ],
+      "mentor": "Parentheses are like a box around a group—whenever a phrase says \"times the sum\" or \"the difference divided by,\" put that box around the sum or difference!"
+    }
+  ],
+  "mistake": {
+    "problem": "Elena translated \"6 less than three times a number x\" as 6 − 3x.",
+    "work": [
+      "Read \"6\" first → write 6",
+      "Read \"less than\" → write −",
+      "Read \"three times a number x\" → write 3x",
+      "Result: 6 − 3x"
+    ],
+    "what_went_wrong": "Elena translated strictly from left to right and flipped the subtraction. \"6 less than 3x\" means you start with 3x and take 6 away from it, not the other way around.",
+    "fix": "Put 3x first and subtract 6: 3x − 6. Testing a number catches this fast: if x = 10, then three times 10 is 30, and 6 less than 30 is 24. Elena's 6 − 30 would be negative!"
+  },
+  "summary": [
+    "Write products neatly without ×: write 5n instead of 5 × n, with the coefficient in front of the variable.",
+    "Watch order in subtraction and division: \"5 less than x\" is x − 5 (not 5 − x), and \"the quotient of n and 4\" puts the first number on top as n/4.",
+    "Use parentheses when an operation applies to a whole sum or difference, such as 2(x + 5) for \"twice the sum of x and 5.\""
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Which expression represents \"11 less than a number g\"?",
+      "kind": "multiple_choice",
+      "choices": [
+        "g − 11",
+        "11 − g",
+        "g + 11",
+        "11g"
+      ],
+      "answer": "g − 11",
+      "hints": [
+        "\"11 less than g\" means start with g and subtract 11.",
+        "Test with g = 20: what is 11 less than 20?"
+      ],
+      "solution": [
+        "Starting with g and taking away 11 gives g − 11."
+      ],
+      "wrong": [
+        {
+          "answer": "11 − g",
+          "feedback": "\"11 less than g\" switches the order: start with g, then subtract 11."
+        },
+        {
+          "answer": "g + 11",
+          "feedback": "\"Less than\" means subtract, not add."
+        },
+        {
+          "answer": "11g",
+          "feedback": "11g means 11 times g, not 11 less than g."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which expression represents \"the quotient of 18 and a number h\"?",
+      "kind": "multiple_choice",
+      "choices": [
+        "18/h",
+        "h/18",
+        "18h",
+        "18 − h"
+      ],
+      "answer": "18/h",
+      "hints": [
+        "\"Quotient\" means division.",
+        "In \"the quotient of A and B,\" the first number A is the dividend (top) and B is the divisor (bottom)."
+      ],
+      "solution": [
+        "\"The quotient of 18 and h\" puts 18 on top and h on the bottom: 18/h (or 18 ÷ h)."
+      ],
+      "wrong": [
+        {
+          "answer": "h/18",
+          "feedback": "Check the order: 18 is named first, so 18 is divided by h."
+        },
+        {
+          "answer": "18h",
+          "feedback": "\"Quotient\" means division, while 18h is multiplication."
+        },
+        {
+          "answer": "18 − h",
+          "feedback": "\"Quotient\" means division, not subtraction."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which expression represents \"9 less than 5 times a number y\"?",
+      "kind": "multiple_choice",
+      "choices": [
+        "5y − 9",
+        "9 − 5y",
+        "5(y − 9)",
+        "9y − 5"
+      ],
+      "answer": "5y − 9",
+      "hints": [
+        "Write \"5 times a number y\" first as 5y.",
+        "\"9 less than\" puts − 9 at the end."
+      ],
+      "solution": [
+        "\"5 times a number y\" is 5y.",
+        "\"9 less than 5y\" subtracts 9 from 5y: 5y − 9."
+      ],
+      "wrong": [
+        {
+          "answer": "9 − 5y",
+          "feedback": "\"9 less than 5y\" means start with 5y and subtract 9."
+        },
+        {
+          "answer": "5(y − 9)",
+          "feedback": "Only y is multiplied by 5 here; 5(y − 9) would be \"5 times the difference of y and 9.\""
+        },
+        {
+          "answer": "9y − 5",
+          "feedback": "Check which number multiplies y: the phrase says 5 times y, not 9 times y."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which expression represents \"4 times the sum of a number n and 7\"?",
+      "kind": "multiple_choice",
+      "choices": [
+        "4(n + 7)",
+        "4n + 7",
+        "4 + n + 7",
+        "7(n + 4)"
+      ],
+      "answer": "4(n + 7)",
+      "hints": [
+        "Write \"the sum of n and 7\" inside parentheses.",
+        "Multiply the entire sum by 4."
+      ],
+      "solution": [
+        "\"The sum of n and 7\" is (n + 7).",
+        "Multiplying that whole sum by 4 gives 4(n + 7)."
+      ],
+      "wrong": [
+        {
+          "answer": "4n + 7",
+          "feedback": "Without parentheses, 4 multiplies only n instead of the sum of n and 7."
+        },
+        {
+          "answer": "4 + n + 7",
+          "feedback": "\"4 times\" means multiply by 4, not add 4."
+        },
+        {
+          "answer": "7(n + 4)",
+          "feedback": "The sum is n and 7, and the multiplier in front is 4."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "At a local pet shelter, there are d dogs. The number of cats is 3 more than twice the number of dogs. Which expression shows the number of cats?",
+      "kind": "multiple_choice",
+      "choices": [
+        "2d + 3",
+        "3d + 2",
+        "2(d + 3)",
+        "2d − 3"
+      ],
+      "answer": "2d + 3",
+      "hints": [
+        "First represent \"twice the number of dogs.\"",
+        "Then add 3 for \"3 more than\" that amount."
+      ],
+      "solution": [
+        "Twice the number of dogs is 2d.",
+        "3 more than 2d is 2d + 3."
+      ],
+      "wrong": [
+        {
+          "answer": "3d + 2",
+          "feedback": "\"Twice\" means 2 times d, and 3 is the amount added."
+        },
+        {
+          "answer": "2(d + 3)",
+          "feedback": "You double the number of dogs first and then add 3, so d + 3 does not belong in parentheses."
+        },
+        {
+          "answer": "2d − 3",
+          "feedback": "\"More than\" means add 3, not subtract 3."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A baker makes c cookies in the morning and 12 fewer than three times that many in the afternoon. Which expression shows how many cookies she makes in the afternoon?",
+      "kind": "multiple_choice",
+      "choices": [
+        "3c − 12",
+        "12 − 3c",
+        "3(c − 12)",
+        "3c + 12"
+      ],
+      "answer": "3c − 12",
+      "hints": [
+        "First write \"three times\" the morning cookies (c).",
+        "\"12 fewer than\" works the same way as \"12 less than\": subtract 12 at the end."
+      ],
+      "solution": [
+        "Three times the morning cookies is 3c.",
+        "12 fewer than 3c is 3c − 12."
+      ],
+      "wrong": [
+        {
+          "answer": "12 − 3c",
+          "feedback": "\"12 fewer than 3c\" means start with 3c and subtract 12, not 12 minus 3c."
+        },
+        {
+          "answer": "3(c − 12)",
+          "feedback": "Subtract 12 after tripling c, not before tripling."
+        },
+        {
+          "answer": "3c + 12",
+          "feedback": "\"Fewer than\" means subtract 12, not add 12."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Four friends split the cost of a $24 pizza and m dollars worth of drinks equally. Which expression shows how many dollars each friend pays?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(24 + m) ÷ 4",
+        "24 + m ÷ 4",
+        "4 ÷ (24 + m)",
+        "4(24 + m)"
+      ],
+      "answer": "(24 + m) ÷ 4",
+      "hints": [
+        "First find the total bill for the pizza and drinks together.",
+        "Wrap the total bill in parentheses before dividing by the 4 friends."
+      ],
+      "solution": [
+        "Total cost of pizza and drinks: (24 + m).",
+        "Split equally among 4 friends: (24 + m) ÷ 4."
+      ],
+      "wrong": [
+        {
+          "answer": "24 + m ÷ 4",
+          "feedback": "Without parentheses, only the drinks (m) are divided by 4, leaving one friend paying for the whole $24 pizza!"
+        },
+        {
+          "answer": "4 ÷ (24 + m)",
+          "feedback": "Divide the total cost by 4 friends, not 4 by the total cost."
+        },
+        {
+          "answer": "4(24 + m)",
+          "feedback": "Splitting a bill equally means dividing by 4, not multiplying by 4."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "How are the expressions 2(n + 5) and 2n + 5 different when written in words?",
+      "kind": "multiple_choice",
+      "choices": [
+        "2(n + 5) means \"twice the sum of n and 5,\" while 2n + 5 means \"5 more than twice n.\"",
+        "2(n + 5) means \"5 more than twice n,\" while 2n + 5 means \"twice the sum of n and 5.\"",
+        "They mean the exact same thing because both have 2, n, and 5.",
+        "2(n + 5) means divide n + 5 by 2, while 2n + 5 means multiply n by 2."
+      ],
+      "answer": "2(n + 5) means \"twice the sum of n and 5,\" while 2n + 5 means \"5 more than twice n.\"",
+      "hints": [
+        "Look at what happens first in 2(n + 5) versus 2n + 5.",
+        "In 2(n + 5), parentheses make you find the sum n + 5 first, then multiply by 2."
+      ],
+      "solution": [
+        "In 2(n + 5), you add n and 5 first (the sum of n and 5), then double it.",
+        "In 2n + 5, you double n first (twice n), then add 5 (5 more than twice n)."
+      ],
+      "wrong": [
+        {
+          "answer": "2(n + 5) means \"5 more than twice n,\" while 2n + 5 means \"twice the sum of n and 5.\"",
+          "feedback": "That swaps the two descriptions! Parentheses around n + 5 mean you take the sum first."
+        },
+        {
+          "answer": "They mean the exact same thing because both have 2, n, and 5.",
+          "feedback": "Test n = 10: 2(10 + 5) = 30, while 2(10) + 5 = 25. Parentheses change the value!"
+        },
+        {
+          "answer": "2(n + 5) means divide n + 5 by 2, while 2n + 5 means multiply n by 2.",
+          "feedback": "A number right outside parentheses means multiply, not divide."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Marcus wrote 10 − m for \"10 less than a number m.\" Which explanation tells why Marcus is wrong?",
+      "kind": "multiple_choice",
+      "choices": [
+        "\"10 less than m\" means start with m and subtract 10, so it should be m − 10.",
+        "\"10 less than m\" is an inequality and should be written 10 < m.",
+        "\"10 less than m\" means add 10 to m, so it should be m + 10.",
+        "The variable should always come last in every subtraction expression."
+      ],
+      "answer": "\"10 less than m\" means start with m and subtract 10, so it should be m − 10.",
+      "hints": [
+        "Try a number for m, like m = 25. What is 10 less than 25?",
+        "Notice whether 10 − 25 or 25 − 10 gives the right answer."
+      ],
+      "solution": [
+        "For m = 25, 10 less than 25 is 25 − 10 = 15.",
+        "Starting with m and subtracting 10 gives m − 10, not 10 − m."
+      ],
+      "wrong": [
+        {
+          "answer": "\"10 less than m\" is an inequality and should be written 10 < m.",
+          "feedback": "\"10 IS less than m\" is an inequality (10 < m), whereas \"10 less than m\" is a subtraction expression."
+        },
+        {
+          "answer": "\"10 less than m\" means add 10 to m, so it should be m + 10.",
+          "feedback": "\"Less than\" means subtract, not add."
+        },
+        {
+          "answer": "The variable should always come last in every subtraction expression.",
+          "feedback": "Where the variable goes depends on the phrase: \"m minus 10\" puts m first, while \"10 minus m\" puts m last."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Without evaluating, how does 3 × (45 + 18) compare to 45 + 18?",
+      "kind": "multiple_choice",
+      "choices": [
+        "It is 3 times as large as 45 + 18.",
+        "It is 3 more than 45 + 18.",
+        "It is one-third as large as 45 + 18.",
+        "It is 3 times 45, plus 18."
+      ],
+      "answer": "It is 3 times as large as 45 + 18.",
+      "hints": [
+        "Notice that (45 + 18) is inside parentheses and multiplied by 3.",
+        "What does multiplying any quantity by 3 do to its size?"
+      ],
+      "solution": [
+        "Multiplying the entire sum (45 + 18) by 3 makes the value 3 times as large as (45 + 18)."
+      ],
+      "wrong": [
+        {
+          "answer": "It is 3 more than 45 + 18.",
+          "feedback": "The 3 is multiplied by (45 + 18), not added to it."
+        },
+        {
+          "answer": "It is one-third as large as 45 + 18.",
+          "feedback": "Multiplying by 3 makes it larger, not smaller."
+        },
+        {
+          "answer": "It is 3 times 45, plus 18.",
+          "feedback": "Because (45 + 18) is in parentheses, the 3 multiplies the 18 too, not only the 45."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Evaluate 4k − 7 when k = 6.",
+      "kind": "numeric",
+      "answer": "17",
+      "hints": [
+        "Substitute 6 for k: 4(6) − 7.",
+        "Multiply 4 × 6 before subtracting 7."
+      ],
+      "solution": [
+        "Replace k with 6: 4(6) − 7.",
+        "Multiply: 4 × 6 = 24.",
+        "Subtract: 24 − 7 = 17."
+      ],
+      "wrong": [
+        {
+          "answer": "39",
+          "feedback": "4k means 4 × k, not 46."
+        },
+        {
+          "answer": "3",
+          "feedback": "4k means 4 times k, not 4 + k."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A robotics team collects $12 from each of p sponsors, adds a $50 school grant, divides the total equally among 4 subteams, and then subtracts $8 from each subteam's share for registration. Which expression gives each subteam's remaining money in dollars?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(12p + 50) ÷ 4 − 8",
+        "12p + 50 ÷ 4 − 8",
+        "(12p + 50 − 8) ÷ 4",
+        "8 − (12p + 50) ÷ 4"
+      ],
+      "answer": "(12p + 50) ÷ 4 − 8",
+      "hints": [
+        "Write the team's total money before splitting: $12 per sponsor plus the $50 grant.",
+        "Divide that whole total by 4 first, then subtract $8 from each subteam's share."
+      ],
+      "solution": [
+        "Sponsor money plus grant: (12p + 50).",
+        "Divide the total equally among 4 subteams: (12p + 50) ÷ 4.",
+        "Subtract $8 from each subteam's share: (12p + 50) ÷ 4 − 8."
+      ],
+      "wrong": [
+        {
+          "answer": "12p + 50 ÷ 4 − 8",
+          "feedback": "Without parentheses around 12p + 50, only the $50 grant gets divided among the 4 subteams."
+        },
+        {
+          "answer": "(12p + 50 − 8) ÷ 4",
+          "feedback": "That subtracts $8 only once before dividing, instead of subtracting $8 from each subteam's share."
+        },
+        {
+          "answer": "8 − (12p + 50) ÷ 4",
+          "feedback": "Subtracting $8 from each subteam's share puts − 8 after the share, not 8 minus the share."
+        }
+      ]
+    }
+  ]
+}

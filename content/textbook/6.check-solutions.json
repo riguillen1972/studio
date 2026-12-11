@@ -1,0 +1,804 @@
+{
+  "version": 2,
+  "skill_id": "6.check-solutions",
+  "title": "Is It a Solution?",
+  "hook": "An amusement park ride requires riders' heights h (in inches) to satisfy h ≥ 48. Meanwhile, a pancake recipe uses 3b + 2 = 17 cups of flour for b batches, and you want to check whether b = 5 works. How can you test any number against an equation or inequality to know for sure if it's a solution?",
+  "goal": "I can check whether a number is a solution to an equation or inequality by substituting, and choose all solutions from a given set.",
+  "vocabulary": [
+    {
+      "term": "equation",
+      "meaning": "a math statement with an equals sign (=) showing two expressions have the same value",
+      "example": "4x − 3 = 17 is an equation."
+    },
+    {
+      "term": "inequality",
+      "meaning": "a math statement using <, >, ≤, or ≥ to compare two expressions",
+      "example": "2n + 1 < 15 is an inequality."
+    },
+    {
+      "term": "solution",
+      "meaning": "a number for the variable that makes an equation or inequality true when substituted",
+      "example": "x = 5 is a solution to 4x − 3 = 17 because 4(5) − 3 = 17."
+    },
+    {
+      "term": "solution set",
+      "meaning": "the group of all numbers from a given set that make an equation or inequality true",
+      "example": "From {2, 4, 6}, the solution set of x > 3 is {4, 6}."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "What number replaces ? to make ? − 18 = 25 true?",
+      "kind": "numeric",
+      "answer": "43",
+      "hints": [
+        "When 18 is subtracted from the unknown number, 25 is left.",
+        "Add 25 + 18 to find the starting number."
+      ],
+      "solution": [
+        "To undo subtracting 18, add 18 to 25: 25 + 18 = 43.",
+        "Check: 43 − 18 = 25. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "7 − 18 doesn't equal 25. Since 18 was subtracted, add 25 + 18."
+        },
+        {
+          "answer": "33",
+          "feedback": "Check the tens digit when adding 25 + 18: 5 + 8 = 13, which carries 1 ten."
+        }
+      ]
+    },
+    {
+      "question": "Evaluate 3y + 7 when y = 6.",
+      "kind": "numeric",
+      "answer": "25",
+      "hints": [
+        "Substitute 6 for y: 3(6) + 7.",
+        "Multiply 3 × 6 first, then add 7."
+      ],
+      "solution": [
+        "Substitute 6 for y: 3(6) + 7.",
+        "Multiply: 3 × 6 = 18.",
+        "Add: 18 + 7 = 25."
+      ],
+      "wrong": [
+        {
+          "answer": "43",
+          "feedback": "3y means 3 × y, not placing 3 and 6 side by side to make 36."
+        },
+        {
+          "answer": "39",
+          "feedback": "Multiply 3 × 6 before adding 7."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Testing numbers in an equation",
+      "read": [
+        "An **equation** is like a statement that can be **true** or **false** depending on what number you put in for the variable. Plugging in `5` might make both sides equal, while plugging in `4` might make them unequal.",
+        "To test whether a number is a **solution** to an equation, **substitute** that number for the variable, evaluate each side using the order of operations, and compare.",
+        "If the left side equals the right side, the statement is **true** and the number **is a solution**. If the two sides are different, the statement is **false** and the number is **not** a solution."
+      ],
+      "model": {
+        "caption": "Testing m = 4 and m = 6 in 5m − 3 = 27",
+        "rows": [
+          ["Number tested", "Evaluate left side", "Compare to right side (27)", "Solution?"],
+          ["m = 4", "5(4) − 3 = 20 − 3 = 17", "17 = 27 is False", "No"],
+          ["m = 6", "5(6) − 3 = 30 − 3 = 27", "27 = 27 is True", "Yes"]
+        ]
+      },
+      "example": {
+        "problem": "Is x = 7 a solution to 3x − 4 = 17?",
+        "steps": [
+          {
+            "say": "Substitute 7 for x on the left side: 3(7) − 4.",
+            "why": "Replace the variable with the number we are testing."
+          },
+          {
+            "say": "Multiply first, then subtract: 21 − 4 = 17.",
+            "why": "Order of operations multiplies before subtracting."
+          },
+          {
+            "say": "Compare both sides: 17 = 17, which is true.",
+            "why": "Because both sides have the exact same value, x = 7 is a solution."
+          }
+        ],
+        "answer": "Yes, x = 7 is a solution."
+      },
+      "try_it": [
+        {
+          "question": "Is y = 6 a solution to 4y + 5 = 29?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Yes, because 4(6) + 5 = 29",
+            "No, because 4(6) + 5 = 24",
+            "No, because 4 + 6 + 5 = 15",
+            "Yes, because 46 + 5 = 51"
+          ],
+          "answer": "Yes, because 4(6) + 5 = 29",
+          "hints": [
+            "Substitute 6 for y: 4(6) + 5.",
+            "Multiply 4 × 6 = 24, then add 5 and compare with 29."
+          ],
+          "solution": [
+            "Substitute y = 6: 4(6) + 5 = 24 + 5 = 29.",
+            "Since 29 = 29 is true, y = 6 is a solution."
+          ],
+          "wrong": [
+            {
+              "answer": "No, because 4(6) + 5 = 24",
+              "feedback": "4 × 6 = 24, and you still need to add the 5 to get 29."
+            },
+            {
+              "answer": "No, because 4 + 6 + 5 = 15",
+              "feedback": "4y means 4 × y, not 4 + y."
+            },
+            {
+              "answer": "Yes, because 46 + 5 = 51",
+              "feedback": "4y means multiply 4 by y, not place digits 4 and 6 next to each other; also 51 does not equal 29."
+            }
+          ]
+        },
+        {
+          "question": "Which number from the set {3, 5, 7, 9} is a solution to 6n − 8 = 34?",
+          "kind": "numeric",
+          "answer": "7",
+          "hints": [
+            "Plug each number from {3, 5, 7, 9} into 6n − 8 one at a time.",
+            "Check n = 5 (6 × 5 − 8 = 22). Now test the larger numbers in the set to see which gives 34."
+          ],
+          "solution": [
+            "n = 3: 6(3) − 8 = 10 ≠ 34",
+            "n = 5: 6(5) − 8 = 22 ≠ 34",
+            "n = 7: 6(7) − 8 = 42 − 8 = 34 ✓",
+            "n = 9: 6(9) − 8 = 46 ≠ 34",
+            "The solution is 7."
+          ],
+          "wrong": [
+            {
+              "answer": "3",
+              "feedback": "Check n = 3: 6(3) − 8 = 10, which is less than 34."
+            },
+            {
+              "answer": "5",
+              "feedback": "Check n = 5: 6(5) − 8 = 22, which is not 34. Try a larger number from the set."
+            },
+            {
+              "answer": "9",
+              "feedback": "Check n = 9: 6(9) − 8 = 46, which is too large."
+            }
+          ]
+        }
+      ],
+      "mentor": "Testing a solution is like checking a key in a lock: plug the number in, compute carefully, and see if both sides match!"
+    },
+    {
+      "heading": "Testing numbers in an inequality",
+      "read": [
+        "An **inequality** compares two expressions using `<` (less than), `>` (greater than), `≤` (less than or equal to), or `≥` (greater than or equal to). Testing a number works the same way: substitute, evaluate, and check if the comparison is **true** or **false**.",
+        "Pay special attention to the **boundary number** when both sides turn out equal! With **`<`** or **`>`**, equality is **false**—for example, `14 < 14` is **false** because 14 is not strictly less than 14.",
+        "With **`≤`** or **`≥`** (the line underneath means \"or equal to\"), equality is **true**—for example, `14 ≤ 14` is **true** because 14 is less than *or equal to* 14."
+      ],
+      "model": {
+        "caption": "How the four inequality symbols handle the boundary number",
+        "rows": [
+          ["Symbol", "Meaning", "Test x = 5", "True or false?"],
+          ["x < 5", "x is less than 5", "5 < 5", "False (not a solution)"],
+          ["x ≤ 5", "x is less than or equal to 5", "5 ≤ 5", "True (IS a solution)"],
+          ["x > 5", "x is greater than 5", "5 > 5", "False (not a solution)"],
+          ["x ≥ 5", "x is greater than or equal to 5", "5 ≥ 5", "True (IS a solution)"]
+        ]
+      },
+      "example": {
+        "problem": "Is k = 4 a solution to 3k + 2 ≤ 14?",
+        "steps": [
+          {
+            "say": "Substitute k = 4 into the left side: 3(4) + 2.",
+            "why": "Evaluate the expression before comparing."
+          },
+          {
+            "say": "Multiply and add: 12 + 2 = 14.",
+            "why": "Left side equals 14."
+          },
+          {
+            "say": "Check the inequality: is 14 ≤ 14 true?",
+            "why": "≤ means \"less than or equal to,\" and since 14 equals 14, the inequality is true."
+          }
+        ],
+        "answer": "Yes, k = 4 is a solution."
+      },
+      "try_it": [
+        {
+          "question": "Is p = 8 a solution to 2p − 3 < 13?",
+          "kind": "multiple_choice",
+          "choices": [
+            "No, because 13 < 13 is false",
+            "Yes, because 2(8) − 3 = 13",
+            "Yes, because 13 ≤ 13 is true",
+            "No, because 2(8) − 3 = 19"
+          ],
+          "answer": "No, because 13 < 13 is false",
+          "hints": [
+            "Evaluate 2(8) − 3 first.",
+            "Look closely at the sign: < has NO line underneath it. Is 13 strictly less than 13?"
+          ],
+          "solution": [
+            "Substitute p = 8: 2(8) − 3 = 16 − 3 = 13.",
+            "Compare: 13 < 13 is false because 13 is equal to 13, not less than 13.",
+            "So p = 8 is NOT a solution."
+          ],
+          "wrong": [
+            {
+              "answer": "Yes, because 2(8) − 3 = 13",
+              "feedback": "Getting 13 on the left side means 13 < 13, which is false! Only ≤ includes the boundary 13."
+            },
+            {
+              "answer": "Yes, because 13 ≤ 13 is true",
+              "feedback": "Look at the problem's symbol: it uses <, not ≤."
+            },
+            {
+              "answer": "No, because 2(8) − 3 = 19",
+              "feedback": "Check the subtraction: 2(8) − 3 is 16 − 3 = 13, not 16 + 3."
+            }
+          ]
+        },
+        {
+          "question": "Which number from the set {2, 4, 6, 8} is a solution to 5x + 1 > 35?",
+          "kind": "numeric",
+          "answer": "8",
+          "hints": [
+            "Test each number from {2, 4, 6, 8} in 5x + 1.",
+            "Check x = 6 (5 × 6 + 1 = 31). What happens with a larger number from the set?"
+          ],
+          "solution": [
+            "x = 2: 5(2) + 1 = 11 > 35 (False)",
+            "x = 4: 5(4) + 1 = 21 > 35 (False)",
+            "x = 6: 5(6) + 1 = 31 > 35 (False)",
+            "x = 8: 5(8) + 1 = 41 > 35 (True!)",
+            "Only 8 is a solution."
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "Check x = 6: 5(6) + 1 = 31, and 31 is not greater than 35."
+            },
+            {
+              "answer": "4",
+              "feedback": "Check x = 4: 5(4) + 1 = 21, which is less than 35."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always pause at the boundary! The tiny line under ≤ or ≥ decides whether matching both sides counts as true or false."
+    },
+    {
+      "heading": "Finding all solutions from a given set",
+      "read": [
+        "An equation usually has at most one solution in a list of choices, while an **inequality** can have **several solutions** in the same set (or sometimes none at all!).",
+        "Don't stop as soon as you find one number that works! Test **every** number in the given set from smallest to largest, mark each one **True** or **False**, and collect all the True values into the **solution set**.",
+        "Writing a quick check table helps you see the pattern—usually once values cross the boundary, everything on one side is True and everything on the other side is False."
+      ],
+      "model": {
+        "caption": "Finding all solutions in {2, 4, 6, 8} for 3m − 4 ≥ 14",
+        "rows": [
+          ["Test value", "3m − 4", "Is it ≥ 14?", "Include in solution set?"],
+          ["m = 2", "3(2) − 4 = 2", "2 ≥ 14 (False)", "No"],
+          ["m = 4", "3(4) − 4 = 8", "8 ≥ 14 (False)", "No"],
+          ["m = 6", "3(6) − 4 = 14", "14 ≥ 14 (True)", "Yes"],
+          ["m = 8", "3(8) − 4 = 20", "20 ≥ 14 (True)", "Yes — solution set: {6, 8}"]
+        ]
+      },
+      "example": {
+        "problem": "Which numbers in the set {1, 3, 5, 7} are solutions to 4a − 5 < 15?",
+        "steps": [
+          {
+            "say": "Test a = 1: 4(1) − 5 = 4 − 5 = −1. Is −1 < 15? Yes (True).",
+            "why": "Any negative number is less than 15, so 1 is a solution."
+          },
+          {
+            "say": "Test a = 3: 4(3) − 5 = 12 − 5 = 7. Is 7 < 15? Yes (True).",
+            "why": "7 is less than 15, so 3 is a solution."
+          },
+          {
+            "say": "Test a = 5: 4(5) − 5 = 20 − 5 = 15. Is 15 < 15? No (False).",
+            "why": "The symbol is < (strictly less than), so 15 < 15 is false."
+          },
+          {
+            "say": "Test a = 7: 4(7) − 5 = 28 − 5 = 23. Is 23 < 15? No (False).",
+            "why": "23 is greater than 15, so 7 is not a solution."
+          }
+        ],
+        "answer": "{1, 3}"
+      },
+      "try_it": [
+        {
+          "question": "Which numbers from the set {2, 4, 6, 8} are solutions to 3x + 2 ≥ 20?",
+          "kind": "multiple_choice",
+          "choices": [
+            "{6, 8}",
+            "{8}",
+            "{4, 6, 8}",
+            "{2, 4}"
+          ],
+          "answer": "{6, 8}",
+          "hints": [
+            "Substitute each number into 3x + 2 and compare with 20.",
+            "Check x = 6 carefully: 3(6) + 2 = 20. Does 20 satisfy ≥ 20?"
+          ],
+          "solution": [
+            "x = 2: 3(2) + 2 = 8 ≥ 20 (False)",
+            "x = 4: 3(4) + 2 = 14 ≥ 20 (False)",
+            "x = 6: 3(6) + 2 = 20 ≥ 20 (True, because ≥ includes equal)",
+            "x = 8: 3(8) + 2 = 26 ≥ 20 (True)",
+            "Solution set: {6, 8}."
+          ],
+          "wrong": [
+            {
+              "answer": "{8}",
+              "feedback": "Don't leave out x = 6! Since 3(6) + 2 = 20 and the sign is ≥ (greater than or equal to), 6 also works."
+            },
+            {
+              "answer": "{4, 6, 8}",
+              "feedback": "Check x = 4: 3(4) + 2 = 14, which is less than 20."
+            },
+            {
+              "answer": "{2, 4}",
+              "feedback": "Those are the values that make 3x + 2 smaller than 20, not ≥ 20."
+            }
+          ]
+        },
+        {
+          "question": "Which numbers from {1/2, 1, 1 1/2, 2} are solutions to 4n − 1 ≤ 5?",
+          "kind": "multiple_choice",
+          "choices": [
+            "{1/2, 1, 1 1/2}",
+            "{1/2, 1}",
+            "{1 1/2, 2}",
+            "{1, 1 1/2, 2}"
+          ],
+          "answer": "{1/2, 1, 1 1/2}",
+          "hints": [
+            "Test each number: remember 4 × 1/2 = 2 and 4 × 1 1/2 = 6.",
+            "Check n = 1 1/2: 6 − 1 = 5. Is 5 ≤ 5 true?"
+          ],
+          "solution": [
+            "n = 1/2: 4(1/2) − 1 = 2 − 1 = 1 ≤ 5 (True)",
+            "n = 1: 4(1) − 1 = 4 − 1 = 3 ≤ 5 (True)",
+            "n = 1 1/2: 4(1 1/2) − 1 = 6 − 1 = 5 ≤ 5 (True)",
+            "n = 2: 4(2) − 1 = 8 − 1 = 7 ≤ 5 (False)",
+            "Solution set: {1/2, 1, 1 1/2}."
+          ],
+          "wrong": [
+            {
+              "answer": "{1/2, 1}",
+              "feedback": "Check n = 1 1/2: 4(1 1/2) − 1 = 5, and ≤ includes \"equal to,\" so 5 ≤ 5 is true!"
+            },
+            {
+              "answer": "{1 1/2, 2}",
+              "feedback": "Check n = 2: 4(2) − 1 = 7, which is greater than 5; also check 1/2 and 1."
+            },
+            {
+              "answer": "{1, 1 1/2, 2}",
+              "feedback": "Test both ends: 1/2 gives 1 ≤ 5 (True), while 2 gives 7 ≤ 5 (False)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Checking every item in the set takes only a few seconds and catches both fractions and boundary numbers!"
+    }
+  ],
+  "mistake": {
+    "problem": "Nadia checked whether x = 5 is a solution to 2x + 4 < 14.",
+    "work": [
+      "Substitute x = 5: 2(5) + 4 = 10 + 4 = 14.",
+      "14 matches 14!",
+      "Answer: Yes, x = 5 is a solution."
+    ],
+    "what_went_wrong": "Nadia saw both sides equal 14 and treated < like an equals sign. But 14 < 14 is FALSE because 14 is not strictly less than 14.",
+    "fix": "Because the inequality uses < (with no \"or equal to\" line), x = 5 is NOT a solution. Only if the sign were ≤ or = would 14 on the left side make x = 5 a solution."
+  },
+  "summary": [
+    "To check if a number is a solution to an equation or inequality, substitute it for the variable, evaluate using the order of operations, and test if the statement is true.",
+    "At the boundary where both sides are equal, < and > are FALSE, while =, ≤, and ≥ are TRUE.",
+    "When choosing solutions from a given set, test every number in the set—inequalities often have more than one solution."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Which number from the set {4, 6, 8, 10} is a solution to 5x − 7 = 33?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "Substitute each choice into 5x − 7.",
+        "Which multiple of 5 minus 7 gives 33? (Think: 40 − 7 = 33.)"
+      ],
+      "solution": [
+        "x = 4: 5(4) − 7 = 13 ≠ 33",
+        "x = 6: 5(6) − 7 = 23 ≠ 33",
+        "x = 8: 5(8) − 7 = 40 − 7 = 33 ✓",
+        "x = 10: 5(10) − 7 = 43 ≠ 33",
+        "Answer: 8."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "5(6) − 7 = 23, which is too small."
+        },
+        {
+          "answer": "10",
+          "feedback": "5(10) − 7 = 43, which is too large."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which number from the set {3, 6, 9, 12} is a solution to n/3 + 4 = 7?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "Divide each test number by 3, then add 4.",
+        "What number divided by 3 equals 3, so that 3 + 4 = 7?"
+      ],
+      "solution": [
+        "n = 3: 3/3 + 4 = 1 + 4 = 5 ≠ 7",
+        "n = 6: 6/3 + 4 = 2 + 4 = 6 ≠ 7",
+        "n = 9: 9/3 + 4 = 3 + 4 = 7 ✓",
+        "n = 12: 12/3 + 4 = 4 + 4 = 8 ≠ 7",
+        "Answer: 9."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "6/3 + 4 = 2 + 4 = 6, not 7."
+        },
+        {
+          "answer": "12",
+          "feedback": "12/3 + 4 = 4 + 4 = 8, which is 1 too high."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which numbers from the set {1, 3, 5, 7} are solutions to 4m − 2 > 14?",
+      "kind": "multiple_choice",
+      "choices": [
+        "{5, 7}",
+        "{3, 5, 7}",
+        "{7}",
+        "{1, 3}"
+      ],
+      "answer": "{5, 7}",
+      "hints": [
+        "Evaluate 4m − 2 for each number in {1, 3, 5, 7}.",
+        "Check m = 3: 4(3) − 2 = 10. Is 10 > 14?"
+      ],
+      "solution": [
+        "m = 1: 4(1) − 2 = 2 > 14 (False)",
+        "m = 3: 4(3) − 2 = 10 > 14 (False)",
+        "m = 5: 4(5) − 2 = 18 > 14 (True)",
+        "m = 7: 4(7) − 2 = 26 > 14 (True)",
+        "Solution set: {5, 7}."
+      ],
+      "wrong": [
+        {
+          "answer": "{3, 5, 7}",
+          "feedback": "Check m = 3: 4(3) − 2 = 10, which is less than 14."
+        },
+        {
+          "answer": "{7}",
+          "feedback": "Check m = 5 too: 4(5) − 2 = 18, which is greater than 14."
+        },
+        {
+          "answer": "{1, 3}",
+          "feedback": "1 and 3 make 4m − 2 smaller than 14, not greater than 14."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which numbers from the set {0, 2, 4, 6} are solutions to 15 − 2k ≥ 7?",
+      "kind": "multiple_choice",
+      "choices": [
+        "{0, 2, 4}",
+        "{0, 2}",
+        "{4, 6}",
+        "{6}"
+      ],
+      "answer": "{0, 2, 4}",
+      "hints": [
+        "Subtracting a larger 2k makes 15 − 2k smaller.",
+        "Check k = 4 carefully: 15 − 2(4) = 7. Does 7 satisfy ≥ 7?"
+      ],
+      "solution": [
+        "k = 0: 15 − 0 = 15 ≥ 7 (True)",
+        "k = 2: 15 − 4 = 11 ≥ 7 (True)",
+        "k = 4: 15 − 8 = 7 ≥ 7 (True, because ≥ includes equal)",
+        "k = 6: 15 − 12 = 3 ≥ 7 (False)",
+        "Solution set: {0, 2, 4}."
+      ],
+      "wrong": [
+        {
+          "answer": "{0, 2}",
+          "feedback": "Check k = 4: 15 − 8 = 7, and 7 ≥ 7 is true because ≥ includes equality."
+        },
+        {
+          "answer": "{4, 6}",
+          "feedback": "As k gets bigger, 15 − 2k gets smaller. Test k = 0, 2, and 6 again."
+        },
+        {
+          "answer": "{6}",
+          "feedback": "For k = 6, 15 − 12 = 3, which is NOT greater than or equal to 7."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A roller coaster requires riders' height h (in inches) to satisfy h ≥ 52. Which heights from {49, 51, 52, 55} are allowed to ride?",
+      "kind": "multiple_choice",
+      "choices": [
+        "{52, 55}",
+        "{55}",
+        "{51, 52, 55}",
+        "{49, 51}"
+      ],
+      "answer": "{52, 55}",
+      "hints": [
+        "Read h ≥ 52: height must be 52 inches or taller.",
+        "Does exactly 52 inches satisfy ≥ 52?"
+      ],
+      "solution": [
+        "49 ≥ 52 (False) and 51 ≥ 52 (False).",
+        "52 ≥ 52 (True) and 55 ≥ 52 (True).",
+        "Allowed heights: {52, 55}."
+      ],
+      "wrong": [
+        {
+          "answer": "{55}",
+          "feedback": "52 ≥ 52 is true! Someone who is exactly 52 inches tall meets \"at least 52 inches.\""
+        },
+        {
+          "answer": "{51, 52, 55}",
+          "feedback": "51 is less than 52, so 51 ≥ 52 is false."
+        },
+        {
+          "answer": "{49, 51}",
+          "feedback": "Those heights are under the 52-inch minimum."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "An elevator carries 750 pounds of stage gear plus p people weighing 150 pounds each. Its safety limit is 750 + 150p ≤ 1,200. Which numbers of people from {2, 3, 4, 5} keep the elevator within its limit?",
+      "kind": "multiple_choice",
+      "choices": [
+        "{2, 3}",
+        "{2}",
+        "{3, 4, 5}",
+        "{4, 5}"
+      ],
+      "answer": "{2, 3}",
+      "hints": [
+        "Substitute each number of people for p in 750 + 150p.",
+        "For p = 3, 750 + 450 = 1,200. Does 1,200 ≤ 1,200 stay within the limit?"
+      ],
+      "solution": [
+        "p = 2: 750 + 300 = 1,050 ≤ 1,200 (True)",
+        "p = 3: 750 + 450 = 1,200 ≤ 1,200 (True)",
+        "p = 4: 750 + 600 = 1,350 ≤ 1,200 (False)",
+        "p = 5: 750 + 750 = 1,500 ≤ 1,200 (False)",
+        "Safe counts: {2, 3}."
+      ],
+      "wrong": [
+        {
+          "answer": "{2}",
+          "feedback": "Check p = 3: 750 + 150(3) = 1,200, and ≤ 1,200 allows a total of 1,200 pounds."
+        },
+        {
+          "answer": "{3, 4, 5}",
+          "feedback": "4 or 5 people put the total weight above 1,200 pounds."
+        },
+        {
+          "answer": "{4, 5}",
+          "feedback": "Those counts go over the 1,200-pound limit."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school band sells raffle tickets for $6 each and spends $18 on prizes. They want a profit of more than $90, shown by 6t − 18 > 90. Which ticket counts from {15, 18, 20, 22} meet their goal?",
+      "kind": "multiple_choice",
+      "choices": [
+        "{20, 22}",
+        "{18, 20, 22}",
+        "{22}",
+        "{15, 18}"
+      ],
+      "answer": "{20, 22}",
+      "hints": [
+        "Substitute each value of t into 6t − 18 and compare with 90.",
+        "Check t = 18: 6(18) − 18 = 90. Is 90 strictly MORE than 90?"
+      ],
+      "solution": [
+        "t = 15: 6(15) − 18 = 90 − 18 = 72 > 90 (False)",
+        "t = 18: 6(18) − 18 = 108 − 18 = 90 > 90 (False, because > does not include 90)",
+        "t = 20: 6(20) − 18 = 120 − 18 = 102 > 90 (True)",
+        "t = 22: 6(22) − 18 = 132 − 18 = 114 > 90 (True)",
+        "Goal met by: {20, 22}."
+      ],
+      "wrong": [
+        {
+          "answer": "{18, 20, 22}",
+          "feedback": "For t = 18, profit is exactly $90, which is not strictly more than $90 (90 > 90 is false)."
+        },
+        {
+          "answer": "{22}",
+          "feedback": "Check t = 20 too: 6(20) − 18 = 102, which is greater than 90."
+        },
+        {
+          "answer": "{15, 18}",
+          "feedback": "Those ticket counts give $72 and $90, neither of which is more than $90."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "When you substitute x = 6 into 3x + 1 ≤ 19, you get 19 ≤ 19. Why does that make x = 6 a solution?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The symbol ≤ means \"less than or equal to,\" and 19 equals 19.",
+        "Any time both sides are equal, every inequality symbol (<, >, ≤, ≥) is true.",
+        "Because 3(6) = 18, and 18 is less than 19.",
+        "Because x = 6 is a whole number."
+      ],
+      "answer": "The symbol ≤ means \"less than or equal to,\" and 19 equals 19.",
+      "hints": [
+        "Look at the two parts of the symbol ≤: < and =.",
+        "If either \"less than\" OR \"equal to\" holds, is ≤ true?"
+      ],
+      "solution": [
+        "The symbol ≤ combines < and = to mean \"less than or equal to.\"",
+        "Since 19 = 19 is true, 19 ≤ 19 is true, so x = 6 is a solution."
+      ],
+      "wrong": [
+        {
+          "answer": "Any time both sides are equal, every inequality symbol (<, >, ≤, ≥) is true.",
+          "feedback": "19 < 19 and 19 > 19 are both FALSE; only ≤ and ≥ allow equality."
+        },
+        {
+          "answer": "Because 3(6) = 18, and 18 is less than 19.",
+          "feedback": "You must evaluate the entire left side (3x + 1 = 19) before comparing with 19."
+        },
+        {
+          "answer": "Because x = 6 is a whole number.",
+          "feedback": "Being a whole number doesn't make it a solution—only making the statement true does."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why can 2x > 10 have more than one solution in the set {3, 5, 7, 9}, while 2x = 10 has only one?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Many numbers make 2x larger than 10, while only one number makes 2x equal to 10.",
+        "Inequalities always include every number in any given set.",
+        "Equations cannot be checked by substituting numbers from a set.",
+        "Because 2x > 10 has two variables and 2x = 10 has one."
+      ],
+      "answer": "Many numbers make 2x larger than 10, while only one number makes 2x equal to 10.",
+      "hints": [
+        "Test 5, 7, and 9 in 2x = 10 and in 2x > 10.",
+        "How many values give a product equal to 10 versus greater than 10?"
+      ],
+      "solution": [
+        "In 2x = 10, only x = 5 produces 10.",
+        "In 2x > 10, any number above 5 (such as 7 and 9) makes 2x larger than 10."
+      ],
+      "wrong": [
+        {
+          "answer": "Inequalities always include every number in any given set.",
+          "feedback": "In {3, 5, 7, 9}, x = 3 gives 6 > 10 (False) and x = 5 gives 10 > 10 (False)."
+        },
+        {
+          "answer": "Equations cannot be checked by substituting numbers from a set.",
+          "feedback": "Both equations and inequalities are checked the exact same way—by substituting and checking truth."
+        },
+        {
+          "answer": "Because 2x > 10 has two variables and 2x = 10 has one.",
+          "feedback": "Both have the same single variable, x."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "What number replaces ? to make 72 ÷ ? = 9 true?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "Think of the matching multiplication fact: 9 × ? = 72.",
+        "Count by 9s or divide 72 ÷ 9."
+      ],
+      "solution": [
+        "72 ÷ 9 = 8.",
+        "Check: 72 ÷ 8 = 9. ✓"
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "Check 7 × 9 = 63, which is less than 72."
+        },
+        {
+          "answer": "9",
+          "feedback": "9 × 9 = 81, which is more than 72."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Evaluate 2a^2 + 3 when a = 4.",
+      "kind": "numeric",
+      "answer": "35",
+      "hints": [
+        "Substitute 4 for a: 2(4^2) + 3.",
+        "Evaluate the exponent 4^2 = 16 before multiplying by 2."
+      ],
+      "solution": [
+        "Exponent: 4^2 = 16.",
+        "Multiply: 2 × 16 = 32.",
+        "Add: 32 + 3 = 35."
+      ],
+      "wrong": [
+        {
+          "answer": "67",
+          "feedback": "Square only a (4^2 = 16) before multiplying by 2, rather than squaring 2 × 4 = 8."
+        },
+        {
+          "answer": "19",
+          "feedback": "4^2 means 4 × 4 = 16, not 4 × 2 = 8."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Which numbers from the set {1/2, 1, 1 1/2, 2, 2 1/2} are solutions to BOTH inequalities: 6w − 3 < 9 AND 2w + 1 ≥ 3?",
+      "kind": "multiple_choice",
+      "choices": [
+        "{1, 1 1/2}",
+        "{1/2, 1, 1 1/2}",
+        "{1, 1 1/2, 2}",
+        "{1 1/2}"
+      ],
+      "answer": "{1, 1 1/2}",
+      "hints": [
+        "A number belongs only if it makes BOTH inequalities true.",
+        "Test w = 1/2 in the second inequality (2(1/2) + 1 = 2 ≥ 3?), and test w = 2 in the first inequality (6(2) − 3 = 9 < 9?)."
+      ],
+      "solution": [
+        "w = 1/2: 6(1/2) − 3 = 0 < 9 (True), but 2(1/2) + 1 = 2 ≥ 3 (False).",
+        "w = 1: 6(1) − 3 = 3 < 9 (True) AND 2(1) + 1 = 3 ≥ 3 (True).",
+        "w = 1 1/2: 6(1 1/2) − 3 = 6 < 9 (True) AND 2(1 1/2) + 1 = 4 ≥ 3 (True).",
+        "w = 2: 6(2) − 3 = 9 < 9 (False).",
+        "w = 2 1/2: 6(2 1/2) − 3 = 12 < 9 (False).",
+        "Only {1, 1 1/2} makes both true."
+      ],
+      "wrong": [
+        {
+          "answer": "{1/2, 1, 1 1/2}",
+          "feedback": "Test w = 1/2 in 2w + 1 ≥ 3: 2(1/2) + 1 = 2, which is not ≥ 3."
+        },
+        {
+          "answer": "{1, 1 1/2, 2}",
+          "feedback": "Test w = 2 in 6w − 3 < 9: 6(2) − 3 = 9, and 9 < 9 is false!"
+        },
+        {
+          "answer": "{1 1/2}",
+          "feedback": "Check w = 1 too: 6(1) − 3 = 3 < 9 (True) AND 2(1) + 1 = 3 ≥ 3 (True)."
+        }
+      ]
+    }
+  ]
+}
