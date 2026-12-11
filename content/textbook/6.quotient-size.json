@@ -1,0 +1,777 @@
+{
+  "version": 2,
+  "skill_id": "6.quotient-size",
+  "title": "Predict the Size of a Quotient",
+  "hook": "You are checking your homework without a calculator and see 8 ÷ 2/3 = 5 1/3. Wait—can dividing 8 by 2/3 really shrink 8 down to 5 1/3? Think about how many 2/3-cup scoops fit inside an 8-cup pitcher: each scoop is smaller than 1 whole cup, so you will need MORE than 8 scoops! How can you tell in seconds whether a quotient will be greater than or less than the starting number?",
+  "goal": "I can predict without computing whether a quotient is greater than, less than, or equal to the dividend by looking at the divisor.",
+  "vocabulary": [
+    {
+      "term": "dividend",
+      "meaning": "the starting number being divided—the first number in a division expression",
+      "example": "In 8 ÷ 2/3, the dividend is 8."
+    },
+    {
+      "term": "divisor",
+      "meaning": "the number you divide by—the second number in a division expression",
+      "example": "In 8 ÷ 2/3, the divisor is 2/3."
+    },
+    {
+      "term": "quotient",
+      "meaning": "the answer to a division problem",
+      "example": "In 8 ÷ 2/3 = 12, the quotient is 12."
+    },
+    {
+      "term": "proper fraction",
+      "meaning": "a positive fraction whose numerator is less than its denominator, so its value is between 0 and 1",
+      "example": "2/3 and 5/8 are proper fractions because both are less than 1."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Find 6 ÷ 3/4.",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "Multiply 6 by the reciprocal of 3/4.",
+        "6/1 × 4/3 = 24/3."
+      ],
+      "solution": [
+        "6 ÷ 3/4 = 6/1 × 4/3 = 24/3 = 8."
+      ],
+      "wrong": [
+        {
+          "answer": "4 1/2",
+          "feedback": "4 1/2 (or 9/2) is 6 × 3/4. For division, multiply by the reciprocal 4/3 instead."
+        },
+        {
+          "answer": "1/8",
+          "feedback": "1/8 is 3/4 ÷ 6. Keep 6 first and flip 3/4."
+        }
+      ]
+    },
+    {
+      "question": "Find 3/5 ÷ 6/5. Write your answer in simplest form.",
+      "kind": "numeric",
+      "answer": "1/2",
+      "hints": [
+        "Keep 3/5 and multiply by the reciprocal of 6/5.",
+        "3/5 × 5/6 = 15/30. Simplify."
+      ],
+      "solution": [
+        "3/5 ÷ 6/5 = 3/5 × 5/6 = 15/30.",
+        "Divide top and bottom by 15: 1/2."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "2 comes from flipping 3/5 instead of 6/5. Keep the first fraction and flip the second."
+        },
+        {
+          "answer": "18/25",
+          "feedback": "18/25 is 3/5 × 6/5. Remember to flip 6/5 to 5/6 before multiplying."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Dividing by a number less than 1 makes the quotient larger",
+      "read": [
+        "Earlier with whole numbers, dividing usually made numbers smaller (`12 ÷ 3 = 4`). With fractions, that changes! Remember what division asks: **\"How many groups of this size fit inside the dividend?\"**",
+        "If each group (the **divisor**) is **less than `1`** (between `0` and `1`), then **more than 1 group** fits inside every `1` whole. That means the total number of groups—the **quotient**—must be **greater than the dividend**!",
+        "This stays true even when the dividend itself is a small fraction, like `1/2 ÷ 1/4 = 2` (and `2 > 1/2`). Look only at the **divisor** (the second number)."
+      ],
+      "model": {
+        "caption": "When the divisor is between 0 and 1, the quotient grows",
+        "rows": [
+          ["Problem", "Divisor compared to 1", "Exact quotient", "Quotient vs. dividend"],
+          ["6 ÷ 1/2", "1/2 < 1", "12", "12 > 6 (greater)"],
+          ["4 ÷ 2/3", "2/3 < 1", "6", "6 > 4 (greater)"],
+          ["1/2 ÷ 1/4", "1/4 < 1", "2", "2 > 1/2 (greater)"]
+        ]
+      },
+      "example": {
+        "problem": "Without computing the exact answer, is 3/4 ÷ 2/5 greater than, less than, or equal to 3/4?",
+        "steps": [
+          {
+            "say": "Identify the dividend (3/4) and the divisor (2/5).",
+            "why": "The second number—the divisor—controls whether the quotient grows or shrinks."
+          },
+          {
+            "say": "Compare the divisor 2/5 to 1: since 2 < 5, 2/5 is less than 1.",
+            "why": "A proper fraction with a positive numerator smaller than its denominator is always less than 1."
+          },
+          {
+            "say": "Because you are counting how many 2/5-size groups fit inside 3/4, and each group is smaller than 1, you get more than 3/4 groups.",
+            "why": "Dividing a positive number by a number between 0 and 1 always makes a larger result (3/4 ÷ 2/5 = 15/8 = 1 7/8 > 3/4)."
+          }
+        ],
+        "answer": "Greater than 3/4."
+      },
+      "try_it": [
+        {
+          "question": "Without computing, is 9 ÷ 3/5 greater than, less than, or equal to 9?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Greater than 9",
+            "Less than 9",
+            "Equal to 9"
+          ],
+          "answer": "Greater than 9",
+          "hints": [
+            "Look at the divisor (the second number): 3/5.",
+            "Is 3/5 less than 1, equal to 1, or greater than 1?"
+          ],
+          "solution": [
+            "The divisor is 3/5, which is less than 1.",
+            "Dividing 9 by a number between 0 and 1 gives a quotient greater than 9 (in fact, 9 ÷ 3/5 = 15)."
+          ],
+          "wrong": [
+            {
+              "answer": "Less than 9",
+              "feedback": "Multiplying by 3/5 makes 9 smaller, while dividing by 3/5 asks how many 3/5-size groups fit in 9—which is more than 9."
+            },
+            {
+              "answer": "Equal to 9",
+              "feedback": "A quotient equals 9 only when you divide 9 by 1."
+            }
+          ]
+        },
+        {
+          "question": "Without computing, is 5/8 ÷ 4/7 greater than, less than, or equal to 5/8?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Greater than 5/8",
+            "Less than 5/8",
+            "Equal to 5/8"
+          ],
+          "answer": "Greater than 5/8",
+          "hints": [
+            "Ignore the size of 5/8 for a moment and focus on the divisor, 4/7.",
+            "Since 4/7 is less than 1, what happens when you divide by it?"
+          ],
+          "solution": [
+            "The divisor is 4/7, which is less than 1.",
+            "Dividing any positive number by a number between 0 and 1 produces a quotient greater than the dividend (5/8)."
+          ],
+          "wrong": [
+            {
+              "answer": "Less than 5/8",
+              "feedback": "Even though 5/8 is also less than 1, the divisor 4/7 is less than 1—so dividing by 4/7 makes the result larger than 5/8."
+            },
+            {
+              "answer": "Equal to 5/8",
+              "feedback": "Dividing by 4/7 changes the value; only dividing by 1 leaves 5/8 unchanged."
+            }
+          ]
+        }
+      ],
+      "mentor": "Focus on the divisor—the second number! When the divisor is between 0 and 1, the quotient is ALWAYS greater than the dividend."
+    },
+    {
+      "heading": "Dividing by 1 or by a number greater than 1",
+      "read": [
+        "Now put all three cases together for any positive dividend and positive divisor:",
+        "- **Divisor `< 1`** (like `2/3` or `0.4`): the quotient is **greater than** the dividend.\n- **Divisor `= 1`** (like `1` or `4/4`): the quotient is **equal to** the dividend.\n- **Divisor `> 1`** (like `3`, `1 1/2`, or `6/5`): each group is larger than `1`, so fewer groups fit—the quotient is **less than** the dividend.",
+        "Watch out for **improper fractions** like `6/5` or `9/4`! Even though they are written as fractions, their numerator is bigger than their denominator, so they are **greater than `1`**, which makes the quotient **smaller**."
+      ],
+      "model": {
+        "caption": "Three rules for predicting quotient size (positive numbers)",
+        "rows": [
+          ["Divisor compared to 1", "Quotient compared to dividend", "Example"],
+          ["0 < divisor < 1", "Quotient > dividend", "10 ÷ 1/2 = 20 (20 > 10)"],
+          ["divisor = 1", "Quotient = dividend", "10 ÷ 1 = 10 (10 = 10)"],
+          ["divisor > 1", "Quotient < dividend", "10 ÷ 5/2 = 4 (4 < 10)"]
+        ]
+      },
+      "example": {
+        "problem": "Without computing, order 7/8 ÷ 4/3, 7/8 ÷ 1, and 7/8 ÷ 2/3 from least to greatest.",
+        "steps": [
+          {
+            "say": "All three expressions start with the same dividend (7/8), so compare each divisor to 1.",
+            "why": "With the same dividend, the divisor tells you how each quotient compares to 7/8."
+          },
+          {
+            "say": "In 7/8 ÷ 4/3, the divisor 4/3 is greater than 1, so the quotient is less than 7/8.",
+            "why": "Dividing by a number greater than 1 shrinks the result."
+          },
+          {
+            "say": "In 7/8 ÷ 1, the divisor is 1, so the quotient equals 7/8.",
+            "why": "Dividing by 1 leaves any number unchanged."
+          },
+          {
+            "say": "In 7/8 ÷ 2/3, the divisor 2/3 is less than 1, so the quotient is greater than 7/8.",
+            "why": "Dividing by a number less than 1 makes the result larger."
+          }
+        ],
+        "answer": "From least to greatest: 7/8 ÷ 4/3, 7/8 ÷ 1, 7/8 ÷ 2/3."
+      },
+      "try_it": [
+        {
+          "question": "Without computing, is 12 ÷ 4/3 greater than, less than, or equal to 12?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Less than 12",
+            "Greater than 12",
+            "Equal to 12"
+          ],
+          "answer": "Less than 12",
+          "hints": [
+            "Look at the divisor 4/3. Is 4/3 greater than 1 or less than 1?",
+            "4/3 = 1 1/3, which is greater than 1."
+          ],
+          "solution": [
+            "The divisor 4/3 is greater than 1 (it equals 1 1/3).",
+            "Dividing 12 by a number greater than 1 gives a quotient less than 12 (12 ÷ 4/3 = 9)."
+          ],
+          "wrong": [
+            {
+              "answer": "Greater than 12",
+              "feedback": "Be careful! Not every fraction is less than 1. Since 4 > 3, 4/3 is greater than 1—so dividing by 4/3 gives a smaller quotient."
+            },
+            {
+              "answer": "Equal to 12",
+              "feedback": "A quotient equals 12 only when the divisor equals 1 (like 3/3)."
+            }
+          ]
+        },
+        {
+          "question": "Without computing, which expression has a quotient GREATER than 3/4?",
+          "kind": "multiple_choice",
+          "choices": [
+            "3/4 ÷ 5/6",
+            "3/4 ÷ 6/5",
+            "3/4 ÷ 1",
+            "3/4 ÷ 1 1/2"
+          ],
+          "answer": "3/4 ÷ 5/6",
+          "hints": [
+            "For a quotient to be greater than 3/4, the divisor must be less than 1.",
+            "Check each divisor: which one is less than 1?"
+          ],
+          "solution": [
+            "5/6 < 1, so 3/4 ÷ 5/6 is greater than 3/4.",
+            "6/5 > 1 and 1 1/2 > 1 both make the quotient smaller, and ÷ 1 leaves it equal to 3/4."
+          ],
+          "wrong": [
+            {
+              "answer": "3/4 ÷ 6/5",
+              "feedback": "6/5 is an improper fraction greater than 1 (1 1/5), so dividing by 6/5 gives a quotient less than 3/4."
+            },
+            {
+              "answer": "3/4 ÷ 1",
+              "feedback": "Dividing by 1 gives 3/4 itself, which is equal to 3/4, not greater."
+            },
+            {
+              "answer": "3/4 ÷ 1 1/2",
+              "feedback": "1 1/2 is greater than 1, so dividing by 1 1/2 gives a quotient less than 3/4."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always ask whether a fraction divisor is proper (< 1) or improper (> 1) before predicting!"
+    },
+    {
+      "heading": "Catching unreasonable answers and comparing with multiplication",
+      "read": [
+        "Predicting the size of a quotient is your built-in mistake detector. Remember the most common fraction error: accidentally multiplying instead of dividing by the reciprocal.",
+        "Multiplication and division work in **opposite** directions! When you **multiply** a positive number by a number **less than `1`**, it **shrinks**. When you **divide** by a number **less than `1`**, it **grows**.",
+        "Also, with the same positive dividend, **dividing by a smaller positive divisor makes a larger quotient** (`10 ÷ 1/4 = 40` is bigger than `10 ÷ 1/2 = 20`) because smaller pieces fit inside more times."
+      ],
+      "model": {
+        "caption": "Multiplying vs. dividing a positive number a by b",
+        "rows": [
+          ["Size of b", "Multiplying (a × b)", "Dividing (a ÷ b)"],
+          ["0 < b < 1 (like 3/4)", "Smaller than a", "Greater than a"],
+          ["b = 1", "Equal to a", "Equal to a"],
+          ["b > 1 (like 5/4)", "Greater than a", "Smaller than a"]
+        ]
+      },
+      "example": {
+        "problem": "Noah solved 5/6 ÷ 1/2 and got 5/12. How can he tell right away—without redoing the division—that 5/12 cannot be right?",
+        "steps": [
+          {
+            "say": "Look at the divisor: 1/2 is less than 1.",
+            "why": "Dividing by a number less than 1 must increase the dividend."
+          },
+          {
+            "say": "Predict the quotient size: 5/6 ÷ 1/2 must be greater than 5/6.",
+            "why": "More than one 1/2 fits in 1 whole, so more than 5/6 halves fit in 5/6."
+          },
+          {
+            "say": "Compare Noah's answer 5/12 to 5/6 (= 10/12): 5/12 is LESS than 5/6.",
+            "why": "Since 5/12 shrunk instead of growing, it cannot be right (he multiplied 5/6 × 1/2 by mistake)."
+          }
+        ],
+        "answer": "5/12 is less than 5/6, but dividing by 1/2 (less than 1) must give a quotient greater than 5/6."
+      },
+      "try_it": [
+        {
+          "question": "Maya computed 4/5 ÷ 2/3 and wrote 8/15. Without computing the exact quotient, why does 8/15 have to be wrong?",
+          "kind": "multiple_choice",
+          "choices": [
+            "8/15 is less than 4/5, but dividing by 2/3 (less than 1) must give a quotient greater than 4/5.",
+            "8/15 is greater than 4/5, but dividing by 2/3 must give a quotient less than 4/5.",
+            "Dividing two fractions always gives a whole number.",
+            "The quotient must equal 1 whenever both fractions are less than 1."
+          ],
+          "answer": "8/15 is less than 4/5, but dividing by 2/3 (less than 1) must give a quotient greater than 4/5.",
+          "hints": [
+            "Compare the divisor 2/3 to 1, and compare 8/15 to 4/5 (= 12/15).",
+            "Since 2/3 < 1, should the quotient be greater than or less than 4/5?"
+          ],
+          "solution": [
+            "Because 2/3 < 1, 4/5 ÷ 2/3 must be greater than 4/5 (= 12/15).",
+            "Since 8/15 is less than 12/15, 8/15 is unreasonable (Maya multiplied 4/5 × 2/3 instead of dividing)."
+          ],
+          "wrong": [
+            {
+              "answer": "8/15 is greater than 4/5, but dividing by 2/3 must give a quotient less than 4/5.",
+              "feedback": "Check both comparisons: 4/5 = 12/15, so 8/15 is LESS than 4/5—and dividing by 2/3 (< 1) makes the quotient GREATER."
+            },
+            {
+              "answer": "Dividing two fractions always gives a whole number.",
+              "feedback": "Dividing two fractions often gives a fraction or mixed number, like 4/5 ÷ 2/3 = 6/5 = 1 1/5."
+            },
+            {
+              "answer": "The quotient must equal 1 whenever both fractions are less than 1.",
+              "feedback": "A quotient equals 1 only when the dividend and divisor are equal."
+            }
+          ]
+        },
+        {
+          "question": "For any positive number n, which expression has the GREATEST value?",
+          "kind": "multiple_choice",
+          "choices": [
+            "n ÷ 1/3",
+            "n × 1/3",
+            "n ÷ 3",
+            "n ÷ 1"
+          ],
+          "answer": "n ÷ 1/3",
+          "hints": [
+            "Test each expression against n itself: which ones are smaller than n, equal to n, or larger than n?",
+            "n ÷ 1/3 is the same as n × 3!"
+          ],
+          "solution": [
+            "n ÷ 1/3 = n × 3, which is 3 times n (greater than n).",
+            "n × 1/3 and n ÷ 3 are both one-third of n (less than n), and n ÷ 1 = n.",
+            "So n ÷ 1/3 has the greatest value."
+          ],
+          "wrong": [
+            {
+              "answer": "n × 1/3",
+              "feedback": "Multiplying by 1/3 (less than 1) makes n smaller—only one-third of n."
+            },
+            {
+              "answer": "n ÷ 3",
+              "feedback": "Dividing by 3 (greater than 1) makes n smaller—splitting n into 3 parts."
+            },
+            {
+              "answer": "n ÷ 1",
+              "feedback": "n ÷ 1 equals n, while dividing by 1/3 makes a result 3 times as big as n."
+            }
+          ]
+        }
+      ],
+      "mentor": "Predicting whether an answer should grow or shrink takes two seconds and catches almost every 'oops, I forgot to flip' error."
+    }
+  ],
+  "mistake": {
+    "problem": "Liam was asked whether 2/5 ÷ 5/4 is greater than or less than 2/5.",
+    "work": [
+      "5/4 is a fraction.",
+      "Dividing by a fraction always makes the answer bigger.",
+      "So 2/5 ÷ 5/4 must be greater than 2/5."
+    ],
+    "what_went_wrong": "Liam assumed every fraction is less than 1! Actually, 5/4 is an improper fraction (1 1/4), which is greater than 1.",
+    "fix": "Compare the divisor to 1, not whether it looks like a fraction: since 5/4 > 1, dividing by 5/4 gives a quotient LESS than 2/5 (2/5 ÷ 5/4 = 8/25 < 10/25 = 2/5)."
+  },
+  "summary": [
+    "For positive numbers, dividing by a divisor less than 1 gives a quotient GREATER than the dividend.",
+    "Dividing by a divisor greater than 1 (including improper fractions like 5/4 or mixed numbers) gives a quotient LESS than the dividend.",
+    "Dividing by 1 keeps the dividend the same. Use these three rules to estimate and catch multiplication/division mix-ups."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Without computing, is 7 ÷ 5/8 greater than, less than, or equal to 7?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Greater than 7",
+        "Less than 7",
+        "Equal to 7"
+      ],
+      "answer": "Greater than 7",
+      "hints": [
+        "Look at the divisor 5/8.",
+        "Since 5/8 is between 0 and 1, more than 7 pieces of size 5/8 fit in 7."
+      ],
+      "solution": [
+        "The divisor 5/8 is less than 1.",
+        "Dividing 7 by a number less than 1 gives a quotient greater than 7."
+      ],
+      "wrong": [
+        {
+          "answer": "Less than 7",
+          "feedback": "5/8 < 1, so dividing by 5/8 makes the quotient larger than 7 (unlike multiplying by 5/8)."
+        },
+        {
+          "answer": "Equal to 7",
+          "feedback": "The quotient equals 7 only if the divisor equals 1."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Without computing, is 9/10 ÷ 7/5 greater than, less than, or equal to 9/10?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Less than 9/10",
+        "Greater than 9/10",
+        "Equal to 9/10"
+      ],
+      "answer": "Less than 9/10",
+      "hints": [
+        "Compare the divisor 7/5 to 1.",
+        "7/5 = 1 2/5, which is greater than 1."
+      ],
+      "solution": [
+        "The divisor 7/5 is greater than 1.",
+        "Dividing by a number greater than 1 makes the quotient less than the dividend (9/10)."
+      ],
+      "wrong": [
+        {
+          "answer": "Greater than 9/10",
+          "feedback": "Look closely at 7/5: the top is bigger than the bottom, so 7/5 > 1. Dividing by a number greater than 1 makes a smaller quotient."
+        },
+        {
+          "answer": "Equal to 9/10",
+          "feedback": "Only dividing by 1 leaves 9/10 unchanged."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Without computing, which expression has a quotient LESS than 5/6?",
+      "kind": "multiple_choice",
+      "choices": [
+        "5/6 ÷ 9/8",
+        "5/6 ÷ 8/9",
+        "5/6 ÷ 1",
+        "5/6 ÷ 1/2"
+      ],
+      "answer": "5/6 ÷ 9/8",
+      "hints": [
+        "To get a quotient less than 5/6, you need a divisor greater than 1.",
+        "Which divisor is greater than 1: 9/8, 8/9, 1, or 1/2?"
+      ],
+      "solution": [
+        "9/8 = 1 1/8 > 1, so 5/6 ÷ 9/8 is less than 5/6.",
+        "Dividing by 8/9 or 1/2 (both < 1) gives a quotient greater than 5/6, and dividing by 1 equals 5/6."
+      ],
+      "wrong": [
+        {
+          "answer": "5/6 ÷ 8/9",
+          "feedback": "8/9 is less than 1, so dividing by 8/9 makes the quotient greater than 5/6."
+        },
+        {
+          "answer": "5/6 ÷ 1",
+          "feedback": "5/6 ÷ 1 equals 5/6, which is not less than 5/6."
+        },
+        {
+          "answer": "5/6 ÷ 1/2",
+          "feedback": "1/2 is less than 1, so dividing by 1/2 doubles 5/6."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which expression is equal to 3 1/2?",
+      "kind": "multiple_choice",
+      "choices": [
+        "3 1/2 ÷ 5/5",
+        "3 1/2 ÷ 1/2",
+        "3 1/2 ÷ 2/1",
+        "3 1/2 ÷ 4/5"
+      ],
+      "answer": "3 1/2 ÷ 5/5",
+      "hints": [
+        "A quotient equals the dividend when the divisor equals 1.",
+        "Which divisor is equal to 1?"
+      ],
+      "solution": [
+        "5/5 = 1, so 3 1/2 ÷ 5/5 = 3 1/2 ÷ 1 = 3 1/2."
+      ],
+      "wrong": [
+        {
+          "answer": "3 1/2 ÷ 1/2",
+          "feedback": "1/2 < 1, so 3 1/2 ÷ 1/2 is greater than 3 1/2."
+        },
+        {
+          "answer": "3 1/2 ÷ 2/1",
+          "feedback": "2/1 = 2 > 1, so 3 1/2 ÷ 2 is less than 3 1/2."
+        },
+        {
+          "answer": "3 1/2 ÷ 4/5",
+          "feedback": "4/5 < 1, so dividing by 4/5 gives a quotient greater than 3 1/2."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A baker has 4 1/2 pounds of dough. Each dinner roll uses 3/16 of a pound, and each large loaf uses 1 1/2 pounds. Which statement is true without computing exact totals?",
+      "kind": "multiple_choice",
+      "choices": [
+        "She can make more than 4 1/2 dinner rolls, and fewer than 4 1/2 large loaves.",
+        "She can make fewer than 4 1/2 dinner rolls, and more than 4 1/2 large loaves.",
+        "She can make more than 4 1/2 dinner rolls AND more than 4 1/2 large loaves.",
+        "She can make fewer than 4 1/2 dinner rolls AND fewer than 4 1/2 large loaves."
+      ],
+      "answer": "She can make more than 4 1/2 dinner rolls, and fewer than 4 1/2 large loaves.",
+      "hints": [
+        "Dinner rolls divide 4 1/2 by 3/16 (less than 1). Large loaves divide 4 1/2 by 1 1/2 (greater than 1).",
+        "Compare each divisor to 1."
+      ],
+      "solution": [
+        "For dinner rolls: 4 1/2 ÷ 3/16 has a divisor less than 1, so the quotient is greater than 4 1/2.",
+        "For large loaves: 4 1/2 ÷ 1 1/2 has a divisor greater than 1, so the quotient is less than 4 1/2."
+      ],
+      "wrong": [
+        {
+          "answer": "She can make fewer than 4 1/2 dinner rolls, and more than 4 1/2 large loaves.",
+          "feedback": "That is backward: smaller pieces (3/16 < 1) give MORE pieces than 4 1/2, while larger loaves (1 1/2 > 1) give FEWER."
+        },
+        {
+          "answer": "She can make more than 4 1/2 dinner rolls AND more than 4 1/2 large loaves.",
+          "feedback": "Each large loaf is 1 1/2 pounds (more than 1 pound), so fewer than 4 1/2 loaves fit in 4 1/2 pounds."
+        },
+        {
+          "answer": "She can make fewer than 4 1/2 dinner rolls AND fewer than 4 1/2 large loaves.",
+          "feedback": "Each dinner roll weighs only 3/16 pound (less than 1 pound), so far more than 4 1/2 rolls fit in 4 1/2 pounds."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A trail crew has 6/5 tons of gravel. First they check how many trips a 3/4-ton wheelbarrow takes, and then how many trips a 3/2-ton dump cart takes. Which statement compares both trip counts to 6/5?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The 3/4-ton wheelbarrow takes more than 6/5 trips, while the 3/2-ton cart takes fewer than 6/5 trips.",
+        "The 3/4-ton wheelbarrow takes fewer than 6/5 trips, while the 3/2-ton cart takes more than 6/5 trips.",
+        "Both tools take fewer than 6/5 trips because a cart and wheelbarrow carry fractions of a ton.",
+        "Both tools take more than 6/5 trips because 6/5 is greater than 1."
+      ],
+      "answer": "The 3/4-ton wheelbarrow takes more than 6/5 trips, while the 3/2-ton cart takes fewer than 6/5 trips.",
+      "hints": [
+        "The trip expressions are 6/5 ÷ 3/4 and 6/5 ÷ 3/2.",
+        "Compare 3/4 to 1, and compare 3/2 to 1."
+      ],
+      "solution": [
+        "Wheelbarrow: 6/5 ÷ 3/4 divides by 3/4 (< 1), so it takes more than 6/5 trips.",
+        "Dump cart: 6/5 ÷ 3/2 divides by 3/2 (> 1), so it takes fewer than 6/5 trips."
+      ],
+      "wrong": [
+        {
+          "answer": "The 3/4-ton wheelbarrow takes fewer than 6/5 trips, while the 3/2-ton cart takes more than 6/5 trips.",
+          "feedback": "A smaller wheelbarrow (3/4 ton) needs MORE trips, not fewer."
+        },
+        {
+          "answer": "Both tools take fewer than 6/5 trips because a cart and wheelbarrow carry fractions of a ton.",
+          "feedback": "Even though 3/2 is written as a fraction, 3/2 > 1 while 3/4 < 1—so they behave oppositely."
+        },
+        {
+          "answer": "Both tools take more than 6/5 trips because 6/5 is greater than 1.",
+          "feedback": "The divisor—not the dividend 6/5—decides whether the quotient is greater or less than 6/5."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A gardener has 7/8 of a bag of grass seed. She spreads 3/8 of a bag on the front lawn, then splits the remaining 1/2 bag into packets holding 1/6 of a bag each. Without computing the exact count, will she fill more or fewer than 1/2 packet, and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "More than 1/2 packet, because she divides 1/2 by 1/6, and 1/6 is less than 1.",
+        "Fewer than 1/2 packet, because 1/2 is already less than 1.",
+        "More than 1/2 packet, because 7/8 − 3/8 is greater than 1.",
+        "Fewer than 1/2 packet, because multiplying 1/2 × 1/6 gives 1/12."
+      ],
+      "answer": "More than 1/2 packet, because she divides 1/2 by 1/6, and 1/6 is less than 1.",
+      "hints": [
+        "After using 3/8 from 7/8, she has 4/8 = 1/2 bag left.",
+        "She divides 1/2 ÷ 1/6. Since the divisor 1/6 < 1, how does the quotient compare to 1/2?"
+      ],
+      "solution": [
+        "Remaining seed: 7/8 − 3/8 = 4/8 = 1/2 bag.",
+        "Packet count: 1/2 ÷ 1/6. Because the divisor 1/6 is less than 1, the quotient is greater than 1/2 (it equals 3 packets)."
+      ],
+      "wrong": [
+        {
+          "answer": "Fewer than 1/2 packet, because 1/2 is already less than 1.",
+          "feedback": "The dividend 1/2 being less than 1 does not make the quotient smaller—the divisor 1/6 (< 1) makes the quotient larger than 1/2."
+        },
+        {
+          "answer": "More than 1/2 packet, because 7/8 − 3/8 is greater than 1.",
+          "feedback": "Check the subtraction: 7/8 − 3/8 = 4/8 = 1/2, which is less than 1."
+        },
+        {
+          "answer": "Fewer than 1/2 packet, because multiplying 1/2 × 1/6 gives 1/12.",
+          "feedback": "Counting how many 1/6-bag packets fit in 1/2 bag uses division (1/2 ÷ 1/6), not multiplication."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does dividing 5 by 1/4 give a result greater than 5?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because each group has size 1/4 (less than 1), so 4 groups fit inside every 1 whole—giving more than 5 groups in all",
+        "Because dividing any number always makes it bigger",
+        "Because 5 is an odd number and 4 is an even number",
+        "Because 1/4 is greater than 1"
+      ],
+      "answer": "Because each group has size 1/4 (less than 1), so 4 groups fit inside every 1 whole—giving more than 5 groups in all",
+      "hints": [
+        "Think about what 5 ÷ 1/4 asks: how many 1/4s fit inside 5 wholes?",
+        "How many 1/4s fit inside 1 whole?"
+      ],
+      "solution": [
+        "Four fourths (1/4s) fit inside 1 whole.",
+        "Across 5 wholes, there are 5 × 4 = 20 fourths, which is greater than 5."
+      ],
+      "wrong": [
+        {
+          "answer": "Because dividing any number always makes it bigger",
+          "feedback": "Dividing by a number greater than 1 (like 5 ÷ 2 = 2 1/2) makes the result smaller."
+        },
+        {
+          "answer": "Because 5 is an odd number and 4 is an even number",
+          "feedback": "Even or odd has nothing to do with it—even 6 ÷ 1/4 = 24 is greater than 6 because 1/4 < 1."
+        },
+        {
+          "answer": "Because 1/4 is greater than 1",
+          "feedback": "1/4 is less than 1, not greater than 1."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Without computing, order these three expressions from LEAST to GREATEST: 2/3 ÷ 5/4, 2/3 ÷ 4/5, 2/3 ÷ 1.",
+      "kind": "multiple_choice",
+      "choices": [
+        "2/3 ÷ 5/4, 2/3 ÷ 1, 2/3 ÷ 4/5",
+        "2/3 ÷ 4/5, 2/3 ÷ 1, 2/3 ÷ 5/4",
+        "2/3 ÷ 1, 2/3 ÷ 4/5, 2/3 ÷ 5/4",
+        "2/3 ÷ 5/4, 2/3 ÷ 4/5, 2/3 ÷ 1"
+      ],
+      "answer": "2/3 ÷ 5/4, 2/3 ÷ 1, 2/3 ÷ 4/5",
+      "hints": [
+        "Compare each divisor (5/4, 4/5, 1) to 1.",
+        "Dividing by > 1 gives less than 2/3; dividing by 1 gives 2/3; dividing by < 1 gives greater than 2/3."
+      ],
+      "solution": [
+        "2/3 ÷ 5/4 < 2/3 (since 5/4 > 1).",
+        "2/3 ÷ 1 = 2/3.",
+        "2/3 ÷ 4/5 > 2/3 (since 4/5 < 1).",
+        "So from least to greatest: 2/3 ÷ 5/4, 2/3 ÷ 1, 2/3 ÷ 4/5."
+      ],
+      "wrong": [
+        {
+          "answer": "2/3 ÷ 4/5, 2/3 ÷ 1, 2/3 ÷ 5/4",
+          "feedback": "That order is greatest to least! Smaller divisors make larger quotients, so 2/3 ÷ 4/5 is the greatest."
+        },
+        {
+          "answer": "2/3 ÷ 1, 2/3 ÷ 4/5, 2/3 ÷ 5/4",
+          "feedback": "Check 2/3 ÷ 5/4: since 5/4 > 1, its quotient is smaller than 2/3 ÷ 1."
+        },
+        {
+          "answer": "2/3 ÷ 5/4, 2/3 ÷ 4/5, 2/3 ÷ 1",
+          "feedback": "2/3 ÷ 4/5 is greater than 2/3, so it belongs after 2/3 ÷ 1."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find 5/6 ÷ 1/3. Write your answer as a mixed number or fraction.",
+      "kind": "numeric",
+      "answer": "2 1/2",
+      "hints": [
+        "Multiply 5/6 by the reciprocal of 1/3.",
+        "5/6 × 3/1 = 15/6. Simplify and write as a mixed number."
+      ],
+      "solution": [
+        "5/6 ÷ 1/3 = 5/6 × 3/1 = 15/6.",
+        "Simplify by 3: 5/2 = 2 1/2."
+      ],
+      "wrong": [
+        {
+          "answer": "5/18",
+          "feedback": "5/18 is 5/6 × 1/3. Notice the divisor 1/3 < 1, so the quotient must be greater than 5/6!"
+        },
+        {
+          "answer": "2/5",
+          "feedback": "2/5 comes from flipping 5/6 instead of 1/3."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A pitcher holds 7/8 of a gallon of apple cider. Each mug holds 1/8 of a gallon. How many mugs can the pitcher fill?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "Divide total cider (7/8) by mug size (1/8).",
+        "Both fractions already have denominator 8: how many 1/8s are in 7/8?"
+      ],
+      "solution": [
+        "7/8 ÷ 1/8 = 7 ÷ 1 = 7 mugs."
+      ],
+      "wrong": [
+        {
+          "answer": "7/64",
+          "feedback": "7/64 is 7/8 × 1/8. You are dividing 7/8 by 1/8 (and since 1/8 < 1, the answer must be greater than 7/8)."
+        },
+        {
+          "answer": "1/7",
+          "feedback": "1/7 is 1/8 ÷ 7/8. Put the total cider (7/8 gallon) first."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Suppose a and b are positive numbers, and a ÷ b > a × b. Which statement about b MUST be true?",
+      "kind": "multiple_choice",
+      "choices": [
+        "b must be less than 1.",
+        "b must be greater than 1.",
+        "b must be equal to 1.",
+        "a must be greater than 1."
+      ],
+      "answer": "b must be less than 1.",
+      "hints": [
+        "Compare a ÷ b and a × b for the three cases: b < 1, b = 1, and b > 1.",
+        "If b < 1, then a ÷ b is greater than a, while a × b is less than a."
+      ],
+      "solution": [
+        "If b < 1 (and b > 0), then a ÷ b > a and a × b < a, so a ÷ b > a × b is always true.",
+        "If b = 1, both equal a. If b > 1, then a ÷ b < a < a × b.",
+        "Therefore, b must be less than 1."
+      ],
+      "wrong": [
+        {
+          "answer": "b must be greater than 1.",
+          "feedback": "Try b = 2: a ÷ 2 is half of a, while a × 2 is double a—so a ÷ 2 is LESS than a × 2."
+        },
+        {
+          "answer": "b must be equal to 1.",
+          "feedback": "When b = 1, a ÷ 1 = a and a × 1 = a, so they are equal rather than one being greater."
+        },
+        {
+          "answer": "a must be greater than 1.",
+          "feedback": "Test a = 1/2 and b = 1/2: 1/2 ÷ 1/2 = 1, while 1/2 × 1/2 = 1/4, and 1 > 1/4 even though a < 1."
+        }
+      ]
+    }
+  ]
+}
