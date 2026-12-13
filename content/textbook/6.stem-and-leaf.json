@@ -1,0 +1,718 @@
+{
+  "version": 2,
+  "skill_id": "6.stem-and-leaf",
+  "title": "Stem-and-leaf plots",
+  "hook": "Maya measured the heights of 11 birdhouses her woodshop class built, and wrote them in a compact chart: `1 | 5 8`, `2 | 1 4 7 9`, `3 | 0 2 5`, `4 | 1 3`. All 11 heights stay visible in order without writing eleven separate two-digit numbers. How do you read a stem-and-leaf plot to count values and find the least, greatest, median, mode, and range?",
+  "goal": "I can read a stem-and-leaf plot written as text to count the values and find the least, greatest, median, mode, and range.",
+  "vocabulary": [
+    {
+      "term": "stem-and-leaf plot",
+      "meaning": "a data display that splits each number into leading digit(s) called the stem and a final digit called the leaf, keeping all values sorted",
+      "example": "In 2 | 3 5 8, the stem 2 pairs with leaves 3, 5, and 8 to show 23, 25, and 28."
+    },
+    {
+      "term": "stem",
+      "meaning": "the leading digit or digits placed to the left of the vertical bar (often the tens place)",
+      "example": "In 3 | 0 4, the stem is 3 (for the 30s)."
+    },
+    {
+      "term": "leaf",
+      "meaning": "the last digit of a data value, placed to the right of the vertical bar",
+      "example": "In 3 | 0 4, the leaves 0 and 4 represent 30 and 34."
+    },
+    {
+      "term": "key",
+      "meaning": "a short example that tells you what place values the stem and leaf represent",
+      "example": "Key: 10 | 4 means 104 (here stem 10 stands for 100s and 10s, and leaf 4 is the ones digit)."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Find the mean of these five science quiz scores: 18, 24, 15, 29, 19.",
+      "kind": "numeric",
+      "answer": "21",
+      "hints": [
+        "Add all five scores together first.",
+        "Divide the total sum by 5."
+      ],
+      "solution": [
+        "Sum: 18 + 24 + 15 + 29 + 19 = 105.",
+        "Divide by 5 scores: 105 ÷ 5 = 21."
+      ],
+      "wrong": [
+        {
+          "answer": "105",
+          "feedback": "105 is the sum of all five scores. Divide 105 by 5 to find the mean."
+        },
+        {
+          "answer": "15",
+          "feedback": "15 is the middle number in the unsorted list. Add all five scores and divide by 5."
+        },
+        {
+          "answer": "19",
+          "feedback": "19 is the median (middle score once sorted). To find the mean, add the five scores and divide by 5."
+        }
+      ]
+    },
+    {
+      "question": "Find the median of these six bowling game counts (sorted or unsorted): 14, 8, 21, 11, 17, 6.",
+      "kind": "numeric",
+      "answer": "12.5",
+      "hints": [
+        "First put the six numbers in order from least to greatest.",
+        "With 6 numbers, average the 3rd and 4th numbers in the sorted list."
+      ],
+      "solution": [
+        "Sorted from least to greatest: 6, 8, 11, 14, 17, 21.",
+        "The two middle numbers are 11 and 14.",
+        "Average them: (11 + 14) ÷ 2 = 25 ÷ 2 = 12.5."
+      ],
+      "wrong": [
+        {
+          "answer": "11",
+          "feedback": "11 is the lower of the two middle values. With an even count, average both middle numbers (11 and 14)."
+        },
+        {
+          "answer": "14",
+          "feedback": "14 is the higher of the two middle values. Average 11 and 14 together."
+        },
+        {
+          "answer": "16",
+          "feedback": "16 averages 21 and 11 from the unsorted list. Sort the numbers from least to greatest first."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Reading stems, leaves, and counts",
+      "read": [
+        "A **stem-and-leaf plot** splits every data value into two pieces separated by a bar `|`: the **stem** on the left and a single-digit **leaf** on the right. Always read the **key** first so you know what each piece stands for—for example, `Key: 2 | 3 means 23` tells you stem `2` is `2 tens` and leaf `3` is `3 ones`.",
+        "Each digit to the right of the bar is **one separate data value**. So `2 | 0 3 6 8` stands for four numbers: `20, 23, 26, 28`. To count **how many values** are in the whole plot, count **every leaf digit** across all rows (never count the stems!).",
+        "Because stems run in order from top to bottom and leaves run in order from left to right, the **least value** is the **first leaf on the top row** that has leaves, and the **greatest value** is the **last leaf on the bottom row** that has leaves."
+      ],
+      "model": {
+        "caption": "10 birdhouse heights in centimeters (Key: 2 | 3 means 23)",
+        "rows": [
+          ["Plot row", "Individual values", "Leaf count"],
+          ["1 | 4 7 9", "14, 17, 19 (14 is least)", "3 values"],
+          ["2 | 0 3 6 8", "20, 23, 26, 28", "4 values"],
+          ["3 | 1 5 8", "31, 35, 38 (38 is greatest)", "3 values"]
+        ]
+      },
+      "example": {
+        "problem": "This stem-and-leaf plot shows 11 archery target scores:\nKey: 2 | 4 means 24\n1 | 5 8\n2 | 1 4 7 9\n3 | 0 2 5\n4 | 1 3\nVerify the total number of scores, and find the least and greatest scores.",
+        "steps": [
+          {
+            "say": "Count the leaves in each row: 2 + 4 + 3 + 2 = 11 scores.",
+            "why": "Every leaf digit stands for one score, while stems only label the tens groups."
+          },
+          {
+            "say": "Read the first leaf on the top stem: 1 | 5 gives 15 as the least score.",
+            "why": "Rows increase from top to bottom, and leaves increase from left to right."
+          },
+          {
+            "say": "Read the last leaf on the bottom stem: 4 | 3 gives 43 as the greatest score.",
+            "why": "The bottom row holds the largest tens group, and its rightmost leaf is the largest ones digit."
+          }
+        ],
+        "answer": "11 scores total; least score is 15; greatest score is 43."
+      },
+      "try_it": [
+        {
+          "question": "A stem-and-leaf plot shows cups of lemonade sold per day at a neighborhood stand:\nKey: 1 | 6 means 16\n1 | 2 6 9\n2 | 0 4 5 8 8\n3 | 1 3 7\n4 | 2\nHow many days of sales are shown in the plot?",
+          "kind": "numeric",
+          "answer": "12",
+          "hints": [
+            "Each leaf digit on the right of the bar represents one day.",
+            "Count the leaves row by row (3 + 5 + 3 + 1) without counting the stems."
+          ],
+          "solution": [
+            "Count leaves in each row: stem 1 has 3, stem 2 has 5, stem 3 has 3, stem 4 has 1.",
+            "Add them: 3 + 5 + 3 + 1 = 12 days."
+          ],
+          "wrong": [
+            {
+              "answer": "4",
+              "feedback": "4 is the number of stem rows, not the number of data values. Count every leaf digit on the right of the bar."
+            },
+            {
+              "answer": "16",
+              "feedback": "16 counts both the 4 stems and the leaves together. Count only the leaf digits."
+            },
+            {
+              "answer": "5",
+              "feedback": "5 is only the number of leaves on stem 2. Add the leaves from all four rows."
+            }
+          ]
+        },
+        {
+          "question": "This stem-and-leaf plot shows jumping jacks completed in one minute:\nKey: 3 | 0 means 30\n3 | 0 4 8\n4 | 2 5 9\n5 | 1 6\nWhat is the **least** number of jumping jacks?",
+          "kind": "numeric",
+          "answer": "30",
+          "hints": [
+            "Look at the top stem (3) and its very first leaf on the left.",
+            "A leaf of 0 is still a real data value! Combine stem 3 and leaf 0."
+          ],
+          "solution": [
+            "The top row is 3 | 0 4 8, which represents 30, 34, and 38.",
+            "The least value is 30."
+          ],
+          "wrong": [
+            {
+              "answer": "34",
+              "feedback": "Don't skip the 0 leaf! A 0 on stem 3 represents a real score of 30."
+            },
+            {
+              "answer": "0",
+              "feedback": "0 is only the leaf digit. Pair it with stem 3 in the tens place."
+            },
+            {
+              "answer": "3",
+              "feedback": "3 is the stem digit (tens place). Pair it with the first leaf (0)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Remember: stems are group labels, leaves are data values. A leaf of `0` is a real number (like `30`), whereas a row with NO leaves means zero values in that tens group!"
+    },
+    {
+      "heading": "Finding the mode and range from a plot",
+      "read": [
+        "Because a stem-and-leaf plot keeps every value intact and sorted, finding the **range** (`greatest − least`) is fast: subtract the first leaf value on the top row from the last leaf value on the bottom row.",
+        "Watch out for an **empty stem row** in the middle of a plot (such as `6 |` with no leaves). That means zero data values fell in the 60s—it does **not** mean `60`! Keep scanning down to the bottom row that actually has leaves.",
+        "To find the **mode** (the most common value), scan **each row** for a leaf digit that repeats most often, then pair it with that row's **stem**. A `5` on stem `1` (`15`) and a `5` on stem `2` (`25`) are two completely different numbers, so never combine leaf digits from different stems."
+      ],
+      "model": {
+        "caption": "Mode and range for 12 skateboarding trick scores (Key: 2 | 5 means 25)",
+        "rows": [
+          ["Plot row", "Values in row", "What to notice"],
+          ["1 | 8 9", "18, 19", "Least value = 18"],
+          ["2 | 3 5 5 5 8", "23, 25, 25, 25, 28", "Leaf 5 repeats 3 times → mode = 25"],
+          ["3 | 0 4 6", "30, 34, 36", "0 is a leaf (30)"],
+          ["4 | 1 2", "41, 42", "Greatest value = 42; range = 42 − 18 = 24"]
+        ]
+      },
+      "example": {
+        "problem": "A nature club counted birds seen each morning for 12 days:\nKey: 1 | 4 means 14\n1 | 2 4 7\n2 | 0 3 6 6 6\n3 | 1 4 8\n4 | 2\nFind the mode and the range.",
+        "steps": [
+          {
+            "say": "Look for repeated leaves within each row: on stem 2, leaf 6 appears three times (26, 26, 26).",
+            "why": "Every other value appears only once, so 26 is the mode."
+          },
+          {
+            "say": "Read the least and greatest values: top row starts at 1 | 2 = 12; bottom row ends at 4 | 2 = 42.",
+            "why": "Range uses the overall greatest and least values in the plot."
+          },
+          {
+            "say": "Subtract to find the range: 42 − 12 = 30.",
+            "why": "Range equals greatest minus least."
+          }
+        ],
+        "answer": "Mode = 26 birds; range = 30 birds."
+      },
+      "try_it": [
+        {
+          "question": "A stem-and-leaf plot shows points scored in 11 mini-basketball games:\nKey: 2 | 3 means 23\n1 | 5 9\n2 | 3 5 7\n3 | 2 5 5 5 8\n4 | 1\nWhat is the **mode** of the scores?",
+          "kind": "numeric",
+          "answer": "35",
+          "hints": [
+            "Look row by row for the leaf digit that repeats most often on the same stem.",
+            "Combine that stem with the repeated leaf digit."
+          ],
+          "solution": [
+            "On stem 3, the leaf 5 appears three times (35, 35, 35).",
+            "15 and 25 each appear only once, so the mode is 35."
+          ],
+          "wrong": [
+            {
+              "answer": "5",
+              "feedback": "5 is only the leaf digit. Pair it with its stem (3) to write the full two-digit score."
+            },
+            {
+              "answer": "25",
+              "feedback": "25 appears only once (on stem 2). Check stem 3, where leaf 5 repeats three times."
+            },
+            {
+              "answer": "15",
+              "feedback": "15 appears only once (on stem 1). Look for the row where a leaf repeats three times."
+            }
+          ]
+        },
+        {
+          "question": "This stem-and-leaf plot shows daily raffle tickets sold across 10 days:\nKey: 4 | 2 means 42\n4 | 2 6 9\n5 | 1 4 7\n6 |\n7 | 0 3 5 8\nWhat is the **range** of tickets sold?",
+          "kind": "numeric",
+          "answer": "36",
+          "hints": [
+            "Find the least value (first leaf on stem 4) and the greatest value (last leaf on stem 7).",
+            "Notice stem 6 has no leaves at all (no days in the 60s). Subtract least from greatest."
+          ],
+          "solution": [
+            "Least value: 4 | 2 = 42.",
+            "Greatest value: 7 | 8 = 78.",
+            "Range = 78 − 42 = 36."
+          ],
+          "wrong": [
+            {
+              "answer": "3",
+              "feedback": "3 subtracts only the stems (7 − 4). Use the full values formed by stem and leaf."
+            },
+            {
+              "answer": "15",
+              "feedback": "15 stops at stem 5 (57 − 42). Even though stem 6 is empty, the data continues on stem 7."
+            },
+            {
+              "answer": "78",
+              "feedback": "78 is the greatest value by itself. Subtract the least value (42) to get the range."
+            }
+          ]
+        }
+      ],
+      "mentor": "Two quick traps to dodge: never report a bare leaf as your mode, and never forget to include the stem when subtracting for the range!"
+    },
+    {
+      "heading": "Finding the median straight from the plot",
+      "read": [
+        "Because every value in a stem-and-leaf plot is already in order from least to greatest, you can find the **median** without rewriting the whole list.",
+        "First, count the total number of leaves `n`. If `n` is **odd**, the median is the single leaf at position `(n + 1) ÷ 2`. If `n` is **even**, average the two middle leaves at positions `n ÷ 2` and `n ÷ 2 + 1`.",
+        "Next, count leaves row by row from **top to bottom** (and left to right within each row) until you land on the middle position(s), then combine that leaf with its **stem**."
+      ],
+      "model": {
+        "caption": "Running leaf count to find the median of 12 values (Key: 2 | 0 means 20)",
+        "rows": [
+          ["Plot row", "Leaf count", "Positions covered", "Where is the median?"],
+          ["1 | 2 5 8", "3", "1st–3rd", "Total = 12 (even) → average 6th and 7th"],
+          ["2 | 0 3 6 8", "4", "4th–7th", "6th is 26 and 7th is 28"],
+          ["3 | 1 4 7 9", "4", "8th–11th", "Median = (26 + 28) ÷ 2 = 27"],
+          ["4 | 2", "1", "12th", "Check: 6 values below 27, 6 values above"]
+        ]
+      },
+      "example": {
+        "problem": "A stem-and-leaf plot shows how many minutes 12 students read on Saturday:\nKey: 2 | 4 means 24\n1 | 6 8 9\n2 | 2 4 7\n3 | 0 3 5 8\n4 | 1 4\nFind the median reading time.",
+        "steps": [
+          {
+            "say": "Count all leaves: 3 + 3 + 4 + 2 = 12 values.",
+            "why": "With an even count of 12, the median averages the 6th and 7th values."
+          },
+          {
+            "say": "Keep a running count from the top row: stem 1 covers 1st–3rd (16, 18, 19); stem 2 covers 4th–6th (22, 24, 27).",
+            "why": "The 6th value is the last leaf on stem 2, which is 27."
+          },
+          {
+            "say": "Continue to stem 3: the 7th value is the first leaf on stem 3 (3 | 0 = 30).",
+            "why": "Notice the 6th and 7th values sit on different stems!"
+          },
+          {
+            "say": "Average 27 and 30: (27 + 30) ÷ 2 = 57 ÷ 2 = 28.5 minutes.",
+            "why": "Halfway between 27 and 30 is 28.5."
+          }
+        ],
+        "answer": "The median reading time is 28.5 minutes."
+      },
+      "try_it": [
+        {
+          "question": "A stem-and-leaf plot records daily step counts (in hundreds) for 13 hikers:\nKey: 3 | 1 means 31\n2 | 5 8\n3 | 1 4 6 9\n4 | 0 2 5 7 8\n5 | 3 6\nWhat is the **median** value in this plot?",
+          "kind": "numeric",
+          "answer": "40",
+          "hints": [
+            "With 13 leaves, the middle position is (13 + 1) ÷ 2 = 7th leaf.",
+            "Count from the top: stem 2 has 2 leaves and stem 3 has 4 leaves (6 leaves total). Which value is the 7th leaf?"
+          ],
+          "solution": [
+            "Total leaves: 2 + 4 + 5 + 2 = 13 → median is the 7th value.",
+            "Stem 2 covers 1st–2nd; stem 3 covers 3rd–6th; stem 4 starts at 4 | 0 for the 7th value.",
+            "So the median is 40."
+          ],
+          "wrong": [
+            {
+              "answer": "0",
+              "feedback": "0 is only the leaf digit on stem 4. Combine the stem and leaf to write the full number."
+            },
+            {
+              "answer": "39",
+              "feedback": "39 is the 6th value (last leaf on stem 3). Keep counting one more step to the 7th value."
+            },
+            {
+              "answer": "42",
+              "feedback": "42 is the 8th value. Since 2 + 4 = 6 leaves come before stem 4, the very first leaf on stem 4 is the 7th value."
+            }
+          ]
+        },
+        {
+          "question": "A stem-and-leaf plot shows how many pages 10 students wrote in their journals:\nKey: 1 | 4 means 14\n1 | 4 7 9\n2 | 2 5 8\n3 | 1 4 6\n4 | 0\nWhat is the **median** number of pages?",
+          "kind": "numeric",
+          "answer": "26.5",
+          "hints": [
+            "With 10 leaves (an even count), average the 5th and 6th leaves.",
+            "Stem 1 holds the first 3 leaves. Count into stem 2 to find the 5th and 6th leaves."
+          ],
+          "solution": [
+            "Total leaves: 3 + 3 + 3 + 1 = 10 → average the 5th and 6th values.",
+            "Stem 1 covers 1st–3rd (14, 17, 19). Stem 2 covers 4th (22), 5th (25), and 6th (28).",
+            "Median = (25 + 28) ÷ 2 = 53 ÷ 2 = 26.5."
+          ],
+          "wrong": [
+            {
+              "answer": "25",
+              "feedback": "25 is only the 5th value. Because there are 10 values, average both the 5th and 6th values."
+            },
+            {
+              "answer": "28",
+              "feedback": "28 is only the 6th value. Average the 5th and 6th values together."
+            },
+            {
+              "answer": "26",
+              "feedback": "26 is the range (40 − 14). Check (25 + 28) ÷ 2 carefully for the median."
+            }
+          ]
+        }
+      ],
+      "mentor": "Counting positions row by row keeps you organized and fast. Always check first whether the total count `n` is odd or even!"
+    }
+  ],
+  "mistake": {
+    "problem": "Devon found the mode of this stem-and-leaf plot (Key: 1 | 4 means 14):\n1 | 4 7\n2 | 4 6 9\n3 | 1 4 4 8",
+    "work": [
+      "The digit 4 appears once on stem 1, once on stem 2, and twice on stem 3.",
+      "That's four 4s in all, more than any other digit.",
+      "So the mode is 4."
+    ],
+    "what_went_wrong": "Devon treated leaf digits on different stems as the same number, and forgot to attach the stem! A 4 on stem 1 is 14, a 4 on stem 2 is 24, and a 4 on stem 3 is 34—those are three different numbers.",
+    "fix": "Look for repeats **on the same stem**: `14` appears once, `24` appears once, and `34` appears twice (`3 | 4 4`). The true mode is **34**."
+  },
+  "summary": [
+    "Always read the key first: each leaf digit on the right of the bar pairs with its stem on the left to form one data value, so count all leaves (not stems) for the total count.",
+    "In a sorted stem-and-leaf plot, least is the first leaf on the top stem, greatest is the last leaf on the bottom stem, range is greatest minus least, and mode is the most repeated stem-and-leaf pair on the same row.",
+    "To find the median, count total leaves `n`, then walk row by row from top to bottom to find position `(n + 1) ÷ 2` (for odd `n`) or average positions `n ÷ 2` and `n ÷ 2 + 1` (for even `n`)."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A stem-and-leaf plot shows the weights (in ounces) of packages mailed at a post office:\nKey: 1 | 3 means 13\n1 | 3 6 8\n2 | 0 4 5 7\n3 |\n4 | 1 2 6\nHow many packages are shown in the plot?",
+      "kind": "numeric",
+      "answer": "10",
+      "hints": [
+        "Count every leaf digit on the right side of the bar.",
+        "Stem 3 has zero leaves, so add the leaf counts from stems 1, 2, and 4."
+      ],
+      "solution": [
+        "Leaf counts: stem 1 has 3, stem 2 has 4, stem 3 has 0, stem 4 has 3.",
+        "Total: 3 + 4 + 0 + 3 = 10 packages."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "4 is the number of stem rows, not the number of packages. Count the leaves."
+        },
+        {
+          "answer": "11",
+          "feedback": "An empty row like `3 |` has zero packages—do not count an empty stem as a package."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A stem-and-leaf plot records high temperatures (in °F) for 9 spring days:\nKey: 5 | 2 means 52\n5 | 2 5 9\n6 | 1 4 8\n7 | 0 3 6\nWhat is the **range** of the temperatures?",
+      "kind": "numeric",
+      "answer": "24",
+      "hints": [
+        "Find the least temperature (top row, first leaf) and greatest temperature (bottom row, last leaf).",
+        "Subtract least from greatest."
+      ],
+      "solution": [
+        "Least = 5 | 2 = 52°F; greatest = 7 | 6 = 76°F.",
+        "Range = 76 − 52 = 24°F."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "2 subtracts only the stems (7 − 5). Pair each stem with its leaf before subtracting."
+        },
+        {
+          "answer": "76",
+          "feedback": "76 is the greatest temperature by itself. Subtract the least temperature (52)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A stem-and-leaf plot shows how many sit-ups 10 students did:\nKey: 2 | 1 means 21\n1 | 7 8\n2 | 1 7 9\n3 | 0 7 7 7\n4 | 2\nWhat is the **mode** of the sit-up counts?",
+      "kind": "numeric",
+      "answer": "37",
+      "hints": [
+        "Look within each row for a leaf digit that appears more than once on the same stem.",
+        "Attach the stem (3) to that repeated leaf digit."
+      ],
+      "solution": [
+        "17 and 27 each appear once, while on stem 3 the leaf 7 appears three times (37, 37, 37).",
+        "The mode is 37."
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "7 is only the leaf digit. Pair it with its stem (3) to write the full sit-up count."
+        },
+        {
+          "answer": "27",
+          "feedback": "27 appears only once on stem 2. Check stem 3, where leaf 7 repeats three times."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A stem-and-leaf plot shows quiz scores for 12 students:\nKey: 3 | 2 means 32\n2 | 4 7 9\n3 | 2 5 5 8\n4 | 0 3 6\n5 | 1 4\nWhat is the **median** score?",
+      "kind": "numeric",
+      "answer": "36.5",
+      "hints": [
+        "With 12 values (even count), average the 6th and 7th values from the top.",
+        "Stem 2 has 3 values (1st–3rd). Count across stem 3 (32, 35, 35, 38) to locate the 6th and 7th values."
+      ],
+      "solution": [
+        "Total values: 3 + 4 + 3 + 2 = 12 → average the 6th and 7th values.",
+        "Stem 2 covers 1st–3rd (24, 27, 29). Stem 3 covers 4th (32), 5th (35), 6th (35), and 7th (38).",
+        "Median = (35 + 38) ÷ 2 = 73 ÷ 2 = 36.5."
+      ],
+      "wrong": [
+        {
+          "answer": "35",
+          "feedback": "35 is the 6th value (and mode), while the 7th value is 38. Average both middle values."
+        },
+        {
+          "answer": "38",
+          "feedback": "38 is the 7th value, while the 6th value is 35. Average both middle values."
+        },
+        {
+          "answer": "30",
+          "feedback": "30 is the range (54 − 24), not the median."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Coach Lin tracked how many swimming laps 12 team members completed at practice:\nKey: 2 | 3 means 23\n1 | 8 9\n2 | 3 5 6 9\n3 | 0 2 4 7 8\n4 | 1\nHow many swimmers completed at least 30 laps?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "\"At least 30 laps\" means 30 or more, which includes stem 3 (starting at 3 | 0 = 30) and stem 4.",
+        "Count all leaves on stem 3 and stem 4."
+      ],
+      "solution": [
+        "Stem 3 has 5 leaves (30, 32, 34, 37, 38), and stem 4 has 1 leaf (41).",
+        "Total swimmers with at least 30 laps: 5 + 1 = 6."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "5 counts either only stem 3 (missing 41) or skips 30 itself. Include both 30 and 41."
+        },
+        {
+          "answer": "2",
+          "feedback": "2 is the number of stems (3 and 4), not the number of swimmers on those stems."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A garden club weighed 9 pumpkins (in pounds) grown in their school plot:\nKey: 1 | 6 means 16\n1 | 4 6 9\n2 | 1 5 7 8\n3 | 2 6\nHow many pounds heavier is the heaviest pumpkin than the **median** pumpkin?",
+      "kind": "numeric",
+      "answer": "11",
+      "hints": [
+        "First find the heaviest pumpkin (last leaf on stem 3) and the median pumpkin (5th of 9 leaves).",
+        "Subtract the median weight from the heaviest weight."
+      ],
+      "solution": [
+        "Total pumpkins: 3 + 4 + 2 = 9 → median is the 5th value.",
+        "Stem 1 covers 1st–3rd (14, 16, 19). Stem 2 covers 4th (21) and 5th (25), so median = 25 pounds.",
+        "Heaviest pumpkin: 3 | 6 = 36 pounds.",
+        "Difference: 36 − 25 = 11 pounds heavier."
+      ],
+      "wrong": [
+        {
+          "answer": "22",
+          "feedback": "22 is the full range (36 − 14). The question compares the heaviest pumpkin to the median pumpkin."
+        },
+        {
+          "answer": "25",
+          "feedback": "25 is the median weight by itself. Subtract it from the heaviest weight (36)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "An arcade recorded high scores in a pinball tournament using a three-digit key:\nKey: 10 | 4 means 104\n9 | 5 8\n10 | 1 4 7 9\n11 | 0 3 6\n12 | 2 5\nWhat is the **median** pinball score?",
+      "kind": "numeric",
+      "answer": "109",
+      "hints": [
+        "Count all leaves (2 + 4 + 3 + 2 = 11), so look for the 6th leaf.",
+        "Remember the key: stem 10 stands for 100s and 10s, so combine stem 10 with the 6th leaf in the ones place."
+      ],
+      "solution": [
+        "Total scores = 11 → median is the 6th score.",
+        "Stem 9 covers 1st–2nd (95, 98). Stem 10 covers 3rd (101), 4th (104), 5th (107), and 6th (109).",
+        "So the median score is 109."
+      ],
+      "wrong": [
+        {
+          "answer": "107",
+          "feedback": "107 is the 5th score. Count one more leaf to reach the 6th score."
+        },
+        {
+          "answer": "110",
+          "feedback": "110 is the 7th score. Look at the last leaf on stem 10 for the 6th score."
+        },
+        {
+          "answer": "19",
+          "feedback": "Check the key: stem 10 stands for 100s and 10s, so a value on stem 10 is in the hundreds, not 19."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "In a stem-and-leaf plot (`Key: 2 | 3 means 23`), three rows look like this:\n2 | 6\n3 | 6 6 9\n4 |\n5 | 1\nWhich statement is true?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The mode is 36, and there are zero values in the 40s.",
+        "The mode is 6, and there is one value equal to 40.",
+        "The mode is 26, and 4 | means 40.",
+        "There are 4 values in the plot because there are 4 stem rows."
+      ],
+      "answer": "The mode is 36, and there are zero values in the 40s.",
+      "hints": [
+        "Which full number appears twice on the same stem?",
+        "Does an empty row like `4 |` represent 40, or zero values?"
+      ],
+      "solution": [
+        "On stem 3, leaf 6 appears twice (36, 36), making 36 the mode.",
+        "An empty stem (`4 |` with no leaves) means zero values in the 40s (40 would be written `4 | 0`)."
+      ],
+      "wrong": [
+        {
+          "answer": "The mode is 6, and there is one value equal to 40.",
+          "feedback": "A bare leaf is never a full value, and 40 would be written with a `0` leaf (`4 | 0`)."
+        },
+        {
+          "answer": "The mode is 26, and 4 | means 40.",
+          "feedback": "26 appears only once (on stem 2), and an empty stem row means zero values."
+        },
+        {
+          "answer": "There are 4 values in the plot because there are 4 stem rows.",
+          "feedback": "Count the leaves (1 + 3 + 0 + 1 = 5 values), not the stem rows."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "To find the median of 13 values in a stem-and-leaf plot with stems 1, 2, 3, 4, and 5, Leo picks the middle leaf on stem 3 without counting total leaves. Why does Leo's shortcut fail?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Stem rows can hold different numbers of leaves, so the 7th value does not have to sit on stem 3.",
+        "The median of a stem-and-leaf plot is always the leaf in the bottom row.",
+        "Stem-and-leaf plots are not sorted, so you must rewrite every number first.",
+        "You can only find the median when every stem has at least 5 leaves."
+      ],
+      "answer": "Stem rows can hold different numbers of leaves, so the 7th value does not have to sit on stem 3.",
+      "hints": [
+        "Imagine stems 1 and 2 each have 1 leaf, while stems 4 and 5 each have 5 leaves.",
+        "Where would the 7th value out of 13 land?"
+      ],
+      "solution": [
+        "Because different stems can have different leaf counts, the middle stem row is not guaranteed to hold the middle data value.",
+        "Always count total leaves and step row by row to position (n + 1) ÷ 2."
+      ],
+      "wrong": [
+        {
+          "answer": "The median of a stem-and-leaf plot is always the leaf in the bottom row.",
+          "feedback": "The bottom row holds the greatest values, not the median."
+        },
+        {
+          "answer": "Stem-and-leaf plots are not sorted, so you must rewrite every number first.",
+          "feedback": "A standard stem-and-leaf plot is already sorted from least to greatest."
+        },
+        {
+          "answer": "You can only find the median when every stem has at least 5 leaves.",
+          "feedback": "You can find the median of any stem-and-leaf plot by counting leaves from the top row."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the range of these seven daily step-goal streaks (in days): 42, 31, 58, 27, 49, 36, 54.",
+      "kind": "numeric",
+      "answer": "31",
+      "hints": [
+        "Range equals greatest value minus least value.",
+        "Find the greatest and least numbers in the list and subtract."
+      ],
+      "solution": [
+        "Greatest = 58; least = 27.",
+        "Range = 58 − 27 = 31 days."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 subtracts the last number from the first (54 − 42) instead of using the overall greatest and least values."
+        },
+        {
+          "answer": "42",
+          "feedback": "42 is the median of the list. Range is greatest minus least."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the mean of these six goals-scored counts: 8, 0, 12, 10, 5, 13.",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "Add all six numbers together (don't skip the 0!).",
+        "Divide the sum by 6, because 0 still counts as one of the six values."
+      ],
+      "solution": [
+        "Sum: 8 + 0 + 12 + 10 + 5 + 13 = 48.",
+        "Count: 6 values (including 0).",
+        "Mean = 48 ÷ 6 = 8."
+      ],
+      "wrong": [
+        {
+          "answer": "9.6",
+          "feedback": "It looks like you divided 48 by 5 instead of 6. Remember that 0 still counts as one of the six values."
+        },
+        {
+          "answer": "48",
+          "feedback": "48 is the sum of the six values. Divide 48 by 6 to find the mean."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "This stem-and-leaf plot shows 10 bike ride lengths (in miles):\nKey: 2 | 0 means 20\n1 | 4 8\n2 | 0 4 6 9\n3 | 2 5 8\n4 | 4\nFind both the **mean** and the **median**. How much **greater** is the mean than the median?",
+      "kind": "numeric",
+      "answer": "0.5",
+      "hints": [
+        "Read all 10 values, add them up, and divide by 10 to get the mean.",
+        "Average the 5th and 6th values to get the median, then compute mean − median."
+      ],
+      "solution": [
+        "All 10 values: 14, 18, 20, 24, 26, 29, 32, 35, 38, 44.",
+        "Sum: 14 + 18 + 20 + 24 + 26 + 29 + 32 + 35 + 38 + 44 = 280 → Mean = 280 ÷ 10 = 28.",
+        "5th value = 26 and 6th value = 29 → Median = (26 + 29) ÷ 2 = 27.5.",
+        "Difference: 28 − 27.5 = 0.5 miles greater."
+      ],
+      "wrong": [
+        {
+          "answer": "28",
+          "feedback": "28 is the mean by itself. Find the median and subtract median from mean."
+        },
+        {
+          "answer": "27.5",
+          "feedback": "27.5 is the median by itself. Find the mean and subtract median from mean."
+        },
+        {
+          "answer": "1.5",
+          "feedback": "Check your sum or your median: the 5th and 6th values are 26 and 29, and all 10 values sum to 280."
+        }
+      ]
+    }
+  ]
+}

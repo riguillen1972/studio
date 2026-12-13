@@ -1,0 +1,734 @@
+{
+  "version": 2,
+  "skill_id": "6.percent-in-range",
+  "title": "Fraction of data in a range",
+  "hook": "Coach Miller tracks 25 swimmers in a frequency table and 48 runners in a box plot. The school newspaper wants to know: what **percent** of the swimmers finished in 10 minutes or more, and what **fraction** of the runners finished between Q1 and Q3? How do you read fractions and percents above, below, or between numbers from both a frequency table and a box plot?",
+  "goal": "I can find the fraction or percent of data values above, below, or between given numbers from a frequency table or a box plot.",
+  "vocabulary": [
+    {
+      "term": "frequency table",
+      "meaning": "a table that groups data into non-overlapping intervals and lists how many values fall in each interval",
+      "example": "A table showing 10–19 (3), 20–29 (5), 30–39 (8), 40–49 (4) summarizes 20 values."
+    },
+    {
+      "term": "box plot",
+      "meaning": "a graph built from the five-number summary (Min, Q1, Median, Q3, Max) that splits data into four equal 25% sections",
+      "example": "The box from Q1 to Q3 holds 50% (1/2) of the data."
+    },
+    {
+      "term": "percent",
+      "meaning": "a ratio out of 100, written with % (for example, 3/5 = 60/100 = 60%)",
+      "example": "If 12 out of 25 values fall in a range, that is 12/25 = 48/100 = 48%."
+    },
+    {
+      "term": "quartile",
+      "meaning": "one of the landmark values (Q1, median, Q3) that divide an ordered data set into four 25% quarters",
+      "example": "About 25% of values lie below Q1, and about 75% lie at or above Q1."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A box plot of daily step counts (in hundreds) has five-number summary: Min = 15, Q1 = 22, Median = 29, Q3 = 38, Max = 50. What **percent** of the data lies between 22 and 38? (Enter the number only, without a % sign.)",
+      "kind": "numeric",
+      "answer": "50",
+      "hints": [
+        "Notice that 22 is Q1 and 38 is Q3—together they form the box.",
+        "Each of the four sections of a box plot holds 25% of the data. How many sections are inside the box?"
+      ],
+      "solution": [
+        "22 to 38 spans Q1 to Median (25%) plus Median to Q3 (25%).",
+        "25% + 25% = 50%."
+      ],
+      "wrong": [
+        {
+          "answer": "25",
+          "feedback": "25% is only one quarter (such as Q1 to Median). From Q1 to Q3 spans two quarters."
+        },
+        {
+          "answer": "75",
+          "feedback": "75% covers three quarters (such as Min to Q3). The box from Q1 to Q3 holds two quarters."
+        }
+      ]
+    },
+    {
+      "question": "A frequency table shows daily steps (in thousands) logged over 20 days:\n2–4 thousand: 3 days\n5–7 thousand: 8 days\n8–10 thousand: 6 days\n11–13 thousand: 3 days\nHow many days had **at least 8 thousand** steps?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "'At least 8 thousand' means 8 thousand or more.",
+        "Add the day counts for 8–10 thousand and 11–13 thousand."
+      ],
+      "solution": [
+        "Matching intervals: 8–10 thousand (6 days) and 11–13 thousand (3 days).",
+        "6 + 3 = 9 days."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "6 counts only 8–10 thousand. Days in 11–13 thousand also have at least 8 thousand steps."
+        },
+        {
+          "answer": "11",
+          "feedback": "11 is the number of days with fewer than 8 thousand steps (3 + 8)."
+        },
+        {
+          "answer": "17",
+          "feedback": "17 includes 5–7 thousand. Start at 8 thousand."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Fractions and percents from a frequency table",
+      "read": [
+        "To find what **fraction** of values in a frequency table lie above, below, or between two boundary numbers: **(1)** Add the frequencies of every matching interval to get the **part**. **(2)** Add **all** frequencies in the table to get the **total**. **(3)** Write **`part / total`** and simplify.",
+        "To turn that fraction into a **percent**, write an equivalent fraction with a denominator of **100** (for example, `3/5 = 60/100 = 60%`) or divide `part ÷ total` and multiply by `100`.",
+        "Always check your boundary words: **between 20 and 39** includes both `20–29` and `30–39`, while **under 20** (or **fewer than 20**) stops at `19` for whole numbers."
+      ],
+      "model": {
+        "caption": "Reading fractions and percents from a 25-value frequency table (0–9: 4, 10–19: 6, 20–29: 10, 30–39: 5)",
+        "rows": [
+          ["Range asked for", "Matching frequencies", "Fraction (simplified)", "Percent"],
+          ["20 or more", "10 + 5 = 15 out of 25", "15/25 = 3/5", "60%"],
+          ["Between 10 and 29", "6 + 10 = 16 out of 25", "16/25", "64%"],
+          ["Under 10", "4 out of 25", "4/25", "16%"]
+        ]
+      },
+      "example": {
+        "problem": "A swim club recorded lap counts for 20 swimmers: 10–19 laps (3), 20–29 laps (5), 30–39 laps (8), 40–49 laps (4). What **percent** of the swimmers completed between 20 and 39 laps, and what **fraction** completed under 20 laps?",
+        "steps": [
+          {
+            "say": "Verify the total number of swimmers: 3 + 5 + 8 + 4 = 20.",
+            "why": "Every fraction and percent uses the total count as its denominator."
+          },
+          {
+            "say": "Add the frequencies for between 20 and 39 laps (20–29 and 30–39): 5 + 8 = 13 swimmers.",
+            "why": "Both intervals fall inside 20 through 39."
+          },
+          {
+            "say": "Convert 13/20 to a percent: multiply top and bottom by 5 to get 65/100 = 65%.",
+            "why": "A percent means out of 100."
+          },
+          {
+            "say": "Find the fraction under 20 laps (10–19 only): 3 out of 20 = 3/20.",
+            "why": "3 and 20 share no common factor other than 1, so 3/20 is already simplified."
+          }
+        ],
+        "answer": "65% swam between 20 and 39 laps; 3/20 swam under 20 laps."
+      },
+      "try_it": [
+        {
+          "question": "A frequency table shows daily piano practice times for 30 students:\n0–14 min: 4 students\n15–29 min: 11 students\n30–44 min: 9 students\n45–59 min: 6 students\nWhat **fraction** of the students practiced **between 15 and 44 minutes**? Write your answer as a simplified fraction.",
+          "kind": "numeric",
+          "answer": "2/3",
+          "hints": [
+            "Add the student counts in 15–29 min and 30–44 min.",
+            "Put that sum over 30 total students, then simplify 20/30."
+          ],
+          "solution": [
+            "Total students: 4 + 11 + 9 + 6 = 30.",
+            "Students between 15 and 44 min: 11 + 9 = 20.",
+            "Fraction: 20/30 = 2/3."
+          ],
+          "wrong": [
+            {
+              "answer": "11/30",
+              "feedback": "11/30 counts only 15–29 minutes. Include 30–44 minutes as well."
+            },
+            {
+              "answer": "3/10",
+              "feedback": "3/10 (9/30) counts only 30–44 minutes. Include 15–29 minutes too."
+            },
+            {
+              "answer": "1/3",
+              "feedback": "1/3 (10/30) is the fraction outside 15–44 minutes. Use the two middle intervals."
+            }
+          ]
+        },
+        {
+          "question": "A frequency table records 1-mile run times for 25 runners:\n6–7 min: 4 runners\n8–9 min: 10 runners\n10–11 min: 7 runners\n12–13 min: 4 runners\nWhat **percent** of the runners finished in **10 minutes or more**? (Enter the number only, without a % sign.)",
+          "kind": "numeric",
+          "answer": "44",
+          "hints": [
+            "Add the runners in 10–11 min and 12–13 min, and put that sum over 25.",
+            "Scale your fraction out of 25 up to out of 100 by multiplying top and bottom by 4."
+          ],
+          "solution": [
+            "Total runners: 4 + 10 + 7 + 4 = 25.",
+            "Runners taking 10 minutes or more: 7 + 4 = 11.",
+            "Percent: 11/25 = 44/100 = 44%."
+          ],
+          "wrong": [
+            {
+              "answer": "11",
+              "feedback": "11 is the number of runners, not the percent out of 100. Convert 11/25 to a percent."
+            },
+            {
+              "answer": "56",
+              "feedback": "56% (14/25) is the percent who finished in under 10 minutes. Count 10 minutes or more."
+            },
+            {
+              "answer": "28",
+              "feedback": "28% (7/25) counts only 10–11 minutes. Include 12–13 minutes too."
+            }
+          ]
+        }
+      ],
+      "mentor": "Two steps every time: build `matching count / total count` first, then either simplify it for a fraction or scale it to 100 for a percent!"
+    },
+    {
+      "heading": "Percents and fractions from a box plot",
+      "read": [
+        "A **box plot** displays five landmarks in order: **Min**, **Q1**, **Median**, **Q3**, and **Max**. Those five landmarks divide the data into **four equal-share quarters**: each quarter holds **about 25% (1/4)** of the data.",
+        "To find the percent or fraction **above**, **below**, or **between** two landmarks, count how many of the four quarters lie between them: 1 quarter = **25% (1/4)**, 2 quarters = **50% (1/2)**, 3 quarters = **75% (3/4)**.",
+        "Remember: a longer whisker or wider box half does **not** hold a bigger percent! Whether a quarter looks stretched out or tightly squeezed, it still holds **25% (1/4)** of the data."
+      ],
+      "model": {
+        "caption": "Percents and fractions between box-plot landmarks",
+        "rows": [
+          ["Range on box plot", "Quarters covered", "Fraction", "Percent"],
+          ["Min to Q1 (or Q3 to Max)", "1 quarter", "1/4", "25%"],
+          ["Q1 to Median (or Median to Q3)", "1 quarter", "1/4", "25%"],
+          ["Q1 to Q3 (the box) or Min to Median", "2 quarters", "1/2", "50%"],
+          ["Min to Q3 or Q1 to Max", "3 quarters", "3/4", "75%"]
+        ]
+      },
+      "example": {
+        "problem": "A box plot summarizes 48 science fair scores: Min = 45, Q1 = 62, Median = 74, Q3 = 85, Max = 98. Find: (a) the percent of scores between 62 and 85, (b) the fraction of scores at or above 74, and (c) the percent of scores at or below 85.",
+        "steps": [
+          {
+            "say": "(a) Match 62 and 85 to the summary: 62 is Q1 and 85 is Q3, which covers 2 quarters (Q1 to Median, Median to Q3) = 50%.",
+            "why": "Each quarter holds 25%, so two quarters together hold 50%."
+          },
+          {
+            "say": "(b) Match 74: 74 is the Median, and from Median to Max covers 2 quarters = 2/4 = 1/2.",
+            "why": "Half of the data sits at or above the median."
+          },
+          {
+            "say": "(c) Match 85: 85 is Q3, and from Min to Q3 covers 3 quarters = 25% + 25% + 25% = 75%.",
+            "why": "Only the top quarter (85 to 98) sits above Q3."
+          }
+        ],
+        "answer": "(a) 50% between 62 and 85; (b) 1/2 at or above 74; (c) 75% at or below 85."
+      },
+      "try_it": [
+        {
+          "question": "A box plot summarizes daily bike ride distances (in km): Min = 6, Q1 = 12, Median = 18, Q3 = 27, Max = 40. What **percent** of the rides were **between 6 km and 27 km**? (Enter the number only, without a % sign.)",
+          "kind": "numeric",
+          "answer": "75",
+          "hints": [
+            "Match 6 and 27 to the five-number summary: 6 is Min and 27 is Q3.",
+            "How many of the four 25% quarters lie between Min and Q3?"
+          ],
+          "solution": [
+            "6 is Min and 27 is Q3.",
+            "Min to Q3 spans three quarters: Min to Q1 (25%), Q1 to Median (25%), and Median to Q3 (25%).",
+            "Total percent: 25% + 25% + 25% = 75%."
+          ],
+          "wrong": [
+            {
+              "answer": "50",
+              "feedback": "50% covers Q1 to Q3 (12 to 27). Starting at Min (6) adds the left whisker too."
+            },
+            {
+              "answer": "25",
+              "feedback": "25% is only one quarter (such as above Q3). Count all three quarters from Min to Q3."
+            },
+            {
+              "answer": "21",
+              "feedback": "21 is the width in kilometers (27 − 6), not the percent of rides."
+            }
+          ]
+        },
+        {
+          "question": "A box plot displays bowling scores: Min = 58, Q1 = 72, Median = 84, Q3 = 96, Max = 115. What **fraction** of the scores lie **between 72 and 84**? Write your answer as a simplified fraction.",
+          "kind": "numeric",
+          "answer": "1/4",
+          "hints": [
+            "Match 72 and 84 to the five-number summary: 72 is Q1 and 84 is the Median.",
+            "How many quarters of a box plot sit between Q1 and the Median?"
+          ],
+          "solution": [
+            "72 is Q1 and 84 is the Median.",
+            "Q1 to Median is one of the four equal sections of the box plot, which holds 1/4 of the data."
+          ],
+          "wrong": [
+            {
+              "answer": "1/2",
+              "feedback": "1/2 is the entire box from Q1 to Q3 (72 to 96). From Q1 to the Median (72 to 84) is only half of the box."
+            },
+            {
+              "answer": "3/4",
+              "feedback": "3/4 covers three sections of the box plot. Between Q1 and the Median is only one section."
+            },
+            {
+              "answer": "12",
+              "feedback": "12 is the score difference (84 − 72), not the fraction of scores in that section."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how every landmark problem on a box plot turns into counting 25% quarters (`1/4, 1/2, 3/4`)—never let a wide whisker fool your eyes!"
+    },
+    {
+      "heading": "Finding counts and comparing groups with percents",
+      "read": [
+        "Once you know the **fraction** or **percent** of values in a range and the **total count** `n`, you can find **about how many** values fall in that range by multiplying: **`fraction × total`** (or `(percent ÷ 100) × total`).",
+        "Percents are also great for **comparing two groups of different sizes**! A club with 50 members might have more people above a goal by raw count, yet a smaller club with 20 members could have a **higher percent** above that goal.",
+        "Keep one boundary rule in mind: in a **frequency table**, you can only read exact percents at **interval edges** (you can't split `20–29` at `25`); in a **box plot**, you can only read exact quarters at the **five landmarks** (`Min, Q1, Median, Q3, Max`)."
+      ],
+      "model": {
+        "caption": "Comparing two different-sized reading clubs (goal: 30+ minutes per day)",
+        "rows": [
+          ["Club", "Meeting goal / Total", "Percent meeting goal", "Which did better by rate?"],
+          ["Oak Club (20 students)", "12 / 20", "60%", "Oak Club has the higher percent (60% vs. 50%)"],
+          ["Pine Club (50 students)", "25 / 50", "50%", "Pine Club has more students (25 vs. 12), yet a lower percent"]
+        ]
+      },
+      "example": {
+        "problem": "Cabin North (60 campers) summarized trivia scores with a box plot: Min = 10, Q1 = 18, Median = 25, Q3 = 32, Max = 44. Cabin South (40 campers) used a frequency table: 0–17 pts (8), 18–31 pts (22), 32–45 pts (10). Which cabin had a higher percent of campers scoring 18 or more, and about how many campers in Cabin North scored 18 or more?",
+        "steps": [
+          {
+            "say": "Find Cabin North's percent for 18 or more: 18 is Q1, so Q1 to Max covers 3 quarters = 75%.",
+            "why": "Three of the four quarters on a box plot lie at or above Q1."
+          },
+          {
+            "say": "Find Cabin North's count: 75% (3/4) of 60 campers = 3/4 × 60 = 45 campers.",
+            "why": "Multiplying the share by the total gives the number of campers."
+          },
+          {
+            "say": "Find Cabin South's percent for 18 or more: 22 + 10 = 32 out of 40 campers → 32/40 = 4/5 = 80%.",
+            "why": "Both 18–31 and 32–45 start at 18 or higher."
+          },
+          {
+            "say": "Compare: Cabin South had the higher percent (80% vs. 75%), even though Cabin North had more campers (45 vs. 32).",
+            "why": "Comparing percents levels the playing field when group totals differ."
+          }
+        ],
+        "answer": "Cabin South had a higher percent (80% vs. 75%); about 45 campers in Cabin North scored 18 or more."
+      },
+      "try_it": [
+        {
+          "question": "A box plot summarizes jump-rope endurance times (in seconds) for 64 students: Min = 14, Q1 = 22, Median = 30, Q3 = 41, Max = 56. About how many students jumped **22 seconds or longer**?",
+          "kind": "numeric",
+          "answer": "48",
+          "hints": [
+            "22 seconds is Q1, so 22 seconds or longer holds 75% (3/4) of the students.",
+            "Multiply 3/4 × 64."
+          ],
+          "solution": [
+            "22 is Q1, so 22 seconds or longer covers three quarters = 75% (or 3/4).",
+            "3/4 × 64 = 48 students."
+          ],
+          "wrong": [
+            {
+              "answer": "16",
+              "feedback": "16 is 25% of 64 (those below Q1). Count the 75% at or above Q1."
+            },
+            {
+              "answer": "32",
+              "feedback": "32 is 50% of 64 (from the median upward). Starting at Q1 includes three quarters."
+            },
+            {
+              "answer": "75",
+              "feedback": "75 is the percent of students, whereas the question asks for how many out of 64 students."
+            }
+          ]
+        },
+        {
+          "question": "Two school choirs sold concert tickets.\nChoir A (20 students): 1–4 tickets (5), 5–8 tickets (9), 9–12 tickets (6).\nChoir B (40 students): 1–4 tickets (14), 5–8 tickets (16), 9–12 tickets (10).\nHow many percentage points **higher** is the percent of students who sold **5 or more tickets** in Choir A than in Choir B? (Enter the number only.)",
+          "kind": "numeric",
+          "answer": "10",
+          "hints": [
+            "Find the percent selling 5 or more tickets in Choir A ((9 + 6) ÷ 20) and in Choir B ((16 + 10) ÷ 40).",
+            "Subtract Choir B's percent from Choir A's percent."
+          ],
+          "solution": [
+            "Choir A (5 or more): 9 + 6 = 15 out of 20 → 15/20 = 75/100 = 75%.",
+            "Choir B (5 or more): 16 + 10 = 26 out of 40 → 26/40 = 13/20 = 65/100 = 65%.",
+            "Difference: 75 − 65 = 10 percentage points higher."
+          ],
+          "wrong": [
+            {
+              "answer": "11",
+              "feedback": "11 subtracts the raw counts (26 − 15) instead of converting each choir to a percent out of its own total."
+            },
+            {
+              "answer": "75",
+              "feedback": "75 is Choir A's percent by itself. Find Choir B's percent and subtract."
+            },
+            {
+              "answer": "65",
+              "feedback": "65 is Choir B's percent by itself. Subtract it from Choir A's percent."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever two groups have different sizes, converting each range to a percent lets you compare them fairly!"
+    }
+  ],
+  "mistake": {
+    "problem": "Tariq read a box plot with five-number summary Min = 12, Q1 = 18, Median = 24, Q3 = 30, Max = 70.",
+    "work": [
+      "The right whisker goes from 30 to 70, which is 40 units wide.",
+      "The entire box goes from 18 to 30, which is only 12 units wide.",
+      "So more than 50% of the data must lie between 30 and 70!"
+    ],
+    "what_went_wrong": "Tariq confused the **width** of a section on the number line with the **percent of data** inside it. A box plot always splits the data into four 25% quarters, regardless of how stretched or narrow any section appears.",
+    "fix": "Between `30` and `70` (Q3 to Max) lies **25% (1/4)** of the data—those values are widely spread out. Between `18` and `30` (Q1 to Q3) lies **50% (1/2)** of the data."
+  },
+  "summary": [
+    "From a frequency table, add matching interval frequencies, divide by the total of all frequencies to get a simplified fraction, and scale to 100 (or divide and multiply by 100) for a percent.",
+    "From a box plot, each of the four sections (Min–Q1, Q1–Median, Median–Q3, Q3–Max) holds 25% (1/4) of the data regardless of whisker or box width.",
+    "Multiply a fraction or percent by the total count `n` to estimate how many values lie in a range, and use percents to compare different-sized groups fairly."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A frequency table shows page lengths of 24 short novels:\n50–99 pages: 3 books\n100–149 pages: 7 books\n150–199 pages: 8 books\n200–249 pages: 6 books\nWhat **fraction** of the novels have **between 100 and 199 pages**? Write your answer as a simplified fraction.",
+      "kind": "numeric",
+      "answer": "5/8",
+      "hints": [
+        "Add the books in 100–149 pages and 150–199 pages.",
+        "Put that sum over 24 total books, then divide top and bottom by 3."
+      ],
+      "solution": [
+        "Total books: 3 + 7 + 8 + 6 = 24.",
+        "Books between 100 and 199 pages: 7 + 8 = 15.",
+        "Fraction: 15/24 = 5/8."
+      ],
+      "wrong": [
+        {
+          "answer": "7/24",
+          "feedback": "7/24 counts only 100–149 pages. Include 150–199 pages too."
+        },
+        {
+          "answer": "1/3",
+          "feedback": "1/3 (8/24) counts only 150–199 pages. Include 100–149 pages too."
+        },
+        {
+          "answer": "3/8",
+          "feedback": "3/8 (9/24) is the fraction outside 100–199 pages. Use the two middle intervals."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A frequency table records mini-golf scores for 40 players:\n30–39: 6 players\n40–49: 12 players\n50–59: 14 players\n60–69: 8 players\nWhat **percent** of the players scored **50 or higher**? (Enter the number only, without a % sign.)",
+      "kind": "numeric",
+      "answer": "55",
+      "hints": [
+        "Add the players in 50–59 and 60–69, then divide by 40 total players.",
+        "Simplify 22/40 to 11/20, then scale up to a denominator of 100."
+      ],
+      "solution": [
+        "Total players: 6 + 12 + 14 + 8 = 40.",
+        "Players scoring 50 or higher: 14 + 8 = 22.",
+        "Percent: 22/40 = 11/20 = 55/100 = 55%."
+      ],
+      "wrong": [
+        {
+          "answer": "22",
+          "feedback": "22 is the count of players, not the percent out of 100. Divide 22 by 40 and convert to a percent."
+        },
+        {
+          "answer": "45",
+          "feedback": "45% (18/40) is the percent who scored under 50. Count 50 or higher."
+        },
+        {
+          "answer": "35",
+          "feedback": "35% (14/40) counts only 50–59. Include 60–69 as well."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A box plot has five-number summary: Min = 8, Q1 = 15, Median = 21, Q3 = 29, Max = 42. What **percent** of the values are **29 or less**? (Enter the number only, without a % sign.)",
+      "kind": "numeric",
+      "answer": "75",
+      "hints": [
+        "Match 29 to the five-number summary: 29 is Q3.",
+        "How many 25% quarters lie from Min up to Q3?"
+      ],
+      "solution": [
+        "29 is Q3, which covers Min to Q1 (25%), Q1 to Median (25%), and Median to Q3 (25%).",
+        "25% + 25% + 25% = 75%."
+      ],
+      "wrong": [
+        {
+          "answer": "25",
+          "feedback": "25% is the share above Q3 (from 29 to 42). Count the three sections at or below Q3."
+        },
+        {
+          "answer": "50",
+          "feedback": "50% stops at the median (21) or covers Q1 to Q3. Starting at Min up to Q3 covers three quarters."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A box plot has five-number summary: Min = 40, Q1 = 52, Median = 64, Q3 = 78, Max = 95. What **fraction** of the data lies **between 52 and 78**? Write your answer as a simplified fraction.",
+      "kind": "numeric",
+      "answer": "1/2",
+      "hints": [
+        "52 is Q1 and 78 is Q3—those two landmarks form the box.",
+        "How many of the four quarters sit inside the box?"
+      ],
+      "solution": [
+        "52 is Q1 and 78 is Q3, which spans two quarters (Q1 to Median and Median to Q3).",
+        "2/4 = 1/2."
+      ],
+      "wrong": [
+        {
+          "answer": "1/4",
+          "feedback": "1/4 is only one quarter (such as Q1 to Median). From Q1 to Q3 covers two quarters."
+        },
+        {
+          "answer": "3/4",
+          "feedback": "3/4 covers three quarters (such as Min to Q3). The box from Q1 to Q3 covers two quarters."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A bakery tracked how many batches of muffins it sold each day for 25 days:\n10–19 batches: 3 days\n20–29 batches: 9 days\n30–39 batches: 8 days\n40–49 batches: 5 days\nOn what **percent** of the days did the bakery sell **fewer than 30** batches? (Enter the number only, without a % sign.)",
+      "kind": "numeric",
+      "answer": "48",
+      "hints": [
+        "'Fewer than 30' includes 10–19 batches and 20–29 batches.",
+        "Put that sum over 25 days and scale up to 100."
+      ],
+      "solution": [
+        "Days with fewer than 30 batches: 3 + 9 = 12 days.",
+        "Total days: 3 + 9 + 8 + 5 = 25.",
+        "Percent: 12/25 = 48/100 = 48%."
+      ],
+      "wrong": [
+        {
+          "answer": "52",
+          "feedback": "52% (13/25) is the percent of days with 30 or more batches. The question asks for fewer than 30."
+        },
+        {
+          "answer": "12",
+          "feedback": "12 is the number of days, not the percent out of 100."
+        },
+        {
+          "answer": "36",
+          "feedback": "36% (9/25) counts only 20–29 batches. Remember to include the 3 days in 10–19 batches."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A box plot summarizes service hours logged by 80 student volunteers: Min = 2, Q1 = 5, Median = 8, Q3 = 12, Max = 20. Every volunteer who logged **5 hours or more** earns a service pin, and 6 of those volunteers already received a pin last month. How many **new** service pins does the coordinator need?",
+      "kind": "numeric",
+      "answer": "54",
+      "hints": [
+        "5 hours is Q1, so 75% (3/4) of the 80 volunteers logged 5 hours or more.",
+        "Find 3/4 of 80 first, then subtract the 6 volunteers who already received a pin."
+      ],
+      "solution": [
+        "5 is Q1 → 75% (3/4) of volunteers logged 5 hours or more.",
+        "3/4 × 80 = 60 volunteers.",
+        "Subtract the 6 who already have pins: 60 − 6 = 54 new pins."
+      ],
+      "wrong": [
+        {
+          "answer": "60",
+          "feedback": "60 is the total number of volunteers with 5 or more hours before subtracting the 6 who already received a pin."
+        },
+        {
+          "answer": "34",
+          "feedback": "34 uses 50% of 80 (40 − 6). Starting at Q1 (5 hours) covers 75%, not 50%."
+        },
+        {
+          "answer": "14",
+          "feedback": "14 uses 25% of 80 (20 − 6). From Q1 to Max covers three quarters (75%)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A craft shop grouped 40 online orders by order amount:\n$0–$9: 6 orders\n$10–$19: 14 orders\n$20–$29: 12 orders\n$30–$39: 8 orders\nLater that evening, 10 more orders arrive: 4 are in $10–$19 and 6 are in $20–$29. What **percent** of all 50 orders are **$20 or more**? (Enter the number only, without a % sign.)",
+      "kind": "numeric",
+      "answer": "52",
+      "hints": [
+        "Start with the original count of orders that are $20 or more (12 + 8 = 20), then add the 6 new orders in $20–$29.",
+        "Divide the new count by all 50 orders and convert to a percent."
+      ],
+      "solution": [
+        "Original $20 or more orders: 12 + 8 = 20.",
+        "Add the 6 new orders in $20–$29: 20 + 6 = 26 orders.",
+        "New total orders: 40 + 10 = 50.",
+        "Percent: 26/50 = 52/100 = 52%."
+      ],
+      "wrong": [
+        {
+          "answer": "50",
+          "feedback": "50% (20/40) was the percent before the 10 evening orders arrived. Update both the matching count and the total."
+        },
+        {
+          "answer": "40",
+          "feedback": "40% (20/50) updated the total to 50 without adding the 6 new $20–$29 orders."
+        },
+        {
+          "answer": "26",
+          "feedback": "26 is the count of orders of $20 or more, not the percent out of 100."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A frequency table shows high temperatures for 20 days: `40–49°F (4 days), 50–59°F (10 days), 60–69°F (6 days)`. Can you determine from this table alone what percent of the days were **55°F or warmer**?",
+      "kind": "multiple_choice",
+      "choices": [
+        "No, because 55°F cuts inside the 50–59°F interval, and a frequency table hides individual values within an interval.",
+        "Yes, exactly 55% because 55°F is halfway through 50–59°F (5 + 6 = 11 out of 20).",
+        "Yes, 80% because all 10 days in 50–59°F count as 55°F or warmer.",
+        "No, because 20 days cannot be converted into a percent."
+      ],
+      "answer": "No, because 55°F cuts inside the 50–59°F interval, and a frequency table hides individual values within an interval.",
+      "hints": [
+        "Could all 10 days in 50–59°F have been 51°F, or could all 10 have been 58°F?",
+        "What does grouped data tell you versus what does it hide?"
+      ],
+      "solution": [
+        "Grouped intervals tell you only how many values fall inside 50–59°F, not whether those values sit above or below 55°F.",
+        "Because 55°F splits the 50–59°F interval, you cannot find the exact percent for 55°F or warmer from this table alone."
+      ],
+      "wrong": [
+        {
+          "answer": "Yes, exactly 55% because 55°F is halfway through 50–59°F (5 + 6 = 11 out of 20).",
+          "feedback": "Values inside 50–59°F do not have to split evenly—all 10 could be 52°F, or all 10 could be 58°F."
+        },
+        {
+          "answer": "Yes, 80% because all 10 days in 50–59°F count as 55°F or warmer.",
+          "feedback": "Temperatures like 50°F, 52°F, and 54°F are inside 50–59°F yet below 55°F."
+        },
+        {
+          "answer": "No, because 20 days cannot be converted into a percent.",
+          "feedback": "20 converts cleanly to percents (multiplying by 5)—the issue is that 55°F splits an interval."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Two box plots summarize test scores for Group A (20 students) and Group B (60 students). Both box plots have `Q1 = 70` and `Q3 = 85`. Which conclusion must be true?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Both groups have about 50% of their students scoring between 70 and 85, though Group B has more actual students in that range.",
+        "Both groups have the exact same number of students scoring between 70 and 85.",
+        "Group A has a larger percent of students between 70 and 85 because its group is smaller.",
+        "Both groups must have the exact same median and maximum."
+      ],
+      "answer": "Both groups have about 50% of their students scoring between 70 and 85, though Group B has more actual students in that range.",
+      "hints": [
+        "What percent of ANY data set lies inside the box (from Q1 to Q3)?",
+        "Compare 50% of 20 students with 50% of 60 students."
+      ],
+      "solution": [
+        "In every box plot, Q1 to Q3 holds about 50% of the group's data.",
+        "So both groups have about 50% between 70 and 85—which is about 10 students in Group A and about 30 students in Group B."
+      ],
+      "wrong": [
+        {
+          "answer": "Both groups have the exact same number of students scoring between 70 and 85.",
+          "feedback": "50% of 20 (10 students) is much smaller than 50% of 60 (30 students)—same percent, different counts!"
+        },
+        {
+          "answer": "Group A has a larger percent of students between 70 and 85 because its group is smaller.",
+          "feedback": "The box from Q1 to Q3 always holds 50% regardless of group size."
+        },
+        {
+          "answer": "Both groups must have the exact same median and maximum.",
+          "feedback": "Having the same Q1 and Q3 does not force the median, minimum, or maximum to match."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find **Q1** in the five-number summary of these 9 quiz scores: 28, 14, 21, 19, 32, 16, 25, 11, 23.",
+      "kind": "numeric",
+      "answer": "15",
+      "hints": [
+        "Sort all 9 scores from least to greatest first.",
+        "Leave the overall median (5th score) out of both halves, then average the two middle scores of the lower 4-score half."
+      ],
+      "solution": [
+        "Sorted: 11, 14, 16, 19, 21, 23, 25, 28, 32.",
+        "Overall median = 21 (leave it out).",
+        "Lower half: 11, 14, 16, 19 → Q1 = (14 + 16) ÷ 2 = 15."
+      ],
+      "wrong": [
+        {
+          "answer": "16",
+          "feedback": "16 comes from keeping the median (21) inside the lower half. When the total count is odd, leave the overall median out."
+        },
+        {
+          "answer": "26.5",
+          "feedback": "26.5 is Q3 (median of the upper half). Q1 is the median of the lower half."
+        },
+        {
+          "answer": "21",
+          "feedback": "21 is the overall median. Find the median of the lower half below 21."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Here are 12 daily high temperatures (in °F): 64, 71, 58, 75, 69, 82, 60, 73, 66, 78, 55, 70. If you group them into `50–59`, `60–69`, `70–79`, and `80–89`, what is the frequency of the `70–79` interval?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Pick out every temperature from 70 through 79.",
+        "Don't forget 70 itself! Check that all 12 temperatures are accounted for across the four intervals."
+      ],
+      "solution": [
+        "Temperatures in 70–79: 71, 75, 73, 78, 70 (5 days).",
+        "Check all intervals: 50–59 (2), 60–69 (4), 70–79 (5), 80–89 (1) → 2 + 4 + 5 + 1 = 12."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "Check 70—70 belongs inside the 70–79 interval, so recount every temperature from 70 through 79."
+        },
+        {
+          "answer": "6",
+          "feedback": "Check that every number you counted is between 70 and 79 (69 belongs in 60–69 and 82 belongs in 80–89)."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Two sixth-grade classes took the same math test and grouped their scores:\nClass A (20 students): 60–69 (4), 70–79 (7), 80–89 (6), 90–99 (3).\nClass B (30 students): 60–69 (3), 70–79 (6), 80–89 (12), 90–99 (9).\nIf you combine both classes into one 50-student group, what **percent** of all 50 students scored **80 or higher**? (Enter the number only, without a % sign.)",
+      "kind": "numeric",
+      "answer": "60",
+      "hints": [
+        "Find how many students in Class A scored 80 or higher (6 + 3) and how many in Class B scored 80 or higher (12 + 9).",
+        "Add those two counts together, divide by all 50 students, and convert to a percent."
+      ],
+      "solution": [
+        "Class A students scoring 80 or higher: 6 + 3 = 9.",
+        "Class B students scoring 80 or higher: 12 + 9 = 21.",
+        "Combined: 9 + 21 = 30 students out of 20 + 30 = 50 total students.",
+        "Percent: 30/50 = 60/100 = 60%."
+      ],
+      "wrong": [
+        {
+          "answer": "57.5",
+          "feedback": "57.5% averages Class A's 45% and Class B's 70% equally. Because Class B has more students (30 vs. 20), combine the counts first before finding the percent."
+        },
+        {
+          "answer": "30",
+          "feedback": "30 is the combined count of students scoring 80 or higher, not the percent out of 50."
+        },
+        {
+          "answer": "45",
+          "feedback": "45% is Class A by itself. Combine both classes' counts and divide by 50."
+        }
+      ]
+    }
+  ]
+}
