@@ -1,0 +1,759 @@
+{
+  "version": 2,
+  "skill_id": "6.misleading-graphs",
+  "title": "Misleading graphs",
+  "hook": "Two juice brands ran competing ads. Brand A's bar graph made its sales bar look three times as tall as Brand B's—even though Brand A only led by 40 bottles out of 500! How can a graph tell the exact truth with its numbers while still tricking your eyes?",
+  "goal": "I can spot how a graph described in words misleads—through an axis not starting at 0, uneven intervals, or a chosen time window—and tell what a fair graph would show.",
+  "vocabulary": [
+    {
+      "term": "truncated axis",
+      "meaning": "a vertical (or horizontal) axis that starts at a number other than 0, making small differences look huge",
+      "example": "Starting a bar graph at 90 makes 94 look four times as tall as 91."
+    },
+    {
+      "term": "uneven intervals",
+      "meaning": "axis tick marks or grouped bars whose widths or steps do not represent equal amounts",
+      "example": "Spacing ticks at 0, 50, 60, 70 equally stretches 10-point gains to look bigger than a 50-point jump."
+    },
+    {
+      "term": "cherry-picked time window",
+      "meaning": "showing only a selected slice of dates that supports one claim while hiding earlier or later data",
+      "example": "Showing only March–May growth hides a big drop from January to March."
+    },
+    {
+      "term": "fair graph",
+      "meaning": "a graph that starts bar heights at 0, uses equal intervals, and shows the full relevant time span",
+      "example": "On a fair graph from 0, bars of 91 and 94 look nearly the same height."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A dot plot shows how many minutes 15 swimmers practiced diving: 10 min (2 dots), 15 min (4 dots), 20 min (5 dots), 25 min (3 dots), 30 min (1 dot). What is the median practice time, in minutes?",
+      "kind": "numeric",
+      "answer": "20",
+      "hints": [
+        "With 15 dots in order, the median sits at the (15 + 1) ÷ 2 = 8th dot.",
+        "Count from the left: 10 min holds 2 dots, 15 min brings the total to 2 + 4 = 6 dots. Which stack holds the 8th dot?"
+      ],
+      "solution": [
+        "Total dots: 2 + 4 + 5 + 3 + 1 = 15, so the median is the 8th dot.",
+        "Running count: 10 min (1st–2nd), 15 min (3rd–6th), 20 min (7th–11th).",
+        "The 8th dot sits above 20 minutes, so the median is 20."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "5 is the number of dots in the tallest stack, not the practice time on the number line."
+        },
+        {
+          "answer": "8",
+          "feedback": "8 is the position of the middle dot (8th dot), not the number of minutes."
+        },
+        {
+          "answer": "15",
+          "feedback": "10 min and 15 min together hold only 2 + 4 = 6 dots; keep counting to reach the 8th dot."
+        }
+      ]
+    },
+    {
+      "question": "A dot plot records how many books 18 students checked out this month: 0 books (2 dots), 1 book (5 dots), 2 books (6 dots), 3 books (3 dots), 4 books (2 dots). What fraction of the students checked out more than 2 books? Write your answer as a simplified fraction.",
+      "kind": "numeric",
+      "answer": "5/18",
+      "hints": [
+        "\"More than 2 books\" means strictly greater than 2, so count 3 books and 4 books.",
+        "Add those dot counts and divide by 18 total students."
+      ],
+      "solution": [
+        "Students with more than 2 books (3 or 4): 3 + 2 = 5.",
+        "Total students: 2 + 5 + 6 + 3 + 2 = 18.",
+        "Fraction: 5/18 (already simplified)."
+      ],
+      "wrong": [
+        {
+          "answer": "11/18",
+          "feedback": "11/18 includes 2 books. \"More than 2\" counts only values strictly greater than 2 (3 and 4)."
+        },
+        {
+          "answer": "1/6",
+          "feedback": "1/6 (3/18) counts only 3 books. Include the 2 students who checked out 4 books as well."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "When the vertical axis does not start at 0",
+      "read": [
+        "Your eyes judge a bar graph by comparing **bar heights**—if one bar looks three times as tall as another, your brain assumes the number is three times as big.",
+        "That only works when the vertical axis starts at **0**. When a graph cuts off the bottom (a **truncated axis**), a small gap between two large numbers can look dramatic. To measure what the viewer *sees*, subtract the axis starting number from each value: `drawn height = value − axis start`.",
+        "A **fair graph** starts its vertical axis at **0** so the bar heights match the real ratio of the numbers."
+      ],
+      "model": {
+        "caption": "Comparing two clubs' attendance (84 vs. 92 students)",
+        "rows": [
+          ["Graph type", "Axis starts at", "Drawn heights", "What it looks like"],
+          ["Misleading graph", "80", "84 − 80 = 4 vs. 92 − 80 = 12", "Second bar looks 3 times as tall!"],
+          ["Fair graph", "0", "84 vs. 92", "Bars look close in height (only 8 more students)"]
+        ]
+      },
+      "example": {
+        "problem": "A cafe ad compares its smoothie price ($4.00) with a rival's ($4.40) on a bar graph whose vertical axis starts at $3.80. How many times as tall as the cafe's bar does the rival's bar look, and what would a fair graph show?",
+        "steps": [
+          {
+            "say": "Find each drawn bar height above the $3.80 axis start: Cafe = $4.00 − $3.80 = $0.20, Rival = $4.40 − $3.80 = $0.60.",
+            "why": "The bottom $3.80 of each bar was cut off, so only the top part is drawn."
+          },
+          {
+            "say": "Divide the drawn heights: 0.60 ÷ 0.20 = 3.",
+            "why": "On this misleading graph, the rival's bar looks 3 times as tall."
+          },
+          {
+            "say": "Compare from $0: $4.40 is only $0.40 (1/10) more than $4.00.",
+            "why": "A fair graph starting at $0 shows the two prices are actually very close."
+          }
+        ],
+        "answer": "The rival's bar looks 3 times as tall, whereas a fair graph starting at $0 shows the prices differ by only $0.40."
+      },
+      "try_it": [
+        {
+          "question": "A bar graph compares two classes' reading scores: Room 4 averaged 94 and Room 7 averaged 91. The vertical axis starts at 90 instead of 0. How many times as tall as Room 7's bar does Room 4's bar appear?",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "Subtract the axis start (90) from each score to find the drawn height of each bar.",
+            "Divide Room 4's drawn height by Room 7's drawn height."
+          ],
+          "solution": [
+            "Room 4 drawn height: 94 − 90 = 4 units.",
+            "Room 7 drawn height: 91 − 90 = 1 unit.",
+            "Visual ratio: 4 ÷ 1 = 4 times as tall."
+          ],
+          "wrong": [
+            {
+              "answer": "3",
+              "feedback": "3 is the difference (94 − 91). To find how many times as tall the bar looks, divide the drawn heights above 90."
+            },
+            {
+              "answer": "94",
+              "feedback": "94 is Room 4's score, not the ratio of the two drawn bar heights."
+            }
+          ]
+        },
+        {
+          "question": "A bar graph starts its vertical axis at 40 and shows Brand X with 42 grams of oats and Brand Y with 48 grams. What would a fair graph starting at 0 show?",
+          "kind": "multiple_choice",
+          "choices": [
+            "The two bars would be close in height, since 48 is only 6 grams (1/7) more than 42.",
+            "Brand Y's bar would still look 4 times as tall as Brand X's bar.",
+            "Brand X's bar would become taller than Brand Y's bar.",
+            "Starting at 0 would make both bars the exact same height."
+          ],
+          "answer": "The two bars would be close in height, since 48 is only 6 grams (1/7) more than 42.",
+          "hints": [
+            "Compare 42 and 48 on a scale starting at 0 instead of 40.",
+            "Starting at 40 made 48 − 40 = 8 look 4 times as tall as 42 − 40 = 2, yet 48 and 42 are close."
+          ],
+          "solution": [
+            "Starting at 40 turned 42 and 48 into drawn heights of 2 and 8 (4 times as tall).",
+            "Starting at 0 shows real heights of 42 and 48—only 6 grams apart, so the bars look close in height."
+          ],
+          "wrong": [
+            {
+              "answer": "Brand Y's bar would still look 4 times as tall as Brand X's bar.",
+              "feedback": "4 times as tall comes from comparing 8 to 2 above 40, not from comparing 48 to 42."
+            },
+            {
+              "answer": "Brand X's bar would become taller than Brand Y's bar.",
+              "feedback": "48 is still greater than 42, so Brand Y stays taller—the gap is much smaller visually."
+            },
+            {
+              "answer": "Starting at 0 would make both bars the exact same height.",
+              "feedback": "48 is still 6 grams more than 42, so Brand Y remains slightly taller."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you see a bar graph in an ad or article, check the bottom-left corner first. If the vertical axis does not start at 0, your eyes are seeing an exaggeration!"
+    },
+    {
+      "heading": "Uneven intervals and grouped bars",
+      "read": [
+        "Even when an axis starts at 0, **uneven intervals** can twist the picture in two sneaky ways.",
+        "First, **uneven tick spacing** puts unequal jumps in the same grid space—for example, tick marks at `0, 50, 60, 70` spaced equally apart. That squeezes a huge `50`-unit jump into one grid box while stretching `10`-unit steps into full grid boxes!",
+        "Second, **unequal bin widths** combine more categories or years into one bar. If one histogram bar covers `30` ages (`20–49`) while another covers only `10` ages (`10–19`), the wider bar collects way more people only because it spans three times as many ages. To compare fairly, divide each count by its interval width to find the rate **per unit**."
+      ],
+      "model": {
+        "caption": "Two ways uneven intervals distort a graph",
+        "rows": [
+          ["Trick", "What is uneven?", "How it misleads", "How to check fairly"],
+          ["Uneven vertical scale", "Grid steps jump 0 → 50 → 60 → 70", "Makes small gains (50 to 70) look steeper than 0 to 50", "Check that every grid line adds the same amount"],
+          ["Unequal group widths", "Ages 0–9 (10 yrs) vs. 20–49 (30 yrs)", "Wide group looks huge by combining 30 ages into one bar", "Divide count by group width (visitors per age)"]
+        ]
+      },
+      "example": {
+        "problem": "A town newsletter printed a graph of library visitors using equal-width bars: Ages 0–9 (10 ages): 40 visitors, Ages 10–19 (10 ages): 45 visitors, Ages 20–59 (40 ages): 120 visitors, and claimed \"20–59-year-olds visit far more per age than kids or teens!\" Check whether the claim is fair.",
+        "steps": [
+          {
+            "say": "Compare the widths of the three age groups: 0–9 covers 10 ages, 10–19 covers 10 ages, and 20–59 covers 40 ages.",
+            "why": "The third group is four times as wide as the first two."
+          },
+          {
+            "say": "Find visitors per year of age: 40 ÷ 10 = 4 for ages 0–9; 45 ÷ 10 = 4.5 for ages 10–19; 120 ÷ 40 = 3 for ages 20–59.",
+            "why": "Dividing by the interval width puts all three groups on an equal per-age scale."
+          },
+          {
+            "say": "Compare the fair rates: 3 visitors per age (20–59) is actually fewer than 4 or 4.5!",
+            "why": "The 20–59 bar looked tallest only because it lumped 40 ages together."
+          }
+        ],
+        "answer": "The claim is misleading: 20–59 actually averages fewer visitors per age (3) than 0–9 (4) or 10–19 (4.5)."
+      },
+      "try_it": [
+        {
+          "question": "A line graph tracks a gamer's score using evenly spaced horizontal grid lines labeled 0, 50, 60, 70, 80. From Monday (50 points) to Wednesday (80 points), the line climbs 3 grid spaces—looking much steeper than the climb from 0 to 50 (1 grid space). Why is this graph misleading?",
+          "kind": "multiple_choice",
+          "choices": [
+            "The vertical axis uses uneven intervals (50 in the first space, then 10 in each space above it), stretching the 30-point gain.",
+            "The vertical axis does not start at 0.",
+            "Monday to Wednesday is a cherry-picked time window.",
+            "Line graphs cannot use grid lines spaced by 10."
+          ],
+          "answer": "The vertical axis uses uneven intervals (50 in the first space, then 10 in each space above it), stretching the 30-point gain.",
+          "hints": [
+            "Compare the size of the jump from 0 to 50 with the jump from 50 to 60.",
+            "Notice that the axis actually starts at 0, so check what changes between grid lines."
+          ],
+          "solution": [
+            "The first grid step covers 50 points (0 to 50), while each grid step above it covers only 10 points (50 to 60, 60 to 70, 70 to 80).",
+            "Those uneven intervals make a 30-point gain look three times taller than a 50-point gain."
+          ],
+          "wrong": [
+            {
+              "answer": "The vertical axis does not start at 0.",
+              "feedback": "Look closely at the labels: 0 is at the bottom! The problem is that the steps above 0 are not equal."
+            },
+            {
+              "answer": "Monday to Wednesday is a cherry-picked time window.",
+              "feedback": "The distortion here comes from the vertical scale labels (0, 50, 60, 70, 80), not from hiding other days."
+            },
+            {
+              "answer": "Line graphs cannot use grid lines spaced by 10.",
+              "feedback": "Counting by 10s is fine—as long as every step from 0 upward counts by 10 consistently."
+            }
+          ]
+        },
+        {
+          "question": "A park counted visitors in three unequal age groups: 0–9 years (10 ages): 50 visitors, 10–19 years (10 ages): 60 visitors, 20–49 years (30 ages): 90 visitors. What is the average number of visitors per year of age in the 20–49 years group?",
+          "kind": "numeric",
+          "answer": "3",
+          "hints": [
+            "Divide the total visitors in the 20–49 group by how many ages it spans.",
+            "The 20–49 group has 90 visitors across 30 ages."
+          ],
+          "solution": [
+            "Total visitors in 20–49 years: 90.",
+            "Number of ages spanned: 30.",
+            "Average per year of age: 90 ÷ 30 = 3 visitors."
+          ],
+          "wrong": [
+            {
+              "answer": "90",
+              "feedback": "90 is the total for all 30 ages combined. Divide by 30 to find the average per year of age."
+            },
+            {
+              "answer": "9",
+              "feedback": "Dividing by 10 treats 20–49 as a 10-year group like 0–9, whereas 20–49 spans 30 years of age."
+            }
+          ]
+        }
+      ],
+      "mentor": "Equal spacing on the axes and equal widths on grouped bars are what keep a graph honest. Always check the tick marks before trusting a slope or bar height!"
+    },
+    {
+      "heading": "Cherry-picked time windows",
+      "read": [
+        "Sometimes the axes are completely fair—starting at 0 with equal intervals—and the graph **still** misleads because the author chose a **cherry-picked time window**.",
+        "By zooming in on only a few days or months, a graph can spotlight a tiny bounce and hide a much larger drop (or spotlight one bad week and hide a whole season of steady improvement).",
+        "To check for a cherry-picked window, ask: **What happened before this window started, and what happened after it ended?** A fair graph shows the full relevant period from start to finish."
+      ],
+      "model": {
+        "caption": "Same climbing gym attendance, two different time windows",
+        "rows": [
+          ["Window shown", "Monthly attendance", "Apparent story", "Net change"],
+          ["Cherry-picked (Apr–Jun)", "Apr: 140, May: 155, Jun: 170", "Steady climb every month!", "+30 visitors"],
+          ["Fair full window (Jan–Jun)", "Jan: 200, Feb: 180, Mar: 150, Apr: 140, May: 155, Jun: 170", "Big winter drop, partial spring recovery", "−30 visitors overall"]
+        ]
+      },
+      "example": {
+        "problem": "A study app ad shows a graph of its user rating from March to May: Mar (4.1), Apr (4.4), May (4.7), claiming \"Our rating climbs nonstop!\" The full six-month record is: Dec (4.8), Jan (4.5), Feb (4.2), Mar (4.1), Apr (4.4), May (4.7). Compare what the ad shows with what a fair graph shows.",
+        "steps": [
+          {
+            "say": "Check the cherry-picked window (Mar–May): the rating rose from 4.1 to 4.7 (+0.6).",
+            "why": "This 3-month slice makes the trend look purely upward."
+          },
+          {
+            "say": "Check the full 6-month record (Dec–May): the rating fell from 4.8 in December down to 4.1 in March before climbing back to 4.7.",
+            "why": "Seeing all six months reveals the large drop that was hidden."
+          },
+          {
+            "say": "Compare start to finish: May (4.7) is still 0.1 lower than December (4.8).",
+            "why": "A fair graph shows a dip and recovery rather than nonstop improvement above December."
+          }
+        ],
+        "answer": "The cherry-picked window hides a steep drop from 4.8 to 4.1; over all 6 months, May (4.7) is still below December (4.8)."
+      },
+      "try_it": [
+        {
+          "question": "A recycling club's poster shows only Weeks 3 to 5 of paper collected (18 lb, 22 lb, 27 lb) to argue that collection is growing fast. The full five-week record is: Week 1 (35 lb), Week 2 (26 lb), Week 3 (18 lb), Week 4 (22 lb), Week 5 (27 lb). What would a fair graph of Weeks 1 to 5 show?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Collection dropped from 35 lb in Week 1 to 18 lb in Week 3 before rising partway back to 27 lb, still below Week 1.",
+            "Collection rose steadily every week from Week 1 to Week 5.",
+            "Week 5 had the highest paper total of all five weeks.",
+            "The vertical axis must be uneven because 27 is less than 35."
+          ],
+          "answer": "Collection dropped from 35 lb in Week 1 to 18 lb in Week 3 before rising partway back to 27 lb, still below Week 1.",
+          "hints": [
+            "Trace the full five-week numbers from Week 1 (35 lb) through Week 5 (27 lb).",
+            "Compare Week 5 (27 lb) back to where the club started in Week 1 (35 lb)."
+          ],
+          "solution": [
+            "From Week 1 to Week 3, paper dropped from 35 lb to 18 lb.",
+            "Weeks 3 to 5 climbed from 18 lb to 27 lb, yet Week 5 (27 lb) is still 8 lb less than Week 1 (35 lb)."
+          ],
+          "wrong": [
+            {
+              "answer": "Collection rose steadily every week from Week 1 to Week 5.",
+              "feedback": "Check Weeks 1 to 3: 35 lb, 26 lb, 18 lb went down, not up."
+            },
+            {
+              "answer": "Week 5 had the highest paper total of all five weeks.",
+              "feedback": "Week 1 had 35 lb, which is higher than Week 5's 27 lb."
+            },
+            {
+              "answer": "The vertical axis must be uneven because 27 is less than 35.",
+              "feedback": "The issue here is leaving out Weeks 1 and 2 (a chosen time window), not the axis ticks."
+            }
+          ]
+        },
+        {
+          "question": "A bike shop's poster shows only March through May (42, 48, 58 bikes sold) and boasts \"+16 bikes of growth!\" In the full record, January had 80 bikes sold and February had 65. Over the full window from January to May, how many fewer bikes were sold in May than in January?",
+          "kind": "numeric",
+          "answer": "22",
+          "hints": [
+            "Compare the first month in the full record (January) with the last month (May).",
+            "Subtract May's sales (58) from January's sales (80)."
+          ],
+          "solution": [
+            "January sales = 80 bikes; May sales = 58 bikes.",
+            "Difference: 80 − 58 = 22 fewer bikes sold in May than in January."
+          ],
+          "wrong": [
+            {
+              "answer": "16",
+              "feedback": "16 is the gain inside the cherry-picked March–May window (58 − 42). Compare May back to January."
+            },
+            {
+              "answer": "38",
+              "feedback": "38 is the drop from January (80) to March (42), before sales rose back up to 58 in May."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever a graph starts or stops on an odd date, ask what was happening right before that date—someone may be hiding the bigger picture!"
+    }
+  ],
+  "mistake": {
+    "problem": "A movie theater drew a bar graph of popcorn sales: Friday (108 buckets) and Saturday (116 buckets). The vertical axis starts at 100. Leo looked at the graph and said: \"Saturday sold twice as much popcorn as Friday!\"",
+    "work": [
+      "Friday's bar rises 8 units above 100 (to 108).",
+      "Saturday's bar rises 16 units above 100 (to 116).",
+      "Since 16 ÷ 8 = 2, Saturday sold twice as much popcorn."
+    ],
+    "what_went_wrong": "Leo compared the drawn heights above 100 instead of the actual totals starting at 0. Cutting off the bottom 100 buckets made an 8-bucket difference look like double.",
+    "fix": "Compare the real totals from 0: 116 vs. 108. Saturday sold 8 more buckets than Friday—not twice as many (twice 108 would be 216 buckets!)."
+  },
+  "summary": [
+    "A vertical axis that does not start at 0 exaggerates small differences; subtract the axis start from each value to see what the drawn bars make it look like, and check from 0 for the fair ratio.",
+    "Uneven axis tick marks distort slopes, and unequal interval widths combine uneven spans into one bar—divide each count by its interval width to compare fairly.",
+    "A cherry-picked time window hides earlier or later trends; always check the full time period from start to finish."
+  ],
+  "faith": "Graphs should help people see the truth clearly, not exaggerate or hide the facts. Scripture reminds us that honest reporting and truthful measures matter to God (Proverbs 12:22).",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A weather report shows a bar graph comparing Tuesday (72°F) and Wednesday (76°F), and Wednesday's bar looks 5 times as tall as Tuesday's because the vertical axis starts at 71°F. Which misleading feature is this?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Vertical axis does not start at 0",
+        "Uneven intervals on the vertical axis",
+        "Cherry-picked time window",
+        "Unequal histogram bin widths"
+      ],
+      "answer": "Vertical axis does not start at 0",
+      "hints": [
+        "Look at where the vertical axis begins (71°F).",
+        "Cutting off the bottom of the bars stretches small differences."
+      ],
+      "solution": [
+        "Because the vertical axis starts at 71°F instead of 0°F, Tuesday rises 1°F and Wednesday rises 5°F—making Wednesday look 5 times as tall.",
+        "This is a truncated vertical axis (axis not starting at 0)."
+      ],
+      "wrong": [
+        {
+          "answer": "Uneven intervals on the vertical axis",
+          "feedback": "Here the scale counts evenly from 71°F upward; the distortion comes from starting at 71°F instead of 0."
+        },
+        {
+          "answer": "Cherry-picked time window",
+          "feedback": "No earlier or later days' trend is being hidden—the axis start value is what stretches the bars."
+        },
+        {
+          "answer": "Unequal histogram bin widths",
+          "feedback": "Tuesday and Wednesday are single days, not grouped intervals of different widths."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A bar graph shows two runners' season lap totals: Maya ran 56 laps and Jordan ran 52 laps. The vertical axis starts at 50 instead of 0. How many times as tall as Jordan's bar does Maya's bar look?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Subtract the axis start (50) from each runner's lap total to find the drawn heights.",
+        "Divide Maya's drawn height by Jordan's drawn height."
+      ],
+      "solution": [
+        "Maya's drawn height above 50: 56 − 50 = 6 units.",
+        "Jordan's drawn height above 50: 52 − 50 = 2 units.",
+        "Visual ratio: 6 ÷ 2 = 3 times as tall."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "4 is the difference (56 − 52), not the ratio of Maya's drawn bar height to Jordan's."
+        },
+        {
+          "answer": "56",
+          "feedback": "56 is Maya's lap total; subtract 50 from both totals and divide the drawn heights."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A city transit chart shows morning commute times using equal-width bars labeled 0–9 min (20 people), 10–19 min (25 people), and 20–59 min (40 people). Why is this graph misleading?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The 20–59 min interval is 40 minutes wide (four times as wide as the others), so its bar looks taller even though it has fewer people per minute.",
+        "The vertical axis does not start at 0 people.",
+        "Morning commute times cannot be grouped into intervals.",
+        "The 0–9 min bar should always be tallest in every city."
+      ],
+      "answer": "The 20–59 min interval is 40 minutes wide (four times as wide as the others), so its bar looks taller even though it has fewer people per minute.",
+      "hints": [
+        "Count how many minutes wide each of the three intervals is.",
+        "Compare people per minute: 20 ÷ 10, 25 ÷ 10, and 40 ÷ 40."
+      ],
+      "solution": [
+        "0–9 min and 10–19 min each span 10 minutes (2 and 2.5 people per minute), while 20–59 min spans 40 minutes (only 1 person per minute).",
+        "Drawing unequal-width intervals with equal-width bars makes 20–59 min look artificially huge."
+      ],
+      "wrong": [
+        {
+          "answer": "The vertical axis does not start at 0 people.",
+          "feedback": "Nothing says the vertical axis is cut off; the problem is along the horizontal time intervals."
+        },
+        {
+          "answer": "Morning commute times cannot be grouped into intervals.",
+          "feedback": "Grouping into intervals works fine—as long as every interval has the exact same width!"
+        },
+        {
+          "answer": "The 0–9 min bar should always be tallest in every city.",
+          "feedback": "Any bar can be tallest in real data; what makes this chart unfair is changing the interval width from 10 to 40 minutes."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A newsletter shows its subscriber count for June (410), July (425), and August (445), while leaving out April (500) and May (450). What kind of misleading trick is this, and what does the full 5-month picture show?",
+      "kind": "multiple_choice",
+      "choices": [
+        "A cherry-picked time window; over all 5 months, subscribers actually dropped from 500 in April to 445 in August.",
+        "A truncated axis; over all 5 months, subscribers doubled.",
+        "Uneven intervals; June to July is wider than July to August.",
+        "A cherry-picked time window; over all 5 months, August was the highest month."
+      ],
+      "answer": "A cherry-picked time window; over all 5 months, subscribers actually dropped from 500 in April to 445 in August.",
+      "hints": [
+        "Look at what was left off the front of the graph (April and May).",
+        "Compare the starting month (April: 500) to the ending month (August: 445)."
+      ],
+      "solution": [
+        "Showing only June–August is a cherry-picked time window that hides the sharp spring drop.",
+        "Across all 5 months, subscribers fell from 500 in April to 410 in June, then recovered partway to 445 in August—still 55 below April."
+      ],
+      "wrong": [
+        {
+          "answer": "A truncated axis; over all 5 months, subscribers doubled.",
+          "feedback": "The trick here is omitting April and May (a chosen time window), and 445 is less than 500."
+        },
+        {
+          "answer": "Uneven intervals; June to July is wider than July to August.",
+          "feedback": "June, July, and August are consecutive equal months; the distortion comes from leaving out April and May."
+        },
+        {
+          "answer": "A cherry-picked time window; over all 5 months, August was the highest month.",
+          "feedback": "Compare August (445) with April (500) and May (450)—April was the highest month."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A farm stand's graph shows apples sold: Red (88 lb) and Green (84 lb), with the vertical axis starting at 80. First find how many times as tall as Green's bar Red's bar looks on this graph. Then find how many pounds of Red apples would actually be that many times Green's 84 lb.",
+      "kind": "numeric",
+      "answer": "168",
+      "hints": [
+        "Subtract 80 from 88 and from 84 to find the drawn bar heights, then divide to get the visual ratio.",
+        "Multiply Green's real 84 lb by that visual ratio."
+      ],
+      "solution": [
+        "Drawn heights above 80: Red = 88 − 80 = 8 units; Green = 84 − 80 = 4 units.",
+        "Visual ratio: 8 ÷ 4 = 2, so Red's bar looks twice as tall.",
+        "Actually 2 times Green's 84 lb: 2 × 84 = 168 lb."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "2 is the visual ratio (Step 1). Now multiply Green's real 84 lb by 2 to finish Step 2."
+        },
+        {
+          "answer": "176",
+          "feedback": "Multiply Green's 84 lb by the visual ratio, not Red's 88 lb."
+        },
+        {
+          "answer": "96",
+          "feedback": "Be sure to multiply 84 by the visual ratio (8 ÷ 4), rather than adding the drawn height."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A science museum surveyed visitors' ages and drew three equal-width bars: Ages 0–9 (10 ages): 70 visitors, Ages 10–19 (10 ages): 90 visitors, Ages 20–49 (30 ages): 150 visitors. On a fair graph showing visitors per year of age, how many more visitors per year of age are in Ages 10–19 than in Ages 20–49?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Divide each group's visitor count by how many ages it covers (10 for Ages 10–19, and 30 for Ages 20–49).",
+        "Subtract the per-age rate for Ages 20–49 from the per-age rate for Ages 10–19."
+      ],
+      "solution": [
+        "Ages 10–19 rate: 90 ÷ 10 = 9 visitors per year of age.",
+        "Ages 20–49 rate: 150 ÷ 30 = 5 visitors per year of age.",
+        "Difference: 9 − 5 = 4 more visitors per year of age."
+      ],
+      "wrong": [
+        {
+          "answer": "60",
+          "feedback": "60 subtracts the raw totals (150 − 90) without dividing each group by its age width first."
+        },
+        {
+          "answer": "2",
+          "feedback": "2 compares Ages 10–19 (9) with Ages 0–9 (7), instead of comparing with Ages 20–49."
+        },
+        {
+          "answer": "10",
+          "feedback": "Check the rate for Ages 20–49 carefully: 150 visitors divided across 30 ages is 5 per age."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A coach wants to show the principal that her basketball team's free-throw accuracy is improving, so she graphs only Games 4–6 (58%, 64%, 71%). The full six-game record is: Game 1 (78%), Game 2 (74%), Game 3 (66%), Game 4 (58%), Game 5 (64%), Game 6 (71%). What would a fair graph of Games 1–6 show?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Accuracy fell from 78% in Game 1 to 58% in Game 4, then recovered partway to 71%—still lower than Game 1.",
+        "Accuracy climbed steadily from Game 1 through Game 6.",
+        "Game 6 was the team's best free-throw game of the entire season.",
+        "Starting the vertical axis at 0% would make Game 6 higher than Game 1."
+      ],
+      "answer": "Accuracy fell from 78% in Game 1 to 58% in Game 4, then recovered partway to 71%—still lower than Game 1.",
+      "hints": [
+        "Follow all six percentages from Game 1 to Game 6 in order.",
+        "Compare Game 6 (71%) back to Game 1 (78%)."
+      ],
+      "solution": [
+        "From Game 1 to Game 4, accuracy dropped from 78% down to 58%.",
+        "Games 5 and 6 rose back to 64% and 71%, yet 71% is still 7 percentage points below Game 1's 78%."
+      ],
+      "wrong": [
+        {
+          "answer": "Accuracy climbed steadily from Game 1 through Game 6.",
+          "feedback": "Games 1 to 4 went downward (78%, 74%, 66%, 58%) before rising in Games 5 and 6."
+        },
+        {
+          "answer": "Game 6 was the team's best free-throw game of the entire season.",
+          "feedback": "Game 1 (78%) and Game 2 (74%) were both higher than Game 6 (71%)."
+        },
+        {
+          "answer": "Starting the vertical axis at 0% would make Game 6 higher than Game 1.",
+          "feedback": "Changing the axis start does not change the numbers themselves—78% stays higher than 71%."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A school club drew a line graph of fundraiser money raised each week: Week 1 ($120), Week 2 ($135), Week 3 ($150), Week 4 ($165). The vertical axis has evenly spaced grid lines labeled $0, $100, $120, $140, $160, $180. Mia says the graph is fair because the axis starts at $0. Why is Mia wrong?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The first grid step jumps by $100 while every step above it jumps by only $20, so the uneven intervals distort the slope.",
+        "Line graphs are never allowed to start at $0.",
+        "Four weeks is always a cherry-picked time window.",
+        "A $15 weekly increase cannot be plotted on a grid labeled by $20s."
+      ],
+      "answer": "The first grid step jumps by $100 while every step above it jumps by only $20, so the uneven intervals distort the slope.",
+      "hints": [
+        "Look at the difference between $0 and $100 compared with the difference between $100 and $120.",
+        "Does starting at $0 guarantee equal intervals?"
+      ],
+      "solution": [
+        "Even though the axis starts at $0, the first grid space covers $100 ($0 to $100), while every space above it covers only $20.",
+        "Those uneven intervals squish $0–$100 and stretch the climb from $120 to $165."
+      ],
+      "wrong": [
+        {
+          "answer": "Line graphs are never allowed to start at $0.",
+          "feedback": "Starting at $0 is completely fine—what breaks fairness here is changing the step size from $100 to $20."
+        },
+        {
+          "answer": "Four weeks is always a cherry-picked time window.",
+          "feedback": "If the fundraiser lasted four weeks, plotting all four weeks is fair; the error is in the vertical axis labels."
+        },
+        {
+          "answer": "A $15 weekly increase cannot be plotted on a grid labeled by $20s.",
+          "feedback": "Numbers like $135 and $150 can be plotted cleanly between grid lines on a consistent $20 scale."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Two car ads compare highway mileage: Car A gets 32 miles per gallon and Car B gets 30 miles per gallon. In the ad's bar graph, Car A's bar is drawn 3 times as tall as Car B's bar. Which vertical-axis starting number would create that 3-to-1 illusion?",
+      "kind": "multiple_choice",
+      "choices": [
+        "29",
+        "28",
+        "20",
+        "0"
+      ],
+      "answer": "29",
+      "hints": [
+        "Test each choice as the axis start: subtract it from 32 and from 30.",
+        "Find which starting number makes (32 − start) equal to 3 × (30 − start)."
+      ],
+      "solution": [
+        "Test 29: Car A's drawn height is 32 − 29 = 3, and Car B's drawn height is 30 − 29 = 1.",
+        "3 ÷ 1 = 3, so starting the axis at 29 makes Car A's bar look 3 times as tall."
+      ],
+      "wrong": [
+        {
+          "answer": "28",
+          "feedback": "Starting at 28 gives drawn heights of 32 − 28 = 4 and 30 − 28 = 2, which looks 2 times as tall, not 3."
+        },
+        {
+          "answer": "20",
+          "feedback": "Starting at 20 gives drawn heights of 12 and 10, which is nowhere near 3 times as tall."
+        },
+        {
+          "answer": "0",
+          "feedback": "Starting at 0 gives a fair graph (32 vs. 30), where the bars look nearly the same height."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A dot plot shows how many minutes 14 students spent stretching before gym class: 2 min (2 dots), 3 min (4 dots), 4 min (5 dots), 5 min (2 dots), 6 min (1 dot). What is the median stretching time, in minutes?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "With 14 dots in order, the median is the average of the 7th and 8th dots.",
+        "Count cumulative dots from 2 min upward: 2 min has 2 dots, and 3 min brings the count to 2 + 4 = 6."
+      ],
+      "solution": [
+        "Total dots: 2 + 4 + 5 + 2 + 1 = 14, so average the 7th and 8th dots.",
+        "Running count: 2 min (1st–2nd), 3 min (3rd–6th), 4 min (7th–11th).",
+        "Both the 7th and 8th dots sit above 4 minutes, so the median is 4."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "2 min and 3 min together hold only 6 dots; the 7th and 8th dots are in the next stack."
+        },
+        {
+          "answer": "5",
+          "feedback": "5 is the number of dots in the tallest stack, not the stretching time on the number line."
+        },
+        {
+          "answer": "3.5",
+          "feedback": "Check where the 7th and 8th dots both land: 6 dots finish at 3 min, so both the 7th and 8th sit together in the next stack!"
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A dot plot shows how many birdhouses 20 campers built at craft camp: 0 birdhouses (2 dots), 1 birdhouse (6 dots), 2 birdhouses (7 dots), 3 birdhouses (4 dots), 4 birdhouses (1 dot). What fraction of the campers built fewer than 2 birdhouses? Write your answer as a simplified fraction.",
+      "kind": "numeric",
+      "answer": "2/5",
+      "hints": [
+        "\"Fewer than 2\" means strictly less than 2, so count 0 birdhouses and 1 birdhouse.",
+        "Put that sum over 20 total campers and simplify."
+      ],
+      "solution": [
+        "Campers with fewer than 2 birdhouses (0 or 1): 2 + 6 = 8.",
+        "Total campers: 2 + 6 + 7 + 4 + 1 = 20.",
+        "Fraction: 8/20 = 2/5."
+      ],
+      "wrong": [
+        {
+          "answer": "3/4",
+          "feedback": "3/4 (15/20) includes campers who built 2 birdhouses. \"Fewer than 2\" leaves out 2."
+        },
+        {
+          "answer": "3/10",
+          "feedback": "3/10 (6/20) counts only 1 birdhouse. Remember to include the 2 campers who built 0 birdhouses."
+        },
+        {
+          "answer": "3/5",
+          "feedback": "3/5 (12/20) is the fraction who built 2 or more birdhouses, rather than fewer than 2."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A fitness app drew a bar graph of two runners' weekly miles using a vertical axis that does not start at 0: Elena ran 34 miles and Marcus ran 28 miles, and Elena's bar is drawn 3 times as tall as Marcus's bar. What number does the vertical axis start at?",
+      "kind": "numeric",
+      "answer": "25",
+      "hints": [
+        "Find the real difference between Elena and Marcus: 34 − 28 = 6 miles.",
+        "If Elena's drawn bar is 3 equal parts tall and Marcus's is 1 part tall, those 6 extra miles equal 2 parts!"
+      ],
+      "solution": [
+        "Difference between the two distances: 34 − 28 = 6 miles.",
+        "If Marcus's drawn height is 1 part and Elena's is 3 parts, the difference is 3 − 1 = 2 parts = 6 miles.",
+        "So 1 part = 6 ÷ 2 = 3 miles (Marcus's drawn height is 3, and Elena's is 9).",
+        "Axis start: 28 − 3 = 25. (Check: 34 − 25 = 9, and 9 ÷ 3 = 3.)"
+      ],
+      "wrong": [
+        {
+          "answer": "22",
+          "feedback": "Subtracting the full 6-mile difference from 28 gives 22, which would make Elena's drawn height 12 and Marcus's 6 (only 2 times as tall)."
+        },
+        {
+          "answer": "26",
+          "feedback": "Dividing the 6-mile gap by 3 instead of 2 gives 26, which makes drawn heights 8 and 2 (4 times as tall)."
+        },
+        {
+          "answer": "0",
+          "feedback": "Starting at 0 would draw bars of 34 and 28, so Elena's bar would be far from 3 times as tall."
+        }
+      ]
+    }
+  ]
+}

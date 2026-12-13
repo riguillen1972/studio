@@ -1,0 +1,792 @@
+{
+  "version": 2,
+  "skill_id": "6.data-shape",
+  "title": "Shape of a distribution",
+  "hook": "A sixth-grade science class tested how many paper clips their handmade bridges held before bending, and sorted the counts into a frequency table. Most bridges held 14 to 18 clips, while a few held 24, 28, and 35. What does that shape look like, and what can it tell you about the mean and median before you even calculate them?",
+  "goal": "I can describe a distribution from a frequency table as symmetric or skewed, spot peaks, gaps, clusters, and outliers, and tell how the shape affects the mean and median.",
+  "vocabulary": [
+    {
+      "term": "symmetric distribution",
+      "meaning": "a distribution whose left and right sides roughly mirror each other around a center peak",
+      "example": "Counts of 2, 4, 7, 4, 2 across values 10 to 14 form a symmetric distribution."
+    },
+    {
+      "term": "skewed distribution",
+      "meaning": "a distribution where values pile up on one side and stretch out into a thin tail on the other side, named for the direction of the tail",
+      "example": "If most values sit at 4–6 and a long tail stretches toward 15, the distribution is skewed right."
+    },
+    {
+      "term": "cluster and gap",
+      "meaning": "a cluster is a group of values packed closely together; a gap is a stretch of values in between with a frequency of 0",
+      "example": "If counts sit at 1–4, drop to 0 at 5–7, and jump to 8, there is a cluster from 1 to 4 and a gap from 5 to 7."
+    },
+    {
+      "term": "outlier",
+      "meaning": "a data value much greater or much less than the rest of the distribution, often separated by a gap",
+      "example": "If nineteen students read 2–6 books and one student read 14 books, 14 is an outlier."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A histogram shows how many pages 25 students read over the weekend: 0–19 pages (4 students), 20–39 pages (7 students), 40–59 pages (8 students), 60–79 pages (4 students), 80–99 pages (2 students). Which interval holds the median number of pages?",
+      "kind": "multiple_choice",
+      "choices": [
+        "0–19 pages",
+        "20–39 pages",
+        "40–59 pages",
+        "60–79 pages"
+      ],
+      "answer": "40–59 pages",
+      "hints": [
+        "With 25 students in order, the median is at position (25 + 1) ÷ 2 = 13th student.",
+        "Add bar counts from left to right: 0–19 holds 4 students, and 20–39 brings the running total to 4 + 7 = 11."
+      ],
+      "solution": [
+        "Total students: 4 + 7 + 8 + 4 + 2 = 25, so the median is the 13th value.",
+        "Running count from left to right: 0–19 holds 1st–4th; 20–39 holds 5th–11th; 40–59 holds 12th–19th.",
+        "The 13th value falls inside the interval 40–59 pages."
+      ],
+      "wrong": [
+        {
+          "answer": "20–39 pages",
+          "feedback": "The first two bars hold 4 + 7 = 11 students, so the 13th student is farther to the right."
+        },
+        {
+          "answer": "60–79 pages",
+          "feedback": "Counting through 40–59 already reaches 4 + 7 + 8 = 19 students, which passes the middle position."
+        },
+        {
+          "answer": "0–19 pages",
+          "feedback": "The first interval holds only the first 4 values, while the middle of 25 values is the 13th."
+        }
+      ]
+    },
+    {
+      "question": "A dot plot shows how many goals 16 soccer players scored during a spring camp: 0 goals (2 dots), 1 goal (4 dots), 2 goals (5 dots), 3 goals (3 dots), 4 goals (2 dots). What fraction of the players scored at least 2 goals? Write your answer as a simplified fraction.",
+      "kind": "numeric",
+      "answer": "5/8",
+      "hints": [
+        "\"At least 2 goals\" means 2 goals or more, so include 2, 3, and 4 goals.",
+        "Add those dot counts, put the sum over 16 total players, and simplify."
+      ],
+      "solution": [
+        "Players with at least 2 goals (2, 3, or 4): 5 + 3 + 2 = 10.",
+        "Total players: 2 + 4 + 5 + 3 + 2 = 16.",
+        "Fraction: 10/16 = 5/8."
+      ],
+      "wrong": [
+        {
+          "answer": "5/16",
+          "feedback": "5/16 counts only players with exactly 2 goals (or more than 2). \"At least 2\" includes 2, 3, and 4 goals."
+        },
+        {
+          "answer": "3/8",
+          "feedback": "3/8 (6/16) is the fraction who scored fewer than 2 goals. Count 2 goals and up."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Symmetric and skewed distributions",
+      "read": [
+        "When you read a **frequency table** from least value to greatest value, the counts show the overall **shape** of the data—almost like a sideways bar graph.",
+        "If the counts build up to a middle peak and match on both sides, the distribution is **symmetric**. If most values pile up on one end and a thin **tail** stretches out toward the other end, the distribution is **skewed**.",
+        "Watch out for the direction name: a skew is always named after the **direction of the thin tail**, not the tall pile! A tail stretching toward higher numbers on the right is **skewed right**; a tail stretching toward lower numbers on the left is **skewed left**."
+      ],
+      "model": {
+        "caption": "Three shapes in frequency tables of 10-point quiz scores",
+        "rows": [
+          ["Score", "4", "5", "6", "7", "8", "9", "10", "Shape"],
+          ["Class A", "1", "2", "4", "6", "4", "2", "1", "Symmetric (balanced around 7)"],
+          ["Class B", "5", "6", "4", "2", "1", "1", "1", "Skewed right (tail points toward 10)"],
+          ["Class C", "1", "1", "1", "2", "4", "6", "5", "Skewed left (tail points toward 4)"]
+        ]
+      },
+      "example": {
+        "problem": "A gardener counted cherry tomatoes on 20 plants: 8 tomatoes (1 plant), 9 tomatoes (1 plant), 10 tomatoes (1 plant), 11 tomatoes (2 plants), 12 tomatoes (4 plants), 13 tomatoes (6 plants), 14 tomatoes (5 plants). Describe the shape as symmetric, skewed left, or skewed right.",
+        "steps": [
+          {
+            "say": "Locate where most of the plants sit: 15 of the 20 plants are piled on the right at 12, 13, and 14 tomatoes.",
+            "why": "Finding the main pile shows which side holds most of the data."
+          },
+          {
+            "say": "Look for the thin tail: the counts trail off to 2, 1, 1, 1 on the left toward 8 tomatoes.",
+            "why": "The low-count values stretch out to the left side."
+          },
+          {
+            "say": "Name the shape after the tail's direction: skewed left.",
+            "why": "Skew is named for where the tail points, not where the tall pile sits."
+          }
+        ],
+        "answer": "The distribution is skewed left."
+      },
+      "try_it": [
+        {
+          "question": "A frequency table shows how many hours 21 students practiced an instrument this week: 1 hour (2), 2 hours (4), 3 hours (9), 4 hours (4), 5 hours (2). How would you describe the shape of this distribution?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Symmetric",
+            "Skewed left",
+            "Skewed right",
+            "Uniform (all counts equal)"
+          ],
+          "answer": "Symmetric",
+          "hints": [
+            "Look at the counts around the middle value of 3 hours.",
+            "Compare the left side (2, 4) with the right side (4, 2)."
+          ],
+          "solution": [
+            "The tallest count (9) is right in the middle at 3 hours.",
+            "Both sides match each other (4 and 2 on the left; 4 and 2 on the right), so the distribution is symmetric."
+          ],
+          "wrong": [
+            {
+              "answer": "Skewed left",
+              "feedback": "Neither side has a longer tail here—both sides drop off in the exact same way."
+            },
+            {
+              "answer": "Skewed right",
+              "feedback": "A skewed-right shape would have a thin tail stretching further to the right than to the left."
+            },
+            {
+              "answer": "Uniform (all counts equal)",
+              "feedback": "Uniform means every value has roughly the same count, while here 3 hours has 9 and the ends have 2."
+            }
+          ]
+        },
+        {
+          "question": "A walking club logged daily steps (in thousands) for 22 hikers: 4 thousand (7), 5 thousand (6), 6 thousand (4), 7 thousand (2), 8 thousand (1), 9 thousand (1), 10 thousand (1). Which statement best describes the shape?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Skewed right, because the thin tail stretches toward 10 thousand",
+            "Skewed left, because the tallest counts sit on the left at 4 and 5 thousand",
+            "Symmetric, because the counts go down smoothly from 7 to 1",
+            "Skewed left, because 4 thousand is less than 10 thousand"
+          ],
+          "answer": "Skewed right, because the thin tail stretches toward 10 thousand",
+          "hints": [
+            "Find where most hikers are piled up, then find which direction the low counts stretch.",
+            "Remember: skew follows the tail, not the tallest stack."
+          ],
+          "solution": [
+            "Most hikers logged 4 or 5 thousand steps on the left, while a thin tail of 2, 1, 1, 1 stretches right toward 10 thousand.",
+            "Because the tail points right, the distribution is skewed right."
+          ],
+          "wrong": [
+            {
+              "answer": "Skewed left, because the tallest counts sit on the left at 4 and 5 thousand",
+              "feedback": "That names the tall pile instead of the tail. Follow the stretched-out low counts."
+            },
+            {
+              "answer": "Symmetric, because the counts go down smoothly from 7 to 1",
+              "feedback": "Symmetric distributions mirror each other on both sides of a center peak; this one drops off in only one direction."
+            },
+            {
+              "answer": "Skewed left, because 4 thousand is less than 10 thousand",
+              "feedback": "Values are always ordered from least to greatest; check which side holds the thin tail."
+            }
+          ]
+        }
+      ],
+      "mentor": "Here is the trick that saves you every time: point your finger in the direction of the thin tail. Wherever your finger points is the direction of the skew!"
+    },
+    {
+      "heading": "Peaks, clusters, gaps, and outliers",
+      "read": [
+        "Beyond overall shape, four specific features help you describe a distribution clearly:",
+        "**Peak:** the value (or values) with the highest frequency. Some distributions have one main peak; others have **two peaks** (for example, when combining two different groups).",
+        "**Cluster:** a section of values packed closely together with steady counts. **Gap:** one or more values between data points that have a frequency of **0**.",
+        "**Outlier:** a value sitting far away from the main cluster—usually separated from the rest by a clear gap."
+      ],
+      "model": {
+        "caption": "Minutes 20 students waited for a school bus",
+        "rows": [
+          ["Minutes", "1", "2", "3", "4", "5", "6", "7", "8"],
+          ["Students", "2", "5", "6", "4", "2", "0", "0", "1"],
+          ["Feature", "Cluster (1–5)", "Cluster (1–5)", "Peak (count 6)", "Cluster (1–5)", "Cluster (1–5)", "Gap (6–7)", "Gap (6–7)", "Outlier (8 min)"]
+        ]
+      },
+      "example": {
+        "problem": "A bakery tracked how many muffins 20 customers bought on Saturday morning: 1 muffin (3), 2 muffins (9), 3 muffins (5), 4 muffins (2), 5 muffins (0), 6 muffins (0), 7 muffins (0), 8 muffins (1). Identify the peak, cluster, gap, and outlier.",
+        "steps": [
+          {
+            "say": "Find the largest frequency: 9 customers bought 2 muffins, so the peak is at 2 muffins.",
+            "why": "The peak is the value with the tallest count, not the count 9 itself."
+          },
+          {
+            "say": "Look at where the customers gather: 19 of the 20 customers sit from 1 to 4 muffins, forming a cluster from 1 to 4.",
+            "why": "Nearby values with nonzero counts form a cluster."
+          },
+          {
+            "say": "Look for zeros in between: 5, 6, and 7 muffins all have 0 customers, so there is a gap from 5 to 7.",
+            "why": "A gap marks missing values between clusters or points."
+          },
+          {
+            "say": "Check the isolated point beyond the gap: 1 customer bought 8 muffins, so 8 muffins is an outlier.",
+            "why": "It sits far above the 1–4 cluster with a 3-value gap in between."
+          }
+        ],
+        "answer": "Peak at 2 muffins, cluster from 1 to 4 muffins, gap from 5 to 7 muffins, and outlier at 8 muffins."
+      },
+      "try_it": [
+        {
+          "question": "A frequency table records how many books 19 students read over summer break: 2 books (2), 3 books (4), 4 books (7), 5 books (3), 6 books (2), 7 books (0), 8 books (0), 9 books (0), 10 books (1). How many books is the outlier in this distribution?",
+          "kind": "numeric",
+          "answer": "10",
+          "hints": [
+            "Look for a value separated from the main cluster (2 to 6 books) by a gap of zeros.",
+            "Read the book value itself—not how many students read it."
+          ],
+          "solution": [
+            "Eighteen students cluster from 2 to 6 books, followed by a gap of zeros at 7, 8, and 9 books.",
+            "One student sits far away at 10 books, so the outlier is 10."
+          ],
+          "wrong": [
+            {
+              "answer": "1",
+              "feedback": "1 is how many students read that amount. Report the number of books on the value line."
+            },
+            {
+              "answer": "4",
+              "feedback": "4 books has the tallest count (7 students), which makes it the peak rather than the outlier."
+            },
+            {
+              "answer": "7",
+              "feedback": "7 books has a count of 0—it is the start of the gap, not a data value."
+            }
+          ]
+        },
+        {
+          "question": "A weather club recorded 18 April morning temperatures: 48°F (1), 49°F (0), 50°F (0), 51°F (0), 52°F (3), 53°F (5), 54°F (4), 55°F (3), 56°F (2). Which statement accurately describes the features of this distribution?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Peak at 53°F, cluster from 52°F to 56°F, gap from 49°F to 51°F, and an outlier at 48°F",
+            "Peak at 5°F, cluster from 48°F to 56°F, and no gaps or outliers",
+            "Peak at 53°F, cluster from 48°F to 51°F, and an outlier at 56°F",
+            "Peak at 56°F, gap from 52°F to 55°F, and an outlier at 48°F"
+          ],
+          "answer": "Peak at 53°F, cluster from 52°F to 56°F, gap from 49°F to 51°F, and an outlier at 48°F",
+          "hints": [
+            "Check which temperature has the highest frequency, and which temperatures have 0.",
+            "Notice that 48°F sits alone on the left side of the zeros."
+          ],
+          "solution": [
+            "53°F has the highest count (5 mornings), so the peak is 53°F.",
+            "52°F through 56°F hold 17 of the 18 mornings (cluster), 49°F–51°F have 0 mornings (gap), and 48°F sits alone (outlier)."
+          ],
+          "wrong": [
+            {
+              "answer": "Peak at 5°F, cluster from 48°F to 56°F, and no gaps or outliers",
+              "feedback": "5 is the frequency (count of mornings), not the temperature, and 49°F–51°F all have 0 mornings."
+            },
+            {
+              "answer": "Peak at 53°F, cluster from 48°F to 51°F, and an outlier at 56°F",
+              "feedback": "Check which range has nonzero counts: 49°F–51°F all have counts of 0, so that is the gap."
+            },
+            {
+              "answer": "Peak at 56°F, gap from 52°F to 55°F, and an outlier at 48°F",
+              "feedback": "52°F to 55°F hold the most mornings, so that is the cluster, not the gap."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how a frequency table still works like a dot plot turned sideways—always check whether a number is a data value or a count!"
+    },
+    {
+      "heading": "How shape affects the mean and median",
+      "read": [
+        "Distribution shape does more than describe a picture—it predicts how the **mean** and **median** compare!",
+        "The **median** depends only on the **middle position** when values are in order. Stretching a few values out into a tail barely moves the middle spot. The **mean**, however, adds **every value**, so extreme values in a long tail act like a magnet and pull the mean toward the tail.",
+        "When a distribution is **symmetric**, the two sides balance and **mean ≈ median**. When it is **skewed right** (or has a high outlier), the right tail pulls **mean > median**. When it is **skewed left** (or has a low outlier), the left tail pulls **mean < median**."
+      ],
+      "model": {
+        "caption": "Comparing mean and median by shape",
+        "rows": [
+          ["Shape", "Where the tail stretches", "Mean vs. Median", "Why?"],
+          ["Symmetric", "Both sides match", "Mean ≈ Median", "High and low values balance evenly"],
+          ["Skewed right (or high outlier)", "Right (higher values)", "Mean > Median", "Large tail values pull the sum upward"],
+          ["Skewed left (or low outlier)", "Left (lower values)", "Mean < Median", "Small tail values pull the sum downward"]
+        ]
+      },
+      "example": {
+        "problem": "A gaming club recorded how many coins 11 players collected in one round: 10 coins (4), 11 coins (3), 12 coins (2), 15 coins (1), 20 coins (1). Find the median and the mean, and explain how the shape matches your results.",
+        "steps": [
+          {
+            "say": "Check the shape: most players collected 10–12 coins, with a tail stretching right toward 15 and 20 coins (skewed right).",
+            "why": "Predicting the shape first tells us to expect mean > median."
+          },
+          {
+            "say": "Find the median (6th of 11 ordered values): 10 takes positions 1st–4th, and 11 takes positions 5th–7th, so median = 11 coins.",
+            "why": "Counting cumulative frequencies from the left locates the middle position."
+          },
+          {
+            "say": "Find the mean: (4 × 10 + 3 × 11 + 2 × 12 + 15 + 20) ÷ 11 = (40 + 33 + 24 + 15 + 20) ÷ 11 = 132 ÷ 11 = 12 coins.",
+            "why": "Multiply each value by its frequency before dividing by 11 players."
+          },
+          {
+            "say": "Compare: 12 > 11, so the mean is greater than the median, matching the right skew.",
+            "why": "The higher values in the right tail (15 and 20) pulled the mean above the median."
+          }
+        ],
+        "answer": "Median = 11 coins, mean = 12 coins; the right tail pulls the mean greater than the median."
+      },
+      "try_it": [
+        {
+          "question": "A frequency table shows typing speeds (words per minute) for 15 sixth graders: 12 wpm (1), 18 wpm (1), 28 wpm (2), 30 wpm (4), 31 wpm (4), 32 wpm (3). Without calculating the exact mean, how does the mean compare to the median?",
+          "kind": "multiple_choice",
+          "choices": [
+            "The mean is less than the median, because the distribution is skewed left.",
+            "The mean is greater than the median, because the distribution is skewed left.",
+            "The mean equals the median, because both 12 and 32 are on the ends.",
+            "The mean is greater than the median, because the peak is at 30–31 wpm."
+          ],
+          "answer": "The mean is less than the median, because the distribution is skewed left.",
+          "hints": [
+            "Look at where the main pile sits (28–32 wpm) and where the thin tail stretches (12 and 18 wpm).",
+            "Remember that the mean gets pulled toward the tail."
+          ],
+          "solution": [
+            "Most scores sit on the right between 28 and 32 wpm, while a thin tail (12 and 18 wpm) stretches left.",
+            "A left tail pulls the mean downward, making the mean less than the median."
+          ],
+          "wrong": [
+            {
+              "answer": "The mean is greater than the median, because the distribution is skewed left.",
+              "feedback": "A left tail has smaller numbers, not larger ones—so it pulls the mean down, not up."
+            },
+            {
+              "answer": "The mean equals the median, because both 12 and 32 are on the ends.",
+              "feedback": "Only balanced symmetric shapes have equal mean and median; here 12 and 18 sit far below the main group."
+            },
+            {
+              "answer": "The mean is greater than the median, because the peak is at 30–31 wpm.",
+              "feedback": "The peak stays near the median; the tail on the left is what pulls the mean away from the peak."
+            }
+          ]
+        },
+        {
+          "question": "Ten cyclists rode a charity loop with these distances: 6 miles (4 riders), 7 miles (3 riders), 8 miles (2 riders), 19 miles (1 rider). How much greater is the mean distance than the median distance?",
+          "kind": "numeric",
+          "answer": "1",
+          "hints": [
+            "Find the median by averaging the 5th and 6th distances out of 10.",
+            "Find the mean by adding (4 × 6) + (3 × 7) + (2 × 8) + 19 and dividing by 10, then subtract mean − median."
+          ],
+          "solution": [
+            "Out of 10 ordered distances, the 5th and 6th values are both 7, so median = 7 miles.",
+            "Total miles: 4(6) + 3(7) + 2(8) + 19 = 24 + 21 + 16 + 19 = 80 miles.",
+            "Mean = 80 ÷ 10 = 8 miles.",
+            "Difference: 8 − 7 = 1 mile."
+          ],
+          "wrong": [
+            {
+              "answer": "8",
+              "feedback": "8 is the mean itself. Subtract the median from the mean to find how much greater it is."
+            },
+            {
+              "answer": "7",
+              "feedback": "7 is the median. You still need the mean, then subtract mean − median."
+            },
+            {
+              "answer": "12",
+              "feedback": "12 compares the outlier (19) to the median (7), rather than comparing the mean to the median."
+            }
+          ]
+        }
+      ],
+      "mentor": "The median only cares about position, while the mean cares about every number's size—that is why a tail pulls the mean toward itself!"
+    }
+  ],
+  "mistake": {
+    "problem": "Noah looked at this frequency table of test scores for 20 students: 65 (1), 70 (1), 75 (2), 80 (3), 85 (6), 90 (7).",
+    "work": [
+      "The tallest counts (6 and 7 students) are on the right side at 85 and 90.",
+      "So the distribution is skewed right, and the mean must be greater than the median."
+    ],
+    "what_went_wrong": "Noah named the skew after the tall pile instead of the tail. The low scores (65, 70, 75) stretch out to the left, so the distribution is skewed left—not skewed right.",
+    "fix": "Always follow the thin tail: the tail points left toward 65, so the data is skewed left and those low scores pull the mean below the median."
+  },
+  "summary": [
+    "Symmetric distributions mirror around a center peak; skewed distributions have a thin tail stretching one way and are named for the direction of the tail (skewed left or skewed right).",
+    "Use a frequency table to spot peaks (tallest counts), clusters (packed groups), gaps (zeros in between), and outliers (isolated extreme values).",
+    "In symmetric data, mean ≈ median; in skewed-right data, the high tail pulls mean > median; in skewed-left data, the low tail pulls mean < median."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A craft fair logged the prices of 18 handmade bracelets: $3 (6), $4 (5), $5 (3), $6 (2), $7 (1), $8 (1). How would you describe the shape of this distribution?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Skewed right",
+        "Skewed left",
+        "Symmetric",
+        "Two peaks (bimodal)"
+      ],
+      "answer": "Skewed right",
+      "hints": [
+        "Notice where the tallest counts sit ($3 and $4) and which way the smaller counts trail off.",
+        "Name the skew after the direction of the thin tail."
+      ],
+      "solution": [
+        "Most bracelets sit on the left at $3 and $4, while a tail of counts (3, 2, 1, 1) stretches right toward $8.",
+        "Because the tail stretches right, the distribution is skewed right."
+      ],
+      "wrong": [
+        {
+          "answer": "Skewed left",
+          "feedback": "Most bracelets are on the left, which means the thin tail stretches right—skew follows the tail."
+        },
+        {
+          "answer": "Symmetric",
+          "feedback": "A symmetric shape balances around a middle peak rather than starting high at $3 and trailing off."
+        },
+        {
+          "answer": "Two peaks (bimodal)",
+          "feedback": "There is only one peak here at $3, with counts dropping steadily afterward."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A frequency table tracks daily screen-time minutes for 16 students: 20 min (3), 25 min (6), 30 min (4), 35 min (2), 40 min (0), 45 min (0), 50 min (1). At what number of minutes is the peak of this distribution?",
+      "kind": "numeric",
+      "answer": "25",
+      "hints": [
+        "The peak is the value with the highest frequency.",
+        "Be sure to give the number of minutes, not the student count."
+      ],
+      "solution": [
+        "The highest frequency is 6 students, which occurs at 25 minutes.",
+        "So the peak is at 25 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "6 is the frequency (how many students), not the number of minutes."
+        },
+        {
+          "answer": "50",
+          "feedback": "50 minutes has only 1 student—it is a high outlier after the gap, not the peak."
+        },
+        {
+          "answer": "30",
+          "feedback": "30 minutes has 4 students; check which value has the largest student count."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A frequency table records quiz scores (out of 8) for 22 students: 1 (2), 2 (5), 3 (3), 4 (0), 5 (0), 6 (4), 7 (6), 8 (2). Which description best matches this distribution?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Two clusters with peaks at 2 and 7, separated by a gap from 4 to 5",
+        "Symmetric with a single peak at 4.5",
+        "Skewed right with an outlier at 8",
+        "One cluster from 1 to 8 with no gaps"
+      ],
+      "answer": "Two clusters with peaks at 2 and 7, separated by a gap from 4 to 5",
+      "hints": [
+        "Check which scores have counts of 0.",
+        "Look at the tallest counts on each side of the zeros."
+      ],
+      "solution": [
+        "Scores gather in two clusters: 1–3 (peak at 2) and 6–8 (peak at 7).",
+        "Between them, scores 4 and 5 both have 0 students, creating a gap from 4 to 5."
+      ],
+      "wrong": [
+        {
+          "answer": "Symmetric with a single peak at 4.5",
+          "feedback": "4 and 5 both have 0 students, so there is a gap in the middle instead of a single peak."
+        },
+        {
+          "answer": "Skewed right with an outlier at 8",
+          "feedback": "Score 8 sits right next to scores 6 and 7 in a full cluster, so it is not an isolated outlier."
+        },
+        {
+          "answer": "One cluster from 1 to 8 with no gaps",
+          "feedback": "Check scores 4 and 5: their frequencies are 0, which creates a gap."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A table shows leaf lengths (in cm) for 14 plants: 12 cm (1), 13 cm (3), 14 cm (6), 15 cm (3), 16 cm (1). How do the mean and median compare?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The mean and median are equal.",
+        "The mean is greater than the median.",
+        "The mean is less than the median.",
+        "The mean cannot be found from a frequency table."
+      ],
+      "answer": "The mean and median are equal.",
+      "hints": [
+        "Look at the shape of the frequencies: 1, 3, 6, 3, 1.",
+        "What happens to the mean and median when a distribution is perfectly symmetric around 14?"
+      ],
+      "solution": [
+        "The distribution is completely symmetric around 14 cm (counts 1, 3, 6, 3, 1).",
+        "Both the median (average of 7th and 8th values) and the mean equal 14 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "The mean is greater than the median.",
+          "feedback": "There is no right tail pulling the mean upward—the counts below 14 match the counts above 14."
+        },
+        {
+          "answer": "The mean is less than the median.",
+          "feedback": "There is no left tail pulling the mean downward—the left and right sides match evenly."
+        },
+        {
+          "answer": "The mean cannot be found from a frequency table.",
+          "feedback": "Since every exact leaf length and its count are listed, both the mean and median can be found."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school aquarium club measured the lengths of 19 goldfish: 4 cm (1), 5 cm (0), 6 cm (0), 7 cm (2), 8 cm (5), 9 cm (6), 10 cm (4), 11 cm (1). Which statement describes the shape and its effect on the center?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Skewed left with a low outlier at 4 cm, pulling the mean below the median",
+        "Skewed right with a high outlier at 11 cm, pulling the mean above the median",
+        "Skewed left with a low outlier at 4 cm, pulling the mean above the median",
+        "Symmetric around 9 cm because 4 cm and 11 cm cancel out"
+      ],
+      "answer": "Skewed left with a low outlier at 4 cm, pulling the mean below the median",
+      "hints": [
+        "Spot the cluster (7 to 11 cm), the gap (5 and 6 cm), and the isolated fish (4 cm).",
+        "Which direction does that isolated fish pull the mean?"
+      ],
+      "solution": [
+        "Eighteen fish cluster from 7 to 11 cm, while a gap at 5–6 cm separates a low outlier at 4 cm.",
+        "The low outlier creates a left skew and pulls the mean below the median."
+      ],
+      "wrong": [
+        {
+          "answer": "Skewed right with a high outlier at 11 cm, pulling the mean above the median",
+          "feedback": "11 cm sits right next to 10 cm in the main cluster; the isolated outlier is 4 cm on the left."
+        },
+        {
+          "answer": "Skewed left with a low outlier at 4 cm, pulling the mean above the median",
+          "feedback": "A small outlier like 4 cm lowers the sum, so it pulls the mean down, not up."
+        },
+        {
+          "answer": "Symmetric around 9 cm because 4 cm and 11 cm cancel out",
+          "feedback": "4 cm sits 5 units from 9 cm across a gap, whereas 11 cm is only 2 units from 9 cm inside the cluster."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A pizza shop logged delivery times for 10 orders: 15 min (4 orders), 18 min (3 orders), 20 min (2 orders), 46 min (1 order). How many minutes greater is the mean delivery time than the median delivery time?",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "Find the median by averaging the 5th and 6th times out of 10.",
+        "Compute the mean from the total minutes divided by 10, then subtract mean − median."
+      ],
+      "solution": [
+        "Ordered times: four 15s, three 18s, two 20s, one 46. Both the 5th and 6th times are 18, so median = 18 minutes.",
+        "Total minutes: 4(15) + 3(18) + 2(20) + 46 = 60 + 54 + 40 + 46 = 200 minutes.",
+        "Mean = 200 ÷ 10 = 20 minutes.",
+        "Difference: 20 − 18 = 2 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "20",
+          "feedback": "20 is the mean delivery time. Subtract the median to find how many minutes greater it is."
+        },
+        {
+          "answer": "18",
+          "feedback": "18 is the median delivery time. Find the mean too, then subtract mean − median."
+        },
+        {
+          "answer": "28",
+          "feedback": "28 compares the outlier (46) to the median (18), instead of comparing the mean to the median."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Nine friends counted how many shells they found on a beach walk: 5 shells (3 friends), 6 shells (3 friends), 7 shells (1 friend), 8 shells (1 friend), 24 shells (1 friend). First find the mean with all 9 friends included. How much does the mean drop if the outlier (24 shells) is removed?",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "Add all 9 shell counts and divide by 9 for the original mean.",
+        "Remove the 24-shell count, divide the remaining sum by 8 friends, and subtract the two means."
+      ],
+      "solution": [
+        "Sum with all 9 friends: 3(5) + 3(6) + 7 + 8 + 24 = 15 + 18 + 7 + 8 + 24 = 72 shells.",
+        "Mean with outlier: 72 ÷ 9 = 8 shells.",
+        "Without 24 shells, 8 friends remain with 72 − 24 = 48 shells, so the new mean is 48 ÷ 8 = 6 shells.",
+        "Drop in mean: 8 − 6 = 2 shells."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "8 is the original mean before removing the outlier. Now find the new mean of the 8 friends and subtract."
+        },
+        {
+          "answer": "6",
+          "feedback": "6 is the new mean without the outlier. The question asks how much the mean drops."
+        },
+        {
+          "answer": "16",
+          "feedback": "Be careful not to subtract 24 − 8; compare the two means (with and without the outlier)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Elena saw a frequency table of class absences where 0, 1, and 2 absences had high counts while 8, 9, and 10 absences had counts of 1 each. She wrote: \"Most values are on the left, so this distribution is skewed left.\" Which statement explains Elena's mistake?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Skew is named for the direction of the thin tail, which stretches right toward 8–10, so the data is skewed right.",
+        "The tallest counts are on the left, so the distribution is symmetric.",
+        "Counts of 1 are outliers, so the distribution cannot have a skew.",
+        "Because 0 is included, the distribution is neither symmetric nor skewed."
+      ],
+      "answer": "Skew is named for the direction of the thin tail, which stretches right toward 8–10, so the data is skewed right.",
+      "hints": [
+        "Where is the main pile, and which direction does the thin tail stretch?",
+        "Does skew take its name from the pile or from the tail?"
+      ],
+      "solution": [
+        "Most classes had 0–2 absences on the left, while the tail of higher counts stretches right toward 8–10.",
+        "Because skew is named after the direction of the tail, this distribution is skewed right."
+      ],
+      "wrong": [
+        {
+          "answer": "The tallest counts are on the left, so the distribution is symmetric.",
+          "feedback": "A symmetric distribution has its peak in the center with matching sides, not piled on the far left."
+        },
+        {
+          "answer": "Counts of 1 are outliers, so the distribution cannot have a skew.",
+          "feedback": "High outliers on one side are actually what create a right skew!"
+        },
+        {
+          "answer": "Because 0 is included, the distribution is neither symmetric nor skewed.",
+          "feedback": "Zero is a normal data value for absences and does not prevent a distribution from being skewed."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Twenty-four homerooms each donated between 30 and 45 canned goods, and one homeroom donated 180 cans after a neighborhood drive. Without calculating, why will the mean be greater than the median?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The 180-can outlier is added into the sum for the mean, pulling the mean upward, while the median depends only on the middle position.",
+        "The median ignores every class that donated more than 45 cans, even if half the classes did.",
+        "The mean always equals the largest value whenever there is an outlier.",
+        "Dividing by 25 classes makes the mean larger than any number in the 30–45 cluster."
+      ],
+      "answer": "The 180-can outlier is added into the sum for the mean, pulling the mean upward, while the median depends only on the middle position.",
+      "hints": [
+        "Think about how the mean uses every value, while the median only finds the 13th ordered value.",
+        "What does adding 180 do to the total sum compared to adding another value near 38?"
+      ],
+      "solution": [
+        "With 25 classes, the median is the 13th ordered class, which sits inside 30–45.",
+        "The mean adds all 25 totals—including 180—before dividing by 25, so the 180-can outlier pulls the mean upward above the median."
+      ],
+      "wrong": [
+        {
+          "answer": "The median ignores every class that donated more than 45 cans, even if half the classes did.",
+          "feedback": "The median counts every class's position in order; here only one class is above 45, so the middle stays inside 30–45."
+        },
+        {
+          "answer": "The mean always equals the largest value whenever there is an outlier.",
+          "feedback": "The mean is pulled toward the outlier, not all the way to 180—all 24 other classes keep it much lower than 180."
+        },
+        {
+          "answer": "Dividing by 25 classes makes the mean larger than any number in the 30–45 cluster.",
+          "feedback": "Even with 180 added, the mean can still sit inside 30–45—it will still be larger than the median, though."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A histogram shows the heights (in inches) of 22 seedlings in a greenhouse: 2–4 in. (5 seedlings), 5–7 in. (8 seedlings), 8–10 in. (6 seedlings), 11–13 in. (3 seedlings). How many seedlings are at least 5 inches tall?",
+      "kind": "numeric",
+      "answer": "17",
+      "hints": [
+        "\"At least 5 inches\" includes all intervals from 5 inches and up.",
+        "Add the counts for 5–7 in., 8–10 in., and 11–13 in."
+      ],
+      "solution": [
+        "Intervals with at least 5 inches: 5–7 in. (8), 8–10 in. (6), 11–13 in. (3).",
+        "Total: 8 + 6 + 3 = 17 seedlings. (Check: 22 − 5 = 17.)"
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "8 counts only the 5–7 in. bar. Include the taller intervals (8–10 in. and 11–13 in.) as well."
+        },
+        {
+          "answer": "9",
+          "feedback": "9 (6 + 3) leaves out the 5–7 in. interval, which also counts as at least 5 inches."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A dot plot shows how many pets 15 students have at home: 0 pets (3 dots), 1 pet (5 dots), 2 pets (4 dots), 3 pets (2 dots), 4 pets (1 dot). What is the median number of pets?",
+      "kind": "numeric",
+      "answer": "1",
+      "hints": [
+        "With 15 dots in order, the median is the (15 + 1) ÷ 2 = 8th dot from the left.",
+        "Count cumulative dots from 0 pets upward until you reach the 8th dot."
+      ],
+      "solution": [
+        "Total dots = 3 + 5 + 4 + 2 + 1 = 15, so the median is the 8th dot.",
+        "Running count: 0 pets holds 1st–3rd; 1 pet holds 4th–8th.",
+        "The 8th dot sits above 1 pet, so the median is 1."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "2 is the middle of the number-line labels (0 to 4), not the middle dot when all 15 dots are counted."
+        },
+        {
+          "answer": "8",
+          "feedback": "8 is the position of the middle dot (the 8th dot), not the pet value under that dot."
+        },
+        {
+          "answer": "5",
+          "feedback": "5 is the number of dots in the tallest stack, not the pet count on the number line."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Twelve bowlers in a youth league bowled these scores: 110 (3 bowlers), 120 (4 bowlers), 130 (2 bowlers), 140 (2 bowlers), plus one high outlier score. With that outlier included, the distribution is skewed right and the mean of all 12 bowlers is 130. What is the outlier score?",
+      "kind": "numeric",
+      "answer": "210",
+      "hints": [
+        "If the mean of 12 scores is 130, what must the sum of all 12 scores be?",
+        "Multiply 12 × 130, then subtract the sum of the 11 listed scores."
+      ],
+      "solution": [
+        "Total sum needed for 12 bowlers to average 130: 12 × 130 = 1,560.",
+        "Sum of the 11 listed scores: 3(110) + 4(120) + 2(130) + 2(140) = 330 + 480 + 260 + 280 = 1,350.",
+        "Outlier score: 1,560 − 1,350 = 210."
+      ],
+      "wrong": [
+        {
+          "answer": "150",
+          "feedback": "A score of 150 would only raise the sum to 1,500, giving a mean of 125 instead of 130."
+        },
+        {
+          "answer": "130",
+          "feedback": "130 is the mean of all 12 bowlers, not the high outlier pulling the mean up from 120."
+        },
+        {
+          "answer": "190",
+          "feedback": "Recheck your multiplication and subtraction: 12 × 130 = 1,560 minus 1,350."
+        }
+      ]
+    }
+  ]
+}
