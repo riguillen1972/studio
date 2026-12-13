@@ -1,0 +1,705 @@
+{
+  "version": 2,
+  "skill_id": "6.histograms",
+  "title": "Histograms",
+  "hook": "A school nurse measured the heights of 30 sixth graders and drew a histogram—bars standing side by side with no gaps, where each bar covers a height interval like 50–54 inches, 55–59 inches, and 60–64 inches. Because the bars group numbers into intervals, you can see the overall shape at a glance, even though individual heights are hidden inside each bar. How do you read interval counts, find the total number of values, and figure out which interval holds the median?",
+  "goal": "I can read a histogram described by its intervals and bar heights to find how many values fall in a range, the total count, and which interval holds the median.",
+  "vocabulary": [
+    {
+      "term": "histogram",
+      "meaning": "a graph for numerical data that uses touching bars of equal interval width to show how many values fall in each interval",
+      "example": "A histogram of test scores has bars for 60–69, 70–79, 80–89, and 90–99 touching edge to edge."
+    },
+    {
+      "term": "interval (bin)",
+      "meaning": "a continuous range of values along the horizontal axis of a histogram, with equal width and no gaps or overlaps",
+      "example": "In a histogram with intervals 0–9, 10–19, and 20–29, each interval covers 10 whole numbers."
+    },
+    {
+      "term": "frequency",
+      "meaning": "the height of a bar in a histogram, telling how many data values fall inside that interval",
+      "example": "If the bar for 20–29 reaches 8 on the vertical axis, its frequency is 8."
+    },
+    {
+      "term": "cumulative count",
+      "meaning": "a running total of bar heights added from left to right across the intervals",
+      "example": "If the first three bars have heights 3, 6, and 8, the cumulative count after the third bar is 3 + 6 + 8 = 17."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A coach recorded 12 swimmers' lap counts: 14, 22, 18, 27, 31, 20, 16, 25, 29, 34, 23, 19. How many lap counts fall in the interval 20–29?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Include every number from 20 through 29 (including 20 and 29 themselves).",
+        "Check each number in the list one by one and count how many sit from 20 to 29."
+      ],
+      "solution": [
+        "Values from 20 through 29 in the list: 22, 27, 20, 25, 29, 23.",
+        "There are 6 lap counts in the interval 20–29."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "Remember that 20 and 29 both belong inside the interval 20–29."
+        },
+        {
+          "answer": "5",
+          "feedback": "Recheck every number in the list carefully—both 20 and 29 count inside 20–29."
+        }
+      ]
+    },
+    {
+      "question": "A frequency table shows daily minutes spent practicing piano across 20 days: 0–14 min (3 days), 15–29 min (7 days), 30–44 min (6 days), 45–59 min (4 days). What fraction of the days had at least 30 minutes of practice?",
+      "kind": "numeric",
+      "answer": "1/2",
+      "hints": [
+        "\"At least 30 minutes\" includes the intervals 30–44 min and 45–59 min.",
+        "Add those two frequencies and divide by 20 total days, then simplify."
+      ],
+      "solution": [
+        "Days with 30 minutes or more: 6 + 4 = 10 days.",
+        "Total days: 3 + 7 + 6 + 4 = 20.",
+        "Fraction: 10/20 = 1/2."
+      ],
+      "wrong": [
+        {
+          "answer": "1/5",
+          "feedback": "1/5 (4/20) counts only 45–59 min. Include 30–44 min as well."
+        },
+        {
+          "answer": "3/10",
+          "feedback": "3/10 (6/20) counts only 30–44 min. Add 45–59 min too."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Reading intervals, bar heights, and totals",
+      "read": [
+        "A **histogram** looks like a bar graph at first glance, yet it works differently. A bar graph compares separate categories (like pizza vs. tacos) with gaps between bars. A **histogram** shows **numerical data** grouped into equal, continuous **intervals** along a number line, so the bars touch side by side.",
+        "Each bar's height tells you the **frequency**—how many data values landed inside that interval. Add all the bar heights together to get the **total number of values** in the data set.",
+        "Notice what a histogram **keeps hidden**: if the bar for `20–29` has a height of `8`, you know 8 values fall somewhere between 20 and 29, yet you **cannot** tell whether those values are 20, 24, or 29."
+      ],
+      "model": {
+        "caption": "Minutes 24 students spent sketching: histogram interval counts",
+        "rows": [
+          ["Interval (minutes)", "0–9", "10–19", "20–29", "30–39", "40–49"],
+          ["Bar height (frequency)", "3", "6", "8", "5", "2"],
+          ["Meaning", "3 students sketched 0–9 min", "6 sketched 10–19 min", "8 sketched 20–29 min", "5 sketched 30–39 min", "2 sketched 40–49 min"]
+        ]
+      },
+      "example": {
+        "problem": "A histogram displays a basketball team's points per game across a season: 40–49 points (2 games), 50–59 points (5 games), 60–69 points (9 games), 70–79 points (6 games), 80–89 points (3 games). Find the total number of games and how many games the team scored at least 70 points.",
+        "steps": [
+          {
+            "say": "Add every bar's height to find the total games: 2 + 5 + 9 + 6 + 3 = 25 games.",
+            "why": "Every value appears in one and only one interval, so summing all bar heights gives the total."
+          },
+          {
+            "say": "Identify the intervals with at least 70 points: 70–79 and 80–89.",
+            "why": "All numbers 70 and above sit in those two rightmost bars."
+          },
+          {
+            "say": "Add those bar heights: 6 + 3 = 9 games.",
+            "why": "Combined intervals give the count of games with 70 or more points."
+          }
+        ],
+        "answer": "25 games in all; 9 games with at least 70 points."
+      },
+      "try_it": [
+        {
+          "question": "A histogram shows 200-meter sprint times (in seconds) at a track meet: 25–29 sec (4 runners), 30–34 sec (9 runners), 35–39 sec (8 runners), 40–44 sec (3 runners). How many runners ran in the track meet in all?",
+          "kind": "numeric",
+          "answer": "24",
+          "hints": [
+            "Each bar height tells how many runners finished in that time interval.",
+            "Add the runner counts from all four intervals."
+          ],
+          "solution": [
+            "Add the bar heights: 4 + 9 + 8 + 3 = 24.",
+            "24 runners ran in all."
+          ],
+          "wrong": [
+            {
+              "answer": "4",
+              "feedback": "4 is the number of intervals (bars), not the total number of runners. Add the bar heights."
+            },
+            {
+              "answer": "9",
+              "feedback": "9 is only the tallest bar (30–34 seconds). Add all four bars together."
+            }
+          ]
+        },
+        {
+          "question": "A histogram displays pages read by sixth graders during silent reading: 0–19 pages (4 students), 20–39 pages (7 students), 40–59 pages (10 students), 60–79 pages (6 students), 80–99 pages (3 students). How many students read 40 or more pages?",
+          "kind": "numeric",
+          "answer": "19",
+          "hints": [
+            "Which intervals start at 40 pages or higher?",
+            "Add the bar heights for 40–59, 60–79, and 80–99 pages."
+          ],
+          "solution": [
+            "Intervals for 40 or more pages: 40–59 (10), 60–79 (6), and 80–99 (3).",
+            "Add them: 10 + 6 + 3 = 19 students."
+          ],
+          "wrong": [
+            {
+              "answer": "9",
+              "feedback": "9 (6 + 3) leaves out the 40–59 interval. \"40 or more\" includes 40–59 pages too."
+            },
+            {
+              "answer": "30",
+              "feedback": "30 is the total number of students across all intervals. Add only 40–59, 60–79, and 80–99."
+            },
+            {
+              "answer": "10",
+              "feedback": "10 is only the 40–59 interval. Include 60–79 and 80–99 as well."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how reading a histogram is like reading a dot plot grouped into buckets: the bar heights are counts, and the intervals along the bottom tell you the value range."
+    },
+    {
+      "heading": "Finding which interval holds the median",
+      "read": [
+        "Even though a histogram does not list exact individual numbers, you can **always** find which **interval holds the median**!",
+        "Follow three steps: **(1)** Add all bar heights to find the total count `n`. **(2)** Find the middle position: `(n + 1) ÷ 2` when `n` is odd, or positions `n ÷ 2` and `n ÷ 2 + 1` when `n` is even. **(3)** Keep a **cumulative count** from left to right across the bars until you pass that middle position.",
+        "Watch out for a common trap: the median interval is **not** always the middle bar on the graph! If lots of values pile up on the left or right, the middle value shifts toward the heavier side."
+      ],
+      "model": {
+        "caption": "Finding the median interval for 25 values (middle position = 13th)",
+        "rows": [
+          ["Interval", "0–9", "10–19", "20–29", "30–39", "40–49"],
+          ["Frequency", "3", "7", "8", "5", "2"],
+          ["Cumulative count", "3 (1st–3rd)", "10 (4th–10th)", "18 (11th–18th ← 13th!)", "23 (19th–23rd)", "25 (24th–25th)"]
+        ]
+      },
+      "example": {
+        "problem": "A histogram shows standing long-jump distances (in inches) for 29 students: 40–49 in (3), 50–59 in (6), 60–69 in (8), 70–79 in (7), 80–89 in (5). Which interval holds the median distance?",
+        "steps": [
+          {
+            "say": "Check the total count: 3 + 6 + 8 + 7 + 5 = 29 students.",
+            "why": "We need the total count to locate the middle position."
+          },
+          {
+            "say": "Find the middle position for 29 values: (29 + 1) ÷ 2 = 15th value.",
+            "why": "The 15th value has 14 values below it and 14 values above it."
+          },
+          {
+            "say": "Add frequencies from the left: 40–49 holds 1st–3rd; 50–59 reaches 3 + 6 = 9 (4th–9th); 60–69 reaches 9 + 8 = 17 (10th–17th).",
+            "why": "Because 15 falls between 10 and 17, the 15th value sits inside 60–69."
+          }
+        ],
+        "answer": "The interval 60–69 inches holds the median."
+      },
+      "try_it": [
+        {
+          "question": "A histogram tracks how many thousands of steps Ava walked each day for 25 days: 2–3 thousand (4 days), 4–5 thousand (6 days), 6–7 thousand (9 days), 8–9 thousand (4 days), 10–11 thousand (2 days). Which interval holds the median?",
+          "kind": "multiple_choice",
+          "choices": ["2–3 thousand", "4–5 thousand", "6–7 thousand", "8–9 thousand"],
+          "answer": "6–7 thousand",
+          "hints": [
+            "With 25 days, the median is the (25 + 1) ÷ 2 = 13th value from the left.",
+            "Cumulative count: 2–3 thousand covers 1st–4th, and 4–5 thousand covers 5th–10th. Where is the 13th day?"
+          ],
+          "solution": [
+            "Total days = 4 + 6 + 9 + 4 + 2 = 25, so the median is the 13th day.",
+            "Cumulative count from left: 2–3 (4 days), 4–5 (4 + 6 = 10 days), 6–7 (10 + 9 = 19 days).",
+            "Days 11 through 19 lie in 6–7 thousand, so the 13th day is in 6–7 thousand."
+          ],
+          "wrong": [
+            {
+              "answer": "4–5 thousand",
+              "feedback": "The first two bars together hold only 4 + 6 = 10 days, which hasn't reached the 13th day yet."
+            },
+            {
+              "answer": "8–9 thousand",
+              "feedback": "The first three bars together already reach 19 days, which is well past the 13th day."
+            },
+            {
+              "answer": "2–3 thousand",
+              "feedback": "2–3 thousand holds only the first 4 days."
+            }
+          ]
+        },
+        {
+          "question": "A histogram displays 30 math test scores: 50–59 (2), 60–69 (5), 70–79 (6), 80–89 (11), 90–99 (6). Which interval holds the median score?",
+          "kind": "multiple_choice",
+          "choices": ["60–69", "70–79", "80–89", "90–99"],
+          "answer": "80–89",
+          "hints": [
+            "With 30 scores, the median sits between the 15th and 16th scores.",
+            "Add the first three bars: 2 + 5 + 6 = 13 scores. Which bar holds the 15th and 16th scores?"
+          ],
+          "solution": [
+            "Total scores = 2 + 5 + 6 + 11 + 6 = 30, so check positions 15 and 16.",
+            "Cumulative count: 50–59 (2), 60–69 (7), 70–79 (13), 80–89 (24).",
+            "Both the 15th and 16th scores lie inside 80–89, so 80–89 holds the median."
+          ],
+          "wrong": [
+            {
+              "answer": "70–79",
+              "feedback": "70–79 is the middle bar on the axis, yet 50–79 holds only 2 + 5 + 6 = 13 scores—short of the 15th and 16th scores!"
+            },
+            {
+              "answer": "90–99",
+              "feedback": "The first four bars together reach 24 scores, which already passed the 15th and 16th scores."
+            },
+            {
+              "answer": "60–69",
+              "feedback": "50–59 and 60–69 hold only 7 scores combined."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice in that second Try It: 70–79 looked like the middle bar visually, yet the cumulative count proved the median actually sits in 80–89. Always count!"
+    },
+    {
+      "heading": "Fractions, gaps, and what histograms show",
+      "read": [
+        "You can also find **what fraction** of the data falls in one or more intervals: add the frequencies of the matching intervals for the numerator, divide by the total count for the denominator, and simplify.",
+        "Sometimes a histogram has an **empty interval** with bar height `0`—that is a **gap**, showing no data values landed in that range. Do not skip an empty interval on the horizontal axis, because keeping equal-width intervals shows the true spacing of the data!",
+        "Finally, remember the limits of a histogram: you **can** read interval frequencies, total count, gaps, overall shape, and the median interval, yet you **cannot** find exact single values like the exact minimum, maximum, mean, or mode."
+      ],
+      "model": {
+        "caption": "What you can vs. cannot read from a histogram",
+        "rows": [
+          ["Can read from a histogram", "Cannot read exactly from a histogram"],
+          ["How many values lie in an interval (or range of intervals)", "The exact minimum or maximum value"],
+          ["Total number of data values", "The exact mean or exact median value"],
+          ["Which interval holds the median, and any gaps (height 0)", "Individual values inside a bar"]
+        ]
+      },
+      "example": {
+        "problem": "A biologist measured the lengths (in cm) of 32 trout and made a histogram: 10–14 cm (4), 15–19 cm (8), 20–24 cm (12), 25–29 cm (6), 30–34 cm (2). What fraction of the trout are at least 20 cm long?",
+        "steps": [
+          {
+            "say": "Add the frequencies for intervals of 20 cm or longer (20–24, 25–29, and 30–34): 12 + 6 + 2 = 20 trout.",
+            "why": "Every trout in these three intervals is at least 20 cm long."
+          },
+          {
+            "say": "Confirm the total count: 4 + 8 + 12 + 6 + 2 = 32 trout.",
+            "why": "The total count goes in the denominator."
+          },
+          {
+            "say": "Write the fraction and simplify: 20/32 = (20 ÷ 4)/(32 ÷ 4) = 5/8.",
+            "why": "Dividing top and bottom by 4 gives the simplest form."
+          }
+        ],
+        "answer": "5/8 of the trout are at least 20 cm long."
+      },
+      "try_it": [
+        {
+          "question": "A histogram shows the lengths (in minutes) of 25 animated short films: 80–89 min (3), 90–99 min (7), 100–109 min (10), 110–119 min (3), 120–129 min (2). What fraction of the films are shorter than 100 minutes?",
+          "kind": "numeric",
+          "answer": "2/5",
+          "hints": [
+            "Which intervals contain values under 100 minutes?",
+            "Add the counts for 80–89 and 90–99, put over 25 total films, and simplify."
+          ],
+          "solution": [
+            "Films shorter than 100 minutes sit in 80–89 (3) and 90–99 (7): 3 + 7 = 10.",
+            "Total films: 3 + 7 + 10 + 3 + 2 = 25.",
+            "Fraction: 10/25 = 2/5."
+          ],
+          "wrong": [
+            {
+              "answer": "4/5",
+              "feedback": "4/5 (20/25) includes 100–109 minutes, which is 100 or longer rather than shorter than 100."
+            },
+            {
+              "answer": "7/25",
+              "feedback": "7/25 counts only 90–99 minutes. Remember to include 80–89 minutes as well."
+            }
+          ]
+        },
+        {
+          "question": "A histogram shows class quiz scores: 50–59 (1), 60–69 (3), 70–79 (8), 80–89 (10), 90–99 (6). Which fact can you NOT determine from this histogram alone?",
+          "kind": "multiple_choice",
+          "choices": [
+            "The exact highest score in the class",
+            "How many students scored 80 or above",
+            "The total number of students who took the quiz",
+            "Which interval holds the median score"
+          ],
+          "answer": "The exact highest score in the class",
+          "hints": [
+            "Remember what a histogram hides inside each interval bar.",
+            "You know 6 students scored in 90–99, yet do you know whether the top score was 95, 98, or 99?"
+          ],
+          "solution": [
+            "You can sum bars for the total (28), sum 10 + 6 = 16 for scores 80 or above, and use cumulative counts to find the median interval (80–89).",
+            "However, you cannot tell whether the highest score inside 90–99 was 94, 97, or 99."
+          ],
+          "wrong": [
+            {
+              "answer": "How many students scored 80 or above",
+              "feedback": "You CAN find that by adding the heights of 80–89 and 90–99 (10 + 6 = 16)."
+            },
+            {
+              "answer": "The total number of students who took the quiz",
+              "feedback": "You CAN find the total by adding all five bar heights (1 + 3 + 8 + 10 + 6 = 28)."
+            },
+            {
+              "answer": "Which interval holds the median score",
+              "feedback": "You CAN find the median interval using cumulative counts from left to right."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever a question asks what a histogram CANNOT show, look for anything asking for an exact single number—like exact max, exact min, or exact mean!"
+    }
+  ],
+  "mistake": {
+    "problem": "Leo found which interval holds the median in a histogram of 26 bike-ride distances (in miles): 0–4 mi (12 rides), 5–9 mi (8 rides), 10–14 mi (3 rides), 15–19 mi (2 rides), 20–24 mi (1 ride).",
+    "work": [
+      "There are 5 intervals: 0–4, 5–9, 10–14, 15–19, 20–24.",
+      "The middle bar is the 3rd bar: 10–14 mi.",
+      "Median interval = 10–14 mi."
+    ],
+    "what_went_wrong": "Leo picked the middle bar along the horizontal axis without counting how many values are in each bar. Almost all the rides are in the first two bars, so the middle ride sits much farther left than 10–14 mi.",
+    "fix": "Find the total rides: 12 + 8 + 3 + 2 + 1 = 26, so the median sits between the 13th and 14th rides. Since 0–4 holds 1st–12th and 5–9 holds 13th–20th, both the 13th and 14th rides sit in 5–9 mi."
+  },
+  "summary": [
+    "In a histogram, touching bars show frequencies across equal numerical intervals; add all bar heights to find the total number of values.",
+    "To find which interval holds the median, locate the middle position from the total count and add bar heights from left to right until you reach that position.",
+    "Histograms show interval counts, totals, gaps (height 0), and the median interval, yet hide exact individual values."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A histogram shows how many minutes 6th graders took to solve a puzzle: 0–4 min (5), 5–9 min (11), 10–14 min (9), 15–19 min (4), 20–24 min (1). How many students solved the puzzle in all?",
+      "kind": "numeric",
+      "answer": "30",
+      "hints": [
+        "Each bar height tells how many students are in that time interval.",
+        "Add all five bar heights together."
+      ],
+      "solution": [
+        "Total students = 5 + 11 + 9 + 4 + 1 = 30."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "5 is the number of intervals (bars), not the total number of students."
+        },
+        {
+          "answer": "11",
+          "feedback": "11 is only the tallest bar (5–9 min). Add every bar height together."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A histogram tracks daily high temperatures (in °F) for a month: 50–59°F (3 days), 60–69°F (7 days), 70–79°F (12 days), 80–89°F (6 days), 90–99°F (2 days). How many days had a high temperature below 70°F?",
+      "kind": "numeric",
+      "answer": "10",
+      "hints": [
+        "Which intervals contain temperatures strictly below 70°F?",
+        "Add the frequencies for 50–59°F and 60–69°F."
+      ],
+      "solution": [
+        "Temperatures below 70°F fall in 50–59°F (3 days) and 60–69°F (7 days).",
+        "3 + 7 = 10 days."
+      ],
+      "wrong": [
+        {
+          "answer": "22",
+          "feedback": "22 (3 + 7 + 12) includes 70–79°F, which starts at 70°F rather than below 70°F."
+        },
+        {
+          "answer": "7",
+          "feedback": "7 counts only 60–69°F. Remember to include 50–59°F too."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A histogram displays weights (in pounds) of 23 backpacks: 4–6 lb (2), 7–9 lb (4), 10–12 lb (5), 13–15 lb (8), 16–18 lb (4). Which interval holds the median weight?",
+      "kind": "multiple_choice",
+      "choices": ["7–9 lb", "10–12 lb", "13–15 lb", "16–18 lb"],
+      "answer": "13–15 lb",
+      "hints": [
+        "With 23 backpacks, the median is at position (23 + 1) ÷ 2 = 12th.",
+        "Cumulative count: 4–6 (2), 7–9 (6), 10–12 (11). Which interval contains the 12th backpack?"
+      ],
+      "solution": [
+        "Total = 2 + 4 + 5 + 8 + 4 = 23, so the median is the 12th backpack.",
+        "Cumulative count from left: 4–6 (2), 7–9 (6), 10–12 (11), 13–15 (19).",
+        "The 12th backpack falls in 13–15 lb."
+      ],
+      "wrong": [
+        {
+          "answer": "10–12 lb",
+          "feedback": "10–12 lb reaches only the 11th backpack (2 + 4 + 5 = 11). The 12th backpack sits in the next interval."
+        },
+        {
+          "answer": "16–18 lb",
+          "feedback": "The first four bars together cover up to the 19th backpack, well past the 12th."
+        },
+        {
+          "answer": "7–9 lb",
+          "feedback": "The first two bars hold only 2 + 4 = 6 backpacks."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A histogram records how many minutes 28 students spent practicing free throws: 0–9 min (9), 10–19 min (8), 20–29 min (6), 30–39 min (3), 40–49 min (2). Which interval holds the median?",
+      "kind": "multiple_choice",
+      "choices": ["0–9 min", "10–19 min", "20–29 min", "30–39 min"],
+      "answer": "10–19 min",
+      "hints": [
+        "With 28 students, look at the 14th and 15th students from the left.",
+        "0–9 min holds only the first 9 students, and the next bar holds students 10 through 17."
+      ],
+      "solution": [
+        "Total = 9 + 8 + 6 + 3 + 2 = 28, so the median sits between the 14th and 15th values.",
+        "Cumulative count: 0–9 min (1st–9th), 10–19 min (10th–17th).",
+        "Both the 14th and 15th values lie in 10–19 min."
+      ],
+      "wrong": [
+        {
+          "answer": "20–29 min",
+          "feedback": "20–29 min is the center bar on the axis, yet the first two intervals already contain 9 + 8 = 17 students!"
+        },
+        {
+          "answer": "0–9 min",
+          "feedback": "0–9 min holds only the first 9 students, stopping before the 14th and 15th."
+        },
+        {
+          "answer": "30–39 min",
+          "feedback": "The first three intervals already hold 23 students, past the 14th and 15th."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A community garden measured the heights (in inches) of 40 sunflower plants: 30–39 in (4), 40–49 in (8), 50–59 in (13), 60–69 in (10), 70–79 in (5). What fraction of the sunflowers are 60 inches or taller?",
+      "kind": "numeric",
+      "answer": "3/8",
+      "hints": [
+        "Count the plants in 60–69 in and 70–79 in.",
+        "Put that count over 40 total plants and simplify."
+      ],
+      "solution": [
+        "Plants 60 inches or taller: 10 + 5 = 15.",
+        "Total plants: 4 + 8 + 13 + 10 + 5 = 40.",
+        "Fraction: 15/40 = 3/8."
+      ],
+      "wrong": [
+        {
+          "answer": "1/4",
+          "feedback": "1/4 (10/40) counts only 60–69 in. Include the 5 sunflowers in 70–79 in as well."
+        },
+        {
+          "answer": "7/10",
+          "feedback": "7/10 (28/40) includes 50–59 in, which is shorter than 60 inches."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A park ranger's histogram shows the heights (in feet) of 24 young pine trees: 0–9 ft (4), 10–19 ft (8), 20–29 ft (6), 30–39 ft (4), 40–49 ft (2). Later, the ranger measures 6 more trees, and all 6 are between 20 and 29 feet tall. After adding these 6 trees, what fraction of ALL the trees are in the 20–29 ft interval?",
+      "kind": "numeric",
+      "answer": "2/5",
+      "hints": [
+        "Add 6 to the 20–29 ft bar AND add 6 to the total number of trees.",
+        "Divide the new 20–29 ft count by the new total of 30 trees, then simplify."
+      ],
+      "solution": [
+        "New count in 20–29 ft: 6 + 6 = 12 trees.",
+        "New total trees: 24 + 6 = 30 trees.",
+        "Fraction: 12/30 = 2/5."
+      ],
+      "wrong": [
+        {
+          "answer": "1/4",
+          "feedback": "1/4 (6/24) is the fraction before the 6 new trees were added."
+        },
+        {
+          "answer": "1/5",
+          "feedback": "1/5 (6/30) updates the total to 30 without adding the 6 new trees into the 20–29 ft interval."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A histogram shows ticket prices (in dollars) for 19 school concerts and shows: $0–$9 (4), $10–$19 (7), $20–$29 (0 — a gap), $30–$39 (5), $40–$49 (3). Which interval holds the median ticket price?",
+      "kind": "multiple_choice",
+      "choices": ["$0–$9", "$10–$19", "$20–$29", "$30–$39"],
+      "answer": "$10–$19",
+      "hints": [
+        "With 19 concerts, the median is at position (19 + 1) ÷ 2 = 10th.",
+        "Count from the left: $0–$9 covers 1st–4th. Where is the 10th concert?"
+      ],
+      "solution": [
+        "Total = 4 + 7 + 0 + 5 + 3 = 19, so the median is the 10th value.",
+        "Cumulative count: $0–$9 (1st–4th), $10–$19 (5th–11th).",
+        "The 10th concert falls in $10–$19 (and $20–$29 has 0 concerts!)."
+      ],
+      "wrong": [
+        {
+          "answer": "$20–$29",
+          "feedback": "$20–$29 has a height of 0, so zero concerts sit there! Use cumulative counts to locate the 10th concert."
+        },
+        {
+          "answer": "$0–$9",
+          "feedback": "$0–$9 holds only the first 4 concerts."
+        },
+        {
+          "answer": "$30–$39",
+          "feedback": "The first two intervals already cover 11 concerts, passing the 10th concert."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "How is a histogram different from a standard bar graph?",
+      "kind": "multiple_choice",
+      "choices": [
+        "A histogram groups continuous numerical data into touching, equal-width intervals, while a bar graph compares separate categories with spaces between bars.",
+        "A histogram always has fewer bars than a bar graph.",
+        "A histogram shows exact individual values on every bar, while a bar graph does not.",
+        "A histogram only works for categorical data like favorite colors."
+      ],
+      "answer": "A histogram groups continuous numerical data into touching, equal-width intervals, while a bar graph compares separate categories with spaces between bars.",
+      "hints": [
+        "Think about what goes along the horizontal axis of each graph and whether the bars touch.",
+        "One shows categories (soccer, track, swim); the other shows a continuous number scale split into intervals."
+      ],
+      "solution": [
+        "Histograms display numerical intervals along a continuous number line, so the bars touch edge to edge.",
+        "Bar graphs display distinct categories with spaces between the bars."
+      ],
+      "wrong": [
+        {
+          "answer": "A histogram always has fewer bars than a bar graph.",
+          "feedback": "Either graph can have 4, 5, 8, or more bars depending on the data."
+        },
+        {
+          "answer": "A histogram shows exact individual values on every bar, while a bar graph does not.",
+          "feedback": "A histogram groups values into intervals, so it hides exact individual numbers."
+        },
+        {
+          "answer": "A histogram only works for categorical data like favorite colors.",
+          "feedback": "That describes a bar graph—histograms are for numerical data."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Maya says: \"If a histogram has 5 bars, the median is always inside the 3rd bar because 3 is the middle of 5.\" Why is Maya's reasoning flawed?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Different bars can hold different numbers of data values, so the middle data value often sits in an earlier or later bar.",
+        "The median is always in the tallest bar, never the 3rd bar.",
+        "You can never find which interval holds the median from a histogram.",
+        "The median is found by averaging the heights of the 5 bars."
+      ],
+      "answer": "Different bars can hold different numbers of data values, so the middle data value often sits in an earlier or later bar.",
+      "hints": [
+        "Imagine 20 values sit in the 1st bar and only 1 value sits in each of the other 4 bars.",
+        "Does the median care about the middle bar position on the axis, or the middle data value?"
+      ],
+      "solution": [
+        "Bar heights vary! If many values fall in the left bars (or right bars), the middle data position lands there, not necessarily in the 3rd bar.",
+        "Cumulative counts tell you which bar actually holds the middle data value."
+      ],
+      "wrong": [
+        {
+          "answer": "The median is always in the tallest bar, never the 3rd bar.",
+          "feedback": "The median does not have to be in the tallest bar either—for example, two medium bars on the left can hold more than half the data."
+        },
+        {
+          "answer": "You can never find which interval holds the median from a histogram.",
+          "feedback": "You CAN find the median interval using cumulative counts from left to right."
+        },
+        {
+          "answer": "The median is found by averaging the heights of the 5 bars.",
+          "feedback": "Averaging bar heights gives the mean frequency per bar, not the median interval."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Sort these 15 typing speeds (words per minute) into intervals 20–29, 30–39, 40–49, and 50–59: 24, 35, 42, 31, 48, 53, 29, 38, 44, 30, 51, 39, 46, 27, 41. What is the frequency of the 30–39 interval?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Check every speed in the list and count those from 30 through 39 (including 30 and 39).",
+        "Cross off each number as you test it so none are skipped or counted twice."
+      ],
+      "solution": [
+        "Speeds from 30 through 39: 35, 31, 38, 30, 39.",
+        "There are 5 speeds in the 30–39 interval."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "Remember that 30 and 39 both belong inside 30–39."
+        },
+        {
+          "answer": "4",
+          "feedback": "Recheck the list carefully from left to right—count every value from 30 through 39."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A frequency table shows daily temperatures (in °F) for 24 spring days: 50–59°F (3), 60–69°F (9), 70–79°F (8), 80–89°F (4). What fraction of the days were 70°F or warmer?",
+      "kind": "numeric",
+      "answer": "1/2",
+      "hints": [
+        "Add the frequencies for 70–79°F and 80–89°F.",
+        "Divide by 24 total days and simplify."
+      ],
+      "solution": [
+        "Days 70°F or warmer: 8 + 4 = 12.",
+        "Total days: 3 + 9 + 8 + 4 = 24.",
+        "Fraction: 12/24 = 1/2."
+      ],
+      "wrong": [
+        {
+          "answer": "1/3",
+          "feedback": "1/3 (8/24) counts only 70–79°F. Remember to include 80–89°F too."
+        },
+        {
+          "answer": "1/6",
+          "feedback": "1/6 (4/24) counts only 80–89°F. Include 70–79°F as well."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A histogram currently has 18 values across five intervals: 0–9 (3), 10–19 (5), 20–29 (6), 30–39 (4), and 40–49 (0). What is the smallest whole number of new values you could add to the 0–9 interval so that the median is guaranteed to sit inside the 10–19 interval?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Currently 0–9 and 10–19 together hold 3 + 5 = 8 values out of 18 (so the 9th and 10th values sit in 20–29).",
+        "Try adding 1, then 2, and then more values to 0–9 and check the middle position(s) of the new total each time!"
+      ],
+      "solution": [
+        "Test adding 1 value to 0–9: total = 19 (median is 10th); 0–9 and 10–19 hold 4 + 5 = 9 values, so 10th is still in 20–29.",
+        "Test adding 2 values to 0–9: total = 20 (middle is 10th and 11th); 0–9 and 10–19 hold 5 + 5 = 10 values, so 10th is in 10–19 while 11th is still in 20–29 (not guaranteed inside 10–19).",
+        "Test adding 3 values to 0–9: total = 21 (median is 11th); 0–9 has 6 and 10–19 has 5, covering positions 7 through 11—so the 11th value sits cleanly inside 10–19!",
+        "The smallest whole number is 3."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "With 2 added (total 20), 0–9 and 10–19 hold 10 values, so the 10th value is in 10–19 while the 11th value is still in 20–29."
+        },
+        {
+          "answer": "1",
+          "feedback": "With 1 added (total 19), the median is the 10th value, while 0–9 and 10–19 hold only 4 + 5 = 9 values."
+        }
+      ]
+    }
+  ]
+}

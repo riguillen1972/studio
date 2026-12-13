@@ -1,0 +1,729 @@
+{
+  "version": 2,
+  "skill_id": "6.box-plots",
+  "title": "Box plots and five-number summaries",
+  "hook": "When a video game tournament wants to summarize all 40 players' scores on one compact number line, plotting 40 dots gets crowded fast. Instead, a box plot shrinks the entire data set down to five landmark numbers—the minimum, Q1, median, Q3, and maximum—splitting the scores into four equal 25% quarters. How do you find a five-number summary from a list, and what does each piece of the box and whiskers tell you?",
+  "goal": "I can find the five-number summary of a data set and read a box plot to find percents, range, and interquartile range.",
+  "vocabulary": [
+    {
+      "term": "five-number summary",
+      "meaning": "the five key landmarks of an ordered data set: minimum, lower quartile (Q1), median, upper quartile (Q3), and maximum",
+      "example": "For 4, 6, 8, 10, 12, 14, 16, the five-number summary is 4, 6, 10, 14, 16."
+    },
+    {
+      "term": "box plot",
+      "meaning": "a graph drawn above a number line using the five-number summary, with a box from Q1 to Q3, a line inside at the median, and whiskers out to the minimum and maximum",
+      "example": "A box from 20 to 32 with a line at 25 and whiskers to 12 and 40 shows the middle 50% sits between 20 and 32."
+    },
+    {
+      "term": "whisker",
+      "meaning": "a line segment extending from Q1 down to the minimum (bottom 25%) or from Q3 up to the maximum (top 25%)",
+      "example": "In a five-number summary of 10, 18, 24, 30, 45, the upper whisker runs from 30 to 45."
+    },
+    {
+      "term": "interquartile range (IQR)",
+      "meaning": "the length of the box on a box plot (Q3 − Q1), showing the spread of the middle 50% of values",
+      "example": "If Q1 = 18 and Q3 = 30, then the box length is IQR = 30 − 18 = 12."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Find the upper quartile (Q3) of this ordered data set: 6, 9, 11, 14, 18, 22, 25, 31.",
+      "kind": "numeric",
+      "answer": "23.5",
+      "hints": [
+        "With 8 values, split straight down the center into 4 lower values and 4 upper values.",
+        "Q3 is the median of the upper half (18, 22, 25, 31)."
+      ],
+      "solution": [
+        "Split the 8 ordered values into two halves: (6, 9, 11, 14) and (18, 22, 25, 31).",
+        "Find the median of the upper half: average 22 and 25.",
+        "Q3 = (22 + 25) ÷ 2 = 47 ÷ 2 = 23.5."
+      ],
+      "wrong": [
+        {
+          "answer": "10",
+          "feedback": "10 is Q1 (the lower quartile). Q3 is the median of the upper half."
+        },
+        {
+          "answer": "16",
+          "feedback": "16 is the overall median (average of 14 and 18). Find the median of the upper four values."
+        },
+        {
+          "answer": "13.5",
+          "feedback": "13.5 is the IQR (Q3 − Q1). The question asks for Q3 by itself."
+        }
+      ]
+    },
+    {
+      "question": "Find the mean absolute deviation (MAD) of these five daily temperatures (in °F): 60, 62, 64, 66, 68.",
+      "kind": "numeric",
+      "answer": "2.4",
+      "hints": [
+        "First find the mean of 60, 62, 64, 66, and 68.",
+        "Find each value's positive distance from the mean (64), add those five distances, and divide by 5."
+      ],
+      "solution": [
+        "Mean = (60 + 62 + 64 + 66 + 68) ÷ 5 = 320 ÷ 5 = 64.",
+        "Absolute deviations from 64: |60−64|=4, |62−64|=2, |64−64|=0, |66−64|=2, |68−64|=4.",
+        "MAD = (4 + 2 + 0 + 2 + 4) ÷ 5 = 12 ÷ 5 = 2.4."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 is the sum of all five distances from 64. Divide 12 by 5 to find the average distance."
+        },
+        {
+          "answer": "64",
+          "feedback": "64 is the mean. Now find how far each value sits from 64 and average those distances."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Finding a five-number summary",
+      "read": [
+        "A **five-number summary** condenses any ordered data set into five landmarks in order from least to greatest: **minimum**, **Q1** (lower quartile), **median**, **Q3** (upper quartile), and **maximum**.",
+        "Follow three steps: **(1)** Sort the list from least to greatest so you can read the **minimum** (first) and **maximum** (last) right away. **(2)** Find the overall **median**—if the count is **odd**, leave that middle value **out** of both halves; if the count is **even**, split straight down the center. **(3)** Find **Q1** (median of the lower half) and **Q3** (median of the upper half).",
+        "Notice a helpful check: the five numbers must always sit in non-decreasing order: `Minimum ≤ Q1 ≤ Median ≤ Q3 ≤ Maximum`."
+      ],
+      "model": {
+        "caption": "Five-number summaries for odd vs. even data counts",
+        "rows": [
+          ["Ordered list", "Min", "Q1 (lower half median)", "Median", "Q3 (upper half median)", "Max"],
+          ["Odd (9): 2, 4, 5, 7, [9], 11, 13, 15, 18", "2", "(4+5)÷2 = 4.5", "9", "(13+15)÷2 = 14", "18"],
+          ["Even (8): 10, 12, 16, 18 | 22, 26, 30, 34", "10", "(12+16)÷2 = 14", "(18+22)÷2 = 20", "(26+30)÷2 = 28", "34"]
+        ]
+      },
+      "example": {
+        "problem": "Find the five-number summary of these 11 trail-run distances (in miles): 8, 3, 12, 5, 9, 14, 6, 4, 10, 7, 15.",
+        "steps": [
+          {
+            "say": "Sort the 11 values from least to greatest: 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15.",
+            "why": "Every landmark in a five-number summary requires sorted data."
+          },
+          {
+            "say": "Read the endpoints: Minimum = 3 and Maximum = 15.",
+            "why": "The first and last sorted values give the minimum and maximum."
+          },
+          {
+            "say": "Find the overall median (6th of 11 values): 8. Leave 8 out of both halves.",
+            "why": "With an odd count, leaving out the median leaves 5 values in each half."
+          },
+          {
+            "say": "Lower half (3, 4, 5, 6, 7) → Q1 = 5. Upper half (9, 10, 12, 14, 15) → Q3 = 12.",
+            "why": "Each half has 5 values, so its 3rd value is its quartile."
+          }
+        ],
+        "answer": "Five-number summary: Min = 3, Q1 = 5, Median = 8, Q3 = 12, Max = 15."
+      },
+      "try_it": [
+        {
+          "question": "Which is the five-number summary of these 9 quiz scores: 18, 12, 25, 14, 30, 22, 16, 28, 20?",
+          "kind": "multiple_choice",
+          "choices": [
+            "12, 15, 20, 26.5, 30",
+            "12, 16, 20, 25, 30",
+            "12, 15, 21, 26.5, 30",
+            "14, 15, 20, 26.5, 28"
+          ],
+          "answer": "12, 15, 20, 26.5, 30",
+          "hints": [
+            "First sort all 9 numbers from least to greatest: 12, 14, 16, 18, 20, 22, 25, 28, 30.",
+            "Leave the median (20) out of both halves, then average the two middle numbers of each 4-number half."
+          ],
+          "solution": [
+            "Sorted list: 12, 14, 16, 18, 20, 22, 25, 28, 30.",
+            "Min = 12, Max = 30, Median (5th value) = 20.",
+            "Lower half (12, 14, 16, 18) → Q1 = (14 + 16) ÷ 2 = 15.",
+            "Upper half (22, 25, 28, 30) → Q3 = (25 + 28) ÷ 2 = 26.5."
+          ],
+          "wrong": [
+            {
+              "answer": "12, 16, 20, 25, 30",
+              "feedback": "16 and 25 come from keeping 20 inside both halves. When the total count is odd, leave the overall median out."
+            },
+            {
+              "answer": "12, 15, 21, 26.5, 30",
+              "feedback": "21 is the mean, whereas the middle value of the five-number summary is the median."
+            },
+            {
+              "answer": "14, 15, 20, 26.5, 28",
+              "feedback": "Check the minimum and maximum of the sorted list—12 is smaller than 14 and 30 is larger than 28."
+            }
+          ]
+        },
+        {
+          "question": "Find Q3 in the five-number summary of these 8 daily step counts (in hundreds): 42, 31, 50, 36, 45, 38, 54, 40.",
+          "kind": "numeric",
+          "answer": "47.5",
+          "hints": [
+            "Sort all 8 values from least to greatest first.",
+            "Take the top 4 values as the upper half and average the two middle numbers."
+          ],
+          "solution": [
+            "Sorted list: 31, 36, 38, 40, 42, 45, 50, 54.",
+            "Upper half: 42, 45, 50, 54.",
+            "Q3 = (45 + 50) ÷ 2 = 95 ÷ 2 = 47.5."
+          ],
+          "wrong": [
+            {
+              "answer": "37",
+              "feedback": "37 is Q1 (the median of the lower half 31, 36, 38, 40). Find Q3 from the upper half."
+            },
+            {
+              "answer": "41",
+              "feedback": "41 is the overall median (average of 40 and 42). Q3 is the median of the upper half."
+            }
+          ]
+        }
+      ],
+      "mentor": "Remember the odd-vs-even rule for quartiles: odd total → leave the center number out of both halves; even total → split straight down the middle."
+    },
+    {
+      "heading": "What percent of the data lies in each part of a box plot",
+      "read": [
+        "A **box plot** turns the five-number summary into four visual sections above a number line: the **left whisker** (Min to Q1), the **left half of the box** (Q1 to Median), the **right half of the box** (Median to Q3), and the **right whisker** (Q3 to Max).",
+        "Here is the big idea: **each of those four sections holds about 25% (1/4) of the data!** That means the entire **box** (from Q1 to Q3) holds **50%** of the data, from the minimum to the median holds **50%**, and from Q1 to the maximum holds **75%**.",
+        "Be careful with a classic illusion: a **longer whisker or wider half-box does NOT contain more data points!** Every quarter holds the same **25%** share—a wider section means those 25% of values are **more spread out**, while a shorter section means those 25% of values are **packed tightly together**."
+      ],
+      "model": {
+        "caption": "The four equal-share quarters of any box plot",
+        "rows": [
+          ["Box plot section", "From … to …", "Share of data", "Combined percents"],
+          ["Left whisker", "Minimum to Q1", "25% (1/4)", "Min to Median = 50%"],
+          ["Left half of box", "Q1 to Median", "25% (1/4)", "Box (Q1 to Q3) = 50%"],
+          ["Right half of box", "Median to Q3", "25% (1/4)", "Q1 to Max = 75%"],
+          ["Right whisker", "Q3 to Maximum", "25% (1/4)", "Min to Q3 = 75%"]
+        ]
+      },
+      "example": {
+        "problem": "A box plot summarizes 32 science test scores with five-number summary: Min = 52, Q1 = 70, Median = 78, Q3 = 88, Max = 98. What percent of the students scored between 70 and 88? What percent scored 70 or higher? And about how many students scored between 70 and 88?",
+        "steps": [
+          {
+            "say": "Locate 70 and 88 in the five-number summary: 70 is Q1 and 88 is Q3.",
+            "why": "The interval from Q1 to Q3 is the box."
+          },
+          {
+            "say": "Count the quarters inside the box (Q1 to Median, plus Median to Q3): 25% + 25% = 50%.",
+            "why": "Each of the four sections holds 25% of the data."
+          },
+          {
+            "say": "Count quarters for 70 or higher (Q1 to Max): three sections = 25% + 25% + 25% = 75%.",
+            "why": "Only the left whisker (25%) sits below Q1."
+          },
+          {
+            "say": "Find 50% of 32 students: 0.50 × 32 = 16 students.",
+            "why": "Multiplying the share by the total count gives about how many students sit in that section."
+          }
+        ],
+        "answer": "50% scored between 70 and 88 (about 16 students); 75% scored 70 or higher."
+      },
+      "try_it": [
+        {
+          "question": "A box plot of daily bike rides has five-number summary: Min = 4, Q1 = 10, Median = 15, Q3 = 22, Max = 35. What percent of the rides were 10 miles or longer? (Enter the number only, without a % sign.)",
+          "kind": "numeric",
+          "answer": "75",
+          "hints": [
+            "Notice that 10 miles is Q1 in the five-number summary.",
+            "How many of the four 25% sections sit from Q1 up to the maximum?"
+          ],
+          "solution": [
+            "10 is Q1, so 10 miles or longer covers Q1 to Median (25%), Median to Q3 (25%), and Q3 to Max (25%).",
+            "25% + 25% + 25% = 75%."
+          ],
+          "wrong": [
+            {
+              "answer": "25",
+              "feedback": "25% is the share below Q1 (from 4 to 10 miles). Count the three sections at or above Q1."
+            },
+            {
+              "answer": "50",
+              "feedback": "50% covers only the box (10 to 22) or from the median upward. Starting at Q1 includes three sections."
+            }
+          ]
+        },
+        {
+          "question": "A class of 40 students has test scores summarized by Min = 55, Q1 = 68, Median = 76, Q3 = 86, Max = 97. About how many students scored at or below 86?",
+          "kind": "numeric",
+          "answer": "30",
+          "hints": [
+            "86 is Q3. What percent of the data lies at or below Q3?",
+            "Find 75% (or 3/4) of 40 students."
+          ],
+          "solution": [
+            "86 is Q3, which has three 25% sections below it (Min to Q1, Q1 to Median, Median to Q3) = 75% (or 3/4).",
+            "3/4 × 40 = 30 students."
+          ],
+          "wrong": [
+            {
+              "answer": "10",
+              "feedback": "10 is 25% of 40 (those scoring above Q3). Count the 75% scoring at or below Q3."
+            },
+            {
+              "answer": "20",
+              "feedback": "20 is 50% of 40 (at or below the median 76). 86 is Q3, which is 75% of the way up."
+            },
+            {
+              "answer": "75",
+              "feedback": "75 is the percent of students, whereas the question asks how many out of 40 students."
+            }
+          ]
+        }
+      ],
+      "mentor": "Every time you see a box plot, picture four 25% buckets lined up side by side—whether a bucket is stretched wide or squished narrow, it still holds 25%!"
+    },
+    {
+      "heading": "Reading spread and comparing sections from a box plot",
+      "read": [
+        "Even without seeing the original list of numbers, a five-number summary lets you compute both the **overall range** (`Maximum − Minimum`) and the **interquartile range** (`IQR = Q3 − Q1`, the width of the box).",
+        "You can also compare how **spread out** each quarter is by subtracting the endpoints of each section: `Q1 − Min`, `Median − Q1`, `Q3 − Median`, and `Max − Q3`. The **largest difference** tells you which quarter is the most spread out; the **smallest difference** tells you which quarter is the most tightly clustered.",
+        "Keep in mind what a box plot does **not** tell you on its own: you cannot read the **mean**, the **mode**, or the **exact number of data values** unless the total count is stated separately."
+      ],
+      "model": {
+        "caption": "Comparing quarter widths for Min = 14, Q1 = 20, Median = 25, Q3 = 31, Max = 49",
+        "rows": [
+          ["Summary measure or quarter", "Calculation", "Result"],
+          ["Overall range", "49 − 14", "35 (full span)"],
+          ["IQR (box width)", "31 − 20", "11 (middle 50% span)"],
+          ["Quarter widths", "20−14 = 6, 25−20 = 5, 31−25 = 6, 49−31 = 18", "Top 25% (Q3 to Max) is most spread out"]
+        ]
+      },
+      "example": {
+        "problem": "A box plot of daily puzzle-solving times (in minutes) has five-number summary: Min = 12, Q1 = 18, Median = 24, Q3 = 30, Max = 52. Find the range, the IQR, and which quarter of the data is the most spread out.",
+        "steps": [
+          {
+            "say": "Find the range: Maximum − Minimum = 52 − 12 = 40 minutes.",
+            "why": "Range measures the full distance from the lowest to highest value."
+          },
+          {
+            "say": "Find the IQR: Q3 − Q1 = 30 − 18 = 12 minutes.",
+            "why": "IQR measures the width of the middle 50% box."
+          },
+          {
+            "say": "Check the width of each quarter: 18−12 = 6, 24−18 = 6, 30−24 = 6, and 52−30 = 22.",
+            "why": "The greatest width shows where the 25% share of values stretches across the widest span."
+          }
+        ],
+        "answer": "Range = 40 minutes; IQR = 12 minutes; the top quarter (Q3 to Maximum, 30 to 52) is the most spread out."
+      },
+      "try_it": [
+        {
+          "question": "A box plot of hot soup temperatures (in °F) has five-number summary: Min = 135, Q1 = 148, Median = 156, Q3 = 165, Max = 178. What is the interquartile range (IQR)?",
+          "kind": "numeric",
+          "answer": "17",
+          "hints": [
+            "The IQR equals Q3 minus Q1 (the length of the box).",
+            "Subtract 148 from 165."
+          ],
+          "solution": [
+            "Q3 = 165 and Q1 = 148.",
+            "IQR = 165 − 148 = 17°F."
+          ],
+          "wrong": [
+            {
+              "answer": "43",
+              "feedback": "43 is the full range (178 − 135). The IQR is Q3 − Q1."
+            },
+            {
+              "answer": "9",
+              "feedback": "9 is Q3 − Median (165 − 156), which is half of the box. Subtract Q1 from Q3 for the whole box."
+            },
+            {
+              "answer": "8",
+              "feedback": "8 is Median − Q1 (156 − 148), which is only the left half of the box."
+            }
+          ]
+        },
+        {
+          "question": "For the five-number summary Min = 10, Q1 = 18, Median = 20, Q3 = 26, Max = 45, which quarter of the data is the most spread out?",
+          "kind": "multiple_choice",
+          "choices": [
+            "From Q3 to the maximum (26 to 45)",
+            "From the minimum to Q1 (10 to 18)",
+            "From Q1 to the median (18 to 20)",
+            "From the median to Q3 (20 to 26)"
+          ],
+          "answer": "From Q3 to the maximum (26 to 45)",
+          "hints": [
+            "Subtract the two endpoints for each of the four quarters.",
+            "Compare the four widths: 8, 2, 6, and 19."
+          ],
+          "solution": [
+            "Quarter widths: Min to Q1 = 18 − 10 = 8; Q1 to Median = 20 − 18 = 2; Median to Q3 = 26 − 20 = 6; Q3 to Max = 45 − 26 = 19.",
+            "The widest interval is 19, so Q3 to the maximum (26 to 45) is the most spread out."
+          ],
+          "wrong": [
+            {
+              "answer": "From Q1 to the median (18 to 20)",
+              "feedback": "18 to 20 has a width of only 2, making it the most tightly packed quarter, not the most spread out."
+            },
+            {
+              "answer": "From the minimum to Q1 (10 to 18)",
+              "feedback": "10 to 18 has a width of 8, while another quarter has a width of 19."
+            },
+            {
+              "answer": "From the median to Q3 (20 to 26)",
+              "feedback": "20 to 26 has a width of 6, smaller than two other quarters."
+            }
+          ]
+        }
+      ],
+      "mentor": "Wider section = more spread out values. Shorter section = tightly bunched values. Always subtract the section endpoints to check!"
+    }
+  ],
+  "mistake": {
+    "problem": "Tessa read a box plot of 40 bowling scores with five-number summary: Min = 65, Q1 = 80, Median = 84, Q3 = 108, Max = 120.",
+    "work": [
+      "The right half of the box (84 to 108) is 24 points wide.",
+      "The left half of the box (80 to 84) is only 4 points wide.",
+      "So many more students scored between 84 and 108 than between 80 and 84."
+    ],
+    "what_went_wrong": "Tessa confused the width of a section on the number line with the count of data values inside it. In any box plot, each of the four sections holds the same 25% share of the data.",
+    "fix": "Both halves of the box hold about 25% of the 40 scores (around 10 students each). The wider right half (84 to 108) tells us those 10 scores are much more spread out than the 10 tightly clustered scores between 80 and 84."
+  },
+  "summary": [
+    "A five-number summary lists five ordered landmarks—minimum, Q1, median, Q3, and maximum—found by sorting the data and splitting at the median.",
+    "Each of the four parts of a box plot (two whiskers and two halves of the box) holds about 25% of the data, so the whole box holds 50%.",
+    "From a five-number summary you can find the range (Max − Min), IQR (Q3 − Q1), and which quarter is most spread out, though not the mean or exact individual counts."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Which is the five-number summary of these 9 daily high temperatures (in °F): 64, 52, 71, 58, 76, 61, 68, 55, 74?",
+      "kind": "multiple_choice",
+      "choices": [
+        "52, 56.5, 64, 72.5, 76",
+        "52, 58, 64, 71, 76",
+        "52, 56.5, 65, 72.5, 76",
+        "55, 56.5, 64, 72.5, 74"
+      ],
+      "answer": "52, 56.5, 64, 72.5, 76",
+      "hints": [
+        "Sort the 9 temperatures: 52, 55, 58, 61, 64, 68, 71, 74, 76.",
+        "Leave the overall median (64) out of both halves when finding Q1 and Q3."
+      ],
+      "solution": [
+        "Sorted: 52, 55, 58, 61, 64, 68, 71, 74, 76.",
+        "Min = 52, Max = 76, Median = 64.",
+        "Lower half (52, 55, 58, 61) → Q1 = (55 + 58) ÷ 2 = 56.5.",
+        "Upper half (68, 71, 74, 76) → Q3 = (71 + 74) ÷ 2 = 72.5."
+      ],
+      "wrong": [
+        {
+          "answer": "52, 58, 64, 71, 76",
+          "feedback": "58 and 71 come from including the median (64) inside both halves. With an odd count, leave the median out."
+        },
+        {
+          "answer": "52, 56.5, 65, 72.5, 76",
+          "feedback": "Check the 5th sorted number out of 9: it is 64, not 65."
+        },
+        {
+          "answer": "55, 56.5, 64, 72.5, 74",
+          "feedback": "52 is smaller than 55 and 76 is greater than 74, so 52 and 76 are the true endpoints."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find Q1 in the five-number summary of these 8 scores: 29, 14, 21, 18, 35, 24, 16, 30.",
+      "kind": "numeric",
+      "answer": "17",
+      "hints": [
+        "Sort the 8 scores from least to greatest.",
+        "Take the lower 4 scores and average the two middle ones."
+      ],
+      "solution": [
+        "Sorted: 14, 16, 18, 21, 24, 29, 30, 35.",
+        "Lower half: 14, 16, 18, 21.",
+        "Q1 = (16 + 18) ÷ 2 = 17."
+      ],
+      "wrong": [
+        {
+          "answer": "29.5",
+          "feedback": "29.5 is Q3 (median of the upper half). Q1 is the median of the lower half."
+        },
+        {
+          "answer": "22.5",
+          "feedback": "22.5 is the overall median (average of 21 and 24). Find the median of the lower four numbers."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A box plot has five-number summary: Min = 24, Q1 = 33, Median = 41, Q3 = 52, Max = 68. What is the interquartile range (IQR)?",
+      "kind": "numeric",
+      "answer": "19",
+      "hints": [
+        "The IQR is the width of the box, Q3 − Q1.",
+        "Subtract 33 from 52."
+      ],
+      "solution": [
+        "Q3 = 52 and Q1 = 33.",
+        "IQR = 52 − 33 = 19."
+      ],
+      "wrong": [
+        {
+          "answer": "44",
+          "feedback": "44 is the full range (68 − 24). Subtract Q1 from Q3 for the IQR."
+        },
+        {
+          "answer": "11",
+          "feedback": "11 is Q3 − Median (52 − 41), which is only the right half of the box."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "In any box plot, what percent of the data lies between the minimum and the median? (Enter the number only, without a % sign.)",
+      "kind": "numeric",
+      "answer": "50",
+      "hints": [
+        "How many of the four 25% sections sit between the minimum and the median?",
+        "Add the left whisker (Min to Q1) and the left half of the box (Q1 to Median)."
+      ],
+      "solution": [
+        "Min to Q1 holds 25%, and Q1 to Median holds 25%.",
+        "25% + 25% = 50%."
+      ],
+      "wrong": [
+        {
+          "answer": "25",
+          "feedback": "25% is only from the minimum to Q1. From the minimum to the median spans two quarters."
+        },
+        {
+          "answer": "75",
+          "feedback": "75% spans three quarters (such as minimum to Q3). Minimum to median is half of the data."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A coach summarized the 36 sprint times (in seconds) of her track team with a box plot: Min = 12.1, Q1 = 13.4, Median = 14.0, Q3 = 14.9, Max = 16.8. About how many athletes had sprint times between 13.4 and 14.9 seconds?",
+      "kind": "numeric",
+      "answer": "18",
+      "hints": [
+        "13.4 is Q1 and 14.9 is Q3, which forms the box.",
+        "The box holds 50% (1/2) of the 36 athletes."
+      ],
+      "solution": [
+        "13.4 to 14.9 runs from Q1 to Q3 (the box), which holds 50% of the data.",
+        "50% of 36 = 18 athletes."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "9 is 25% of 36 (one quarter). From Q1 to Q3 spans two quarters (50%)."
+        },
+        {
+          "answer": "27",
+          "feedback": "27 is 75% of 36 (three quarters). The box from Q1 to Q3 holds 50%."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A summer camp recorded scores for 60 campers using a box plot: Min = 2, Q1 = 5, Median = 8, Q3 = 11, Max = 18. The top 25% of campers (scoring 11 or higher) qualify for the final round, and 3 of those qualifiers decide to play soccer instead. How many qualifiers remain in the final round?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "First find 25% (1/4) of the 60 campers to get the number of qualifiers.",
+        "Then subtract the 3 qualifiers who switched to soccer."
+      ],
+      "solution": [
+        "Top 25% (Q3 to Max) out of 60 campers: 1/4 × 60 = 15 qualifiers.",
+        "Subtract the 3 who switched: 15 − 3 = 12 qualifiers remain."
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "15 is the starting number of qualifiers before 3 decided to play soccer instead."
+        },
+        {
+          "answer": "27",
+          "feedback": "27 uses 50% of 60 (30 − 3), whereas Q3 to the maximum holds only the top 25%."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A box plot shows wait times (in minutes) for 48 customers at a sandwich shop: Min = 1, Q1 = 4, Median = 9, Q3 = 11, Max = 20. Which quarter of the customers had wait times packed most closely together?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Between the median and Q3 (9 to 11 minutes)",
+        "Between the minimum and Q1 (1 to 4 minutes)",
+        "Between Q1 and the median (4 to 9 minutes)",
+        "Between Q3 and the maximum (11 to 20 minutes)"
+      ],
+      "answer": "Between the median and Q3 (9 to 11 minutes)",
+      "hints": [
+        "Find the width (in minutes) of each of the four sections.",
+        "The most tightly packed quarter has the smallest width."
+      ],
+      "solution": [
+        "Widths of each quarter: Min to Q1 = 4 − 1 = 3 min; Q1 to Median = 9 − 4 = 5 min; Median to Q3 = 11 − 9 = 2 min; Q3 to Max = 20 − 11 = 9 min.",
+        "The smallest width is 2 minutes (from 9 to 11), so that quarter is packed most closely together."
+      ],
+      "wrong": [
+        {
+          "answer": "Between Q3 and the maximum (11 to 20 minutes)",
+          "feedback": "11 to 20 minutes spans 9 minutes, making it the most spread-out quarter, not the tightest."
+        },
+        {
+          "answer": "Between Q1 and the median (4 to 9 minutes)",
+          "feedback": "4 to 9 minutes spans 5 minutes, while another quarter spans only 2 minutes."
+        },
+        {
+          "answer": "Between the minimum and Q1 (1 to 4 minutes)",
+          "feedback": "1 to 4 minutes spans 3 minutes, which is slightly wider than 9 to 11 minutes."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why can you NOT find the mean of a data set from its five-number summary alone?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The five-number summary does not tell you all the individual data values or how many values sit at each number.",
+        "The mean is always equal to the median in a box plot.",
+        "A five-number summary only works for data sets that have no mean.",
+        "The mean equals (Min + Max) ÷ 2, which is not shown on a box plot."
+      ],
+      "answer": "The five-number summary does not tell you all the individual data values or how many values sit at each number.",
+      "hints": [
+        "What do you need to know in order to compute a mean?",
+        "Does a five-number summary tell you the exact values between Q1 and Q3 or how many values are in the set?"
+      ],
+      "solution": [
+        "To find the mean, you need the exact sum of every value divided by the total count.",
+        "A five-number summary gives only five boundary numbers, hiding both the individual values inside each quarter and the sample size."
+      ],
+      "wrong": [
+        {
+          "answer": "The mean is always equal to the median in a box plot.",
+          "feedback": "The mean and median are often different, especially when the whiskers are uneven."
+        },
+        {
+          "answer": "A five-number summary only works for data sets that have no mean.",
+          "feedback": "Every numerical data set has a mean; the box plot does not display enough information to compute it."
+        },
+        {
+          "answer": "The mean equals (Min + Max) ÷ 2, which is not shown on a box plot.",
+          "feedback": "(Min + Max) ÷ 2 is the midrange, not the mean—and Min and Max actually ARE shown in a five-number summary."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A box plot has a very short left whisker (from 20 to 22) and a very long right whisker (from 30 to 65). Which conclusion is valid?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Both whiskers hold about 25% of the values, and the top 25% of values are much more spread out than the bottom 25%.",
+        "Far more values lie between 30 and 65 than between 20 and 22.",
+        "The median must be halfway between 20 and 65.",
+        "Almost zero values lie between 20 and 22."
+      ],
+      "answer": "Both whiskers hold about 25% of the values, and the top 25% of values are much more spread out than the bottom 25%.",
+      "hints": [
+        "What share of data sits in the left whisker, and what share sits in the right whisker?",
+        "What does whisker length measure: number of values, or how spread out those values are?"
+      ],
+      "solution": [
+        "Every whisker holds about 25% of the data.",
+        "The short left whisker (width 2) shows the bottom 25% are tightly packed; the long right whisker (width 35) shows the top 25% are widely spread out."
+      ],
+      "wrong": [
+        {
+          "answer": "Far more values lie between 30 and 65 than between 20 and 22.",
+          "feedback": "Whisker length shows spread, not count—both whiskers hold about 25% of the data."
+        },
+        {
+          "answer": "The median must be halfway between 20 and 65.",
+          "feedback": "Halfway between Min and Max is the midrange; with a long right whisker, the median sits closer to the left."
+        },
+        {
+          "answer": "Almost zero values lie between 20 and 22.",
+          "feedback": "About 25% of the values lie between 20 and 22—they are tightly clustered, not missing!"
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the interquartile range (IQR) of these 7 quiz scores: 18, 12, 25, 10, 21, 15, 30.",
+      "kind": "numeric",
+      "answer": "13",
+      "hints": [
+        "Sort the 7 scores from least to greatest: 10, 12, 15, 18, 21, 25, 30.",
+        "Leave the overall median (18) out of both halves, find Q1 and Q3, and subtract Q3 − Q1."
+      ],
+      "solution": [
+        "Sorted: 10, 12, 15, 18, 21, 25, 30.",
+        "Overall median = 18. Leave it out.",
+        "Lower half (10, 12, 15) → Q1 = 12. Upper half (21, 25, 30) → Q3 = 25.",
+        "IQR = 25 − 12 = 13."
+      ],
+      "wrong": [
+        {
+          "answer": "20",
+          "feedback": "20 is the full range (30 − 10). Subtract Q1 from Q3 for the IQR."
+        },
+        {
+          "answer": "9.5",
+          "feedback": "Leave the overall median (18) out of both halves when the count is odd."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the mean absolute deviation (MAD) of these five game scores: 11, 13, 15, 17, 19.",
+      "kind": "numeric",
+      "answer": "2.4",
+      "hints": [
+        "Find the mean of 11, 13, 15, 17, 19.",
+        "Find each score's distance from the mean (4, 2, 0, 2, 4), add them, and divide by 5."
+      ],
+      "solution": [
+        "Mean = (11 + 13 + 15 + 17 + 19) ÷ 5 = 75 ÷ 5 = 15.",
+        "Absolute deviations from 15: 4, 2, 0, 2, 4.",
+        "MAD = (4 + 2 + 0 + 2 + 4) ÷ 5 = 12 ÷ 5 = 2.4."
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "15 is the mean. Find the average of each score's distance from 15."
+        },
+        {
+          "answer": "12",
+          "feedback": "12 is the sum of the five distances from 15. Divide 12 by 5."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "An ordered list of 9 whole numbers has five-number summary: Min = 12, Q1 = 16, Median = 22, Q3 = 29, Max = 38. If the maximum value 38 is replaced by 60, what is the new interquartile range (IQR)?",
+      "kind": "numeric",
+      "answer": "13",
+      "hints": [
+        "With 9 ordered numbers, Q1 comes from the 2nd and 3rd numbers, and Q3 comes from the 7th and 8th numbers.",
+        "Does changing the 9th number (from 38 to 60) change the 2nd, 3rd, 7th, or 8th numbers?"
+      ],
+      "solution": [
+        "In an ordered list of 9 numbers, the median is the 5th number (22), Q1 is the average of the 2nd and 3rd numbers (16), and Q3 is the average of the 7th and 8th numbers (29).",
+        "Replacing the 9th number (38) with a larger number (60) keeps positions 1 through 8 in the exact same order, so Q1 stays 16 and Q3 stays 29.",
+        "New IQR = 29 − 16 = 13."
+      ],
+      "wrong": [
+        {
+          "answer": "48",
+          "feedback": "48 is the new overall range (60 − 12). The IQR uses Q3 and Q1, not the maximum."
+        },
+        {
+          "answer": "22",
+          "feedback": "22 is the median, or adds part of the change in Max. Changing only the maximum does not affect Q3 or Q1."
+        }
+      ]
+    }
+  ]
+}
