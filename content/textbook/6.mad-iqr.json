@@ -1,0 +1,747 @@
+{
+  "version": 2,
+  "skill_id": "6.mad-iqr",
+  "title": "Interquartile range and mean absolute deviation",
+  "hook": "Two robotics teams tested their catapults five times. Team A launched 18, 19, 20, 21, and 22 feet, while Team B launched 10, 15, 20, 25, and 30 feet. Both teams have the exact same mean (20 feet) and the exact same median (20 feet), yet Team A is steady while Team B is all over the field! How can we measure how spread out a data set is around its center?",
+  "goal": "I can find quartiles and the interquartile range (IQR), and compute the mean absolute deviation (MAD), for a small data set given as a list.",
+  "vocabulary": [
+    {
+      "term": "quartiles (Q1 and Q3)",
+      "meaning": "values that divide an ordered data set into four equal parts: Q1 is the median of the lower half, and Q3 is the median of the upper half",
+      "example": "In 5, 7, 8, 10, 11, 12, 14, 16, 20, Q1 = 7.5 and Q3 = 15."
+    },
+    {
+      "term": "interquartile range (IQR)",
+      "meaning": "the spread of the middle 50% of an ordered data set, found by IQR = Q3 − Q1",
+      "example": "If Q1 = 7.5 and Q3 = 15, then IQR = 15 − 7.5 = 7.5."
+    },
+    {
+      "term": "absolute deviation",
+      "meaning": "the positive distance between a data value and the mean, written |value − mean|",
+      "example": "If the mean is 12 and a value is 9, its absolute deviation is |9 − 12| = 3."
+    },
+    {
+      "term": "mean absolute deviation (MAD)",
+      "meaning": "the average distance of all data values from the mean (sum of |value − mean| ÷ count)",
+      "example": "If 5 values have distances 4, 2, 0, 2, and 4 from the mean, MAD = (4 + 2 + 0 + 2 + 4) ÷ 5 = 2.4."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "What is |14 − 21| + |25 − 21|?",
+      "kind": "numeric",
+      "answer": "11",
+      "hints": [
+        "Recall that absolute value |x| turns any negative number into its positive distance from zero.",
+        "|14 − 21| = |−7| = 7 and |25 − 21| = |4| = 4."
+      ],
+      "solution": [
+        "|14 − 21| = |−7| = 7.",
+        "|25 − 21| = |4| = 4.",
+        "7 + 4 = 11."
+      ],
+      "wrong": [
+        {
+          "answer": "-3",
+          "feedback": "Absolute value bars make each difference positive (or zero) before you add: |−7| = 7, not −7."
+        },
+        {
+          "answer": "3",
+          "feedback": "Add the two positive distances (7 + 4) instead of subtracting 7 − 4."
+        }
+      ]
+    },
+    {
+      "question": "Find Q1 (the lower quartile) of this ordered data set: 5, 8, 10, 12, 16, 19, 24.",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "With 7 values, first find the overall median (4th value) and leave it out when splitting into halves.",
+        "The lower half is 5, 8, 10. Find the middle value of those three numbers."
+      ],
+      "solution": [
+        "The overall median (4th value) is 12.",
+        "Leave 12 out, so the lower half is 5, 8, 10.",
+        "The middle of 5, 8, 10 is Q1 = 8."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "9 averages 8 and 10 because 12 was included in the lower half. When the total count is odd, leave the overall median out of both halves."
+        },
+        {
+          "answer": "19",
+          "feedback": "19 is Q3 (the upper quartile). Q1 is the median of the lower half."
+        },
+        {
+          "answer": "12",
+          "feedback": "12 is the overall median (Q2), not Q1."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Quartiles and interquartile range (IQR)",
+      "read": [
+        "The **interquartile range (IQR)** measures the spread of the **middle 50%** of your data, ignoring extreme highs and lows at the ends.",
+        "Follow four steady steps: **(1)** Sort the data from least to greatest. **(2)** Find the overall **median** to split the data into a lower half and an upper half—if there is an **odd** number of values, **leave the middle number out** of both halves; if **even**, split straight down the middle. **(3)** Find **Q1** (median of the lower half) and **Q3** (median of the upper half). **(4)** Subtract **`IQR = Q3 − Q1`**."
+      ],
+      "model": {
+        "caption": "Finding Q1, Q3, and IQR for odd vs. even data sets",
+        "rows": [
+          ["Count", "Ordered list", "Lower half → Q1", "Upper half → Q3", "IQR (Q3 − Q1)"],
+          ["Odd (7)", "4, 6, 9, [11], 14, 17, 20", "4, 6, 9 → 6", "14, 17, 20 → 17", "17 − 6 = 11"],
+          ["Even (8)", "3, 5, 8, 10 | 12, 16, 18, 22", "3, 5, 8, 10 → (5+8)÷2 = 6.5", "12, 16, 18, 22 → (16+18)÷2 = 17", "17 − 6.5 = 10.5"]
+        ]
+      },
+      "example": {
+        "problem": "Find the IQR of these 9 daily bike-ride distances (in miles): 12, 5, 16, 8, 11, 20, 7, 14, 10.",
+        "steps": [
+          {
+            "say": "Sort the distances from least to greatest: 5, 7, 8, 10, 11, 12, 14, 16, 20.",
+            "why": "Quartiles always require an ordered list."
+          },
+          {
+            "say": "Find the overall median (5th of 9 values): 11. Leave 11 out of both halves.",
+            "why": "With an odd count, excluding the median gives two equal halves of 4 numbers each."
+          },
+          {
+            "say": "Find Q1 from the lower half (5, 7, 8, 10): Q1 = (7 + 8) ÷ 2 = 7.5.",
+            "why": "With 4 numbers in the lower half, average its two middle numbers."
+          },
+          {
+            "say": "Find Q3 from the upper half (12, 14, 16, 20): Q3 = (14 + 16) ÷ 2 = 15.",
+            "why": "With 4 numbers in the upper half, average its two middle numbers."
+          },
+          {
+            "say": "Subtract Q1 from Q3: IQR = 15 − 7.5 = 7.5 miles.",
+            "why": "IQR measures the width between the lower and upper quartiles."
+          }
+        ],
+        "answer": "The IQR is 7.5 miles."
+      },
+      "try_it": [
+        {
+          "question": "Find the IQR of these 7 quiz scores: 84, 72, 90, 78, 88, 75, 95.",
+          "kind": "numeric",
+          "answer": "15",
+          "hints": [
+            "Sort the 7 scores from least to greatest, then find and leave out the median (4th score).",
+            "Find Q1 from the 3 lowest scores and Q3 from the 3 highest scores, then compute Q3 − Q1."
+          ],
+          "solution": [
+            "Sorted: 72, 75, 78, 84, 88, 90, 95.",
+            "Median = 84 (leave out of both halves).",
+            "Lower half (72, 75, 78) → Q1 = 75; upper half (88, 90, 95) → Q3 = 90.",
+            "IQR = 90 − 75 = 15."
+          ],
+          "wrong": [
+            {
+              "answer": "23",
+              "feedback": "23 is the full range (95 − 72). IQR is Q3 − Q1."
+            },
+            {
+              "answer": "12.5",
+              "feedback": "12.5 comes from including the median 84 in both halves. Leave the middle number out when the count is odd."
+            },
+            {
+              "answer": "75",
+              "feedback": "75 is Q1 (the lower quartile). Find Q3 as well and subtract Q3 − Q1."
+            }
+          ]
+        },
+        {
+          "question": "Find the IQR of these 8 daily rainfall totals (in mm): 14, 6, 20, 9, 12, 18, 8, 15.",
+          "kind": "numeric",
+          "answer": "8",
+          "hints": [
+            "Sort all 8 values, then split into two equal halves of 4 values each.",
+            "Q1 = average of the 2nd and 3rd values; Q3 = average of the 6th and 7th values."
+          ],
+          "solution": [
+            "Sorted: 6, 8, 9, 12 | 14, 15, 18, 20.",
+            "Q1 = (8 + 9) ÷ 2 = 8.5.",
+            "Q3 = (15 + 18) ÷ 2 = 16.5.",
+            "IQR = 16.5 − 8.5 = 8 mm."
+          ],
+          "wrong": [
+            {
+              "answer": "14",
+              "feedback": "14 is the full range (20 − 6). Find Q3 − Q1 instead."
+            },
+            {
+              "answer": "13",
+              "feedback": "13 is the overall median ((12 + 14) ÷ 2), not the IQR."
+            }
+          ]
+        }
+      ],
+      "mentor": "Sorting first and circling the two halves prevents nearly every quartile slip. Remember: odd count leaves the middle number out; even count splits straight down the center!"
+    },
+    {
+      "heading": "Mean absolute deviation (MAD)",
+      "read": [
+        "While **IQR** pairs with the median, **mean absolute deviation (MAD)** pairs with the **mean**. It tells you the **average distance** of the data values from the mean.",
+        "Every MAD problem follows three steps: **(1)** Find the **mean** of the data set. **(2)** Find each value's positive distance from the mean using absolute value: **`|value − mean|`** (turn negative differences positive, and keep `0` if a value equals the mean). **(3)** Find the **mean of those distances** by adding them up and dividing by the **total count `n`**.",
+        "Watch out for zeros in Step 3: if a data value equals the mean, its distance is `0`, and you **still count that value** when dividing by `n`!"
+      ],
+      "model": {
+        "caption": "Finding the MAD of 5 test scores: 74, 78, 80, 82, 86 (Mean = 80)",
+        "rows": [
+          ["Score", "Score − Mean", "Distance |Score − Mean|"],
+          ["74", "74 − 80 = −6", "6"],
+          ["78", "78 − 80 = −2", "2"],
+          ["80", "80 − 80 = 0", "0"],
+          ["82", "82 − 80 = +2", "2"],
+          ["86", "86 − 80 = +6", "6"],
+          ["Average (÷ 5)", "Signed sum = 0", "MAD = (6 + 2 + 0 + 2 + 6) ÷ 5 = 16 ÷ 5 = 3.2"]
+        ]
+      },
+      "example": {
+        "problem": "Six bean plants grew to these heights (in cm): 11, 14, 17, 19, 20, 21. Find the mean absolute deviation (MAD).",
+        "steps": [
+          {
+            "say": "Find the mean: (11 + 14 + 17 + 19 + 20 + 21) ÷ 6 = 102 ÷ 6 = 17 cm.",
+            "why": "Step 1 always finds the center (mean) you are measuring distances from."
+          },
+          {
+            "say": "Find each distance |value − 17|: 6, 3, 0, 2, 3, 4.",
+            "why": "Every distance is positive or zero (|11 − 17| = 6, |14 − 17| = 3, |17 − 17| = 0, |19 − 17| = 2, |20 − 17| = 3, |21 − 17| = 4)."
+          },
+          {
+            "say": "Add all 6 distances: 6 + 3 + 0 + 2 + 3 + 4 = 18.",
+            "why": "Summing the absolute deviations prepares for the second average."
+          },
+          {
+            "say": "Divide by all 6 plants: MAD = 18 ÷ 6 = 3 cm.",
+            "why": "Keep all 6 plants in the divisor, including the plant whose distance was 0."
+          }
+        ],
+        "answer": "The MAD is 3 cm."
+      },
+      "try_it": [
+        {
+          "question": "Find the mean absolute deviation (MAD) of these 5 battery life times (in hours): 8, 10, 12, 14, 16.",
+          "kind": "numeric",
+          "answer": "2.4",
+          "hints": [
+            "Find the mean of the 5 numbers first: (8 + 10 + 12 + 14 + 16) ÷ 5.",
+            "Mean is 12. Find each distance |value − 12|, add them (including 0), and divide by 5."
+          ],
+          "solution": [
+            "Mean: (8 + 10 + 12 + 14 + 16) ÷ 5 = 60 ÷ 5 = 12 hours.",
+            "Distances from 12: 4, 2, 0, 2, 4.",
+            "Sum of distances: 4 + 2 + 0 + 2 + 4 = 12.",
+            "MAD: 12 ÷ 5 = 2.4 hours."
+          ],
+          "wrong": [
+            {
+              "answer": "3",
+              "feedback": "3 comes from dividing 12 by 4. Include the 12-hour value (distance 0) in your count so you divide by 5."
+            },
+            {
+              "answer": "0",
+              "feedback": "Always take absolute values (positive distances) before adding—otherwise negatives and positives cancel to 0."
+            },
+            {
+              "answer": "12",
+              "feedback": "12 is the mean (and also the sum of the distances). Divide the sum of distances (12) by 5."
+            }
+          ]
+        },
+        {
+          "question": "Six students timed how many seconds it took to tie a knot: 18, 20, 22, 23, 25, 27. Find the MAD, in seconds.",
+          "kind": "numeric",
+          "answer": "2.5",
+          "hints": [
+            "Find the mean first: add all 6 times and divide by 6 (135 ÷ 6 = 22.5).",
+            "Find each distance from 22.5 (|18 − 22.5| = 4.5, and so on), add them, and divide by 6."
+          ],
+          "solution": [
+            "Mean: (18 + 20 + 22 + 23 + 25 + 27) ÷ 6 = 135 ÷ 6 = 22.5 seconds.",
+            "Distances from 22.5: 4.5, 2.5, 0.5, 0.5, 2.5, 4.5.",
+            "Sum of distances: 4.5 + 2.5 + 0.5 + 0.5 + 2.5 + 4.5 = 15.",
+            "MAD: 15 ÷ 6 = 2.5 seconds."
+          ],
+          "wrong": [
+            {
+              "answer": "22.5",
+              "feedback": "22.5 is the mean, not the MAD. Now find how far each value sits from 22.5 and average those distances."
+            },
+            {
+              "answer": "15",
+              "feedback": "15 is the sum of the distances from the mean. Divide 15 by 6 students to get the MAD."
+            },
+            {
+              "answer": "5",
+              "feedback": "5 is the IQR (25 − 20). Compute the average distance from the mean (22.5) instead."
+            }
+          ]
+        }
+      ],
+      "mentor": "Here's a built-in error check: before you drop minus signs in Step 2, the negatives and positives should add up to 0. If they don't, recheck your mean!"
+    },
+    {
+      "heading": "Comparing IQR and MAD",
+      "read": [
+        "Both **IQR** and **MAD** measure **variability** (spread): a **smaller** IQR or MAD means the data values are **more consistent** and pack close together; a **larger** IQR or MAD means the values are **more spread out**.",
+        "Why do statisticians use both? **MAD** uses every single number in the list, so one extreme **outlier** pulls the MAD way up.",
+        "**IQR**, on the other hand, measures only the **middle 50%** between Q1 and Q3—so an extreme outlier at the top or bottom barely changes it (and sometimes doesn't change it at all!)."
+      ],
+      "model": {
+        "caption": "Same center (mean = 10, median = 10), very different spread",
+        "rows": [
+          ["Data set", "MAD", "IQR", "What it shows"],
+          ["9, 10, 10, 10, 11", "0.4", "1 (10.5 − 9.5)", "Very consistent, tightly clustered"],
+          ["2, 5, 10, 15, 18", "5.2", "13 (16.5 − 3.5)", "Widely spread out"]
+        ]
+      },
+      "example": {
+        "problem": "Compare how adding an outlier of 50 to {8, 9, 10, 11, 12} affects the IQR and the MAD.",
+        "steps": [
+          {
+            "say": "Before adding 50: Mean = 10, distances = 2, 1, 0, 1, 2 → MAD = 6 ÷ 5 = 1.2.",
+            "why": "Every value sits within 2 of the mean."
+          },
+          {
+            "say": "Before adding 50: Median = 10 (left out), Q1 = 8.5, Q3 = 11.5 → IQR = 11.5 − 8.5 = 3.",
+            "why": "Half of the middle spread is 3 units wide."
+          },
+          {
+            "say": "Now add 50: {8, 9, 10, 11, 12, 50}. The new mean jumps to 100 ÷ 6 ≈ 16.7, and the MAD jumps to about 11.1.",
+            "why": "The outlier 50 pulls the mean up and sits far from it, blowing up the MAD."
+          },
+          {
+            "say": "Check the new IQR for {8, 9, 10 | 11, 12, 50}: Q1 = 9 and Q3 = 12, so IQR = 12 − 9 = 3!",
+            "why": "Because 50 sits above Q3, the IQR stays at 3—completely unbothered by the outlier!"
+          }
+        ],
+        "answer": "Adding 50 multiplies the MAD by more than 9, while the IQR stays at 3."
+      },
+      "try_it": [
+        {
+          "question": "Two basketball players each averaged 14 points per game over 5 games. Maya's MAD is 1.6 points, and Liam's MAD is 5.2 points. What does this tell you?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Maya's game scores are more consistent than Liam's.",
+            "Maya scored more total points than Liam.",
+            "Liam's median score must be higher than Maya's.",
+            "Maya must have had an extreme outlier game."
+          ],
+          "answer": "Maya's game scores are more consistent than Liam's.",
+          "hints": [
+            "A smaller MAD means values stay closer to the mean.",
+            "Since both players have the same 14-point mean over 5 games, their total points are the same (70)."
+          ],
+          "solution": [
+            "Maya's smaller MAD (1.6 vs. 5.2) means her scores stay much closer to her 14-point average from game to game, so she is more consistent."
+          ],
+          "wrong": [
+            {
+              "answer": "Maya scored more total points than Liam.",
+              "feedback": "Both averaged 14 points over 5 games, so both scored 14 × 5 = 70 points in total."
+            },
+            {
+              "answer": "Liam's median score must be higher than Maya's.",
+              "feedback": "MAD tells us about spread, not whether the median is higher or lower."
+            },
+            {
+              "answer": "Maya must have had an extreme outlier game.",
+              "feedback": "An extreme outlier makes MAD LARGER, not smaller."
+            }
+          ]
+        },
+        {
+          "question": "Find the difference (IQR − MAD) for this data set: 4, 6, 8, 10, 12.",
+          "kind": "numeric",
+          "answer": "3.6",
+          "hints": [
+            "Find the IQR first: leave out the median 8, then find Q1 from {4, 6} and Q3 from {10, 12}.",
+            "Find the MAD from the mean (8): distances are 4, 2, 0, 2, 4. Then subtract IQR − MAD."
+          ],
+          "solution": [
+            "Median = 8 (leave out). Q1 = (4 + 6) ÷ 2 = 5; Q3 = (10 + 12) ÷ 2 = 11 → IQR = 11 − 5 = 6.",
+            "Mean = (4 + 6 + 8 + 10 + 12) ÷ 5 = 40 ÷ 5 = 8.",
+            "Distances from 8: 4, 2, 0, 2, 4 → MAD = 12 ÷ 5 = 2.4.",
+            "IQR − MAD = 6 − 2.4 = 3.6."
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "6 is the IQR by itself. Also find the MAD and subtract IQR − MAD."
+            },
+            {
+              "answer": "2.4",
+              "feedback": "2.4 is the MAD by itself. Find the IQR and subtract IQR − MAD."
+            },
+            {
+              "answer": "8.4",
+              "feedback": "Subtract the MAD from the IQR (6 − 2.4) rather than adding them."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you see two data sets with the same average, MAD and IQR tell the rest of the story: how steady or bumpy the ride was!"
+    }
+  ],
+  "mistake": {
+    "problem": "Nora found the MAD of this data set: 6, 8, 10, 10, 16 (mean = 10).",
+    "work": [
+      "Distances from 10: |6−10|=4, |8−10|=2, |10−10|=0, |10−10|=0, |16−10|=6.",
+      "Sum of nonzero distances = 4 + 2 + 6 = 12.",
+      "\"Since there are 3 nonzero distances, MAD = 12 ÷ 3 = 4.\""
+    ],
+    "what_went_wrong": "Nora skipped the two data values whose distance from the mean was 0 when dividing. Those two 10s are part of the 5-number data set!",
+    "fix": "Always divide by the total count of values in the data set (including zeros): MAD = (4 + 2 + 0 + 0 + 6) ÷ 5 = 12 ÷ 5 = 2.4."
+  },
+  "summary": [
+    "To find IQR: sort the data, split at the median (leaving the middle number out when the count is odd), find Q1 and Q3, and subtract IQR = Q3 − Q1.",
+    "To find MAD: find the mean, find every positive distance |value − mean|, and average all n distances (always include 0 distances in your count).",
+    "Smaller IQR or MAD means more consistent data; IQR resists outliers while MAD is pulled upward by outliers."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Find the interquartile range (IQR) of this data set: 15, 9, 22, 12, 18, 7, 25.",
+      "kind": "numeric",
+      "answer": "13",
+      "hints": [
+        "Sort the 7 numbers first, then leave out the middle number.",
+        "Find Q1 from the lower 3 numbers and Q3 from the upper 3 numbers, then compute Q3 − Q1."
+      ],
+      "solution": [
+        "Sorted: 7, 9, 12, 15, 18, 22, 25.",
+        "Median = 15 (leave out).",
+        "Lower half (7, 9, 12) → Q1 = 9; upper half (18, 22, 25) → Q3 = 22.",
+        "IQR = 22 − 9 = 13."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "18 is the full range (25 − 7). IQR is Q3 − Q1."
+        },
+        {
+          "answer": "10",
+          "feedback": "10 comes from including the median 15 in both halves (Q1 = 10.5, Q3 = 20.5). Exclude 15 when the count is odd."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the interquartile range (IQR) of this data set: 21, 14, 30, 18, 25, 12, 28, 16.",
+      "kind": "numeric",
+      "answer": "11.5",
+      "hints": [
+        "Sort all 8 numbers and split them into two halves of 4 numbers each.",
+        "Q1 = (14 + 16) ÷ 2 and Q3 = (25 + 28) ÷ 2."
+      ],
+      "solution": [
+        "Sorted: 12, 14, 16, 18 | 21, 25, 28, 30.",
+        "Q1 = (14 + 16) ÷ 2 = 15.",
+        "Q3 = (25 + 28) ÷ 2 = 26.5.",
+        "IQR = 26.5 − 15 = 11.5."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "18 is the full range (30 − 12). Compute Q3 − Q1."
+        },
+        {
+          "answer": "19.5",
+          "feedback": "19.5 is the overall median ((18 + 21) ÷ 2), not the IQR."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the mean absolute deviation (MAD) of this data set: 6, 9, 10, 11, 14.",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "Find the mean first: (6 + 9 + 10 + 11 + 14) ÷ 5.",
+        "Find the 5 distances from 10 (including |10 − 10| = 0), add them, and divide by 5."
+      ],
+      "solution": [
+        "Mean: (6 + 9 + 10 + 11 + 14) ÷ 5 = 50 ÷ 5 = 10.",
+        "Distances from 10: 4, 1, 0, 1, 4.",
+        "MAD: (4 + 1 + 0 + 1 + 4) ÷ 5 = 10 ÷ 5 = 2."
+      ],
+      "wrong": [
+        {
+          "answer": "2.5",
+          "feedback": "That divides 10 by 4 instead of 5. Keep the value 10 (distance 0) in your count so you divide by all five values."
+        },
+        {
+          "answer": "10",
+          "feedback": "10 is the mean (and also the sum of distances). Divide 10 by 5."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the mean absolute deviation (MAD) of these 6 numbers: 10, 14, 15, 17, 18, 22.",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Compute the mean first: sum = 96, divide by 6.",
+        "Find each value's positive distance from 16, add all 6 distances, and divide by 6."
+      ],
+      "solution": [
+        "Mean: (10 + 14 + 15 + 17 + 18 + 22) ÷ 6 = 96 ÷ 6 = 16.",
+        "Distances from 16: 6, 2, 1, 1, 2, 6.",
+        "Sum of distances: 6 + 2 + 1 + 1 + 2 + 6 = 18.",
+        "MAD: 18 ÷ 6 = 3."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "18 is the sum of the distances from the mean. Divide by 6 to get the MAD."
+        },
+        {
+          "answer": "16",
+          "feedback": "16 is the mean of the data set, not the MAD."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 is the IQR (18 − 14). Find the average distance from the mean (16) instead."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Nine students tracked how many ounces of water they drank before lunch: 16, 8, 24, 12, 20, 10, 18, 14, 28. What is the interquartile range (IQR), in ounces?",
+      "kind": "numeric",
+      "answer": "11",
+      "hints": [
+        "Sort the 9 amounts from least to greatest and leave out the 5th (median) value.",
+        "Lower half has 4 numbers (8, 10, 12, 14) and upper half has 4 numbers (18, 20, 24, 28)."
+      ],
+      "solution": [
+        "Sorted: 8, 10, 12, 14, 16, 18, 20, 24, 28.",
+        "Median = 16 (leave out).",
+        "Q1 = (10 + 12) ÷ 2 = 11; Q3 = (20 + 24) ÷ 2 = 22.",
+        "IQR = 22 − 11 = 11 ounces."
+      ],
+      "wrong": [
+        {
+          "answer": "20",
+          "feedback": "20 is the full range (28 − 8). Compute Q3 − Q1."
+        },
+        {
+          "answer": "10",
+          "feedback": "10 comes from including 16 in both halves (Q1 = 12, Q3 = 20 -> 8, or misreading Q1/Q3). Leave 16 out, then average 10 & 12 and 20 & 24."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two archery teams each shot 4 arrows. Team Red scored 6, 8, 8, 10. Team Blue scored 3, 7, 10, 12. How much greater is Team Blue's MAD than Team Red's MAD?",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "Find the mean and MAD for Team Red, then find the mean and MAD for Team Blue.",
+        "Both teams have a mean of 8. Compute each team's MAD, then subtract Team Red's MAD from Team Blue's MAD."
+      ],
+      "solution": [
+        "Team Red mean: (6 + 8 + 8 + 10) ÷ 4 = 8. Distances: 2, 0, 0, 2 → Red MAD = 4 ÷ 4 = 1.",
+        "Team Blue mean: (3 + 7 + 10 + 12) ÷ 4 = 8. Distances: 5, 1, 2, 4 → Blue MAD = 12 ÷ 4 = 3.",
+        "Difference: 3 − 1 = 2."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "3 is Team Blue's MAD by itself. Subtract Team Red's MAD (1) from Team Blue's MAD."
+        },
+        {
+          "answer": "1",
+          "feedback": "1 is Team Red's MAD by itself. Find Team Blue's MAD too and subtract."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 is the sum of Team Red's distances (or the difference in full ranges: 9 − 4 = 5). Compare the two MADs."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Four dogs at a vet clinic weighed 11, 13, 15, and 19 pounds. What is the mean absolute deviation (MAD) of their weights, in pounds?",
+      "kind": "numeric",
+      "answer": "2.5",
+      "hints": [
+        "Find the mean weight first: (11 + 13 + 15 + 19) ÷ 4.",
+        "Mean is 14.5 pounds. Find each dog's positive distance from 14.5, add all 4 distances, and divide by 4."
+      ],
+      "solution": [
+        "Mean: (11 + 13 + 15 + 19) ÷ 4 = 58 ÷ 4 = 14.5 pounds.",
+        "Distances from 14.5: 3.5, 1.5, 0.5, 4.5.",
+        "Sum of distances: 3.5 + 1.5 + 0.5 + 4.5 = 10.",
+        "MAD: 10 ÷ 4 = 2.5 pounds."
+      ],
+      "wrong": [
+        {
+          "answer": "14.5",
+          "feedback": "14.5 is the mean weight, not the MAD. Now find the average distance from 14.5."
+        },
+        {
+          "answer": "10",
+          "feedback": "10 is the sum of the four distances. Divide 10 by 4 dogs to find the MAD."
+        },
+        {
+          "answer": "8",
+          "feedback": "8 is the full range (19 − 11). Compute the MAD using distances from the mean 14.5."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why can the mean absolute deviation (MAD) of a data set NEVER be negative?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Each deviation uses absolute value (distance from the mean), so every number being averaged is zero or positive.",
+        "Because data sets never contain negative numbers.",
+        "Because dividing by n always turns negative numbers positive.",
+        "Because the median is always larger than the mean."
+      ],
+      "answer": "Each deviation uses absolute value (distance from the mean), so every number being averaged is zero or positive.",
+      "hints": [
+        "Look at the second word in Mean ABSOLUTE Deviation.",
+        "What does |value − mean| do to negative differences?"
+      ],
+      "solution": [
+        "Distance from the mean is measured with absolute value |value − mean|, which is always 0 or positive.",
+        "Averaging numbers that are all 0 or positive can never give a negative result."
+      ],
+      "wrong": [
+        {
+          "answer": "Because data sets never contain negative numbers.",
+          "feedback": "Temperatures or elevations can be negative—and even then, their distances from the mean are positive, so MAD is still non-negative."
+        },
+        {
+          "answer": "Because dividing by n always turns negative numbers positive.",
+          "feedback": "Dividing a negative sum by a positive count n would still give a negative number; absolute value is what makes every term non-negative."
+        },
+        {
+          "answer": "Because the median is always larger than the mean.",
+          "feedback": "The median can be smaller than, equal to, or larger than the mean, and MAD doesn't use the median."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Nine houses on a street sold for $210k to $260k, and a tenth house (a mansion) sold for $2,500k. Which measure of spread is much less affected by that one mansion, and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "IQR, because it measures only the middle 50% (Q3 − Q1) and ignores extreme values at the ends.",
+        "MAD, because adding a huge value makes the average distance smaller.",
+        "Range, because it subtracts the smallest price from the largest price.",
+        "Both IQR and MAD change by the exact same amount."
+      ],
+      "answer": "IQR, because it measures only the middle 50% (Q3 − Q1) and ignores extreme values at the ends.",
+      "hints": [
+        "Does the $2,500k mansion pull the mean up? What happens to MAD when the mean moves?",
+        "Where do Q1 and Q3 sit when 9 out of 10 houses are between $210k and $260k?"
+      ],
+      "solution": [
+        "The $2,500k outlier pulls the mean way up and creates a huge distance from the mean, making MAD (and range) spike.",
+        "Q1 and Q3 sit inside the 9 typical houses, so IQR stays focused on the middle 50% and resists the outlier."
+      ],
+      "wrong": [
+        {
+          "answer": "MAD, because adding a huge value makes the average distance smaller.",
+          "feedback": "An extreme outlier makes the MAD much LARGER, not smaller."
+        },
+        {
+          "answer": "Range, because it subtracts the smallest price from the largest price.",
+          "feedback": "The mansion IS the largest price, so the range jumps enormously."
+        },
+        {
+          "answer": "Both IQR and MAD change by the exact same amount.",
+          "feedback": "MAD uses every value (including the outlier), while IQR uses only Q1 and Q3, so MAD changes far more."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the mean of these 5 grocery bills (in dollars): 18.40, 22.60, 15.00, 24.50, 19.50.",
+      "kind": "numeric",
+      "answer": "20",
+      "hints": [
+        "Group pairs with friendly decimals: 18.40 + 22.60 and 24.50 + 19.50.",
+        "The total sum is 100.00. Divide by 5."
+      ],
+      "solution": [
+        "18.40 + 22.60 = 41.00, and 24.50 + 19.50 = 44.00.",
+        "Sum: 41.00 + 15.00 + 44.00 = 100.00.",
+        "Mean: 100 ÷ 5 = 20 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "100",
+          "feedback": "100 is the sum of all 5 grocery bills. Divide by 5 to find the mean."
+        },
+        {
+          "answer": "19.5",
+          "feedback": "19.50 is the median (middle bill after sorting). Add all 5 bills and divide by 5 for the mean."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find Q3 (the upper quartile) of this data set: 19, 11, 25, 14, 30, 16, 22, 27.",
+      "kind": "numeric",
+      "answer": "26",
+      "hints": [
+        "Sort all 8 values from least to greatest and split them into two halves of 4.",
+        "Look at the upper half (4 largest numbers) and average its two middle values."
+      ],
+      "solution": [
+        "Sorted: 11, 14, 16, 19 | 22, 25, 27, 30.",
+        "Upper half: 22, 25, 27, 30.",
+        "Q3 = (25 + 27) ÷ 2 = 52 ÷ 2 = 26."
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "15 is Q1 (the lower quartile). Look at the upper half of the sorted list for Q3."
+        },
+        {
+          "answer": "20.5",
+          "feedback": "20.5 is the overall median ((19 + 22) ÷ 2), not Q3."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A sorted list of 6 positive whole numbers in increasing order is: 8, 10, 14, 18, x, y. The interquartile range (IQR) is 12, and the mean of all 6 numbers is 16. What is the value of y?",
+      "kind": "numeric",
+      "answer": "24",
+      "hints": [
+        "Split the 6 ordered numbers into two halves of 3: {8, 10, 14} and {18, x, y}. Find Q1 and write Q3 in terms of x.",
+        "Use IQR = Q3 − Q1 = 12 to find x first. Then use Mean = 16 (sum = 6 × 16 = 96) to solve for y!"
+      ],
+      "solution": [
+        "Lower half {8, 10, 14} → Q1 = 10.",
+        "Upper half {18, x, y} → Q3 = x.",
+        "Since IQR = Q3 − Q1 = 12, we get x − 10 = 12, so x = 22.",
+        "Since the mean of all 6 numbers is 16, their sum is 6 × 16 = 96.",
+        "8 + 10 + 14 + 18 + 22 + y = 72 + y = 96, so y = 24. (Check order: 8, 10, 14, 18, 22, 24.)"
+      ],
+      "wrong": [
+        {
+          "answer": "22",
+          "feedback": "22 is the value of x (Q3), not y. Use the mean of 16 (total sum 96) to find y."
+        },
+        {
+          "answer": "20",
+          "feedback": "Check Q1 and Q3 carefully: Q1 is 10 and Q3 is x, so x = 10 + 12 = 22, leaving 96 − 72 for y."
+        },
+        {
+          "answer": "26",
+          "feedback": "Check the sum of the first five numbers: 8 + 10 + 14 + 18 + 22 = 72, and 96 − 72 gives y."
+        }
+      ]
+    }
+  ]
+}

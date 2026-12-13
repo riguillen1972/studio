@@ -1,0 +1,699 @@
+{
+  "version": 2,
+  "skill_id": "6.mean-median-mode",
+  "title": "Mean, median, mode and range",
+  "hook": "Five friends played mini-golf and scored 38, 41, 41, 45, and 60. One friend says the typical score is the average, another picks the middle score, and a third picks 41 because it came up twice. Who is right? All three are naming real ways to summarize data! Today you'll learn how to compute mean, median, mode, and range for any data list.",
+  "goal": "I can find the mean, median, mode, and range of a data set given as a list.",
+  "vocabulary": [
+    {
+      "term": "mean",
+      "meaning": "the fair-share average, found by adding all values and dividing by how many values are in the list",
+      "example": "For 4, 7, and 10, the sum is 21 and the count is 3, so the mean is 21 ÷ 3 = 7."
+    },
+    {
+      "term": "median",
+      "meaning": "the middle number after sorting the data from least to greatest (or the average of the two middle numbers when the count is even)",
+      "example": "In 3, 5, 8, 12, 20, the middle number is 8."
+    },
+    {
+      "term": "mode",
+      "meaning": "the value or values that appear most often in a data set (a set can have one mode, multiple modes, or no mode)",
+      "example": "In 6, 9, 9, 11, 14, the mode is 9."
+    },
+    {
+      "term": "range",
+      "meaning": "the difference between the greatest value and the least value (greatest − least), showing overall spread",
+      "example": "For 12, 15, 19, 27, the range is 27 − 12 = 15."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Sam bought 4 smoothie bowls that cost $6.38 each and paid with a $30 bill. How much change should he get back, in dollars?",
+      "kind": "numeric",
+      "answer": "4.48",
+      "hints": [
+        "First multiply 6.38 × 4 to find the total cost of the 4 smoothie bowls.",
+        "Total cost is $25.52. Subtract 25.52 from 30.00."
+      ],
+      "solution": [
+        "Total cost: 4 × 6.38 = 25.52 dollars.",
+        "Change: 30.00 − 25.52 = 4.48 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "25.52",
+          "feedback": "25.52 is the total cost of the 4 bowls. Subtract that cost from $30 to find the change."
+        },
+        {
+          "answer": "23.62",
+          "feedback": "23.62 subtracts only one smoothie bowl (30 − 6.38) instead of all four."
+        },
+        {
+          "answer": "5.48",
+          "feedback": "Check your borrowing when subtracting 30.00 − 25.52: 29 − 25 = 4, not 5."
+        }
+      ]
+    },
+    {
+      "question": "A table records how many laps each runner finished: 3 laps (2 runners), 4 laps (6 runners), 5 laps (5 runners), and 6 laps (2 runners). What is the difference between the greatest number of laps and the least number of laps?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Look at the lap values (3, 4, 5, and 6), not the runner counts.",
+        "Subtract the least number of laps from the greatest number of laps: 6 − 3."
+      ],
+      "solution": [
+        "Greatest number of laps = 6; least number of laps = 3.",
+        "Difference: 6 − 3 = 3 laps."
+      ],
+      "wrong": [
+        {
+          "answer": "4",
+          "feedback": "4 is the difference between runner counts (6 − 2), or the most common lap count. Compare the greatest and least lap numbers (6 and 3)."
+        },
+        {
+          "answer": "15",
+          "feedback": "15 is the total number of runners (2 + 6 + 5 + 2). Subtract least laps from greatest laps."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Finding the mean (fair-share average)",
+      "read": [
+        "Imagine pooling everyone's points into one pile and dealing them back out so everyone gets the exact same share. That fair-share number is the **mean**.",
+        "To find the **mean**, follow two steps: **(1) Add** all the values in the list together. **(2) Divide** the sum by the **total count** of values (`mean = sum ÷ count`).",
+        "Watch out for **zeros**: if `0` is in the data list, it adds `0` to the sum, yet it **still counts** as one of the values when you divide! Always check that your final mean sits somewhere between the least and greatest values."
+      ],
+      "model": {
+        "caption": "Finding the mean of 4 quiz scores: 82, 88, 90, 100",
+        "rows": [
+          ["Step", "Calculation", "Result"],
+          ["1. Add all values", "82 + 88 + 90 + 100", "Sum = 360"],
+          ["2. Count how many values", "4 quiz scores", "Count = 4"],
+          ["3. Divide sum ÷ count", "360 ÷ 4", "Mean = 90"]
+        ]
+      },
+      "example": {
+        "problem": "Maya bowled five games with scores of 112, 124, 118, 130, and 116. What was her mean score?",
+        "steps": [
+          {
+            "say": "Add all five bowling scores: 112 + 124 + 118 + 130 + 116 = 600.",
+            "why": "Adding pairs that make round tens (112 + 118 = 230 and 124 + 116 = 240, plus 130 = 600) helps prevent arithmetic slips."
+          },
+          {
+            "say": "Count how many games Maya bowled: 5 games.",
+            "why": "The divisor is the total number of values in the list."
+          },
+          {
+            "say": "Divide the sum by the count: 600 ÷ 5 = 120.",
+            "why": "Sharing 600 total points equally across 5 games gives 120 per game."
+          }
+        ],
+        "answer": "Maya's mean score is 120."
+      },
+      "try_it": [
+        {
+          "question": "Find the mean of these six science lab scores: 76, 82, 88, 92, 94, 102.",
+          "kind": "numeric",
+          "answer": "89",
+          "hints": [
+            "Add all six numbers together first.",
+            "The sum is 534. Divide 534 by 6."
+          ],
+          "solution": [
+            "Sum: 76 + 82 + 88 + 92 + 94 + 102 = 534.",
+            "Count: 6 scores.",
+            "Mean: 534 ÷ 6 = 89."
+          ],
+          "wrong": [
+            {
+              "answer": "534",
+              "feedback": "534 is the total sum of the scores. Now divide by 6 to find the mean."
+            },
+            {
+              "answer": "90",
+              "feedback": "90 is the median (average of 88 and 92). To find the mean, add all six numbers and divide by 6."
+            },
+            {
+              "answer": "106.8",
+              "feedback": "Count carefully: there are 6 scores in the list, not 5."
+            }
+          ]
+        },
+        {
+          "question": "Five friends timed how many minutes they waited in line for a ride: 0, 4.5, 6.5, 8, 11. What is the mean wait time, in minutes?",
+          "kind": "numeric",
+          "answer": "6",
+          "hints": [
+            "Add all five wait times together (remember 4.5 + 6.5 = 11).",
+            "Even though one friend waited 0 minutes, there are still 5 friends in the count!"
+          ],
+          "solution": [
+            "Sum: 0 + 4.5 + 6.5 + 8 + 11 = 30 minutes.",
+            "Count: 5 friends (including the 0-minute wait).",
+            "Mean: 30 ÷ 5 = 6 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "7.5",
+              "feedback": "7.5 comes from dividing 30 by 4. Include the 0 in your count so you divide by 5."
+            },
+            {
+              "answer": "6.5",
+              "feedback": "6.5 is the median (middle value). For the mean, add all values and divide by 5."
+            },
+            {
+              "answer": "30",
+              "feedback": "30 is the total wait time. Divide by 5 friends to find the mean."
+            }
+          ]
+        }
+      ],
+      "mentor": "Adding numbers in pairs that make tidy tens makes finding the sum smoother—and never skip a 0 when counting how many values you have!"
+    },
+    {
+      "heading": "Finding the median (middle value)",
+      "read": [
+        "The **median** is the value sitting right in the middle of a data set—and there is one golden rule: **always sort the numbers from least to greatest first!**",
+        "If there is an **odd** number of values, cross off pairs from the outside ends working inward until **one middle number** remains.",
+        "If there is an **even** number of values, **two numbers** share the middle. Find the **average of those two middle numbers**: add them together and divide by `2`."
+      ],
+      "model": {
+        "caption": "Odd count vs. even count when finding the median",
+        "rows": [
+          ["Count", "Ordered list", "Middle step", "Median"],
+          ["Odd (5 values)", "12, 15, 19, 24, 30", "One middle number: 19", "19"],
+          ["Even (6 values)", "12, 15, 19, 23, 24, 30", "Two middle numbers: (19 + 23) ÷ 2 = 42 ÷ 2", "21"]
+        ]
+      },
+      "example": {
+        "problem": "Six track athletes jumped these distances (in feet): 14.4, 11.2, 16.0, 12.8, 13.4, 15.1. Find the median jump distance.",
+        "steps": [
+          {
+            "say": "Sort the distances from least to greatest: 11.2, 12.8, 13.4, 14.4, 15.1, 16.0.",
+            "why": "Finding the middle without sorting first picks a random value based on listing order."
+          },
+          {
+            "say": "Count the values: there are 6 (an even count), so cross off 11.2 & 16.0, then 12.8 & 15.1.",
+            "why": "Crossing off from both ends leaves the middle pair: 13.4 and 14.4."
+          },
+          {
+            "say": "Average the two middle values: (13.4 + 14.4) ÷ 2 = 27.8 ÷ 2 = 13.9.",
+            "why": "When two values tie for the middle, their mean is the exact midpoint."
+          }
+        ],
+        "answer": "The median jump distance is 13.9 feet."
+      },
+      "try_it": [
+        {
+          "question": "Find the median of these 7 daily temperatures (in °F): 68, 59, 74, 62, 71, 65, 60.",
+          "kind": "numeric",
+          "answer": "65",
+          "hints": [
+            "Put all 7 temperatures in order from least to greatest first.",
+            "In an ordered list of 7 numbers, the 4th number is in the middle."
+          ],
+          "solution": [
+            "Sort in order: 59, 60, 62, 65, 68, 71, 74.",
+            "The 4th (middle) number is 65 °F."
+          ],
+          "wrong": [
+            {
+              "answer": "62",
+              "feedback": "62 is the middle position of the unsorted list. Sort the numbers from least to greatest first."
+            },
+            {
+              "answer": "15",
+              "feedback": "15 is the range (74 − 59). The median is the middle temperature after sorting."
+            }
+          ]
+        },
+        {
+          "question": "Find the median of these 8 basketball scores: 48, 62, 55, 44, 58, 50, 66, 53.",
+          "kind": "numeric",
+          "answer": "54",
+          "hints": [
+            "Sort all 8 scores from least to greatest.",
+            "With 8 numbers, average the 4th and 5th numbers in the sorted list."
+          ],
+          "solution": [
+            "Sort in order: 44, 48, 50, 53, 55, 58, 62, 66.",
+            "The two middle scores (4th and 5th) are 53 and 55.",
+            "Median: (53 + 55) ÷ 2 = 108 ÷ 2 = 54."
+          ],
+          "wrong": [
+            {
+              "answer": "51",
+              "feedback": "51 averages 44 and 58 from the unsorted list. Always sort from least to greatest before finding the middle pair."
+            },
+            {
+              "answer": "53",
+              "feedback": "53 is the lower middle value. When the count is even, average both middle values (53 and 55)."
+            },
+            {
+              "answer": "55",
+              "feedback": "55 is the upper middle value. Average both middle values (53 and 55)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Sorting first is half the battle! Count your sorted list to be sure you didn't accidentally drop or repeat a number."
+    },
+    {
+      "heading": "Finding mode and range",
+      "read": [
+        "Two quick measures round out your toolkit: **mode** and **range**.",
+        "The **mode** is the value that occurs **most often** (think **mo**de = **mo**st). A list can have **one mode** (`3, 5, 5, 8` → `5`), **more than one mode** (if two values tie for most), or **no mode** (if every value appears the same number of times).",
+        "The **range** is **`greatest − least`**, which tells you the **spread** of the data rather than its center. Remember: **mean, median, and mode** measure **center**, while **range** measures **spread**."
+      ],
+      "model": {
+        "caption": "Mode and range examples",
+        "rows": [
+          ["Sorted data set", "Mode", "Range (greatest − least)"],
+          ["4, 7, 7, 7, 10, 12", "7 (appears 3 times)", "12 − 4 = 8"],
+          ["2, 5, 5, 8, 11, 11, 14", "5 and 11 (tie at 2 times each)", "14 − 2 = 12"],
+          ["3, 6, 9, 12, 15", "No mode (each appears once)", "15 − 3 = 12"]
+        ]
+      },
+      "example": {
+        "problem": "A school store sold these numbers of mugs over 8 days: 14, 9, 18, 14, 22, 11, 14, 19. Find the mode and the range.",
+        "steps": [
+          {
+            "say": "Sort the list from least to greatest: 9, 11, 14, 14, 14, 18, 19, 22.",
+            "why": "Sorting groups matching numbers together and puts the least and greatest at the ends."
+          },
+          {
+            "say": "Count repeats: 14 appears 3 times, while every other number appears once, so the mode is 14.",
+            "why": "The mode is the value that appears most often."
+          },
+          {
+            "say": "Subtract least from greatest: 22 − 9 = 13, so the range is 13.",
+            "why": "Range equals the greatest value minus the least value."
+          }
+        ],
+        "answer": "Mode = 14 mugs; Range = 13 mugs."
+      },
+      "try_it": [
+        {
+          "question": "Find the mode of this data set: 12, 15, 19, 28, 28, 28, 15, 17.",
+          "kind": "numeric",
+          "answer": "28",
+          "hints": [
+            "Sort the numbers or tally how many times each value appears.",
+            "Compare how often 15 and 28 appear."
+          ],
+          "solution": [
+            "Sorted: 12, 15, 15, 17, 19, 28, 28, 28.",
+            "15 appears 2 times, while 28 appears 3 times.",
+            "Mode = 28."
+          ],
+          "wrong": [
+            {
+              "answer": "15",
+              "feedback": "15 appears twice, while another value appears three times. Pick the value that occurs MOST often."
+            },
+            {
+              "answer": "16",
+              "feedback": "16 is the range (28 − 12). The mode is the value that appears most often."
+            },
+            {
+              "answer": "18",
+              "feedback": "18 is the median ((17 + 19) ÷ 2). The mode is the most frequent value."
+            }
+          ]
+        },
+        {
+          "question": "Find the range of these dog weights (in pounds): 36, 18, 47, 25, 52, 29, 41.",
+          "kind": "numeric",
+          "answer": "34",
+          "hints": [
+            "Scan the whole list to find the lightest dog and the heaviest dog—don't use the first and last numbers as written!",
+            "Greatest = 52, least = 18. Subtract 52 − 18."
+          ],
+          "solution": [
+            "Least weight = 18 pounds; greatest weight = 52 pounds.",
+            "Range: 52 − 18 = 34 pounds."
+          ],
+          "wrong": [
+            {
+              "answer": "5",
+              "feedback": "5 is 41 − 36 (the last number minus the first number in the unsorted list). Always use the greatest minus the least."
+            },
+            {
+              "answer": "36",
+              "feedback": "36 is the median (middle weight). Range is greatest weight minus least weight."
+            }
+          ]
+        }
+      ],
+      "mentor": "Sorting once at the start of a problem pays off three times: it makes the median, the mode, AND the range quick to spot!"
+    }
+  ],
+  "mistake": {
+    "problem": "Toby found the median and range of the list: 22, 15, 30, 18, 27.",
+    "work": [
+      "\"30 is in the middle spot, so the median is 30.\"",
+      "\"The last number minus the first number is 27 − 22 = 5, so the range is 5.\""
+    ],
+    "what_went_wrong": "Toby tried to find both median and range without sorting the numbers from least to greatest first.",
+    "fix": "Sort first: 15, 18, 22, 27, 30. The middle value (median) is 22, and the range is greatest minus least: 30 − 15 = 15."
+  },
+  "summary": [
+    "Mean (average) = sum of all values ÷ count of values (always include 0s in the count).",
+    "Median = middle number after sorting from least to greatest (average the two middle numbers when the count is even).",
+    "Mode = value(s) appearing most often (a list can have one, several, or no mode); Range = greatest − least (measures spread, not center)."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Find the mean of this data set: 14, 18, 21, 25, 22.",
+      "kind": "numeric",
+      "answer": "20",
+      "hints": [
+        "Add all 5 numbers together.",
+        "Divide the sum (100) by 5."
+      ],
+      "solution": [
+        "Sum: 14 + 18 + 21 + 25 + 22 = 100.",
+        "Mean: 100 ÷ 5 = 20."
+      ],
+      "wrong": [
+        {
+          "answer": "21",
+          "feedback": "21 is the median (middle value after sorting 14, 18, 21, 22, 25). Add all five values and divide by 5 for the mean."
+        },
+        {
+          "answer": "100",
+          "feedback": "100 is the sum of the values. Divide by 5 to get the mean."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the median of these 6 decimal values: 4.2, 6.8, 5.1, 7.5, 4.9, 6.1.",
+      "kind": "numeric",
+      "answer": "5.6",
+      "hints": [
+        "Sort the 6 decimals from least to greatest first.",
+        "Average the 3rd and 4th values in the sorted list: 5.1 and 6.1."
+      ],
+      "solution": [
+        "Sorted: 4.2, 4.9, 5.1, 6.1, 6.8, 7.5.",
+        "Middle pair: 5.1 and 6.1.",
+        "Median: (5.1 + 6.1) ÷ 2 = 11.2 ÷ 2 = 5.6."
+      ],
+      "wrong": [
+        {
+          "answer": "6.3",
+          "feedback": "6.3 averages 5.1 and 7.5 from the unsorted list. Sort from least to greatest first."
+        },
+        {
+          "answer": "5.1",
+          "feedback": "5.1 is only the lower middle value. Average both middle values (5.1 and 6.1)."
+        },
+        {
+          "answer": "6.1",
+          "feedback": "6.1 is only the upper middle value. Average both middle values (5.1 and 6.1)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "What is the mode (or modes) of this data set: 11, 14, 17, 14, 20, 17, 23?",
+      "kind": "multiple_choice",
+      "choices": ["14 and 17", "14 only", "17 only", "No mode"],
+      "answer": "14 and 17",
+      "hints": [
+        "Count how many times each number appears.",
+        "Two different values tie for appearing most often!"
+      ],
+      "solution": [
+        "11, 20, and 23 each appear once.",
+        "14 appears twice and 17 appears twice, so both 14 and 17 are modes."
+      ],
+      "wrong": [
+        {
+          "answer": "14 only",
+          "feedback": "14 appears twice, and 17 ALSO appears twice—they tie for most frequent."
+        },
+        {
+          "answer": "17 only",
+          "feedback": "17 appears twice, and 14 ALSO appears twice—a data set can have two modes."
+        },
+        {
+          "answer": "No mode",
+          "feedback": "A data set has no mode only when all values appear the same number of times. Here 14 and 17 appear twice while others appear once."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the range of these test scores: 85, 62, 94, 71, 88, 59.",
+      "kind": "numeric",
+      "answer": "35",
+      "hints": [
+        "Find the highest score and the lowest score in the list.",
+        "Subtract 94 − 59."
+      ],
+      "solution": [
+        "Greatest score = 94; least score = 59.",
+        "Range: 94 − 59 = 35."
+      ],
+      "wrong": [
+        {
+          "answer": "26",
+          "feedback": "26 is 85 − 59 (first minus last without finding the highest score). The greatest score is 94."
+        },
+        {
+          "answer": "78",
+          "feedback": "78 is the median ((71 + 85) ÷ 2). Range is greatest score minus least score."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Over 4 weekends mowing lawns, Maya earned $24.50, $31.00, $28.50, and $36.00. What were her mean earnings per weekend, in dollars?",
+      "kind": "numeric",
+      "answer": "30",
+      "hints": [
+        "Add all four dollar amounts together first.",
+        "24.50 + 28.50 = 53.00, and 31.00 + 36.00 = 67.00. Divide the total by 4."
+      ],
+      "solution": [
+        "Total earnings: 24.50 + 31.00 + 28.50 + 36.00 = 120.00 dollars.",
+        "Mean: 120 ÷ 4 = 30 dollars per weekend."
+      ],
+      "wrong": [
+        {
+          "answer": "120",
+          "feedback": "120 is Maya's total earnings across all 4 weekends. Divide by 4 to find the mean per weekend."
+        },
+        {
+          "answer": "29.75",
+          "feedback": "29.75 is the median ((28.50 + 31.00) ÷ 2). Add all four amounts and divide by 4 for the mean."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Six gamers recorded their scores in a round: 420, 380, 450, 410, 390, 470. How much greater is the mean score than the median score?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Find the mean (sum ÷ 6) and the median (sort first, then average the 3rd and 4th scores).",
+        "Mean is 420 and median is 415. Subtract median from mean."
+      ],
+      "solution": [
+        "Sum: 420 + 380 + 450 + 410 + 390 + 470 = 2,520.",
+        "Mean: 2,520 ÷ 6 = 420.",
+        "Sorted: 380, 390, 410, 420, 450, 470 → Median: (410 + 420) ÷ 2 = 415.",
+        "Difference: 420 − 415 = 5."
+      ],
+      "wrong": [
+        {
+          "answer": "420",
+          "feedback": "420 is the mean score. Also find the median and subtract them."
+        },
+        {
+          "answer": "415",
+          "feedback": "415 is the median score. Subtract the median from the mean (420 − 415)."
+        },
+        {
+          "answer": "90",
+          "feedback": "90 is the range (470 − 380). Compare the mean and the median."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A neighborhood bakery sold these numbers of bagels each day over 7 days: 40, 52, 48, 52, 64, 44, 50. What is the mean number of bagels sold per day?",
+      "kind": "numeric",
+      "answer": "50",
+      "hints": [
+        "Add all 7 daily totals together.",
+        "The sum is 350. Divide 350 by 7 days."
+      ],
+      "solution": [
+        "Sum: 40 + 52 + 48 + 52 + 64 + 44 + 50 = 350 bagels.",
+        "Mean: 350 ÷ 7 = 50 bagels per day."
+      ],
+      "wrong": [
+        {
+          "answer": "52",
+          "feedback": "52 is the mode (appears twice). To find the mean, add all 7 days and divide by 7."
+        },
+        {
+          "answer": "350",
+          "feedback": "350 is the weekly total. Divide by 7 days to find the mean per day."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which measure describes how SPREAD OUT a data set is rather than its center?",
+      "kind": "multiple_choice",
+      "choices": ["Range", "Mean", "Median", "Mode"],
+      "answer": "Range",
+      "hints": [
+        "Three of the choices summarize a typical or middle value (center).",
+        "Which choice subtracts the least value from the greatest value?"
+      ],
+      "solution": [
+        "Mean, median, and mode are all measures of center.",
+        "Range (greatest − least) measures how wide the data spreads from lowest to highest."
+      ],
+      "wrong": [
+        {
+          "answer": "Mean",
+          "feedback": "The mean is a measure of center (fair-share average)."
+        },
+        {
+          "answer": "Median",
+          "feedback": "The median is a measure of center (middle value)."
+        },
+        {
+          "answer": "Mode",
+          "feedback": "The mode is a measure of center (most frequent value)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Every value in the data set {3, 7, 11, 15, 19} appears exactly once. What is true about its mode?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The data set has no mode because no value appears more often than the others.",
+        "The mode is 11 because 11 is in the middle.",
+        "The mode is 0 because nothing repeats.",
+        "The mode is 16 because 19 − 3 = 16."
+      ],
+      "answer": "The data set has no mode because no value appears more often than the others.",
+      "hints": [
+        "Mode means the value that appears MOST often.",
+        "Do NOT write 0 for the mode when nothing repeats—0 would look like a data value!"
+      ],
+      "solution": [
+        "When every value appears the same number of times (here, once each), there is no most frequent value.",
+        "So we say the data set has no mode (never write 0, because 0 is a number, not 'none')."
+      ],
+      "wrong": [
+        {
+          "answer": "The mode is 11 because 11 is in the middle.",
+          "feedback": "11 is the median (middle value), not the mode."
+        },
+        {
+          "answer": "The mode is 0 because nothing repeats.",
+          "feedback": "Writing 0 would mean 0 appeared most often in the list. When nothing repeats more than others, say \"no mode\"."
+        },
+        {
+          "answer": "The mode is 16 because 19 − 3 = 16.",
+          "feedback": "16 is the range, not the mode."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A hiker buys 3 trail bars at $1.85 each and a bottle of water for $2.19. What is her total cost, in dollars?",
+      "kind": "numeric",
+      "answer": "7.74",
+      "hints": [
+        "Multiply 3 × 1.85 first to find the cost of the 3 trail bars.",
+        "3 × 1.85 = 5.55. Add 2.19 while lining up the decimal points."
+      ],
+      "solution": [
+        "Trail bars: 3 × 1.85 = 5.55 dollars.",
+        "Total cost: 5.55 + 2.19 = 7.74 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "4.04",
+          "feedback": "4.04 is the cost of only 1 trail bar plus water (1.85 + 2.19). Multiply 1.85 by 3 first."
+        },
+        {
+          "answer": "5.55",
+          "feedback": "5.55 is only the 3 trail bars. Remember to add the $2.19 water."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A table records how many hours 12 students practiced music last week: 1 hour (2 students), 2 hours (4 students), 3 hours (5 students), and 4 hours (1 student). How many total hours did all 12 students practice combined?",
+      "kind": "numeric",
+      "answer": "29",
+      "hints": [
+        "Multiply each number of hours by the number of students who practiced that long.",
+        "Compute (1 × 2) + (2 × 4) + (3 × 5) + (4 × 1)."
+      ],
+      "solution": [
+        "1 × 2 = 2 hours",
+        "2 × 4 = 8 hours",
+        "3 × 5 = 15 hours",
+        "4 × 1 = 4 hours",
+        "Total: 2 + 8 + 15 + 4 = 29 hours."
+      ],
+      "wrong": [
+        {
+          "answer": "10",
+          "feedback": "10 is 1 + 2 + 3 + 4. Multiply each hour amount by how many students practiced that many hours."
+        },
+        {
+          "answer": "12",
+          "feedback": "12 is the total number of students, not the total number of hours."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A list of 5 whole numbers has a mode of 12, a median of 15, a mean of 16, and a range of 11. What is the greatest number in the list?",
+      "kind": "numeric",
+      "answer": "23",
+      "hints": [
+        "Write 5 blank spots in order: _, _, 15, _, _. Where must the mode (12) go?",
+        "Since 12 is less than the median (15), the first two numbers must both be 12! Now use range = 11 to find the greatest number (and check the sum with mean = 16)."
+      ],
+      "solution": [
+        "Put the 5 spots in order: a, b, 15, d, e (the median 15 sits in the 3rd spot).",
+        "Because the mode is 12 and 12 < 15, both spots below 15 must be 12: 12, 12, 15, d, e.",
+        "The least number is 12 and the range is 11, so the greatest number is e = 12 + 11 = 23.",
+        "Check with mean = 16: sum = 5 × 16 = 80, so d = 80 − (12 + 12 + 15 + 23) = 18. The list 12, 12, 15, 18, 23 meets every clue!"
+      ],
+      "wrong": [
+        {
+          "answer": "26",
+          "feedback": "26 comes from 15 + 11 (adding the range to the median instead of to the least value, 12)."
+        },
+        {
+          "answer": "18",
+          "feedback": "18 is the 4th number in the ordered list, not the 5th (greatest) number."
+        },
+        {
+          "answer": "27",
+          "feedback": "27 comes from 16 + 11 (adding the range to the mean instead of to the least value, 12)."
+        }
+      ]
+    }
+  ]
+}

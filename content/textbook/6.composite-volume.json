@@ -1,0 +1,722 @@
+{
+  "version": 2,
+  "skill_id": "6.composite-volume",
+  "title": "Volume of composite solids",
+  "hook": "Your school is pouring concrete for a two-tier awards podium shaped like an L-step, and a local carpenter is building a U-shaped bookcase. Neither object is a single box, so one multiplication will not give its volume. How can you slice a composite solid into rectangular prisms—or start with one full box and subtract a cutout—to find its exact volume?",
+  "goal": "I can find the volume of a composite solid made of two or three rectangular prisms—including solids with fractional or decimal edges—by splitting it into boxes or subtracting a cutout.",
+  "vocabulary": [
+    {
+      "term": "composite solid",
+      "meaning": "a 3D figure made by joining or carving out two or more simpler 3D shapes",
+      "example": "An L-shaped concrete step built from two rectangular prisms is a composite solid."
+    },
+    {
+      "term": "decompose",
+      "meaning": "to split a solid into smaller, non-overlapping boxes whose volumes you can find separately",
+      "example": "You can decompose a two-tier podium into a bottom prism and a top prism."
+    },
+    {
+      "term": "cutout",
+      "meaning": "an empty notch or hollow space removed from a larger prism, found by subtracting its volume from the outer prism",
+      "example": "A hollow planter box is the full outer prism minus the empty rectangular space inside."
+    },
+    {
+      "term": "missing edge",
+      "meaning": "an unlabeled side length found by adding or subtracting parallel edges on opposite sides of the solid",
+      "example": "If the total length is 11 ft and one section is 4 ft long, the other section is 11 − 4 = 7 ft long."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A wooden craft box is 3 1/2 inches long, 2 inches wide, and 1 1/4 inches tall. What is its volume, in cubic inches?",
+      "kind": "numeric",
+      "answer": "8.75",
+      "hints": [
+        "Convert each mixed number to an improper fraction (or decimal) before multiplying V = l × w × h.",
+        "3 1/2 = 7/2 and 1 1/4 = 5/4. Multiply 7/2 × 2 × 5/4."
+      ],
+      "solution": [
+        "Rewrite mixed numbers: 3 1/2 = 7/2 and 1 1/4 = 5/4.",
+        "V = 7/2 × 2 × 5/4 = (7 × 2 × 5) / (2 × 1 × 4) = 70/8 = 35/4.",
+        "35/4 = 8 3/4 = 8.75 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "6.125",
+          "feedback": "Do not multiply whole parts and fraction parts separately (3 × 2 × 1 plus 1/2 × 1/4). Convert 3 1/2 and 1 1/4 to improper fractions first."
+        },
+        {
+          "answer": "6.75",
+          "feedback": "Multiply the three dimensions instead of adding 3.5 + 2 + 1.25."
+        }
+      ]
+    },
+    {
+      "question": "A rectangular aquarium has a volume of 54 cubic feet. It is 4.5 feet long and 3 feet wide. How tall is the aquarium, in feet?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Use V = l × w × h: multiply the length and width you already know first.",
+        "4.5 × 3 = 13.5. Now divide 54 by 13.5."
+      ],
+      "solution": [
+        "Base area = 4.5 × 3 = 13.5 square feet.",
+        "Height = 54 ÷ 13.5 = 4 feet.",
+        "Check: 4.5 × 3 × 4 = 54 cubic feet."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 is 54 ÷ 4.5, which forgets to divide by the width of 3 feet as well."
+        },
+        {
+          "answer": "18",
+          "feedback": "18 is 54 ÷ 3, which forgets the 4.5-foot length."
+        },
+        {
+          "answer": "7.5",
+          "feedback": "7.5 is 4.5 + 3. Multiply 4.5 × 3 first, then divide 54 by that product."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Splitting an L-shaped solid into two boxes",
+      "read": [
+        "To find the volume of an **L-shaped solid**, **decompose** it into two rectangular prisms that do not overlap. You can cut it **vertically** (left tower and right base) or **horizontally** (bottom slab and top tower)—both cuts give the exact same volume!",
+        "Before multiplying `V = l × w × h` for each piece, check every edge. If an edge is unlabeled, use **parallel edges** on the opposite side to add or subtract and find the **missing edge**.",
+        "Be careful never to count the corner block twice! Each small prism should share zero interior space with the other, and then you **add the two volumes**."
+      ],
+      "model": {
+        "caption": "Two ways to split an L-shaped block (total length 8 cm, left part 3 cm long, depth 4 cm, left height 6 cm, right height 2 cm)",
+        "rows": [
+          ["Cut direction", "Piece 1 (l × w × h)", "Piece 2 (l × w × h)", "Total volume"],
+          ["Vertical cut", "Left tower: 3 × 4 × 6 = 72", "Right base: (8 − 3) × 4 × 2 = 40", "72 + 40 = 112 cm^3"],
+          ["Horizontal cut", "Bottom slab: 8 × 4 × 2 = 64", "Top tower: 3 × 4 × (6 − 2) = 48", "64 + 48 = 112 cm^3"]
+        ]
+      },
+      "example": {
+        "problem": "An L-shaped stone garden planter has a total length of 9 feet and is 2 feet deep from front to back everywhere. The left section is 4 feet long and 3 feet tall. The right section is 1.5 feet tall. What is the total volume of the planter, in cubic feet?",
+        "steps": [
+          {
+            "say": "Make a vertical cut between the taller left section and the shorter right section.",
+            "why": "Splitting vertically separates the solid into two non-overlapping rectangular prisms."
+          },
+          {
+            "say": "Find the left prism's volume: 4 × 2 × 3 = 24 cubic feet.",
+            "why": "Length is 4 ft, depth is 2 ft, and height is 3 ft."
+          },
+          {
+            "say": "Find the missing length of the right prism: 9 − 4 = 5 feet.",
+            "why": "The total length of 9 ft equals the left length plus the right length."
+          },
+          {
+            "say": "Find the right prism's volume: 5 × 2 × 1.5 = 15 cubic feet.",
+            "why": "Multiply the right section's length (5 ft), depth (2 ft), and height (1.5 ft)."
+          },
+          {
+            "say": "Add the two volumes: 24 + 15 = 39 cubic feet.",
+            "why": "Adding the non-overlapping pieces gives the total volume."
+          }
+        ],
+        "answer": "The total volume is 39 cubic feet."
+      },
+      "try_it": [
+        {
+          "question": "An L-shaped wooden step has a bottom prism that is 12 inches long, 8 inches wide, and 5 inches tall. Sitting on the left end is a top prism that is 6 inches long, 8 inches wide, and 4 inches tall. What is the total volume of the step, in cubic inches?",
+          "kind": "numeric",
+          "answer": "672",
+          "hints": [
+            "Find the volume of the bottom prism and the top prism separately using V = l × w × h.",
+            "Bottom: 12 × 8 × 5. Top: 6 × 8 × 4. Then add both volumes."
+          ],
+          "solution": [
+            "Bottom prism: 12 × 8 × 5 = 480 cubic inches.",
+            "Top prism: 6 × 8 × 4 = 192 cubic inches.",
+            "Total volume: 480 + 192 = 672 cubic inches."
+          ],
+          "wrong": [
+            {
+              "answer": "864",
+              "feedback": "864 treats the top prism as 12 inches long instead of 6 inches long (12 × 8 × 9)."
+            },
+            {
+              "answer": "480",
+              "feedback": "480 is only the bottom prism. Remember to add the volume of the top prism too."
+            },
+            {
+              "answer": "288",
+              "feedback": "Add the two prism volumes together rather than subtracting 480 − 192."
+            }
+          ]
+        },
+        {
+          "question": "An L-shaped concrete bench has a total length of 11 feet and is 2 feet deep from front to back everywhere. The left section is 4 feet long and 3 feet tall. The right section is 1.5 feet tall. What is the total volume of the bench, in cubic feet?",
+          "kind": "numeric",
+          "answer": "45",
+          "hints": [
+            "Subtract 11 − 4 to find the length of the right section.",
+            "Left prism: 4 × 2 × 3. Right prism: 7 × 2 × 1.5."
+          ],
+          "solution": [
+            "Left prism: 4 × 2 × 3 = 24 cubic feet.",
+            "Right section length: 11 − 4 = 7 feet.",
+            "Right prism: 7 × 2 × 1.5 = 21 cubic feet.",
+            "Total volume: 24 + 21 = 45 cubic feet."
+          ],
+          "wrong": [
+            {
+              "answer": "57",
+              "feedback": "Check the right section's length: 11 feet is the total length of both sections combined, so subtract 4 feet first."
+            },
+            {
+              "answer": "66",
+              "feedback": "66 is the volume of a full 11 × 2 × 3 box without the shorter right step."
+            },
+            {
+              "answer": "33",
+              "feedback": "33 is 11 × 2 × 1.5, which leaves out the taller top part on the left."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how parallel edges always match up: once you find the missing edge by subtracting, multiplying each box is clean and predictable."
+    },
+    {
+      "heading": "Subtracting a cutout or hollow space",
+      "read": [
+        "Sometimes a solid looks like one big rectangular prism with a **cutout**—a notch, a slot, or a hollow middle removed. Instead of slicing it into three or four thin pieces, start with the **outer prism** and **subtract the cutout's volume**.",
+        "Watch closely when a hollow box has walls of a given **thickness**! A left wall AND a right wall both take away from the outer length, so subtract the wall thickness **twice** from the length and **twice** from the width.",
+        "Check the top too: if the hollow box is **open at the top**, only the bottom has thickness, so subtract the thickness **once** from the outer height."
+      ],
+      "model": {
+        "caption": "Finding wood volume in a hollow open-top tray (outer 10 × 6 × 4 cm, walls and bottom 1 cm thick)",
+        "rows": [
+          ["Part", "Dimensions (l × w × h)", "Volume"],
+          ["Outer box", "10 × 6 × 4", "240 cm^3"],
+          ["Inner empty space", "(10 − 1 − 1) × (6 − 1 − 1) × (4 − 1) = 8 × 4 × 3", "96 cm^3"],
+          ["Solid wood (outer − inner)", "240 − 96", "144 cm^3"]
+        ]
+      },
+      "example": {
+        "problem": "A wooden jewelry box (open at the top) has outside dimensions 12 cm long, 9 cm wide, and 5 cm tall. Its walls and bottom are all 1 cm thick. How many cubic centimeters of wood make the box?",
+        "steps": [
+          {
+            "say": "Find the outer prism's volume: 12 × 9 × 5 = 540 cm^3.",
+            "why": "Treat the box as completely solid first."
+          },
+          {
+            "say": "Find the inner empty space's length and width: 12 − 1 − 1 = 10 cm long, and 9 − 1 − 1 = 7 cm wide.",
+            "why": "There are walls on both opposite sides (left and right, front and back), so subtract 1 cm twice."
+          },
+          {
+            "say": "Find the inner height: 5 − 1 = 4 cm.",
+            "why": "The box is open at the top, so only the 1 cm bottom slab takes away from the height."
+          },
+          {
+            "say": "Find the inner empty volume: 10 × 7 × 4 = 280 cm^3.",
+            "why": "This is the empty space carved out inside."
+          },
+          {
+            "say": "Subtract: 540 − 280 = 260 cm^3.",
+            "why": "Outer volume minus empty space leaves the volume of the wood."
+          }
+        ],
+        "answer": "260 cubic centimeters of wood."
+      },
+      "try_it": [
+        {
+          "question": "A solid foam block is 10 inches long, 6 inches wide, and 5 inches tall. A rectangular slot that is 4 inches long, 6 inches wide, and 2 inches deep is cut out of the top. What is the remaining volume of the foam block, in cubic inches?",
+          "kind": "numeric",
+          "answer": "252",
+          "hints": [
+            "Find the volume of the full block (10 × 6 × 5) and the volume of the cut-out slot (4 × 6 × 2).",
+            "Subtract the slot's volume from the full block's volume."
+          ],
+          "solution": [
+            "Full block: 10 × 6 × 5 = 300 cubic inches.",
+            "Cutout slot: 4 × 6 × 2 = 48 cubic inches.",
+            "Remaining volume: 300 − 48 = 252 cubic inches."
+          ],
+          "wrong": [
+            {
+              "answer": "348",
+              "feedback": "The slot is removed from the block, so subtract 48 rather than adding it."
+            },
+            {
+              "answer": "300",
+              "feedback": "300 is the full block before cutting out the slot. Subtract the cutout's volume."
+            },
+            {
+              "answer": "292",
+              "feedback": "Include all three dimensions of the cutout slot: 4 × 6 × 2 = 48, not 4 × 2 = 8."
+            }
+          ]
+        },
+        {
+          "question": "A concrete planter box (open at the top) has outside dimensions 10 feet long, 4 feet wide, and 2.5 feet tall. Its side walls are 0.5 foot thick, and its bottom slab is 0.5 foot thick. How many cubic feet of concrete are in the planter?",
+          "kind": "numeric",
+          "answer": "46",
+          "hints": [
+            "Outer volume = 10 × 4 × 2.5. For the inner cavity, subtract 0.5 ft from BOTH ends of the length and BOTH sides of the width.",
+            "Inner cavity = 9 × 3 × 2. Subtract the inner cavity from the outer volume."
+          ],
+          "solution": [
+            "Outer volume: 10 × 4 × 2.5 = 100 cubic feet.",
+            "Inner length: 10 − 0.5 − 0.5 = 9 ft; inner width: 4 − 0.5 − 0.5 = 3 ft; inner height: 2.5 − 0.5 = 2 ft.",
+            "Inner empty space: 9 × 3 × 2 = 54 cubic feet.",
+            "Concrete volume: 100 − 54 = 46 cubic feet."
+          ],
+          "wrong": [
+            {
+              "answer": "54",
+              "feedback": "54 is the empty space inside the planter. Subtract 54 from the outer volume (100) to get the concrete."
+            },
+            {
+              "answer": "59.5",
+              "feedback": "Since the planter is open at the top, subtract the 0.5-foot bottom thickness only once from the height (2.5 − 0.5 = 2)."
+            },
+            {
+              "answer": "33.5",
+              "feedback": "There are walls on both sides of the planter, so subtract 0.5 twice from the length and twice from the width."
+            }
+          ]
+        }
+      ],
+      "mentor": "For hollow boxes, picture walking across the box from outside to outside: you cross a wall on the way in AND a wall on the way out—that's why you subtract thickness twice!"
+    },
+    {
+      "heading": "Three-prism solids and fractional dimensions",
+      "read": [
+        "Many real-world objects—like three-step bleachers, tiered display stands, or multi-level platforms—are built from **three rectangular prisms** joined together, often with **fractional or decimal dimensions**.",
+        "Stay organized by labeling the three pieces **A, B, and C** and writing `l × w × h` for each one. Remember to convert **mixed numbers to improper fractions** before multiplying.",
+        "Check your dimensions with a quick sketch in your notes: make sure the three pieces fill the whole solid without leaving gaps or overlapping."
+      ],
+      "model": {
+        "caption": "Three-step staircase (each step 1 ft deep and 2 1/2 ft wide; heights 1/2 ft, 1 ft, and 1 1/2 ft)",
+        "rows": [
+          ["Piece", "Dimensions (l × w × h)", "Volume (cu ft)"],
+          ["Step A", "1 × 5/2 × 1/2", "5/4 = 1.25"],
+          ["Step B", "1 × 5/2 × 1", "5/2 = 2.5"],
+          ["Step C", "1 × 5/2 × 3/2", "15/4 = 3.75"],
+          ["Total", "1.25 + 2.5 + 3.75", "7.5 cubic feet"]
+        ]
+      },
+      "example": {
+        "problem": "A three-tier science fair display stand is 4 1/2 feet tall in total. The bottom tier is 5 feet long, 3 feet wide, and 2 feet tall. The middle tier is 3 1/2 feet long, 2 feet wide, and 1 1/2 feet tall. The top tier is 2 feet long and 1 1/2 feet wide. What is the total volume of the stand, in cubic feet?",
+        "steps": [
+          {
+            "say": "Find the missing height of the top tier: 4 1/2 − 2 − 1 1/2 = 1 foot.",
+            "why": "The three tier heights must add up to the total height of 4 1/2 feet."
+          },
+          {
+            "say": "Find the bottom tier's volume: 5 × 3 × 2 = 30 cubic feet.",
+            "why": "Multiply length, width, and height of the bottom prism."
+          },
+          {
+            "say": "Find the middle tier's volume: 3 1/2 × 2 × 1 1/2 = 7/2 × 2 × 3/2 = 21/2 = 10.5 cubic feet.",
+            "why": "Convert mixed numbers to improper fractions (7/2 and 3/2) before multiplying."
+          },
+          {
+            "say": "Find the top tier's volume: 2 × 1 1/2 × 1 = 2 × 3/2 × 1 = 3 cubic feet.",
+            "why": "Use the top tier's 1-foot height you found in Step 1."
+          },
+          {
+            "say": "Add all three tiers: 30 + 10.5 + 3 = 43.5 cubic feet.",
+            "why": "Summing the three non-overlapping prisms gives the total volume."
+          }
+        ],
+        "answer": "43.5 (or 43 1/2) cubic feet."
+      },
+      "try_it": [
+        {
+          "question": "A miniature three-step trophy stand is made of three wooden prisms side by side, each 2 inches long and 1 1/2 inches deep (front to back). The first step is 1 inch tall, the second step is 2 inches tall, and the third step is 3 inches tall. What is the total volume of the stand, in cubic inches?",
+          "kind": "numeric",
+          "answer": "18",
+          "hints": [
+            "Rewrite 1 1/2 as 3/2 (or 1.5), then find the volume of each step.",
+            "Step 1: 2 × 1.5 × 1. Step 2: 2 × 1.5 × 2. Step 3: 2 × 1.5 × 3."
+          ],
+          "solution": [
+            "Step 1: 2 × 1.5 × 1 = 3 cubic inches.",
+            "Step 2: 2 × 1.5 × 2 = 6 cubic inches.",
+            "Step 3: 2 × 1.5 × 3 = 9 cubic inches.",
+            "Total volume: 3 + 6 + 9 = 18 cubic inches."
+          ],
+          "wrong": [
+            {
+              "answer": "12",
+              "feedback": "Check 2 × 1 1/2: rewrite 1 1/2 as 3/2, so 2 × 3/2 = 3, not 2."
+            },
+            {
+              "answer": "27",
+              "feedback": "27 treats all three steps as 3 inches tall. Compute each step with its own height (1, 2, and 3 inches)."
+            },
+            {
+              "answer": "9",
+              "feedback": "9 is only the third step (or the sum with depth 3/4). Add all three steps: 3 + 6 + 9."
+            }
+          ]
+        },
+        {
+          "question": "A three-section stage platform has a total length of 10 feet and is 2 1/2 feet deep everywhere. The left platform is 3 feet long and 2 feet tall. The middle platform is 4 feet long and 3 feet tall. The right platform makes up the rest of the 10-foot length and is 1 foot tall. What is the total volume of the platform, in cubic feet?",
+          "kind": "numeric",
+          "answer": "52.5",
+          "hints": [
+            "Find the missing length of the right platform first: 10 − 3 − 4.",
+            "Every section has depth 2.5 ft. Compute Left (3 × 2.5 × 2), Middle (4 × 2.5 × 3), and Right (3 × 2.5 × 1), then add."
+          ],
+          "solution": [
+            "Right platform length: 10 − 3 − 4 = 3 feet.",
+            "Left volume: 3 × 2.5 × 2 = 15 cubic feet.",
+            "Middle volume: 4 × 2.5 × 3 = 30 cubic feet.",
+            "Right volume: 3 × 2.5 × 1 = 7.5 cubic feet.",
+            "Total volume: 15 + 30 + 7.5 = 52.5 (or 52 1/2) cubic feet."
+          ],
+          "wrong": [
+            {
+              "answer": "45",
+              "feedback": "45 adds only the left and middle platforms (15 + 30). Remember to include the right platform."
+            },
+            {
+              "answer": "75",
+              "feedback": "75 is 10 × 2.5 × 3, which treats the whole stage as 3 feet tall everywhere."
+            },
+            {
+              "answer": "62.5",
+              "feedback": "Check the right platform's length: subtract both 3 and 4 from 10 (10 − 3 − 4 = 3 ft)."
+            }
+          ]
+        }
+      ],
+      "mentor": "With three prisms, labeling A, B, and C keeps you from losing a piece—and checking parallel edges first guarantees no missing dimension trips you up."
+    }
+  ],
+  "mistake": {
+    "problem": "Maya found the volume of concrete in an open-top planter box with outside dimensions 8 ft × 5 ft × 3 ft, where the walls and bottom are 0.5 ft thick.",
+    "work": [
+      "Outer volume = 8 × 5 × 3 = 120 cubic feet.",
+      "Inner dimensions = (8 − 0.5) × (5 − 0.5) × (3 − 0.5) = 7.5 × 4.5 × 2.5.",
+      "Inner volume = 84.375 cubic feet.",
+      "Concrete = 120 − 84.375 = 35.625 cubic feet."
+    ],
+    "what_went_wrong": "Maya subtracted the 0.5-ft wall thickness only ONCE from the length and width. A rectangular planter has walls on both opposite sides (left and right, front and back).",
+    "fix": "Subtract 0.5 ft twice from length (8 − 0.5 − 0.5 = 7 ft) and twice from width (5 − 0.5 − 0.5 = 4 ft), and once from height since the top is open (3 − 0.5 = 2.5 ft). Inner volume = 7 × 4 × 2.5 = 70, so concrete = 120 − 70 = 50 cubic feet."
+  },
+  "summary": [
+    "Decompose L-shaped or stepped solids into non-overlapping rectangular prisms, find each prism's volume with V = l × w × h, and add them together.",
+    "For solids with a notch or hollow cavity, subtract the cutout's volume from the outer prism's volume (subtracting wall thickness twice from length and width for hollow boxes).",
+    "Use parallel edges to find any missing dimension before multiplying, and convert mixed numbers to improper fractions first."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A two-tier wooden box is made of a bottom prism (9 inches long, 4 inches wide, 3 inches tall) and a top prism (5 inches long, 4 inches wide, 2 inches tall). What is its total volume, in cubic inches?",
+      "kind": "numeric",
+      "answer": "148",
+      "hints": [
+        "Compute the bottom prism's volume and the top prism's volume separately.",
+        "Bottom: 9 × 4 × 3. Top: 5 × 4 × 2."
+      ],
+      "solution": [
+        "Bottom prism: 9 × 4 × 3 = 108 cubic inches.",
+        "Top prism: 5 × 4 × 2 = 40 cubic inches.",
+        "Total volume: 108 + 40 = 148 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "180",
+          "feedback": "180 treats the whole box as 9 × 4 × 5. Only the 5-inch-long top piece is 5 inches tall overall."
+        },
+        {
+          "answer": "68",
+          "feedback": "Add the two volumes together rather than subtracting 108 − 40."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "An L-shaped plastic block has a total length of 10 cm and is 3 cm deep everywhere. The left section is 4 cm long and 7 cm tall. The right section is 2.5 cm tall. What is the volume of the block, in cubic centimeters?",
+      "kind": "numeric",
+      "answer": "129",
+      "hints": [
+        "Find the length of the right section by subtracting 10 − 4.",
+        "Left prism: 4 × 3 × 7. Right prism: 6 × 3 × 2.5."
+      ],
+      "solution": [
+        "Left prism: 4 × 3 × 7 = 84 cm^3.",
+        "Right section length: 10 − 4 = 6 cm.",
+        "Right prism: 6 × 3 × 2.5 = 45 cm^3.",
+        "Total volume: 84 + 45 = 129 cm^3."
+      ],
+      "wrong": [
+        {
+          "answer": "159",
+          "feedback": "159 uses 10 cm as the right section's length. Subtract the 4 cm left section from 10 cm first."
+        },
+        {
+          "answer": "210",
+          "feedback": "210 is the full 10 × 3 × 7 prism without cutting down the right section."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A rectangular stone block is 11 inches long, 5 inches wide, and 4 inches tall. A rectangular notch that is 3 inches long, 5 inches wide, and 2 inches deep is carved out of it. What is the remaining volume, in cubic inches?",
+      "kind": "numeric",
+      "answer": "190",
+      "hints": [
+        "Find the volume of the full stone block (11 × 5 × 4) and the carved-out notch (3 × 5 × 2).",
+        "Subtract the notch's volume from the full block's volume."
+      ],
+      "solution": [
+        "Full block: 11 × 5 × 4 = 220 cubic inches.",
+        "Notch: 3 × 5 × 2 = 30 cubic inches.",
+        "Remaining volume: 220 − 30 = 190 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "250",
+          "feedback": "The notch is carved out, so subtract 30 instead of adding it."
+        },
+        {
+          "answer": "214",
+          "feedback": "Include the 5-inch width of the notch: 3 × 5 × 2 = 30, not 3 × 2 = 6."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A three-tier cake stand is built from three rectangular prisms stacked on top of one another, each 1 1/2 inches tall. The bottom prism is 4 in by 3 in, the middle prism is 3 in by 2 in, and the top prism is 2 in by 1 in. What is the total volume of the stand, in cubic inches?",
+      "kind": "numeric",
+      "answer": "30",
+      "hints": [
+        "Find the volume of each tier by multiplying its length × width × 1.5 (or 3/2).",
+        "Bottom: 4 × 3 × 1.5. Middle: 3 × 2 × 1.5. Top: 2 × 1 × 1.5."
+      ],
+      "solution": [
+        "Bottom: 4 × 3 × 1.5 = 18 cubic inches.",
+        "Middle: 3 × 2 × 1.5 = 9 cubic inches.",
+        "Top: 2 × 1 × 1.5 = 3 cubic inches.",
+        "Total volume: 18 + 9 + 3 = 30 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "20",
+          "feedback": "20 comes from adding the base areas (12 + 6 + 2) without multiplying by the 1 1/2-inch height of each tier."
+        },
+        {
+          "answer": "54",
+          "feedback": "Each tier is 1 1/2 inches tall, not 3 inches tall. Check 12 × 1.5, 6 × 1.5, and 2 × 1.5."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A homeowner pours concrete for a two-step porch landing. The lower prism is 6 feet long, 3 feet wide, and 1/2 foot tall. The upper prism sits on the back half and is 6 feet long, 1 1/2 feet wide, and 1/2 foot tall. Each bag of concrete mix makes 0.5 cubic foot of concrete. How many bags are needed?",
+      "kind": "numeric",
+      "answer": "27",
+      "hints": [
+        "First find the volume of both steps in cubic feet and add them together.",
+        "Total volume is 9 + 4.5 = 13.5 cubic feet. Divide by 0.5 cubic foot per bag."
+      ],
+      "solution": [
+        "Lower step: 6 × 3 × 1/2 = 9 cubic feet.",
+        "Upper step: 6 × 1 1/2 × 1/2 = 6 × 3/2 × 1/2 = 4.5 cubic feet.",
+        "Total concrete needed: 9 + 4.5 = 13.5 cubic feet.",
+        "Bags needed: 13.5 ÷ 0.5 = 27 bags."
+      ],
+      "wrong": [
+        {
+          "answer": "13.5",
+          "feedback": "13.5 is the total volume in cubic feet. Divide by 0.5 cubic foot per bag to find how many bags are needed."
+        },
+        {
+          "answer": "18",
+          "feedback": "18 is only enough for the 9-cubic-foot lower step. Include the upper step too."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "An open-top wooden shipping crate has outside dimensions 14 inches long, 10 inches wide, and 6 inches tall. The wooden sides and bottom are all 1 inch thick. How many cubic inches of wood are used to build the crate?",
+      "kind": "numeric",
+      "answer": "360",
+      "hints": [
+        "Find the outer box volume (14 × 10 × 6), then find the empty inner space.",
+        "Subtract 1 inch twice from length (14 − 2) and width (10 − 2), and once from height (6 − 1)."
+      ],
+      "solution": [
+        "Outer volume: 14 × 10 × 6 = 840 cubic inches.",
+        "Inner dimensions: (14 − 2) × (10 − 2) × (6 − 1) = 12 × 8 × 5.",
+        "Inner empty space: 12 × 8 × 5 = 480 cubic inches.",
+        "Wood volume: 840 − 480 = 360 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "480",
+          "feedback": "480 is the empty space inside the crate. Subtract 480 from the outer volume (840)."
+        },
+        {
+          "answer": "456",
+          "feedback": "Because the crate is open at the top, subtract the 1-inch bottom thickness only once from the height (6 − 1 = 5), not twice."
+        },
+        {
+          "answer": "255",
+          "feedback": "Subtract 1 inch from both opposite walls on the length and width (14 − 2 = 12 and 10 − 2 = 8)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A three-section stone retaining wall is 12 feet long overall and 2.5 feet deep everywhere. The left wing is 3 feet long and 4 feet tall. The center section is 6 feet long and 2 feet tall. The right wing takes up the remaining length and is 4 feet tall. What is the total volume of the wall, in cubic feet?",
+      "kind": "numeric",
+      "answer": "90",
+      "hints": [
+        "Find the length of the right wing by subtracting 12 − 3 − 6.",
+        "Compute the volume of each of the three sections using depth 2.5 ft, then add them."
+      ],
+      "solution": [
+        "Right wing length: 12 − 3 − 6 = 3 feet.",
+        "Left wing: 3 × 2.5 × 4 = 30 cubic feet.",
+        "Center section: 6 × 2.5 × 2 = 30 cubic feet.",
+        "Right wing: 3 × 2.5 × 4 = 30 cubic feet.",
+        "Total volume: 30 + 30 + 30 = 90 cubic feet."
+      ],
+      "wrong": [
+        {
+          "answer": "60",
+          "feedback": "60 adds only two sections. Remember to include the right wing too."
+        },
+        {
+          "answer": "120",
+          "feedback": "120 treats the whole 12-foot wall as 4 feet tall, ignoring that the center dips to 2 feet tall."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Andre splits an L-shaped prism vertically into two boxes and adds their volumes. Priya splits the exact same L-shaped prism horizontally into two boxes and adds their volumes. Which statement must be true?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Both methods give the same total volume because neither split overlaps or leaves any space out.",
+        "Andre's vertical cut always gives a larger volume than Priya's horizontal cut.",
+        "Only the horizontal cut works when the prism has fractional edge lengths.",
+        "The two methods give different answers unless both pieces have the same height."
+      ],
+      "answer": "Both methods give the same total volume because neither split overlaps or leaves any space out.",
+      "hints": [
+        "Does slicing a solid block in a different direction change how much space is inside it?",
+        "As long as two pieces fill the whole solid without overlapping, their volumes add up to the same total."
+      ],
+      "solution": [
+        "Volume measures the 3D space inside the solid, which stays the same no matter which way you slice it.",
+        "Both non-overlapping splits cover the exact same solid, so both totals are equal."
+      ],
+      "wrong": [
+        {
+          "answer": "Andre's vertical cut always gives a larger volume than Priya's horizontal cut.",
+          "feedback": "The orientation of a non-overlapping cut never changes the total volume of the solid."
+        },
+        {
+          "answer": "Only the horizontal cut works when the prism has fractional edge lengths.",
+          "feedback": "Both vertical and horizontal cuts work with whole numbers, fractions, and decimals alike."
+        },
+        {
+          "answer": "The two methods give different answers unless both pieces have the same height.",
+          "feedback": "Even when heights differ, the total space occupied by the solid does not change."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "An L-shaped step is 10 cm long on the bottom (2 cm tall) and 6 cm tall on the left (3 cm long), with depth 4 cm everywhere. Sam computes (10 × 4 × 2) + (3 × 4 × 6) = 80 + 72 = 152 cm^3. Why is Sam's answer too large?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Sam counted the 3 × 4 × 2 corner block twice because his two prisms overlap there.",
+        "Sam should have subtracted 72 from 80 instead of adding.",
+        "Sam forgot to multiply by the 4 cm depth on the second prism.",
+        "Sam used 10 cm when the bottom length should be 10 + 3 = 13 cm."
+      ],
+      "answer": "Sam counted the 3 × 4 × 2 corner block twice because his two prisms overlap there.",
+      "hints": [
+        "Check whether the 10 × 4 × 2 bottom slab and the 3 × 4 × 6 left tower share any space.",
+        "The bottom 2 cm of the left tower sits inside the 10 × 4 × 2 bottom slab!"
+      ],
+      "solution": [
+        "The 10 × 4 × 2 bottom slab already includes the 3 × 4 × 2 bottom corner of the left tower.",
+        "The upper part sticking above the slab is only 6 − 2 = 4 cm tall, not 6 cm tall, so Sam double-counted 3 × 4 × 2 = 24 cm^3."
+      ],
+      "wrong": [
+        {
+          "answer": "Sam should have subtracted 72 from 80 instead of adding.",
+          "feedback": "The two parts of an L-shaped step are joined together, so you add non-overlapping pieces—Sam's mistake is that his pieces overlapped."
+        },
+        {
+          "answer": "Sam forgot to multiply by the 4 cm depth on the second prism.",
+          "feedback": "Sam did multiply by 4 in (3 × 4 × 6). Look at the height 6 cm of the left tower."
+        },
+        {
+          "answer": "Sam used 10 cm when the bottom length should be 10 + 3 = 13 cm.",
+          "feedback": "The bottom length is already given as 10 cm overall."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A rectangular wooden beam has a volume of 33 cubic feet. It is 5 1/2 feet long and 1 1/2 feet wide. How tall is the beam, in feet?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Multiply 5 1/2 × 1 1/2 first using improper fractions (11/2 × 3/2) or decimals (5.5 × 1.5).",
+        "Base area is 8.25 square feet. Divide 33 by 8.25."
+      ],
+      "solution": [
+        "Base area = 5.5 × 1.5 = 8.25 square feet (or 11/2 × 3/2 = 33/4).",
+        "Height = 33 ÷ (33/4) = 33 × 4/33 = 4 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "33 ÷ 5.5 = 6, which forgets to divide by the 1 1/2-foot width."
+        },
+        {
+          "answer": "22",
+          "feedback": "22 is 33 ÷ 1.5, which forgets the 5 1/2-foot length."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A metal machine part starts as a rectangular prism 6 1/2 inches long, 4 inches wide, and 3 inches tall. A rectangular channel 2 1/2 inches long, 4 inches wide, and 1 1/2 inches deep is cut all the way across the top, and a solid rectangular prism 2 inches long, 4 inches wide, and 1 1/4 inches tall is attached to one side. What is the final volume of the machine part, in cubic inches?",
+      "kind": "numeric",
+      "answer": "73",
+      "hints": [
+        "Find three separate volumes: the starting prism, the cut-out channel, and the attached prism.",
+        "Start: 6.5 × 4 × 3. Channel: 2.5 × 4 × 1.5. Attached piece: 2 × 4 × 1.25. Subtract the channel and add the attached piece."
+      ],
+      "solution": [
+        "Starting prism: 6.5 × 4 × 3 = 78 cubic inches.",
+        "Cutout channel: 2.5 × 4 × 1.5 = 15 cubic inches.",
+        "Attached prism: 2 × 4 × 1.25 = 10 cubic inches.",
+        "Final volume: 78 − 15 + 10 = 73 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "103",
+          "feedback": "The channel is cut OUT of the prism, so subtract 15 rather than adding it."
+        },
+        {
+          "answer": "53",
+          "feedback": "The extra prism is attached to the side, so add 10 rather than subtracting it."
+        },
+        {
+          "answer": "63",
+          "feedback": "63 is the volume after cutting the channel (78 − 15), before adding the attached 2 × 4 × 1.25 piece."
+        }
+      ]
+    }
+  ]
+}
