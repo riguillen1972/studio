@@ -1,0 +1,688 @@
+{
+  "version": 2,
+  "skill_id": "6.composite-polygons",
+  "title": "Area of composite polygons",
+  "hook": "You are helping paint an L-shaped backyard patio and a house-shaped club banner. Neither shape has a single area formula of its own, yet both are built out of rectangles and triangles you already know! How can slicing a weird polygon into pieces—or imagining a large rectangle with a cut-out—reveal its exact area?",
+  "goal": "I can find the area of composite polygons made of rectangles and triangles by adding parts together or subtracting a cut-out.",
+  "vocabulary": [
+    {
+      "term": "composite figure",
+      "meaning": "a 2D figure made by combining two or more simpler polygons, such as rectangles and triangles",
+      "example": "An L-shaped hallway is a composite figure made from two joined rectangles."
+    },
+    {
+      "term": "decompose",
+      "meaning": "to split a polygon into smaller non-overlapping rectangles or triangles whose areas you can calculate",
+      "example": "You can decompose a pentagon banner into one rectangle and one triangle."
+    },
+    {
+      "term": "cut-out",
+      "meaning": "a missing section removed from inside or from the corner of a larger shape",
+      "example": "A wall with a rectangular window has a rectangular cut-out."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A triangular garden flag has a base of 14 cm and a perpendicular height of 9 cm. What is its area, in square centimeters?",
+      "kind": "numeric",
+      "answer": "63",
+      "hints": [
+        "Use the triangle area formula: 1/2 × base × height.",
+        "Take half of 14 first (7), then multiply by 9."
+      ],
+      "solution": [
+        "Area = 1/2 × 14 × 9 = 7 × 9 = 63 square centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "126",
+          "feedback": "126 is base × height. Remember to multiply by 1/2 for a triangle."
+        },
+        {
+          "answer": "23",
+          "feedback": "Multiply base × height and take half, rather than adding 14 + 9."
+        }
+      ]
+    },
+    {
+      "question": "A trapezoid-shaped craft table has parallel bases of 8 feet and 12 feet, and a perpendicular height of 5 feet. What is its area, in square feet?",
+      "kind": "numeric",
+      "answer": "50",
+      "hints": [
+        "Area of a trapezoid = 1/2 × (b1 + b2) × h.",
+        "Add the two parallel bases (8 + 12 = 20), take half, and multiply by 5."
+      ],
+      "solution": [
+        "Average of the bases: (8 + 12) ÷ 2 = 20 ÷ 2 = 10 feet.",
+        "Area = 10 × 5 = 50 square feet."
+      ],
+      "wrong": [
+        {
+          "answer": "100",
+          "feedback": "Remember to multiply by 1/2 (divide by 2) after adding the two parallel bases."
+        },
+        {
+          "answer": "40",
+          "feedback": "40 uses only the 8-foot base. Add both parallel bases (8 + 12) before dividing by 2."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Decomposing L-shapes into rectangles",
+      "read": [
+        "An L-shaped floor or patio is a **composite figure** made of two rectangles meeting at right angles. To find its area, **decompose** it by drawing one straight line across to split it into **two non-overlapping rectangles**.",
+        "Often, one piece's length or width is not written directly. Use the **full outer edge minus the opposite parallel segment** to find the missing side before multiplying—that keeps you from accidentally overlapping the corner!",
+        "You can split an L-shape either vertically or horizontally. Both splits give the exact same total area."
+      ],
+      "model": {
+        "caption": "Two ways to split an L-shape (full bottom 12 ft, full left 9 ft, top ledge 5 ft, right edge 5 ft)",
+        "rows": [
+          ["Split direction", "Piece 1", "Piece 2", "Total area"],
+          ["Vertical split", "5 ft × 9 ft = 45 sq ft", "(12 − 5) ft × 5 ft = 7 × 5 = 35 sq ft", "45 + 35 = 80 sq ft"],
+          ["Horizontal split", "5 ft × (9 − 5) ft = 5 × 4 = 20 sq ft", "12 ft × 5 ft = 60 sq ft", "20 + 60 = 80 sq ft"]
+        ]
+      },
+      "example": {
+        "problem": "An L-shaped craft table is made of two rectangles meeting at right angles. Its full bottom edge is 12 feet and its full left edge is 9 feet. Its top horizontal edge is 5 feet wide, and its right vertical edge is 5 feet tall. Find its area.",
+        "steps": [
+          {
+            "say": "Draw a vertical line straight down from the end of the 5-foot top edge to split the L into a left rectangle and a right rectangle.",
+            "why": "Slicing along one seam creates two non-overlapping rectangles."
+          },
+          {
+            "say": "Find the left rectangle's area: 5 ft wide × 9 ft tall = 45 sq ft.",
+            "why": "The left piece runs the full 9-foot height."
+          },
+          {
+            "say": "Find the missing width of the right rectangle: 12 ft − 5 ft = 7 ft. Then find its area: 7 ft × 5 ft = 35 sq ft.",
+            "why": "Subtracting the 5-foot top edge from the 12-foot bottom edge keeps us from double-counting the bottom-left corner."
+          },
+          {
+            "say": "Add both parts together: 45 + 35 = 80.",
+            "why": "The total area of a composite figure is the sum of its non-overlapping parts."
+          }
+        ],
+        "answer": "80 square feet"
+      },
+      "try_it": [
+        {
+          "question": "An L-shaped hallway is made by joining a rectangle that is 11 meters long and 3 meters wide to a second non-overlapping rectangle that is 6 meters long and 4 meters wide. What is the total area, in square meters?",
+          "kind": "numeric",
+          "answer": "57",
+          "hints": [
+            "Find the area of each non-overlapping rectangle separately.",
+            "Multiply 11 × 3 and 6 × 4, then add both products."
+          ],
+          "solution": [
+            "First rectangle: 11 × 3 = 33 sq m.",
+            "Second rectangle: 6 × 4 = 24 sq m.",
+            "Total area: 33 + 24 = 57 square meters."
+          ],
+          "wrong": [
+            {
+              "answer": "33",
+              "feedback": "33 is only the first rectangle. Don't forget to add the 6 m × 4 m rectangle."
+            },
+            {
+              "answer": "77",
+              "feedback": "77 multiplies 11 × 7, which includes empty space outside the L-shape. Find each piece separately and add."
+            }
+          ]
+        },
+        {
+          "question": "An L-shaped bedroom rug has a full bottom edge of 10 feet and a full left edge of 8 feet. Its top horizontal edge is 4 feet wide, and its right vertical edge is 3 feet tall. What is the area of the rug, in square feet?",
+          "kind": "numeric",
+          "answer": "50",
+          "hints": [
+            "Split vertically into a tall left piece (4 ft × 8 ft) and a lower right piece.",
+            "The lower right piece is 3 ft tall, and its width is 10 − 4 = 6 ft."
+          ],
+          "solution": [
+            "Left rectangle: 4 × 8 = 32 sq ft.",
+            "Right rectangle width: 10 − 4 = 6 ft. Area: 6 × 3 = 18 sq ft.",
+            "Total area: 32 + 18 = 50 square feet."
+          ],
+          "wrong": [
+            {
+              "answer": "80",
+              "feedback": "80 is the full 10 × 8 outer rectangle, which counts the missing upper-right corner too."
+            },
+            {
+              "answer": "62",
+              "feedback": "Using 10 × 3 for the right piece double-counts the bottom-left 4 × 3 corner. Subtract 4 from 10 to get the right piece's width."
+            },
+            {
+              "answer": "44",
+              "feedback": "Check the width of the lower right piece: it is 10 − 4 = 6 feet wide, not 4 feet."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you split an L-shape, subtract parallel sides to find the missing edge so you never count the corner twice!"
+    },
+    {
+      "heading": "Figures made of rectangles and triangles",
+      "read": [
+        "House fronts, arrows, and pennants combine **rectangles and triangles**. Draw a line along the seam where the rectangle meets the triangle, find each part's area, and add them.",
+        "Two measurements need extra care on the triangle: **its base** (check whether it shares an edge of the rectangle or sticks out wider) and **its perpendicular height**.",
+        "When a problem gives the **total height** of the whole shape from bottom to peak, subtract the rectangle's height from the total height to get the triangle's height alone."
+      ],
+      "model": {
+        "caption": "Finding the parts of a house-shaped pentagon (rectangle w × h_rect, total height H)",
+        "rows": [
+          ["Part", "Measurements to use", "Formula"],
+          ["Bottom rectangle", "width w, height h_rect", "w × h_rect"],
+          ["Top triangle", "base = w, height = H − h_rect", "1/2 × w × (H − h_rect)"]
+        ]
+      },
+      "example": {
+        "problem": "The front of a wooden birdhouse is a rectangle topped by a triangle sharing its top edge. The rectangle is 8 inches wide and 10 inches tall. From the very bottom of the birdhouse to the top peak of the triangle is 16 inches. Find the total area.",
+        "steps": [
+          {
+            "say": "Find the rectangle's area: 8 in × 10 in = 80 sq in.",
+            "why": "Start with the bottom rectangular section."
+          },
+          {
+            "say": "Find the triangle's base and height: base = 8 in, and height = 16 − 10 = 6 in.",
+            "why": "The triangle sits directly on top of the 8-inch rectangle, and its height is the extra distance above the 10-inch rectangle."
+          },
+          {
+            "say": "Find the triangle's area: 1/2 × 8 × 6 = 24 sq in.",
+            "why": "Use 1/2 × base × height for the triangle."
+          },
+          {
+            "say": "Add the two parts: 80 + 24 = 104.",
+            "why": "Combining both non-overlapping pieces gives the total area."
+          }
+        ],
+        "answer": "104 square inches"
+      },
+      "try_it": [
+        {
+          "question": "A team banner is shaped like a rectangle with a triangle attached to its right side. The rectangle is 9 feet long and 6 feet tall. The triangle shares the full 6-foot vertical edge as its base and extends 4 feet to the right. What is the total area, in square feet?",
+          "kind": "numeric",
+          "answer": "66",
+          "hints": [
+            "Find the rectangle (9 × 6) and the triangle (1/2 × base × height) separately.",
+            "The triangle's base is the 6-foot shared edge, and its height is 4 feet."
+          ],
+          "solution": [
+            "Rectangle area: 9 × 6 = 54 sq ft.",
+            "Triangle area: 1/2 × 6 × 4 = 12 sq ft.",
+            "Total area: 54 + 12 = 66 square feet."
+          ],
+          "wrong": [
+            {
+              "answer": "78",
+              "feedback": "Check the triangle: multiply 6 × 4 by 1/2 for the triangle's area."
+            },
+            {
+              "answer": "54",
+              "feedback": "54 is only the rectangle. Add the triangle on the right side too."
+            },
+            {
+              "answer": "72",
+              "feedback": "The triangle attaches to the 6-foot vertical edge, so its base is 6 feet, not 9 feet."
+            }
+          ]
+        },
+        {
+          "question": "A wooden arrow sign is made of a rectangular shaft that is 14 cm long and 4 cm tall, attached cleanly to a triangular arrowhead whose base is 10 cm tall and whose perpendicular height (from base to tip) is 6 cm. What is the total area of the sign, in square centimeters?",
+          "kind": "numeric",
+          "answer": "86",
+          "hints": [
+            "Notice that the arrowhead's base (10 cm) is wider than the shaft (4 cm)—use 10 cm as the triangle's base.",
+            "Find 14 × 4 for the shaft and 1/2 × 10 × 6 for the arrowhead, then add."
+          ],
+          "solution": [
+            "Rectangular shaft: 14 × 4 = 56 sq cm.",
+            "Triangular arrowhead: 1/2 × 10 × 6 = 30 sq cm.",
+            "Total area: 56 + 30 = 86 square centimeters."
+          ],
+          "wrong": [
+            {
+              "answer": "116",
+              "feedback": "Remember to multiply by 1/2 when finding the area of the triangular arrowhead."
+            },
+            {
+              "answer": "68",
+              "feedback": "The arrowhead overhangs the shaft—the problem gives the triangle's base as 10 cm, not 4 cm."
+            },
+            {
+              "answer": "56",
+              "feedback": "56 is only the rectangular shaft. Add the triangular arrowhead too."
+            }
+          ]
+        }
+      ],
+      "mentor": "Check the triangle's base and height before multiplying—especially when the problem gives a total height or an overhanging arrowhead!"
+    },
+    {
+      "heading": "Subtracting a cut-out",
+      "read": [
+        "Sometimes breaking a figure into tiny pieces takes extra work. When a shape looks like a **big rectangle with a piece removed**—like a wall with a window, a picture frame, or a card with a snipped corner—use **subtraction** instead!",
+        "Find the area of the **whole outer rectangle**, find the area of each **cut-out** (rectangle or triangle), and subtract: `Remaining area = Outer area − Cut-out area`.",
+        "This cut-out method even works on L-shapes! You can imagine the whole outer rectangle and subtract the missing corner rectangle."
+      ],
+      "model": {
+        "caption": "Adding pieces vs. subtracting a cut-out (10 cm × 6 cm rectangle with a 4 cm × 3 cm corner triangle cut off)",
+        "rows": [
+          ["Step", "Calculation", "Result"],
+          ["1. Whole outer rectangle", "10 × 6", "60 sq cm"],
+          ["2. Cut-out triangle", "1/2 × 4 × 3", "6 sq cm"],
+          ["3. Subtract cut-out", "60 − 6", "54 sq cm remaining"]
+        ]
+      },
+      "example": {
+        "problem": "A classroom wall is 14 feet wide and 9 feet tall. Centered on the wall is a rectangular bulletin board that is 6 feet wide and 4 feet tall. How many square feet of wall space surround the bulletin board?",
+        "steps": [
+          {
+            "say": "Find the area of the whole wall: 14 × 9 = 126 sq ft.",
+            "why": "Start with the full outer rectangle before removing the cut-out."
+          },
+          {
+            "say": "Find the area of the bulletin board cut-out: 6 × 4 = 24 sq ft.",
+            "why": "The bulletin board covers space that is not painted wall."
+          },
+          {
+            "say": "Subtract the cut-out from the whole wall: 126 − 24 = 102.",
+            "why": "Removing the bulletin board's area leaves the surrounding wall area."
+          }
+        ],
+        "answer": "102 square feet"
+      },
+      "try_it": [
+        {
+          "question": "A rectangular sheet of poster board is 18 inches by 12 inches. You cut out a square hole with 5-inch sides from the middle. What is the area of the remaining poster board, in square inches?",
+          "kind": "numeric",
+          "answer": "191",
+          "hints": [
+            "Find the outer rectangle (18 × 12) and the square hole (5 × 5).",
+            "Subtract the square hole's area from the outer rectangle's area."
+          ],
+          "solution": [
+            "Outer poster board: 18 × 12 = 216 sq in.",
+            "Square cut-out: 5 × 5 = 25 sq in.",
+            "Remaining area: 216 − 25 = 191 square inches."
+          ],
+          "wrong": [
+            {
+              "answer": "241",
+              "feedback": "Because a hole is cut OUT of the poster board, subtract 25 instead of adding it."
+            },
+            {
+              "answer": "211",
+              "feedback": "5 inches is only the side length of the square hole. Find the square's area (5 × 5) before subtracting."
+            },
+            {
+              "answer": "196",
+              "feedback": "Subtract the area of the 5 × 5 square (25), not its perimeter (20)."
+            }
+          ]
+        },
+        {
+          "question": "A rectangular metal plate is 12 cm long and 8 cm wide. A right-triangle corner with legs of 4 cm and 3 cm is cut off from one corner. What is the area of the remaining metal plate, in square centimeters?",
+          "kind": "numeric",
+          "answer": "90",
+          "hints": [
+            "First find the whole 12 × 8 rectangle.",
+            "Find the area of the cut-off right triangle (1/2 × 4 × 3) and subtract it."
+          ],
+          "solution": [
+            "Whole rectangle: 12 × 8 = 96 sq cm.",
+            "Cut-off triangle: 1/2 × 4 × 3 = 6 sq cm.",
+            "Remaining plate: 96 − 6 = 90 square centimeters."
+          ],
+          "wrong": [
+            {
+              "answer": "84",
+              "feedback": "Check the cut-off triangle: multiply 4 × 3 by 1/2 before subtracting from 96."
+            },
+            {
+              "answer": "102",
+              "feedback": "The corner triangle was cut OFF, so subtract its area instead of adding."
+            }
+          ]
+        }
+      ],
+      "mentor": "Anytime you see a border, frame, window, or snipped corner, think subtraction: big outer area minus the cut-out!"
+    }
+  ],
+  "mistake": {
+    "problem": "Devon found the area of a house-shaped pentagon made of a 10 cm wide by 6 cm tall rectangle with a triangle on top. The total height from the bottom of the rectangle to the tip of the triangle is 11 cm.",
+    "work": [
+      "Rectangle: 10 × 6 = 60 sq cm",
+      "Triangle: 1/2 × 10 × 11 = 55 sq cm",
+      "Total area: 60 + 55 = 115 sq cm"
+    ],
+    "what_went_wrong": "Devon used the total height (11 cm) as the height of the triangle! That counts the 6 cm rectangle height twice.",
+    "fix": "Subtract the rectangle's height from the total height to find the triangle's height: 11 − 6 = 5 cm. Then the triangle is 1/2 × 10 × 5 = 25 sq cm, and the total area is 60 + 25 = 85 square centimeters."
+  },
+  "summary": [
+    "To find the area of a composite polygon by adding, decompose it into non-overlapping rectangles and triangles, and subtract parallel edges to find any missing side lengths.",
+    "When a triangle sits on top of a rectangle and you are given the total height, subtract the rectangle's height to find the triangle's height alone.",
+    "When a figure has a hole, border, or snipped corner, find the whole outer rectangle's area and subtract the cut-out area."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "An L-shaped polygon has a full bottom edge of 14 cm and a full left edge of 10 cm. Its top horizontal edge is 6 cm wide, and its right vertical edge is 4 cm tall. What is its area, in square centimeters?",
+      "kind": "numeric",
+      "answer": "92",
+      "hints": [
+        "Split vertically into a tall left rectangle (6 cm × 10 cm) and a lower right rectangle.",
+        "The lower right rectangle has width 14 − 6 = 8 cm and height 4 cm."
+      ],
+      "solution": [
+        "Left rectangle: 6 × 10 = 60 sq cm.",
+        "Right rectangle width: 14 − 6 = 8 cm. Area: 8 × 4 = 32 sq cm.",
+        "Total area: 60 + 32 = 92 square centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "140",
+          "feedback": "140 is the full 14 × 10 outer rectangle. Subtract the missing upper-right corner."
+        },
+        {
+          "answer": "116",
+          "feedback": "60 + (14 × 4) double-counts the bottom-left corner. Subtract 6 from 14 to get the width of the right piece."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A pentagon sign is made of a rectangle 12 inches wide and 7 inches tall, with a triangle sitting directly on its top 12-inch edge. The total height from the bottom of the sign to the peak of the triangle is 13 inches. What is the total area, in square inches?",
+      "kind": "numeric",
+      "answer": "120",
+      "hints": [
+        "First find the triangle's height alone: 13 − 7.",
+        "Find the rectangle (12 × 7) and the triangle (1/2 × 12 × 6), then add."
+      ],
+      "solution": [
+        "Rectangle area: 12 × 7 = 84 sq in.",
+        "Triangle height: 13 − 7 = 6 in. Triangle area: 1/2 × 12 × 6 = 36 sq in.",
+        "Total area: 84 + 36 = 120 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "162",
+          "feedback": "13 inches is the TOTAL height from bottom to peak, not the triangle's height alone. Subtract 7 from 13 first."
+        },
+        {
+          "answer": "156",
+          "feedback": "Remember to multiply by 1/2 when finding the triangle's area (1/2 × 12 × 6)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A rectangular wall panel is 15 feet wide and 9 feet tall, with a rectangular window cut out that measures 5 feet wide by 3.5 feet tall. What is the area of the panel around the window, in square feet?",
+      "kind": "numeric",
+      "answer": "117.5",
+      "hints": [
+        "Find the whole wall panel (15 × 9) and the cut-out window (5 × 3.5).",
+        "Subtract the window area from 135."
+      ],
+      "solution": [
+        "Whole panel: 15 × 9 = 135 sq ft.",
+        "Window cut-out: 5 × 3.5 = 17.5 sq ft.",
+        "Remaining area: 135 − 17.5 = 117.5 square feet."
+      ],
+      "wrong": [
+        {
+          "answer": "152.5",
+          "feedback": "The window is cut OUT of the panel, so subtract 17.5 instead of adding it."
+        },
+        {
+          "answer": "135",
+          "feedback": "135 is the whole panel before removing the window cut-out."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A rocket-fin shape is made of a rectangle 8 cm long and 5 cm wide, with two identical right triangles attached—one to each 5-cm end. Each triangle shares the 5-cm edge as its base and has a perpendicular height of 3 cm sticking outward. What is the total area, in square centimeters?",
+      "kind": "numeric",
+      "answer": "55",
+      "hints": [
+        "Find the middle rectangle (8 × 5) and one triangle (1/2 × 5 × 3).",
+        "There are TWO identical triangles—multiply one triangle's area by 2, then add to 40."
+      ],
+      "solution": [
+        "Middle rectangle: 8 × 5 = 40 sq cm.",
+        "One triangle: 1/2 × 5 × 3 = 7.5 sq cm.",
+        "Two triangles: 2 × 7.5 = 15 sq cm.",
+        "Total area: 40 + 15 = 55 square centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "47.5",
+          "feedback": "47.5 adds only one triangle. Remember there is a triangle attached to EACH 5-cm end."
+        },
+        {
+          "answer": "70",
+          "feedback": "Remember the 1/2 in each triangle's area: two triangles of base 5 and height 3 together make 5 × 3 = 15, not 30."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A wooden photo frame has outer dimensions of 11 inches by 14 inches, and a rectangular inner opening of 8 inches by 10 inches for the photo. What is the area of the wood border, in square inches?",
+      "kind": "numeric",
+      "answer": "74",
+      "hints": [
+        "Use the cut-out method: outer rectangle area minus inner opening area.",
+        "Multiply 11 × 14 and 8 × 10, then subtract."
+      ],
+      "solution": [
+        "Outer frame rectangle: 11 × 14 = 154 sq in.",
+        "Inner photo opening: 8 × 10 = 80 sq in.",
+        "Wood border area: 154 − 80 = 74 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "234",
+          "feedback": "Subtract the inner photo opening from the outer rectangle rather than adding them."
+        },
+        {
+          "answer": "154",
+          "feedback": "154 includes the empty opening in the middle. Subtract the 8 × 10 opening."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A garden patio is L-shaped: its full bottom edge is 16 feet, its full left edge is 10 feet, its top horizontal edge is 6 feet, and its right vertical edge is 4 feet. Paver stones cost $3 per square foot. How much will it cost, in dollars, to cover the patio?",
+      "kind": "numeric",
+      "answer": "300",
+      "hints": [
+        "First find the patio's area by splitting it into two rectangles (for example, 6 × 10 and (16 − 6) × 4).",
+        "Once you have the area in square feet, multiply by $3 per square foot."
+      ],
+      "solution": [
+        "Left rectangle: 6 × 10 = 60 sq ft.",
+        "Right rectangle: (16 − 6) × 4 = 10 × 4 = 40 sq ft.",
+        "Total patio area: 60 + 40 = 100 sq ft.",
+        "Total cost: 100 × $3 = $300."
+      ],
+      "wrong": [
+        {
+          "answer": "100",
+          "feedback": "100 is the patio's area in square feet. Multiply by $3 per square foot to find the cost."
+        },
+        {
+          "answer": "480",
+          "feedback": "480 uses the full 16 × 10 outer rectangle before subtracting the missing corner."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A living room wall is 15 feet wide and 8 feet tall. It has a rectangular doorway that is 3 feet wide by 7 feet tall, plus a square window that is 4 feet on each side. How many square feet of wall remain to be painted?",
+      "kind": "numeric",
+      "answer": "83",
+      "hints": [
+        "Find the whole wall (15 × 8), then find both cut-outs: the doorway (3 × 7) and the square window (4 × 4).",
+        "Subtract both cut-outs from 120."
+      ],
+      "solution": [
+        "Whole wall: 15 × 8 = 120 sq ft.",
+        "Doorway cut-out: 3 × 7 = 21 sq ft.",
+        "Square window cut-out: 4 × 4 = 16 sq ft.",
+        "Wall to paint: 120 − 21 − 16 = 83 square feet."
+      ],
+      "wrong": [
+        {
+          "answer": "99",
+          "feedback": "99 subtracted only the doorway. Remember to subtract the 4 × 4 square window too."
+        },
+        {
+          "answer": "104",
+          "feedback": "104 subtracted only the window. Remember to subtract the 3 × 7 doorway too."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "When finding the area of an L-shaped polygon by splitting it vertically into two rectangles, why do you subtract the top width from the full bottom width before multiplying?",
+      "kind": "multiple_choice",
+      "choices": [
+        "So the two rectangles do not overlap and count the bottom corner twice.",
+        "Because rectangles can never share an edge of the same height.",
+        "To turn the two rectangles into a triangle.",
+        "Because the bottom edge is always twice as long as the top edge."
+      ],
+      "answer": "So the two rectangles do not overlap and count the bottom corner twice.",
+      "hints": [
+        "Imagine using the full bottom width for the right piece while also using the full height for the left piece.",
+        "Which corner would belong to both rectangles?"
+      ],
+      "solution": [
+        "The left rectangle already covers the left portion of the bottom edge, so subtracting its width from the full bottom gives the remaining width of the right rectangle without any overlap."
+      ],
+      "wrong": [
+        {
+          "answer": "Because rectangles can never share an edge of the same height.",
+          "feedback": "Two rectangles can share any edge length—the goal is avoiding overlap."
+        },
+        {
+          "answer": "To turn the two rectangles into a triangle.",
+          "feedback": "An L-shape decomposes into two rectangles, not a triangle."
+        },
+        {
+          "answer": "Because the bottom edge is always twice as long as the top edge.",
+          "feedback": "L-shapes can have any widths; subtracting works for every size."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which expression gives the area of a 12 cm by 8 cm rectangle that has a triangular notch (base 6 cm, height 4 cm) cut out of one side?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(12 × 8) − (1/2 × 6 × 4)",
+        "(12 × 8) + (1/2 × 6 × 4)",
+        "(12 × 8) − (6 × 4)",
+        "1/2 × (12 × 8) − (6 × 4)"
+      ],
+      "answer": "(12 × 8) − (1/2 × 6 × 4)",
+      "hints": [
+        "A notch is removed from the rectangle, so subtract its area.",
+        "Remember the area of a triangle is 1/2 × base × height."
+      ],
+      "solution": [
+        "Start with the whole rectangle (12 × 8) and subtract the triangular cut-out (1/2 × 6 × 4)."
+      ],
+      "wrong": [
+        {
+          "answer": "(12 × 8) + (1/2 × 6 × 4)",
+          "feedback": "Adding would stick a triangle onto the outside instead of cutting a notch out."
+        },
+        {
+          "answer": "(12 × 8) − (6 × 4)",
+          "feedback": "6 × 4 would subtract a rectangle, not a triangle. Include the 1/2 for the triangle."
+        },
+        {
+          "answer": "1/2 × (12 × 8) − (6 × 4)",
+          "feedback": "The outer shape is a full rectangle (12 × 8), and the cut-out is the triangle (1/2 × 6 × 4)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A parallelogram-shaped floor tile has a base of 15 cm, a slanted side of 9 cm, and a perpendicular height of 7 cm. What is its area, in square centimeters?",
+      "kind": "numeric",
+      "answer": "105",
+      "hints": [
+        "Use the base and the perpendicular height—ignore the slanted side.",
+        "Multiply 15 × 7."
+      ],
+      "solution": [
+        "Area = b × h = 15 × 7 = 105 square centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "135",
+          "feedback": "9 cm is the slanted side, not the perpendicular height. Use 7 cm instead."
+        },
+        {
+          "answer": "52.5",
+          "feedback": "Dividing by 2 is for triangles. A parallelogram's area is base × perpendicular height."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A trapezoid has parallel bases of 7.5 meters and 12.5 meters, and a perpendicular height of 4 meters. What is its area, in square meters?",
+      "kind": "numeric",
+      "answer": "40",
+      "hints": [
+        "Add the two parallel bases first: 7.5 + 12.5.",
+        "Take half of 20 (which is 10), then multiply by the height 4."
+      ],
+      "solution": [
+        "Sum of parallel bases: 7.5 + 12.5 = 20 m.",
+        "Area = 1/2 × 20 × 4 = 10 × 4 = 40 square meters."
+      ],
+      "wrong": [
+        {
+          "answer": "80",
+          "feedback": "Remember the 1/2 in the trapezoid area formula: 1/2 × (b1 + b2) × h."
+        },
+        {
+          "answer": "20",
+          "feedback": "20 is the sum of the two bases. Take half and multiply by the 4-meter height."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A rectangular school stage backdrop is 18 feet wide and 10 feet tall. Two matching right-triangle corner sections (each with legs of 4 feet and 5 feet) are cut away from the top corners, and a rectangular doorway 4 feet wide and 7 feet tall is cut out of the bottom. How many square feet of painted backdrop remain?",
+      "kind": "numeric",
+      "answer": "132",
+      "hints": [
+        "Start with the full 18 × 10 backdrop, then find the area of the two cut-off corner triangles and the doorway.",
+        "Full backdrop = 180 sq ft. Two triangles = 2 × (1/2 × 4 × 5) = 20 sq ft. Doorway = 4 × 7 = 28 sq ft. Subtract both from 180."
+      ],
+      "solution": [
+        "Full backdrop: 18 × 10 = 180 sq ft.",
+        "Two cut-off triangles: 2 × (1/2 × 4 × 5) = 2 × 10 = 20 sq ft.",
+        "Doorway cut-out: 4 × 7 = 28 sq ft.",
+        "Remaining backdrop: 180 − 20 − 28 = 132 square feet."
+      ],
+      "wrong": [
+        {
+          "answer": "142",
+          "feedback": "142 subtracted only one corner triangle instead of both matching corner triangles."
+        },
+        {
+          "answer": "112",
+          "feedback": "Check the two triangles: 2 × (1/2 × 4 × 5) = 20 sq ft, not 40 sq ft."
+        }
+      ]
+    }
+  ]
+}

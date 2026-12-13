@@ -1,0 +1,677 @@
+{
+  "version": 2,
+  "skill_id": "6.volume-prisms",
+  "title": "Volume of prisms with fractional edges",
+  "hook": "You are building a raised vegetable garden bed that is 4 1/2 feet long, 2 1/2 feet wide, and 1 1/3 feet deep. Potting soil is sold by the cubic foot, and the edges are not whole numbers. How do we find the exact volume when the edges are fractions or decimals—and how can we work backward to find a missing edge if we already know the volume?",
+  "goal": "I can find the volume of rectangular prisms with fractional or decimal edge lengths, and find a missing edge length when given the volume.",
+  "vocabulary": [
+    {
+      "term": "volume",
+      "meaning": "the amount of 3D space inside a solid figure, measured in cubic units",
+      "example": "A prism that is 3 inches by 2 inches by 4 inches has a volume of 24 cubic inches."
+    },
+    {
+      "term": "rectangular prism",
+      "meaning": "a 3D box whose 6 faces are all rectangles",
+      "example": "A shoebox, a brick, and a raised garden bed are rectangular prisms."
+    },
+    {
+      "term": "cubic unit",
+      "meaning": "a cube with edge length 1 unit used to measure volume",
+      "example": "1 cubic foot is a cube that is 1 ft long, 1 ft wide, and 1 ft tall."
+    },
+    {
+      "term": "improper fraction",
+      "meaning": "a fraction whose numerator is greater than or equal to its denominator",
+      "example": "Rewrite the mixed number 2 1/2 as the improper fraction 5/2 before multiplying."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A rectangular storage bin is 8 inches long, 5 inches wide, and 6 inches tall. What is its volume, in cubic inches?",
+      "kind": "numeric",
+      "answer": "240",
+      "hints": [
+        "Use the volume formula V = length × width × height.",
+        "Multiply 8 × 5 = 40 first, then multiply 40 × 6."
+      ],
+      "solution": [
+        "V = l × w × h = 8 × 5 × 6.",
+        "8 × 5 = 40, and 40 × 6 = 240 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "19",
+          "feedback": "Multiply the three edge lengths together instead of adding 8 + 5 + 6."
+        },
+        {
+          "answer": "236",
+          "feedback": "236 is the surface area of the outside faces. Volume multiplies length × width × height."
+        }
+      ]
+    },
+    {
+      "question": "What is 3/4 × 2/5? Write your answer as a fraction.",
+      "kind": "numeric",
+      "answer": "3/10",
+      "hints": [
+        "Multiply numerators together and denominators together.",
+        "(3 × 2) / (4 × 5) = 6/20, then simplify by dividing top and bottom by 2."
+      ],
+      "solution": [
+        "3/4 × 2/5 = (3 × 2) / (4 × 5) = 6/20.",
+        "Divide numerator and denominator by 2: 6/20 = 3/10."
+      ],
+      "wrong": [
+        {
+          "answer": "5/9",
+          "feedback": "Multiply straight across (3 × 2 and 4 × 5) instead of adding numerators and denominators."
+        },
+        {
+          "answer": "15/8",
+          "feedback": "Keep-Change-Flip is for division. For multiplication, multiply straight across without flipping 2/5."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Volume with fraction and mixed-number edges",
+      "read": [
+        "You already know `V = l × w × h` for whole numbers. The great news is that **the exact same formula works for fractions and mixed numbers**! Imagine packing a box with tiny `1/2`-inch or `1/4`-inch cubes—multiplying `l × w × h` gives the exact volume in full cubic units.",
+        "When any edge is a **mixed number**, first **rewrite it as an improper fraction** (`whole × denominator + numerator` over the denominator). Never multiply the whole parts and fraction parts separately—that leaves out part of the box!",
+        "Next, multiply all three numerators together and all three denominators together (simplifying common factors before multiplying makes the arithmetic cleaner), then simplify."
+      ],
+      "model": {
+        "caption": "Rewriting mixed numbers as improper fractions before multiplying",
+        "rows": [
+          ["Mixed number", "How to convert", "Improper fraction"],
+          ["1 1/2", "(1 × 2 + 1) / 2", "3/2"],
+          ["2 1/4", "(2 × 4 + 1) / 4", "9/4"],
+          ["1 1/3", "(1 × 3 + 1) / 3", "4/3"],
+          ["4 1/2", "(4 × 2 + 1) / 2", "9/2"]
+        ]
+      },
+      "example": {
+        "problem": "A raised vegetable garden bed is 4 1/2 feet long, 2 1/2 feet wide, and 1 1/3 feet deep. How many cubic feet of potting soil fill it to the top?",
+        "steps": [
+          {
+            "say": "Rewrite each mixed number as an improper fraction: 4 1/2 = 9/2, 2 1/2 = 5/2, and 1 1/3 = 4/3.",
+            "why": "Mixed numbers must be converted to improper fractions before multiplying."
+          },
+          {
+            "say": "Set up V = l × w × h: V = 9/2 × 5/2 × 4/3.",
+            "why": "Volume equals length times width times height, even with fractions."
+          },
+          {
+            "say": "Multiply numerators and denominators: (9 × 5 × 4) / (2 × 2 × 3) = 180 / 12.",
+            "why": "Multiply straight across top and bottom (or cancel 4 with 2 × 2 and divide 9 by 3 first)."
+          },
+          {
+            "say": "Divide 180 ÷ 12 = 15.",
+            "why": "Simplifying gives the volume in cubic feet."
+          }
+        ],
+        "answer": "15 cubic feet"
+      },
+      "try_it": [
+        {
+          "question": "A rectangular prism is 3/4 meter long, 2/3 meter wide, and 4/5 meter tall. What is its volume, in cubic meters?",
+          "kind": "numeric",
+          "answer": "2/5",
+          "hints": [
+            "Multiply the three fractions: 3/4 × 2/3 × 4/5.",
+            "(3 × 2 × 4) / (4 × 3 × 5) = 24/60. Divide top and bottom by 12."
+          ],
+          "solution": [
+            "V = 3/4 × 2/3 × 4/5 = (3 × 2 × 4) / (4 × 3 × 5) = 24/60.",
+            "Divide top and bottom by 12: 24/60 = 2/5 cubic meter."
+          ],
+          "wrong": [
+            {
+              "answer": "3/4",
+              "feedback": "Multiply the fractions instead of adding numerators and denominators."
+            },
+            {
+              "answer": "1/5",
+              "feedback": "Check the numerator product: 3 × 2 × 4 = 24, and divide 24/60 by 12 top and bottom to simplify."
+            }
+          ]
+        },
+        {
+          "question": "A wooden planter box is 2 1/2 feet long, 1 1/2 feet wide, and 2 feet tall. What is its volume, in cubic feet?",
+          "kind": "numeric",
+          "answer": "7 1/2",
+          "hints": [
+            "Convert 2 1/2 to 5/2 and 1 1/2 to 3/2, and write 2 as 2/1.",
+            "Multiply 5/2 × 3/2 × 2/1."
+          ],
+          "solution": [
+            "2 1/2 = 5/2, 1 1/2 = 3/2, and 2 = 2/1.",
+            "V = 5/2 × 3/2 × 2/1 = 30/4 = 15/2 = 7 1/2 (or 7.5) cubic feet."
+          ],
+          "wrong": [
+            {
+              "answer": "4 1/2",
+              "feedback": "Convert both mixed numbers to improper fractions first instead of multiplying whole numbers and fractions separately."
+            },
+            {
+              "answer": "15",
+              "feedback": "Check the denominator: 2 × 2 × 1 = 4, so 30/4 is 15/2, not 15."
+            }
+          ]
+        }
+      ],
+      "mentor": "Converting mixed numbers to improper fractions first is the golden rule here—it keeps every piece of the box in your product!"
+    },
+    {
+      "heading": "Volume with decimal edges",
+      "read": [
+        "Science labs, packages, and recipes often measure edges in **decimals** instead of fractions. You still use `V = l × w × h` (or `V = B × h`, where `B = l × w` is the **area of the base**).",
+        "To keep the decimal point in the right spot, first **estimate by rounding** each edge to a whole number. Then multiply as whole numbers and count the **total number of decimal places** across all three numbers.",
+        "Always compare your exact answer with your estimate—that catches a misplaced decimal point right away."
+      ],
+      "model": {
+        "caption": "Estimating first keeps the decimal point in the right place",
+        "rows": [
+          ["Dimensions", "Whole-number estimate", "Exact volume"],
+          ["3.5 × 2.4 × 1.5", "4 × 2 × 2 = 16", "12.6 (near 16, not 1.26 or 126)"],
+          ["4.5 × 3.2 × 2.5", "4 × 3 × 3 = 36", "36 (exact match to estimate!)"]
+        ]
+      },
+      "example": {
+        "problem": "A rectangular spice tin is 4.5 cm long, 3.2 cm wide, and 2.5 cm tall. Find its volume.",
+        "steps": [
+          {
+            "say": "Estimate first: 4.5 × 3.2 × 2.5 is roughly 4 × 3 × 3 = 36 cubic cm.",
+            "why": "An estimate tells us the answer should be in the thirties."
+          },
+          {
+            "say": "Find the base area B = 4.5 × 3.2: 45 × 32 = 1,440, and with 2 decimal places that is 14.4 sq cm.",
+            "why": "Multiplying two edges at a time breaks the arithmetic into two clean steps."
+          },
+          {
+            "say": "Multiply by the height: 14.4 × 2.5. Since 144 × 25 = 3,600 and there are 2 decimal places, V = 36.00 = 36.",
+            "why": "36 matches our estimate, so the decimal point is in the right spot."
+          }
+        ],
+        "answer": "36 cubic centimeters"
+      },
+      "try_it": [
+        {
+          "question": "A rectangular prism is 4.5 cm long, 2 cm wide, and 1.6 cm tall. What is its volume, in cubic centimeters?",
+          "kind": "numeric",
+          "answer": "14.4",
+          "hints": [
+            "Multiply the easier pair first: 4.5 × 2 = 9.",
+            "Now multiply 9 × 1.6 (think 9 × 16, then place 1 decimal place)."
+          ],
+          "solution": [
+            "4.5 × 2 = 9 sq cm.",
+            "9 × 1.6 = 14.4 cubic centimeters. (Estimate check: 5 × 2 × 2 = 20, close to 14.4.)"
+          ],
+          "wrong": [
+            {
+              "answer": "144",
+              "feedback": "Check the decimal point: 9 × 1.6 must be near 9 × 2 = 18, not 144."
+            },
+            {
+              "answer": "1.44",
+              "feedback": "9 × 1.6 has only 1 decimal place in total, not 2. Estimate: 9 × 1.6 is larger than 9."
+            },
+            {
+              "answer": "8.1",
+              "feedback": "Multiply the three dimensions together instead of adding 4.5 + 2 + 1.6."
+            }
+          ]
+        },
+        {
+          "question": "A rectangular fish tank is 5.5 dm long, 2.4 dm wide, and 3.5 dm tall. What is its volume, in cubic decimeters?",
+          "kind": "numeric",
+          "answer": "46.2",
+          "hints": [
+            "Estimate first: 6 × 2 × 4 = 48.",
+            "Multiply 5.5 × 2.4 = 13.2 first, then multiply 13.2 × 3.5."
+          ],
+          "solution": [
+            "Base area: 5.5 × 2.4 = 13.2 sq dm (since 55 × 24 = 1,320 with 2 decimal places).",
+            "Volume: 13.2 × 3.5 = 46.2 cubic decimeters (since 132 × 35 = 4,620 with 2 decimal places)."
+          ],
+          "wrong": [
+            {
+              "answer": "462",
+              "feedback": "Check your decimal places! An estimate of 6 × 2 × 4 = 48 shows the answer must be in the forties."
+            },
+            {
+              "answer": "4.62",
+              "feedback": "Your estimate (6 × 2 × 4 = 48) is about 10 times bigger than 4.62. Check the decimal count in 13.2 × 3.5."
+            },
+            {
+              "answer": "11.4",
+              "feedback": "Multiply the dimensions together rather than adding 5.5 + 2.4 + 3.5."
+            }
+          ]
+        }
+      ],
+      "mentor": "A quick 3-second whole-number estimate before you multiply saves you from almost every decimal-point mistake."
+    },
+    {
+      "heading": "Finding a missing edge given the volume",
+      "read": [
+        "Sometimes you already know the **volume** and **two edge lengths**, and you need to find the missing third edge.",
+        "Because `V = l × w × h`, multiplying the two known edges gives the area of that face (`B`). Then **divide the volume by that area** to undo the multiplication and reveal the missing edge.",
+        "When working with fractions, remember that dividing by a fraction means **multiplying by its reciprocal** (Keep-Change-Flip)."
+      ],
+      "model": {
+        "caption": "Working backward from volume V to a missing edge",
+        "rows": [
+          ["Step", "What to do", "Example (V = 45, l = 5, w = 2 1/2)"],
+          ["1. Multiply known edges", "known area = l × w", "5 × 5/2 = 25/2 (or 12.5)"],
+          ["2. Divide V by known area", "h = V ÷ known area", "45 ÷ 25/2 = 45 × 2/25 = 18/5 = 3 3/5"]
+        ]
+      },
+      "example": {
+        "problem": "A rectangular aquarium has a volume of 45 cubic feet. It is 5 feet long and 2 1/2 feet wide. How tall is the aquarium?",
+        "steps": [
+          {
+            "say": "Multiply the two known edges: 5 × 2 1/2 = 5/1 × 5/2 = 25/2 (or 12.5) sq ft.",
+            "why": "Finding the base area turns V = l × w × h into 45 = (25/2) × h."
+          },
+          {
+            "say": "Divide the volume by the base area: h = 45 ÷ 25/2.",
+            "why": "Division undoes multiplication to isolate the missing height."
+          },
+          {
+            "say": "Multiply by the reciprocal: 45/1 × 2/25 = 90/25 = 18/5 = 3 3/5 (or 3.6).",
+            "why": "Dividing by 25/2 is the same as multiplying by 2/25."
+          },
+          {
+            "say": "Check by multiplying all three edges: 5 × 2.5 × 3.6 = 12.5 × 3.6 = 45. ✓",
+            "why": "Multiplying back proves the height is right."
+          }
+        ],
+        "answer": "3 3/5 feet (or 3.6 feet)"
+      },
+      "try_it": [
+        {
+          "question": "A rectangular box has a volume of 24 cubic inches. Its length is 4 inches and its width is 1 1/2 inches. What is its height, in inches?",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "First multiply the two known edges: 4 × 1 1/2.",
+            "4 × 1 1/2 = 6. Now divide the volume 24 by 6."
+          ],
+          "solution": [
+            "Base area: 4 × 1 1/2 = 4 × 3/2 = 6 sq in.",
+            "Height: 24 ÷ 6 = 4 inches."
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "6 is the base area (4 × 1 1/2). Next divide the volume 24 by 6 to find the height."
+            },
+            {
+              "answer": "18.5",
+              "feedback": "Volume uses multiplication, so undo it by dividing—not subtracting 4 + 1 1/2."
+            }
+          ]
+        },
+        {
+          "question": "A rectangular prism has a volume of 15/16 cubic meter, a length of 3/4 meter, and a width of 1/2 meter. What is its height, in meters?",
+          "kind": "numeric",
+          "answer": "2 1/2",
+          "hints": [
+            "First multiply the two known edges: 3/4 × 1/2 = 3/8.",
+            "Divide 15/16 by 3/8 by multiplying 15/16 × 8/3."
+          ],
+          "solution": [
+            "Base area: 3/4 × 1/2 = 3/8 sq m.",
+            "Height: 15/16 ÷ 3/8 = 15/16 × 8/3 = 120/48 = 5/2 = 2 1/2 (or 2.5) meters."
+          ],
+          "wrong": [
+            {
+              "answer": "3/8",
+              "feedback": "3/8 is the product of length × width. Now divide the volume 15/16 by 3/8."
+            },
+            {
+              "answer": "45/128",
+              "feedback": "To find a missing edge, DIVIDE the volume by 3/8 (multiply by 8/3), rather than multiplying by 3/8."
+            },
+            {
+              "answer": "2/5",
+              "feedback": "Check which fraction you flipped: Keep 15/16, Change ÷ to ×, and Flip 3/8 to 8/3."
+            }
+          ]
+        }
+      ],
+      "mentor": "Two steps backward: multiply the two edges you know, then divide the volume by that product!"
+    }
+  ],
+  "mistake": {
+    "problem": "Noah found the volume of a cube with edge length 1 1/2 inches.",
+    "work": [
+      "Whole parts: 1 × 1 × 1 = 1",
+      "Fraction parts: 1/2 × 1/2 × 1/2 = 1/8",
+      "Volume = 1 + 1/8 = 1 1/8 cubic inches"
+    ],
+    "what_went_wrong": "Noah multiplied the whole-number parts and the fraction parts separately. That misses all the partial sections inside the cube (a 1 1/2-inch cube is way bigger than 1 1/8 cubic inches!).",
+    "fix": "Convert 1 1/2 to the improper fraction 3/2 first, then multiply all three edges: 3/2 × 3/2 × 3/2 = 27/8 = 3 3/8 cubic inches."
+  },
+  "summary": [
+    "To find the volume of a rectangular prism with fractions or mixed numbers, convert mixed numbers to improper fractions first and use V = l × w × h.",
+    "With decimal edges, estimate with whole numbers first so you can verify where the decimal point belongs.",
+    "To find a missing edge given the volume, multiply the two known edges, then divide the volume by that product."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A rectangular prism has edges of 3/4 foot, 4/5 foot, and 5/6 foot. What is its volume, in cubic feet?",
+      "kind": "numeric",
+      "answer": "1/2",
+      "hints": [
+        "Multiply all three fractions: 3/4 × 4/5 × 5/6.",
+        "Notice the 4s and 5s cancel, leaving 3/6 to simplify."
+      ],
+      "solution": [
+        "V = 3/4 × 4/5 × 5/6 = (3 × 4 × 5) / (4 × 5 × 6) = 60/120 = 1/2 cubic foot."
+      ],
+      "wrong": [
+        {
+          "answer": "12/15",
+          "feedback": "Multiply the fractions straight across (3/4 × 4/5 × 5/6) rather than adding numerators and denominators."
+        },
+        {
+          "answer": "1/3",
+          "feedback": "Check 60/120: divide both the numerator and denominator by 60 to simplify."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A rectangular block is 2 1/4 inches long, 1 1/3 inches wide, and 4 inches tall. What is its volume, in cubic inches?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "Rewrite 2 1/4 as 9/4 and 1 1/3 as 4/3.",
+        "Multiply 9/4 × 4/3 × 4/1."
+      ],
+      "solution": [
+        "2 1/4 = 9/4 and 1 1/3 = 4/3.",
+        "V = 9/4 × 4/3 × 4/1 = (9 × 4 × 4) / (4 × 3 × 1) = 144/12 = 12 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "8 1/3",
+          "feedback": "Convert both mixed numbers to improper fractions first instead of multiplying whole parts and fraction parts separately."
+        },
+        {
+          "answer": "3",
+          "feedback": "3 is the base area (2 1/4 × 1 1/3). Multiply by the 4-inch height too."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A rectangular prism is 3.5 cm long, 2.2 cm wide, and 4 cm tall. What is its volume, in cubic centimeters?",
+      "kind": "numeric",
+      "answer": "30.8",
+      "hints": [
+        "Multiply 3.5 × 4 first to get a whole number (14).",
+        "Now multiply 14 × 2.2."
+      ],
+      "solution": [
+        "3.5 × 4 = 14.",
+        "14 × 2.2 = 30.8 cubic centimeters. (Estimate check: 4 × 2 × 4 = 32.)"
+      ],
+      "wrong": [
+        {
+          "answer": "308",
+          "feedback": "Remember the decimal place in 2.2. Estimating 4 × 2 × 4 = 32 shows 308 is way too big."
+        },
+        {
+          "answer": "3.08",
+          "feedback": "14 × 2.2 should be larger than 14 × 2 = 28, not 3.08."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A rectangular prism has a volume of 31.5 cubic meters, a length of 3.5 meters, and a width of 1.5 meters. What is its height, in meters?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "First multiply the two known edges: 3.5 × 1.5.",
+        "3.5 × 1.5 = 5.25. Now divide 31.5 by 5.25."
+      ],
+      "solution": [
+        "Base area: 3.5 × 1.5 = 5.25 sq m.",
+        "Height: 31.5 ÷ 5.25 = 3,150 ÷ 525 = 6 meters. (Check: 5.25 × 6 = 31.5.)"
+      ],
+      "wrong": [
+        {
+          "answer": "5.25",
+          "feedback": "5.25 is the base area (3.5 × 1.5). Divide the volume 31.5 by 5.25 to get the height."
+        },
+        {
+          "answer": "9",
+          "feedback": "9 is 31.5 ÷ 3.5, which forgets to divide by the 1.5 m width too."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A backyard sandbox is 5 1/2 feet long, 4 feet wide, and 1 1/4 feet deep. How many cubic feet of sand fill it completely?",
+      "kind": "numeric",
+      "answer": "27 1/2",
+      "hints": [
+        "Convert 5 1/2 to 11/2 and 1 1/4 to 5/4.",
+        "Multiply 11/2 × 4/1 × 5/4 (notice the 4s cancel!)."
+      ],
+      "solution": [
+        "5 1/2 = 11/2 and 1 1/4 = 5/4.",
+        "V = 11/2 × 4/1 × 5/4 = (11 × 4 × 5) / (2 × 1 × 4) = 220/8 = 55/2 = 27 1/2 (or 27.5) cubic feet."
+      ],
+      "wrong": [
+        {
+          "answer": "20 1/8",
+          "feedback": "Convert both mixed numbers to improper fractions first instead of multiplying whole parts and fraction parts separately."
+        },
+        {
+          "answer": "22",
+          "feedback": "22 is the floor area (5 1/2 × 4). Multiply by the 1 1/4-foot depth too."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A rectangular baker's pan is 12.5 inches long, 8 inches wide, and 2 inches tall. A cake recipe fills the pan 3/4 of the way to the top. How many cubic inches of batter are in the pan?",
+      "kind": "numeric",
+      "answer": "150",
+      "hints": [
+        "First find the full volume of the pan: 12.5 × 8 × 2.",
+        "The full pan holds 200 cubic inches. Now find 3/4 of 200."
+      ],
+      "solution": [
+        "Full volume of the pan: 12.5 × 8 × 2 = 100 × 2 = 200 cubic inches.",
+        "Batter volume: 3/4 × 200 = 600 ÷ 4 = 150 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "200",
+          "feedback": "200 cubic inches is the full pan. The batter fills only 3/4 of the pan."
+        },
+        {
+          "answer": "50",
+          "feedback": "50 cubic inches is 1/4 of the pan (the empty space at the top), not the 3/4 filled with batter."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A small cube has edges of length 1/2 inch. How many of these 1/2-inch cubes fit completely inside a rectangular box that is 3 inches long, 2 inches wide, and 1 1/2 inches tall?",
+      "kind": "numeric",
+      "answer": "72",
+      "hints": [
+        "Find how many 1/2-inch cubes line up along each edge: 3 ÷ 1/2, 2 ÷ 1/2, and 1 1/2 ÷ 1/2.",
+        "6 cubes fit along the length, 4 along the width, and 3 along the height. Multiply 6 × 4 × 3."
+      ],
+      "solution": [
+        "Cubes along length: 3 ÷ 1/2 = 6 cubes.",
+        "Cubes along width: 2 ÷ 1/2 = 4 cubes.",
+        "Cubes along height: 1 1/2 ÷ 1/2 = 3 cubes.",
+        "Total cubes: 6 × 4 × 3 = 72 cubes. (Check with volumes: box is 9 cu in, one cube is 1/8 cu in, and 9 ÷ 1/8 = 72.)"
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "9 cubic inches is the volume of the box in 1-inch cubes. Each 1/2-inch cube has volume 1/8 cubic inch, so 8 of them fit in 1 cubic inch."
+        },
+        {
+          "answer": "18",
+          "feedback": "Check how many 1/2-inch cubes fit in 1 cubic inch: 2 × 2 × 2 = 8 small cubes, not 2."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does rewriting 2 1/2 × 1 1/2 as 5/2 × 3/2 give the right answer, while multiplying (2 × 1) + (1/2 × 1/2) does not?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(2 + 1/2) × (1 + 1/2) also includes 2 × 1/2 and 1/2 × 1, which multiplying whole and fraction parts separately skips.",
+        "Mixed numbers cannot be multiplied unless both fractions have the same numerator.",
+        "The fraction 1/2 becomes 0 when you multiply it by another fraction.",
+        "Multiplying whole parts separately always gives an answer that is too large."
+      ],
+      "answer": "(2 + 1/2) × (1 + 1/2) also includes 2 × 1/2 and 1/2 × 1, which multiplying whole and fraction parts separately skips.",
+      "hints": [
+        "Think of a 2 1/2 by 1 1/2 rectangle split into four smaller rectangles.",
+        "Every part of (2 + 1/2) must multiply every part of (1 + 1/2)."
+      ],
+      "solution": [
+        "A 2 1/2 by 1 1/2 rectangle splits into four pieces: (2 × 1) + (2 × 1/2) + (1/2 × 1) + (1/2 × 1/2) = 2 + 1 + 1/2 + 1/4 = 3 3/4, which equals 5/2 × 3/2 = 15/4."
+      ],
+      "wrong": [
+        {
+          "answer": "Mixed numbers cannot be multiplied unless both fractions have the same numerator.",
+          "feedback": "Any two fractions can be multiplied regardless of whether their numerators match."
+        },
+        {
+          "answer": "The fraction 1/2 becomes 0 when you multiply it by another fraction.",
+          "feedback": "1/2 × 1/2 = 1/4, not 0."
+        },
+        {
+          "answer": "Multiplying whole parts separately always gives an answer that is too large.",
+          "feedback": "Skipping the cross-pieces actually makes the answer too SMALL, not too large."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A rectangular box has volume V, length l, and width w. Which expression always gives its height h?",
+      "kind": "multiple_choice",
+      "choices": [
+        "V ÷ (l × w)",
+        "V × l × w",
+        "V − (l + w)",
+        "V ÷ l × w"
+      ],
+      "answer": "V ÷ (l × w)",
+      "hints": [
+        "Start from V = l × w × h.",
+        "To isolate h, divide V by the product of the other two edges, l × w."
+      ],
+      "solution": [
+        "Since V = (l × w) × h, dividing both sides by (l × w) gives h = V ÷ (l × w)."
+      ],
+      "wrong": [
+        {
+          "answer": "V × l × w",
+          "feedback": "To undo multiplication, divide rather than multiply."
+        },
+        {
+          "answer": "V − (l + w)",
+          "feedback": "Volume multiplies the edges, so subtraction won't undo it."
+        },
+        {
+          "answer": "V ÷ l × w",
+          "feedback": "Watch the order of operations! Without parentheses, V ÷ l × w divides by l and then multiplies by w instead of dividing by w."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "An L-shaped storage unit is made of two non-overlapping rectangular boxes. One box is 6 feet by 4 feet by 3 feet, and the other is 5 feet by 2 feet by 3 feet. What is the total volume, in cubic feet?",
+      "kind": "numeric",
+      "answer": "102",
+      "hints": [
+        "Find the volume of each box separately using V = l × w × h.",
+        "First box: 6 × 4 × 3 = 72. Second box: 5 × 2 × 3 = 30. Add them together."
+      ],
+      "solution": [
+        "First box volume: 6 × 4 × 3 = 72 cu ft.",
+        "Second box volume: 5 × 2 × 3 = 30 cu ft.",
+        "Total volume: 72 + 30 = 102 cubic feet."
+      ],
+      "wrong": [
+        {
+          "answer": "72",
+          "feedback": "72 is the volume of the first box only. Add the second box's volume too."
+        },
+        {
+          "answer": "132",
+          "feedback": "Check 5 × 2 × 3 for the second box: 5 × 2 = 10, and 10 × 3 = 30."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A smoothie recipe uses 1 3/5 cups of berries for one pitcher. How many cups of berries are needed for 5/6 of a pitcher?",
+      "kind": "numeric",
+      "answer": "1 1/3",
+      "hints": [
+        "Convert 1 3/5 to an improper fraction: 8/5.",
+        "Multiply 8/5 × 5/6 and simplify."
+      ],
+      "solution": [
+        "1 3/5 = 8/5.",
+        "8/5 × 5/6 = 40/30 = 4/3 = 1 1/3 cups."
+      ],
+      "wrong": [
+        {
+          "answer": "1 1/2",
+          "feedback": "Check 8/5 × 5/6: cancel the 5s first, then simplify 8/6 by dividing top and bottom by 2."
+        },
+        {
+          "answer": "2 13/30",
+          "feedback": "To find a fraction of a pitcher, multiply 1 3/5 × 5/6 rather than adding."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A rectangular wooden block is 3 1/3 inches long and 2 1/4 inches wide. Its volume is 26 1/4 cubic inches. What is its height, in inches?",
+      "kind": "numeric",
+      "answer": "3 1/2",
+      "hints": [
+        "Convert all three mixed numbers to improper fractions: 3 1/3 = 10/3, 2 1/4 = 9/4, and 26 1/4 = 105/4.",
+        "First multiply 10/3 × 9/4 = 15/2 for the base area, then divide 105/4 by 15/2."
+      ],
+      "solution": [
+        "Convert to improper fractions: l = 10/3, w = 9/4, V = 105/4.",
+        "Base area: 10/3 × 9/4 = 90/12 = 15/2 sq in.",
+        "Height: 105/4 ÷ 15/2 = 105/4 × 2/15 = 210/60 = 7/2 = 3 1/2 (or 3.5) inches."
+      ],
+      "wrong": [
+        {
+          "answer": "7 1/2",
+          "feedback": "7 1/2 (15/2) is the base area (length × width). Now divide the volume 26 1/4 by 7 1/2."
+        },
+        {
+          "answer": "2/7",
+          "feedback": "Check which fraction you flipped when dividing 105/4 ÷ 15/2: flip 15/2 to 2/15, not 105/4."
+        }
+      ]
+    }
+  ]
+}

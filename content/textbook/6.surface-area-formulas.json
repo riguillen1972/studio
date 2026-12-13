@@ -1,0 +1,705 @@
+{
+  "version": 2,
+  "skill_id": "6.surface-area-formulas",
+  "title": "Surface area of prisms and pyramids",
+  "hook": "Suppose your school craft club makes gift boxes and pyramid display cases in all sorts of sizes, and you need to order cardboard fast without sketching a new flat net every time. How can grouping matching faces into clean formulas let you jump straight from a solid's 3D dimensions to its total surface area?",
+  "goal": "I can find the surface area of rectangular prisms, triangular prisms, and square pyramids directly from their dimensions by grouping and adding the areas of their faces.",
+  "vocabulary": [
+    {
+      "term": "surface area",
+      "meaning": "the sum of the areas of all outside faces of a 3D figure, measured in square units",
+      "example": "Total surface area = base area(s) + lateral area."
+    },
+    {
+      "term": "lateral area",
+      "meaning": "the sum of the areas of the side faces of a prism or pyramid, not counting its base or bases",
+      "example": "On a square pyramid with four 15 sq cm triangle faces, the lateral area is 60 sq cm."
+    },
+    {
+      "term": "base",
+      "meaning": "the face (or pair of parallel faces) that gives a prism or pyramid its name",
+      "example": "A triangular prism has two parallel triangle bases; a square pyramid has one square base."
+    },
+    {
+      "term": "perimeter",
+      "meaning": "the total distance around the outer edges of a 2D polygon",
+      "example": "A triangle with sides 5 cm, 5 cm, and 6 cm has a perimeter of 16 cm."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A rectangular prism is 5 cm long, 3 cm wide, and 2 cm tall. What is the total area of all 6 faces in its net, in square centimeters?",
+      "kind": "numeric",
+      "answer": "62",
+      "hints": [
+        "Find the three different face pairs: two 5 × 3 faces, two 5 × 2 faces, and two 3 × 2 faces.",
+        "Add 15 + 10 + 6 = 31, then double it for all 6 faces."
+      ],
+      "solution": [
+        "Top and bottom: 2 × (5 × 3) = 30 sq cm.",
+        "Front and back: 2 × (5 × 2) = 20 sq cm.",
+        "Left and right: 2 × (3 × 2) = 12 sq cm.",
+        "Total surface area: 30 + 20 + 12 = 62 square centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "31",
+          "feedback": "31 is only 3 faces. Double it to count all 6 faces in the net."
+        },
+        {
+          "answer": "30",
+          "feedback": "30 is the volume (5 × 3 × 2). Surface area adds the areas of all 6 faces."
+        }
+      ]
+    },
+    {
+      "question": "A square pyramid's net has a 4-inch square base and 4 identical triangles, each with base 4 inches and slant height 5 inches. What is its surface area, in square inches?",
+      "kind": "numeric",
+      "answer": "56",
+      "hints": [
+        "Square base = 4 × 4. One triangle = 1/2 × 4 × 5.",
+        "Multiply one triangle's area by 4, then add the square base."
+      ],
+      "solution": [
+        "Square base: 4 × 4 = 16 sq in.",
+        "Four triangles: 4 × (1/2 × 4 × 5) = 4 × 10 = 40 sq in.",
+        "Total surface area: 16 + 40 = 56 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "40",
+          "feedback": "40 is only the 4 triangles. Don't forget to add the 4 × 4 square base."
+        },
+        {
+          "answer": "96",
+          "feedback": "Remember to multiply by 1/2 for each triangle before multiplying by 4."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Rectangular prisms and cubes",
+      "read": [
+        "Instead of drawing a net every time, group the 6 faces of a rectangular prism (`length l`, `width w`, `height h`) into its three pairs: `SA = 2lw + 2lh + 2wh`, or `2 × (lw + lh + wh)`.",
+        "A **cube** is a special case where every edge has the same length `s`. All 6 faces are identical `s × s` squares, so `SA = 6 × s^2`.",
+        "Watch out for real-world twists like an **open-top box** (no lid): it has only **1** bottom face (`lw`) plus the 4 side faces (`2lh + 2wh`), for 5 faces in total."
+      ],
+      "model": {
+        "caption": "Surface area formulas by grouping faces",
+        "rows": [
+          ["Solid", "Faces included", "Formula"],
+          ["Closed rectangular prism", "2 top/bottom + 2 front/back + 2 left/right", "SA = 2(lw + lh + wh)"],
+          ["Open-top box (no lid)", "1 bottom + 2 front/back + 2 left/right", "SA = lw + 2lh + 2wh"],
+          ["Cube (edge s)", "6 identical squares", "SA = 6 × s^2"]
+        ]
+      },
+      "example": {
+        "problem": "Find the surface area of a closed rectangular toolbox that is 12 inches long, 6 inches wide, and 5 inches tall.",
+        "steps": [
+          {
+            "say": "Multiply each pair of dimensions: lw = 12 × 6 = 72, lh = 12 × 5 = 60, and wh = 6 × 5 = 30.",
+            "why": "Each product gives the area of one face from each matching pair."
+          },
+          {
+            "say": "Add the three face areas: 72 + 60 + 30 = 162 sq in.",
+            "why": "This covers half of the box (one top/bottom, one front/back, one left/right)."
+          },
+          {
+            "say": "Multiply the sum by 2: 2 × 162 = 324.",
+            "why": "Doubling accounts for all 6 faces of the closed prism."
+          }
+        ],
+        "answer": "324 square inches"
+      },
+      "try_it": [
+        {
+          "question": "A closed rectangular prism is 8.5 cm long, 4 cm wide, and 3 cm tall. What is its surface area, in square centimeters?",
+          "kind": "numeric",
+          "answer": "143",
+          "hints": [
+            "Compute the three products: 8.5 × 4, 8.5 × 3, and 4 × 3.",
+            "The three face areas are 34, 25.5, and 12. Add them, then multiply by 2."
+          ],
+          "solution": [
+            "lw = 8.5 × 4 = 34 sq cm.",
+            "lh = 8.5 × 3 = 25.5 sq cm.",
+            "wh = 4 × 3 = 12 sq cm.",
+            "SA = 2 × (34 + 25.5 + 12) = 2 × 71.5 = 143 square centimeters."
+          ],
+          "wrong": [
+            {
+              "answer": "71.5",
+              "feedback": "71.5 is the sum of only 3 faces. Multiply by 2 to include all 6 faces."
+            },
+            {
+              "answer": "102",
+              "feedback": "102 is the volume (8.5 × 4 × 3). Use SA = 2(lw + lh + wh) for surface area."
+            }
+          ]
+        },
+        {
+          "question": "A wooden storage crate with NO lid (open top) is 10 inches long, 8 inches wide, and 6 inches tall. What is the total outside surface area of the 5 faces of the crate, in square inches?",
+          "kind": "numeric",
+          "answer": "296",
+          "hints": [
+            "Count only ONE bottom (10 × 8), plus two 10 × 6 faces and two 8 × 6 faces.",
+            "Add 80 + 120 + 96."
+          ],
+          "solution": [
+            "Bottom face (1 face): 10 × 8 = 80 sq in.",
+            "Front and back (2 faces): 2 × (10 × 6) = 120 sq in.",
+            "Left and right (2 faces): 2 × (8 × 6) = 96 sq in.",
+            "Total surface area: 80 + 120 + 96 = 296 square inches."
+          ],
+          "wrong": [
+            {
+              "answer": "376",
+              "feedback": "376 includes a top lid! Since the crate has an open top, count the 10 × 8 face only once."
+            },
+            {
+              "answer": "480",
+              "feedback": "480 is the volume (10 × 8 × 6). Add the areas of the 5 outside faces instead."
+            },
+            {
+              "answer": "188",
+              "feedback": "188 counts only one of each side face. The crate still has 2 front/back and 2 left/right walls."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always check whether the box is closed (6 faces) or open at the top (5 faces) before you double!"
+    },
+    {
+      "heading": "Triangular prisms",
+      "read": [
+        "We can shortcut a **triangular prism** by grouping its 5 faces into **two bases** and **one lateral area**.",
+        "First, the **2 identical triangle bases** together have area `2 × (1/2 × b × h) = b × h`! The `2` and the `1/2` cancel out, leaving `base × perpendicular height` of the triangle.",
+        "Second, the **3 rectangular side faces** all have the same prism length `L`. If you lay them side-by-side, they form one big rectangle whose width is the **perimeter** of the triangle (`P = s1 + s2 + s3`). So `Lateral area = P × L`, and `SA = (b × h) + (P × L)`."
+      ],
+      "model": {
+        "caption": "Grouping the 5 faces of a triangular prism (triangle sides s1, s2, s3; triangle base b and height h; prism length L)",
+        "rows": [
+          ["Part", "What it combines", "Shortcut formula"],
+          ["Both triangle bases", "2 × (1/2 × b × h)", "b × h"],
+          ["Lateral area (3 rectangles)", "(s1 × L) + (s2 × L) + (s3 × L)", "P × L, where P = s1 + s2 + s3"],
+          ["Total surface area", "2 bases + 3 side rectangles", "SA = (b × h) + (P × L)"]
+        ]
+      },
+      "example": {
+        "problem": "A triangular prism is 12 cm long. Its triangle base has sides of 5 cm, 5 cm, and 6 cm, with a perpendicular height of 4 cm to the 6-cm base. Find its surface area.",
+        "steps": [
+          {
+            "say": "Find the area of both triangle bases together: b × h = 6 × 4 = 24 sq cm.",
+            "why": "Each triangle is 1/2 × 6 × 4 = 12 sq cm, so two of them equal 6 × 4 = 24 sq cm."
+          },
+          {
+            "say": "Find the perimeter of the triangle base: P = 5 + 5 + 6 = 16 cm.",
+            "why": "The three side rectangles wrap around all three edges of the triangle."
+          },
+          {
+            "say": "Find the lateral area: P × L = 16 × 12 = 192 sq cm.",
+            "why": "Multiplying the perimeter by the prism length adds all three rectangles in one step."
+          },
+          {
+            "say": "Add the bases and lateral area: 24 + 192 = 216.",
+            "why": "All 5 faces are now counted."
+          }
+        ],
+        "answer": "216 square centimeters"
+      },
+      "try_it": [
+        {
+          "question": "A triangular prism is 7 inches long. Its two triangle bases are right triangles with legs of 6 inches and 8 inches and a third side of 10 inches. What is its surface area, in square inches?",
+          "kind": "numeric",
+          "answer": "216",
+          "hints": [
+            "Both right-triangle bases together have area 6 × 8.",
+            "Find the triangle perimeter P = 6 + 8 + 10 = 24, multiply by 7 for the lateral area, and add."
+          ],
+          "solution": [
+            "Both triangle bases: b × h = 6 × 8 = 48 sq in.",
+            "Triangle perimeter: P = 6 + 8 + 10 = 24 in.",
+            "Lateral area: P × L = 24 × 7 = 168 sq in.",
+            "Total surface area: 48 + 168 = 216 square inches."
+          ],
+          "wrong": [
+            {
+              "answer": "168",
+              "feedback": "168 is only the lateral area (the 3 rectangles). Add the 2 triangle bases too."
+            },
+            {
+              "answer": "192",
+              "feedback": "192 counts only 1 triangle (24 sq in) instead of both triangle bases (48 sq in)."
+            },
+            {
+              "answer": "264",
+              "feedback": "Remember that 2 × (1/2 × 6 × 8) equals 6 × 8 = 48, not 2 × 48."
+            }
+          ]
+        },
+        {
+          "question": "A prism is 10 cm long. Its two identical triangle bases each have three 8-cm sides and a perpendicular height of 6.9 cm. What is its surface area, in square centimeters?",
+          "kind": "numeric",
+          "answer": "295.2",
+          "hints": [
+            "Both triangle bases together: 8 × 6.9.",
+            "Perimeter of the equilateral triangle: 8 + 8 + 8 = 24, so lateral area = 24 × 10."
+          ],
+          "solution": [
+            "Both triangle bases: 8 × 6.9 = 55.2 sq cm.",
+            "Triangle perimeter: 8 + 8 + 8 = 24 cm.",
+            "Lateral area: 24 × 10 = 240 sq cm.",
+            "Total surface area: 55.2 + 240 = 295.2 square centimeters."
+          ],
+          "wrong": [
+            {
+              "answer": "267.6",
+              "feedback": "267.6 counts only 1 triangle base (27.6) instead of both triangle bases."
+            },
+            {
+              "answer": "240",
+              "feedback": "240 is only the lateral area (P × L). Don't forget to add both triangle bases."
+            },
+            {
+              "answer": "350.4",
+              "feedback": "8 × 6.9 already equals the area of BOTH triangles together—don't double 55.2 again."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how clean `SA = b × h + P × L` is: `b × h` already holds both triangles, and `P × L` holds all three rectangles!"
+    },
+    {
+      "heading": "Square pyramids",
+      "read": [
+        "A **square pyramid** has **1 square base** of side length `s` and **4 identical triangular faces** with base `s` and **slant height** `l`.",
+        "Look at what happens when you group the 4 triangles together: `4 × (1/2 × s × l) = 2 × s × l`! Because `4 × 1/2 = 2`, all four triangles simplify to `2sl`.",
+        "Add the square base `s^2` and you get the formula `SA = s^2 + 2sl`. Double-check that you are using the **slant height** `l` along the outside triangular face, never an inside vertical height."
+      ],
+      "model": {
+        "caption": "Grouping the 5 faces of a square pyramid (base side s, slant height l)",
+        "rows": [
+          ["Part", "Faces included", "Shortcut formula"],
+          ["Base", "1 square", "s^2 (s × s)"],
+          ["Lateral area", "4 identical triangles: 4 × (1/2 × s × l)", "2 × s × l"],
+          ["Total surface area", "1 square + 4 triangles", "SA = s^2 + 2sl"]
+        ]
+      },
+      "example": {
+        "problem": "A solid wooden square-pyramid trophy has a square base with 9-inch sides and a slant height of 10 inches. Find its surface area.",
+        "steps": [
+          {
+            "say": "Find the square base area: s^2 = 9 × 9 = 81 sq in.",
+            "why": "The bottom face is a 9 in × 9 in square."
+          },
+          {
+            "say": "Find the lateral area of all 4 triangles: 2 × s × l = 2 × 9 × 10 = 180 sq in.",
+            "why": "Each triangle has area 1/2 × 9 × 10 = 45, and 4 × 45 = 180 (same as 2 × 9 × 10)."
+          },
+          {
+            "say": "Add the base and lateral area: 81 + 180 = 261.",
+            "why": "Adding the 1 square base and 4 triangles gives the total surface area."
+          }
+        ],
+        "answer": "261 square inches"
+      },
+      "try_it": [
+        {
+          "question": "A square pyramid has a square base with edge length 7 cm and a slant height of 12 cm. What is its surface area, in square centimeters?",
+          "kind": "numeric",
+          "answer": "217",
+          "hints": [
+            "Use SA = s^2 + 2sl with s = 7 and l = 12.",
+            "Square base = 7 × 7 = 49. Four triangles = 2 × 7 × 12."
+          ],
+          "solution": [
+            "Square base: 7^2 = 49 sq cm.",
+            "Lateral area (4 triangles): 2 × 7 × 12 = 168 sq cm.",
+            "Total surface area: 49 + 168 = 217 square centimeters."
+          ],
+          "wrong": [
+            {
+              "answer": "168",
+              "feedback": "168 is only the lateral area (the 4 triangles). Add the 7 × 7 square base too."
+            },
+            {
+              "answer": "385",
+              "feedback": "4 × (7 × 12) forgets the 1/2 in each triangle. Four triangles simplify to 2 × s × l, not 4 × s × l."
+            },
+            {
+              "answer": "91",
+              "feedback": "91 adds only 1 triangle (42) to the square base instead of all 4 triangles."
+            }
+          ]
+        },
+        {
+          "question": "A square pyramid model has a base edge of 6.5 inches and a slant height of 8 inches. What is its surface area, in square inches?",
+          "kind": "numeric",
+          "answer": "146.25",
+          "hints": [
+            "Square base = 6.5 × 6.5 = 42.25.",
+            "Lateral area = 2 × 6.5 × 8 = 104. Add the two numbers."
+          ],
+          "solution": [
+            "Square base: 6.5 × 6.5 = 42.25 sq in.",
+            "Lateral area (4 triangles): 2 × 6.5 × 8 = 104 sq in.",
+            "Total surface area: 42.25 + 104 = 146.25 square inches."
+          ],
+          "wrong": [
+            {
+              "answer": "104",
+              "feedback": "104 is only the 4 triangles. Add the 6.5 × 6.5 square base too."
+            },
+            {
+              "answer": "250.25",
+              "feedback": "Check the 4 triangles: 4 × (1/2 × 6.5 × 8) = 2 × 6.5 × 8, not 4 × 6.5 × 8."
+            },
+            {
+              "answer": "68.25",
+              "feedback": "68.25 counts only 1 triangle (26) instead of all 4 triangles."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice why `2sl` works: 4 triangles × 1/2 base × slant height = 2 × base × slant height. Every piece of the formula comes straight from adding faces!"
+    }
+  ],
+  "mistake": {
+    "problem": "Priya found the surface area of a triangular prism that is 10 cm long, with triangle bases having sides of 5 cm, 5 cm, and 8 cm and a perpendicular height of 3 cm.",
+    "work": [
+      "Two triangles: 8 × 3 = 24 sq cm",
+      "Three rectangles: 3 × (8 × 10) = 240 sq cm",
+      "Total = 24 + 240 = 264 sq cm"
+    ],
+    "what_went_wrong": "Priya multiplied 8 × 10 three times, assuming all three side rectangles were 8 cm wide! Only one side of the triangle is 8 cm—the other two sides are 5 cm each.",
+    "fix": "Use the triangle's full perimeter for the lateral area: P = 5 + 5 + 8 = 18 cm, so P × L = 18 × 10 = 180 sq cm. Adding the two triangles gives 24 + 180 = 204 square centimeters."
+  },
+  "summary": [
+    "For a rectangular prism, group the 6 faces into 3 pairs: SA = 2(lw + lh + wh) (and for a cube, SA = 6s^2; if a box has no lid, count lw once).",
+    "For a triangular prism, combine both triangles into b × h and all three side rectangles into P × L: SA = b × h + P × L.",
+    "For a square pyramid, combine the square base and 4 triangles: SA = s^2 + 2sl, where l is the slant height."
+  ],
+  "faith": "God gave exact dimensions for building the ark and the tabernacle—careful measurement helps us design things that fit and last (Genesis 6:15).",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A closed rectangular prism is 11 cm long, 5 cm wide, and 4 cm tall. What is its surface area, in square centimeters?",
+      "kind": "numeric",
+      "answer": "238",
+      "hints": [
+        "Use SA = 2(lw + lh + wh).",
+        "Find 11 × 5 = 55, 11 × 4 = 44, and 5 × 4 = 20, add them, and multiply by 2."
+      ],
+      "solution": [
+        "lw = 11 × 5 = 55, lh = 11 × 4 = 44, wh = 5 × 4 = 20.",
+        "Sum of 3 faces: 55 + 44 + 20 = 119 sq cm.",
+        "SA = 2 × 119 = 238 square centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "119",
+          "feedback": "119 is only 3 faces. Double it to include all 6 faces."
+        },
+        {
+          "answer": "220",
+          "feedback": "220 is the volume (11 × 5 × 4). Add the face areas and double instead."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A cube has an edge length of 6.5 inches. What is its surface area, in square inches?",
+      "kind": "numeric",
+      "answer": "253.5",
+      "hints": [
+        "Use SA = 6 × s^2.",
+        "First find 6.5 × 6.5 = 42.25, then multiply by 6."
+      ],
+      "solution": [
+        "Area of one square face: 6.5 × 6.5 = 42.25 sq in.",
+        "SA = 6 × 42.25 = 253.5 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "42.25",
+          "feedback": "42.25 is the area of 1 square face. Multiply by 6 for all faces of the cube."
+        },
+        {
+          "answer": "274.625",
+          "feedback": "274.625 is the volume (6.5 × 6.5 × 6.5). For surface area, multiply 6.5 × 6.5 by 6."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A triangular prism is 9 meters long. Its two triangle bases are right triangles with legs of 5 meters and 12 meters and a third side of 13 meters. What is its surface area, in square meters?",
+      "kind": "numeric",
+      "answer": "330",
+      "hints": [
+        "Both triangle bases together: b × h = 5 × 12.",
+        "Perimeter P = 5 + 12 + 13 = 30, so lateral area = 30 × 9."
+      ],
+      "solution": [
+        "Both triangle bases: 5 × 12 = 60 sq m.",
+        "Triangle perimeter: P = 5 + 12 + 13 = 30 m.",
+        "Lateral area: 30 × 9 = 270 sq m.",
+        "Total surface area: 60 + 270 = 330 square meters."
+      ],
+      "wrong": [
+        {
+          "answer": "270",
+          "feedback": "270 is only the lateral area (the 3 rectangles). Add the 2 triangle bases too."
+        },
+        {
+          "answer": "300",
+          "feedback": "300 counts only 1 triangle base (30 sq m) instead of both triangle bases (60 sq m)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A square pyramid has a square base with 9-cm edges and a slant height of 14 cm. What is its surface area, in square centimeters?",
+      "kind": "numeric",
+      "answer": "333",
+      "hints": [
+        "Use SA = s^2 + 2sl with s = 9 and l = 14.",
+        "Square base = 81. Lateral area = 2 × 9 × 14."
+      ],
+      "solution": [
+        "Square base: 9^2 = 81 sq cm.",
+        "Lateral area (4 triangles): 2 × 9 × 14 = 252 sq cm.",
+        "Total surface area: 81 + 252 = 333 square centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "252",
+          "feedback": "252 is only the 4 triangles. Add the 9 × 9 square base too."
+        },
+        {
+          "answer": "585",
+          "feedback": "Check the 4 triangles: 4 × (1/2 × 9 × 14) simplifies to 2 × 9 × 14, not 4 × 9 × 14."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A cedar planter box with an open top (no lid) is 14 inches long, 6 inches wide, and 8 inches tall. How many square inches of cedar board make its 5 outside faces?",
+      "kind": "numeric",
+      "answer": "404",
+      "hints": [
+        "Use the open-top formula: lw + 2lh + 2wh.",
+        "Bottom = 14 × 6 = 84. Front/back = 2 × 14 × 8. Left/right = 2 × 6 × 8."
+      ],
+      "solution": [
+        "Bottom face: 14 × 6 = 84 sq in.",
+        "Front and back: 2 × (14 × 8) = 224 sq in.",
+        "Left and right: 2 × (6 × 8) = 96 sq in.",
+        "Total: 84 + 224 + 96 = 404 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "488",
+          "feedback": "488 includes a top lid! Since the planter has an open top, count the 14 × 6 bottom only once."
+        },
+        {
+          "answer": "244",
+          "feedback": "244 counts only one of each side face instead of two front/back and two left/right faces."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A craft company paints solid wooden square-pyramid blocks that have a 5-inch square base and an 8-inch slant height. How many square inches of paint are needed to cover all faces of 4 identical blocks?",
+      "kind": "numeric",
+      "answer": "420",
+      "hints": [
+        "First find the surface area of one block using SA = s^2 + 2sl.",
+        "One block has surface area 25 + 80 = 105 sq in. Multiply by 4 blocks."
+      ],
+      "solution": [
+        "One block's surface area: 5^2 + 2 × 5 × 8 = 25 + 80 = 105 sq in.",
+        "For 4 identical blocks: 4 × 105 = 420 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "105",
+          "feedback": "105 square inches is the surface area of 1 block. Multiply by 4 for all 4 blocks."
+        },
+        {
+          "answer": "320",
+          "feedback": "Check that you included the 5 × 5 square base on each of the 4 blocks."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A closed wooden skateboard ramp wedge is shaped like a triangular prism 16 inches long. Its two triangular ends are right triangles with legs of 9 inches and 12 inches and a slanted side of 15 inches. How many square inches of plywood cover all 5 faces of the wedge?",
+      "kind": "numeric",
+      "answer": "684",
+      "hints": [
+        "Both right-triangle ends together: 9 × 12.",
+        "Perimeter of the triangle = 9 + 12 + 15 = 36, so lateral area = 36 × 16."
+      ],
+      "solution": [
+        "Both triangular ends: 9 × 12 = 108 sq in.",
+        "Triangle perimeter: 9 + 12 + 15 = 36 in.",
+        "Three rectangular faces: 36 × 16 = 576 sq in.",
+        "Total plywood: 108 + 576 = 684 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "576",
+          "feedback": "576 is only the 3 rectangular faces. Don't forget to add the two triangular ends."
+        },
+        {
+          "answer": "630",
+          "feedback": "630 includes only 1 triangular end (54 sq in) instead of both ends (108 sq in)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does the area of the two triangle bases of a triangular prism simplify from 2 × (1/2 × b × h) to b × h?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because 2 × 1/2 = 1, so two identical triangles together equal one full b × h rectangle.",
+        "Because triangles on a prism do not have a height.",
+        "Because the two triangle bases are always squares.",
+        "Because you should never divide by 2 when finding surface area."
+      ],
+      "answer": "Because 2 × 1/2 = 1, so two identical triangles together equal one full b × h rectangle.",
+      "hints": [
+        "Multiply 2 times 1/2.",
+        "Think about fitting two identical triangles together to make a rectangle or parallelogram of base b and height h."
+      ],
+      "solution": [
+        "Each triangle has area 1/2 × b × h, and there are 2 identical triangles. Since 2 × 1/2 = 1, their combined area is b × h."
+      ],
+      "wrong": [
+        {
+          "answer": "Because triangles on a prism do not have a height.",
+          "feedback": "Every triangle has a perpendicular height h used in its area."
+        },
+        {
+          "answer": "Because the two triangle bases are always squares.",
+          "feedback": "The bases of a triangular prism are triangles, not squares."
+        },
+        {
+          "answer": "Because you should never divide by 2 when finding surface area.",
+          "feedback": "Each triangle still uses 1/2 × b × h—the 2 only cancels because you have TWO of them."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which formula gives the outside surface area of a rectangular box with NO lid (length l, width w, height h)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "lw + 2lh + 2wh",
+        "2lw + 2lh + 2wh",
+        "lw + lh + wh",
+        "2lw + lh + wh"
+      ],
+      "answer": "lw + 2lh + 2wh",
+      "hints": [
+        "Which face is missing when there is no lid?",
+        "The top face (l × w) is missing, leaving 1 bottom face (lw) plus 4 side walls."
+      ],
+      "solution": [
+        "Removing the lid removes one l × w face, leaving 1 bottom (lw), 2 front/back walls (2lh), and 2 left/right walls (2wh): lw + 2lh + 2wh."
+      ],
+      "wrong": [
+        {
+          "answer": "2lw + 2lh + 2wh",
+          "feedback": "2lw counts both a bottom AND a top lid."
+        },
+        {
+          "answer": "lw + lh + wh",
+          "feedback": "This counts only one front/back wall and one left/right wall instead of all four side walls."
+        },
+        {
+          "answer": "2lw + lh + wh",
+          "feedback": "This counts two l × w faces and drops two of the side walls."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A net for a rectangular prism has 6 faces: two 7 cm by 4 cm rectangles, two 7 cm by 2 cm rectangles, and two 4 cm by 2 cm rectangles. What is the surface area, in square centimeters?",
+      "kind": "numeric",
+      "answer": "100",
+      "hints": [
+        "Find the area of each rectangle and add all 6 faces.",
+        "Two 7 × 4 faces = 56, two 7 × 2 faces = 28, and two 4 × 2 faces = 16."
+      ],
+      "solution": [
+        "2 × (7 × 4) = 56 sq cm.",
+        "2 × (7 × 2) = 28 sq cm.",
+        "2 × (4 × 2) = 16 sq cm.",
+        "Total: 56 + 28 + 16 = 100 square centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "50",
+          "feedback": "50 is only one of each face size. The net has two of each rectangle."
+        },
+        {
+          "answer": "56",
+          "feedback": "56 is the volume (7 × 4 × 2) or the area of only the largest pair. Add all 6 faces."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A square pyramid's net has a square base with an area of 36 square inches and 4 identical triangular faces, each with an area of 24 square inches. What is its surface area, in square inches?",
+      "kind": "numeric",
+      "answer": "132",
+      "hints": [
+        "The areas of the faces are already given—you do not need to take half of 24.",
+        "Multiply 4 × 24 for the triangles, then add 36 for the square base."
+      ],
+      "solution": [
+        "Four triangles: 4 × 24 = 96 sq in.",
+        "Square base: 36 sq in.",
+        "Total surface area: 36 + 96 = 132 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "60",
+          "feedback": "60 adds only 1 triangle to the square base. Multiply 24 by 4 for all four triangles."
+        },
+        {
+          "answer": "96",
+          "feedback": "96 is only the 4 triangles. Add the 36 sq in square base too."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A closed rectangular prism has a total surface area of 184 square centimeters. Its length is 8 cm and its width is 5 cm. What is its height, in centimeters?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "First find the area of the top and bottom faces together: 2 × (8 × 5) = 80 sq cm, and subtract 80 from 184.",
+        "The remaining 104 sq cm belongs to the 4 vertical faces: 2 × 8 × h + 2 × 5 × h = 26 × h."
+      ],
+      "solution": [
+        "Top and bottom faces: 2 × (8 × 5) = 80 sq cm.",
+        "Area of the 4 side faces: 184 − 80 = 104 sq cm.",
+        "Those 4 side faces have combined area (2 × 8 + 2 × 5) × h = (16 + 10) × h = 26 × h.",
+        "Divide: h = 104 ÷ 26 = 4 centimeters. (Check: 2 × (40 + 32 + 20) = 184.)"
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "Check the 4 side faces: there are TWO 8 × h faces and TWO 5 × h faces, so divide 104 by 26, not 13."
+        },
+        {
+          "answer": "2.3",
+          "feedback": "Don't forget to subtract the top and bottom faces (80 sq cm) before dividing by the side perimeter."
+        }
+      ]
+    }
+  ]
+}
