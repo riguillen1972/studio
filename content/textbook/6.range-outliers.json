@@ -1,0 +1,713 @@
+{
+  "version": 2,
+  "skill_id": "6.range-outliers",
+  "title": "Range and outliers",
+  "hook": "Five friends compared how many minutes it took them to finish a puzzle-game level: 11, 13, 14, 14, and 48 minutes (one player walked away to feed her dog without pausing!). How did that one 48-minute score stretch the spread and pull up the average? Today you'll learn how to measure spread with the range, spot an outlier, and tell how removing an outlier changes the mean, median, and range.",
+  "goal": "I can find the range of a data set, spot an outlier, and tell how removing it changes the mean, median, and range.",
+  "vocabulary": [
+    {
+      "term": "range",
+      "meaning": "the difference between the greatest value and the least value in a data set (greatest − least)",
+      "example": "For 8, 10, 12, 19, the range is 19 − 8 = 11."
+    },
+    {
+      "term": "outlier",
+      "meaning": "a value in a data set that is much greater or much less than all the other values",
+      "example": "In 11, 13, 14, 14, 48, the value 48 is an outlier."
+    },
+    {
+      "term": "spread",
+      "meaning": "how stretched out or close together the numbers in a data set are",
+      "example": "A small range means the data has a small spread; a large range means a wide spread."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Find the mean of these five daily temperatures (in °F): 68, 72, 70, 74, 71.",
+      "kind": "numeric",
+      "answer": "71",
+      "hints": [
+        "Add all five temperatures together first.",
+        "Divide the sum by 5."
+      ],
+      "solution": [
+        "Sum: 68 + 72 + 70 + 74 + 71 = 355.",
+        "Divide by 5 values: 355 ÷ 5 = 71."
+      ],
+      "wrong": [
+        {
+          "answer": "70",
+          "feedback": "70 is the middle value in the unsorted list, not the mean. Add all five numbers and divide by 5."
+        },
+        {
+          "answer": "72",
+          "feedback": "Check your addition: 68 + 72 + 70 + 74 + 71 = 355, then divide by 5."
+        }
+      ]
+    },
+    {
+      "question": "Find the median of these six quiz scores: 82, 90, 76, 88, 94, 84.",
+      "kind": "numeric",
+      "answer": "86",
+      "hints": [
+        "First put the six scores in order from least to greatest.",
+        "With an even count (6 scores), average the two middle scores."
+      ],
+      "solution": [
+        "Order from least to greatest: 76, 82, 84, 88, 90, 94.",
+        "The two middle scores are 84 and 88.",
+        "Average them: (84 + 88) ÷ 2 = 172 ÷ 2 = 86."
+      ],
+      "wrong": [
+        {
+          "answer": "82",
+          "feedback": "Remember to sort the list from least to greatest before looking for the middle."
+        },
+        {
+          "answer": "84",
+          "feedback": "84 is one of the two middle scores. Average both middle scores (84 and 88) together."
+        },
+        {
+          "answer": "88",
+          "feedback": "88 is the higher of the two middle scores. Find the halfway number between 84 and 88."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Finding the range and spotting an outlier",
+      "read": [
+        "Two data sets can have the same middle while looking totally different: one might be packed tightly together while another stretches far out. The **range** measures that overall spread: **range = greatest value − least value**.",
+        "Always scan the whole list (or sort it first) before subtracting, so you don't accidentally subtract the first and last numbers in an unsorted list.",
+        "Sometimes one value sits far away from the main cluster—either way above or way below the rest. That loner is an **outlier**. Outliers can happen because of an unusual event (like pausing a game without stopping the timer) or a measurement slip, and they stretch the range dramatically."
+      ],
+      "model": {
+        "caption": "Comparing spread with and without an outlier",
+        "rows": [
+          ["Data set", "Sorted values", "Range (greatest − least)", "Outlier?"],
+          ["Set A (tight cluster)", "12, 13, 14, 15, 16", "16 − 12 = 4", "None"],
+          ["Set B (with outlier)", "12, 13, 14, 15, 46", "46 − 12 = 34", "46 (far above 12–15)"]
+        ]
+      },
+      "example": {
+        "problem": "The heights (in inches) of six seedlings in a school garden are 9, 11, 2, 10, 12, and 11. Find the range and identify any outlier.",
+        "steps": [
+          {
+            "say": "Sort the heights from least to greatest: 2, 9, 10, 11, 11, 12.",
+            "why": "Sorting reveals the least value, the greatest value, and any value far from the cluster."
+          },
+          {
+            "say": "Subtract least from greatest: 12 − 2 = 10 inches.",
+            "why": "Range = greatest − least."
+          },
+          {
+            "say": "Look for any loner far from the main group (9 to 12): 2 is much smaller than the rest.",
+            "why": "2 sits 7 inches below the next seedling, while the others are within 3 inches of one another."
+          }
+        ],
+        "answer": "The range is 10 inches, and the outlier is 2."
+      },
+      "try_it": [
+        {
+          "question": "Find the range of these long-jump distances (in feet): 14, 9, 18, 11, 35, 12.",
+          "kind": "numeric",
+          "answer": "26",
+          "hints": [
+            "Spot the greatest number and the least number in the list (watch out—the list is not sorted).",
+            "Subtract the least distance from the greatest distance."
+          ],
+          "solution": [
+            "Sorted list: 9, 11, 12, 14, 18, 35.",
+            "Greatest = 35; least = 9.",
+            "Range = 35 − 9 = 26 feet."
+          ],
+          "wrong": [
+            {
+              "answer": "2",
+              "feedback": "2 subtracts the first and last numbers (14 − 12). Find the greatest and least values in the whole list."
+            },
+            {
+              "answer": "35",
+              "feedback": "35 is the greatest value, not the range. Subtract the least value (9) from 35."
+            },
+            {
+              "answer": "21",
+              "feedback": "Check the least value in the list: 9 is smaller than 14."
+            }
+          ]
+        },
+        {
+          "question": "Which value is an outlier in this list of daily bike-ride miles: 6, 8, 7, 31, 9, 7, 8?",
+          "kind": "numeric",
+          "answer": "31",
+          "hints": [
+            "Most of the rides are clustered between 6 and 9 miles.",
+            "Which single value is far away from that cluster?"
+          ],
+          "solution": [
+            "Sorted list: 6, 7, 7, 8, 8, 9, 31.",
+            "Six values sit between 6 and 9, while 31 is 22 miles above the next closest ride.",
+            "The outlier is 31."
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "6 is right next to 7, 8, and 9 in the main cluster. Look for the value far away from the rest."
+            },
+            {
+              "answer": "9",
+              "feedback": "9 sits right beside 8 in the main cluster. Check the number much higher than 9."
+            },
+            {
+              "answer": "8",
+              "feedback": "8 is right in the middle of the cluster. An outlier is far away from the rest of the values."
+            }
+          ]
+        }
+      ],
+      "mentor": "Sorting the list first makes both the least and greatest values jump right out—along with any loner sitting far off on either end."
+    },
+    {
+      "heading": "How removing an outlier changes the range and median",
+      "read": [
+        "What happens when you drop an outlier from a data set? Let's check the **range** and the **median** first.",
+        "Because an outlier is always either the greatest or the least value, removing it **always shrinks the range**—often dramatically! The two ends of the data snap back close together.",
+        "The **median**, however, **changes very little or stays the same**. Why? Because the median depends only on the middle position after sorting, not on how extreme the far ends are."
+      ],
+      "model": {
+        "caption": "Puzzle times (11, 13, 14, 14, 48): range and median with vs. without the outlier 48",
+        "rows": [
+          ["Measure", "With outlier (11, 13, 14, 14, 48)", "Without outlier (11, 13, 14, 14)", "What changed?"],
+          ["Range", "48 − 11 = 37", "14 − 11 = 3", "Shrank by 34"],
+          ["Median", "14 (middle of 5)", "(13 + 14) ÷ 2 = 13.5", "Shifted by only 0.5"]
+        ]
+      },
+      "example": {
+        "problem": "Six backpacks weighed 8, 9, 10, 10, 11, and 30 pounds. By how many pounds does the range decrease if the outlier 30 is removed?",
+        "steps": [
+          {
+            "say": "Find the range with the outlier: 30 − 8 = 22 pounds.",
+            "why": "With 30 included, the greatest value is 30 and the least is 8."
+          },
+          {
+            "say": "Remove 30 and find the new range from 8, 9, 10, 10, 11: 11 − 8 = 3 pounds.",
+            "why": "Now the greatest value is 11."
+          },
+          {
+            "say": "Subtract to find the decrease: 22 − 3 = 19 pounds.",
+            "why": "Comparing old range minus new range gives the exact drop."
+          }
+        ],
+        "answer": "The range decreases by 19 pounds."
+      },
+      "try_it": [
+        {
+          "question": "Five cats at a shelter weigh 7, 8, 9, 10, and 26 pounds. What is the new range (in pounds) after removing the outlier?",
+          "kind": "numeric",
+          "answer": "3",
+          "hints": [
+            "Cross out the outlier 26 and look at the remaining weights: 7, 8, 9, 10.",
+            "Subtract the least remaining weight from the greatest remaining weight."
+          ],
+          "solution": [
+            "Remove the outlier 26. The remaining weights are 7, 8, 9, 10.",
+            "New range = 10 − 7 = 3 pounds."
+          ],
+          "wrong": [
+            {
+              "answer": "19",
+              "feedback": "19 is the original range (26 − 7) before removing the outlier."
+            },
+            {
+              "answer": "16",
+              "feedback": "16 is how much the range decreased (original range minus new range). The question asks for the new range itself."
+            },
+            {
+              "answer": "4",
+              "feedback": "4 is how many cats remain. Subtract the least remaining weight from the greatest remaining weight."
+            }
+          ]
+        },
+        {
+          "question": "Seven students spent these minutes reading: 18, 20, 21, 22, 22, 23, 55. What is the new median after removing the outlier 55?",
+          "kind": "numeric",
+          "answer": "21.5",
+          "hints": [
+            "After removing 55, six values remain: 18, 20, 21, 22, 22, 23.",
+            "Average the two middle numbers of those six remaining values."
+          ],
+          "solution": [
+            "Remaining 6 values: 18, 20, 21, 22, 22, 23.",
+            "The two middle values are 21 and 22.",
+            "New median: (21 + 22) ÷ 2 = 21.5."
+          ],
+          "wrong": [
+            {
+              "answer": "22",
+              "feedback": "22 was the median before removing 55. Now there are 6 values, so average the two middle numbers."
+            },
+            {
+              "answer": "21",
+              "feedback": "21 is one of the two middle numbers. Find the number halfway between 21 and 22."
+            },
+            {
+              "answer": "20.5",
+              "feedback": "Check which two numbers sit in the 3rd and 4th positions of 18, 20, 21, 22, 22, 23."
+            }
+          ]
+        }
+      ],
+      "mentor": "Removing an outlier squeezes the range tightly, while the median barely budges—or stays the same!"
+    },
+    {
+      "heading": "How removing an outlier changes the mean",
+      "read": [
+        "Unlike the median, the **mean** adds every single number into its sum, so an outlier pulls the mean toward itself—upward for a high outlier, downward for a low outlier.",
+        "When you remove a **high outlier**, the mean **decreases** (drops down). When you remove a **low outlier**, the mean **increases** (rises up).",
+        "To find the exact change: find the mean **with** the outlier, then subtract the outlier from the sum and reduce the count by 1 to find the mean **without** the outlier."
+      ],
+      "model": {
+        "caption": "Removing a high outlier vs. a low outlier",
+        "rows": [
+          ["Case", "Mean with outlier", "Mean without outlier", "Direction of change"],
+          ["High outlier: 11, 13, 14, 14, 48", "100 ÷ 5 = 20", "52 ÷ 4 = 13", "Mean decreased by 7"],
+          ["Low outlier: 2, 13, 14, 14, 17", "60 ÷ 5 = 12", "58 ÷ 4 = 14.5", "Mean increased by 2.5"]
+        ]
+      },
+      "example": {
+        "problem": "Five math test scores are 82, 85, 86, 87, and 35 (where 35 is a low outlier). Find how the mean changes when 35 is removed.",
+        "steps": [
+          {
+            "say": "Find the sum and mean with all 5 scores: 82 + 85 + 86 + 87 + 35 = 375, and 375 ÷ 5 = 75.",
+            "why": "First find the starting mean including the outlier."
+          },
+          {
+            "say": "Remove 35 from the sum and reduce the count from 5 to 4: 375 − 35 = 340, and 340 ÷ 4 = 85.",
+            "why": "Only 4 scores remain after removing the outlier."
+          },
+          {
+            "say": "Compare: 85 − 75 = 10 points higher.",
+            "why": "Removing a low outlier lifts the mean up."
+          }
+        ],
+        "answer": "The mean increases by 10 points, from 75 to 85."
+      },
+      "try_it": [
+        {
+          "question": "Five weekly grocery bills (in dollars) are 52, 54, 58, 60, and 126. By how many dollars does the mean decrease when the outlier 126 is removed?",
+          "kind": "numeric",
+          "answer": "14",
+          "hints": [
+            "First find the mean of all 5 bills: add them and divide by 5.",
+            "Then remove 126, divide the remaining sum by 4, and subtract the new mean from the old mean."
+          ],
+          "solution": [
+            "With 126: sum = 52 + 54 + 58 + 60 + 126 = 350, mean = 350 ÷ 5 = 70.",
+            "Without 126: sum = 350 − 126 = 224, mean = 224 ÷ 4 = 56.",
+            "Decrease: 70 − 56 = 14 dollars."
+          ],
+          "wrong": [
+            {
+              "answer": "70",
+              "feedback": "70 is the original mean with the outlier. Also find the new mean without 126, then subtract."
+            },
+            {
+              "answer": "56",
+              "feedback": "56 is the new mean without the outlier. The question asks by how many dollars the mean decreases."
+            },
+            {
+              "answer": "126",
+              "feedback": "126 is the outlier itself, not the change in the mean."
+            }
+          ]
+        },
+        {
+          "question": "Six runners finished a 1-mile run in these times (in minutes): 3, 8, 8, 9, 10, 10 (where 3 was a timing error). What is the new mean (in minutes) after removing the outlier 3?",
+          "kind": "numeric",
+          "answer": "9",
+          "hints": [
+            "Cross out 3 and add the remaining five times.",
+            "Divide that sum by 5 (since 5 runners remain)."
+          ],
+          "solution": [
+            "Remaining 5 times: 8, 8, 9, 10, 10.",
+            "Sum = 8 + 8 + 9 + 10 + 10 = 45.",
+            "New mean = 45 ÷ 5 = 9 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "8",
+              "feedback": "8 was the old mean before removing 3. Removing a low outlier raises the mean."
+            },
+            {
+              "answer": "7",
+              "feedback": "Removing a low outlier makes the mean increase, not decrease. Check 45 ÷ 5."
+            },
+            {
+              "answer": "9.6",
+              "feedback": "It looks like you divided the original sum (48) by 5. Remember to subtract 3 from the sum too!"
+            }
+          ]
+        }
+      ],
+      "mentor": "Removing a high outlier drops the mean down; removing a low outlier lifts the mean up—because the outlier was pulling the average toward itself."
+    }
+  ],
+  "mistake": {
+    "problem": "Elena had 6 daily step counts (in thousands): 7, 8, 8, 9, 10, 24. She wanted to describe how removing the outlier 24 changes the mean, median, and range.",
+    "work": [
+      "24 is a high outlier.",
+      "Removing 24 will make the range smaller.",
+      "Removing 24 will make the mean smaller.",
+      "Removing 24 will make the median much smaller too, because it drops the total."
+    ],
+    "what_went_wrong": "Elena treated the median like the mean. The median does not use the total sum—it only looks at the middle position after sorting.",
+    "fix": "With 24, the median of (7, 8, 8, 9, 10, 24) is (8 + 9) ÷ 2 = 8.5. Without 24, the median of (7, 8, 8, 9, 10) is 8—a tiny change of 0.5, while the mean drops from 11 to 8.4 and the range drops from 17 to 3."
+  },
+  "summary": [
+    "Range = greatest value − least value. An outlier is a value far above or far below the rest of the data.",
+    "Removing an outlier always shrinks the range and usually changes the median very little (or not at all).",
+    "Removing a high outlier decreases the mean; removing a low outlier increases the mean."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Find the range of these dog weights (in pounds): 18, 25, 14, 62, 21, 19.",
+      "kind": "numeric",
+      "answer": "48",
+      "hints": [
+        "Find the greatest weight and the least weight in the list.",
+        "Subtract the least weight from the greatest weight."
+      ],
+      "solution": [
+        "Greatest weight = 62; least weight = 14.",
+        "Range = 62 − 14 = 48 pounds."
+      ],
+      "wrong": [
+        {
+          "answer": "1",
+          "feedback": "1 subtracts the first and last numbers (19 − 18). Use the greatest and least weights in the whole list."
+        },
+        {
+          "answer": "11",
+          "feedback": "11 skips the outlier 62 (25 − 14). Include every number in the list when finding the range."
+        },
+        {
+          "answer": "44",
+          "feedback": "Check the least weight in the list—14 is smaller than 18."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A player's daily free-throw practice times (in minutes) are 20, 22, 24, 24, 25, 29, and 72. What is the new range after removing the outlier?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "Spot the outlier (72) and cross it out.",
+        "Find greatest − least of the remaining six times."
+      ],
+      "solution": [
+        "Remove the outlier 72. Remaining times: 20, 22, 24, 24, 25, 29.",
+        "New range = 29 − 20 = 9 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "52",
+          "feedback": "52 is the original range (72 − 20) before removing the outlier."
+        },
+        {
+          "answer": "43",
+          "feedback": "43 is how much the range decreased (original range minus new range). The question asks for the new range itself."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Five spelling test scores are 86, 88, 90, 92, and 34. What is the new mean after removing the outlier 34?",
+      "kind": "numeric",
+      "answer": "89",
+      "hints": [
+        "Remove 34 and add the four remaining scores.",
+        "Divide that sum by 4."
+      ],
+      "solution": [
+        "Remaining scores: 86, 88, 90, 92.",
+        "Sum = 86 + 88 + 90 + 92 = 356.",
+        "New mean = 356 ÷ 4 = 89."
+      ],
+      "wrong": [
+        {
+          "answer": "78",
+          "feedback": "78 is the old mean with 34 included. Remove 34 first and divide by 4."
+        },
+        {
+          "answer": "71.2",
+          "feedback": "It looks like you divided 356 by 5 instead of 4. After removing 34, only 4 scores remain."
+        },
+        {
+          "answer": "11",
+          "feedback": "11 is how much the mean increased after removing 34. The question asks for the new mean itself."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Seven paperback book prices (in dollars) are 8, 10, 11, 12, 13, 14, and 42. By how many dollars does the median change when the outlier 42 is removed?",
+      "kind": "numeric",
+      "answer": "0.5",
+      "hints": [
+        "Find the median of all 7 prices first, then find the median of the 6 prices left after removing 42.",
+        "Subtract the new median from the old median."
+      ],
+      "solution": [
+        "Original median of 7 prices (8, 10, 11, 12, 13, 14, 42): 12.",
+        "New median of 6 prices (8, 10, 11, 12, 13, 14): (11 + 12) ÷ 2 = 11.5.",
+        "Change: 12 − 11.5 = 0.5 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "11.5",
+          "feedback": "11.5 is the new median. Subtract it from the old median (12) to find how much it changed."
+        },
+        {
+          "answer": "12",
+          "feedback": "12 is the original median before removing 42."
+        },
+        {
+          "answer": "1",
+          "feedback": "When 6 numbers remain, the median is halfway between 11 and 12 (11.5), not 11."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Six students counted how many jumping jacks they did in 30 seconds: 28, 30, 31, 32, 34, and 7 (one student tripped right at the start). By how many jumping jacks does the mean increase when the outlier 7 is removed?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Compute the mean of all 6 students first, then compute the mean of the 5 students without 7.",
+        "Subtract the old mean from the new mean."
+      ],
+      "solution": [
+        "Mean with 7: (28 + 30 + 31 + 32 + 34 + 7) ÷ 6 = 162 ÷ 6 = 27.",
+        "Mean without 7: (28 + 30 + 31 + 32 + 34) ÷ 5 = 155 ÷ 5 = 31.",
+        "Increase: 31 − 27 = 4 jumping jacks."
+      ],
+      "wrong": [
+        {
+          "answer": "31",
+          "feedback": "31 is the new mean without the outlier. Find how much it increased from the old mean."
+        },
+        {
+          "answer": "27",
+          "feedback": "27 is the old mean with the outlier. Also find the new mean without 7 and subtract."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A bakery sold 16, 18, 20, 22, 24, and 68 loaves of sourdough over six Saturdays (a school fundraiser ordered extra loaves on the sixth Saturday). By how many loaves does removing the outlier 68 reduce the range?",
+      "kind": "numeric",
+      "answer": "44",
+      "hints": [
+        "Find the range with all 6 Saturdays, then find the range of the first 5 Saturdays.",
+        "Subtract the new range from the original range."
+      ],
+      "solution": [
+        "Original range: 68 − 16 = 52 loaves.",
+        "New range without 68: 24 − 16 = 8 loaves.",
+        "Reduction: 52 − 8 = 44 loaves."
+      ],
+      "wrong": [
+        {
+          "answer": "52",
+          "feedback": "52 is the original range. Subtract the new range (8) to see how much it dropped."
+        },
+        {
+          "answer": "8",
+          "feedback": "8 is the new range after removing 68. The question asks by how much the range is reduced."
+        },
+        {
+          "answer": "48",
+          "feedback": "Check the new greatest value after removing 68: it is 24, not 20."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Five volunteers logged hours at a community garden: 2, 3, 5, 10, and 30 (one volunteer worked all week preparing for a festival). After removing the outlier 30, what is the difference between the new mean and the new median?",
+      "kind": "numeric",
+      "answer": "1",
+      "hints": [
+        "Remove 30 so four values remain: 2, 3, 5, 10.",
+        "Find the mean and the median of 2, 3, 5, 10, then subtract."
+      ],
+      "solution": [
+        "Remaining 4 values: 2, 3, 5, 10.",
+        "New mean: (2 + 3 + 5 + 10) ÷ 4 = 20 ÷ 4 = 5.",
+        "New median: (3 + 5) ÷ 2 = 4.",
+        "Difference: 5 − 4 = 1 hour."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "5 is the new mean (and also the old median). Subtract the new median from the new mean."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 is the new median. Subtract it from the new mean."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Five students ran a 50-meter dash in 7.1, 7.3, 7.4, 7.5, and 12.2 seconds. If the 12.2-second time (a runner who stopped to tie a shoe) is removed, which measure changes the least?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The median, because it depends only on the middle position, not on how far away 12.2 is.",
+        "The range, because 12.2 is the greatest value.",
+        "The mean, because 12.2 gets divided by 5.",
+        "All three—mean, median, and range—change by the exact same amount."
+      ],
+      "answer": "The median, because it depends only on the middle position, not on how far away 12.2 is.",
+      "hints": [
+        "Notice how far 12.2 sits from 7.1–7.5.",
+        "Which measure ignores extreme values at the ends and only checks the center order?"
+      ],
+      "solution": [
+        "Range drops from 5.1 to 0.4 (a change of 4.7).",
+        "Mean drops from 8.3 to 7.325 (a change of 0.975).",
+        "Median shifts from 7.4 to (7.3 + 7.4) ÷ 2 = 7.35 (a tiny change of 0.05)."
+      ],
+      "wrong": [
+        {
+          "answer": "The range, because 12.2 is the greatest value.",
+          "feedback": "Because 12.2 is the greatest value, removing it causes the range to shrink the most, not the least."
+        },
+        {
+          "answer": "The mean, because 12.2 gets divided by 5.",
+          "feedback": "Even divided by 5, 12.2 pulls the mean up by nearly a full second, while the median shifts by only 0.05."
+        },
+        {
+          "answer": "All three—mean, median, and range—change by the exact same amount.",
+          "feedback": "Each measure responds differently: range changes most, mean changes moderately, and median changes least."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A data set of 6 numbers has a mean of 40 and includes a very low outlier of 4. If you remove 4 from the data set, what must happen to the mean?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The mean will increase, because removing a value below the mean raises the average of what remains.",
+        "The mean will decrease, because there are fewer numbers to add.",
+        "The mean will stay 40, because 40 is the balance point.",
+        "The mean will decrease by 4."
+      ],
+      "answer": "The mean will increase, because removing a value below the mean raises the average of what remains.",
+      "hints": [
+        "4 was pulling the average downward.",
+        "Check with the total sum: 6 numbers with mean 40 have sum 240. Remove 4 and divide 236 by 5!"
+      ],
+      "solution": [
+        "Total sum with 4: 40 × 6 = 240.",
+        "Without 4: sum = 240 − 4 = 236, count = 5, new mean = 236 ÷ 5 = 47.2.",
+        "Because 4 was far below 40, removing it makes the mean increase."
+      ],
+      "wrong": [
+        {
+          "answer": "The mean will decrease, because there are fewer numbers to add.",
+          "feedback": "The count shrinks too (from 6 to 5), and because the removed number was much lower than 40, the average goes up."
+        },
+        {
+          "answer": "The mean will stay 40, because 40 is the balance point.",
+          "feedback": "4 was part of that balance! Removing a number below 40 tips the balance upward."
+        },
+        {
+          "answer": "The mean will decrease by 4.",
+          "feedback": "Removing 4 drops the sum by 4, while the count drops from 6 to 5—so the mean increases to 47.2."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the mode of these 8 shoe sizes sold at a store: 7, 9, 8, 7, 10, 7, 8, 9.",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "The mode is the value that appears most often.",
+        "Count how many times 7, 8, 9, and 10 each appear."
+      ],
+      "solution": [
+        "Counts: 7 appears 3 times, 8 appears 2 times, 9 appears 2 times, 10 appears 1 time.",
+        "The mode is 7."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "8 appears twice, while another size appears three times."
+        },
+        {
+          "answer": "9",
+          "feedback": "9 appears twice, while another size appears three times."
+        },
+        {
+          "answer": "10",
+          "feedback": "10 is the greatest size, not the most common size."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the mean of these six daily temperatures (in °F): 58, 62, 64, 66, 68, 72.",
+      "kind": "numeric",
+      "answer": "65",
+      "hints": [
+        "Add all six temperatures together.",
+        "Divide the total sum by 6."
+      ],
+      "solution": [
+        "Sum: 58 + 62 + 64 + 66 + 68 + 72 = 390.",
+        "Mean: 390 ÷ 6 = 65°F."
+      ],
+      "wrong": [
+        {
+          "answer": "64",
+          "feedback": "64 is one of the two middle values, not the mean. Add all six numbers and divide by 6."
+        },
+        {
+          "answer": "66",
+          "feedback": "66 is one of the two middle values. Check 390 ÷ 6."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Eight video-game scores have a mean of 50, and one of those eight scores is a high outlier of 120. After removing the outlier 120, what is the mean of the remaining seven scores?",
+      "kind": "numeric",
+      "answer": "40",
+      "hints": [
+        "First find the total sum of all 8 scores using 50 × 8.",
+        "Subtract 120 from that sum, then divide by the 7 remaining scores."
+      ],
+      "solution": [
+        "Sum of all 8 scores: 50 × 8 = 400.",
+        "Sum of the remaining 7 scores: 400 − 120 = 280.",
+        "New mean: 280 ÷ 7 = 40."
+      ],
+      "wrong": [
+        {
+          "answer": "35",
+          "feedback": "Check your division: subtract 120 from 400 to get 280, then divide 280 by 7."
+        },
+        {
+          "answer": "45",
+          "feedback": "Make sure you subtract the full 120 from 400 and divide by 7 remaining scores."
+        }
+      ]
+    }
+  ]
+}

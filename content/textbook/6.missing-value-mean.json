@@ -1,0 +1,699 @@
+{
+  "version": 2,
+  "skill_id": "6.missing-value-mean",
+  "title": "Find a missing value from the mean",
+  "hook": "Sofia has scored 84, 88, and 91 on her first three science quizzes, and she wants an average of 90 after her fourth quiz. What score does she need on quiz 4 to hit an exact mean of 90? Today you'll learn how to work backward from a mean—using the total sum and one-step equations—to find any missing value.",
+  "goal": "I can find a missing value in a data set when given the mean, and find the score needed on a next event to reach a target average.",
+  "vocabulary": [
+    {
+      "term": "mean",
+      "meaning": "the fair-share average found by dividing the sum of all values by the count of values",
+      "example": "The mean of 10, 12, and 14 is 36 ÷ 3 = 12."
+    },
+    {
+      "term": "total sum",
+      "meaning": "what all values in the data set add up to, equal to mean × count",
+      "example": "If 4 bags have a mean weight of 5 lb, their total sum is 4 × 5 = 20 lb."
+    },
+    {
+      "term": "target mean",
+      "meaning": "a goal average you want to reach after including one more value",
+      "example": "To reach a target mean of 90 across 4 quizzes, the 4 scores must sum to 90 × 4 = 360."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Find the mean of these four numbers: 14, 18, 22, 26.",
+      "kind": "numeric",
+      "answer": "20",
+      "hints": [
+        "Add all four numbers together first.",
+        "Divide the total sum by 4."
+      ],
+      "solution": [
+        "Sum: 14 + 18 + 22 + 26 = 80.",
+        "Mean: 80 ÷ 4 = 20."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "18 is one of the middle numbers, not the mean. Add all four values and divide by 4."
+        },
+        {
+          "answer": "22",
+          "feedback": "22 is one of the middle numbers. Average 18 and 22 (or divide 80 by 4)."
+        },
+        {
+          "answer": "80",
+          "feedback": "80 is the sum of the four numbers. Divide 80 by 4 to find the mean."
+        }
+      ]
+    },
+    {
+      "question": "Solve the equation x + 37 = 52. What is x?",
+      "kind": "numeric",
+      "answer": "15",
+      "hints": [
+        "Subtraction undoes addition.",
+        "Subtract 37 from both sides of the equation: 52 − 37."
+      ],
+      "solution": [
+        "Subtract 37 from both sides: x = 52 − 37.",
+        "x = 15. Check: 15 + 37 = 52."
+      ],
+      "wrong": [
+        {
+          "answer": "89",
+          "feedback": "89 comes from adding 52 + 37. Subtract 37 from 52 to undo the addition."
+        },
+        {
+          "answer": "25",
+          "feedback": "Check your borrowing when subtracting 52 − 37: 4 tens minus 3 tens leaves 1 ten."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Working backward from the mean to the total sum",
+      "read": [
+        "You already know that **mean = total sum ÷ count**. Because multiplication undoes division, we can flip that formula around: **total sum = mean × count**.",
+        "Think of fair-share bags: if 4 friends have a mean of 15 stickers each, pooling all their stickers into one pile gives `15 × 4 = 60` stickers total.",
+        "To find one missing value: **(1)** Multiply `mean × count` (be sure the count **includes** the missing value!). **(2)** Add up the values you already know. **(3)** Subtract the known sum from the total sum."
+      ],
+      "model": {
+        "caption": "Finding the missing value when 4 numbers have a mean of 15 and three are 11, 14, and 19",
+        "rows": [
+          ["Step", "Calculation", "Result"],
+          ["1. Find total sum (mean × count)", "15 × 4", "60"],
+          ["2. Add known values", "11 + 14 + 19", "44"],
+          ["3. Subtract to find the missing value", "60 − 44", "16"]
+        ]
+      },
+      "example": {
+        "problem": "The mean of five daily high temperatures is 72°F. Four of the temperatures are 68°F, 74°F, 71°F, and 77°F. What is the fifth temperature?",
+        "steps": [
+          {
+            "say": "Multiply the mean by the total count of temperatures: 72 × 5 = 360.",
+            "why": "All 5 temperatures together must sum to 360°F."
+          },
+          {
+            "say": "Add the four known temperatures: 68 + 74 + 71 + 77 = 290.",
+            "why": "We need to see how much of the 360 is already accounted for."
+          },
+          {
+            "say": "Subtract known sum from total sum: 360 − 290 = 70°F.",
+            "why": "The leftover amount is the missing fifth temperature."
+          },
+          {
+            "say": "Check: (68 + 74 + 71 + 77 + 70) ÷ 5 = 360 ÷ 5 = 72. ✓",
+            "why": "Plugging the value back into the mean formula confirms our work."
+          }
+        ],
+        "answer": "The fifth temperature is 70°F."
+      },
+      "try_it": [
+        {
+          "question": "The mean of four test scores is 85. Three of the scores are 80, 88, and 83. What is the fourth score?",
+          "kind": "numeric",
+          "answer": "89",
+          "hints": [
+            "Multiply the mean (85) by the total count of tests (4) to find the total sum.",
+            "Add 80 + 88 + 83, then subtract that sum from 340."
+          ],
+          "solution": [
+            "Total sum of 4 tests: 85 × 4 = 340.",
+            "Sum of 3 known tests: 80 + 88 + 83 = 251.",
+            "Fourth score: 340 − 251 = 89."
+          ],
+          "wrong": [
+            {
+              "answer": "85",
+              "feedback": "85 is the mean, not the missing score. Multiply 85 × 4 and subtract the three known scores."
+            },
+            {
+              "answer": "251",
+              "feedback": "251 is the sum of the three known scores. Subtract 251 from the total sum (85 × 4 = 340)."
+            },
+            {
+              "answer": "4",
+              "feedback": "Check the count you multiplied by: there are 4 test scores in all, not 3 (85 × 3 = 255)."
+            }
+          ]
+        },
+        {
+          "question": "Five pumpkins have a mean weight of 14 pounds. Four of them weigh 11, 16, 13, and 18 pounds. How many pounds does the fifth pumpkin weigh?",
+          "kind": "numeric",
+          "answer": "12",
+          "hints": [
+            "Find the total weight of all 5 pumpkins: 14 × 5.",
+            "Subtract the sum of the four known pumpkins from 70."
+          ],
+          "solution": [
+            "Total weight of 5 pumpkins: 14 × 5 = 70 pounds.",
+            "Known weight: 11 + 16 + 13 + 18 = 58 pounds.",
+            "Fifth pumpkin: 70 − 58 = 12 pounds."
+          ],
+          "wrong": [
+            {
+              "answer": "14",
+              "feedback": "14 is the mean of all five pumpkins. Check what weight brings the average of 11, 16, 13, 18, and x to 14."
+            },
+            {
+              "answer": "58",
+              "feedback": "58 is the combined weight of the four known pumpkins. Subtract 58 from 70."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always include the missing value when you count how many numbers are in the data set!"
+    },
+    {
+      "heading": "Reaching a target mean with an equation or balance check",
+      "read": [
+        "Finding the score needed on a next test uses the exact same idea—you can write it as a one-step equation: **known sum + x = target mean × new count**.",
+        "Here is a second trick to double-check your answer, called the **balance check**: compare each known value to the target mean using `+` (above) and `−` (below). For the mean to balance, the missing value must cancel out the leftover difference!",
+        "Look at Sofia's quizzes (`84, 88, 91`) and target mean `90`: `84` is `−6`, `88` is `−2`, and `91` is `+1`. Those combine to `−7`, so the fourth quiz needs `+7` above `90`, which gives `97`—matching `263 + x = 360`!"
+      ],
+      "model": {
+        "caption": "Two ways to find Sofia's needed score for a target mean of 90 across 4 quizzes",
+        "rows": [
+          ["Method", "Work", "Result"],
+          ["One-step equation", "(84 + 88 + 91) + x = 90 × 4 → 263 + x = 360", "x = 97"],
+          ["Balance check around 90", "−6, −2, +1 combine to −7; need +7 to balance", "90 + 7 = 97"]
+        ]
+      },
+      "example": {
+        "problem": "On a 5-game bowling night, Marcus wants a mean score of 120. His first four scores are 115, 124, 112, and 121. What score does he need on game 5?",
+        "steps": [
+          {
+            "say": "Add his four known scores: 115 + 124 + 112 + 121 = 472.",
+            "why": "Find how many total pins he has already earned."
+          },
+          {
+            "say": "Write the equation for 5 games averaging 120: 472 + x = 120 × 5, so 472 + x = 600.",
+            "why": "All 5 games together must add up to 600."
+          },
+          {
+            "say": "Solve by subtracting 472 from 600: x = 600 − 472 = 128.",
+            "why": "Subtraction isolates x."
+          },
+          {
+            "say": "Balance check around 120: (−5) + (+4) + (−8) + (+1) = −8, so game 5 needs 120 + 8 = 128. ✓",
+            "why": "Both methods agree!"
+          }
+        ],
+        "answer": "Marcus needs a score of 128 on game 5."
+      },
+      "try_it": [
+        {
+          "question": "Sofia scored 84, 88, and 91 on her first three quizzes. What score does she need on her 4th quiz to have a mean of 90?",
+          "kind": "numeric",
+          "answer": "97",
+          "hints": [
+            "Multiply the target mean (90) by all 4 quizzes, not 3.",
+            "Subtract 84 + 88 + 91 = 263 from 360."
+          ],
+          "solution": [
+            "Target sum for 4 quizzes: 90 × 4 = 360.",
+            "Sum of first 3 quizzes: 84 + 88 + 91 = 263.",
+            "Needed on quiz 4: 360 − 263 = 97."
+          ],
+          "wrong": [
+            {
+              "answer": "7",
+              "feedback": "It looks like you multiplied 90 × 3 instead of 90 × 4. There will be 4 quizzes in all!"
+            },
+            {
+              "answer": "93",
+              "feedback": "Be careful: adding 3 extra points above 90 only adds 3 to the total, not 3 to each of the first three quizzes."
+            },
+            {
+              "answer": "87",
+              "feedback": "Since her first three scores average below 90, her fourth score must be above 90 to pull the mean up."
+            }
+          ]
+        },
+        {
+          "question": "A baker sold 24, 30, 27, and 25 loaves of bread from Monday to Thursday. How many loaves must she sell on Friday so the 5-day mean is 28 loaves?",
+          "kind": "numeric",
+          "answer": "34",
+          "hints": [
+            "Find the 5-day total needed: 28 × 5.",
+            "Subtract Monday through Thursday's sum (24 + 30 + 27 + 25) from that 5-day total."
+          ],
+          "solution": [
+            "5-day total needed: 28 × 5 = 140 loaves.",
+            "Known sum (Mon–Thu): 24 + 30 + 27 + 25 = 106 loaves.",
+            "Friday loaves needed: 140 − 106 = 34 loaves."
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "It looks like you multiplied 28 × 4 instead of 28 × 5. Friday makes 5 days total."
+            },
+            {
+              "answer": "28",
+              "feedback": "Because Monday through Thursday average less than 28 (106 ÷ 4 = 26.5), Friday must be higher than 28."
+            }
+          ]
+        }
+      ],
+      "mentor": "Having two ways—the total-sum equation and the balance check—lets you catch arithmetic slips before moving on."
+    },
+    {
+      "heading": "Decimals, zeros, and comparing old and new totals",
+      "read": [
+        "The total-sum rule works the same way with **decimals** and with **zeros** in the data set. Watch out for `0`: a value of `0` adds `0` to the sum, yet it **still adds 1 to the count**!",
+        "Sometimes a problem gives you an **old mean** for 4 items and a **new mean** for 5 items instead of listing every old number. In that case, find **both totals** (`new mean × 5` and `old mean × 4`) and subtract!",
+        "Think about why: `new total − old total = the new value added`."
+      ],
+      "model": {
+        "caption": "Remembering to count zero in the total count",
+        "rows": [
+          ["Data list", "Count of values", "Sum needed for mean of 8", "Missing value x"],
+          ["0, 9, 10, 11, x", "5 values (0 counts as one value!)", "8 × 5 = 40", "40 − 30 = 10"]
+        ]
+      },
+      "example": {
+        "problem": "Priya ran 3.5, 4.2, and 3.8 miles in her first three weeks of training. How many miles must she run in week 4 to average 4.0 miles per week?",
+        "steps": [
+          {
+            "say": "Find the 4-week total needed: 4.0 × 4 = 16.0 miles.",
+            "why": "Four weeks at 4.0 miles each equals 16.0 miles in all."
+          },
+          {
+            "say": "Add the first three weeks: 3.5 + 4.2 + 3.8 = 11.5 miles.",
+            "why": "Find how many miles she has already run."
+          },
+          {
+            "say": "Subtract: 16.0 − 11.5 = 4.5 miles.",
+            "why": "Week 4 supplies the remaining miles needed for 16.0."
+          }
+        ],
+        "answer": "Priya must run 4.5 miles in week 4."
+      },
+      "try_it": [
+        {
+          "question": "Five days of rainfall averaged 0.6 inches per day. Four of the days had 0, 0.8, 0.5, and 1.1 inches. How many inches of rain fell on the fifth day?",
+          "kind": "numeric",
+          "answer": "0.6",
+          "hints": [
+            "Remember that 0 inches is still one of the 5 days, so multiply 0.6 × 5.",
+            "Add 0 + 0.8 + 0.5 + 1.1 and subtract from 3.0."
+          ],
+          "solution": [
+            "Total rainfall for 5 days: 0.6 × 5 = 3.0 inches.",
+            "Known 4 days: 0 + 0.8 + 0.5 + 1.1 = 2.4 inches.",
+            "Fifth day: 3.0 − 2.4 = 0.6 inches."
+          ],
+          "wrong": [
+            {
+              "answer": "0",
+              "feedback": "It looks like you multiplied 0.6 × 4 instead of 0.6 × 5. Even though one day had 0 inches, it still counts as one of the 5 days."
+            },
+            {
+              "answer": "3",
+              "feedback": "3 is the total rainfall for all 5 days combined. Subtract the 2.4 inches from the four known days."
+            }
+          ]
+        },
+        {
+          "question": "A golfer's scores for 4 holes had a mean of 4.5 strokes. After playing the 5th hole, her mean for all 5 holes became 4.4 strokes. How many strokes did she take on the 5th hole?",
+          "kind": "numeric",
+          "answer": "4",
+          "hints": [
+            "Find the total strokes for 4 holes (4.5 × 4) and the total strokes for 5 holes (4.4 × 5).",
+            "Subtract the 4-hole total from the 5-hole total."
+          ],
+          "solution": [
+            "Total strokes for 4 holes: 4.5 × 4 = 18.",
+            "Total strokes for 5 holes: 4.4 × 5 = 22.",
+            "5th hole strokes: 22 − 18 = 4."
+          ],
+          "wrong": [
+            {
+              "answer": "4.4",
+              "feedback": "4.4 is the new 5-hole average, not the score on the 5th hole alone (golf strokes are whole numbers!)."
+            },
+            {
+              "answer": "0.1",
+              "feedback": "0.1 is the drop in the average (4.5 − 4.4). Multiply each mean by its hole count first to find both totals."
+            }
+          ]
+        }
+      ],
+      "mentor": "When the average changes from one count to the next, find BOTH totals first—before and after—then subtract."
+    }
+  ],
+  "mistake": {
+    "problem": "Liam has scored 78, 86, and 82 on three math tests. He wants a mean of 85 after his fourth test, so he finds the score he needs.",
+    "work": [
+      "Known scores: 78 + 86 + 82 = 246.",
+      "Average of the first 3 tests: 246 ÷ 3 = 82.",
+      "To raise 82 up to 85, I need 3 more points: 85 + 3 = 88."
+    ],
+    "what_went_wrong": "Liam forgot that the 3-point boost has to cover ALL 4 tests, not one test! Scoring 88 only raises his 4-test average to (246 + 88) ÷ 4 = 83.5.",
+    "fix": "Multiply the target mean by all 4 tests: 85 × 4 = 340 total points needed. Subtract the 246 points he already has: 340 − 246 = 94."
+  },
+  "summary": [
+    "To find a total sum from a mean, multiply: total sum = mean × count (always include the missing value and any zeros in the count).",
+    "Solve for the missing value by subtracting the known sum from the total sum, or by solving `known sum + x = total sum`.",
+    "When finding the score needed on a next event, multiply the target mean by the NEW total count, not the old count."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "The mean of five numbers is 18. Four of the numbers are 12, 20, 15, and 24. What is the fifth number?",
+      "kind": "numeric",
+      "answer": "19",
+      "hints": [
+        "Multiply 18 × 5 to find the total sum of all five numbers.",
+        "Subtract 12 + 20 + 15 + 24 from 90."
+      ],
+      "solution": [
+        "Total sum: 18 × 5 = 90.",
+        "Known sum: 12 + 20 + 15 + 24 = 71.",
+        "Fifth number: 90 − 71 = 19."
+      ],
+      "wrong": [
+        {
+          "answer": "1",
+          "feedback": "It looks like you multiplied 18 × 4 instead of 18 × 5. Include the fifth number in the count!"
+        },
+        {
+          "answer": "71",
+          "feedback": "71 is the sum of the four known numbers. Subtract 71 from 90."
+        },
+        {
+          "answer": "18",
+          "feedback": "18 is the mean, not the missing fifth number. Check 90 − 71."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "The mean of four numbers is 25.5. Three of the numbers are 20, 28, and 23. What is the fourth number?",
+      "kind": "numeric",
+      "answer": "31",
+      "hints": [
+        "Multiply 25.5 × 4 to get the total sum.",
+        "Add 20 + 28 + 23, then subtract from 102."
+      ],
+      "solution": [
+        "Total sum: 25.5 × 4 = 102.",
+        "Known sum: 20 + 28 + 23 = 71.",
+        "Fourth number: 102 − 71 = 31."
+      ],
+      "wrong": [
+        {
+          "answer": "5.5",
+          "feedback": "It looks like you multiplied 25.5 × 3 instead of 25.5 × 4. There are 4 numbers in all."
+        },
+        {
+          "answer": "71",
+          "feedback": "71 is the sum of the three known numbers. Subtract 71 from 102."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Six values are 0, 14, 16, 18, 22, and x. If their mean is 15, what is x?",
+      "kind": "numeric",
+      "answer": "20",
+      "hints": [
+        "Count carefully—there are 6 values, including 0.",
+        "Multiply 15 × 6, then subtract 0 + 14 + 16 + 18 + 22."
+      ],
+      "solution": [
+        "Total sum for 6 values: 15 × 6 = 90.",
+        "Known sum: 0 + 14 + 16 + 18 + 22 = 70.",
+        "x = 90 − 70 = 20."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "5 comes from multiplying 15 × 5, which skips the 0. Zero counts as one of the 6 values!"
+        },
+        {
+          "answer": "70",
+          "feedback": "70 is the sum of the five known values. Subtract 70 from 90."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Leo has scored 76, 84, 88, and 80 on four history quizzes. What score does he need on his 5th quiz to reach a mean of 84?",
+      "kind": "numeric",
+      "answer": "92",
+      "hints": [
+        "Find the total points needed for 5 quizzes: 84 × 5.",
+        "Subtract the sum of his first four quizzes (76 + 84 + 88 + 80) from 420."
+      ],
+      "solution": [
+        "Target sum for 5 quizzes: 84 × 5 = 420.",
+        "Known sum: 76 + 84 + 88 + 80 = 328.",
+        "5th quiz score: 420 − 328 = 92."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "It looks like you multiplied 84 × 4 instead of 84 × 5. Include the 5th quiz in the total count."
+        },
+        {
+          "answer": "84",
+          "feedback": "His first four quizzes average 82, so scoring 84 would leave his 5-quiz mean below 84."
+        },
+        {
+          "answer": "86",
+          "feedback": "A 2-point boost across all 5 quizzes requires 2 × 5 = 10 total extra points, not 2 extra points."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Five friends pooled their money for snacks and had a mean of $12 each. Four of them brought $9, $14, $10, and $15. How many dollars did the fifth friend bring?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "Find the total money all 5 friends brought together: 12 × 5.",
+        "Add $9 + $14 + $10 + $15 and subtract from $60."
+      ],
+      "solution": [
+        "Total money for 5 friends: 12 × 5 = 60 dollars.",
+        "Money from four known friends: 9 + 14 + 10 + 15 = 48 dollars.",
+        "Fifth friend: 60 − 48 = 12 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "48",
+          "feedback": "48 is how much the first four friends brought together. Subtract 48 from 60."
+        },
+        {
+          "answer": "0",
+          "feedback": "It looks like you multiplied 12 × 4 instead of 12 × 5. Include the fifth friend!"
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "After 4 basketball games, Jordan's scoring average was 14 points per game. After his 5th game, his 5-game average rose to 16 points per game. How many points did Jordan score in his 5th game?",
+      "kind": "numeric",
+      "answer": "24",
+      "hints": [
+        "Find his total points after 4 games (14 × 4) and after 5 games (16 × 5).",
+        "Subtract the 4-game total from the 5-game total."
+      ],
+      "solution": [
+        "Points in first 4 games: 14 × 4 = 56.",
+        "Points in all 5 games: 16 × 5 = 80.",
+        "Points in 5th game: 80 − 56 = 24."
+      ],
+      "wrong": [
+        {
+          "answer": "16",
+          "feedback": "16 is his new 5-game average. Find both game totals (80 and 56) and subtract."
+        },
+        {
+          "answer": "18",
+          "feedback": "To raise a 4-game average of 14 up to a 5-game average of 16, he needs to cover 2 extra points for each of the 4 earlier games too."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school food truck sold 42, 38, 45, and 39 tacos over four days. Each taco costs $3. To average 45 tacos per day over five days, how many dollars must the food truck earn on day 5?",
+      "kind": "numeric",
+      "answer": "183",
+      "hints": [
+        "First find how many tacos must be sold on day 5 to reach a 5-day mean of 45 tacos.",
+        "Once you find day 5's taco count (225 − 164), multiply by $3 per taco."
+      ],
+      "solution": [
+        "5-day taco total needed: 45 × 5 = 225 tacos.",
+        "Tacos sold in first 4 days: 42 + 38 + 45 + 39 = 164 tacos.",
+        "Tacos needed on day 5: 225 − 164 = 61 tacos.",
+        "Earnings on day 5: 61 × 3 = 183 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "61",
+          "feedback": "61 is the number of tacos needed on day 5. Multiply by $3 per taco to find the dollars earned."
+        },
+        {
+          "answer": "135",
+          "feedback": "135 is the dollars for 45 tacos (45 × 3). Because the first four days averaged 41 tacos, day 5 needs more than 45 tacos."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A student scored 70, 75, and 80 on three 100-point tests (her current mean is 75). She wants a mean of 85 after her fourth test. Which statement is true?",
+      "kind": "multiple_choice",
+      "choices": [
+        "It is impossible on a 100-point test, because she would need 115 points on the fourth test.",
+        "She needs 95 points on the fourth test, because 75 + 20 = 95.",
+        "She needs 85 points on the fourth test to match the target mean.",
+        "She needs 100 points on the fourth test, because 85 × 4 = 340 and 340 − 240 = 100."
+      ],
+      "answer": "It is impossible on a 100-point test, because she would need 115 points on the fourth test.",
+      "hints": [
+        "Compute the 4-test total needed for an 85 average (85 × 4) and subtract 70 + 75 + 80.",
+        "Compare the needed score to the maximum score of 100."
+      ],
+      "solution": [
+        "4-test total needed: 85 × 4 = 340.",
+        "Known 3-test sum: 70 + 75 + 80 = 225.",
+        "Needed on test 4: 340 − 225 = 115 points, which is above 100."
+      ],
+      "wrong": [
+        {
+          "answer": "She needs 95 points on the fourth test, because 75 + 20 = 95.",
+          "feedback": "Check the sum: 225 + 95 = 320, and 320 ÷ 4 = 80, not 85."
+        },
+        {
+          "answer": "She needs 85 points on the fourth test to match the target mean.",
+          "feedback": "Scoring 85 only gives (225 + 85) ÷ 4 = 77.5."
+        },
+        {
+          "answer": "She needs 100 points on the fourth test, because 85 × 4 = 340 and 340 − 240 = 100.",
+          "feedback": "Check the known sum: 70 + 75 + 80 = 225, not 240."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Four numbers have a mean of 20. Which equation correctly finds the missing fourth number x when the first three numbers are 14, 19, and 22?",
+      "kind": "multiple_choice",
+      "choices": [
+        "55 + x = 80",
+        "55 + x = 20",
+        "14 + 19 + 22 + x = 60",
+        "55 ÷ 4 = x"
+      ],
+      "answer": "55 + x = 80",
+      "hints": [
+        "Add the three known numbers: 14 + 19 + 22.",
+        "What must all four numbers add up to when their mean is 20?"
+      ],
+      "solution": [
+        "Sum of the three known numbers: 14 + 19 + 22 = 55.",
+        "Total sum of 4 numbers with mean 20: 20 × 4 = 80.",
+        "So 55 + x = 80 (which gives x = 25)."
+      ],
+      "wrong": [
+        {
+          "answer": "55 + x = 20",
+          "feedback": "20 is the mean, not the total sum. Multiply the mean (20) by the count (4)."
+        },
+        {
+          "answer": "14 + 19 + 22 + x = 60",
+          "feedback": "60 is 20 × 3, yet there are 4 numbers in the data set."
+        },
+        {
+          "answer": "55 ÷ 4 = x",
+          "feedback": "55 is only the sum of three numbers, not all four."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Solve the equation 4m = 6.8. What is m?",
+      "kind": "numeric",
+      "answer": "1.7",
+      "hints": [
+        "Division undoes multiplication.",
+        "Divide both sides by 4: 6.8 ÷ 4."
+      ],
+      "solution": [
+        "Divide both sides by 4: m = 6.8 ÷ 4.",
+        "m = 1.7. Check: 4 × 1.7 = 6.8."
+      ],
+      "wrong": [
+        {
+          "answer": "2.8",
+          "feedback": "2.8 comes from subtracting 6.8 − 4. Because 4 is multiplied by m, divide by 4."
+        },
+        {
+          "answer": "27.2",
+          "feedback": "27.2 comes from multiplying 6.8 × 4. Undo multiplication with division."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the median of these seven numbers: 19, 12, 25, 14, 21, 16, 12.",
+      "kind": "numeric",
+      "answer": "16",
+      "hints": [
+        "Sort the seven numbers from least to greatest first.",
+        "Pick the exact middle (4th) number."
+      ],
+      "solution": [
+        "Sorted list: 12, 12, 14, 16, 19, 21, 25.",
+        "The middle (4th) number is 16."
+      ],
+      "wrong": [
+        {
+          "answer": "14",
+          "feedback": "14 is the 4th number in the unsorted list. Put the numbers in order from least to greatest first."
+        },
+        {
+          "answer": "12",
+          "feedback": "12 is the mode (appears twice), not the median."
+        },
+        {
+          "answer": "17",
+          "feedback": "17 is the mean (119 ÷ 7), not the median. Find the middle value after sorting."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "The mean of five numbers is 24. Two of the numbers are missing, and those two missing numbers are equal. The other three numbers are 18, 22, and 26. What is the value of each missing number?",
+      "kind": "numeric",
+      "answer": "27",
+      "hints": [
+        "Find the total sum of all 5 numbers (24 × 5) and subtract 18 + 22 + 26.",
+        "What remains is the sum of the two equal missing numbers—divide by 2!"
+      ],
+      "solution": [
+        "Total sum of 5 numbers: 24 × 5 = 120.",
+        "Sum of the 3 known numbers: 18 + 22 + 26 = 66.",
+        "Combined sum of the two missing numbers: 120 − 66 = 54.",
+        "Since both missing numbers are equal, each is 54 ÷ 2 = 27."
+      ],
+      "wrong": [
+        {
+          "answer": "54",
+          "feedback": "54 is the sum of BOTH missing numbers together. Since they are equal, divide by 2."
+        },
+        {
+          "answer": "15",
+          "feedback": "Check how many numbers are in the whole data set: 3 known + 2 missing = 5 numbers, so multiply 24 × 5."
+        }
+      ]
+    }
+  ]
+}
