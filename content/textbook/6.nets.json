@@ -1,0 +1,748 @@
+{
+  "version": 2,
+  "skill_id": "6.nets",
+  "title": "Nets of solids",
+  "hook": "Imagine you flatten a cardboard snack box along its glued seams until every panel lies flat on your desk. You get a 2D cutout called a net! By counting and looking at the flat shapes in a net, how can you tell which 3D solid it folds into—and how many faces, edges, and corners the solid will have once it's folded?",
+  "goal": "I can identify the 3D solid a net folds into from the number and shape of its faces, check whether a net actually folds cleanly, and count faces, edges, and vertices of prisms and pyramids.",
+  "vocabulary": [
+    {
+      "term": "net",
+      "meaning": "a flat 2D pattern of connected polygons that folds along its shared edges to form a 3D solid",
+      "example": "Six connected squares arranged in a T-shape or cross fold up to form a cube."
+    },
+    {
+      "term": "face",
+      "meaning": "one flat polygon surface on the outside of a 3D solid",
+      "example": "A square pyramid has 5 faces: 1 square base and 4 triangular side faces."
+    },
+    {
+      "term": "edge",
+      "meaning": "a line segment where two faces of a 3D solid meet",
+      "example": "A cube has 12 edges where its 6 square faces meet at 90-degree corners."
+    },
+    {
+      "term": "vertex",
+      "meaning": "a corner point of a 3D solid where three or more edges meet (plural: vertices)",
+      "example": "A rectangular prism has 8 vertices, four on top and four on the bottom."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A rectangular welcome banner has an area of 72 square feet and a length of 9 feet. What is its width, in feet?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "Recall that Area = length × width.",
+        "What number times 9 equals 72? Divide 72 by 9."
+      ],
+      "solution": [
+        "Area = length × width, so 72 = 9 × width.",
+        "Width = 72 ÷ 9 = 8 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "63",
+          "feedback": "Area multiplies length and width instead of adding. Divide 72 by 9 rather than subtracting."
+        },
+        {
+          "answer": "27",
+          "feedback": "72 is the area, not the perimeter. Divide 72 by 9 to find the missing width."
+        }
+      ]
+    },
+    {
+      "question": "Which statement is ALWAYS true about every square?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Every square is both a rectangle and a rhombus.",
+        "Every square is a trapezoid with zero right angles.",
+        "Every square has only one pair of parallel sides.",
+        "Every square is a rectangle, but never a rhombus."
+      ],
+      "answer": "Every square is both a rectangle and a rhombus.",
+      "hints": [
+        "Think about a square's angles (four 90-degree angles) and its side lengths (four equal sides).",
+        "A rectangle needs four right angles; a rhombus needs four equal sides."
+      ],
+      "solution": [
+        "A square has 4 right angles (so it is a rectangle) and 4 equal sides (so it is a rhombus).",
+        "Therefore, every square is both a rectangle and a rhombus."
+      ],
+      "wrong": [
+        {
+          "answer": "Every square is a trapezoid with zero right angles.",
+          "feedback": "A square has four 90-degree right angles, not zero."
+        },
+        {
+          "answer": "Every square has only one pair of parallel sides.",
+          "feedback": "A square has two pairs of parallel opposite sides—that is why it is a parallelogram."
+        },
+        {
+          "answer": "Every square is a rectangle, but never a rhombus.",
+          "feedback": "A rhombus is any quadrilateral with 4 equal sides, and a square has 4 equal sides, so every square is a rhombus too."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Reading a net: prisms vs. pyramids",
+      "read": [
+        "Every polygon in a flat **net** folds up to become one **face** of the 3D solid. To name the solid, look at the shapes of its faces and sort them into two families: **prisms** and **pyramids**.",
+        "A **prism** has **two identical, parallel bases** (any polygon) connected by **rectangles** around the sides. Notice that the number of rectangles matches the number of sides on the base—for example, a triangular prism has 2 triangles and 3 rectangles.",
+        "A **pyramid** has **only one base** (any polygon) and **triangles** attached to its sides that fold up to meet at a single peak! Both prisms and pyramids are named after the shape of their **base** (except a prism made of 6 identical squares, which we call a **cube**)."
+      ],
+      "model": {
+        "caption": "Matching nets to 3D solids",
+        "rows": [
+          ["Faces in the net", "Base(s)", "Side faces", "3D solid"],
+          ["6 congruent squares", "2 squares", "4 squares", "Cube"],
+          ["6 rectangles (3 matching pairs)", "2 rectangles", "4 rectangles", "Rectangular prism"],
+          ["2 triangles + 3 rectangles", "2 triangles", "3 rectangles", "Triangular prism"],
+          ["1 square + 4 triangles", "1 square", "4 triangles", "Square pyramid"],
+          ["4 triangles", "1 triangle", "3 triangles", "Triangular pyramid"]
+        ]
+      },
+      "example": {
+        "problem": "A student unfolds a chocolate box into a flat net and counts 2 congruent triangles and 3 rectangles. Which 3D solid does this net fold into?",
+        "steps": [
+          {
+            "say": "Spot the pair of matching non-rectangular faces: there are 2 congruent triangles.",
+            "why": "Two matching bases mean the solid is a prism, not a pyramid."
+          },
+          {
+            "say": "Check the remaining faces: there are 3 rectangles.",
+            "why": "A triangle has 3 sides, so 3 rectangles wrap around the 3 sides between the two triangle bases."
+          },
+          {
+            "say": "Name the prism after its base shape: triangular prism.",
+            "why": "Prisms and pyramids always get their first name from their base."
+          }
+        ],
+        "answer": "Triangular prism."
+      },
+      "try_it": [
+        {
+          "question": "A flat net is made of 1 square and 4 congruent triangles. Which 3D solid does it fold into?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Square pyramid",
+            "Triangular prism",
+            "Triangular pyramid",
+            "Rectangular prism"
+          ],
+          "answer": "Square pyramid",
+          "hints": [
+            "Count how many bases there are: 1 square and 4 triangles meeting at a peak.",
+            "One base with triangular side faces makes a pyramid, named after its square base."
+          ],
+          "solution": [
+            "There is 1 square base and 4 triangular side faces that fold up to meet at one peak.",
+            "A pyramid with a square base is a square pyramid."
+          ],
+          "wrong": [
+            {
+              "answer": "Triangular prism",
+              "feedback": "A triangular prism has 2 triangles and 3 rectangles, not 1 square and 4 triangles."
+            },
+            {
+              "answer": "Triangular pyramid",
+              "feedback": "A triangular pyramid has a triangle base (4 triangles in all), whereas this net has 1 square base."
+            },
+            {
+              "answer": "Rectangular prism",
+              "feedback": "A rectangular prism is made of 6 rectangles, with no triangular faces."
+            }
+          ]
+        },
+        {
+          "question": "A flat net has 2 congruent hexagons and 6 rectangles. Which 3D solid does it fold into?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Hexagonal prism",
+            "Hexagonal pyramid",
+            "Pentagonal prism",
+            "Rectangular prism"
+          ],
+          "answer": "Hexagonal prism",
+          "hints": [
+            "Two matching bases connected by rectangles make a prism.",
+            "What is a 6-sided polygon called? Name the prism after its base."
+          ],
+          "solution": [
+            "The 2 congruent hexagons are the parallel bases, and the 6 rectangles connect the 6 sides of the hexagons.",
+            "That makes a hexagonal prism."
+          ],
+          "wrong": [
+            {
+              "answer": "Hexagonal pyramid",
+              "feedback": "A hexagonal pyramid has only 1 hexagon base and 6 triangles, not 2 hexagons and 6 rectangles."
+            },
+            {
+              "answer": "Pentagonal prism",
+              "feedback": "A pentagon has 5 sides (2 pentagons + 5 rectangles). This net has hexagons (6 sides)."
+            },
+            {
+              "answer": "Rectangular prism",
+              "feedback": "A rectangular prism has only 6 rectangular faces and no hexagons."
+            }
+          ]
+        }
+      ],
+      "mentor": "Here is the fast check: two bases + rectangles = prism; one base + triangles = pyramid!"
+    },
+    {
+      "heading": "Will that net actually fold?",
+      "read": [
+        "Having the right count of shapes is **not** enough to guarantee a net folds into a closed solid. Two rules must hold when you fold the flaps up:",
+        "First, **no two faces can fold onto the same spot**. In a prism net with a row of rectangles, the two bases must sit on **opposite sides** of the row—if both bases are attached along the top edge, they overlap on top and leave the bottom open!",
+        "Second, **edges that meet must be the same length**. In a triangular prism whose triangle base has sides 3 cm, 4 cm, and 5 cm, the three side rectangles must have widths of 3 cm, 4 cm, and 5 cm so every seam closes tightly."
+      ],
+      "model": {
+        "caption": "Three checks for a valid net",
+        "rows": [
+          ["Check", "What it requires", "What fails it"],
+          ["1. Right faces", "Correct shapes and counts for the solid", "5 squares or 7 squares cannot make a cube"],
+          ["2. Opposite bases", "For a prism, one base on each side of the middle strip", "Both bases on the top side of the strip overlap"],
+          ["3. Matching edges", "Folded-together edges share the exact same length", "A 4 cm flap meeting a 6 cm edge leaves a gap"]
+        ]
+      },
+      "example": {
+        "problem": "A rectangular prism net has 4 rectangles in a horizontal row, with both 3 cm × 4 cm end-cap rectangles attached along the TOP edge of the row. Will this net fold into a closed rectangular prism?",
+        "steps": [
+          {
+            "say": "Count the faces: 4 rectangles in the row + 2 end-caps = 6 rectangles total.",
+            "why": "The face count matches a rectangular prism, so check the positions next."
+          },
+          {
+            "say": "Picture rolling the 4 rectangles in the row into a 4-sided tube (front, right, back, left).",
+            "why": "The middle strip wraps around the 4 side walls."
+          },
+          {
+            "say": "Look at the two end-caps: both are attached to the TOP edge of the strip.",
+            "why": "When folded over, both caps land on the TOP opening and collide, while the BOTTOM stays completely open."
+          }
+        ],
+        "answer": "No—one end-cap must be on the top edge and the other on the bottom edge."
+      },
+      "try_it": [
+        {
+          "question": "Which arrangement of 6 congruent squares can fold into a closed cube?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Four squares in a row, with one square attached above the second square and one square attached below the third square",
+            "Six squares all attached in one straight horizontal row",
+            "Four squares in a row, with two squares both attached above the row",
+            "Five squares in a row, with one square attached below the middle square"
+          ],
+          "answer": "Four squares in a row, with one square attached above the second square and one square attached below the third square",
+          "hints": [
+            "Imagine the horizontal row rolling into the 4 side walls of the cube.",
+            "You need 4 side walls around the middle, plus 1 flap above (top) and 1 flap below (bottom)."
+          ],
+          "solution": [
+            "Four squares in a row wrap into the 4 side walls.",
+            "One square above folds over to close the top, and one square below folds up to close the bottom, with zero overlaps."
+          ],
+          "wrong": [
+            {
+              "answer": "Six squares all attached in one straight horizontal row",
+              "feedback": "Rolling a straight strip of 6 squares makes the 5th and 6th squares overlap the 1st and 2nd, leaving top and bottom open."
+            },
+            {
+              "answer": "Four squares in a row, with two squares both attached above the row",
+              "feedback": "If both extra squares sit above the row, they overlap on the top face and leave the bottom face open."
+            },
+            {
+              "answer": "Five squares in a row, with one square attached below the middle square",
+              "feedback": "Five squares in a row wrap around and overlap the first square, leaving no square to close the top."
+            }
+          ]
+        },
+        {
+          "question": "A net has 2 congruent triangles with sides 3 cm, 4 cm, and 5 cm, plus 3 rectangles that are each 8 cm tall. What must the widths of the 3 rectangles be so the net folds cleanly into a triangular prism?",
+          "kind": "multiple_choice",
+          "choices": [
+            "3 cm, 4 cm, and 5 cm",
+            "8 cm, 8 cm, and 8 cm",
+            "3 cm, 3 cm, and 3 cm",
+            "4 cm, 5 cm, and 8 cm"
+          ],
+          "answer": "3 cm, 4 cm, and 5 cm",
+          "hints": [
+            "Each rectangle folds along one of the three sides of the triangle base.",
+            "Edges that glue together when folded must have the exact same length."
+          ],
+          "solution": [
+            "The 3 rectangles wrap around the 3 edges of the triangle (3 cm, 4 cm, and 5 cm).",
+            "So their widths must match those 3 side lengths: 3 cm, 4 cm, and 5 cm."
+          ],
+          "wrong": [
+            {
+              "answer": "8 cm, 8 cm, and 8 cm",
+              "feedback": "8 cm is the height of the prism (the distance between the two triangles). The widths must match the 3 sides of the triangle."
+            },
+            {
+              "answer": "3 cm, 3 cm, and 3 cm",
+              "feedback": "If all three widths were 3 cm, they would not reach around the 4 cm and 5 cm sides of the triangle."
+            },
+            {
+              "answer": "4 cm, 5 cm, and 8 cm",
+              "feedback": "8 cm is the height of the prism, not one of the triangle's side lengths."
+            }
+          ]
+        }
+      ],
+      "mentor": "Imagine folding the net with your hands! Watching where the flaps land catches overlaps right away."
+    },
+    {
+      "heading": "Counting faces, edges, and vertices",
+      "read": [
+        "Once you know which solid a net makes, you can count its **faces (F)**, **edges (E)**, and **vertices (V)**.",
+        "Careful when counting edges from a flat net! Every time you fold and glue two flaps together, **two separate outer edges of the flat net join into ONE 3D edge**. So never count the edges around every separate polygon—count the edges on the folded 3D solid (or divide the net's total polygon sides by 2).",
+        "Even faster, use the base's number of sides, `n`: for a **prism**, `F = n + 2`, `E = 3n`, and `V = 2n`. For a **pyramid**, `F = n + 1`, `E = 2n`, and `V = n + 1`. You can always double-check your counts with Euler's pattern: `F + V − E = 2`!"
+      ],
+      "model": {
+        "caption": "Faces (F), Edges (E), and Vertices (V) for prisms and pyramids",
+        "rows": [
+          ["Solid", "Base sides (n)", "Faces (F)", "Edges (E)", "Vertices (V)"],
+          ["Triangular prism", "3", "5", "9", "6"],
+          ["Rectangular prism / Cube", "4", "6", "12", "8"],
+          ["Pentagonal prism", "5", "7", "15", "10"],
+          ["Triangular pyramid", "3", "4", "6", "4"],
+          ["Square pyramid", "4", "5", "8", "5"]
+        ]
+      },
+      "example": {
+        "problem": "A net is made of 1 pentagon and 5 triangles. Identify the solid and find its number of faces, edges, and vertices.",
+        "steps": [
+          {
+            "say": "1 pentagon base + 5 triangular side faces fold into a pentagonal pyramid (n = 5).",
+            "why": "One base with triangles around every side makes a pyramid."
+          },
+          {
+            "say": "Count Faces (F): 1 base + 5 triangles = 6 faces.",
+            "why": "Each polygon in the net becomes 1 face (n + 1 = 5 + 1 = 6)."
+          },
+          {
+            "say": "Count Edges (E): 5 edges around the pentagon base + 5 slanted edges going up to the peak = 10 edges.",
+            "why": "That matches 2n = 2 × 5 = 10."
+          },
+          {
+            "say": "Count Vertices (V): 5 corners around the pentagon base + 1 top peak = 6 vertices.",
+            "why": "That matches n + 1 = 5 + 1 = 6. Check: F + V − E = 6 + 6 − 10 = 2. ✓"
+          }
+        ],
+        "answer": "Pentagonal pyramid: 6 faces, 10 edges, and 6 vertices."
+      },
+      "try_it": [
+        {
+          "question": "How many edges does a triangular prism (made from a net of 2 triangles and 3 rectangles) have?",
+          "kind": "numeric",
+          "answer": "9",
+          "hints": [
+            "Picture the 3D triangular prism: count the edges of the top triangle, the bottom triangle, and the vertical edges connecting them.",
+            "3 edges on one triangle + 3 edges on the other triangle + 3 connecting edges (3 × 3)."
+          ],
+          "solution": [
+            "A triangle base has n = 3 sides.",
+            "A prism has 3n edges: 3 on the front triangle, 3 on the back triangle, and 3 connecting edges.",
+            "3 + 3 + 3 = 9 edges."
+          ],
+          "wrong": [
+            {
+              "answer": "18",
+              "feedback": "18 is the sum of all polygon sides in the flat net (3 + 3 + 4 + 4 + 4). When folded, every 3D edge pairs two sides together, so divide 18 by 2."
+            },
+            {
+              "answer": "6",
+              "feedback": "6 is the number of vertices (corners) of a triangular prism. Remember to include the 3 edges connecting the two triangles."
+            }
+          ]
+        },
+        {
+          "question": "A pyramid has a hexagon (6-sided polygon) as its base. How many vertices does this hexagonal pyramid have in all?",
+          "kind": "numeric",
+          "answer": "7",
+          "hints": [
+            "Count the corners around the hexagonal base, plus the top point where all 6 triangles meet.",
+            "A hexagon has 6 corners, and a pyramid has 1 peak on top."
+          ],
+          "solution": [
+            "There are 6 vertices around the hexagonal base and 1 top peak (apex).",
+            "6 + 1 = 7 vertices."
+          ],
+          "wrong": [
+            {
+              "answer": "6",
+              "feedback": "6 only counts the corners on the bottom hexagon. Don't forget the top peak where all 6 triangles meet!"
+            },
+            {
+              "answer": "12",
+              "feedback": "12 is the number of vertices on a hexagonal PRISM (6 on bottom + 6 on top), or the number of edges on this pyramid."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how F + V − E = 2 works for every prism and pyramid! It is a handy safety check whenever you count faces, edges, and vertices."
+    }
+  ],
+  "mistake": {
+    "problem": "Nadia unfolded a cube into a net of 6 squares and tried to find how many edges a cube has.",
+    "work": [
+      "Each square has 4 sides.",
+      "There are 6 squares in the net.",
+      "6 × 4 = 24 edges on a cube."
+    ],
+    "what_went_wrong": "Nadia counted every separate side of the 6 flat squares. When you fold the net into a 3D cube, every edge joins TWO square sides together—so counting all 24 sides counts every 3D edge twice!",
+    "fix": "Divide the 24 polygon sides by 2: 24 ÷ 2 = 12 edges. (Or count on the 3D cube: 4 on top, 4 on bottom, and 4 vertical edges = 12 edges.)"
+  },
+  "summary": [
+    "Identify a net's 3D solid from its faces: prisms have 2 congruent bases + rectangles, while pyramids have 1 base + triangles.",
+    "For a net to fold cleanly, it needs the right faces, bases on opposite sides (no overlapping flaps), and matching edge lengths.",
+    "For an n-sided base: prisms have n + 2 faces, 3n edges, and 2n vertices; pyramids have n + 1 faces, 2n edges, and n + 1 vertices (and F + V − E = 2)."
+  ],
+  "faith": "God built geometry into creation—from six-sided honeycomb cells to natural crystal shapes, faces and edges fit together with remarkable order (Psalm 104:24).",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A flat net is made of 4 congruent equilateral triangles. Which 3D solid does it fold into?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Triangular pyramid",
+        "Square pyramid",
+        "Triangular prism",
+        "Rectangular prism"
+      ],
+      "answer": "Triangular pyramid",
+      "hints": [
+        "One triangle serves as the base, and the other 3 triangles fold up around its 3 sides to meet at a peak.",
+        "What do we call a pyramid whose base is a triangle?"
+      ],
+      "solution": [
+        "With 1 triangular base and 3 triangular side faces meeting at a single peak, the net folds into a triangular pyramid."
+      ],
+      "wrong": [
+        {
+          "answer": "Square pyramid",
+          "feedback": "A square pyramid needs 1 square base and 4 triangles (5 faces total), not 4 triangles."
+        },
+        {
+          "answer": "Triangular prism",
+          "feedback": "A triangular prism has 2 triangles and 3 rectangles (5 faces total)."
+        },
+        {
+          "answer": "Rectangular prism",
+          "feedback": "A rectangular prism has 6 rectangular faces and no triangles."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A flat net has 2 congruent octagons (8-sided polygons) and 8 rectangles. Which 3D solid does it fold into?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Octagonal prism",
+        "Octagonal pyramid",
+        "Hexagonal prism",
+        "Heptagonal prism"
+      ],
+      "answer": "Octagonal prism",
+      "hints": [
+        "Two matching bases connected by rectangles make a prism.",
+        "Name the prism after its 8-sided (octagon) base."
+      ],
+      "solution": [
+        "Two congruent octagon bases connected by 8 rectangular side faces fold into an octagonal prism."
+      ],
+      "wrong": [
+        {
+          "answer": "Octagonal pyramid",
+          "feedback": "An octagonal pyramid has only 1 octagon base and 8 triangles, not 2 octagons and 8 rectangles."
+        },
+        {
+          "answer": "Hexagonal prism",
+          "feedback": "A hexagon has 6 sides (2 hexagons + 6 rectangles). An octagon has 8 sides."
+        },
+        {
+          "answer": "Heptagonal prism",
+          "feedback": "A heptagon has 7 sides, whereas an octagon has 8 sides."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "How many faces does a pentagonal prism have in all?",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "A pentagon has 5 sides. Count the two pentagon bases plus the rectangular side faces.",
+        "2 bases + 5 rectangles = ?"
+      ],
+      "solution": [
+        "A pentagonal prism has 2 pentagonal bases (top and bottom) and 5 rectangular side faces.",
+        "Total faces = 2 + 5 = 7 faces."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "5 is only the number of rectangular side faces (or sides on one pentagon). Add the 2 pentagonal bases."
+        },
+        {
+          "answer": "6",
+          "feedback": "6 faces is for a pentagonal PYRAMID (1 base + 5 triangles) or a rectangular prism. A pentagonal prism has 2 bases and 5 side faces."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "How many edges does a square pyramid have?",
+      "kind": "numeric",
+      "answer": "8",
+      "hints": [
+        "Count the edges around the square base, then the slanted edges going up to the peak.",
+        "4 edges on the square base + 4 slanted edges = ?"
+      ],
+      "solution": [
+        "A square pyramid has 4 edges around the square base and 4 slanted edges meeting at the top peak.",
+        "Total edges = 4 + 4 = 8 edges."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "5 is the number of faces (or vertices) of a square pyramid. Count the line segments where faces meet."
+        },
+        {
+          "answer": "16",
+          "feedback": "16 counts the sides of the 1 square (4) and 4 triangles (12) separately in the flat net. When folded, each 3D edge joins 2 sides, so divide 16 by 2."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A camping tent (including its floor and two zippered doors) is shaped like a triangular prism. At every corner of the tent, metal poles meet in a plastic joint. How many plastic joints (vertices) does the tent frame have?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "A triangular prism has 2 triangular ends (front door and back wall).",
+        "How many corners are on the front triangle, and how many on the back triangle?"
+      ],
+      "solution": [
+        "A triangular prism has 3 vertices on the front triangle and 3 vertices on the back triangle.",
+        "Total vertices (joints) = 3 + 3 = 6."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "9 is the number of edges (poles) of the triangular prism, not the number of corner joints (vertices)."
+        },
+        {
+          "answer": "5",
+          "feedback": "5 is the number of faces on the tent (floor, 2 sides, front, back). Count the corner vertices."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Eli is building a 3D wireframe model of a rectangular prism using 1 drinking straw for each edge and 1 clay ball for each vertex. How many straws and clay balls does he need combined?",
+      "kind": "numeric",
+      "answer": "20",
+      "hints": [
+        "Find the number of edges (straws) and vertices (clay balls) on a rectangular prism separately.",
+        "A rectangular prism has 12 edges and 8 vertices. Add them together."
+      ],
+      "solution": [
+        "A rectangular prism has 12 edges (4 on top, 4 on bottom, 4 vertical) → 12 straws.",
+        "It has 8 vertices (4 corners on top, 4 corners on bottom) → 8 clay balls.",
+        "Combined total = 12 + 8 = 20 items."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 is only the number of straws (edges). Remember to add the clay balls (vertices) too."
+        },
+        {
+          "answer": "18",
+          "feedback": "Check the edge and vertex counts of a rectangular prism: 12 edges + 8 vertices."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A craft kit has 2 congruent pentagons (each side is 5 cm) and 5 congruent rectangles (each 5 cm wide by 9 cm tall). You tape them into a closed pentagonal prism and put 1 strip of colored tape along every 3D edge. How many centimeters of colored tape do you use in all?",
+      "kind": "numeric",
+      "answer": "95",
+      "hints": [
+        "Count all 15 edges of the pentagonal prism: 5 around the top pentagon, 5 around the bottom pentagon, and 5 vertical edges.",
+        "Top and bottom edges are each 5 cm long (10 edges × 5 cm). The 5 vertical edges are each 9 cm long."
+      ],
+      "solution": [
+        "Top pentagon: 5 edges × 5 cm = 25 cm.",
+        "Bottom pentagon: 5 edges × 5 cm = 25 cm.",
+        "Vertical edges between them: 5 edges × 9 cm = 45 cm.",
+        "Total tape = 25 + 25 + 45 = 95 cm."
+      ],
+      "wrong": [
+        {
+          "answer": "70",
+          "feedback": "70 counts only ONE pentagon base (25 cm) plus the 5 vertical edges (45 cm). Remember both top and bottom pentagon edges."
+        },
+        {
+          "answer": "190",
+          "feedback": "Do not tape every polygon side separately before folding—in the 3D prism, two flat sides share each edge, so count the 15 edges of the folded solid."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does an unfolded cube net of 6 squares have 24 square sides in all, even though a folded cube has only 12 edges?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Every edge of the 3D cube joins 2 square sides together, so 24 ÷ 2 = 12 edges.",
+        "Half of the squares disappear when you fold the net.",
+        "Twelve of the sides are curved and do not count as edges.",
+        "A cube only uses 3 of its 6 squares when standing on a table."
+      ],
+      "answer": "Every edge of the 3D cube joins 2 square sides together, so 24 ÷ 2 = 12 edges.",
+      "hints": [
+        "Think about what happens to two edges of neighboring squares when they fold together along a seam.",
+        "How many flat polygon sides meet at each single edge of a 3D solid?"
+      ],
+      "solution": [
+        "In any closed polyhedron, each 3D edge is shared by 2 faces.",
+        "So 24 individual square sides pair up two by two to form 24 ÷ 2 = 12 edges."
+      ],
+      "wrong": [
+        {
+          "answer": "Half of the squares disappear when you fold the net.",
+          "feedback": "All 6 square faces are still on the outside of the cube; it is their sides that pair up along the seams."
+        },
+        {
+          "answer": "Twelve of the sides are curved and do not count as edges.",
+          "feedback": "A cube has only flat squares and straight line-segment edges—nothing is curved."
+        },
+        {
+          "answer": "A cube only uses 3 of its 6 squares when standing on a table.",
+          "feedback": "All 6 squares form the closed cube regardless of how it sits on a table."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Noah says, \"My prism has 7 faces,\" and Mia says, \"My pyramid also has 7 faces!\" Which statement about their bases must be true?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Noah's prism has a 5-sided (pentagon) base, and Mia's pyramid has a 6-sided (hexagon) base.",
+        "Both Noah's prism and Mia's pyramid have a 5-sided (pentagon) base.",
+        "Noah's prism has a 7-sided base, and Mia's pyramid has a 7-sided base.",
+        "Noah's prism has a 6-sided (hexagon) base, and Mia's pyramid has a 5-sided (pentagon) base."
+      ],
+      "answer": "Noah's prism has a 5-sided (pentagon) base, and Mia's pyramid has a 6-sided (hexagon) base.",
+      "hints": [
+        "Remember: a prism has 2 bases plus n side faces (F = n + 2), while a pyramid has 1 base plus n side triangles (F = n + 1).",
+        "Solve n + 2 = 7 for Noah's prism, and solve n + 1 = 7 for Mia's pyramid."
+      ],
+      "solution": [
+        "For Noah's prism: F = n + 2 = 7, so n = 5 (pentagon base).",
+        "For Mia's pyramid: F = n + 1 = 7, so n = 6 (hexagon base)."
+      ],
+      "wrong": [
+        {
+          "answer": "Both Noah's prism and Mia's pyramid have a 5-sided (pentagon) base.",
+          "feedback": "A pentagonal pyramid has only 1 + 5 = 6 faces, not 7."
+        },
+        {
+          "answer": "Noah's prism has a 7-sided base, and Mia's pyramid has a 7-sided base.",
+          "feedback": "A 7-sided base gives 7 + 2 = 9 faces for a prism and 7 + 1 = 8 faces for a pyramid."
+        },
+        {
+          "answer": "Noah's prism has a 6-sided (hexagon) base, and Mia's pyramid has a 5-sided (pentagon) base.",
+          "feedback": "You reversed them! A hexagonal prism has 6 + 2 = 8 faces, while a pentagonal pyramid has 5 + 1 = 6 faces."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A rectangular sticker sheet has a perimeter of 38 centimeters and a width of 7 centimeters. What is its length, in centimeters?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "A rectangle has two widths (7 + 7 = 14 cm) and two equal lengths.",
+        "Subtract 14 from 38 to find the two lengths together, then divide by 2."
+      ],
+      "solution": [
+        "Two widths = 2 × 7 = 14 cm.",
+        "Remaining perimeter for the two lengths = 38 − 14 = 24 cm.",
+        "Length = 24 ÷ 2 = 12 centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "24",
+          "feedback": "24 cm is BOTH lengths added together. Divide by 2 to get one length."
+        },
+        {
+          "answer": "31",
+          "feedback": "Perimeter adds two widths and two lengths. Subtract 2 × 7 = 14, then divide by 2."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Which quadrilateral ALWAYS has two pairs of parallel sides, four right angles, AND four equal sides?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Square",
+        "Rhombus",
+        "Rectangle",
+        "Trapezoid"
+      ],
+      "answer": "Square",
+      "hints": [
+        "Which shape combines ALL the rules of a rectangle (4 right angles) and a rhombus (4 equal sides)?",
+        "A rectangle does not always have 4 equal sides, and a rhombus does not always have 4 right angles."
+      ],
+      "solution": [
+        "A square always has 2 pairs of parallel sides, 4 right angles, and 4 equal sides."
+      ],
+      "wrong": [
+        {
+          "answer": "Rhombus",
+          "feedback": "A rhombus has 4 equal sides and 2 pairs of parallel sides, but its angles do not have to be 90-degree right angles."
+        },
+        {
+          "answer": "Rectangle",
+          "feedback": "A rectangle has 4 right angles and 2 pairs of parallel sides, but its 4 sides do not all have to be equal."
+        },
+        {
+          "answer": "Trapezoid",
+          "feedback": "A trapezoid only needs at least one pair of parallel sides and does not require right angles or equal sides."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A prism has 24 edges. How many faces does this prism have?",
+      "kind": "numeric",
+      "answer": "10",
+      "hints": [
+        "Remember the edge pattern for a prism with an n-sided base: E = 3n (n edges on top, n on bottom, n vertical).",
+        "Solve 3n = 24 to find how many sides the base has, then add 2 for the two bases (F = n + 2)."
+      ],
+      "solution": [
+        "In a prism, the edges split into 3 equal groups (top base, bottom base, vertical edges): 3n = 24.",
+        "Divide by 3: n = 24 ÷ 3 = 8 sides on each base (an octagonal prism).",
+        "Number of faces = 8 side rectangles + 2 octagon bases = 10 faces."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "8 is the number of sides on each base (and the number of side rectangles). Remember to add the 2 bases for total faces!"
+        },
+        {
+          "answer": "12",
+          "feedback": "That would be for a pyramid with 24 edges (24 ÷ 2 = 12 sides on the base, not 12 faces). For a prism, divide 24 edges by 3 to find n, then add 2."
+        }
+      ]
+    }
+  ]
+}

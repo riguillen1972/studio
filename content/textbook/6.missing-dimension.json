@@ -1,0 +1,681 @@
+{
+  "version": 2,
+  "skill_id": "6.missing-dimension",
+  "title": "Find a missing dimension",
+  "hook": "Suppose you are designing a school stage banner shaped like a trapezoid: you know it needs 84 square inches of fabric, and the top and bottom edges are 10 inches and 18 inches—so how tall should you cut it? Or suppose a gift box has a total surface area of 148 square inches and a 6-by-5-inch base—what is its height? Today we turn geometry formulas in reverse to uncover any missing base, height, or edge length!",
+  "goal": "I can work backward from a given area, volume, or surface area to find a missing base, height, or edge length.",
+  "vocabulary": [
+    {
+      "term": "dimension",
+      "meaning": "a measurement of a figure such as length, width, base, or height",
+      "example": "A rectangular prism has three dimensions: length, width, and height."
+    },
+    {
+      "term": "substitute",
+      "meaning": "replace a letter in a formula with its known number value",
+      "example": "In A = b × h, substituting A = 60 and b = 12 gives 60 = 12 × h."
+    },
+    {
+      "term": "inverse operation",
+      "meaning": "an operation that undoes another operation, such as division undoing multiplication",
+      "example": "To solve 60 = 12 × h, use the inverse operation (divide by 12) to get h = 5."
+    },
+    {
+      "term": "base area",
+      "meaning": "the area of the bottom face of a prism, found by multiplying length × width",
+      "example": "For a 4-by-3-inch base, the base area is B = 12 square inches."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A parallelogram sticker has a base of 13 centimeters and a perpendicular height of 6 centimeters. What is its area, in square centimeters?",
+      "kind": "numeric",
+      "answer": "78",
+      "hints": [
+        "Recall the parallelogram area formula: Area = base × height.",
+        "Multiply 13 × 6."
+      ],
+      "solution": [
+        "Area = base × height = 13 × 6 = 78 square centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "39",
+          "feedback": "39 is half of base × height—that would be for a triangle. For a parallelogram, multiply base × height without taking half."
+        },
+        {
+          "answer": "38",
+          "feedback": "Multiply base × height rather than adding sides around the edge."
+        }
+      ]
+    },
+    {
+      "question": "A rectangular spice box is 3 1/2 inches long, 2 inches wide, and 1 1/2 inches tall. What is its volume, in cubic inches?",
+      "kind": "numeric",
+      "answer": "10 1/2",
+      "hints": [
+        "Convert mixed numbers to improper fractions: 3 1/2 = 7/2 and 1 1/2 = 3/2.",
+        "Multiply (7/2) × 2 × (3/2)."
+      ],
+      "solution": [
+        "V = (7/2) × 2 × (3/2) = 42/4 = 21/2 = 10 1/2 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "6 1/4",
+          "feedback": "Convert mixed numbers to improper fractions first instead of multiplying whole numbers and fractions separately."
+        },
+        {
+          "answer": "21",
+          "feedback": "Check the denominator: (7/2) × 2 cancels one 2, leaving (7 × 3) / 2 = 21/2."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Working backward from area",
+      "read": [
+        "Every missing-dimension problem starts the same way: **write the formula**, **substitute** the numbers you know, and **work backward** using inverse operations.",
+        "For a **parallelogram** (`A = b × h`), divide the area by the known base or height. For a **triangle** (`A = 1/2 × b × h`), there is an extra `1/2`! **Double the area first** (`2A = b × h`) to clear the `1/2`, and then divide by the known dimension.",
+        "The same trick works for a **trapezoid** (`A = 1/2 × (b1 + b2) × h`): **double the area first** (`2A = (b1 + b2) × h`). Then divide by `h` to find `b1 + b2` (and subtract the known base), or divide by `(b1 + b2)` to find `h`."
+      ],
+      "model": {
+        "caption": "Working backward from area",
+        "rows": [
+          ["Shape", "Formula", "First undo step", "Next step"],
+          ["Parallelogram", "A = b × h", "Divide A by known side", "Done!"],
+          ["Triangle", "A = 1/2 × b × h", "Double A (2A = b × h)", "Divide 2A by known b or h"],
+          ["Trapezoid", "A = 1/2 × (b1 + b2) × h", "Double A (2A = (b1 + b2) × h)", "Divide by h (then subtract known base), or divide by (b1 + b2)"]
+        ]
+      },
+      "example": {
+        "problem": "A triangular pennant has an area of 42 square inches and a base of 12 inches. What is its height?",
+        "steps": [
+          {
+            "say": "Write the triangle formula and substitute what we know: 42 = 1/2 × 12 × h.",
+            "why": "Putting the numbers in the right spots shows what is missing."
+          },
+          {
+            "say": "Double both sides to undo the 1/2: 84 = 12 × h. (Or simplify 1/2 × 12 = 6, giving 42 = 6 × h.)",
+            "why": "Doubling the area turns the triangle into its matching rectangle."
+          },
+          {
+            "say": "Divide by 12: h = 84 ÷ 12 = 7 inches.",
+            "why": "Division undoes multiplication."
+          },
+          {
+            "say": "Check by plugging back in: 1/2 × 12 × 7 = 42 sq in. ✓",
+            "why": "Testing your answer in the original formula confirms it works."
+          }
+        ],
+        "answer": "The height is 7 inches."
+      },
+      "try_it": [
+        {
+          "question": "A triangle has an area of 45 square centimeters and a base of 9 centimeters. What is its perpendicular height, in centimeters?",
+          "kind": "numeric",
+          "answer": "10",
+          "hints": [
+            "Write 45 = 1/2 × 9 × h. Double the area first to undo the 1/2.",
+            "2 × 45 = 90, so 90 = 9 × h. Now divide 90 by 9."
+          ],
+          "solution": [
+            "45 = 1/2 × 9 × h.",
+            "Double both sides: 90 = 9 × h.",
+            "Divide by 9: h = 90 ÷ 9 = 10 centimeters."
+          ],
+          "wrong": [
+            {
+              "answer": "5",
+              "feedback": "You divided 45 ÷ 9 without undoing the 1/2 in the triangle formula. Double the area first!"
+            },
+            {
+              "answer": "90",
+              "feedback": "90 is 2 × Area (base × height). Now divide 90 by the base (9) to find the height."
+            }
+          ]
+        },
+        {
+          "question": "A trapezoid garden plot has an area of 60 square feet, a height of 5 feet, and one parallel base of 9 feet. What is the length of the other parallel base, in feet?",
+          "kind": "numeric",
+          "answer": "15",
+          "hints": [
+            "Substitute into A = 1/2 × (b1 + b2) × h: 60 = 1/2 × (9 + b2) × 5. Double 60 first!",
+            "120 = (9 + b2) × 5. Divide 120 by 5 to find 9 + b2, then subtract 9."
+          ],
+          "solution": [
+            "60 = 1/2 × (9 + b2) × 5.",
+            "Double both sides: 120 = (9 + b2) × 5.",
+            "Divide by 5: 9 + b2 = 24.",
+            "Subtract 9: b2 = 24 − 9 = 15 feet."
+          ],
+          "wrong": [
+            {
+              "answer": "3",
+              "feedback": "Remember to double the area (60 → 120) before dividing by 5."
+            },
+            {
+              "answer": "24",
+              "feedback": "24 feet is the SUM of both parallel bases (9 + b2). Subtract the known 9-foot base."
+            }
+          ]
+        }
+      ],
+      "mentor": "Doubling the area right away is the cleanest move for both triangles and trapezoids—it clears that 1/2 fraction in one step!"
+    },
+    {
+      "heading": "Working backward from volume",
+      "read": [
+        "For a rectangular prism, `Volume = length × width × height`. Notice that `length × width` is the **base area (B)**, so `V = B × h`.",
+        "To find a missing edge, **first multiply the two known edges** to find the known face area. **Then divide the volume by that product**.",
+        "When the edges are **fractions or mixed numbers**, convert mixed numbers to improper fractions first. Multiply the two known fractions, and then divide the volume by **multiplying by the reciprocal**!"
+      ],
+      "model": {
+        "caption": "Finding a missing edge from volume",
+        "rows": [
+          ["Known values", "Step 1: multiply known edges", "Step 2: divide V by product", "Missing edge"],
+          ["V = 240, l = 10, w = 6", "10 × 6 = 60", "240 ÷ 60", "h = 4"],
+          ["V = 15, l = 2 1/2, w = 1 1/2", "(5/2) × (3/2) = 15/4", "15 ÷ (15/4) = 15 × (4/15)", "h = 4"]
+        ]
+      },
+      "example": {
+        "problem": "A rectangular planter box holds 31 1/2 cubic feet of soil. It is 4 1/2 feet long and 2 1/3 feet wide. How deep (tall) is the box?",
+        "steps": [
+          {
+            "say": "Rewrite every mixed number as an improper fraction: V = 63/2, l = 9/2, w = 7/3.",
+            "why": "Improper fractions make multiplying and dividing clean."
+          },
+          {
+            "say": "Multiply the two known edges: (9/2) × (7/3) = 63/6 = 21/2 sq ft.",
+            "why": "That gives the base area B = l × w."
+          },
+          {
+            "say": "Divide volume by base area: h = (63/2) ÷ (21/2) = (63/2) × (2/21) = 3 feet.",
+            "why": "Dividing by a fraction multiplies by its reciprocal; the 2s cancel and 63 ÷ 21 = 3."
+          },
+          {
+            "say": "Check: (9/2) × (7/3) × 3 = 63/2 = 31 1/2 cubic feet. ✓",
+            "why": "Multiplying all three dimensions confirms our missing depth."
+          }
+        ],
+        "answer": "The planter box is 3 feet deep."
+      },
+      "try_it": [
+        {
+          "question": "A rectangular aquarium has a volume of 360 cubic inches, a length of 12 inches, and a width of 5 inches. What is its height, in inches?",
+          "kind": "numeric",
+          "answer": "6",
+          "hints": [
+            "First multiply the two known edges: 12 × 5.",
+            "The base area is 60 square inches. Divide 360 by 60."
+          ],
+          "solution": [
+            "Base area = 12 × 5 = 60 square inches.",
+            "Height = 360 ÷ 60 = 6 inches."
+          ],
+          "wrong": [
+            {
+              "answer": "30",
+              "feedback": "30 is 360 ÷ 12—you still need to divide by the width (5) too."
+            },
+            {
+              "answer": "72",
+              "feedback": "72 is 360 ÷ 5—don't forget to also divide by the length (12)."
+            }
+          ]
+        },
+        {
+          "question": "A rectangular shipping crate has a volume of 22 1/2 cubic feet. It is 2 1/2 feet long and 1 1/2 feet wide. What is its height, in feet?",
+          "kind": "numeric",
+          "answer": "6",
+          "hints": [
+            "Convert all mixed numbers to improper fractions, then multiply length × width to find the base area.",
+            "Divide the volume (45/2) by the base area (15/4) by multiplying by the reciprocal."
+          ],
+          "solution": [
+            "22 1/2 = 45/2, 2 1/2 = 5/2, and 1 1/2 = 3/2.",
+            "Base area = (5/2) × (3/2) = 15/4 square feet.",
+            "Height = (45/2) ÷ (15/4) = (45/2) × (4/15) = 180/30 = 6 feet."
+          ],
+          "wrong": [
+            {
+              "answer": "3 3/4",
+              "feedback": "3 3/4 (15/4) is the base area (l × w). Now divide the volume by that base area."
+            },
+            {
+              "answer": "18 1/2",
+              "feedback": "Volume multiplies length × width × height, so divide rather than subtracting 2 1/2 + 1 1/2 from the volume."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how multiplying the two known edges first turns a 3-number problem into a single division: V ÷ B!"
+    },
+    {
+      "heading": "Working backward from surface area",
+      "read": [
+        "Working backward from **surface area** takes one extra step because surface area **adds** 6 faces instead of multiplying 3 edges!",
+        "Think about a closed rectangular prism (`SA = 2lw + 2lh + 2wh`) where you know `l` and `w` and want `h`. **First, find the top and bottom faces** (`2 × l × w`) and **subtract them** from the total surface area. What remains is the **lateral area** (the 4 side walls).",
+        "Those 4 side walls wrap around the **perimeter of the base** (`2l + 2w`), all with height `h`. So **divide the leftover lateral area by the base perimeter** (`2l + 2w`) to uncover `h`!"
+      ],
+      "model": {
+        "caption": "Three steps from Surface Area to missing height (when l and w are known)",
+        "rows": [
+          ["Step", "What you compute", "Why it works"],
+          ["1. Remove top & bottom", "SA − 2(l × w)", "Leaves only the 4 side walls (2lh + 2wh)"],
+          ["2. Find base perimeter", "P = 2l + 2w", "The 4 side walls unfold into one long strip of width P and height h"],
+          ["3. Divide", "h = (leftover area) ÷ P", "Area of the unfolded side strip ÷ width = height"]
+        ]
+      },
+      "example": {
+        "problem": "A closed cardboard box has a surface area of 148 square inches. Its base is 6 inches long and 5 inches wide. What is its height?",
+        "steps": [
+          {
+            "say": "Find the top and bottom faces together: 2 × (6 × 5) = 60 sq in.",
+            "why": "Both the top and bottom are 6-by-5 rectangles."
+          },
+          {
+            "say": "Subtract from total surface area: 148 − 60 = 88 sq in.",
+            "why": "88 sq in is the combined area of the 4 side walls."
+          },
+          {
+            "say": "Find the base perimeter: 2 × 6 + 2 × 5 = 12 + 10 = 22 inches.",
+            "why": "Unfolding the 4 side walls makes one rectangle that is 22 inches wide and h inches tall."
+          },
+          {
+            "say": "Divide: h = 88 ÷ 22 = 4 inches.",
+            "why": "Check: 2(6×5 + 6×4 + 5×4) = 2(30 + 24 + 20) = 2(74) = 148 sq in. ✓"
+          }
+        ],
+        "answer": "The height of the box is 4 inches."
+      },
+      "try_it": [
+        {
+          "question": "A closed rectangular gift box has a surface area of 112 square centimeters. Its base is 8 cm long and 4 cm wide. What is its height, in centimeters?",
+          "kind": "numeric",
+          "answer": "2",
+          "hints": [
+            "Subtract the top and bottom faces (2 × 8 × 4 = 64) from 112 to get the 4 side walls.",
+            "48 sq cm remain for the 4 walls. Divide 48 by the base perimeter: 2 × 8 + 2 × 4 = 24."
+          ],
+          "solution": [
+            "Top and bottom faces: 2 × (8 × 4) = 64 sq cm.",
+            "Leftover for the 4 side walls: 112 − 64 = 48 sq cm.",
+            "Base perimeter: 2 × (8 + 4) = 24 cm.",
+            "Height: 48 ÷ 24 = 2 centimeters."
+          ],
+          "wrong": [
+            {
+              "answer": "4",
+              "feedback": "4 comes from dividing 48 by 12 (half the perimeter). Remember all 4 side walls share the full perimeter of 24 cm."
+            },
+            {
+              "answer": "3.5",
+              "feedback": "112 ÷ 32 would treat 112 as volume. Here 112 is surface area, so subtract 2(8 × 4) = 64 first."
+            }
+          ]
+        },
+        {
+          "question": "A cube-shaped wooden block has a total surface area of 150 square inches. What is the length of one edge, in inches?",
+          "kind": "numeric",
+          "answer": "5",
+          "hints": [
+            "All 6 faces of a cube are identical squares. First divide 150 by 6 to find the area of ONE square face.",
+            "One face has an area of 25 square inches. What edge length multiplied by itself equals 25?"
+          ],
+          "solution": [
+            "A cube has 6 congruent square faces, so one face has area 150 ÷ 6 = 25 square inches.",
+            "Since side × side = 25 and 5 × 5 = 25, each edge is 5 inches."
+          ],
+          "wrong": [
+            {
+              "answer": "25",
+              "feedback": "25 square inches is the AREA of one square face. Find the side length whose square is 25."
+            },
+            {
+              "answer": "12.5",
+              "feedback": "A cube has 6 faces (not 12), and after dividing 150 ÷ 6 = 25, find what number times itself gives 25."
+            }
+          ]
+        }
+      ],
+      "mentor": "Subtracting the two known faces turns a 6-face puzzle into one flat rectangle wrapped around the base perimeter!"
+    }
+  ],
+  "mistake": {
+    "problem": "Tessa tried to find the height of a triangle with an area of 36 square inches and a base of 9 inches.",
+    "work": [
+      "A = b × h",
+      "36 = 9 × h",
+      "h = 36 ÷ 9 = 4 inches."
+    ],
+    "what_went_wrong": "Tessa used the parallelogram formula (b × h) and forgot the 1/2 in the triangle area formula (A = 1/2 × b × h). A triangle with base 9 and height 4 has area 18, not 36.",
+    "fix": "Write 36 = 1/2 × 9 × h, then double the area first: 72 = 9 × h, so h = 72 ÷ 9 = 8 inches."
+  },
+  "summary": [
+    "To find a missing dimension, write the formula, substitute known numbers, and undo operations in reverse order.",
+    "For triangles and trapezoids, double the area first (2A) to clear the 1/2; for volume, multiply the two known edges first and divide V by that base area.",
+    "For surface area of a rectangular prism, subtract the two known faces (2lw) first, then divide what's left by the base perimeter (2l + 2w)."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A parallelogram has an area of 108 square centimeters and a perpendicular height of 9 centimeters. What is its base, in centimeters?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "Use A = base × height: 108 = b × 9.",
+        "Divide 108 by 9."
+      ],
+      "solution": [
+        "A = b × h → 108 = b × 9.",
+        "b = 108 ÷ 9 = 12 centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "24",
+          "feedback": "24 would be for a triangle (where you double 108). For a parallelogram, divide 108 ÷ 9 directly."
+        },
+        {
+          "answer": "99",
+          "feedback": "Area multiplies base and height, so divide 108 by 9 rather than subtracting."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A triangle has an area of 52 square inches and a perpendicular height of 8 inches. What is its base, in inches?",
+      "kind": "numeric",
+      "answer": "13",
+      "hints": [
+        "Substitute into A = 1/2 × b × h: 52 = 1/2 × b × 8.",
+        "Double 52 first (104 = b × 8), then divide by 8."
+      ],
+      "solution": [
+        "52 = 1/2 × b × 8.",
+        "Double both sides: 104 = b × 8.",
+        "b = 104 ÷ 8 = 13 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "6.5",
+          "feedback": "6.5 comes from 52 ÷ 8 without undoing the 1/2 in the triangle formula. Double 52 first!"
+        },
+        {
+          "answer": "104",
+          "feedback": "104 is 2 × Area. Divide 104 by the height (8) to get the base."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A rectangular prism has a volume of 12 1/2 cubic feet, a length of 2 1/2 feet, and a width of 2 feet. What is its height, in feet?",
+      "kind": "numeric",
+      "answer": "2 1/2",
+      "hints": [
+        "Multiply the two known edges first: 2 1/2 × 2 = 5 sq ft.",
+        "Now divide the volume (12 1/2 = 25/2) by 5."
+      ],
+      "solution": [
+        "Base area = (5/2) × 2 = 5 square feet.",
+        "Height = (25/2) ÷ 5 = (25/2) × (1/5) = 5/2 = 2 1/2 feet."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "5 square feet is the base area (2 1/2 × 2). Divide the volume (12 1/2) by 5."
+        },
+        {
+          "answer": "8",
+          "feedback": "Volume multiplies length × width × height, so divide rather than subtracting 2 1/2 + 2 from 12 1/2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A closed rectangular box has a total surface area of 190 square inches. Its base is 7 inches long and 5 inches wide. What is its height, in inches?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Subtract the top and bottom faces (2 × 7 × 5 = 70) from 190.",
+        "120 sq in remain for the 4 side walls. Divide 120 by the base perimeter (2 × 7 + 2 × 5 = 24)."
+      ],
+      "solution": [
+        "Top and bottom: 2 × (7 × 5) = 70 sq in.",
+        "Leftover lateral area: 190 − 70 = 120 sq in.",
+        "Base perimeter: 2 × (7 + 5) = 24 in.",
+        "Height: 120 ÷ 24 = 5 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "10",
+          "feedback": "10 comes from dividing 120 by 12 (half the perimeter). All 4 side walls wrap around the full perimeter of 24 inches."
+        },
+        {
+          "answer": "7.5",
+          "feedback": "Subtract the top and bottom faces (70) before dividing, and divide by the perimeter (24), not by 16."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A trapezoid stage banner uses 84 square inches of fabric. Its parallel top and bottom edges are 10 inches and 18 inches. How tall is the banner, in inches?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "Substitute into A = 1/2 × (b1 + b2) × h: 84 = 1/2 × (10 + 18) × h.",
+        "Add 10 + 18 = 28, take half (14), and divide 84 by 14 (or double 84 to 168 and divide by 28)."
+      ],
+      "solution": [
+        "Average of the parallel bases: (10 + 18) ÷ 2 = 14 inches.",
+        "84 = 14 × h → h = 84 ÷ 14 = 6 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "3 comes from dividing 84 ÷ 28 without accounting for the 1/2 in the trapezoid formula. Double 84 first, or take half of 28 first."
+        },
+        {
+          "answer": "14",
+          "feedback": "14 inches is the average of the two bases. Divide 84 by 14 to get the height."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A rectangular fish tank is 16 inches long and 10 inches wide. Maya pours 1,120 cubic inches of water into the tank, which fills it to 2 inches below the top rim. What is the total height of the tank, in inches?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "First find the height of the WATER using V = l × w × h: 1,120 = 16 × 10 × h.",
+        "Water height = 1,120 ÷ 160 = 7 inches. Remember the water stops 2 inches below the top rim!"
+      ],
+      "solution": [
+        "Base area of the tank: 16 × 10 = 160 square inches.",
+        "Height of the water: 1,120 ÷ 160 = 7 inches.",
+        "Total height of the tank: 7 + 2 = 9 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "7 inches is how deep the water is. Because the water stops 2 inches below the rim, add 2 inches for the tank's total height."
+        },
+        {
+          "answer": "5",
+          "feedback": "The water stops 2 inches BELOW the rim, so the tank is taller than the water, not shorter—add 2 instead of subtracting."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A closed rectangular cake box has a total surface area of 236 square inches. Its base is 8 inches long and 6 inches wide. First find the height of the box, and then find its volume, in cubic inches.",
+      "kind": "numeric",
+      "answer": "240",
+      "hints": [
+        "Subtract top and bottom (2 × 8 × 6 = 96) from 236 to get 140 sq in for the 4 walls, then divide by the base perimeter (2 × 8 + 2 × 6 = 28) to find the height.",
+        "Once you find the height (5 inches), multiply 8 × 6 × 5 for the volume."
+      ],
+      "solution": [
+        "Top and bottom faces: 2 × (8 × 6) = 96 sq in.",
+        "Lateral area (4 walls): 236 − 96 = 140 sq in.",
+        "Base perimeter: 2 × (8 + 6) = 28 in → height = 140 ÷ 28 = 5 inches.",
+        "Volume = 8 × 6 × 5 = 240 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "5 inches is the missing height. The question asks you to finish by finding the box's volume (8 × 6 × 5)."
+        },
+        {
+          "answer": "480",
+          "feedback": "Check your height: divide the 140 sq in lateral area by the full base perimeter (28 in), not half of it."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does doubling the area first (`2A = b × h`) help when solving `A = 1/2 × b × h` for a missing height?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because multiplying by 2 is the inverse of multiplying by 1/2, which clears the fraction in one step.",
+        "Because every triangle has 2 equal heights that must be added together.",
+        "Because area is always measured in 2 dimensions, so you always double area answers.",
+        "Because dividing by 2 makes the height twice as big as the base."
+      ],
+      "answer": "Because multiplying by 2 is the inverse of multiplying by 1/2, which clears the fraction in one step.",
+      "hints": [
+        "What is 2 × (1/2)?",
+        "Think about inverse operations: how do you undo multiplying by 1/2?"
+      ],
+      "solution": [
+        "Since 2 × 1/2 = 1, multiplying both sides of A = 1/2 × b × h by 2 clears the 1/2 cleanly to give 2A = b × h."
+      ],
+      "wrong": [
+        {
+          "answer": "Because every triangle has 2 equal heights that must be added together.",
+          "feedback": "A triangle does not have 2 equal heights—doubling pairs the triangle into a rectangle of area b × h."
+        },
+        {
+          "answer": "Because area is always measured in 2 dimensions, so you always double area answers.",
+          "feedback": "You do NOT double area for parallelograms or rectangles—only when the formula has a 1/2."
+        },
+        {
+          "answer": "Because dividing by 2 makes the height twice as big as the base.",
+          "feedback": "We multiply by 2 (not divide by 2) to undo the 1/2 factor."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "To find the missing height h of a closed rectangular prism when you know its surface area SA, length l, and width w, which first step works?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Subtract 2 × l × w from SA to leave only the 4 side walls, then divide by 2l + 2w.",
+        "Divide SA by l × w directly.",
+        "Subtract l + w from SA, then divide by 6.",
+        "Multiply SA by 2, then subtract l × w."
+      ],
+      "answer": "Subtract 2 × l × w from SA to leave only the 4 side walls, then divide by 2l + 2w.",
+      "hints": [
+        "Which faces of the closed prism do NOT depend on h?",
+        "Only the top and bottom faces (2 × l × w) are known already. Remove them first!"
+      ],
+      "solution": [
+        "In SA = 2lw + 2lh + 2wh, the top and bottom faces (2lw) do not involve h.",
+        "Subtracting 2lw leaves 2lh + 2wh = (2l + 2w) × h, so dividing by 2l + 2w gives h."
+      ],
+      "wrong": [
+        {
+          "answer": "Divide SA by l × w directly.",
+          "feedback": "Dividing by l × w works for VOLUME (V = l × w × h), not surface area (which adds 6 faces)."
+        },
+        {
+          "answer": "Subtract l + w from SA, then divide by 6.",
+          "feedback": "l + w is a 1D sum of lengths, so you cannot subtract it from a 2D area in square units."
+        },
+        {
+          "answer": "Multiply SA by 2, then subtract l × w.",
+          "feedback": "There is no 1/2 in the surface area formula for a prism, so doubling SA does not help."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A composite wooden sign is a 10-inch by 6-inch rectangle topped with a triangle that has a base of 10 inches and a perpendicular height of 4 inches. What is the total area of the sign, in square inches?",
+      "kind": "numeric",
+      "answer": "80",
+      "hints": [
+        "Find the area of the rectangle and the area of the triangle separately.",
+        "Rectangle: 10 × 6 = 60. Triangle: 1/2 × 10 × 4 = 20. Add them together."
+      ],
+      "solution": [
+        "Rectangle area = 10 × 6 = 60 square inches.",
+        "Triangle area = 1/2 × 10 × 4 = 20 square inches.",
+        "Total area = 60 + 20 = 80 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "100",
+          "feedback": "Check the triangle area: remember the 1/2 in 1/2 × 10 × 4 = 20 (not 40)."
+        },
+        {
+          "answer": "60",
+          "feedback": "60 is only the rectangle. Add the triangle on top too."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A rectangular desk drawer is 12 1/2 inches long, 8 inches wide, and 3 1/4 inches tall. What is its volume, in cubic inches?",
+      "kind": "numeric",
+      "answer": "325",
+      "hints": [
+        "Convert mixed numbers to improper fractions: 12 1/2 = 25/2 and 3 1/4 = 13/4.",
+        "Notice that (25/2) × 8 × (13/4) has 2 × 4 = 8 on the bottom, which cancels the 8 on top!"
+      ],
+      "solution": [
+        "12 1/2 = 25/2 and 3 1/4 = 13/4.",
+        "V = (25/2) × 8 × (13/4) = (25 × 8 × 13) / (2 × 4) = 25 × 13 = 325 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "288 1/8",
+          "feedback": "Convert mixed numbers to improper fractions before multiplying instead of multiplying whole parts and fraction parts separately."
+        },
+        {
+          "answer": "23 3/4",
+          "feedback": "Volume multiplies length × width × height rather than adding the three edges."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A rectangular prism has a volume of 10 1/2 cubic inches, a length of 3 1/2 inches, and a width of 1 1/2 inches. After finding its missing height, what is the total surface area of the prism, in square inches?",
+      "kind": "numeric",
+      "answer": "30 1/2",
+      "hints": [
+        "First find the missing height from V = l × w × h: base area = (7/2) × (3/2) = 21/4, and height = (21/2) ÷ (21/4).",
+        "The missing height is 2 inches. Now use SA = 2(lw + lh + wh) with l = 3 1/2, w = 1 1/2, and h = 2."
+      ],
+      "solution": [
+        "Step 1 (find height): l × w = (7/2) × (3/2) = 21/4 sq in.",
+        "Height = (21/2) ÷ (21/4) = (21/2) × (4/21) = 2 inches.",
+        "Step 2 (surface area): 2 × (l × w) = 2 × 21/4 = 21/2 = 10 1/2 sq in.",
+        "2 × (l × h) = 2 × (7/2 × 2) = 14 sq in. And 2 × (w × h) = 2 × (3/2 × 2) = 6 sq in.",
+        "Total surface area = 10 1/2 + 14 + 6 = 30 1/2 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "2 inches is the missing height. Finish the problem by computing the total surface area of all 6 faces."
+        },
+        {
+          "answer": "15 1/4",
+          "feedback": "15 1/4 is only 3 faces (lw + lh + wh). Double it to include all 6 faces of the prism."
+        }
+      ]
+    }
+  ]
+}

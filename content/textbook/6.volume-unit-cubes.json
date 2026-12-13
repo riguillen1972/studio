@@ -1,0 +1,690 @@
+{
+  "version": 2,
+  "skill_id": "6.volume-unit-cubes",
+  "title": "Volume with fractional unit cubes",
+  "hook": "You are making homemade fudge in a pan that is 2 1/2 inches long, 1 1/2 inches wide, and 1 inch tall. Whole 1-inch cubes will not fit neatly inside because of those half-inch edges! How can packing the pan with smaller 1/2-inch or 1/4-inch cubes give us the exact volume—and does V = l × w × h still give the exact same answer?",
+  "goal": "I can find how many 1/2-inch or 1/4-inch cubes fill a rectangular prism and show that multiplying V = l × w × h gives the same volume.",
+  "vocabulary": [
+    {
+      "term": "unit cube",
+      "meaning": "a cube with edge length 1 unit, used as the standard measure of 1 cubic unit of volume",
+      "example": "A 1-inch cube has a volume of 1 cubic inch."
+    },
+    {
+      "term": "fractional unit cube",
+      "meaning": "a smaller cube whose edge length is a unit fraction such as 1/2 inch or 1/4 inch",
+      "example": "A 1/2-inch cube is 1/2 inch long, 1/2 inch wide, and 1/2 inch tall."
+    },
+    {
+      "term": "volume",
+      "meaning": "the amount of 3D space inside a solid figure, measured in cubic units",
+      "example": "A prism packed with 30 half-inch cubes has a volume of 30/8 = 3 3/4 cubic inches."
+    },
+    {
+      "term": "packing",
+      "meaning": "filling a 3D prism completely with matching cubes so there are no gaps or overlaps",
+      "example": "Packing a box in layers lets you count the total number of small cubes inside."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A rectangular lunch box is 9 inches long, 4 inches wide, and 5 inches tall. What is its volume, in cubic inches?",
+      "kind": "numeric",
+      "answer": "180",
+      "hints": [
+        "Use the volume formula V = length × width × height.",
+        "Multiply 9 × 4 = 36 first, then multiply 36 × 5."
+      ],
+      "solution": [
+        "V = l × w × h = 9 × 4 × 5.",
+        "9 × 4 = 36, and 36 × 5 = 180 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "Volume multiplies the three dimensions together instead of adding 9 + 4 + 5."
+        },
+        {
+          "answer": "202",
+          "feedback": "202 is the outside surface area of the box. Volume counts the 3D space inside: multiply length × width × height."
+        }
+      ]
+    },
+    {
+      "question": "What is 2/3 × 3/4? Write your answer as a fraction.",
+      "kind": "numeric",
+      "answer": "1/2",
+      "hints": [
+        "Multiply the numerators together and the denominators together.",
+        "(2 × 3) / (3 × 4) = 6/12. Now simplify by dividing top and bottom by 6."
+      ],
+      "solution": [
+        "Multiply numerators: 2 × 3 = 6.",
+        "Multiply denominators: 3 × 4 = 12.",
+        "Simplify 6/12 by dividing top and bottom by 6 to get 1/2."
+      ],
+      "wrong": [
+        {
+          "answer": "5/7",
+          "feedback": "When multiplying fractions, multiply tops together and bottoms together instead of adding them."
+        },
+        {
+          "answer": "8/9",
+          "feedback": "It looks like you flipped the second fraction as if dividing. Here we multiply straight across."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Packing a prism with tiny cubes",
+      "read": [
+        "When a prism has fractional edges like 2 1/2 inches, 1-inch cubes stick out or leave empty gaps. To measure every bit of space, we can pack the prism with **fractional unit cubes**—such as **1/2-inch** cubes or **1/4-inch** cubes.",
+        "Start by finding how many tiny cubes fit along each edge. Since two 1/2-inch lengths make 1 inch, **multiply each edge length (in inches) by 2** to count 1/2-inch cubes. For 1/4-inch cubes, **multiply each edge length by 4**.",
+        "Once you know how many cubes fit along the length, width, and height, multiply those three counts together to get the **total number of tiny cubes** inside the prism."
+      ],
+      "model": {
+        "caption": "How many tiny cubes fit along one edge?",
+        "rows": [
+          ["Edge length", "Number of 1/2-inch cubes (edge × 2)", "Number of 1/4-inch cubes (edge × 4)"],
+          ["1 inch", "2", "4"],
+          ["1 1/2 inches", "3", "6"],
+          ["2 1/4 inches", "4 1/2 (does not pack evenly)", "9"],
+          ["2 1/2 inches", "5", "10"]
+        ]
+      },
+      "example": {
+        "problem": "A fudge pan is 2 1/2 inches long, 1 1/2 inches wide, and 1 inch tall. How many 1/2-inch cubes fill it completely?",
+        "steps": [
+          {
+            "say": "Find how many 1/2-inch cubes fit along the length: 2 1/2 = 5/2, and (5/2) × 2 = 5 cubes.",
+            "why": "Each inch holds 2 half-inch cubes, so 2 1/2 inches holds 5 of them."
+          },
+          {
+            "say": "Find how many fit along the width: 1 1/2 = 3/2, and (3/2) × 2 = 3 cubes.",
+            "why": "One bottom layer is a 5-by-3 grid of 1/2-inch cubes."
+          },
+          {
+            "say": "Find how many layers fit along the height: 1 × 2 = 2 layers.",
+            "why": "A height of 1 inch equals two 1/2-inch layers."
+          },
+          {
+            "say": "Multiply the counts: 5 × 3 × 2 = 30 cubes.",
+            "why": "Each of the 2 layers holds 5 × 3 = 15 cubes, giving 30 cubes in all."
+          }
+        ],
+        "answer": "30 half-inch cubes fill the pan."
+      },
+      "try_it": [
+        {
+          "question": "A rectangular soap mold is 3 1/2 inches long, 2 inches wide, and 1 1/2 inches tall. How many 1/2-inch cubes fill it completely?",
+          "kind": "numeric",
+          "answer": "84",
+          "hints": [
+            "Multiply each edge length by 2 to see how many 1/2-inch cubes fit along that edge.",
+            "Length: 3 1/2 × 2 = 7 cubes. Width: 2 × 2 = 4 cubes. Height: 1 1/2 × 2 = 3 cubes. Now multiply all three counts."
+          ],
+          "solution": [
+            "Cubes along length: 3 1/2 × 2 = 7.",
+            "Cubes along width: 2 × 2 = 4.",
+            "Cubes along height: 1 1/2 × 2 = 3.",
+            "Total 1/2-inch cubes: 7 × 4 × 3 = 84."
+          ],
+          "wrong": [
+            {
+              "answer": "21",
+              "feedback": "Check the width! 2 inches holds 4 half-inch cubes, not 1."
+            },
+            {
+              "answer": "14",
+              "feedback": "14 is the sum of the three cube counts (7 + 4 + 3). Multiply the three counts together."
+            }
+          ]
+        },
+        {
+          "question": "A small bead box is 2 1/4 inches long, 1 1/2 inches wide, and 3/4 inch tall. How many 1/4-inch cubes fill it completely?",
+          "kind": "numeric",
+          "answer": "162",
+          "hints": [
+            "Four 1/4-inch cubes make 1 inch, so multiply each edge length by 4.",
+            "Length: 2 1/4 × 4 = 9. Width: 1 1/2 × 4 = 6. Height: 3/4 × 4 = 3. Multiply 9 × 6 × 3."
+          ],
+          "solution": [
+            "Cubes along length: 2 1/4 × 4 = 9.",
+            "Cubes along width: 1 1/2 × 4 = 6.",
+            "Cubes along height: 3/4 × 4 = 3.",
+            "Total 1/4-inch cubes: 9 × 6 × 3 = 54 × 3 = 162."
+          ],
+          "wrong": [
+            {
+              "answer": "54",
+              "feedback": "54 is only one layer (9 × 6). Remember to multiply by the 3 layers along the height."
+            },
+            {
+              "answer": "81",
+              "feedback": "Check the width: 1 1/2 inches holds 6 quarter-inch cubes (not 3)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Counting how many tiny cubes fit along each edge turns a fraction problem into a whole-number multiplication!"
+    },
+    {
+      "heading": "Turning tiny cubes into cubic inches",
+      "read": [
+        "Careful! Finding 30 half-inch cubes does **not** mean the volume is 30 cubic inches. A 1/2-inch cube is much smaller than a 1-inch cube.",
+        "Picture **one 1-inch cube** packed with 1/2-inch cubes. Two fit along the length, two along the width, and two along the height: `2 × 2 × 2 = 8` half-inch cubes fill **1 cubic inch**. That means each 1/2-inch cube has a volume of **1/8 cubic inch**.",
+        "With 1/4-inch cubes, `4 × 4 × 4 = 64` cubes fill 1 cubic inch, so each 1/4-inch cube has a volume of **1/64 cubic inch**. Multiply the number of tiny cubes by the volume of one tiny cube (or divide by 8 or 64) to get cubic inches."
+      ],
+      "model": {
+        "caption": "How many tiny cubes fit inside 1 cubic inch?",
+        "rows": [
+          ["Cube edge", "Cubes per 1-inch cube", "Volume of 1 tiny cube", "To convert to cubic inches"],
+          ["1/2 inch", "2 × 2 × 2 = 8", "1/8 cu in", "Divide cube count by 8"],
+          ["1/3 inch", "3 × 3 × 3 = 27", "1/27 cu in", "Divide cube count by 27"],
+          ["1/4 inch", "4 × 4 × 4 = 64", "1/64 cu in", "Divide cube count by 64"]
+        ]
+      },
+      "example": {
+        "problem": "Our fudge pan holds 30 half-inch cubes. What is its volume in cubic inches?",
+        "steps": [
+          {
+            "say": "Find the volume of one 1/2-inch cube: 1/2 × 1/2 × 1/2 = 1/8 cubic inch.",
+            "why": "Eight 1/2-inch cubes fit inside one 1-inch cube."
+          },
+          {
+            "say": "Multiply the 30 cubes by 1/8 cubic inch: 30 × 1/8 = 30/8.",
+            "why": "Each of the 30 cubes contributes 1/8 of a cubic inch."
+          },
+          {
+            "say": "Simplify 30/8 by dividing top and bottom by 2: 15/4.",
+            "why": "Both 30 and 8 are even."
+          },
+          {
+            "say": "Write 15/4 as a mixed number: 3 3/4 cubic inches.",
+            "why": "4 goes into 15 three times with 3 left over."
+          }
+        ],
+        "answer": "The pan's volume is 3 3/4 cubic inches (or 3.75 cubic inches)."
+      },
+      "try_it": [
+        {
+          "question": "A wooden puzzle box holds 52 half-inch cubes. What is its volume, in cubic inches?",
+          "kind": "numeric",
+          "answer": "6 1/2",
+          "hints": [
+            "Remember that 8 half-inch cubes equal 1 cubic inch.",
+            "Divide 52 by 8, or multiply 52 × 1/8 and simplify."
+          ],
+          "solution": [
+            "Each 1/2-inch cube has a volume of 1/8 cubic inch.",
+            "52 × 1/8 = 52/8.",
+            "Divide top and bottom by 4: 52/8 = 13/2 = 6 1/2 cubic inches."
+          ],
+          "wrong": [
+            {
+              "answer": "26",
+              "feedback": "You divided by 2 instead of 8. Remember: 2 × 2 × 2 = 8 half-inch cubes make 1 cubic inch."
+            },
+            {
+              "answer": "13",
+              "feedback": "13 is 52 ÷ 4, which only accounts for two dimensions. Divide by 8 for all three dimensions."
+            }
+          ]
+        },
+        {
+          "question": "A jewelry drawer is 1 1/2 inches long, 1 inch wide, and 3/4 inch tall. Pack it with 1/4-inch cubes, then find its volume in cubic inches.",
+          "kind": "numeric",
+          "answer": "1 1/8",
+          "hints": [
+            "First find how many 1/4-inch cubes fit: 6 along length, 4 along width, 3 along height.",
+            "There are 6 × 4 × 3 = 72 quarter-inch cubes. Since 64 quarter-inch cubes make 1 cubic inch, divide 72 by 64."
+          ],
+          "solution": [
+            "Cubes along each edge: 1 1/2 × 4 = 6, 1 × 4 = 4, and 3/4 × 4 = 3.",
+            "Total 1/4-inch cubes: 6 × 4 × 3 = 72 cubes.",
+            "Each 1/4-inch cube is 1/64 cubic inch, so volume = 72/64 = 9/8 = 1 1/8 cubic inches."
+          ],
+          "wrong": [
+            {
+              "answer": "72",
+              "feedback": "72 is the count of 1/4-inch cubes. Divide by 64 to convert to cubic inches."
+            },
+            {
+              "answer": "18",
+              "feedback": "You divided by 4 instead of 64. Because cubes fill 3 dimensions, 4 × 4 × 4 = 64 quarter-inch cubes fit inside 1 cubic inch."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice the pattern: 1/2-inch cubes divide by 8, and 1/4-inch cubes divide by 64, because 3D cubes shrink in length, width, AND height!"
+    },
+    {
+      "heading": "Why V = l × w × h gives the exact same volume",
+      "read": [
+        "Packing with tiny cubes shows us **why** the volume formula `V = l × w × h` still works when edges are fractions!",
+        "Look at our fudge pan again using `V = l × w × h`. Rewrite the mixed numbers as improper fractions: `2 1/2 = 5/2`, `1 1/2 = 3/2`, and `1 = 2/2`. Now multiply: `(5/2) × (3/2) × (2/2) = (5 × 3 × 2) / (2 × 2 × 2) = 30/8 = 3 3/4` cubic inches.",
+        "Look closely at that fraction! The **top** (`5 × 3 × 2 = 30`) is the **number of 1/2-inch cubes** that pack the pan, and the **bottom** (`2 × 2 × 2 = 8`) is the **number of 1/2-inch cubes in 1 cubic inch**. Both methods do the exact same math!"
+      ],
+      "model": {
+        "caption": "Comparing both methods on two prisms",
+        "rows": [
+          ["Prism edges", "Packing with tiny cubes", "Using V = l × w × h"],
+          ["2 1/2 × 1 1/2 × 1 in", "30 half-inch cubes ÷ 8 = 30/8 = 3 3/4 cu in", "5/2 × 3/2 × 1 = 15/4 = 3 3/4 cu in"],
+          ["1 1/2 × 1 × 3/4 in", "72 quarter-inch cubes ÷ 64 = 72/64 = 1 1/8 cu in", "3/2 × 1 × 3/4 = 9/8 = 1 1/8 cu in"]
+        ]
+      },
+      "example": {
+        "problem": "A spice tin is 3 1/4 inches long, 2 inches wide, and 1 1/2 inches tall. Find its volume using V = l × w × h, and check it with 1/4-inch cubes.",
+        "steps": [
+          {
+            "say": "Rewrite mixed numbers as improper fractions: 3 1/4 = 13/4, 2 = 2/1, and 1 1/2 = 3/2.",
+            "why": "Multiplying improper fractions avoids splitting numbers apart."
+          },
+          {
+            "say": "Multiply with the formula: V = (13/4) × (2/1) × (3/2) = 78/8 = 39/4 = 9 3/4 cubic inches.",
+            "why": "Multiply numerators together and denominators together, then simplify."
+          },
+          {
+            "say": "Check with 1/4-inch cubes: 3 1/4 × 4 = 13, 2 × 4 = 8, and 1 1/2 × 4 = 6 cubes.",
+            "why": "Count how many 1/4-inch cubes fit along each edge."
+          },
+          {
+            "say": "Total cubes = 13 × 8 × 6 = 624. Divide by 64: 624/64 = 39/4 = 9 3/4 cubic inches. ✓",
+            "why": "Both methods give the exact same volume!"
+          }
+        ],
+        "answer": "The spice tin has a volume of 9 3/4 cubic inches."
+      },
+      "try_it": [
+        {
+          "question": "Find the volume of a rectangular clay block that is 2 1/2 inches long, 1 1/2 inches wide, and 2 2/3 inches tall, in cubic inches.",
+          "kind": "numeric",
+          "answer": "10",
+          "hints": [
+            "Convert each mixed number to an improper fraction before multiplying.",
+            "Rewrite 2 1/2, 1 1/2, and 2 2/3 as improper fractions (5/2, 3/2, and 8/3), then multiply numerators and denominators."
+          ],
+          "solution": [
+            "Convert to improper fractions: 5/2, 3/2, and 8/3.",
+            "V = (5/2) × (3/2) × (8/3) = (5 × 3 × 8) / (2 × 2 × 3) = 120/12.",
+            "120 ÷ 12 = 10 cubic inches."
+          ],
+          "wrong": [
+            {
+              "answer": "4 1/6",
+              "feedback": "Be sure to convert mixed numbers to improper fractions before multiplying—do not multiply whole parts and fraction parts separately."
+            },
+            {
+              "answer": "20",
+              "feedback": "Check the denominators: multiply all three denominators (2 × 2 × 3) instead of dropping a factor of 2."
+            }
+          ]
+        },
+        {
+          "question": "A candle box is 3 1/2 inches long, 2 1/4 inches wide, and 1 1/3 inches tall. What is its volume, in cubic inches?",
+          "kind": "numeric",
+          "answer": "10 1/2",
+          "hints": [
+            "Rewrite the dimensions as improper fractions: 7/2, 9/4, and 4/3.",
+            "Multiply (7/2) × (9/4) × (4/3). Notice that the 4 on top and 4 on bottom cancel, and 9 ÷ 3 = 3!"
+          ],
+          "solution": [
+            "Convert to improper fractions: 3 1/2 = 7/2, 2 1/4 = 9/4, 1 1/3 = 4/3.",
+            "V = (7/2) × (9/4) × (4/3) = 252/24.",
+            "Simplify by dividing top and bottom by 12: 21/2 = 10 1/2 cubic inches."
+          ],
+          "wrong": [
+            {
+              "answer": "6 1/8",
+              "feedback": "Convert every mixed number to an improper fraction first instead of multiplying whole numbers (3 × 2 × 1) and fractions separately."
+            },
+            {
+              "answer": "21",
+              "feedback": "Check the denominator: 2 × 4 × 3 = 24, so 252/24 simplifies to 21/2, not 21."
+            }
+          ]
+        }
+      ],
+      "mentor": "Converting mixed numbers to improper fractions first keeps you from the most common trap in fraction multiplication!"
+    }
+  ],
+  "mistake": {
+    "problem": "Devon packed a 2-inch by 1 1/2-inch by 1-inch box with 1/2-inch cubes and found its volume.",
+    "work": [
+      "Cubes along edges: 4, 3, and 2.",
+      "Total 1/2-inch cubes: 4 × 3 × 2 = 24 cubes.",
+      "Each cube is 1/2 inch, so volume = 24 ÷ 2 = 12 cubic inches."
+    ],
+    "what_went_wrong": "Devon divided by 2 instead of 8. A 1/2-inch cube is 1/2 in all THREE dimensions, so 2 × 2 × 2 = 8 half-inch cubes fit inside 1 cubic inch—not 2.",
+    "fix": "Divide the 24 cubes by 8 (or multiply 24 × 1/8): 24 ÷ 8 = 3 cubic inches. Check with V = l × w × h: 2 × 1 1/2 × 1 = 3 cubic inches."
+  },
+  "summary": [
+    "To pack a prism with 1/2-inch cubes, multiply each edge (in inches) by 2 and multiply the three counts; for 1/4-inch cubes, multiply each edge by 4.",
+    "8 half-inch cubes fill 1 cubic inch (each is 1/8 cu in), and 64 quarter-inch cubes fill 1 cubic inch (each is 1/64 cu in).",
+    "Multiplying V = l × w × h (after converting mixed numbers to improper fractions) gives the exact same volume as packing with tiny cubes."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "How many 1/2-inch cubes fill a rectangular prism that is 3 inches long, 2 1/2 inches wide, and 1 1/2 inches tall?",
+      "kind": "numeric",
+      "answer": "90",
+      "hints": [
+        "Multiply each edge length by 2 to count 1/2-inch cubes along that edge.",
+        "The counts are 6, 5, and 3. Multiply 6 × 5 × 3."
+      ],
+      "solution": [
+        "Length: 3 × 2 = 6 cubes.",
+        "Width: 2 1/2 × 2 = 5 cubes.",
+        "Height: 1 1/2 × 2 = 3 cubes.",
+        "Total: 6 × 5 × 3 = 90 cubes."
+      ],
+      "wrong": [
+        {
+          "answer": "45",
+          "feedback": "Check the length: 3 inches holds 6 half-inch cubes, not 3."
+        },
+        {
+          "answer": "14",
+          "feedback": "14 is 6 + 5 + 3. Multiply the three edge counts together."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "How many 1/4-inch cubes fill a rectangular prism that is 1 1/2 inches long, 1 1/4 inches wide, and 1 inch tall?",
+      "kind": "numeric",
+      "answer": "120",
+      "hints": [
+        "Four 1/4-inch cubes make 1 inch, so multiply each edge length by 4.",
+        "The edge counts are 6, 5, and 4. Multiply 6 × 5 × 4."
+      ],
+      "solution": [
+        "Length: 1 1/2 × 4 = 6 cubes.",
+        "Width: 1 1/4 × 4 = 5 cubes.",
+        "Height: 1 × 4 = 4 cubes.",
+        "Total: 6 × 5 × 4 = 120 cubes."
+      ],
+      "wrong": [
+        {
+          "answer": "30",
+          "feedback": "Check the height: 1 inch holds 4 quarter-inch cubes, so multiply 6 × 5 by 4."
+        },
+        {
+          "answer": "60",
+          "feedback": "You multiplied by 2 along the edges as if using 1/2-inch cubes. Multiply each edge by 4 for 1/4-inch cubes."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A rectangular prism is completely filled by 68 half-inch cubes. What is its volume, in cubic inches?",
+      "kind": "numeric",
+      "answer": "8 1/2",
+      "hints": [
+        "How many 1/2-inch cubes fit inside 1 cubic inch?",
+        "Divide 68 by 8 (since 2 × 2 × 2 = 8)."
+      ],
+      "solution": [
+        "Each 1/2-inch cube has a volume of 1/8 cubic inch.",
+        "68 × 1/8 = 68/8 = 17/2 = 8 1/2 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "34",
+          "feedback": "Dividing by 2 forgets that 1/2-inch cubes shrink in width and height too. Divide by 8."
+        },
+        {
+          "answer": "17",
+          "feedback": "17 is 68 ÷ 4. Remember 2 × 2 × 2 = 8 half-inch cubes fill 1 cubic inch."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the volume of a rectangular prism that is 2 3/4 inches long, 1 1/2 inches wide, and 2 inches tall, in cubic inches.",
+      "kind": "numeric",
+      "answer": "8 1/4",
+      "hints": [
+        "Convert mixed numbers to improper fractions: 2 3/4 = 11/4 and 1 1/2 = 3/2.",
+        "Multiply (11/4) × (3/2) × 2. Notice that × 2 and ÷ 2 cancel out!"
+      ],
+      "solution": [
+        "Convert to improper fractions: 11/4, 3/2, and 2/1.",
+        "V = (11/4) × (3/2) × (2/1) = 66/8.",
+        "Simplify: 66/8 = 33/4 = 8 1/4 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "4 3/4",
+          "feedback": "Convert mixed numbers to improper fractions before multiplying, rather than multiplying whole parts and fraction parts separately."
+        },
+        {
+          "answer": "16 1/2",
+          "feedback": "Check the denominator: 4 × 2 = 8, so 66/8 simplifies to 33/4, not 33/2."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A crafter packs 1/2-inch wooden cubes into a rectangular keepsake box that is 4 1/2 inches long, 3 inches wide, and 1 1/2 inches tall. She already has 95 cubes. How many more 1/2-inch cubes does she need to fill the box?",
+      "kind": "numeric",
+      "answer": "67",
+      "hints": [
+        "First find the total number of 1/2-inch cubes that fit in the box: multiply each edge by 2, then multiply the three counts.",
+        "Total cubes = 9 × 6 × 3 = 162. Now subtract the 95 cubes she already has."
+      ],
+      "solution": [
+        "Cubes along edges: 4 1/2 × 2 = 9, 3 × 2 = 6, 1 1/2 × 2 = 3.",
+        "Total cubes needed: 9 × 6 × 3 = 162.",
+        "More cubes needed: 162 − 95 = 67 cubes."
+      ],
+      "wrong": [
+        {
+          "answer": "162",
+          "feedback": "162 is the total number of cubes the box holds. Subtract the 95 cubes she already has."
+        },
+        {
+          "answer": "13",
+          "feedback": "Check how many 1/2-inch cubes fit along each edge: multiply 4 1/2, 3, and 1 1/2 each by 2 first."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A rectangular brownie pan is 8 1/2 inches long, 6 1/2 inches wide, and 2 inches deep. How many cubic inches of batter fill the pan to the top?",
+      "kind": "numeric",
+      "answer": "110 1/2",
+      "hints": [
+        "Rewrite 8 1/2 and 6 1/2 as improper fractions: 17/2 and 13/2.",
+        "Multiply (17/2) × (13/2) × 2."
+      ],
+      "solution": [
+        "8 1/2 = 17/2 and 6 1/2 = 13/2.",
+        "V = (17/2) × (13/2) × 2 = 442/4 = 221/2.",
+        "221 ÷ 2 = 110 1/2 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "96 1/2",
+          "feedback": "Convert mixed numbers to improper fractions before multiplying so you don't miss the cross-products."
+        },
+        {
+          "answer": "221",
+          "feedback": "Check the denominators: (17/2) × (13/2) × 2 leaves one 2 in the denominator."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Case A holds 192 quarter-inch cubes. Case B has a volume of 2 1/4 cubic inches. How many MORE quarter-inch cubes does Case A hold than Case B?",
+      "kind": "numeric",
+      "answer": "48",
+      "hints": [
+        "Convert Case B's volume into 1/4-inch cubes by multiplying 2 1/4 by 64.",
+        "2 1/4 × 64 = (9/4) × 64 = 144 cubes. Now subtract from 192."
+      ],
+      "solution": [
+        "Since 64 quarter-inch cubes make 1 cubic inch, Case B holds 2 1/4 × 64 = (9/4) × 64 = 144 cubes.",
+        "Difference: 192 − 144 = 48 more quarter-inch cubes."
+      ],
+      "wrong": [
+        {
+          "answer": "144",
+          "feedback": "144 is how many 1/4-inch cubes fit in Case B. The question asks how many MORE cubes Case A holds."
+        },
+        {
+          "answer": "183",
+          "feedback": "Remember 64 quarter-inch cubes fill 1 cubic inch, not 4."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does it take 8 half-inch cubes—and not 2—to fill one 1-inch cube?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Two 1/2-inch cubes fit along the length, two along the width, and two along the height, so 2 × 2 × 2 = 8 cubes fill the 3D space.",
+        "A cube has 8 corners, so every cube splits into 8 pieces.",
+        "Half of 16 is 8, and 1 inch equals 16 half-inches.",
+        "You add 2 + 2 + 2 + 2 around the four bottom edges of the cube."
+      ],
+      "answer": "Two 1/2-inch cubes fit along the length, two along the width, and two along the height, so 2 × 2 × 2 = 8 cubes fill the 3D space.",
+      "hints": [
+        "Think about all three dimensions of a 1-inch cube: length, width, and height.",
+        "How many 1/2-inch cubes fit in one 2-by-2 bottom layer, and how many layers high is 1 inch?"
+      ],
+      "solution": [
+        "A 1-inch cube is 1 in × 1 in × 1 in.",
+        "Two 1/2-inch segments fit along each of the 3 dimensions, so 2 × 2 × 2 = 8 half-inch cubes fill 1 cubic inch."
+      ],
+      "wrong": [
+        {
+          "answer": "A cube has 8 corners, so every cube splits into 8 pieces.",
+          "feedback": "The number 8 comes from 2 × 2 × 2 along the three dimensions. For 1/4-inch cubes, it is 4 × 4 × 4 = 64, even though a cube still has 8 corners."
+        },
+        {
+          "answer": "Half of 16 is 8, and 1 inch equals 16 half-inches.",
+          "feedback": "1 inch equals 2 half-inches, not 16."
+        },
+        {
+          "answer": "You add 2 + 2 + 2 + 2 around the four bottom edges of the cube.",
+          "feedback": "Volume multiplies length × width × height in 3D, rather than adding edges around the bottom."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A rectangular prism is 2 1/2 inches long, 1 3/4 inches wide, and 1 1/4 inches tall. Which expression gives its volume in cubic inches by packing it with 1/4-inch cubes?",
+      "kind": "multiple_choice",
+      "choices": [
+        "(10 × 7 × 5) ÷ 64",
+        "(10 × 7 × 5) ÷ 4",
+        "(5 × 7 × 5) ÷ 8",
+        "(10 + 7 + 5) ÷ 64"
+      ],
+      "answer": "(10 × 7 × 5) ÷ 64",
+      "hints": [
+        "Multiply each edge length by 4 to find how many 1/4-inch cubes fit along each dimension.",
+        "Then divide the total number of 1/4-inch cubes by the number of 1/4-inch cubes in 1 cubic inch (4 × 4 × 4 = 64)."
+      ],
+      "solution": [
+        "Edge counts of 1/4-inch cubes: 2 1/2 × 4 = 10, 1 3/4 × 4 = 7, and 1 1/4 × 4 = 5.",
+        "Total 1/4-inch cubes = 10 × 7 × 5.",
+        "Since 64 quarter-inch cubes fill 1 cubic inch, divide by 64: (10 × 7 × 5) ÷ 64."
+      ],
+      "wrong": [
+        {
+          "answer": "(10 × 7 × 5) ÷ 4",
+          "feedback": "Dividing by 4 only undoes one dimension. All 3 dimensions were multiplied by 4, so divide by 4 × 4 × 4 = 64."
+        },
+        {
+          "answer": "(5 × 7 × 5) ÷ 8",
+          "feedback": "2 1/2 inches is 10 quarter-inches (not 5), and 1/4-inch cubes divide by 64 (not 8)."
+        },
+        {
+          "answer": "(10 + 7 + 5) ÷ 64",
+          "feedback": "Volume multiplies the cube counts along length, width, and height rather than adding them."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Two rectangular shipping boxes are taped together. The bottom box is 10 inches long, 6 inches wide, and 4 inches tall. The top box is 6 inches long, 5 inches wide, and 3 inches tall. What is their combined volume, in cubic inches?",
+      "kind": "numeric",
+      "answer": "330",
+      "hints": [
+        "Find the volume of each box separately using V = l × w × h.",
+        "Bottom box: 10 × 6 × 4 = 240. Top box: 6 × 5 × 3 = 90. Now add them."
+      ],
+      "solution": [
+        "Bottom box volume: 10 × 6 × 4 = 240 cubic inches.",
+        "Top box volume: 6 × 5 × 3 = 90 cubic inches.",
+        "Combined volume: 240 + 90 = 330 cubic inches."
+      ],
+      "wrong": [
+        {
+          "answer": "240",
+          "feedback": "240 is only the bottom box. Add the top box's volume too."
+        },
+        {
+          "answer": "150",
+          "feedback": "Check the bottom box: 10 × 6 × 4 = 240 cubic inches."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A blueberry muffin recipe calls for 2 1/4 cups of flour for one full batch. How many cups of flour do you need for 2/3 of a batch?",
+      "kind": "numeric",
+      "answer": "1 1/2",
+      "hints": [
+        "Multiply 2 1/4 × 2/3.",
+        "Rewrite 2 1/4 as the improper fraction 9/4, then multiply (9/4) × (2/3)."
+      ],
+      "solution": [
+        "2 1/4 = 9/4.",
+        "(9/4) × (2/3) = 18/12.",
+        "Simplify by dividing top and bottom by 6: 3/2 = 1 1/2 cups."
+      ],
+      "wrong": [
+        {
+          "answer": "1 1/6",
+          "feedback": "Remember to convert 2 1/4 to 9/4 before multiplying by 2/3—multiply the whole 2 by 2/3 as well."
+        },
+        {
+          "answer": "3 3/8",
+          "feedback": "Multiply by 2/3 rather than dividing by 2/3; 2/3 of a batch must use less than 2 1/4 cups."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A rectangular display box is 3 1/2 inches long and 2 1/4 inches wide. It takes 756 quarter-inch cubes to fill it completely. What is the height of the box, in inches?",
+      "kind": "numeric",
+      "answer": "1 1/2",
+      "hints": [
+        "Find how many 1/4-inch cubes fit along the length (3 1/2 × 4 = 14) and width (2 1/4 × 4 = 9).",
+        "One layer holds 14 × 9 = 126 cubes. Divide 756 by 126 to get the height in quarter-inch cubes, then convert back to inches."
+      ],
+      "solution": [
+        "Cubes along length: 3 1/2 × 4 = 14. Cubes along width: 2 1/4 × 4 = 9.",
+        "One layer has 14 × 9 = 126 quarter-inch cubes.",
+        "Number of layers (quarter-inches high): 756 ÷ 126 = 6 quarter-inches.",
+        "Convert to inches: 6 × 1/4 = 6/4 = 1 1/2 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "6 is the height measured in 1/4-inch cubes. Multiply 6 × 1/4 to get the height in inches."
+        },
+        {
+          "answer": "3",
+          "feedback": "Each layer is 1/4 inch tall, not 1/2 inch. Multiply 6 layers by 1/4 inch."
+        }
+      ]
+    }
+  ]
+}
