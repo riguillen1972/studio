@@ -1,0 +1,662 @@
+{
+  "version": 2,
+  "skill_id": "6.area-polygons",
+  "title": "Area of triangles, parallelograms and trapezoids",
+  "hook": "Imagine you are designing a school mural made of a tilted parallelogram, a triangular sail, and a trapezoid bridge. You already know how to find the area of a rectangle by multiplying length times width. How can cutting and rearranging those shapes turn every single one of them into a rectangle?",
+  "goal": "I can find the area of parallelograms, triangles, trapezoids, and composite shapes made from them.",
+  "vocabulary": [
+    {
+      "term": "base",
+      "meaning": "a chosen side of a polygon used to measure its area",
+      "example": "In a trapezoid, the two parallel sides are both called bases (b1 and b2)."
+    },
+    {
+      "term": "height",
+      "meaning": "the perpendicular (90-degree) distance from the base to the opposite side or vertex",
+      "example": "A slanted side is not the height; look for the straight-up segment marked with a right angle."
+    },
+    {
+      "term": "parallelogram",
+      "meaning": "a four-sided polygon with two pairs of parallel opposite sides",
+      "example": "A rectangle is a special parallelogram whose angles are all 90 degrees."
+    },
+    {
+      "term": "trapezoid",
+      "meaning": "a four-sided polygon with at least one pair of parallel sides",
+      "example": "A trapezoid with parallel bases of 6 cm and 10 cm has an average base of 8 cm."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A rectangular poster is 14 inches long and has an area of 112 square inches. What is its perimeter, in inches?",
+      "kind": "numeric",
+      "answer": "44",
+      "hints": [
+        "First find the missing width using Area = length × width (112 ÷ 14).",
+        "The width is 8 inches. Now add all four sides: 2 × (14 + 8)."
+      ],
+      "solution": [
+        "Width = 112 ÷ 14 = 8 inches.",
+        "Perimeter = 14 + 8 + 14 + 8 = 44 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "8",
+          "feedback": "8 inches is the width of the poster. The question asks for the perimeter around all four sides."
+        },
+        {
+          "answer": "22",
+          "feedback": "22 inches is one length plus one width. A rectangle has two of each side, so double 22."
+        }
+      ]
+    },
+    {
+      "question": "A trail mix recipe calls for 3/4 cup of oats for one batch. How many cups of oats are needed for 2/3 of a batch?",
+      "kind": "numeric",
+      "answer": "1/2",
+      "hints": [
+        "Multiply 3/4 × 2/3.",
+        "Multiply numerators (3 × 2) and denominators (4 × 3), then simplify."
+      ],
+      "solution": [
+        "3/4 × 2/3 = (3 × 2) / (4 × 3) = 6/12 = 1/2 cup."
+      ],
+      "wrong": [
+        {
+          "answer": "17/12",
+          "feedback": "To find a fraction OF a fraction, multiply 3/4 × 2/3 instead of adding them."
+        },
+        {
+          "answer": "9/8",
+          "feedback": "Multiply straight across (3/4 × 2/3) rather than flipping the second fraction."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Parallelograms and triangles",
+      "read": [
+        "Picture a **parallelogram**—if you slice the right-triangle overhang off one end and slide it to the other end, it locks together into a **rectangle** with the exact same **base (`b`)** and **perpendicular height (`h`)**! That is why `Area of a parallelogram = b × h`.",
+        "Watch out for one classic trap: problems often tell you the length of a **slanted side** as extra information. Always ignore the slanted side and use the **perpendicular height** that meets the base at a 90-degree angle.",
+        "Now slice a parallelogram along a diagonal from corner to corner. You get two identical **triangles**! Because each triangle is half of that parallelogram, `Area of a triangle = 1/2 × b × h` (or `(b × h) ÷ 2`)."
+      ],
+      "model": {
+        "caption": "Comparing parallelograms and triangles",
+        "rows": [
+          ["Shape", "Area formula", "What to watch out for"],
+          ["Parallelogram", "A = b × h", "Use perpendicular height h, never the slanted side"],
+          ["Triangle", "A = 1/2 × b × h", "Multiply base × height, then take half (÷ 2)"]
+        ]
+      },
+      "example": {
+        "problem": "A triangle has a base of 14 cm, a perpendicular height of 9 cm, and a slanted side of 11 cm. What is its area?",
+        "steps": [
+          {
+            "say": "Pick the base and perpendicular height: b = 14 cm and h = 9 cm.",
+            "why": "Ignore the slanted side of 11 cm because area depends on perpendicular height."
+          },
+          {
+            "say": "Multiply base × height: 14 × 9 = 126.",
+            "why": "This gives the area of a parallelogram with the same base and height."
+          },
+          {
+            "say": "Divide by 2 (multiply by 1/2): 126 ÷ 2 = 63.",
+            "why": "A triangle is half of a parallelogram with the same base and height."
+          }
+        ],
+        "answer": "63 square centimeters"
+      },
+      "try_it": [
+        {
+          "question": "A parallelogram has a base of 12 meters, a slanted side of 8 meters, and a perpendicular height of 6.5 meters. What is its area, in square meters?",
+          "kind": "numeric",
+          "answer": "78",
+          "hints": [
+            "Which measurement is perpendicular to the 12-meter base?",
+            "Multiply base × perpendicular height: 12 × 6.5."
+          ],
+          "solution": [
+            "Use b = 12 m and h = 6.5 m (ignore the 8 m slanted side).",
+            "Area = 12 × 6.5 = 12 × 6 + 12 × 0.5 = 72 + 6 = 78 square meters."
+          ],
+          "wrong": [
+            {
+              "answer": "96",
+              "feedback": "96 comes from multiplying the base by the 8-meter slanted side. Use the 6.5-meter perpendicular height instead."
+            },
+            {
+              "answer": "39",
+              "feedback": "39 is half of base × height—that's the formula for a triangle, not a parallelogram."
+            }
+          ]
+        },
+        {
+          "question": "A triangular pennant has a base of 7 1/2 inches and a height of 8 inches. What is its area, in square inches?",
+          "kind": "numeric",
+          "answer": "30",
+          "hints": [
+            "Use the triangle area formula: 1/2 × base × height.",
+            "Since multiplication can be done in any order, take 1/2 × 8 = 4 first, then multiply 4 × 7 1/2."
+          ],
+          "solution": [
+            "Area = 1/2 × 7 1/2 × 8.",
+            "Group 1/2 × 8 = 4.",
+            "4 × 7 1/2 = 4 × (15/2) = 30 square inches."
+          ],
+          "wrong": [
+            {
+              "answer": "60",
+              "feedback": "60 is base × height without taking 1/2. A triangle is half of a parallelogram."
+            },
+            {
+              "answer": "28",
+              "feedback": "Remember to multiply the 1/2 inch part too: 4 × 1/2 = 2, plus 4 × 7 = 28."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever a diagram shows three lengths—a base, a slanted side, and a dashed perpendicular height—circle the base and height first so the slanted side can't trick you!"
+    },
+    {
+      "heading": "Trapezoids",
+      "read": [
+        "A **trapezoid** has two parallel sides of different lengths, called **`b1`** and **`b2`**, and a perpendicular **height (`h`)** between them.",
+        "To see where the trapezoid formula comes from, make an identical copy of the trapezoid, flip it upside down, and slide it next to the first one. Together, the two trapezoids form a **parallelogram** whose base is **`b1 + b2`** and whose height is **`h`**!",
+        "One trapezoid is half of that parallelogram, so **`Area of a trapezoid = 1/2 × (b1 + b2) × h`** (add the two parallel bases first, multiply by the height, and divide by 2)."
+      ],
+      "model": {
+        "caption": "Step-by-step trapezoid area: A = 1/2 × (b1 + b2) × h",
+        "rows": [
+          ["Step", "Action", "Example: b1 = 10 ft, b2 = 16 ft, h = 7 ft"],
+          ["1. Add the parallel bases", "Find b1 + b2", "10 + 16 = 26 ft"],
+          ["2. Multiply by height", "Multiply (b1 + b2) × h", "26 × 7 = 182"],
+          ["3. Take half", "Divide by 2 (or take half of an even factor first)", "182 ÷ 2 = 91 square feet"]
+        ]
+      },
+      "example": {
+        "problem": "A trapezoid-shaped patio has parallel bases of 10 feet and 16 feet and a perpendicular height of 7 feet. Find its area.",
+        "steps": [
+          {
+            "say": "Add the two parallel bases: b1 + b2 = 10 + 16 = 26 feet.",
+            "why": "Putting two identical trapezoids together makes a parallelogram with base 10 + 16."
+          },
+          {
+            "say": "Multiply the sum of the bases by the height: 26 × 7 = 182.",
+            "why": "That gives the area of the combined parallelogram."
+          },
+          {
+            "say": "Divide by 2: 182 ÷ 2 = 91.",
+            "why": "One trapezoid is half of the parallelogram."
+          }
+        ],
+        "answer": "91 square feet"
+      },
+      "try_it": [
+        {
+          "question": "A trapezoid has parallel bases of 9 cm and 15 cm, and a height of 6 cm. What is its area, in square centimeters?",
+          "kind": "numeric",
+          "answer": "72",
+          "hints": [
+            "Start inside the parentheses by adding the two bases: 9 + 15.",
+            "Now compute 1/2 × 24 × 6."
+          ],
+          "solution": [
+            "Add the bases: 9 + 15 = 24 cm.",
+            "Multiply by height and take half: 1/2 × 24 × 6 = 12 × 6 = 72 square centimeters."
+          ],
+          "wrong": [
+            {
+              "answer": "144",
+              "feedback": "144 is (b1 + b2) × h without multiplying by 1/2."
+            },
+            {
+              "answer": "405",
+              "feedback": "Add the two bases (9 + 15) instead of multiplying 9 × 15."
+            }
+          ]
+        },
+        {
+          "question": "A trapezoid garden bed has parallel bases of 4.5 meters and 7.5 meters, and a height of 5 meters. What is its area, in square meters?",
+          "kind": "numeric",
+          "answer": "30",
+          "hints": [
+            "Add the decimal bases first: 4.5 + 7.5.",
+            "4.5 + 7.5 = 12. Now find 1/2 × 12 × 5."
+          ],
+          "solution": [
+            "Add the bases: 4.5 + 7.5 = 12 meters.",
+            "Area = 1/2 × 12 × 5 = 6 × 5 = 30 square meters."
+          ],
+          "wrong": [
+            {
+              "answer": "60",
+              "feedback": "60 is (4.5 + 7.5) × 5. Remember to take 1/2 of that product."
+            },
+            {
+              "answer": "15",
+              "feedback": "Check 4.5 + 7.5 = 12, and half of 12 is 6—now multiply 6 by the height of 5."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how adding 4.5 + 7.5 gave a nice whole number (12), and taking half of 12 gave 6! Look for friendly pairs before multiplying."
+    },
+    {
+      "heading": "Composite shapes made of polygons",
+      "read": [
+        "Real-world shapes—like house outlines, banners, parks, and notched boards—are often **composite shapes** built from rectangles, triangles, parallelograms, and trapezoids.",
+        "You have two reliable ways to find the area of any composite shape: **split and add** (cut the shape into pieces you know, find each piece's area, and add them) or **box and subtract** (find the area of a full shape and subtract any cut-out holes or missing corners).",
+        "Check every piece's dimensions carefully! Sometimes you need to subtract or add lengths along an edge to find the base or height of one of the hidden pieces."
+      ],
+      "model": {
+        "caption": "Two ways to tackle composite polygons",
+        "rows": [
+          ["Strategy", "When to use it", "How it works"],
+          ["Split and add", "A shape is built out of attached pieces (house, arrow, L-shape)", "Find the area of each piece, then add them together"],
+          ["Box and subtract", "A shape has a corner clipped off or a hole cut out", "Find the outer shape's area, then subtract the cut-out area"]
+        ]
+      },
+      "example": {
+        "problem": "A house-shaped wooden sign is made of a rectangle 12 inches wide by 8 inches tall, topped with a triangle that has a base of 12 inches and a height of 5 inches. What is the total area of the sign?",
+        "steps": [
+          {
+            "say": "Find the area of the rectangular bottom: 12 × 8 = 96 square inches.",
+            "why": "Splitting the sign into a rectangle and a triangle turns it into two familiar shapes."
+          },
+          {
+            "say": "Find the area of the triangular roof: 1/2 × 12 × 5 = 6 × 5 = 30 square inches.",
+            "why": "Use the triangle formula 1/2 × b × h."
+          },
+          {
+            "say": "Add the two areas: 96 + 30 = 126 square inches.",
+            "why": "The two shapes meet edge-to-edge without overlapping."
+          }
+        ],
+        "answer": "126 square inches"
+      },
+      "try_it": [
+        {
+          "question": "A team banner is made of a parallelogram with base 10 cm and height 6 cm attached to a triangle with base 10 cm and height 4 cm. What is the total area of the banner, in square centimeters?",
+          "kind": "numeric",
+          "answer": "80",
+          "hints": [
+            "Find the parallelogram's area (b × h) and the triangle's area (1/2 × b × h) separately.",
+            "Parallelogram = 10 × 6 = 60, and triangle = 1/2 × 10 × 4 = 20."
+          ],
+          "solution": [
+            "Parallelogram area = 10 × 6 = 60 square cm.",
+            "Triangle area = 1/2 × 10 × 4 = 20 square cm.",
+            "Total area = 60 + 20 = 80 square centimeters."
+          ],
+          "wrong": [
+            {
+              "answer": "100",
+              "feedback": "100 forgets the 1/2 in the triangle's area. Use 1/2 × 10 × 4 = 20 for the triangle."
+            },
+            {
+              "answer": "50",
+              "feedback": "Don't take 1/2 of the parallelogram too! Only the triangle has 1/2 in its formula."
+            }
+          ]
+        },
+        {
+          "question": "A rectangular piece of plywood measures 18 inches by 10 inches. A triangular corner with base 6 inches and height 5 inches is sawed off. What is the area of the remaining plywood, in square inches?",
+          "kind": "numeric",
+          "answer": "165",
+          "hints": [
+            "Use the box-and-subtract strategy: find the full rectangle's area first.",
+            "Full rectangle = 18 × 10 = 180. Subtract the triangle's area (1/2 × 6 × 5)."
+          ],
+          "solution": [
+            "Full rectangle area = 18 × 10 = 180 square inches.",
+            "Cut-off triangle area = 1/2 × 6 × 5 = 15 square inches.",
+            "Remaining area = 180 − 15 = 165 square inches."
+          ],
+          "wrong": [
+            {
+              "answer": "150",
+              "feedback": "For the cut-off triangle, remember the 1/2: 1/2 × 6 × 5 = 15, not 30."
+            },
+            {
+              "answer": "195",
+              "feedback": "The triangular corner was removed, so subtract its area from 180 instead of adding."
+            }
+          ]
+        }
+      ],
+      "mentor": "Write a tiny label for each piece—like 'Rectangle = 180' and 'Triangle = 15'—before adding or subtracting. That keeps multi-piece shapes totally organized."
+    }
+  ],
+  "mistake": {
+    "problem": "Elena needed to find the area of a parallelogram with a base of 11 cm, a slanted side of 7 cm, and a perpendicular height of 5 cm.",
+    "work": [
+      "Area = base × side",
+      "Area = 11 × 7",
+      "Answer: 77 square cm"
+    ],
+    "what_went_wrong": "Elena multiplied the base by the slanted side (7 cm) instead of the perpendicular height (5 cm). Pushing a rectangle sideways into a slanted parallelogram keeps its height the same while stretching the slanted side longer.",
+    "fix": "Multiply the base by the perpendicular height: 11 × 5 = 55 square cm."
+  },
+  "summary": [
+    "Parallelogram area is b × h, and triangle area is 1/2 × b × h—always use the perpendicular height, never a slanted side.",
+    "Trapezoid area is 1/2 × (b1 + b2) × h: add the two parallel bases first, multiply by height, and divide by 2.",
+    "For composite polygons, either split the shape into familiar pieces and add, or start with a larger shape and subtract any cut-outs."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A parallelogram has a base of 15 cm, a slanted side of 9 cm, and a perpendicular height of 8 cm. What is its area, in square centimeters?",
+      "kind": "numeric",
+      "answer": "120",
+      "hints": [
+        "Use the base and the perpendicular height (ignore the slanted side).",
+        "Multiply 15 × 8."
+      ],
+      "solution": [
+        "Area = base × height = 15 × 8 = 120 square centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "135",
+          "feedback": "135 uses the 9 cm slanted side. Multiply the base by the 8 cm perpendicular height."
+        },
+        {
+          "answer": "60",
+          "feedback": "60 is half of base × height (the triangle formula). A parallelogram is full base × height."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A triangle has a base of 3/4 meter and a height of 4/5 meter. What is its area, in square meters? Write your answer as a simplified fraction.",
+      "kind": "numeric",
+      "answer": "3/10",
+      "hints": [
+        "Multiply 1/2 × 3/4 × 4/5.",
+        "First find 3/4 × 4/5 = 12/20 = 3/5, then multiply by 1/2."
+      ],
+      "solution": [
+        "Area = 1/2 × 3/4 × 4/5 = (1 × 3 × 4) / (2 × 4 × 5) = 12/40 = 3/10 square meters."
+      ],
+      "wrong": [
+        {
+          "answer": "3/5",
+          "feedback": "3/5 is base × height. Don't forget to multiply by 1/2 for a triangle."
+        },
+        {
+          "answer": "31/40",
+          "feedback": "Multiply the fractions (1/2 × 3/4 × 4/5) rather than adding 3/4 and 4/5."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A trapezoid has parallel bases of 8 inches and 14 inches, and a height of 9 inches. What is its area, in square inches?",
+      "kind": "numeric",
+      "answer": "99",
+      "hints": [
+        "Add the two parallel bases: 8 + 14.",
+        "Find 1/2 × 22 × 9."
+      ],
+      "solution": [
+        "Add bases: 8 + 14 = 22 inches.",
+        "Area = 1/2 × 22 × 9 = 11 × 9 = 99 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "198",
+          "feedback": "198 is (8 + 14) × 9 without taking 1/2."
+        },
+        {
+          "answer": "504",
+          "feedback": "Add the two bases (8 + 14) instead of multiplying 8 × 14."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A polygon is made by attaching a rectangle (10 ft by 6 ft) to a trapezoid whose parallel bases are 10 ft and 4 ft and whose height is 4 ft. What is the total area, in square feet?",
+      "kind": "numeric",
+      "answer": "88",
+      "hints": [
+        "Find the rectangle area (10 × 6) and the trapezoid area (1/2 × (10 + 4) × 4) separately.",
+        "Add 60 + 28."
+      ],
+      "solution": [
+        "Rectangle area = 10 × 6 = 60 square ft.",
+        "Trapezoid area = 1/2 × (10 + 4) × 4 = 1/2 × 14 × 4 = 28 square ft.",
+        "Total area = 60 + 28 = 88 square feet."
+      ],
+      "wrong": [
+        {
+          "answer": "116",
+          "feedback": "Check the trapezoid area: remember to multiply by 1/2 in 1/2 × (10 + 4) × 4."
+        },
+        {
+          "answer": "80",
+          "feedback": "Check 10 + 4 = 14 for the sum of the trapezoid bases, then 1/2 × 14 × 4 = 28."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A triangular flower bed has a base of 16 feet and a height of 9 feet. If one bag of mulch covers 24 square feet, how many bags of mulch are needed to cover the whole flower bed?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "First find the area of the triangle: 1/2 × 16 × 9.",
+        "Divide the area (72 square feet) by 24 square feet per bag."
+      ],
+      "solution": [
+        "Triangle area = 1/2 × 16 × 9 = 8 × 9 = 72 square feet.",
+        "Bags needed = 72 ÷ 24 = 3 bags."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "6 bags covers 144 square feet, which comes from forgetting 1/2 in the triangle area."
+        },
+        {
+          "answer": "72",
+          "feedback": "72 square feet is the area of the flower bed. Divide by 24 square feet per bag."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A trapezoid-shaped tabletop has parallel edges of 42 inches and 54 inches, and a perpendicular depth (height) of 25 inches. What is the area of the tabletop, in square inches?",
+      "kind": "numeric",
+      "answer": "1200",
+      "hints": [
+        "Add the two parallel edges: 42 + 54.",
+        "Compute 1/2 × 96 × 25 (taking half of 96 first gives 48 × 25)."
+      ],
+      "solution": [
+        "Sum of bases: 42 + 54 = 96 inches.",
+        "Area = 1/2 × 96 × 25 = 48 × 25.",
+        "48 × 25 = 12 × (4 × 25) = 12 × 100 = 1,200 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "2400",
+          "feedback": "2,400 is (42 + 54) × 25 without dividing by 2."
+        },
+        {
+          "answer": "1050",
+          "feedback": "Check 42 + 54 = 96, and half of 96 is 48 (not 42)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A rectangular stage backdrop is 14 feet wide and 9 feet tall. Two identical triangular openings, each with a base of 3 feet and a height of 4 feet, are cut out of it. How many square feet of backdrop remain?",
+      "kind": "numeric",
+      "answer": "114",
+      "hints": [
+        "Find the area of the full rectangle (14 × 9) and the area of one triangular opening (1/2 × 3 × 4).",
+        "Subtract the area of BOTH triangles from 126."
+      ],
+      "solution": [
+        "Full rectangle = 14 × 9 = 126 square feet.",
+        "One triangle = 1/2 × 3 × 4 = 6 square feet.",
+        "Two triangles = 2 × 6 = 12 square feet.",
+        "Remaining area = 126 − 12 = 114 square feet."
+      ],
+      "wrong": [
+        {
+          "answer": "120",
+          "feedback": "120 subtracts only one triangle. There are two identical triangular openings."
+        },
+        {
+          "answer": "102",
+          "feedback": "Remember the 1/2 for each triangle: each opening is 1/2 × 3 × 4 = 6 square feet, not 12."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does the formula Area = 1/2 × base × height work for every triangle?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Two identical copies of any triangle fit together to make a parallelogram with the same base and height, so one triangle is half of base × height.",
+        "Every triangle has three equal sides, so dividing by 2 balances the extra side.",
+        "Multiplying base × height always doubles the perpendicular height.",
+        "Because a triangle is always half of a square whose sides are equal."
+      ],
+      "answer": "Two identical copies of any triangle fit together to make a parallelogram with the same base and height, so one triangle is half of base × height.",
+      "hints": [
+        "Think about what shape you get when you put two matching triangles together edge-to-edge.",
+        "What is the area of a parallelogram with base b and height h?"
+      ],
+      "solution": [
+        "Rotating a copy of any triangle and placing it along one side forms a parallelogram with base b and height h.",
+        "Since that parallelogram has area b × h, one triangle has area 1/2 × b × h."
+      ],
+      "wrong": [
+        {
+          "answer": "Every triangle has three equal sides, so dividing by 2 balances the extra side.",
+          "feedback": "Most triangles do not have three equal sides, yet 1/2 × b × h still works for all of them."
+        },
+        {
+          "answer": "Multiplying base × height always doubles the perpendicular height.",
+          "feedback": "Base × height gives the area of a parallelogram, not double the height."
+        },
+        {
+          "answer": "Because a triangle is always half of a square whose sides are equal.",
+          "feedback": "Only an isosceles right triangle is half of a square; in general, two identical triangles form a parallelogram."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Tyler tried to find the area of a trapezoid with parallel bases of 6 cm and 10 cm and a height of 4 cm. He wrote: 1/2 × 6 × 10 × 4 = 120 square cm. What mistake did Tyler make?",
+      "kind": "multiple_choice",
+      "choices": [
+        "He multiplied the two bases (6 × 10) instead of adding them (6 + 10).",
+        "He forgot to multiply by 1/2 at the front.",
+        "He needed to square the height before multiplying.",
+        "He should have added 4 + 6 + 10 and multiplied by 1/2."
+      ],
+      "answer": "He multiplied the two bases (6 × 10) instead of adding them (6 + 10).",
+      "hints": [
+        "Compare Tyler's expression with the trapezoid area formula: 1/2 × (b1 + b2) × h.",
+        "Look at the operation between 6 and 10 in Tyler's work."
+      ],
+      "solution": [
+        "The formula is 1/2 × (b1 + b2) × h, which adds the two bases.",
+        "Tyler multiplied 6 × 10 instead of adding 6 + 10 = 16. The true area is 1/2 × 16 × 4 = 32 square cm."
+      ],
+      "wrong": [
+        {
+          "answer": "He forgot to multiply by 1/2 at the front.",
+          "feedback": "Tyler did include 1/2 at the front—look at what he did with the two bases 6 and 10."
+        },
+        {
+          "answer": "He needed to square the height before multiplying.",
+          "feedback": "Heights are never squared in the trapezoid area formula."
+        },
+        {
+          "answer": "He should have added 4 + 6 + 10 and multiplied by 1/2.",
+          "feedback": "Only the two parallel bases (6 + 10) are added; the height (4) multiplies that sum."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A rectangle has a perimeter of 38 cm and a width of 7 cm. What is its area, in square centimeters?",
+      "kind": "numeric",
+      "answer": "84",
+      "hints": [
+        "Two widths take up 7 + 7 = 14 cm of the 38 cm perimeter. How much is left for the two lengths?",
+        "Length = (38 − 14) ÷ 2 = 12 cm. Now multiply length × width."
+      ],
+      "solution": [
+        "Two widths = 7 + 7 = 14 cm.",
+        "Two lengths = 38 − 14 = 24 cm, so one length = 12 cm.",
+        "Area = 12 × 7 = 84 square centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "12 cm is the missing length. The question asks for the area (length × width)."
+        },
+        {
+          "answer": "217",
+          "feedback": "38 − 7 = 31 is not the length—there are two widths and two lengths in the perimeter."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find 2 1/4 × 2/3. Write your answer as a mixed number or fraction.",
+      "kind": "numeric",
+      "answer": "1 1/2",
+      "hints": [
+        "First rewrite 2 1/4 as an improper fraction: (2 × 4 + 1)/4 = 9/4.",
+        "Multiply 9/4 × 2/3 and simplify."
+      ],
+      "solution": [
+        "2 1/4 = 9/4.",
+        "9/4 × 2/3 = 18/12 = 3/2 = 1 1/2."
+      ],
+      "wrong": [
+        {
+          "answer": "2 1/6",
+          "feedback": "Convert the whole mixed number 2 1/4 to 9/4 before multiplying, so the 2 gets multiplied by 2/3 too."
+        },
+        {
+          "answer": "27/8",
+          "feedback": "Multiply straight across (9/4 × 2/3); don't flip 2/3."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A rectangular park measures 30 meters by 20 meters. Inside the park are a parallelogram flower bed (base 12 meters, height 7 meters) and a trapezoid pond (parallel bases 10 meters and 6 meters, height 5 meters). The rest of the park is grass. What is the area of the grass, in square meters?",
+      "kind": "numeric",
+      "answer": "476",
+      "hints": [
+        "Find three areas separately: the rectangular park, the parallelogram flower bed, and the trapezoid pond.",
+        "Park = 600, flower bed = 84, pond = 1/2 × (10 + 6) × 5 = 40. Subtract both from 600."
+      ],
+      "solution": [
+        "Park area = 30 × 20 = 600 square meters.",
+        "Flower bed (parallelogram) = 12 × 7 = 84 square meters.",
+        "Pond (trapezoid) = 1/2 × (10 + 6) × 5 = 1/2 × 16 × 5 = 40 square meters.",
+        "Grass area = 600 − 84 − 40 = 476 square meters."
+      ],
+      "wrong": [
+        {
+          "answer": "436",
+          "feedback": "Check the trapezoid pond: remember to multiply by 1/2 in 1/2 × (10 + 6) × 5."
+        },
+        {
+          "answer": "516",
+          "feedback": "516 only subtracted the flower bed. Subtract the trapezoid pond too."
+        }
+      ]
+    }
+  ]
+}

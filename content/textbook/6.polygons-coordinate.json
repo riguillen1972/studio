@@ -1,0 +1,684 @@
+{
+  "version": 2,
+  "skill_id": "6.polygons-coordinate",
+  "title": "Polygons on the coordinate plane",
+  "hook": "In a video-game map centered at (0, 0), a rectangular base has three of its corners at (-3, 4), (5, 4), and (5, -2). Where does the fourth corner belong, and how much wall length or floor area does that base cover—all without even pulling out graph paper?",
+  "goal": "I can find side lengths, perimeter, area, and missing vertices of rectangles and right triangles on the coordinate plane.",
+  "vocabulary": [
+    {
+      "term": "vertex",
+      "meaning": "a corner point where two sides of a polygon meet (plural: vertices)",
+      "example": "A rectangle has 4 vertices, and a triangle has 3 vertices."
+    },
+    {
+      "term": "horizontal distance",
+      "meaning": "the distance between two points that share the same y-coordinate",
+      "example": "From (-3, 4) to (5, 4), the horizontal distance is |-3| + |5| = 8 units."
+    },
+    {
+      "term": "vertical distance",
+      "meaning": "the distance between two points that share the same x-coordinate",
+      "example": "From (5, 4) to (5, -2), the vertical distance is |4| + |-2| = 6 units."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "What is the distance between (-4, 6) and (7, 6) on the coordinate plane, in units?",
+      "kind": "numeric",
+      "answer": "11",
+      "hints": [
+        "Notice that both points share y = 6, while their x-coordinates are on opposite sides of 0.",
+        "Add the distances from the y-axis: |-4| + |7|."
+      ],
+      "solution": [
+        "(-4, 6) is 4 units left of the y-axis, and (7, 6) is 7 units right of the y-axis.",
+        "Total distance = 4 + 7 = 11 units."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "-4 and 7 are on opposite sides of 0, so add their distances from 0 (4 + 7) instead of subtracting 7 − 4."
+        },
+        {
+          "answer": "12",
+          "feedback": "Count carefully from -4 to 0 (4 units) and from 0 to 7 (7 units)."
+        }
+      ]
+    },
+    {
+      "question": "A rectangle has a length of 9 units and a width of 6 units. What is its perimeter, in units?",
+      "kind": "numeric",
+      "answer": "30",
+      "hints": [
+        "Perimeter is the total distance around all four sides.",
+        "Add 9 + 6 + 9 + 6."
+      ],
+      "solution": [
+        "Perimeter = 2 × (9 + 6) = 2 × 15 = 30 units."
+      ],
+      "wrong": [
+        {
+          "answer": "15",
+          "feedback": "15 is only one length plus one width. A rectangle has four sides, so double 15."
+        },
+        {
+          "answer": "54",
+          "feedback": "54 is the area (length × width). Perimeter adds all four side lengths."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Side lengths, perimeter, and area of a rectangle",
+      "read": [
+        "Every horizontal side of a coordinate rectangle connects two **vertices** with the **same y-coordinate**, and every vertical side connects two vertices with the **same x-coordinate**.",
+        "To find a side length from two endpoints, watch the **signs** of the changing coordinates. If the endpoints are in **different quadrants** (opposite signs, crossing an axis), **add their absolute values**. If they are in the **same quadrant** (same sign), **subtract their absolute values**.",
+        "Once you know the horizontal length (`l`) and vertical width (`w`), find **perimeter = `2 × (l + w)`** and **area = `l × w`**."
+      ],
+      "model": {
+        "caption": "Finding side lengths across or inside quadrants",
+        "rows": [
+          ["Endpoints", "Same or opposite signs?", "How to find distance", "Side length"],
+          ["(-3, 4) to (5, 4)", "Opposite signs (-3 and +5)", "Add absolute values: 3 + 5", "8 units"],
+          ["(1, -2) to (1, -9)", "Same sign (-2 and -9)", "Subtract absolute values: 9 − 2", "7 units"]
+        ]
+      },
+      "example": {
+        "problem": "A rectangle has vertices at (-3, 4), (5, 4), (5, -2), and (-3, -2). Find its perimeter and area.",
+        "steps": [
+          {
+            "say": "Find the horizontal side length using (-3, 4) and (5, 4): opposite signs, so 3 + 5 = 8 units.",
+            "why": "Both points share y = 4, and the segment crosses the y-axis."
+          },
+          {
+            "say": "Find the vertical side length using (5, 4) and (5, -2): opposite signs, so 4 + 2 = 6 units.",
+            "why": "Both points share x = 5, and the segment crosses the x-axis."
+          },
+          {
+            "say": "Compute perimeter: 2 × (8 + 6) = 2 × 14 = 28 units.",
+            "why": "Perimeter adds all four sides around the outside."
+          },
+          {
+            "say": "Compute area: 8 × 6 = 48 square units.",
+            "why": "Area of a rectangle multiplies length times width."
+          }
+        ],
+        "answer": "Perimeter = 28 units; Area = 48 square units"
+      },
+      "try_it": [
+        {
+          "question": "A rectangle has vertices at (-6, 3), (2, 3), (2, -1), and (-6, -1). What is the perimeter of the rectangle, in units?",
+          "kind": "numeric",
+          "answer": "24",
+          "hints": [
+            "Find the horizontal length from (-6, 3) to (2, 3) and the vertical width from (2, 3) to (2, -1).",
+            "Length = 6 + 2 = 8, and width = 3 + 1 = 4. Now find 2 × (8 + 4)."
+          ],
+          "solution": [
+            "Horizontal length from (-6, 3) to (2, 3): |-6| + |2| = 6 + 2 = 8 units.",
+            "Vertical width from (2, 3) to (2, -1): |3| + |-1| = 3 + 1 = 4 units.",
+            "Perimeter = 2 × (8 + 4) = 24 units."
+          ],
+          "wrong": [
+            {
+              "answer": "12",
+              "feedback": "12 is one length plus one width. Multiply by 2 to include all four sides."
+            },
+            {
+              "answer": "32",
+              "feedback": "32 is the area (8 × 4). The question asks for the perimeter."
+            }
+          ]
+        },
+        {
+          "question": "A rectangle has vertices at (1, -2), (1, -9), (7, -9), and (7, -2). What is the area of the rectangle, in square units?",
+          "kind": "numeric",
+          "answer": "42",
+          "hints": [
+            "Check whether the x-coordinates (1 and 7) or y-coordinates (-2 and -9) share the same sign.",
+            "Both pairs stay in Quadrant IV: width = 7 − 1 = 6, height = 9 − 2 = 7. Multiply them!"
+          ],
+          "solution": [
+            "Horizontal length from (1, -2) to (7, -2): 7 − 1 = 6 units.",
+            "Vertical width from (1, -2) to (1, -9): |-9| − |-2| = 9 − 2 = 7 units.",
+            "Area = 6 × 7 = 42 square units."
+          ],
+          "wrong": [
+            {
+              "answer": "66",
+              "feedback": "Wait: -2 and -9 are both negative (same side of the x-axis), so subtract 9 − 2 = 7 instead of adding 9 + 2."
+            },
+            {
+              "answer": "26",
+              "feedback": "26 is the perimeter. Multiply 6 × 7 to find the area."
+            }
+          ]
+        }
+      ],
+      "mentor": "Check whether two endpoints sit on opposite sides of an axis or the same side before deciding to add or subtract!"
+    },
+    {
+      "heading": "Finding a missing vertex of a rectangle",
+      "read": [
+        "When a rectangle's sides are horizontal and vertical, its four corners follow a neat **pairing rule**: there are only **two x-values** (each used twice) and **two y-values** (each used twice).",
+        "Suppose you are given **three vertices** of a rectangle and need the fourth. List the three x-coordinates—one of them appears twice, and the **unmatched x** belongs to the missing corner! Do the exact same thing with the three y-coordinates to find the **unmatched y**.",
+        "Always double-check your fourth point: it should share an x-coordinate with one corner directly above or below it, and share a y-coordinate with a corner to its left or right."
+      ],
+      "model": {
+        "caption": "How x- and y-coordinates pair up in a rectangle",
+        "rows": [
+          ["Corner", "x-coordinate", "y-coordinate", "Ordered pair"],
+          ["Top-left", "-4", "5", "(-4, 5)"],
+          ["Top-right", "3", "5", "(3, 5)"],
+          ["Bottom-right", "3", "-2", "(3, -2)"],
+          ["Bottom-left (missing)", "-4 (pairs with -4)", "-2 (pairs with -2)", "(-4, -2)"]
+        ]
+      },
+      "example": {
+        "problem": "Three vertices of a rectangle are (-4, 5), (3, 5), and (3, -2). What are the coordinates of the fourth vertex?",
+        "steps": [
+          {
+            "say": "List the three x-coordinates: -4, 3, and 3. The value 3 appears twice, while -4 appears only once.",
+            "why": "Every x-value in an axis-aligned rectangle appears at two corners (top and bottom)."
+          },
+          {
+            "say": "List the three y-coordinates: 5, 5, and -2. The value 5 appears twice, while -2 appears only once.",
+            "why": "Every y-value appears at two corners (left and right)."
+          },
+          {
+            "say": "Pair the unmatched x and y together: (-4, -2).",
+            "why": "Check: (-4, -2) aligns vertically with (-4, 5) and horizontally with (3, -2)."
+          }
+        ],
+        "answer": "(-4, -2)"
+      },
+      "try_it": [
+        {
+          "question": "Three vertices of a rectangle are (-5, -1), (4, -1), and (-5, 6). Which ordered pair is the fourth vertex?",
+          "kind": "multiple_choice",
+          "choices": ["(4, 6)", "(6, 4)", "(-5, 4)", "(4, -6)"],
+          "answer": "(4, 6)",
+          "hints": [
+            "Look at the three x-coordinates: -5, 4, -5. Which x-value still needs a partner?",
+            "The unmatched x is 4, and the unmatched y from (-1, -1, 6) is 6."
+          ],
+          "solution": [
+            "x-coordinates given: -5, 4, -5 → missing x is 4.",
+            "y-coordinates given: -1, -1, 6 → missing y is 6.",
+            "The fourth vertex is (4, 6)."
+          ],
+          "wrong": [
+            {
+              "answer": "(6, 4)",
+              "feedback": "The coordinates are flipped! Write the unmatched x (4) first and the unmatched y (6) second."
+            },
+            {
+              "answer": "(-5, 4)",
+              "feedback": "-5 already appears twice as an x-coordinate, and 4 is an x-coordinate, not a y-coordinate."
+            },
+            {
+              "answer": "(4, -6)",
+              "feedback": "Check the sign of the unmatched y-coordinate: the third vertex has y = +6, not -6."
+            }
+          ]
+        },
+        {
+          "question": "Three vertices of a rectangle are (2, 7), (2, -3), and (-6, -3). After finding the fourth vertex, what is the area of the rectangle, in square units?",
+          "kind": "numeric",
+          "answer": "80",
+          "hints": [
+            "Find the horizontal length between (2, -3) and (-6, -3), and the vertical height between (2, 7) and (2, -3).",
+            "Length = 2 + 6 = 8, height = 7 + 3 = 10. Multiply length × height."
+          ],
+          "solution": [
+            "Fourth vertex: unmatched x is -6, unmatched y is 7 → (-6, 7).",
+            "Horizontal length from (-6, -3) to (2, -3): 6 + 2 = 8 units.",
+            "Vertical height from (2, -3) to (2, 7): 3 + 7 = 10 units.",
+            "Area = 8 × 10 = 80 square units."
+          ],
+          "wrong": [
+            {
+              "answer": "16",
+              "feedback": "Check the signs of 7 and -3: they are on opposite sides of the x-axis, so height is 7 + 3 = 10 (not 7 − 3 = 4), and width is 2 + 6 = 8."
+            },
+            {
+              "answer": "36",
+              "feedback": "36 is the perimeter (2 × (8 + 10)). The question asks for the area."
+            }
+          ]
+        }
+      ],
+      "mentor": "The pairing trick is fast and reliable: each x-coordinate gets used twice and each y-coordinate gets used twice!"
+    },
+    {
+      "heading": "Right triangles on the coordinate plane",
+      "read": [
+        "A **right triangle** on the coordinate plane often has one **horizontal leg** and one **vertical leg**. They meet at a 90-degree angle at the corner vertex that shares its **x-coordinate** with one vertex and its **y-coordinate** with the other.",
+        "Find the length of the horizontal leg (`b`, same y-coordinate) and the vertical leg (`h`, same x-coordinate) using the same sign rules as before.",
+        "Because those two legs are perpendicular, they are already the **base** and **height**! Plug them into **`Area = 1/2 × b × h`**."
+      ],
+      "model": {
+        "caption": "Finding the area of a right triangle from its vertices",
+        "rows": [
+          ["Step", "What to look for", "Example: (-2, -1), (6, -1), (-2, 5)"],
+          ["1. Horizontal leg (b)", "Two vertices with the same y", "(-2, -1) to (6, -1) → 2 + 6 = 8 units"],
+          ["2. Vertical leg (h)", "Two vertices with the same x", "(-2, -1) to (-2, 5) → 1 + 5 = 6 units"],
+          ["3. Triangle area", "Use A = 1/2 × b × h", "1/2 × 8 × 6 = 24 square units"]
+        ]
+      },
+      "example": {
+        "problem": "A right triangle has vertices at (-2, -1), (6, -1), and (-2, 5). What is its area?",
+        "steps": [
+          {
+            "say": "Find the horizontal leg from (-2, -1) to (6, -1): opposite signs, so b = 2 + 6 = 8 units.",
+            "why": "Both points share y = -1."
+          },
+          {
+            "say": "Find the vertical leg from (-2, -1) to (-2, 5): opposite signs, so h = 1 + 5 = 6 units.",
+            "why": "Both points share x = -2, so this leg is perpendicular to the horizontal leg."
+          },
+          {
+            "say": "Compute the triangle area: 1/2 × 8 × 6 = 4 × 6 = 24 square units.",
+            "why": "A right triangle is half of an 8-by-6 rectangle."
+          }
+        ],
+        "answer": "24 square units"
+      },
+      "try_it": [
+        {
+          "question": "A right triangle has vertices at (1, 2), (9, 2), and (1, 7). What is its area, in square units?",
+          "kind": "numeric",
+          "answer": "20",
+          "hints": [
+            "Find the horizontal leg between (1, 2) and (9, 2), and the vertical leg between (1, 2) and (1, 7).",
+            "Base = 9 − 1 = 8, height = 7 − 2 = 5. Use 1/2 × base × height."
+          ],
+          "solution": [
+            "Horizontal base from (1, 2) to (9, 2): 9 − 1 = 8 units.",
+            "Vertical height from (1, 2) to (1, 7): 7 − 2 = 5 units.",
+            "Area = 1/2 × 8 × 5 = 4 × 5 = 20 square units."
+          ],
+          "wrong": [
+            {
+              "answer": "40",
+              "feedback": "40 is base × height without taking 1/2. Remember to divide by 2 for a triangle."
+            },
+            {
+              "answer": "13",
+              "feedback": "Add isn't area! Multiply 1/2 × base × height instead of adding 8 + 5."
+            }
+          ]
+        },
+        {
+          "question": "A right triangle has vertices at (-5, 4), (3, 4), and (3, -5). What is its area, in square units?",
+          "kind": "numeric",
+          "answer": "36",
+          "hints": [
+            "Notice that (3, 4) is the right-angle corner: it shares y = 4 with (-5, 4) and x = 3 with (3, -5).",
+            "Base = 5 + 3 = 8, height = 4 + 5 = 9. Now compute 1/2 × 8 × 9."
+          ],
+          "solution": [
+            "Horizontal base from (-5, 4) to (3, 4): 5 + 3 = 8 units.",
+            "Vertical height from (3, 4) to (3, -5): 4 + 5 = 9 units.",
+            "Area = 1/2 × 8 × 9 = 4 × 9 = 36 square units."
+          ],
+          "wrong": [
+            {
+              "answer": "72",
+              "feedback": "72 is base × height without taking 1/2 for a triangle."
+            },
+            {
+              "answer": "9",
+              "feedback": "Wait: -5 and 3 are on opposite sides of 0, so the base is 5 + 3 = 8 (not 5 − 3 = 2)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Spot the corner vertex that shares x with one point and y with the other—that's your 90-degree corner, and the two sides meeting there are your base and height!"
+    }
+  ],
+  "mistake": {
+    "problem": "Maya found the area of a rectangle with vertices (-4, 3), (5, 3), (5, -3), and (-4, -3).",
+    "work": [
+      "Width = 5 − 4 = 1 unit",
+      "Height = 3 + 3 = 6 units",
+      "Area = 1 × 6 = 6 square units"
+    ],
+    "what_went_wrong": "Maya subtracted 5 − 4 for the horizontal width instead of noticing the negative sign on -4. Because (-4, 3) is 4 units left of the y-axis and (5, 3) is 5 units right of the y-axis, the points are on opposite sides of 0.",
+    "fix": "Add the distances from the y-axis: |-4| + |5| = 4 + 5 = 9 units wide. Then multiply 9 × 6 = 54 square units."
+  },
+  "summary": [
+    "To find the length of a horizontal or vertical side, add absolute values when endpoints are in different quadrants (opposite signs) and subtract absolute values when they are in the same quadrant (same sign).",
+    "An axis-aligned rectangle's four vertices use two x-values twice and two y-values twice—pair the unmatched x and unmatched y to find a missing vertex.",
+    "For a coordinate right triangle, find the horizontal and vertical legs meeting at the right-angle corner, then compute 1/2 × base × height."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A rectangle has vertices at (-7, 2), (3, 2), (3, -4), and (-7, -4). What is its perimeter, in units?",
+      "kind": "numeric",
+      "answer": "32",
+      "hints": [
+        "Find the horizontal length from (-7, 2) to (3, 2) and the vertical width from (3, 2) to (3, -4).",
+        "Length = 7 + 3 = 10, width = 2 + 4 = 6. Compute 2 × (10 + 6)."
+      ],
+      "solution": [
+        "Length = |-7| + |3| = 7 + 3 = 10 units.",
+        "Width = |2| + |-4| = 2 + 4 = 6 units.",
+        "Perimeter = 2 × (10 + 6) = 32 units."
+      ],
+      "wrong": [
+        {
+          "answer": "16",
+          "feedback": "16 is half the perimeter (one length plus one width). Add all four sides."
+        },
+        {
+          "answer": "60",
+          "feedback": "60 is the area (10 × 6). The question asks for the perimeter."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A rectangle has vertices at (-8, -1), (-2, -1), (-2, -6), and (-8, -6). What is its area, in square units?",
+      "kind": "numeric",
+      "answer": "30",
+      "hints": [
+        "All four points sit in Quadrant III (same signs!).",
+        "Width = 8 − 2 = 6, height = 6 − 1 = 5. Multiply 6 × 5."
+      ],
+      "solution": [
+        "Width = |-8| − |-2| = 8 − 2 = 6 units.",
+        "Height = |-6| − |-1| = 6 − 1 = 5 units.",
+        "Area = 6 × 5 = 30 square units."
+      ],
+      "wrong": [
+        {
+          "answer": "70",
+          "feedback": "All four points are in Quadrant III (same signs), so subtract absolute values rather than adding 8 + 2 and 6 + 1."
+        },
+        {
+          "answer": "22",
+          "feedback": "22 is the perimeter. Multiply width × height to find the area."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Three vertices of a rectangle are (-3, 8), (4, 8), and (4, 1). Which ordered pair is the fourth vertex?",
+      "kind": "multiple_choice",
+      "choices": ["(-3, 1)", "(1, -3)", "(4, -3)", "(-3, 8)"],
+      "answer": "(-3, 1)",
+      "hints": [
+        "Find which x-coordinate (-3, 4, 4) appears only once, and which y-coordinate (8, 8, 1) appears only once.",
+        "Pair the unmatched x (-3) with the unmatched y (1)."
+      ],
+      "solution": [
+        "x-coordinates: -3, 4, 4 → unmatched x is -3.",
+        "y-coordinates: 8, 8, 1 → unmatched y is 1.",
+        "Fourth vertex: (-3, 1)."
+      ],
+      "wrong": [
+        {
+          "answer": "(1, -3)",
+          "feedback": "The coordinates are reversed. Write the x-coordinate (-3) first and the y-coordinate (1) second."
+        },
+        {
+          "answer": "(4, -3)",
+          "feedback": "4 already appears twice as an x-coordinate, and -3 is an x-coordinate here, not a y-coordinate."
+        },
+        {
+          "answer": "(-3, 8)",
+          "feedback": "(-3, 8) is already one of the three given vertices!"
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A right triangle has vertices at (-4, -2), (5, -2), and (-4, 6). What is its area, in square units?",
+      "kind": "numeric",
+      "answer": "36",
+      "hints": [
+        "Find the horizontal leg from (-4, -2) to (5, -2) and the vertical leg from (-4, -2) to (-4, 6).",
+        "Base = 4 + 5 = 9, height = 2 + 6 = 8. Use 1/2 × base × height."
+      ],
+      "solution": [
+        "Horizontal leg (base) = |-4| + |5| = 4 + 5 = 9 units.",
+        "Vertical leg (height) = |-2| + |6| = 2 + 6 = 8 units.",
+        "Area = 1/2 × 9 × 8 = 9 × 4 = 36 square units."
+      ],
+      "wrong": [
+        {
+          "answer": "72",
+          "feedback": "72 forgets the 1/2 in the triangle area formula (1/2 × base × height)."
+        },
+        {
+          "answer": "2",
+          "feedback": "Check the signs: -4 and 5 are on opposite sides of 0, so base is 4 + 5 = 9 (not 5 − 4 = 1)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "On a town map grid where 1 unit equals 1 yard, a rectangular dog park has corners at (-6, 5), (8, 5), (8, -3), and (-6, -3). Fencing costs $12 per yard. How much does it cost to fence the entire perimeter of the dog park, in dollars?",
+      "kind": "numeric",
+      "answer": "528",
+      "hints": [
+        "First find the length and width of the park from its coordinates, then find its perimeter in yards.",
+        "Length = 6 + 8 = 14 yards, width = 5 + 3 = 8 yards, perimeter = 44 yards. Multiply by $12."
+      ],
+      "solution": [
+        "Length = |-6| + |8| = 14 yards.",
+        "Width = |5| + |-3| = 8 yards.",
+        "Perimeter = 2 × (14 + 8) = 44 yards.",
+        "Total cost = 44 × 12 = 44 × 10 + 44 × 2 = 440 + 88 = $528."
+      ],
+      "wrong": [
+        {
+          "answer": "44",
+          "feedback": "44 yards is the perimeter. Multiply by $12 per yard to get the total cost."
+        },
+        {
+          "answer": "264",
+          "feedback": "264 is half the perimeter × 12. Make sure to include all four sides of the park."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Three corners of a rectangular solar panel on an engineering grid are (-2, 4), (7, 4), and (-2, -1). What is the area of the solar panel, in square units?",
+      "kind": "numeric",
+      "answer": "45",
+      "hints": [
+        "You already have enough corners to read both the horizontal length and the vertical width!",
+        "Length from (-2, 4) to (7, 4) is 2 + 7 = 9. Width from (-2, 4) to (-2, -1) is 4 + 1 = 5."
+      ],
+      "solution": [
+        "Fourth corner (for completeness) is (7, -1).",
+        "Length = |-2| + |7| = 9 units.",
+        "Width = |4| + |-1| = 5 units.",
+        "Area = 9 × 5 = 45 square units."
+      ],
+      "wrong": [
+        {
+          "answer": "28",
+          "feedback": "28 is the perimeter of the solar panel. Multiply length × width for the area."
+        },
+        {
+          "answer": "15",
+          "feedback": "Check the signs: -2 and 7 are on opposite sides of the y-axis, so length is 2 + 7 = 9 (not 7 − 2 = 5)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A craft pattern for a right-triangular pennant on a coordinate grid (where 1 unit = 1 inch) has vertices at (-5, -3), (7, -3), and (7, 6). What is the total area of TWO identical pennants together, in square inches?",
+      "kind": "numeric",
+      "answer": "108",
+      "hints": [
+        "Find the base from (-5, -3) to (7, -3) and the height from (7, -3) to (7, 6).",
+        "One pennant has area 1/2 × 12 × 9 = 54 square inches. Two identical pennants together double that!"
+      ],
+      "solution": [
+        "Base = |-5| + |7| = 5 + 7 = 12 inches.",
+        "Height = |-3| + |6| = 3 + 6 = 9 inches.",
+        "Area of one pennant = 1/2 × 12 × 9 = 54 square inches.",
+        "Area of two pennants = 2 × 54 = 108 square inches."
+      ],
+      "wrong": [
+        {
+          "answer": "54",
+          "feedback": "54 square inches is the area of one pennant. The question asks for TWO identical pennants together."
+        },
+        {
+          "answer": "24",
+          "feedback": "Check the height from -3 to 6: they are on opposite sides of the x-axis, so 3 + 6 = 9, and base is 5 + 7 = 12."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why is the vertical distance between (-4, 2) and (-4, -7) equal to 9 units instead of 5 units?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The two points are on opposite sides of the x-axis (2 units above and 7 units below), so their total distance apart is 2 + 7 = 9 units.",
+        "Because you should always add the x-coordinate (4) to the y-coordinate (2) and subtract 7.",
+        "Because distance between negative numbers is always multiplied by 2.",
+        "The distance actually is 5 units because 7 − 2 = 5."
+      ],
+      "answer": "The two points are on opposite sides of the x-axis (2 units above and 7 units below), so their total distance apart is 2 + 7 = 9 units.",
+      "hints": [
+        "Picture walking on a vertical number line from -7 up to 0, and then from 0 up to 2.",
+        "How many steps is it from -7 to 0, plus from 0 to 2?"
+      ],
+      "solution": [
+        "(-4, -7) is 7 units below the x-axis, and (-4, 2) is 2 units above the x-axis.",
+        "Walking from y = -7 to y = 2 passes through 0: 7 + 2 = 9 units."
+      ],
+      "wrong": [
+        {
+          "answer": "Because you should always add the x-coordinate (4) to the y-coordinate (2) and subtract 7.",
+          "feedback": "The shared x-coordinate (-4) stays constant and does not change the vertical distance."
+        },
+        {
+          "answer": "The distance actually is 5 units because 7 − 2 = 5.",
+          "feedback": "7 − 2 = 5 would be the distance between (-4, 2) and (-4, 7), both above the x-axis—not (-4, -7)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A right triangle has its 90-degree corner at (2, -3) and a second vertex at (8, -3). Which point could be the third vertex of this right triangle?",
+      "kind": "multiple_choice",
+      "choices": ["(2, 5)", "(8, 5)", "(5, -3)", "(0, 0)"],
+      "answer": "(2, 5)",
+      "hints": [
+        "The segment from (2, -3) to (8, -3) is horizontal (same y = -3). To make a right angle at (2, -3), the second leg must go straight up or down from (2, -3).",
+        "A vertical segment through (2, -3) has x = 2."
+      ],
+      "solution": [
+        "(2, -3) to (8, -3) is horizontal, so a perpendicular leg at (2, -3) must be vertical.",
+        "Every point directly above or below (2, -3) has x = 2, such as (2, 5)."
+      ],
+      "wrong": [
+        {
+          "answer": "(8, 5)",
+          "feedback": "(8, 5) shares x = 8 with (8, -3), which would put the right angle at (8, -3) instead of (2, -3)."
+        },
+        {
+          "answer": "(5, -3)",
+          "feedback": "(5, -3) also has y = -3, so all three points would lie in one straight horizontal line instead of forming a triangle."
+        },
+        {
+          "answer": "(0, 0)",
+          "feedback": "(0, 0) does not share x = 2 with (2, -3), so the side from (2, -3) to (0, 0) would be slanted, not perpendicular to the horizontal side."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "What are the coordinates of (-6, 4) after reflecting it across the x-axis?",
+      "kind": "multiple_choice",
+      "choices": ["(-6, -4)", "(6, 4)", "(6, -4)", "(4, -6)"],
+      "answer": "(-6, -4)",
+      "hints": [
+        "Reflecting across the horizontal x-axis flips a point up or down, keeping its left/right position the same.",
+        "Keep x = -6 the same and take the opposite of y = 4."
+      ],
+      "solution": [
+        "Reflecting across the x-axis keeps the x-coordinate (-6) and changes the y-coordinate to its opposite (-4).",
+        "The reflected point is (-6, -4)."
+      ],
+      "wrong": [
+        {
+          "answer": "(6, 4)",
+          "feedback": "(6, 4) is a reflection across the y-axis, not the x-axis."
+        },
+        {
+          "answer": "(6, -4)",
+          "feedback": "Reflecting across the x-axis only flips the y-coordinate's sign, not both coordinates."
+        },
+        {
+          "answer": "(4, -6)",
+          "feedback": "Reflection keeps x first and y second—don't swap the two numbers."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "In which quadrant is the point (5, -8) located?",
+      "kind": "multiple_choice",
+      "choices": ["Quadrant IV", "Quadrant I", "Quadrant II", "Quadrant III"],
+      "answer": "Quadrant IV",
+      "hints": [
+        "x = 5 is positive (right of the y-axis) and y = -8 is negative (below the x-axis).",
+        "Quadrants are numbered I, II, III, IV counterclockwise starting in the top right (+, +)."
+      ],
+      "solution": [
+        "(+, -) means right 5 units and down 8 units, which is the bottom-right region: Quadrant IV."
+      ],
+      "wrong": [
+        {
+          "answer": "Quadrant I",
+          "feedback": "Quadrant I has (+, +), both positive."
+        },
+        {
+          "answer": "Quadrant II",
+          "feedback": "Quadrant II has (-, +), left and up."
+        },
+        {
+          "answer": "Quadrant III",
+          "feedback": "Quadrant III has (-, -), left and down."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A rectangle has two bottom vertices at (-4, -2) and (4, -2), and its top two vertices lie above the x-axis. If the area of the rectangle is 56 square units, what is the y-coordinate of the top two vertices?",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "First find the width of the rectangle from (-4, -2) to (4, -2).",
+        "Width = 4 + 4 = 8 units. Since Area = 56, the height must be 56 ÷ 8 = 7 units. Move 7 units up from y = -2!"
+      ],
+      "solution": [
+        "Bottom width from (-4, -2) to (4, -2): |-4| + |4| = 8 units.",
+        "Height = Area ÷ width = 56 ÷ 8 = 7 units.",
+        "Start at y = -2 and move up 7 units: -2 + 7 = 5.",
+        "The top two vertices are (-4, 5) and (4, 5), so their y-coordinate is 5."
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "7 is the height of the rectangle, not the y-coordinate! Start at y = -2 and move 7 units up."
+        },
+        {
+          "answer": "9",
+          "feedback": "Start at y = -2 and move 7 units up: 2 of those units bring you from -2 to 0, and the remaining units go above the x-axis."
+        }
+      ]
+    }
+  ]
+}

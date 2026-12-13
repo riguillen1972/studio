@@ -1,0 +1,716 @@
+{
+  "version": 2,
+  "skill_id": "6.time-zones",
+  "title": "Elapsed time across time zones",
+  "hook": "Your cousin lives in Seattle, which is 3 hours behind your home in Atlanta. If your flight leaves Atlanta at 10:15 a.m. local time and lasts 5 hours 10 minutes, your watch says 3:25 p.m. when you land—yet the airport clock in Seattle reads 12:25 p.m.! How do you find local arrival times and true travel lengths when trips cross time zones?",
+  "goal": "I can find local arrival times, departure times, and true flight durations when travel crosses time zones.",
+  "vocabulary": [
+    {
+      "term": "time zone",
+      "meaning": "a region where clocks are set to the same standard time",
+      "example": "Eastern Time is 3 hours ahead of Pacific Time."
+    },
+    {
+      "term": "local time",
+      "meaning": "the clock time shown in the city where you currently are",
+      "example": "When it is 2:00 p.m. local time in Chicago, it is 1:00 p.m. local time in Denver."
+    },
+    {
+      "term": "elapsed travel time",
+      "meaning": "the actual length of a trip from takeoff to landing without changing your watch",
+      "example": "A flight from 1:00 p.m. to 4:20 p.m. in the same time zone has an elapsed travel time of 3 hours 20 minutes."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A school play starts at 7:00 p.m. Cast members must arrive 45 minutes early, and it takes Devon 25 minutes to walk from home to the auditorium. What is the latest time Devon should leave home?",
+      "kind": "multiple_choice",
+      "choices": ["5:50 p.m.", "6:10 p.m.", "6:15 p.m.", "6:35 p.m."],
+      "answer": "5:50 p.m.",
+      "hints": [
+        "Work backward from 7:00 p.m. one step at a time.",
+        "First subtract 45 minutes from 7:00 p.m. to find when Devon must arrive, then subtract 25 minutes for the walk."
+      ],
+      "solution": [
+        "Arrival time: 7:00 p.m. − 45 minutes = 6:15 p.m.",
+        "Walk time: 6:15 p.m. − 15 minutes = 6:00 p.m.; 6:00 p.m. − 10 minutes = 5:50 p.m.",
+        "Devon should leave by 5:50 p.m."
+      ],
+      "wrong": [
+        {
+          "answer": "6:10 p.m.",
+          "feedback": "Check the subtraction across 6:00 p.m.: 6:15 p.m. minus 25 minutes crosses the hour into the 5:00 hour."
+        },
+        {
+          "answer": "6:15 p.m.",
+          "feedback": "6:15 p.m. is when Devon needs to arrive at the auditorium. Subtract the 25-minute walk too."
+        },
+        {
+          "answer": "6:35 p.m.",
+          "feedback": "You subtracted the 25-minute walk from 7:00 p.m., but forgot the 45 minutes to arrive early."
+        }
+      ]
+    },
+    {
+      "question": "An overnight train leaves at 10:45 p.m. and arrives at 2:10 a.m. How many minutes long is the train ride?",
+      "kind": "numeric",
+      "answer": "205",
+      "hints": [
+        "Split the trip at midnight (12:00 a.m.).",
+        "From 10:45 p.m. to midnight is 1 hour 15 minutes (75 minutes). Now count from midnight to 2:10 a.m."
+      ],
+      "solution": [
+        "10:45 p.m. to 11:00 p.m. = 15 minutes.",
+        "11:00 p.m. to 12:00 a.m. (midnight) = 60 minutes.",
+        "12:00 a.m. to 2:10 a.m. = 2 hours 10 minutes = 130 minutes.",
+        "Total: 15 + 60 + 130 = 205 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "145",
+          "feedback": "Count from midnight to 2:10 a.m. as 130 minutes, then add the 75 minutes before midnight."
+        },
+        {
+          "answer": "265",
+          "feedback": "Check 10:45 p.m. to midnight: that is 1 hour 15 minutes (75 minutes), not 2 hours 15 minutes."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Finding local arrival time",
+      "read": [
+        "When you travel across time zones, two things change the clock: the **elapsed travel time** (the hours and minutes you spend flying) and the **time-zone shift** between the two cities.",
+        "To keep both steps straight, follow a steady two-step plan: first **add the flight duration** to the departure time to find the arrival time in the departure city's zone. Then **shift once** for the destination's time zone.",
+        "If the destination is **ahead** of the departure city (usually traveling east), **add** the time difference. If the destination is **behind** (usually traveling west), **subtract** the time difference."
+      ],
+      "model": {
+        "caption": "Two-step plan for local arrival time",
+        "rows": [
+          ["Direction", "Step 1: Add travel time", "Step 2: Shift for destination", "Clock rule"],
+          ["Destination is behind", "Start time + flight length", "Subtract the time difference", "Clocks show an earlier hour"],
+          ["Destination is ahead", "Start time + flight length", "Add the time difference", "Clocks show a later hour"]
+        ]
+      },
+      "example": {
+        "problem": "A flight leaves Atlanta at 10:15 a.m. local time and flies for 5 hours 10 minutes to Seattle. Seattle is 3 hours behind Atlanta. What is the local arrival time in Seattle?",
+        "steps": [
+          {
+            "say": "Add the 5 hours 10 minutes flight duration to 10:15 a.m.: 10:15 a.m. + 5 hours = 3:15 p.m.; + 10 minutes = 3:25 p.m.",
+            "why": "Adding 2 hours to 10:15 a.m. crosses noon to 12:15 p.m., then 3 more hours reaches 3:15 p.m. Atlanta time."
+          },
+          {
+            "say": "Shift for Seattle's time zone by subtracting 3 hours from 3:25 p.m.: 3:25 p.m. − 3 hours = 12:25 p.m.",
+            "why": "Seattle is 3 hours behind Atlanta, so its clocks are 3 hours earlier."
+          },
+          {
+            "say": "Write the final local time: 12:25 p.m.",
+            "why": "Always check a.m. versus p.m. when subtracting across noon."
+          }
+        ],
+        "answer": "12:25 p.m."
+      },
+      "try_it": [
+        {
+          "question": "A flight leaves Dallas at 1:40 p.m. local time and takes 2 hours 35 minutes to reach Phoenix. Phoenix is 2 hours behind Dallas. What is the local arrival time in Phoenix?",
+          "kind": "multiple_choice",
+          "choices": ["2:15 p.m.", "4:15 p.m.", "6:15 p.m.", "1:15 p.m."],
+          "answer": "2:15 p.m.",
+          "hints": [
+            "First add 2 hours 35 minutes to 1:40 p.m. to find the arrival time in Dallas time.",
+            "1:40 p.m. + 2 hours 35 minutes = 4:15 p.m. Dallas time. Now subtract 2 hours because Phoenix is behind Dallas."
+          ],
+          "solution": [
+            "Add flight time: 1:40 p.m. + 2 hours = 3:40 p.m.; 3:40 p.m. + 35 minutes = 4:15 p.m. (Dallas time).",
+            "Shift for Phoenix (2 hours behind): 4:15 p.m. − 2 hours = 2:15 p.m."
+          ],
+          "wrong": [
+            {
+              "answer": "4:15 p.m.",
+              "feedback": "4:15 p.m. is the arrival time on Dallas clocks. Remember to subtract 2 hours for Phoenix."
+            },
+            {
+              "answer": "6:15 p.m.",
+              "feedback": "Phoenix is behind Dallas, so subtract 2 hours instead of adding 2 hours."
+            },
+            {
+              "answer": "1:15 p.m.",
+              "feedback": "Check adding 35 minutes to 3:40 p.m.: 20 minutes reaches 4:00 p.m., leaving 15 minutes for 4:15 p.m. Then subtract 2 hours."
+            }
+          ]
+        },
+        {
+          "question": "A plane leaves Denver at 9:50 a.m. local time and flies for 3 hours 45 minutes to Boston. Boston is 2 hours ahead of Denver. What is the local arrival time in Boston?",
+          "kind": "multiple_choice",
+          "choices": ["3:35 p.m.", "1:35 p.m.", "11:35 a.m.", "3:25 p.m."],
+          "answer": "3:35 p.m.",
+          "hints": [
+            "First add 3 hours 45 minutes to 9:50 a.m., watching carefully as you cross noon.",
+            "9:50 a.m. + 3 hours 45 minutes = 1:35 p.m. Denver time. Boston is 2 hours ahead, so add 2 hours."
+          ],
+          "solution": [
+            "Add 3 hours to 9:50 a.m. → 12:50 p.m.",
+            "Add 45 minutes: 12:50 p.m. + 10 minutes = 1:00 p.m.; + 35 minutes = 1:35 p.m. (Denver time).",
+            "Boston is 2 hours ahead: 1:35 p.m. + 2 hours = 3:35 p.m."
+          ],
+          "wrong": [
+            {
+              "answer": "1:35 p.m.",
+              "feedback": "1:35 p.m. is the arrival time in Denver time. Boston is 2 hours ahead, so add 2 hours."
+            },
+            {
+              "answer": "11:35 a.m.",
+              "feedback": "Boston is ahead of Denver, so add 2 hours to 1:35 p.m. rather than subtracting."
+            },
+            {
+              "answer": "3:25 p.m.",
+              "feedback": "Check the minutes: 50 + 45 = 95 minutes, which is 1 hour 35 minutes, not 1 hour 25 minutes."
+            }
+          ]
+        }
+      ],
+      "mentor": "Add the travel time first, and shift for the new time zone once at the end. Separating the two steps keeps noon and a.m./p.m. changes crystal clear!"
+    },
+    {
+      "heading": "Finding true flight duration from local times",
+      "read": [
+        "Suppose a ticket lists a local takeoff time in one city and a local landing time in another city. You **cannot** subtract those two clock times right away, because the two clocks are set to different time zones!",
+        "Instead, **put both times into the same time zone first**. You can convert the landing time back into the departure city's zone, or convert the takeoff time into the arrival city's zone.",
+        "Once both times are on the **same clock**, find the elapsed time between them by bridging to the next whole hour."
+      ],
+      "model": {
+        "caption": "Finding true flight duration by converting to the departure city's clock",
+        "rows": [
+          ["Step", "What to do", "Example (LA → Chicago, +2 hr)"],
+          ["1. Read local times", "Note departure and arrival local times", "Leave LA 8:20 a.m., land Chicago 2:05 p.m."],
+          ["2. Match time zones", "Undo the destination shift on the arrival time", "2:05 p.m. Chicago − 2 hours = 12:05 p.m. LA time"],
+          ["3. Find elapsed time", "Count from start to converted end", "8:20 a.m. to 12:05 p.m. = 3 hours 45 minutes"]
+        ]
+      },
+      "example": {
+        "problem": "A flight leaves Los Angeles at 8:20 a.m. local time and lands in Chicago at 2:05 p.m. local time. Chicago is 2 hours ahead of Los Angeles. How long is the flight?",
+        "steps": [
+          {
+            "say": "Convert Chicago's landing time (2:05 p.m.) back into Los Angeles time by subtracting 2 hours: 2:05 p.m. − 2 hours = 12:05 p.m.",
+            "why": "Chicago is 2 hours ahead, so when Chicago clocks show 2:05 p.m., Los Angeles clocks show 12:05 p.m."
+          },
+          {
+            "say": "Now both times are in Los Angeles time: 8:20 a.m. to 12:05 p.m. Bridge from 8:20 a.m. to 9:00 a.m. = 40 minutes.",
+            "why": "Counting to the next hour makes elapsed time subtraction clean."
+          },
+          {
+            "say": "Count from 9:00 a.m. to 12:00 p.m. = 3 hours, and from 12:00 p.m. to 12:05 p.m. = 5 minutes.",
+            "why": "Both times are on the same clock, so normal elapsed time works."
+          },
+          {
+            "say": "Combine the pieces: 3 hours + 40 minutes + 5 minutes = 3 hours 45 minutes.",
+            "why": "Adding the hours and minutes gives the true flight duration."
+          }
+        ],
+        "answer": "3 hours 45 minutes"
+      },
+      "try_it": [
+        {
+          "question": "A flight leaves Salt Lake City at 11:30 a.m. local time and lands in New York at 5:45 p.m. local time. New York is 2 hours ahead of Salt Lake City. How many minutes long is the flight?",
+          "kind": "numeric",
+          "answer": "255",
+          "hints": [
+            "First convert New York's 5:45 p.m. back to Salt Lake City time by subtracting 2 hours.",
+            "From 11:30 a.m. to 3:45 p.m. is 4 hours 15 minutes. Convert that to minutes (60 minutes per hour)."
+          ],
+          "solution": [
+            "5:45 p.m. New York − 2 hours = 3:45 p.m. Salt Lake City time.",
+            "11:30 a.m. to 3:30 p.m. = 4 hours (240 minutes).",
+            "3:30 p.m. to 3:45 p.m. = 15 minutes.",
+            "Total: 240 + 15 = 255 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "375",
+              "feedback": "375 minutes (6 hours 15 minutes) compares two different time zones. Subtract 2 hours from New York's arrival time first."
+            },
+            {
+              "answer": "495",
+              "feedback": "You added 2 hours to New York's time instead of converting New York back to Salt Lake City time."
+            }
+          ]
+        },
+        {
+          "question": "A flight leaves Miami at 4:15 p.m. local time and lands in San Diego at 6:50 p.m. local time. San Diego is 3 hours behind Miami. How long is the flight?",
+          "kind": "multiple_choice",
+          "choices": ["5 hours 35 minutes", "2 hours 35 minutes", "4 hours 35 minutes", "6 hours 35 minutes"],
+          "answer": "5 hours 35 minutes",
+          "hints": [
+            "Convert 6:50 p.m. San Diego time into Miami time. Since San Diego is 3 hours behind, Miami is 3 hours ahead.",
+            "6:50 p.m. + 3 hours = 9:50 p.m. Miami time. Now find the elapsed time from 4:15 p.m. to 9:50 p.m."
+          ],
+          "solution": [
+            "San Diego is 3 hours behind Miami, so 6:50 p.m. San Diego = 9:50 p.m. Miami.",
+            "From 4:15 p.m. to 9:15 p.m. = 5 hours.",
+            "From 9:15 p.m. to 9:50 p.m. = 35 minutes.",
+            "True flight length: 5 hours 35 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "2 hours 35 minutes",
+              "feedback": "2 hours 35 minutes didn't adjust for the 3-hour time difference between Miami and San Diego."
+            },
+            {
+              "answer": "4 hours 35 minutes",
+              "feedback": "Check the hours from 4:15 p.m. to 9:50 p.m.: 9 − 4 = 5 hours."
+            },
+            {
+              "answer": "6 hours 35 minutes",
+              "feedback": "Count carefully from 4:15 p.m. to 9:50 p.m. That is 5 hours, not 6."
+            }
+          ]
+        }
+      ],
+      "mentor": "Never subtract two local times from different zones directly! Put both times on the same clock first, then count the hours and minutes."
+    },
+    {
+      "heading": "Overnight flights and working backward",
+      "read": [
+        "Some trips cross **midnight (12:00 a.m.)** or require **working backward** from a deadline in another city.",
+        "When a trip crosses midnight, switch from **p.m. to a.m.** right at `12:00 a.m.` and remember the date rolls forward to the next day. Subtracting across midnight works the same way in reverse: moving backward past `12:00 a.m.` switches from **a.m. to p.m.** of the previous day.",
+        "For backward planning, convert the target deadline into your own time zone first (or subtract the travel time first, then shift zones)—and check your answer by running it forward!"
+      ],
+      "model": {
+        "caption": "Overnight flight example: New York to Lisbon (5 hours ahead)",
+        "rows": [
+          ["Stage", "Clock calculation", "Time reached"],
+          ["Takeoff (NY time)", "Starting time", "9:35 p.m. NY"],
+          ["Bridge to midnight", "+ 2 hours 25 minutes", "12:00 a.m. NY (next day)"],
+          ["Finish 6 h 45 m flight", "+ 4 hours 20 minutes left", "4:20 a.m. NY (next day)"],
+          ["Shift to Lisbon (+5 hr)", "4:20 a.m. + 5 hours", "9:20 a.m. Lisbon (next day)"]
+        ]
+      },
+      "example": {
+        "problem": "An overnight flight leaves New York at 9:35 p.m. local time and takes 6 hours 45 minutes to reach Lisbon. Lisbon is 5 hours ahead of New York. What is the local arrival time in Lisbon?",
+        "steps": [
+          {
+            "say": "Bridge the flight from 9:35 p.m. to midnight (12:00 a.m.): 9:35 p.m. + 25 minutes = 10:00 p.m.; + 2 hours = 12:00 a.m. That uses 2 hours 25 minutes.",
+            "why": "Splitting at midnight keeps the p.m.-to-a.m. switch clean."
+          },
+          {
+            "say": "Subtract the time used from the total flight: 6 hours 45 minutes − 2 hours 25 minutes = 4 hours 20 minutes remaining.",
+            "why": "We find how much flight time happens after midnight."
+          },
+          {
+            "say": "Add 4 hours 20 minutes past midnight: 12:00 a.m. + 4 hours 20 minutes = 4:20 a.m. New York time.",
+            "why": "Now we have the landing time in New York's time zone."
+          },
+          {
+            "say": "Shift 5 hours ahead for Lisbon: 4:20 a.m. + 5 hours = 9:20 a.m. local time.",
+            "why": "Lisbon is 5 hours ahead, so add 5 hours."
+          }
+        ],
+        "answer": "9:20 a.m. the next day"
+      },
+      "try_it": [
+        {
+          "question": "An online math contest begins at 11:00 a.m. Central Time. Zoe lives in Pacific Time, which is 2 hours behind Central Time. She wants to log in 25 minutes early to test her microphone. At what local Pacific Time should Zoe log in?",
+          "kind": "multiple_choice",
+          "choices": ["8:35 a.m.", "9:35 a.m.", "10:35 a.m.", "12:35 p.m."],
+          "answer": "8:35 a.m.",
+          "hints": [
+            "First convert the 11:00 a.m. Central Time start into Zoe's Pacific Time.",
+            "11:00 a.m. Central is 9:00 a.m. Pacific. Now go back 25 minutes from 9:00 a.m."
+          ],
+          "solution": [
+            "Pacific Time is 2 hours behind Central: 11:00 a.m. − 2 hours = 9:00 a.m. Pacific.",
+            "Log in 25 minutes early: 9:00 a.m. − 25 minutes = 8:35 a.m."
+          ],
+          "wrong": [
+            {
+              "answer": "9:35 a.m.",
+              "feedback": "Subtracting 25 minutes from 9:00 a.m. crosses the hour into the 8:00 hour."
+            },
+            {
+              "answer": "10:35 a.m.",
+              "feedback": "10:35 a.m. is in Central Time. Remember to subtract 2 hours for Pacific Time."
+            },
+            {
+              "answer": "12:35 p.m.",
+              "feedback": "Pacific Time is behind Central Time, so subtract 2 hours instead of adding."
+            }
+          ]
+        },
+        {
+          "question": "An overnight flight leaves Houston at 10:25 p.m. local time and lands in Madrid at 2:10 p.m. local time the next day. Madrid is 7 hours ahead of Houston. How many minutes long is the flight?",
+          "kind": "numeric",
+          "answer": "525",
+          "hints": [
+            "Convert Madrid's 2:10 p.m. back to Houston time by subtracting 7 hours (be careful crossing noon!).",
+            "2:10 p.m. − 7 hours = 7:10 a.m. Houston time. Now find the total minutes from 10:25 p.m. to 7:10 a.m."
+          ],
+          "solution": [
+            "Convert arrival to Houston time: 2:10 p.m. − 2 hours 10 minutes = 12:00 p.m. (noon); 12:00 p.m. − 4 hours 50 minutes = 7:10 a.m.",
+            "From 10:25 p.m. to midnight = 1 hour 35 minutes = 95 minutes.",
+            "From midnight to 7:10 a.m. = 7 hours 10 minutes = 430 minutes.",
+            "Total flight time: 95 + 430 = 525 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "945",
+              "feedback": "945 minutes (15 hours 45 minutes) didn't subtract the 7-hour difference for Madrid."
+            },
+            {
+              "answer": "465",
+              "feedback": "Check subtracting 7 hours from 2:10 p.m.: 14:10 − 7 = 7:10 a.m., and 10:25 p.m. to midnight is 95 minutes."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whenever you cross noon or midnight, pause to write down a.m. or p.m. That one habit saves almost every time-zone mistake!"
+    }
+  ],
+  "mistake": {
+    "problem": "A flight leaves San Francisco at 9:15 a.m. local time and lands in Washington, D.C. at 5:30 p.m. local time. Washington, D.C. is 3 hours ahead of San Francisco. Sam tried to find how long the flight took.",
+    "work": [
+      "9:15 a.m. to 12:15 p.m. = 3 hours",
+      "12:15 p.m. to 5:15 p.m. = 5 hours",
+      "5:15 p.m. to 5:30 p.m. = 15 minutes",
+      "Answer: 8 hours 15 minutes"
+    ],
+    "what_went_wrong": "Sam subtracted the two local clock times without putting them in the same time zone! Washington, D.C. clocks are already 3 hours ahead of San Francisco, so 3 extra hours got counted as flying time.",
+    "fix": "Convert 5:30 p.m. Washington time back to San Francisco time: 5:30 p.m. − 3 hours = 2:30 p.m. Then count from 9:15 a.m. to 2:30 p.m., which gives 5 hours 15 minutes."
+  },
+  "summary": [
+    "To find a local arrival time, add the travel duration first, then shift once for the destination's time zone (add if ahead, subtract if behind).",
+    "To find true travel duration from local times, convert both times into the same time zone before finding the elapsed time.",
+    "Track noon (12:00 p.m.) and midnight (12:00 a.m.) explicitly so a.m. and p.m. switches stay accurate."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A flight leaves Chicago at 11:20 a.m. local time and takes 4 hours 25 minutes to reach Los Angeles. Los Angeles is 2 hours behind Chicago. What is the local arrival time in Los Angeles?",
+      "kind": "multiple_choice",
+      "choices": ["1:45 p.m.", "3:45 p.m.", "5:45 p.m.", "1:25 p.m."],
+      "answer": "1:45 p.m.",
+      "hints": [
+        "First add 4 hours 25 minutes to 11:20 a.m. (crossing noon).",
+        "11:20 a.m. + 4 hours 25 minutes = 3:45 p.m. Chicago time. Subtract 2 hours for Los Angeles."
+      ],
+      "solution": [
+        "11:20 a.m. + 4 hours = 3:20 p.m.; + 25 minutes = 3:45 p.m. (Chicago time).",
+        "Los Angeles is 2 hours behind: 3:45 p.m. − 2 hours = 1:45 p.m."
+      ],
+      "wrong": [
+        {
+          "answer": "3:45 p.m.",
+          "feedback": "3:45 p.m. is Chicago time. Remember to subtract 2 hours for Los Angeles."
+        },
+        {
+          "answer": "5:45 p.m.",
+          "feedback": "Los Angeles is behind Chicago, so subtract 2 hours instead of adding."
+        },
+        {
+          "answer": "1:25 p.m.",
+          "feedback": "Remember to add the 20 minutes from 11:20 a.m. to the 25-minute part."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A train departs Denver at 8:45 a.m. local time and travels for 4 hours 50 minutes to a city that is 1 hour ahead of Denver. What is the local arrival time?",
+      "kind": "multiple_choice",
+      "choices": ["2:35 p.m.", "1:35 p.m.", "12:35 p.m.", "2:25 p.m."],
+      "answer": "2:35 p.m.",
+      "hints": [
+        "First add 4 hours 50 minutes to 8:45 a.m.",
+        "8:45 a.m. + 4 hours 50 minutes = 1:35 p.m. Denver time. Now add 1 hour for the destination."
+      ],
+      "solution": [
+        "8:45 a.m. + 4 hours = 12:45 p.m.",
+        "12:45 p.m. + 50 minutes = 1:35 p.m. (Denver time).",
+        "Destination is 1 hour ahead: 1:35 p.m. + 1 hour = 2:35 p.m."
+      ],
+      "wrong": [
+        {
+          "answer": "1:35 p.m.",
+          "feedback": "1:35 p.m. is in Denver time. The destination is 1 hour ahead, so add 1 hour."
+        },
+        {
+          "answer": "12:35 p.m.",
+          "feedback": "The destination is ahead of Denver, so add 1 hour rather than subtracting."
+        },
+        {
+          "answer": "2:25 p.m.",
+          "feedback": "Check 45 + 50 = 95 minutes, which is 1 hour 35 minutes."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A flight leaves Phoenix at 7:50 a.m. local time and lands in Orlando at 2:15 p.m. local time. Orlando is 3 hours ahead of Phoenix. How many minutes long is the flight?",
+      "kind": "numeric",
+      "answer": "205",
+      "hints": [
+        "Convert Orlando's 2:15 p.m. back into Phoenix time by subtracting 3 hours.",
+        "2:15 p.m. − 3 hours = 11:15 a.m. Phoenix time. Find the minutes from 7:50 a.m. to 11:15 a.m."
+      ],
+      "solution": [
+        "2:15 p.m. Orlando − 3 hours = 11:15 a.m. Phoenix time.",
+        "7:50 a.m. to 8:00 a.m. = 10 minutes.",
+        "8:00 a.m. to 11:00 a.m. = 3 hours = 180 minutes.",
+        "11:00 a.m. to 11:15 a.m. = 15 minutes.",
+        "Total: 10 + 180 + 15 = 205 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "385",
+          "feedback": "385 minutes compares two different time zones. Subtract 3 hours from Orlando's time before finding the elapsed minutes."
+        },
+        {
+          "answer": "195",
+          "feedback": "Check the bridging minutes carefully: 10 minutes + 180 minutes + 15 minutes."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A flight leaves Charlotte at 3:30 p.m. local time and lands in Las Vegas at 5:15 p.m. local time. Las Vegas is 3 hours behind Charlotte. How long is the flight?",
+      "kind": "multiple_choice",
+      "choices": ["4 hours 45 minutes", "1 hour 45 minutes", "5 hours 15 minutes", "3 hours 45 minutes"],
+      "answer": "4 hours 45 minutes",
+      "hints": [
+        "Convert 5:15 p.m. Las Vegas time into Charlotte time by adding 3 hours.",
+        "Find the elapsed time from 3:30 p.m. to 8:15 p.m."
+      ],
+      "solution": [
+        "5:15 p.m. Las Vegas + 3 hours = 8:15 p.m. Charlotte time.",
+        "3:30 p.m. to 7:30 p.m. = 4 hours.",
+        "7:30 p.m. to 8:15 p.m. = 45 minutes.",
+        "Flight duration: 4 hours 45 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "1 hour 45 minutes",
+          "feedback": "1 hour 45 minutes ignores the 3-hour time difference between Charlotte and Las Vegas."
+        },
+        {
+          "answer": "5 hours 15 minutes",
+          "feedback": "Start counting from 3:30 p.m. to 8:15 p.m.: 3:30 to 8:15 is 15 minutes less than 5 hours."
+        },
+        {
+          "answer": "3 hours 45 minutes",
+          "feedback": "Check the hours from 3:30 p.m. to 8:15 p.m.: 4:30, 5:30, 6:30, 7:30 is already 4 hours."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Elena in Boston wants to watch a live robotics finals match hosted in Tokyo. The opening ceremony starts at 10:00 a.m. Tokyo time, and the actual match starts 35 minutes later. Tokyo is 14 hours ahead of Boston. At what local Boston time does the actual match start?",
+      "kind": "multiple_choice",
+      "choices": ["8:35 p.m. the night before", "8:00 p.m. the night before", "12:35 a.m. the same day", "7:25 p.m. the night before"],
+      "answer": "8:35 p.m. the night before",
+      "hints": [
+        "First find the match start time in Tokyo: 10:00 a.m. + 35 minutes = 10:35 a.m. Tokyo time.",
+        "Boston is 14 hours behind Tokyo. Subtract 12 hours first to reach 10:35 p.m. the night before, then subtract 2 more hours."
+      ],
+      "solution": [
+        "Match starts in Tokyo at 10:00 a.m. + 35 minutes = 10:35 a.m.",
+        "Subtract 14 hours: 10:35 a.m. − 12 hours = 10:35 p.m. the night before.",
+        "10:35 p.m. − 2 hours = 8:35 p.m. the night before."
+      ],
+      "wrong": [
+        {
+          "answer": "8:00 p.m. the night before",
+          "feedback": "8:00 p.m. is when the opening ceremony starts in Boston. Add the 35 minutes until the actual match begins."
+        },
+        {
+          "answer": "12:35 a.m. the same day",
+          "feedback": "Boston is 14 hours behind Tokyo, so subtract 14 hours instead of adding 14 hours."
+        },
+        {
+          "answer": "7:25 p.m. the night before",
+          "feedback": "Remember to add 35 minutes to 10:00 a.m., not subtract 35 minutes."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A shuttle flight leaves Seattle at 8:30 a.m. local time and lands in Denver (1 hour ahead of Seattle) after a 2-hour 35-minute flight. After a 50-minute layover in Denver, the second flight takes 2 hours 20 minutes to reach Chicago (1 hour ahead of Denver). What is the local arrival time in Chicago?",
+      "kind": "multiple_choice",
+      "choices": ["4:15 p.m.", "3:15 p.m.", "2:15 p.m.", "3:25 p.m."],
+      "answer": "4:15 p.m.",
+      "hints": [
+        "Add all travel and layover durations in minutes first: 2 hours 35 minutes + 50 minutes + 2 hours 20 minutes.",
+        "Total elapsed time from Seattle departure to Chicago arrival is 5 hours 45 minutes. Chicago is 2 hours ahead of Seattle in total."
+      ],
+      "solution": [
+        "Total elapsed time: 2 h 35 m + 50 m + 2 h 20 m = 4 h 105 m = 5 hours 45 minutes.",
+        "In Seattle time: 8:30 a.m. + 5 hours 45 minutes = 2:15 p.m.",
+        "Chicago is 1 + 1 = 2 hours ahead of Seattle: 2:15 p.m. + 2 hours = 4:15 p.m."
+      ],
+      "wrong": [
+        {
+          "answer": "3:15 p.m.",
+          "feedback": "Chicago is 1 hour ahead of Denver, and Denver is 1 hour ahead of Seattle—that is 2 hours total ahead of Seattle."
+        },
+        {
+          "answer": "2:15 p.m.",
+          "feedback": "2:15 p.m. is the arrival time in Seattle's time zone. Shift 2 hours ahead for Chicago."
+        },
+        {
+          "answer": "3:25 p.m.",
+          "feedback": "Don't forget the 50-minute layover in Denver! Every layover counts toward clock time."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "An overnight flight leaves Toronto at 10:40 p.m. local time and takes 7 hours 35 minutes to reach Dublin. Dublin is 5 hours ahead of Toronto. What is the local arrival time in Dublin?",
+      "kind": "multiple_choice",
+      "choices": ["11:15 a.m. the next day", "6:15 a.m. the next day", "1:15 a.m. the next day", "11:05 a.m. the next day"],
+      "answer": "11:15 a.m. the next day",
+      "hints": [
+        "First add 7 hours 35 minutes to 10:40 p.m., crossing midnight to the next morning in Toronto.",
+        "10:40 p.m. + 7 hours 35 minutes = 6:15 a.m. Toronto time. Now add 5 hours for Dublin."
+      ],
+      "solution": [
+        "10:40 p.m. to midnight = 1 hour 20 minutes.",
+        "Remaining flight: 7 h 35 m − 1 h 20 m = 6 hours 15 minutes → 6:15 a.m. Toronto time.",
+        "Shift 5 hours ahead for Dublin: 6:15 a.m. + 5 hours = 11:15 a.m. the next day."
+      ],
+      "wrong": [
+        {
+          "answer": "6:15 a.m. the next day",
+          "feedback": "6:15 a.m. is the arrival time in Toronto time. Add 5 hours because Dublin is ahead of Toronto."
+        },
+        {
+          "answer": "1:15 a.m. the next day",
+          "feedback": "Dublin is 5 hours ahead of Toronto, so add 5 hours to 6:15 a.m. rather than subtracting."
+        },
+        {
+          "answer": "11:05 a.m. the next day",
+          "feedback": "Check the minutes: 40 + 35 = 75 minutes = 1 hour 15 minutes."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A nonstop flight between New York and Los Angeles takes about 5 hours 30 minutes in the air. Why does a flight from New York to Los Angeles (3 hours behind) appear to take only 2 hours 30 minutes on local clocks, while the return flight appears to take 8 hours 30 minutes?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Flying west sets your clock back 3 hours, which masks 3 hours of the flight; flying east sets your clock forward 3 hours, which adds 3 hours to the local clock difference.",
+        "Planes always fly three times faster when heading west than when heading east.",
+        "The flight to Los Angeles skips 3 hours of real time in the air.",
+        "You should always add 3 hours to every flight no matter which direction you go."
+      ],
+      "answer": "Flying west sets your clock back 3 hours, which masks 3 hours of the flight; flying east sets your clock forward 3 hours, which adds 3 hours to the local clock difference.",
+      "hints": [
+        "Compare the actual time in the air (5 hours 30 minutes) with the 3-hour time-zone shift in each direction.",
+        "When you fly west, the destination clock is 3 hours earlier; when you fly east, the destination clock is 3 hours later."
+      ],
+      "solution": [
+        "Both flights actually last 5 hours 30 minutes in the air.",
+        "Westbound: +5 h 30 m − 3 h = +2 h 30 m on local clocks.",
+        "Eastbound: +5 h 30 m + 3 h = +8 h 30 m on local clocks."
+      ],
+      "wrong": [
+        {
+          "answer": "Planes always fly three times faster when heading west than when heading east.",
+          "feedback": "Both flights spend 5 hours 30 minutes in the air; only the local clock numbers shift."
+        },
+        {
+          "answer": "The flight to Los Angeles skips 3 hours of real time in the air.",
+          "feedback": "No real time is skipped—only the clock reading shifts by 3 hours between zones."
+        },
+        {
+          "answer": "You should always add 3 hours to every flight no matter which direction you go.",
+          "feedback": "Eastbound adds 3 hours, while westbound subtracts 3 hours."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Maya must land in Nashville by 4:00 p.m. local time. Her flight from Salt Lake City takes 3 hours 10 minutes, and Nashville is 1 hour ahead of Salt Lake City. Maya calculates: 4:00 p.m. − 3 hours 10 minutes = 12:50 p.m., then adds 1 hour to get 1:50 p.m. as her latest departure time from Salt Lake City. What went wrong?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Nashville is 1 hour ahead of Salt Lake City, so Salt Lake City is 1 hour earlier—she needed to subtract 1 hour, not add 1 hour.",
+        "She subtracted 3 hours 10 minutes from 4:00 p.m. incorrectly; it should be 1:10 p.m.",
+        "She should have subtracted 1 hour from 3 hours 10 minutes before doing anything.",
+        "Nothing went wrong; 1:50 p.m. is the latest departure time."
+      ],
+      "answer": "Nashville is 1 hour ahead of Salt Lake City, so Salt Lake City is 1 hour earlier—she needed to subtract 1 hour, not add 1 hour.",
+      "hints": [
+        "Test Maya's answer forward: if she leaves Salt Lake City at 1:50 p.m. and flies 3 hours 10 minutes, what time is it in Salt Lake City? Then shift +1 hour for Nashville.",
+        "When converting from Nashville time to Salt Lake City time, subtract 1 hour because Salt Lake City is behind Nashville."
+      ],
+      "solution": [
+        "4:00 p.m. Nashville time = 3:00 p.m. Salt Lake City time.",
+        "Subtracting the 3-hour 10-minute flight gives 11:50 a.m. Salt Lake City time (not 1:50 p.m.).",
+        "Check forward: 11:50 a.m. + 3 h 10 m = 3:00 p.m. SLC = 4:00 p.m. Nashville."
+      ],
+      "wrong": [
+        {
+          "answer": "She subtracted 3 hours 10 minutes from 4:00 p.m. incorrectly; it should be 1:10 p.m.",
+          "feedback": "4:00 p.m. − 3 hours 10 minutes really is 12:50 p.m.; the error happened when shifting time zones."
+        },
+        {
+          "answer": "Nothing went wrong; 1:50 p.m. is the latest departure time.",
+          "feedback": "Check forward: leaving SLC at 1:50 p.m. lands at 5:00 p.m. SLC, which is 6:00 p.m. in Nashville—2 hours late!"
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A swimming meet starts at 9:45 a.m. Warm-ups take 35 minutes, and the races take 2 hours 20 minutes. After the races, there is a 25-minute awards ceremony. How many minutes in all does the whole event last from 9:45 a.m. until the awards ceremony finishes?",
+      "kind": "numeric",
+      "answer": "200",
+      "hints": [
+        "Convert 2 hours 20 minutes into minutes first.",
+        "Add 35 minutes + 140 minutes + 25 minutes."
+      ],
+      "solution": [
+        "2 hours 20 minutes = 120 + 20 = 140 minutes.",
+        "Total minutes: 35 + 140 + 25 = 200 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "175",
+          "feedback": "175 minutes stops right after the races. Include the 25-minute awards ceremony too."
+        },
+        {
+          "answer": "280",
+          "feedback": "Check 2 hours 20 minutes: 2 × 60 = 120, plus 20 = 140 minutes."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A traveler must arrive in London by 9:15 a.m. local time on Saturday. The trip has two flights: a 2-hour 25-minute flight from Chicago to New York (1 hour ahead of Chicago), a 1-hour 15-minute layover in New York, and a 6-hour 50-minute overnight flight from New York to London (5 hours ahead of New York). What is the latest local Chicago time the traveler can depart on Friday?",
+      "kind": "multiple_choice",
+      "choices": ["4:45 p.m.", "5:45 p.m.", "3:45 p.m.", "6:45 p.m."],
+      "answer": "4:45 p.m.",
+      "hints": [
+        "First find the total trip time from Chicago takeoff to London landing: 2 h 25 m + 1 h 15 m + 6 h 50 m.",
+        "Total trip time is 10 hours 30 minutes, and London is 6 hours ahead of Chicago. Convert 9:15 a.m. Saturday London time to Chicago time (3:15 a.m. Saturday), then count backward 10 hours 30 minutes."
+      ],
+      "solution": [
+        "Total travel + layover time: 2 h 25 m + 1 h 15 m + 6 h 50 m = 9 h 90 m = 10 hours 30 minutes.",
+        "London is 1 + 5 = 6 hours ahead of Chicago.",
+        "Convert Saturday 9:15 a.m. London to Chicago time: 9:15 a.m. − 6 hours = 3:15 a.m. Saturday.",
+        "Count backward 10 hours 30 minutes from 3:15 a.m. Saturday: −3 h 15 m reaches midnight; −7 h 15 m more reaches 4:45 p.m. Friday."
+      ],
+      "wrong": [
+        {
+          "answer": "5:45 p.m.",
+          "feedback": "5:45 p.m. is only 5 hours shifted instead of 6 hours ahead (1 hour Chicago-to-NY plus 5 hours NY-to-London)."
+        },
+        {
+          "answer": "3:45 p.m.",
+          "feedback": "Check counting backward 10 hours 30 minutes from 3:15 a.m.: count back 10 hours to 5:15 p.m., then subtract 30 minutes more."
+        },
+        {
+          "answer": "6:45 p.m.",
+          "feedback": "Make sure to include the 1-hour 15-minute layover in New York in the total travel time."
+        }
+      ]
+    }
+  ]
+}
