@@ -1,0 +1,751 @@
+{
+  "version": 2,
+  "skill_id": "6.elapsed-time-multistep",
+  "title": "Multi-step elapsed time",
+  "hook": "Your Saturday includes a 50-minute soccer game, a 25-minute bus ride, a 15-minute lunch, and an afternoon robotics session—or maybe you need to catch a train at 7:15 a.m. and must count back through packing, breakfast, and walking. When several events happen in a row across hours, noon, or midnight, how do you keep every minute lined up without losing track?",
+  "goal": "I can solve multi-step time problems by chaining several activities in a row, working backward from a deadline, and crossing noon or midnight.",
+  "vocabulary": [
+    {
+      "term": "multi-step timeline",
+      "meaning": "a sequence of back-to-back activities, breaks, or travel legs tracked from start to finish",
+      "example": "Warm-up (15 min) + Game (50 min) + Cool-down (10 min) = 75 minutes total."
+    },
+    {
+      "term": "buffer time",
+      "meaning": "extra time planned before an event begins, such as arriving early at a gate or stop",
+      "example": "Arriving 15 minutes before an 8:00 a.m. departure means arriving by 7:45 a.m."
+    },
+    {
+      "term": "combined duration",
+      "meaning": "the sum of all activity and break lengths before converting minutes to hours and jumping on the clock",
+      "example": "40 min + 35 min + 25 min = 100 minutes = 1 hour 40 minutes."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A science museum visit runs from 10:40 a.m. to 1:15 p.m. How many minutes long is the visit?",
+      "kind": "numeric",
+      "answer": "155",
+      "hints": [
+        "Bridge from 10:40 a.m. to 11:00 a.m., then count whole hours across noon to 1:00 p.m., then add 15 minutes.",
+        "Add 20 minutes + 120 minutes + 15 minutes."
+      ],
+      "solution": [
+        "10:40 a.m. → 11:00 a.m. = 20 minutes",
+        "11:00 a.m. → 1:00 p.m. = 2 hours = 120 minutes",
+        "1:00 p.m. → 1:15 p.m. = 15 minutes",
+        "Total: 20 + 120 + 15 = 155 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "275",
+          "feedback": "Subtracting 1315 − 1040 uses 100 minutes per hour instead of 60. Bridge through 11:00 a.m. and 1:00 p.m."
+        },
+        {
+          "answer": "135",
+          "feedback": "From 11:00 a.m. to 1:00 p.m. is 2 full hours (120 minutes), not 100 minutes."
+        }
+      ]
+    },
+    {
+      "question": "Convert 3 hours 48 minutes into minutes.",
+      "kind": "numeric",
+      "answer": "228",
+      "hints": [
+        "Multiply 3 hours by 60 minutes per hour first.",
+        "3 × 60 = 180 minutes. Add the extra 48 minutes."
+      ],
+      "solution": [
+        "3 hours = 3 × 60 = 180 minutes",
+        "180 + 48 = 228 minutes"
+      ],
+      "wrong": [
+        {
+          "answer": "348",
+          "feedback": "An hour has 60 minutes, not 100. Multiply 3 by 60 first, then add 48."
+        },
+        {
+          "answer": "180",
+          "feedback": "180 minutes is 3 hours. Remember to add the 48 minutes too."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Chaining multiple activities in order",
+      "read": [
+        "Real schedules rarely have one single block of time. Instead, you often chain **several activities and breaks in a row**, such as setup, two rounds, and cleanup.",
+        "You can solve a forward chain in two ways: **combine all the durations first** (trading every `60 minutes` for `1 hour`) and jump once from the start time, **or** **step forward one event at a time** in a timeline table.",
+        "Read carefully for hidden pieces! Breaks, transitions, and travel legs between activities all count toward the clock time."
+      ],
+      "model": {
+        "caption": "Saturday science fair schedule starting at 9:25 a.m.",
+        "rows": [
+          ["Part of schedule", "Duration", "Clock time reached"],
+          ["Booth setup", "35 minutes", "10:00 a.m."],
+          ["Morning judging", "1 hour 20 minutes", "11:20 a.m."],
+          ["Lunch break", "40 minutes", "12:00 p.m. (noon)"],
+          ["Afternoon showcase", "1 hour 45 minutes", "1:45 p.m."]
+        ]
+      },
+      "example": {
+        "problem": "A youth film festival starts at 1:35 p.m. It shows two 48-minute films with a 15-minute intermission between them, followed by a 25-minute director Q&A. At what time does the festival end?",
+        "steps": [
+          {
+            "say": "List and add all durations in minutes: 48 + 15 + 48 + 25.",
+            "why": "Adding every piece first ensures you do not skip the intermission or Q&A."
+          },
+          {
+            "say": "Sum the minutes: 48 + 48 = 96; 96 + 15 = 111; 111 + 25 = 136 minutes.",
+            "why": "Grouping the two 48s makes addition cleaner."
+          },
+          {
+            "say": "Convert 136 minutes to hours and minutes: 2 × 60 = 120, and 136 − 120 = 16, so 2 hours 16 minutes.",
+            "why": "Trading 60-minute blocks turns a large minute count into a clean clock jump."
+          },
+          {
+            "say": "Add 2 hours 16 minutes to 1:35 p.m.: 1:35 p.m. + 2 hours = 3:35 p.m.; 3:35 p.m. + 16 minutes = 3:51 p.m.",
+            "why": "A single clean jump gives the final end time."
+          }
+        ],
+        "answer": "3:51 p.m."
+      },
+      "try_it": [
+        {
+          "question": "A baking class starts at 2:15 p.m. Students spend 25 minutes mixing, 45 minutes baking, 10 minutes cooling, and 20 minutes decorating. At what time does the class end?",
+          "kind": "multiple_choice",
+          "choices": ["3:55 p.m.", "3:45 p.m.", "4:05 p.m.", "3:35 p.m."],
+          "answer": "3:55 p.m.",
+          "hints": [
+            "Add all four durations in minutes first: 25 + 45 + 10 + 20.",
+            "The total is 100 minutes, which is 1 hour 40 minutes. Add that to 2:15 p.m."
+          ],
+          "solution": [
+            "Total duration: 25 + 45 + 10 + 20 = 100 minutes.",
+            "100 minutes = 60 + 40 = 1 hour 40 minutes.",
+            "2:15 p.m. + 1 hour = 3:15 p.m.; 3:15 p.m. + 40 minutes = 3:55 p.m."
+          ],
+          "wrong": [
+            {
+              "answer": "3:45 p.m.",
+              "feedback": "Check if you skipped the 10-minute cooling time. All four steps take 100 minutes total."
+            },
+            {
+              "answer": "4:05 p.m.",
+              "feedback": "100 minutes is 1 hour 40 minutes (not 1 hour 50 minutes). Check 2:15 + 1 hour 40 minutes."
+            },
+            {
+              "answer": "3:35 p.m.",
+              "feedback": "Check if you left out the 20-minute decorating step at the end."
+            }
+          ]
+        },
+        {
+          "question": "A junior triathlon starts at 8:20 a.m. An athlete swims for 22 minutes, takes 4 minutes in transition, bikes for 1 hour 18 minutes, takes 3 minutes in transition, and runs for 38 minutes. How many total minutes did the athlete take from start to finish?",
+          "kind": "numeric",
+          "answer": "145",
+          "hints": [
+            "Convert 1 hour 18 minutes to minutes (60 + 18 = 78 minutes) so all numbers are in minutes.",
+            "Add all five parts, including both transition times: 22 + 4 + 78 + 3 + 38."
+          ],
+          "solution": [
+            "1 hour 18 minutes = 60 + 18 = 78 minutes.",
+            "Add all parts: 22 + 4 + 78 + 3 + 38 = 145 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "138",
+              "feedback": "Include the two transition times (4 minutes and 3 minutes) between the swim, bike, and run."
+            },
+            {
+              "answer": "85",
+              "feedback": "1 hour 18 minutes is 78 minutes, not 18 minutes. Add the 60 minutes from that hour."
+            },
+            {
+              "answer": "125",
+              "feedback": "Check 22 + 4 + 78 + 3 + 38 carefully: 22 + 78 = 100, and 4 + 3 + 38 = 45."
+            }
+          ]
+        }
+      ],
+      "mentor": "Adding all the durations first—and trading every 60 minutes for 1 hour—often shrinks four or five clock jumps into one clean move!"
+    },
+    {
+      "heading": "Working backward through several steps",
+      "read": [
+        "Sometimes you must meet a **fixed deadline**—like a train departure, concert start, or dinner time—after completing several tasks beforehand.",
+        "You can **step backward one event at a time** from the deadline, **or** **add up every pre-deadline duration** and subtract that combined total once from the end time.",
+        "Always check your answer by **running the whole schedule forward** from your chosen start time to make sure you land on the exact deadline."
+      ],
+      "model": {
+        "caption": "Working backward from a 7:00 p.m. orchestra concert",
+        "rows": [
+          ["Step (in reverse)", "Duration", "Clock time reached"],
+          ["Concert doors close", "Deadline", "7:00 p.m."],
+          ["Early arrival buffer", "− 15 minutes", "6:45 p.m."],
+          ["Drive to concert hall", "− 35 minutes", "6:10 p.m."],
+          ["Load instruments and coats", "− 12 minutes", "5:58 p.m."]
+        ]
+      },
+      "example": {
+        "problem": "A debate team's bus departs at 7:15 a.m. Mia wants to arrive at the stop 10 minutes early. Walking to the stop takes 18 minutes, breakfast takes 22 minutes, and getting dressed takes 15 minutes. What is the latest time Mia should wake up?",
+        "steps": [
+          {
+            "say": "List and add all durations before 7:15 a.m.: 10 + 18 + 22 + 15.",
+            "why": "Every task plus the early buffer pushes her wake-up time earlier."
+          },
+          {
+            "say": "Add the minutes: 18 + 22 = 40; 40 + 10 + 15 = 65 minutes.",
+            "why": "Pairing 18 and 22 to make 40 keeps the addition tidy."
+          },
+          {
+            "say": "Convert 65 minutes to 1 hour 5 minutes.",
+            "why": "65 = 60 + 5."
+          },
+          {
+            "say": "Step back 1 hour 5 minutes from 7:15 a.m.: 7:15 a.m. − 1 hour = 6:15 a.m.; 6:15 a.m. − 5 minutes = 6:10 a.m.",
+            "why": "Check forward: 6:10 + 15 + 22 + 18 + 10 = 7:15 a.m. ✓"
+          }
+        ],
+        "answer": "6:10 a.m."
+      },
+      "try_it": [
+        {
+          "question": "A soccer team must finish warming up on the field by 10:15 a.m. Warm-ups take 25 minutes, putting on cleats takes 10 minutes, and the bus ride takes 40 minutes. What is the latest time the bus can leave?",
+          "kind": "multiple_choice",
+          "choices": ["9:00 a.m.", "9:10 a.m.", "8:50 a.m.", "9:15 a.m."],
+          "answer": "9:00 a.m.",
+          "hints": [
+            "Combine all three durations needed before 10:15 a.m.: 25 + 10 + 40.",
+            "75 minutes = 1 hour 15 minutes. Step back 1 hour 15 minutes from 10:15 a.m."
+          ],
+          "solution": [
+            "Total time before 10:15 a.m.: 25 + 10 + 40 = 75 minutes = 1 hour 15 minutes.",
+            "10:15 a.m. − 1 hour = 9:15 a.m.",
+            "9:15 a.m. − 15 minutes = 9:00 a.m."
+          ],
+          "wrong": [
+            {
+              "answer": "9:10 a.m.",
+              "feedback": "Check if you skipped the 10 minutes for putting on cleats. Total time needed is 75 minutes."
+            },
+            {
+              "answer": "8:50 a.m.",
+              "feedback": "Check forward: 8:50 a.m. + 1 hour 15 minutes reaches 10:05 a.m., 10 minutes earlier than required."
+            },
+            {
+              "answer": "9:15 a.m.",
+              "feedback": "9:15 a.m. is 60 minutes before 10:15 a.m., while the team needs 75 minutes total."
+            }
+          ]
+        },
+        {
+          "question": "A family plans to serve dinner at 6:30 p.m. A roast needs 1 hour 50 minutes in the oven, 15 minutes to rest on the counter, and 20 minutes of prep beforehand. When should they start prepping?",
+          "kind": "multiple_choice",
+          "choices": ["4:05 p.m.", "4:15 p.m.", "3:55 p.m.", "4:25 p.m."],
+          "answer": "4:05 p.m.",
+          "hints": [
+            "Add all durations in minutes: 1 hour 50 minutes (110 min) + 15 min + 20 min.",
+            "145 minutes = 2 hours 25 minutes. Step back 2 hours 25 minutes from 6:30 p.m."
+          ],
+          "solution": [
+            "1 hour 50 minutes = 110 minutes.",
+            "Total time before dinner: 110 + 15 + 20 = 145 minutes = 2 hours 25 minutes.",
+            "6:30 p.m. − 2 hours = 4:30 p.m.; 4:30 p.m. − 25 minutes = 4:05 p.m."
+          ],
+          "wrong": [
+            {
+              "answer": "4:15 p.m.",
+              "feedback": "Check forward from 4:15 p.m.: + 2 hours 25 minutes reaches 6:40 p.m., 10 minutes late."
+            },
+            {
+              "answer": "3:55 p.m.",
+              "feedback": "Check 110 + 15 + 20: the total is 145 minutes (2 hours 25 minutes), not 2 hours 35 minutes."
+            },
+            {
+              "answer": "4:25 p.m.",
+              "feedback": "Check if you left out the 20 minutes of prep before baking."
+            }
+          ]
+        }
+      ],
+      "mentor": "Whether you step backward one event at a time or add all the blocks first and subtract once, always run your schedule forward at the end as a check!"
+    },
+    {
+      "heading": "Multi-step chains across noon or midnight",
+      "read": [
+        "When a multi-step schedule crosses **noon (12:00 p.m.)** or **midnight (12:00 a.m.)**, combine the same two habits: **track every duration (including stops or breaks)** and **switch a.m./p.m. right at `12:00`**.",
+        "If a problem gives you the **overall start and end times** and asks for the length of **one missing piece**, bridge across whole hours (and `12:00`) to find the total elapsed time in minutes, then subtract the known pieces.",
+        "Always check whether a break or layover is **included** in the question or **excluded** (like counting only active workshop time)."
+      ],
+      "model": {
+        "caption": "Two-leg overnight train trip with a layover",
+        "rows": [
+          ["Leg", "Time / Duration", "Clock time reached"],
+          ["Depart Station A", "Start", "9:40 p.m."],
+          ["Train 1", "2 hours 35 minutes", "12:15 a.m. (crossed midnight)"],
+          ["Station B layover", "50 minutes", "1:05 a.m."],
+          ["Train 2", "1 hour 40 minutes", "2:45 a.m."]
+        ]
+      },
+      "example": {
+        "problem": "A scout group hikes from 9:50 a.m. to 11:35 a.m., stops 45 minutes for lunch, and hikes another 1 hour 50 minutes to camp. At what time do they reach camp, and how many total minutes did the trip take?",
+        "steps": [
+          {
+            "say": "Find the duration of the morning hike (9:50 a.m. to 11:35 a.m.): 10 min to 10:00, 60 min to 11:00, 35 min to 11:35 = 105 minutes.",
+            "why": "Bridging to whole hours finds the first leg's duration."
+          },
+          {
+            "say": "Add the 45-minute lunch to 11:35 a.m.: 11:35 a.m. + 25 min = 12:00 p.m. (noon); + 20 min = 12:20 p.m.",
+            "why": "Crossing noon switches a.m. to p.m."
+          },
+          {
+            "say": "Add the afternoon hike (1 hour 50 minutes) from 12:20 p.m.: + 1 hour = 1:20 p.m.; + 40 min = 2:00 p.m.; + 10 min = 2:10 p.m.",
+            "why": "Bridging to 2:00 p.m. lands on the camp arrival time."
+          },
+          {
+            "say": "Find total minutes from 9:50 a.m. to 2:10 p.m.: 10 min + 4 × 60 min + 10 min = 260 minutes. Check: 105 + 45 + 110 = 260. ✓",
+            "why": "Both ways give the exact same 260-minute total."
+          }
+        ],
+        "answer": "2:10 p.m. (260 minutes total)"
+      },
+      "try_it": [
+        {
+          "question": "An overnight ferry leaves at 10:35 p.m. It sails for 1 hour 55 minutes to Island A, docks for 30 minutes, and sails 1 hour 25 minutes to Island B. At what time does the ferry reach Island B?",
+          "kind": "multiple_choice",
+          "choices": ["2:25 a.m.", "2:15 a.m.", "2:25 p.m.", "1:25 a.m."],
+          "answer": "2:25 a.m.",
+          "hints": [
+            "Add all three durations: 1 hour 55 minutes (115 min) + 30 min + 1 hour 25 minutes (85 min) = 230 minutes.",
+            "230 minutes = 3 hours 50 minutes. Add 3 hours to 10:35 p.m. across midnight, then bridge 50 minutes past 1:35 a.m."
+          ],
+          "solution": [
+            "Total trip duration: 115 + 30 + 85 = 230 minutes = 3 hours 50 minutes.",
+            "10:35 p.m. + 3 hours = 1:35 a.m. (crossing midnight switches p.m. to a.m.).",
+            "1:35 a.m. + 25 minutes = 2:00 a.m. (50 − 25 = 25 minutes left).",
+            "2:00 a.m. + 25 minutes = 2:25 a.m."
+          ],
+          "wrong": [
+            {
+              "answer": "2:15 a.m.",
+              "feedback": "Check 55 + 30 + 25 = 110 minutes (1 hour 50 minutes), giving 3 hours 50 minutes total."
+            },
+            {
+              "answer": "2:25 p.m.",
+              "feedback": "Crossing midnight switches p.m. to a.m., so early morning is a.m., not p.m."
+            },
+            {
+              "answer": "1:25 a.m.",
+              "feedback": "55 + 30 + 25 = 110 minutes is almost 2 hours, plus the 2 whole hours makes 3 hours 50 minutes."
+            }
+          ]
+        },
+        {
+          "question": "A morning workshop runs from 10:20 a.m. to 11:55 a.m., breaks for lunch, and resumes for an afternoon session from 12:40 p.m. to 2:15 p.m. How many minutes of actual workshop time (not counting lunch) are there in all?",
+          "kind": "numeric",
+          "answer": "190",
+          "hints": [
+            "Find the length of each session separately in minutes, then add them.",
+            "10:20 a.m. to 11:55 a.m. is 95 minutes, and 12:40 p.m. to 2:15 p.m. bridges across 1:00 p.m. and 2:00 p.m."
+          ],
+          "solution": [
+            "Morning session: 10:20 a.m. → 11:20 a.m. = 60 min; 11:20 → 11:55 = 35 min → 95 minutes.",
+            "Afternoon session: 12:40 p.m. → 1:00 p.m. = 20 min; 1:00 → 2:00 = 60 min; 2:00 → 2:15 = 15 min → 95 minutes.",
+            "Total workshop time: 95 + 95 = 190 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "235",
+              "feedback": "235 minutes includes the 45-minute lunch break from 11:55 a.m. to 12:40 p.m. Subtract lunch or add only the two sessions."
+            },
+            {
+              "answer": "95",
+              "feedback": "95 minutes is only one session. Add both the morning and afternoon sessions."
+            },
+            {
+              "answer": "155",
+              "feedback": "Check the afternoon session by bridging: 20 minutes to 1:00 p.m. + 60 minutes to 2:00 p.m. + 15 minutes = 95 minutes."
+            }
+          ]
+        }
+      ],
+      "mentor": "Even when a schedule crosses noon or midnight with three or four parts, bridging at :00 and 12:00 keeps every step solid."
+    }
+  ],
+  "mistake": {
+    "problem": "Jaden wanted to find when a science experiment finishes if it starts at 10:45 a.m. with Part A (50 minutes), a 15-minute break, and Part B (1 hour 20 minutes).",
+    "work": [
+      "Total duration: 50 + 15 + 80 = 145 minutes",
+      "145 minutes = 2 hours 25 minutes",
+      "10:45 a.m. + 2 hours 25 minutes = 12:70 → 1:10 a.m."
+    ],
+    "what_went_wrong": "Jaden added the durations accurately (2 hours 25 minutes) and traded 60 minutes out of 70 accurately, yet wrote a.m. instead of p.m. after crossing noon (12:00 p.m.).",
+    "fix": "Crossing 12:00 noon switches morning (a.m.) to afternoon (p.m.). So 10:45 a.m. + 2 hours 25 minutes = 1:10 p.m."
+  },
+  "summary": [
+    "For several activities in a row, either step through a timeline one event at a time or add all durations first (trading every 60 minutes for 1 hour) and jump once.",
+    "To meet a deadline, work backward step by step from the end time (or subtract the combined prep times), then check forward.",
+    "Read closely for breaks, transitions, and noon/midnight crossings so no duration is skipped and a.m./p.m. labels flip right at 12:00."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A robotics lab starts at 3:15 p.m. Students spend 40 minutes building, 25 minutes testing, and 35 minutes tuning code. At what time does the lab end?",
+      "kind": "multiple_choice",
+      "choices": ["4:55 p.m.", "4:45 p.m.", "5:05 p.m.", "4:35 p.m."],
+      "answer": "4:55 p.m.",
+      "hints": [
+        "Add all three durations in minutes first: 40 + 25 + 35.",
+        "100 minutes = 1 hour 40 minutes. Add that to 3:15 p.m."
+      ],
+      "solution": [
+        "Total duration: 40 + 25 + 35 = 100 minutes = 1 hour 40 minutes.",
+        "3:15 p.m. + 1 hour = 4:15 p.m.",
+        "4:15 p.m. + 40 minutes = 4:55 p.m."
+      ],
+      "wrong": [
+        {
+          "answer": "4:45 p.m.",
+          "feedback": "Check 40 + 25 + 35: it equals 100 minutes (1 hour 40 minutes), not 1 hour 30 minutes."
+        },
+        {
+          "answer": "5:05 p.m.",
+          "feedback": "100 minutes is 1 hour 40 minutes, not 1 hour 50 minutes."
+        },
+        {
+          "answer": "4:35 p.m.",
+          "feedback": "Check if all three durations (40, 25, and 35 minutes) were included."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A morning flight takes off at 8:10 a.m. Maya needs 20 minutes at the gate, 35 minutes for security, and a 45-minute drive to the airport. What is the latest time she should leave home?",
+      "kind": "multiple_choice",
+      "choices": ["6:30 a.m.", "6:40 a.m.", "6:20 a.m.", "7:10 a.m."],
+      "answer": "6:30 a.m.",
+      "hints": [
+        "Combine all three durations before takeoff: 20 + 35 + 45.",
+        "100 minutes = 1 hour 40 minutes. Step back 1 hour 40 minutes from 8:10 a.m."
+      ],
+      "solution": [
+        "Total time before takeoff: 20 + 35 + 45 = 100 minutes = 1 hour 40 minutes.",
+        "8:10 a.m. − 1 hour = 7:10 a.m.",
+        "7:10 a.m. − 10 minutes = 7:00 a.m.; 7:00 a.m. − 30 minutes = 6:30 a.m."
+      ],
+      "wrong": [
+        {
+          "answer": "6:40 a.m.",
+          "feedback": "Check forward: 6:40 a.m. + 1 hour 40 minutes reaches 8:20 a.m., 10 minutes after takeoff."
+        },
+        {
+          "answer": "6:20 a.m.",
+          "feedback": "Check 20 + 35 + 45 = 100 minutes (1 hour 40 minutes), not 1 hour 50 minutes."
+        },
+        {
+          "answer": "7:10 a.m.",
+          "feedback": "7:10 a.m. is only 1 hour before takeoff, whereas 20 + 35 + 45 = 100 minutes."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A museum field trip starts at 10:50 a.m. Students tour the dinosaur hall for 1 hour 15 minutes, eat lunch for 35 minutes, and visit the planetarium for 55 minutes. At what time does the trip finish?",
+      "kind": "multiple_choice",
+      "choices": ["1:35 p.m.", "1:35 a.m.", "1:25 p.m.", "12:35 p.m."],
+      "answer": "1:35 p.m.",
+      "hints": [
+        "Convert 1 hour 15 minutes to 75 minutes, then add 75 + 35 + 55.",
+        "165 minutes = 2 hours 45 minutes. Add 2 hours 45 minutes to 10:50 a.m. across noon."
+      ],
+      "solution": [
+        "Total duration: 75 + 35 + 55 = 165 minutes = 2 hours 45 minutes.",
+        "10:50 a.m. + 2 hours = 12:50 p.m. (crossing noon switches a.m. to p.m.).",
+        "12:50 p.m. + 10 minutes = 1:00 p.m.; 1:00 p.m. + 35 minutes = 1:35 p.m."
+      ],
+      "wrong": [
+        {
+          "answer": "1:35 a.m.",
+          "feedback": "Crossing noon switches a.m. to p.m. (afternoon), not back to a.m."
+        },
+        {
+          "answer": "1:25 p.m.",
+          "feedback": "Check 75 + 35 + 55: the total is 165 minutes (2 hours 45 minutes), not 2 hours 35 minutes."
+        },
+        {
+          "answer": "12:35 p.m.",
+          "feedback": "Adding 2 hours 45 minutes to 10:50 a.m. goes past 1:00 p.m."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "An overnight snowplow crew finishes clearing roads at 2:15 a.m. They cleared Route A for 1 hour 40 minutes, took a 20-minute break, and cleared Route B for 1 hour 50 minutes. When did the crew start?",
+      "kind": "multiple_choice",
+      "choices": ["10:25 p.m.", "10:35 p.m.", "11:25 p.m.", "10:25 a.m."],
+      "answer": "10:25 p.m.",
+      "hints": [
+        "Add all three durations in minutes: 100 + 20 + 110.",
+        "230 minutes = 3 hours 50 minutes. Count back 3 hours 50 minutes from 2:15 a.m. across midnight."
+      ],
+      "solution": [
+        "Total duration: 100 + 20 + 110 = 230 minutes = 3 hours 50 minutes.",
+        "2:15 a.m. − 3 hours = 11:15 p.m. (crossing midnight switches a.m. to p.m.).",
+        "11:15 p.m. − 15 minutes = 11:00 p.m.; 11:00 p.m. − 35 minutes = 10:25 p.m."
+      ],
+      "wrong": [
+        {
+          "answer": "10:35 p.m.",
+          "feedback": "Check forward: 10:35 p.m. + 3 hours 50 minutes reaches 2:25 a.m., 10 minutes too late."
+        },
+        {
+          "answer": "11:25 p.m.",
+          "feedback": "Total duration is 3 hours 50 minutes, not 2 hours 50 minutes. Check 100 + 20 + 110."
+        },
+        {
+          "answer": "10:25 a.m.",
+          "feedback": "Stepping back before midnight (12:00 a.m.) lands in the evening (p.m.), not morning (a.m.)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A swim meet runs four parts back-to-back starting at 9:40 a.m.: freestyle heats (52 minutes), a 15-minute warm-down, backstroke heats (48 minutes), and a 20-minute awards ceremony. How many total minutes does the entire meet last?",
+      "kind": "numeric",
+      "answer": "135",
+      "hints": [
+        "Notice that 52 + 48 adds up to a friendly round number.",
+        "Add all four parts: 52 + 15 + 48 + 20."
+      ],
+      "solution": [
+        "Pair 52 + 48 = 100 minutes.",
+        "Add the rest: 100 + 15 + 20 = 135 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "120",
+          "feedback": "Did you skip the 15-minute warm-down? Include all four parts of the meet."
+        },
+        {
+          "answer": "115",
+          "feedback": "Did you skip the 20-minute awards ceremony? Add 52 + 15 + 48 + 20."
+        },
+        {
+          "answer": "100",
+          "feedback": "100 minutes covers only the freestyle and backstroke heats. Add the warm-down and awards too."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Three friends share the driving on a road trip from 11:25 a.m. to 4:10 p.m., including a 35-minute lunch stop when no one drives. The first friend drives 1 hour 45 minutes and the second drives 1 hour 20 minutes. How many minutes does the third friend drive?",
+      "kind": "numeric",
+      "answer": "65",
+      "hints": [
+        "First find the total trip time from 11:25 a.m. to 4:10 p.m. in minutes by bridging through 12:00 p.m. and 4:00 p.m.",
+        "Total trip = 285 minutes. Subtract the 35-minute lunch, 105 minutes (1 h 45 min), and 80 minutes (1 h 20 min)."
+      ],
+      "solution": [
+        "Total trip time: 11:25 a.m. → 12:00 p.m. (35 min) + 12:00 → 4:00 p.m. (240 min) + 4:00 → 4:10 p.m. (10 min) = 285 minutes.",
+        "Subtract lunch and first two drivers: 35 + 105 + 80 = 220 minutes.",
+        "Third friend's driving time: 285 − 220 = 65 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "100",
+          "feedback": "Remember to subtract the 35-minute lunch stop when no one was driving."
+        },
+        {
+          "answer": "185",
+          "feedback": "185 minutes is how long the first two friends drove together. Subtract that and lunch from 285 minutes."
+        },
+        {
+          "answer": "285",
+          "feedback": "285 minutes is the entire trip from 11:25 a.m. to 4:10 p.m. Subtract lunch and the first two drivers."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A baker must deliver cupcakes at 1:15 p.m. Driving there takes 35 minutes, boxing the cupcakes takes 25 minutes, frosting takes 45 minutes, and baking two trays takes 40 minutes total. What is the latest time the baker can start baking?",
+      "kind": "multiple_choice",
+      "choices": ["10:50 a.m.", "11:00 a.m.", "10:40 a.m.", "10:50 p.m."],
+      "answer": "10:50 a.m.",
+      "hints": [
+        "Add all four durations in minutes: 35 + 25 + 45 + 40.",
+        "145 minutes = 2 hours 25 minutes. Count back 2 hours 25 minutes from 1:15 p.m. across noon."
+      ],
+      "solution": [
+        "Total prep, bake, box, and drive time: 35 + 25 + 45 + 40 = 145 minutes = 2 hours 25 minutes.",
+        "1:15 p.m. − 2 hours = 11:15 a.m. (crossing noon switches p.m. to a.m.).",
+        "11:15 a.m. − 15 minutes = 11:00 a.m.; 11:00 a.m. − 10 minutes = 10:50 a.m."
+      ],
+      "wrong": [
+        {
+          "answer": "11:00 a.m.",
+          "feedback": "Check forward: 11:00 a.m. + 2 hours 25 minutes delivers at 1:25 p.m., 10 minutes late."
+        },
+        {
+          "answer": "10:40 a.m.",
+          "feedback": "Check 35 + 25 + 45 + 40 = 145 minutes (2 hours 25 minutes), not 2 hours 35 minutes."
+        },
+        {
+          "answer": "10:50 p.m.",
+          "feedback": "Before 1:15 p.m. is the morning of the same day (a.m.), not late at night (p.m.)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "To find the end time of three back-to-back activities (45 min, 55 min, and 35 min) starting at 11:10 a.m., Priya adds 45 + 55 + 35 = 135 minutes first, converts 135 minutes to 2 hours 15 minutes, and jumps from 11:10 a.m. to 1:25 p.m. Why does Priya's method work?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because the activities happen back-to-back with no gaps, total elapsed time equals the sum of all durations, and 135 minutes = 2 hours 15 minutes.",
+        "Because adding 135 directly to 1110 gives 1245, which turns into 1:25.",
+        "Because you can always ignore breaks when using a timeline.",
+        "Because crossing noon adds an extra 15 minutes to the end time."
+      ],
+      "answer": "Because the activities happen back-to-back with no gaps, total elapsed time equals the sum of all durations, and 135 minutes = 2 hours 15 minutes.",
+      "hints": [
+        "Check if there are any uncounted gaps between the three activities.",
+        "Verify 135 ÷ 60: 2 × 60 = 120 with 15 minutes left."
+      ],
+      "solution": [
+        "When activities have no gaps between them, their total duration is 45 + 55 + 35 = 135 minutes.",
+        "135 minutes = 2 hours 15 minutes, and 11:10 a.m. + 2 hours 15 minutes crosses noon to 1:25 p.m."
+      ],
+      "wrong": [
+        {
+          "answer": "Because adding 135 directly to 1110 gives 1245, which turns into 1:25.",
+          "feedback": "Clock times cannot be added as base-100 numbers; you must trade 60 minutes for 1 hour."
+        },
+        {
+          "answer": "Because you can always ignore breaks when using a timeline.",
+          "feedback": "Breaks cannot be ignored—if there were breaks, you would have to add them too."
+        },
+        {
+          "answer": "Because crossing noon adds an extra 15 minutes to the end time.",
+          "feedback": "Crossing noon changes a.m. to p.m. without adding extra minutes."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "An overnight campout starts at 8:45 p.m. and ends at 7:20 a.m. the next morning. Leo says, 'Because 7:20 is less than 8:45, it lasted under 10 hours.' Which response checks Leo's claim accurately?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Leo is wrong: 8:45 p.m. to midnight is 3 hours 15 minutes, plus 7 hours 20 minutes to 7:20 a.m. = 10 hours 35 minutes.",
+        "Leo is right: 8 − 7 = 1 hour and 45 − 20 = 25 minutes, giving 9 hours 25 minutes.",
+        "Leo is wrong: any overnight event from p.m. to a.m. lasts exactly 12 hours.",
+        "Leo is right: 12:00 a.m. is noon, so the campout ended before midnight."
+      ],
+      "answer": "Leo is wrong: 8:45 p.m. to midnight is 3 hours 15 minutes, plus 7 hours 20 minutes to 7:20 a.m. = 10 hours 35 minutes.",
+      "hints": [
+        "Bridge from 8:45 p.m. to midnight (12:00 a.m.) first.",
+        "From 8:45 p.m. to 12:00 a.m. is 3 hours 15 minutes. Now add 7 hours 20 minutes."
+      ],
+      "solution": [
+        "8:45 p.m. → 9:00 p.m. = 15 minutes; 9:00 p.m. → 12:00 a.m. = 3 hours (3 hours 15 minutes total).",
+        "12:00 a.m. → 7:20 a.m. = 7 hours 20 minutes.",
+        "Combined: 10 hours 35 minutes, which is MORE than 10 hours."
+      ],
+      "wrong": [
+        {
+          "answer": "Leo is right: 8 − 7 = 1 hour and 45 − 20 = 25 minutes, giving 9 hours 25 minutes.",
+          "feedback": "Subtracting 8:45 − 7:20 gives 1 hour 25 minutes—and 12 hours minus 1 hour 25 minutes is 10 hours 35 minutes, not 9 hours 25 minutes."
+        },
+        {
+          "answer": "Leo is wrong: any overnight event from p.m. to a.m. lasts exactly 12 hours.",
+          "feedback": "Only matching times like 8:45 p.m. to 8:45 a.m. last 12 hours."
+        },
+        {
+          "answer": "Leo is right: 12:00 a.m. is noon, so the campout ended before midnight.",
+          "feedback": "12:00 a.m. is midnight, and 7:20 a.m. is the next morning."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A museum tour starts at 11:42 a.m. and ends at 2:10 p.m. How many minutes long is the tour?",
+      "kind": "numeric",
+      "answer": "148",
+      "hints": [
+        "Bridge from 11:42 a.m. to 12:00 p.m. (noon), then to 2:00 p.m., then to 2:10 p.m.",
+        "Add 18 minutes + 120 minutes + 10 minutes."
+      ],
+      "solution": [
+        "11:42 a.m. → 12:00 p.m. = 18 minutes",
+        "12:00 p.m. → 2:00 p.m. = 2 hours = 120 minutes",
+        "2:00 p.m. → 2:10 p.m. = 10 minutes",
+        "Total: 18 + 120 + 10 = 148 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "128",
+          "feedback": "From 12:00 p.m. to 2:00 p.m. is 2 hours (120 minutes), not 100 minutes."
+        },
+        {
+          "answer": "268",
+          "feedback": "11:42 a.m. to 2:10 p.m. is less than 3 hours. Bridge through 12:00 p.m. and 2:00 p.m."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "How many seconds are in 4 minutes 35 seconds?",
+      "kind": "numeric",
+      "answer": "275",
+      "hints": [
+        "Each minute has 60 seconds, so multiply 4 by 60 first.",
+        "4 × 60 = 240 seconds. Add 35 seconds."
+      ],
+      "solution": [
+        "4 minutes = 4 × 60 = 240 seconds",
+        "240 + 35 = 275 seconds"
+      ],
+      "wrong": [
+        {
+          "answer": "435",
+          "feedback": "A minute has 60 seconds, not 100. Multiply 4 by 60 first, then add 35."
+        },
+        {
+          "answer": "240",
+          "feedback": "240 seconds is 4 minutes. Add the extra 35 seconds too."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A band must arrive at the airport 1 hour 30 minutes before takeoff. The flight takes 2 hours 45 minutes, and getting luggage plus riding to the hotel takes 55 minutes. If they check into the hotel at 1:20 p.m., at what time must they arrive at the airport?",
+      "kind": "multiple_choice",
+      "choices": ["8:10 a.m.", "9:40 a.m.", "8:20 a.m.", "8:10 p.m."],
+      "answer": "8:10 a.m.",
+      "hints": [
+        "Add all three durations before hotel check-in: 1 hour 30 minutes (90 min) + 2 hours 45 minutes (165 min) + 55 minutes.",
+        "The combined time is 310 minutes = 5 hours 10 minutes. Step back 5 hours 10 minutes from 1:20 p.m. across noon."
+      ],
+      "solution": [
+        "Combine all durations: 90 + 165 + 55 = 310 minutes = 5 hours 10 minutes.",
+        "Step back 5 hours from 1:20 p.m. across noon: 12:20 p.m., 11:20 a.m., 10:20 a.m., 9:20 a.m., 8:20 a.m.",
+        "Step back 10 more minutes: 8:20 a.m. − 10 minutes = 8:10 a.m."
+      ],
+      "wrong": [
+        {
+          "answer": "9:40 a.m.",
+          "feedback": "9:40 a.m. is takeoff time. Step back 1 hour 30 minutes earlier so they arrive at the airport on time."
+        },
+        {
+          "answer": "8:20 a.m.",
+          "feedback": "Check 90 + 165 + 55 = 310 minutes (5 hours 10 minutes), not 5 hours flat."
+        },
+        {
+          "answer": "8:10 p.m.",
+          "feedback": "Working backward from 1:20 p.m. across noon puts airport arrival in the morning (a.m.), not evening (p.m.)."
+        }
+      ]
+    }
+  ]
+}

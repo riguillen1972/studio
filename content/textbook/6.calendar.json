@@ -1,0 +1,754 @@
+{
+  "version": 2,
+  "skill_id": "6.calendar",
+  "title": "Calendar problems",
+  "hook": "Summer band camp starts on July 24, a library book is due in 21 days, and your birthday is 60 days after May 15. Because months have 28, 29, 30, or 31 days—and weeks repeat every 7 days—how can you count days across months and find the exact weekday without flipping through a whole wall calendar?",
+  "goal": "I can count days between dates across months with 28 to 31 days, and use remainders to find the day of the week.",
+  "vocabulary": [
+    {
+      "term": "month length",
+      "meaning": "the total number of days in a calendar month (28, 29, 30, or 31)",
+      "example": "April has 30 days, while May has 31 days."
+    },
+    {
+      "term": "leap year",
+      "meaning": "a year with 366 days in which February has 29 days instead of 28",
+      "example": "In a leap year, February runs from February 1 to February 29."
+    },
+    {
+      "term": "remainder",
+      "meaning": "the leftover days after dividing a day count by 7 full weeks",
+      "example": "17 ÷ 7 = 2 R 3, so 17 days later is 3 weekdays forward."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "How many days are in 4 weeks 3 days?",
+      "kind": "numeric",
+      "answer": "31",
+      "hints": [
+        "Each week has 7 days, so multiply 4 by 7 first.",
+        "4 × 7 = 28 days. Now add the extra 3 days."
+      ],
+      "solution": [
+        "4 weeks = 4 × 7 = 28 days",
+        "28 + 3 = 31 days"
+      ],
+      "wrong": [
+        {
+          "answer": "43",
+          "feedback": "Multiply 4 weeks by 7 days per week instead of putting the digits 4 and 3 together."
+        },
+        {
+          "answer": "28",
+          "feedback": "28 days is 4 weeks. Add the extra 3 days as well."
+        }
+      ]
+    },
+    {
+      "question": "Convert 165 minutes into hours and minutes. Which mixed unit is right?",
+      "kind": "multiple_choice",
+      "choices": ["2 hours 45 minutes", "1 hour 65 minutes", "2 hours 35 minutes", "3 hours 5 minutes"],
+      "answer": "2 hours 45 minutes",
+      "hints": [
+        "Divide 165 by 60 because 1 hour = 60 minutes.",
+        "2 × 60 = 120 minutes. Subtract 165 − 120 to find the leftover minutes."
+      ],
+      "solution": [
+        "2 × 60 = 120 minutes (2 hours).",
+        "165 − 120 = 45 minutes left over.",
+        "165 minutes = 2 hours 45 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "1 hour 65 minutes",
+          "feedback": "65 minutes is more than 1 hour (60 minutes), and 165 minutes is more than 2 hours."
+        },
+        {
+          "answer": "2 hours 35 minutes",
+          "feedback": "Check 165 − 120: 65 − 20 = 45 minutes, not 35."
+        },
+        {
+          "answer": "3 hours 5 minutes",
+          "feedback": "3 hours is 3 × 60 = 180 minutes, which is more than 165."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Days in each month and counting between dates",
+      "read": [
+        "Months do not all have the same length! Four months have **30 days** (**April, June, September, November**), **February** has **28 days** (or **29 days** in a **leap year**), and the other seven months (**January, March, May, July, August, October, December**) have **31 days**.",
+        "To count the **days from one date to a later date**, break the jump at each **month boundary**: count the days remaining in the starting month (`month length − start day`), add any full months in between, and add the day number of the ending month.",
+        "Watch the wording carefully: asking **how many days from March 18 to April 5** means how many days pass (`(31 − 18) + 5 = 18 days`). If a question says **including both the first and last day** (such as a camp running from day A through day B), add `1` more day."
+      ],
+      "model": {
+        "caption": "Month lengths across the year",
+        "rows": [
+          ["Days in month", "Months"],
+          ["28 days (29 in leap years)", "February"],
+          ["30 days", "April, June, September, November"],
+          ["31 days", "January, March, May, July, August, October, December"]
+        ]
+      },
+      "example": {
+        "problem": "A library book is checked out on April 22 and due on May 9. How many days is it checked out (from April 22 to May 9)?",
+        "steps": [
+          {
+            "say": "Check how many days are in April: April has 30 days.",
+            "why": "April is one of the four 30-day months (April, June, September, November)."
+          },
+          {
+            "say": "Count the days remaining in April after April 22: 30 − 22 = 8 days.",
+            "why": "Those 8 days take you from April 22 to April 30."
+          },
+          {
+            "say": "Add the 9 days in May to reach May 9.",
+            "why": "May 1 through May 9 adds 9 more days."
+          },
+          {
+            "say": "Add both parts: 8 + 9 = 17 days.",
+            "why": "May 9 is 17 days after April 22."
+          }
+        ],
+        "answer": "17 days"
+      },
+      "try_it": [
+        {
+          "question": "How many days is it from June 17 to July 8?",
+          "kind": "numeric",
+          "answer": "21",
+          "hints": [
+            "June is one of the 30-day months. First find how many days remain in June after June 17.",
+            "30 − 17 = 13 days left in June. Now add the 8 days in July."
+          ],
+          "solution": [
+            "June has 30 days.",
+            "Remaining days in June: 30 − 17 = 13 days",
+            "Days in July: 8 days",
+            "Total: 13 + 8 = 21 days."
+          ],
+          "wrong": [
+            {
+              "answer": "22",
+              "feedback": "Check the length of June (30 days, not 31) and don't double-count the start day: compute (30 − 17) + 8."
+            },
+            {
+              "answer": "13",
+              "feedback": "13 is the number of days left in June. Remember to add the 8 days in July."
+            }
+          ]
+        },
+        {
+          "question": "In a non-leap year (February has 28 days), a science project starts on February 21 and ends on March 12. How many days pass from the start date to the end date?",
+          "kind": "numeric",
+          "answer": "19",
+          "hints": [
+            "In a non-leap year, February has 28 days. Compute 28 − 21 first.",
+            "Add 7 remaining days in February and 12 days in March."
+          ],
+          "solution": [
+            "February has 28 days in a non-leap year.",
+            "Remaining days in February: 28 − 21 = 7 days",
+            "Days in March: 12 days",
+            "Total: 7 + 12 = 19 days."
+          ],
+          "wrong": [
+            {
+              "answer": "21",
+              "feedback": "February has 28 days in a non-leap year, not 30 days."
+            },
+            {
+              "answer": "22",
+              "feedback": "February has 28 days in a non-leap year, not 31 days."
+            },
+            {
+              "answer": "12",
+              "feedback": "12 is only the days in March. Include the 7 remaining days in February as well."
+            }
+          ]
+        }
+      ],
+      "mentor": "The rhyme 'Thirty days hath September, April, June, and November' saves you every time a problem crosses from one month into the next!"
+    },
+    {
+      "heading": "Finding the day of the week using remainders",
+      "read": [
+        "A **week has 7 days**, so every `7` days lands right back on the **same day of the week**. That means `7`, `14`, `21`, `28`, and any multiple of `7` days later is the exact same weekday.",
+        "To find the day of the week **N days later**, **divide N by 7** and look only at the **remainder**: ignore the full weeks and count forward by the remainder days!",
+        "If the **remainder is 0**, it is the **same day of the week**. You can also work **backward** the same way: divide by `7`, then count backward by the remainder."
+      ],
+      "model": {
+        "caption": "Jumping ahead by 7s: what the remainder tells you",
+        "rows": [
+          ["Days later ÷ 7", "Remainder", "Weekday shift"],
+          ["28 ÷ 7 = 4 R 0", "0", "Same day of the week"],
+          ["30 ÷ 7 = 4 R 2", "2", "2 days forward"],
+          ["50 ÷ 7 = 7 R 1", "1", "1 day forward"],
+          ["100 ÷ 7 = 14 R 2", "2", "2 days forward"]
+        ]
+      },
+      "example": {
+        "problem": "Today is Wednesday. What day of the week will it be 45 days from today?",
+        "steps": [
+          {
+            "say": "Divide 45 by 7 to peel off the full weeks: 45 ÷ 7 = 6 R 3 (since 7 × 6 = 42).",
+            "why": "Every group of 7 days lands back on Wednesday."
+          },
+          {
+            "say": "Keep only the remainder: 3 extra days.",
+            "why": "42 days from Wednesday is still Wednesday."
+          },
+          {
+            "say": "Count forward 3 days from Wednesday: Thursday (1), Friday (2), Saturday (3).",
+            "why": "Counting the remainder gives the exact weekday."
+          }
+        ],
+        "answer": "Saturday"
+      },
+      "try_it": [
+        {
+          "question": "Today is Monday. What day of the week will it be 32 days from today?",
+          "kind": "multiple_choice",
+          "choices": ["Thursday", "Friday", "Wednesday", "Saturday"],
+          "answer": "Friday",
+          "hints": [
+            "Divide 32 by 7 to find the remainder.",
+            "7 × 4 = 28, so 32 ÷ 7 = 4 R 4. Count 4 days forward from Monday."
+          ],
+          "solution": [
+            "32 ÷ 7 = 4 R 4 (because 7 × 4 = 28 and 32 − 28 = 4).",
+            "28 days from Monday is Monday.",
+            "Count 4 days forward: Tuesday (1), Wednesday (2), Thursday (3), Friday (4)."
+          ],
+          "wrong": [
+            {
+              "answer": "Thursday",
+              "feedback": "Count 4 days forward from Monday carefully: Tuesday (1), Wednesday (2), Thursday (3) is only 3 days."
+            },
+            {
+              "answer": "Wednesday",
+              "feedback": "Check the remainder: 32 − 28 = 4, not 2."
+            },
+            {
+              "answer": "Saturday",
+              "feedback": "32 ÷ 7 leaves remainder 4, not 5."
+            }
+          ]
+        },
+        {
+          "question": "A school concert is on Sunday. What day of the week was it 25 days before the concert?",
+          "kind": "multiple_choice",
+          "choices": ["Tuesday", "Wednesday", "Thursday", "Monday"],
+          "answer": "Wednesday",
+          "hints": [
+            "Divide 25 by 7 to find the remainder: 7 × 3 = 21.",
+            "The remainder is 4. Count 4 days BACKWARD from Sunday."
+          ],
+          "solution": [
+            "25 ÷ 7 = 3 R 4 (because 7 × 3 = 21 and 25 − 21 = 4).",
+            "21 days before Sunday is Sunday.",
+            "Count 4 days backward: Saturday (1), Friday (2), Thursday (3), Wednesday (4)."
+          ],
+          "wrong": [
+            {
+              "answer": "Thursday",
+              "feedback": "Thursday is 4 days AFTER Sunday. Because the question asks for 25 days BEFORE, count backward."
+            },
+            {
+              "answer": "Tuesday",
+              "feedback": "Count backward 4 days from Sunday carefully: Saturday (1), Friday (2), Thursday (3), then one more day."
+            },
+            {
+              "answer": "Monday",
+              "feedback": "21 days before Sunday is Sunday; count 4 days backward, not 6."
+            }
+          ]
+        }
+      ],
+      "mentor": "Dividing by 7 turns a huge jump like 100 days into a tiny 2-day step! Always double-check whether the problem goes forward or backward."
+    },
+    {
+      "heading": "Putting dates, months, and weekdays together",
+      "read": [
+        "Many calendar problems give you a starting date and weekday—like *March 19 is a Thursday*—and ask for the **weekday of another date** in a later month, or the **exact date** a certain number of days later.",
+        "Solve weekday-across-months problems in **two steps**: first **count the total days** between the two dates using the exact month lengths (`28`, `29`, `30`, or `31`). Second, **divide that day count by 7** and shift the weekday by the **remainder**.",
+        "To find a **future date** (like *25 days after April 18*), cross the month boundary step by step: use `30 − 18 = 12 days` to reach April 30, then place the leftover `25 − 12 = 13 days` into May to land on **May 13**."
+      ],
+      "model": {
+        "caption": "Two-step path: March 19 (Thursday) → April 10",
+        "rows": [
+          ["Step", "Work", "Result"],
+          ["1. Days left in March", "March has 31 days: 31 − 19", "12 days"],
+          ["2. Days in April", "April 1 to April 10", "10 days"],
+          ["3. Total days elapsed", "12 + 10", "22 days"],
+          ["4. Divide by 7", "22 ÷ 7 = 3 R 1", "1 day after Thursday → Friday"]
+        ]
+      },
+      "example": {
+        "problem": "July 24 is a Tuesday. What day of the week is August 15 of the same year?",
+        "steps": [
+          {
+            "say": "Check the length of July: July has 31 days.",
+            "why": "July is a 31-day month, and we cross out of July first."
+          },
+          {
+            "say": "Count the remaining days in July after July 24: 31 − 24 = 7 days.",
+            "why": "Those 7 days take you to July 31."
+          },
+          {
+            "say": "Add the 15 days in August: 7 + 15 = 22 days total.",
+            "why": "August 15 is 22 days after July 24."
+          },
+          {
+            "say": "Divide 22 by 7: 22 ÷ 7 = 3 R 1.",
+            "why": "Three full weeks land back on Tuesday, with 1 extra day."
+          },
+          {
+            "say": "Shift 1 day forward from Tuesday: Wednesday.",
+            "why": "The remainder 1 moves one weekday forward."
+          }
+        ],
+        "answer": "Wednesday"
+      },
+      "try_it": [
+        {
+          "question": "September 21 is a Friday. What day of the week is October 12 of the same year?",
+          "kind": "multiple_choice",
+          "choices": ["Friday", "Saturday", "Thursday", "Sunday"],
+          "answer": "Friday",
+          "hints": [
+            "September has 30 days. Count the days from September 21 to October 12.",
+            "Days: (30 − 21) + 12 = 9 + 12 = 21 days. Now divide 21 by 7."
+          ],
+          "solution": [
+            "September has 30 days.",
+            "Days from September 21 to October 12: (30 − 21) + 12 = 9 + 12 = 21 days.",
+            "21 ÷ 7 = 3 R 0.",
+            "Remainder 0 means the same day of the week: Friday."
+          ],
+          "wrong": [
+            {
+              "answer": "Saturday",
+              "feedback": "Check the length of September: September has 30 days, not 31."
+            },
+            {
+              "answer": "Thursday",
+              "feedback": "Check 30 − 21 = 9, and 9 + 12 = 21, which divides evenly by 7 with remainder 0."
+            },
+            {
+              "answer": "Sunday",
+              "feedback": "21 ÷ 7 = 3 with remainder 0, so there are 0 extra days to shift."
+            }
+          ]
+        },
+        {
+          "question": "A 25-day coding challenge begins on August 19, and the final check-in is 25 days after August 19. On what date is that check-in?",
+          "kind": "multiple_choice",
+          "choices": ["September 12", "September 13", "September 14", "September 11"],
+          "answer": "September 13",
+          "hints": [
+            "August has 31 days. How many days remain in August after August 19?",
+            "31 − 19 = 12 days left in August. Subtract 12 from 25 to see how many days fall in September."
+          ],
+          "solution": [
+            "August has 31 days.",
+            "Days used in August after August 19: 31 − 19 = 12 days (to reach August 31).",
+            "Remaining days in September: 25 − 12 = 13 days.",
+            "Check-in date: September 13."
+          ],
+          "wrong": [
+            {
+              "answer": "September 12",
+              "feedback": "August has 31 days, not 30, so 12 days are used in August and 13 move into September."
+            },
+            {
+              "answer": "September 14",
+              "feedback": "Check 31 − 19 = 12, then 25 − 12 = 13, not 14."
+            },
+            {
+              "answer": "September 11",
+              "feedback": "Check the subtraction: 31 − 19 = 12, and 25 − 12 = 13."
+            }
+          ]
+        }
+      ],
+      "mentor": "Counting the days across the month boundary is the heart of every calendar problem. Once you have the day count, dividing by 7 does the rest."
+    }
+  ],
+  "mistake": {
+    "problem": "Nora wanted to find the date and weekday 18 days after April 20 (a Wednesday).",
+    "work": [
+      "April 20 + 18 days → 20 + 18 = 38",
+      "38 − 31 = 7, so May 7",
+      "18 ÷ 7 = 2 R 4 → 4 days after Wednesday is Sunday"
+    ],
+    "what_went_wrong": "Nora treated April as a 31-day month instead of a 30-day month, so she subtracted 31 instead of 30 and landed one day early on May 7 (her weekday Sunday was right!).",
+    "fix": "Remember the four 30-day months (April, June, September, November). Since April has 30 days, 38 − 30 = 8, so 18 days after April 20 is Sunday, May 8."
+  },
+  "summary": [
+    "Know the month lengths: 30 days in April, June, September, and November; 28 days in February (29 in leap years); and 31 days in the other seven months.",
+    "To count days across months, add (starting month length − start day) + full middle months + end day; add 1 more only when the problem includes both endpoints.",
+    "To find the day of the week N days later (or earlier), divide N by 7 and count forward (or backward) by the remainder."
+  ],
+  "faith": "Psalm 90:12 reminds us to number our days carefully so that we gain a heart of wisdom.",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "How many days is it from May 18 to June 11?",
+      "kind": "numeric",
+      "answer": "24",
+      "hints": [
+        "May has 31 days. First count the days remaining in May after May 18.",
+        "31 − 18 = 13 days left in May. Add the 11 days in June."
+      ],
+      "solution": [
+        "May has 31 days.",
+        "Remaining days in May: 31 − 18 = 13 days",
+        "Days in June: 11 days",
+        "Total: 13 + 11 = 24 days."
+      ],
+      "wrong": [
+        {
+          "answer": "23",
+          "feedback": "May has 31 days, not 30. Compute (31 − 18) + 11."
+        },
+        {
+          "answer": "25",
+          "feedback": "25 counts both endpoints. To find how many days pass from May 18 to June 11, compute (31 − 18) + 11."
+        },
+        {
+          "answer": "13",
+          "feedback": "13 is the number of days left in May. Add the 11 days in June too."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Today is Thursday. What day of the week will it be 52 days from today?",
+      "kind": "multiple_choice",
+      "choices": ["Saturday", "Sunday", "Monday", "Friday"],
+      "answer": "Sunday",
+      "hints": [
+        "Divide 52 by 7 to find the remainder.",
+        "7 × 7 = 49, so 52 ÷ 7 = 7 R 3. Count 3 days forward from Thursday."
+      ],
+      "solution": [
+        "52 ÷ 7 = 7 R 3 (since 7 × 7 = 49 and 52 − 49 = 3).",
+        "49 days from Thursday is Thursday.",
+        "Count 3 days forward: Friday (1), Saturday (2), Sunday (3)."
+      ],
+      "wrong": [
+        {
+          "answer": "Saturday",
+          "feedback": "Saturday is 2 days after Thursday, while 52 − 49 leaves remainder 3."
+        },
+        {
+          "answer": "Monday",
+          "feedback": "Monday is 4 days after Thursday. Check 52 − 49 = 3."
+        },
+        {
+          "answer": "Friday",
+          "feedback": "Friday is 1 day after Thursday, while 52 ÷ 7 leaves remainder 3."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "In a leap year (February has 29 days), how many days is it from February 14 to March 5?",
+      "kind": "numeric",
+      "answer": "20",
+      "hints": [
+        "Because it is a leap year, February has 29 days. Subtract 29 − 14 first.",
+        "Add 15 remaining days in February and 5 days in March."
+      ],
+      "solution": [
+        "February has 29 days in a leap year.",
+        "Remaining days in February: 29 − 14 = 15 days",
+        "Days in March: 5 days",
+        "Total: 15 + 5 = 20 days."
+      ],
+      "wrong": [
+        {
+          "answer": "19",
+          "feedback": "19 uses 28 days for February. In a leap year, February has 29 days."
+        },
+        {
+          "answer": "21",
+          "feedback": "Even in a leap year, February has 29 days, not 30 days."
+        },
+        {
+          "answer": "15",
+          "feedback": "15 is the remaining days in February. Remember to add the 5 days in March."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "November 23 is a Tuesday. What day of the week is December 15 of the same year?",
+      "kind": "multiple_choice",
+      "choices": ["Tuesday", "Wednesday", "Thursday", "Monday"],
+      "answer": "Wednesday",
+      "hints": [
+        "November has 30 days. Count the days from November 23 to December 15.",
+        "(30 − 23) + 15 = 7 + 15 = 22 days. Divide 22 by 7 and shift by the remainder."
+      ],
+      "solution": [
+        "November has 30 days.",
+        "Days from November 23 to December 15: (30 − 23) + 15 = 7 + 15 = 22 days.",
+        "22 ÷ 7 = 3 R 1.",
+        "Shift 1 day forward from Tuesday: Wednesday."
+      ],
+      "wrong": [
+        {
+          "answer": "Tuesday",
+          "feedback": "22 days is 3 weeks and 1 extra day, not an exact multiple of 7."
+        },
+        {
+          "answer": "Thursday",
+          "feedback": "Check the length of November: November has 30 days, not 31."
+        },
+        {
+          "answer": "Monday",
+          "feedback": "Count forward by the remainder (1 day after Tuesday), not backward."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A summer nature camp runs from June 26 through July 7, including both June 26 and July 7. How many days long is the camp?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "June has 30 days. List or count June 26, 27, 28, 29, 30—that is 30 − 26 + 1 = 5 days in June.",
+        "Add the 5 camp days in June and the 7 camp days in July (July 1 through July 7)."
+      ],
+      "solution": [
+        "June has 30 days.",
+        "Days in June (including June 26): 30 − 26 + 1 = 5 days (26, 27, 28, 29, 30).",
+        "Days in July (July 1 through July 7): 7 days.",
+        "Total camp days: 5 + 7 = 12 days."
+      ],
+      "wrong": [
+        {
+          "answer": "11",
+          "feedback": "11 leaves out one endpoint. Because the camp includes BOTH June 26 and July 7, add 1 more day."
+        },
+        {
+          "answer": "13",
+          "feedback": "June has 30 days, not 31. Count June 26 through June 30 carefully."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A robotics kit ships on April 24 and arrives 19 days later. On what date does it arrive?",
+      "kind": "multiple_choice",
+      "choices": ["May 12", "May 13", "May 14", "May 11"],
+      "answer": "May 13",
+      "hints": [
+        "April has 30 days. First find how many days remain in April after April 24.",
+        "30 − 24 = 6 days left in April. Subtract 6 from 19 to find the day in May."
+      ],
+      "solution": [
+        "April has 30 days.",
+        "Days left in April after April 24: 30 − 24 = 6 days (to reach April 30).",
+        "Remaining days in May: 19 − 6 = 13 days.",
+        "Arrival date: May 13."
+      ],
+      "wrong": [
+        {
+          "answer": "May 12",
+          "feedback": "April has 30 days, not 31, so 6 days remain in April and 13 go into May."
+        },
+        {
+          "answer": "May 14",
+          "feedback": "Check 19 − 6: 13 days go into May, not 14."
+        },
+        {
+          "answer": "May 11",
+          "feedback": "Check 30 − 24 = 6, then 19 − 6 = 13."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A library loans a museum pass on Monday, August 14, and it is due 38 days later. On what day of the week is the pass due?",
+      "kind": "multiple_choice",
+      "choices": ["Wednesday", "Thursday", "Friday", "Tuesday"],
+      "answer": "Thursday",
+      "hints": [
+        "You already know the jump is 38 days—divide 38 by 7 to find the remainder.",
+        "7 × 5 = 35, so 38 ÷ 7 = 5 R 3. Count 3 days forward from Monday."
+      ],
+      "solution": [
+        "38 ÷ 7 = 5 R 3 (since 7 × 5 = 35 and 38 − 35 = 3).",
+        "35 days after Monday is Monday.",
+        "Count 3 days forward: Tuesday (1), Wednesday (2), Thursday (3)."
+      ],
+      "wrong": [
+        {
+          "answer": "Wednesday",
+          "feedback": "Wednesday is 2 days after Monday, while 38 − 35 leaves remainder 3."
+        },
+        {
+          "answer": "Friday",
+          "feedback": "Friday is 4 days after Monday. Check 38 − 35 = 3."
+        },
+        {
+          "answer": "Tuesday",
+          "feedback": "Tuesday is 1 day after Monday. Check the remainder when 38 is divided by 7."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Liam says that because July and August both have 31 days, July 10 and August 10 must fall on the same day of the week. Is Liam right, and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "No, because 31 days is 4 weeks and 3 extra days (31 ÷ 7 = 4 R 3), so August 10 is 3 weekdays later.",
+        "Yes, because every 31-day month is an exact number of weeks.",
+        "No, because July has 30 days and August has 31 days.",
+        "Yes, because 31 − 10 = 21, which is a multiple of 7."
+      ],
+      "answer": "No, because 31 days is 4 weeks and 3 extra days (31 ÷ 7 = 4 R 3), so August 10 is 3 weekdays later.",
+      "hints": [
+        "How many days pass from July 10 to August 10?",
+        "Divide 31 by 7 to see if there is a remainder."
+      ],
+      "solution": [
+        "From July 10 to August 10 is (31 − 10) + 10 = 31 days.",
+        "31 ÷ 7 = 4 R 3, so August 10 is 3 weekdays later than July 10—not the same day."
+      ],
+      "wrong": [
+        {
+          "answer": "Yes, because every 31-day month is an exact number of weeks.",
+          "feedback": "Only a 28-day month (4 × 7) is an exact number of weeks; 31 days has 3 extra days."
+        },
+        {
+          "answer": "No, because July has 30 days and August has 31 days.",
+          "feedback": "July has 31 days, not 30—check the remainder when dividing 31 by 7."
+        },
+        {
+          "answer": "Yes, because 31 − 10 = 21, which is a multiple of 7.",
+          "feedback": "21 days takes you only to July 31; you still have to add the 10 days in August (31 days total)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why do we only need the remainder when dividing a number of days by 7 to find a future day of the week?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Every group of 7 days lands back on the exact same weekday, so only the leftover days change the weekday.",
+        "Every month has 28 days, which equals 4 × 7.",
+        "Dividing by 7 tells you how many months have passed.",
+        "The quotient tells you which weekday number to pick from 1 to 7."
+      ],
+      "answer": "Every group of 7 days lands back on the exact same weekday, so only the leftover days change the weekday.",
+      "hints": [
+        "What day is it 7 days after Tuesday? What about 14 days or 21 days after Tuesday?",
+        "Think about what the quotient (full weeks) changes versus what the remainder (extra days) changes."
+      ],
+      "solution": [
+        "Each 7-day cycle returns to the starting weekday.",
+        "After all full weeks (quotient × 7 days), only the leftover remainder days shift the weekday forward."
+      ],
+      "wrong": [
+        {
+          "answer": "Every month has 28 days, which equals 4 × 7.",
+          "feedback": "Only February in a common year has 28 days; the 7-day cycle comes from 7 days in a week."
+        },
+        {
+          "answer": "Dividing by 7 tells you how many months have passed.",
+          "feedback": "7 is the number of days in a week, not in a month."
+        },
+        {
+          "answer": "The quotient tells you which weekday number to pick from 1 to 7.",
+          "feedback": "The quotient counts full weeks (which leave the weekday unchanged); the remainder gives the shift."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A wildlife expedition lasts 3 weeks 5 days. How many total days is the expedition?",
+      "kind": "numeric",
+      "answer": "26",
+      "hints": [
+        "Convert 3 weeks to days by multiplying by 7.",
+        "3 × 7 = 21 days. Add the extra 5 days."
+      ],
+      "solution": [
+        "3 weeks = 3 × 7 = 21 days",
+        "21 + 5 = 26 days"
+      ],
+      "wrong": [
+        {
+          "answer": "35",
+          "feedback": "Multiply 3 weeks by 7 days per week instead of joining the digits 3 and 5."
+        },
+        {
+          "answer": "21",
+          "feedback": "21 days is 3 weeks. Remember to add the 5 extra days too."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A flight lasts 4 hours 25 minutes. How many minutes long is the flight?",
+      "kind": "numeric",
+      "answer": "265",
+      "hints": [
+        "Multiply 4 hours by 60 minutes per hour first.",
+        "4 × 60 = 240 minutes. Add 25 minutes."
+      ],
+      "solution": [
+        "4 hours = 4 × 60 = 240 minutes",
+        "240 + 25 = 265 minutes"
+      ],
+      "wrong": [
+        {
+          "answer": "425",
+          "feedback": "An hour has 60 minutes, not 100. Multiply 4 by 60, then add 25."
+        },
+        {
+          "answer": "240",
+          "feedback": "240 minutes is 4 hours. Add the extra 25 minutes too."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "In a non-leap year (February has 28 days), January 25 is a Friday. What day of the week is March 10 of that same year?",
+      "kind": "multiple_choice",
+      "choices": ["Saturday", "Sunday", "Monday", "Friday"],
+      "answer": "Sunday",
+      "hints": [
+        "Count the days across three months: remaining days in January (31 − 25), all 28 days of February, and 10 days in March.",
+        "6 + 28 + 10 = 44 days total. Divide 44 by 7 and shift forward by the remainder."
+      ],
+      "solution": [
+        "Days remaining in January: 31 − 25 = 6 days",
+        "All of February (non-leap year): 28 days",
+        "Days in March: 10 days",
+        "Total days: 6 + 28 + 10 = 44 days.",
+        "44 ÷ 7 = 6 R 2 → 2 days after Friday is Sunday."
+      ],
+      "wrong": [
+        {
+          "answer": "Saturday",
+          "feedback": "Check if you used 30 days for January instead of 31 days (31 − 25 = 6, giving 44 days total)."
+        },
+        {
+          "answer": "Monday",
+          "feedback": "Check if you used 29 days for February; this is a non-leap year with 28 days in February."
+        },
+        {
+          "answer": "Friday",
+          "feedback": "44 days is 6 weeks and 2 extra days (44 ÷ 7 = 6 R 2), not an exact multiple of 7."
+        }
+      ]
+    }
+  ]
+}
