@@ -1,0 +1,761 @@
+{
+  "version": 2,
+  "skill_id": "6.compare-plans",
+  "title": "Compare Two Plans",
+  "hook": "Two neighborhood climbing gyms want your business! Gym A charges by the equation c = 5v + 20 ($20 membership plus $5 per visit v). Gym B posts a table: 2 visits cost $18, 4 visits cost $36, and 6 visits cost $54. If you climb 3 times a month, which gym costs less—and how many visits does it take before both gyms cost the exact same?",
+  "goal": "I can compare two plans given as an equation and a table to find which costs less for a given amount and when both plans cost the same.",
+  "vocabulary": [
+    {
+      "term": "plan equation",
+      "meaning": "an equation showing how total cost (or earnings) depends on the number of units, often with a rate and a flat fee",
+      "example": "c = 5v + 20 means a $20 flat fee plus $5 per visit v."
+    },
+    {
+      "term": "flat fee",
+      "meaning": "a one-time starting charge paid no matter how many visits, items, or hours you use",
+      "example": "In c = 5v + 20, the $20 membership is the flat fee."
+    },
+    {
+      "term": "break-even point",
+      "meaning": "the exact input amount where two plans cost (or earn) the exact same total",
+      "example": "At 5 visits, Gym A (5×5 + 20 = $45) and Gym B (9×5 = $45) tie."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Plan B's total cost c (in dollars) for n lunches is shown in a table: (2, 14), (5, 35), and (8, 56). Which equation matches Plan B?",
+      "kind": "multiple_choice",
+      "choices": [
+        "c = 7n",
+        "c = n + 12",
+        "c = 14n",
+        "c = 7n + 2"
+      ],
+      "answer": "c = 7n",
+      "hints": [
+        "Divide cost ÷ lunches in two rows: 14 ÷ 2 and 35 ÷ 5.",
+        "Check if the same price per lunch works for 8 lunches (8 × 7)."
+      ],
+      "solution": [
+        "14 ÷ 2 = 7, 35 ÷ 5 = 7, and 56 ÷ 8 = 7.",
+        "Each lunch costs $7, so c = 7n."
+      ],
+      "wrong": [
+        {
+          "answer": "c = n + 12",
+          "feedback": "Adding 12 works for (2, 14), yet 5 + 12 = 17, not 35."
+        },
+        {
+          "answer": "c = 14n",
+          "feedback": "14 is the cost of 2 lunches, not 1 lunch."
+        },
+        {
+          "answer": "c = 7n + 2",
+          "feedback": "Test (2, 14): 7(2) + 2 = 16, not 14."
+        }
+      ]
+    },
+    {
+      "question": "Store X sells 6 notebooks for $15.00. Store Y sells 8 notebooks for $18.40. Which store has the lower unit price?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Store Y ($2.30 per notebook)",
+        "Store X ($2.50 per notebook)",
+        "Store Y ($2.40 per notebook)",
+        "They have the exact same unit price"
+      ],
+      "answer": "Store Y ($2.30 per notebook)",
+      "hints": [
+        "Find cost ÷ notebooks for each store.",
+        "Compute 15 ÷ 6 and 18.40 ÷ 8."
+      ],
+      "solution": [
+        "Store X: $15.00 ÷ 6 = $2.50 per notebook.",
+        "Store Y: $18.40 ÷ 8 = $2.30 per notebook.",
+        "Store Y is lower ($2.30 < $2.50)."
+      ],
+      "wrong": [
+        {
+          "answer": "Store X ($2.50 per notebook)",
+          "feedback": "Store X is $2.50 per notebook, which is higher than Store Y's unit price."
+        },
+        {
+          "answer": "Store Y ($2.40 per notebook)",
+          "feedback": "Check 18.40 ÷ 8 carefully: 8 × 2.30 = 18.40."
+        },
+        {
+          "answer": "They have the exact same unit price",
+          "feedback": "Divide both total prices by their notebook counts to compare 1 notebook from each store."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Turning the table into a rule to compare at one value",
+      "read": [
+        "When one plan is written as an **equation** and the other as a **table**, start by finding the **equation for the table**. Divide `output ÷ input` in two rows: if it stays constant, the table has no flat fee and follows `y = kx`.",
+        "Once both plans are equations, plug the given number into **each** plan and compare the totals.",
+        "Notice the pattern: a plan with a **flat fee** and a **lower per-unit rate** costs **more** for small amounts (like 3 visits at Gym A), yet becomes **cheaper** once you go often enough (like 8 visits)!"
+      ],
+      "model": {
+        "caption": "Gym A (c = 5v + 20) vs. Gym B table: (2, 18), (4, 36), (6, 54) -> c = 9v",
+        "rows": [
+          ["Visits (v)", "Gym A: 5v + 20", "Gym B: 9v", "Which costs less?"],
+          ["3", "5(3) + 20 = $35", "9(3) = $27", "Gym B (by $8)"],
+          ["8", "5(8) + 20 = $60", "9(8) = $72", "Gym A (by $12)"]
+        ]
+      },
+      "example": {
+        "problem": "Streaming Plan A charges c = 4m + 12 dollars for m rented movies. Plan B's table shows (2, 14), (5, 35), and (7, 49). Which plan costs less for 6 movies, and by how much?",
+        "steps": [
+          {
+            "say": "Find Plan B's rule from its table: 14 ÷ 2 = 7, 35 ÷ 5 = 7, 49 ÷ 7 = 7, so c = 7m.",
+            "why": "Every row divides to 7, meaning Plan B charges $7 per movie with no flat fee."
+          },
+          {
+            "say": "Plug m = 6 into Plan A: c = 4(6) + 12 = 24 + 12 = $36.",
+            "why": "Multiply 6 movies by $4, then add the $12 fee."
+          },
+          {
+            "say": "Plug m = 6 into Plan B: c = 7(6) = $42.",
+            "why": "Multiply 6 movies by $7."
+          },
+          {
+            "say": "Compare: 42 − 36 = $6, so Plan A costs less by $6.",
+            "why": "Subtracting the lower total from the higher total gives the savings."
+          }
+        ],
+        "answer": "Plan A costs less by $6 ($36 vs. $42)"
+      },
+      "try_it": [
+        {
+          "question": "Scooter Company A charges c = 3h + 10 dollars for h hours. Company B's table shows (2, 10), (4, 20), (6, 30). Which company costs less for 4 hours?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Company B ($20 vs. $22)",
+            "Company A ($22 vs. $20)",
+            "Company B ($10 vs. $22)",
+            "They cost the exact same ($20)"
+          ],
+          "answer": "Company B ($20 vs. $22)",
+          "hints": [
+            "Read h = 4 right out of Company B's table: (4, 20).",
+            "Plug h = 4 into Company A's equation c = 3h + 10 and compare."
+          ],
+          "solution": [
+            "From Company B's table, 4 hours costs $20.",
+            "For Company A, c = 3(4) + 10 = 12 + 10 = $22.",
+            "Company B costs less ($20 < $22)."
+          ],
+          "wrong": [
+            {
+              "answer": "Company A ($22 vs. $20)",
+              "feedback": "20 is smaller than 22, so Company B costs less here."
+            },
+            {
+              "answer": "Company B ($10 vs. $22)",
+              "feedback": "$10 is Company B's price for 2 hours, not 4 hours."
+            },
+            {
+              "answer": "They cost the exact same ($20)",
+              "feedback": "Plug h = 4 into c = 3h + 10 carefully: 3 × 4 + 10 = 22, not 20."
+            }
+          ]
+        },
+        {
+          "question": "Using those same scooter plans (Company A: c = 3h + 10; Company B: table (2, 10), (4, 20), (6, 30)), how many dollars cheaper is Company A than Company B for a 9-hour rental?",
+          "kind": "numeric",
+          "answer": "8",
+          "hints": [
+            "First find Company B's hourly rate from its table: 10 ÷ 2 = $5 per hour (c = 5h).",
+            "Compute both totals for h = 9, then subtract."
+          ],
+          "solution": [
+            "Company B rule: 10 ÷ 2 = 5, 20 ÷ 4 = 5 -> c = 5h.",
+            "At h = 9: Company A = 3(9) + 10 = $37; Company B = 5(9) = $45.",
+            "Difference: 45 − 37 = $8 cheaper."
+          ],
+          "wrong": [
+            {
+              "answer": "37",
+              "feedback": "37 is Company A's total cost in dollars. Compare it with Company B's $45 cost to find how much cheaper it is."
+            },
+            {
+              "answer": "18",
+              "feedback": "Check Company A's flat fee: add $10 to 3 × 9."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how the winner flipped between 4 hours and 9 hours! That means there must be a point in between where the two plans tie."
+    },
+    {
+      "heading": "Finding the break-even point where plans cost the same",
+      "read": [
+        "Right between 'Plan B is cheaper' and 'Plan A is cheaper' sits the **break-even point**—the exact input where both plans cost the same.",
+        "Here are two reliable ways to find it. **Method 1: Side-by-side table.** Test a few inputs and watch the gap between the two plans shrink down to `$0`.",
+        "**Method 2: Catch-up shortcut.** Think of the flat fee as a **head start** Plan B gets, while Plan A saves a little every unit because of its lower rate. Divide **`flat fee ÷ rate difference`** to find when Plan A catches up!"
+      ],
+      "model": {
+        "caption": "Watching Gym A (5v + 20) catch up to Gym B (9v) by $4 every visit",
+        "rows": [
+          ["Visits (v)", "Gym A (5v + 20)", "Gym B (9v)", "Gap (A − B)"],
+          ["1", "$25", "$9", "+$16 (B is cheaper)"],
+          ["3", "$35", "$27", "+$8 (B is cheaper)"],
+          ["4", "$40", "$36", "+$4 (B is cheaper)"],
+          ["5", "$45", "$45", "$0 (Break-even tie!)"],
+          ["6", "$50", "$54", "-$4 (A is cheaper)"]
+        ]
+      },
+      "example": {
+        "problem": "Arcade A charges c = 2g + 18 dollars for g games. Arcade B's table shows (3, 15), (5, 25), and (8, 40). At how many games g do both arcades cost the exact same?",
+        "steps": [
+          {
+            "say": "Write Arcade B's equation from its table: 15 ÷ 3 = 5 and 25 ÷ 5 = 5, so c = 5g.",
+            "why": "Arcade B charges $5 per game with $0 flat fee."
+          },
+          {
+            "say": "Find the starting fee gap: Arcade A starts $18 higher ($18 − $0 = $18).",
+            "why": "At 0 games, Arcade A costs $18 and Arcade B costs $0."
+          },
+          {
+            "say": "Find how much Arcade A saves per game: $5 − $2 = $3 per game.",
+            "why": "Each game shrinks the $18 gap by $3."
+          },
+          {
+            "say": "Divide fee gap by rate difference: 18 ÷ 3 = 6 games. Check: A = 2(6) + 18 = $30, B = 5(6) = $30. ✓",
+            "why": "Both equations give $30 at g = 6, proving the tie."
+          }
+        ],
+        "answer": "6 games"
+      },
+      "try_it": [
+        {
+          "question": "Poster Printer A charges c = 3p + 24 dollars for p posters. Printer B's table shows (2, 14), (4, 28), and (7, 49). At how many posters p do both printers cost the exact same amount?",
+          "kind": "numeric",
+          "answer": "6",
+          "hints": [
+            "Find Printer B's per-poster price from its table: 14 ÷ 2 = $7 per poster (c = 7p).",
+            "Printer A starts $24 higher and saves $7 − $3 = $4 per poster. Divide 24 ÷ 4."
+          ],
+          "solution": [
+            "Printer B rule: 14 ÷ 2 = 7, 28 ÷ 4 = 7 -> c = 7p.",
+            "Starting gap = $24; savings per poster = $7 − $3 = $4.",
+            "Break-even: 24 ÷ 4 = 6 posters. Check: A = 3(6) + 24 = $42, B = 7(6) = $42."
+          ],
+          "wrong": [
+            {
+              "answer": "8",
+              "feedback": "You divided 24 by 3 alone! Printer B also charges $7 per poster, so the gap shrinks by 7 − 3 = $4 per poster."
+            },
+            {
+              "answer": "4",
+              "feedback": "4 is the savings per poster ($7 − $3). Divide the $24 flat fee by 4."
+            }
+          ]
+        },
+        {
+          "question": "For those same poster printers (A: c = 3p + 24, B: c = 7p), what happens if you order MORE than 6 posters?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Printer A costs less because each extra poster adds only $3 instead of $7.",
+            "Printer B costs less because it has no flat fee.",
+            "Both printers still cost the same for every amount above 6.",
+            "Printer A costs more because of its $24 flat fee."
+          ],
+          "answer": "Printer A costs less because each extra poster adds only $3 instead of $7.",
+          "hints": [
+            "At p = 6, both cost $42. What does the 7th poster add to Printer A vs. Printer B?",
+            "Test p = 7 or p = 10 in both equations."
+          ],
+          "solution": [
+            "At p = 6, both cost $42.",
+            "For every poster past 6, Printer A adds $3 while Printer B adds $7, so Printer A costs less."
+          ],
+          "wrong": [
+            {
+              "answer": "Printer B costs less because it has no flat fee.",
+              "feedback": "No flat fee only helps BEFORE the break-even point. Past 6 posters, Printer A's lower per-poster rate wins."
+            },
+            {
+              "answer": "Both printers still cost the same for every amount above 6.",
+              "feedback": "Test p = 7: Printer A = 3(7) + 24 = $45, while Printer B = 7(7) = $49."
+            },
+            {
+              "answer": "Printer A costs more because of its $24 flat fee.",
+              "feedback": "The flat fee is paid only once; after 6 posters, Printer A's $3 rate beats Printer B's $7 rate."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always plug your break-even answer back into BOTH plans—when both give the exact same dollar amount, you know you nailed it!"
+    },
+    {
+      "heading": "When BOTH plans have a flat fee (or compare earnings)",
+      "read": [
+        "What if the table plan **also** has a flat fee? Look at how much `y` goes up when `x` goes up by `1`: compute **`change in y ÷ change in x`** between two rows to find the per-unit rate, then work backward to `x = 0` to uncover the flat fee!",
+        "Once you have both rates and both flat fees, the catch-up rule still works: **`break-even = (difference in flat fees) ÷ (difference in rates)`**.",
+        "The exact same math works for **earning** or **distance** plans too—only remember that with earnings, the **higher** total is better!"
+      ],
+      "model": {
+        "caption": "Finding a table's rate and flat fee when x = 0 isn't shown",
+        "rows": [
+          ["Step", "Table: (2, 24), (4, 40), (6, 56)", "Result"],
+          ["1. Find rate per unit", "Change in y = 40 − 24 = 16; change in x = 4 − 2 = 2", "16 ÷ 2 = 8 per unit"],
+          ["2. Work back to x = 0", "At x = 2, y = 24. Subtract 2 units of 8: 24 − 2(8)", "Flat fee = 8"],
+          ["3. Write equation", "Combine rate (8) and flat fee (8)", "c = 8x + 8"]
+        ]
+      },
+      "example": {
+        "problem": "Bike Shop A charges c = 4h + 28 dollars for h hours. Bike Shop B's table shows (2, 24), (4, 40), and (6, 56). At how many hours h do both shops cost the same?",
+        "steps": [
+          {
+            "say": "Find Shop B's hourly rate from the table: (40 − 24) ÷ (4 − 2) = 16 ÷ 2 = $8 per hour.",
+            "why": "Check the next pair: (56 − 40) ÷ (6 − 4) = 16 ÷ 2 = $8 per hour. ✓"
+          },
+          {
+            "say": "Work back to h = 0 to find Shop B's flat fee: 24 − 2(8) = 24 − 16 = $8, so Shop B is c = 8h + 8.",
+            "why": "Check h = 4: 8(4) + 8 = 40. ✓"
+          },
+          {
+            "say": "Compare the flat fees and rates: fee gap = $28 − $8 = $20; rate gap = $8 − $4 = $4 per hour.",
+            "why": "Shop A starts $20 higher and catches up by $4 every hour."
+          },
+          {
+            "say": "Divide: 20 ÷ 4 = 5 hours. Check: A = 4(5) + 28 = $48; B = 8(5) + 8 = $48. ✓",
+            "why": "Both shops charge $48 for 5 hours."
+          }
+        ],
+        "answer": "5 hours"
+      },
+      "try_it": [
+        {
+          "question": "T-shirt Shop A charges c = 6s + 32 dollars for s shirts. Shop B's table shows (2, 28), (4, 48), and (6, 68). At how many shirts s do both shops charge the exact same total?",
+          "kind": "numeric",
+          "answer": "6",
+          "hints": [
+            "Find Shop B's price per shirt: (48 − 28) ÷ (4 − 2) = 20 ÷ 2 = $10 per shirt, then work back to s = 0 (28 − 20 = $8 flat fee).",
+            "Find the difference in flat fees (32 − 8 = 24) and divide by the difference in rates (10 − 6 = 4)."
+          ],
+          "solution": [
+            "Shop B rate: (48 − 28) ÷ (4 − 2) = $10 per shirt. Flat fee at s = 0: 28 − 2(10) = $8 -> c = 10s + 8.",
+            "Fee difference = 32 − 8 = $24; rate difference = 10 − 6 = $4 per shirt.",
+            "Break-even: 24 ÷ 4 = 6 shirts. Check: A = 6(6) + 32 = $68; B = 10(6) + 8 = $68."
+          ],
+          "wrong": [
+            {
+              "answer": "8",
+              "feedback": "32 ÷ 4 = 8 ignores Shop B's $8 flat fee! Subtract both flat fees first (32 − 8)."
+            },
+            {
+              "answer": "2",
+              "feedback": "Check Shop B's flat fee at s = 0 carefully: 28 − 2(10) = 8, not 24."
+            }
+          ]
+        },
+        {
+          "question": "Job A pays p = 11h + 20 dollars for h hours. Job B's table shows (2, 30), (5, 75), and (8, 120). How many hours h must you work for Job A and Job B to pay the exact same?",
+          "kind": "numeric",
+          "answer": "5",
+          "hints": [
+            "Find Job B's equation from its table: 30 ÷ 2 = 15, 75 ÷ 5 = 15 (p = 15h).",
+            "Job A has a $20 head start, while Job B catches up by $15 − $11 = $4 per hour."
+          ],
+          "solution": [
+            "Job B rule: 30 ÷ 2 = 15, 75 ÷ 5 = 15 -> p = 15h.",
+            "Head start = $20; catch-up per hour = 15 − 11 = $4.",
+            "Tie at 20 ÷ 4 = 5 hours. Check: A = 11(5) + 20 = $75; B = 15(5) = $75."
+          ],
+          "wrong": [
+            {
+              "answer": "4",
+              "feedback": "4 is the difference in hourly pay ($15 − $11). Divide the $20 starting bonus by 4."
+            },
+            {
+              "answer": "1",
+              "feedback": "Check at h = 1: Job A pays $31 and Job B pays $15."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice that 'subtract the fees, subtract the rates, then divide' works whether one plan has a flat fee or BOTH do!"
+    }
+  ],
+  "mistake": {
+    "problem": "Liam found when Gym A (c = 6v + 24) and Gym B (table: (2, 20), (4, 40) -> c = 10v) cost the same.",
+    "work": [
+      "Gym B charges $10 per visit, and Gym A starts $24 ahead.",
+      "Add the rates: 6 + 10 = 16.",
+      "Divide: 24 ÷ 16 = 1.5 visits."
+    ],
+    "what_went_wrong": "Liam added the two rates instead of subtracting them! Every visit, Gym A still adds $6 while Gym B adds $10, so Gym A only catches up by the difference: 10 − 6 = $4 per visit.",
+    "fix": "Divide the $24 fee difference by the $4 rate difference: 24 ÷ 4 = 6 visits. Check: A = 6(6) + 24 = $60 and B = 10(6) = $60. ✓"
+  },
+  "summary": [
+    "Turn a table into an equation first by finding its per-unit rate (change in output ÷ change in input) and working back to 0 to spot any flat fee.",
+    "To compare two plans for a specific input, plug that input into both rules; a plan with a flat fee and a lower rate costs more at first, then becomes cheaper after the break-even point.",
+    "Find the break-even point by making a side-by-side table or dividing (difference in flat fees) ÷ (difference in rates), and always check both plans at your answer."
+  ],
+  "faith": "Comparing plans before spending helps you use money wisely—planning carefully leads to plenty, while rushing leads to waste (Proverbs 21:5).",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Craft Box A costs c = 8b + 12 dollars for b boxes. Craft Box B's table shows (2, 22), (4, 44), and (6, 66). Which plan costs less for 5 boxes?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Craft Box A ($52 vs. $55)",
+        "Craft Box B ($55 vs. $52)",
+        "Craft Box B ($44 vs. $52)",
+        "They cost the exact same ($52)"
+      ],
+      "answer": "Craft Box A ($52 vs. $55)",
+      "hints": [
+        "Find Craft Box B's cost per box from its table: 22 ÷ 2 = $11 per box.",
+        "Plug b = 5 into Craft Box A (8 × 5 + 12) and Craft Box B (11 × 5)."
+      ],
+      "solution": [
+        "Craft Box B rule: 22 ÷ 2 = 11, 44 ÷ 4 = 11 -> c = 11b.",
+        "For b = 5: Box A = 8(5) + 12 = $52; Box B = 11(5) = $55.",
+        "Craft Box A costs less ($52 < $55)."
+      ],
+      "wrong": [
+        {
+          "answer": "Craft Box B ($55 vs. $52)",
+          "feedback": "52 is less than 55, so Craft Box A is cheaper for 5 boxes."
+        },
+        {
+          "answer": "Craft Box B ($44 vs. $52)",
+          "feedback": "$44 is Craft Box B's cost for 4 boxes, not 5 boxes."
+        },
+        {
+          "answer": "They cost the exact same ($52)",
+          "feedback": "Check Craft Box B at 5 boxes: 11 × 5 = $55, not $52."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Using Craft Box A (c = 8b + 12) and Craft Box B (table: (2, 22), (4, 44), (6, 66)), at how many boxes b do both plans cost the exact same?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Craft Box B's equation is c = 11b.",
+        "Divide the $12 fee gap by the rate difference (11 − 8)."
+      ],
+      "solution": [
+        "Craft Box B: c = 11b.",
+        "Fee gap = $12; rate difference = 11 − 8 = $3 per box.",
+        "Break-even: 12 ÷ 3 = 4 boxes. Check: A = 8(4) + 12 = $44; B = 11(4) = $44."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "3 is the difference in price per box ($11 − $8). Divide $12 by 3."
+        },
+        {
+          "answer": "5",
+          "feedback": "At b = 5, Box A costs $52 and Box B costs $55—not quite tied."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Music App A charges c = 2s + 18 dollars for s songs. Music App B's table shows (3, 15), (6, 30), and (9, 45). How many dollars cheaper is App A than App B when you buy 10 songs?",
+      "kind": "numeric",
+      "answer": "12",
+      "hints": [
+        "Find App B's cost per song from its table (15 ÷ 3), then find App B's cost for 10 songs.",
+        "Also compute App A's cost for 10 songs (2 × 10 + 18), and subtract."
+      ],
+      "solution": [
+        "App B rule: 15 ÷ 3 = 5 -> c = 5s. For 10 songs, App B = 5(10) = $50.",
+        "For 10 songs, App A = 2(10) + 18 = $38.",
+        "Savings: 50 − 38 = $12 cheaper."
+      ],
+      "wrong": [
+        {
+          "answer": "38",
+          "feedback": "38 is App A's total cost in dollars. Subtract it from App B's $50 total to find how much cheaper it is."
+        },
+        {
+          "answer": "30",
+          "feedback": "Remember App A's $18 flat fee when calculating App A's cost for 10 songs."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Book Club A charges c = 5m + 25 dollars for m months. Book Club B's table shows (2, 25), (4, 45), and (6, 65). At how many months m do both clubs cost the exact same?",
+      "kind": "numeric",
+      "answer": "4",
+      "hints": [
+        "Find Book Club B's monthly rate ((45 − 25) ÷ (4 − 2) = $10/month) and work back to m = 0 to find its flat fee (25 − 20 = $5).",
+        "Divide the difference in flat fees (25 − 5) by the difference in rates (10 − 5)."
+      ],
+      "solution": [
+        "Book Club B rate: (45 − 25) ÷ (4 − 2) = $10 per month. At m = 0: 25 − 2(10) = $5 flat fee -> c = 10m + 5.",
+        "Fee difference = 25 − 5 = $20; rate difference = 10 − 5 = $5 per month.",
+        "Break-even: 20 ÷ 5 = 4 months. Check: A = 5(4) + 25 = $45; B = 10(4) + 5 = $45."
+      ],
+      "wrong": [
+        {
+          "answer": "5",
+          "feedback": "25 ÷ 5 = 5 forgets that Book Club B also has a $5 flat fee! Subtract both flat fees first."
+        },
+        {
+          "answer": "2",
+          "feedback": "Check at m = 2: Club A costs $35 while Club B costs $25."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A skating rink offers Pass A: c = 4v + 30 (dollars for v visits), and Pass B shown in a table: 2 visits = $18, 5 visits = $45, 7 visits = $63. If Noah skates 11 times this winter, how many dollars does he save by choosing the cheaper pass?",
+      "kind": "numeric",
+      "answer": "25",
+      "hints": [
+        "Find Pass B's cost per visit: 18 ÷ 2 = $9 per visit (c = 9v).",
+        "Find the cost of 11 visits under Pass A and Pass B, then subtract."
+      ],
+      "solution": [
+        "Pass B rule: 18 ÷ 2 = 9, 45 ÷ 5 = 9 -> c = 9v.",
+        "For v = 11 visits: Pass A = 4(11) + 30 = $74; Pass B = 9(11) = $99.",
+        "Pass A is cheaper, saving 99 − 74 = $25."
+      ],
+      "wrong": [
+        {
+          "answer": "74",
+          "feedback": "74 is the cost of Pass A for 11 visits. Subtract it from Pass B's cost ($99) to find the savings."
+        },
+        {
+          "answer": "99",
+          "feedback": "99 is the cost of Pass B. Compare both passes for 11 visits and subtract."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A family compares two lawn services for 8 weeks: Service A charges c = 15w + 40 dollars for w weeks, and Service B's table shows (2, 46), (4, 92), and (6, 138). They choose whichever service costs LESS for 8 weeks, and then add a $25 tip at the end. How many dollars do they pay in total?",
+      "kind": "numeric",
+      "answer": "185",
+      "hints": [
+        "Find Service B's rate (46 ÷ 2 = $23/week) and compute BOTH plans for w = 8 weeks.",
+        "Pick the smaller 8-week cost ($160 vs. $184), then add the $25 tip."
+      ],
+      "solution": [
+        "Service B rule: 46 ÷ 2 = 23 -> c = 23w. At w = 8: Service B = 23(8) = $184.",
+        "At w = 8: Service A = 15(8) + 40 = 120 + 40 = $160.",
+        "Service A is cheaper ($160). Add the $25 tip: 160 + 25 = $185."
+      ],
+      "wrong": [
+        {
+          "answer": "160",
+          "feedback": "160 is the cheaper 8-week service cost before adding the $25 tip."
+        },
+        {
+          "answer": "209",
+          "feedback": "209 adds $25 to Service B ($184), which was the more expensive plan for 8 weeks."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Runner A has a 40-meter head start and runs 6 meters per second (d = 6t + 40). Runner B starts at 0 meters and has a table of times and distances: (2, 16), (5, 40), and (8, 64). When do they tie, and who is ahead at 12 seconds?",
+      "kind": "multiple_choice",
+      "choices": [
+        "They tie at 20 seconds; Runner A is ahead at 12 seconds.",
+        "They tie at 20 seconds; Runner B is ahead at 12 seconds.",
+        "They tie at 5 seconds; Runner B is ahead at 12 seconds.",
+        "They tie at 10 seconds; Runner A is ahead at 12 seconds."
+      ],
+      "answer": "They tie at 20 seconds; Runner A is ahead at 12 seconds.",
+      "hints": [
+        "Find Runner B's speed from the table: 16 ÷ 2 = 8 meters per second (d = 8t).",
+        "Divide the 40-meter head start by (8 − 6) to find when they tie, and plug t = 12 into both equations."
+      ],
+      "solution": [
+        "Runner B speed: 16 ÷ 2 = 8 m/s -> d = 8t.",
+        "Tie time: 40 ÷ (8 − 6) = 40 ÷ 2 = 20 seconds (both at 160 meters).",
+        "At t = 12 seconds (before the tie): Runner A = 6(12) + 40 = 112 m; Runner B = 8(12) = 96 m, so Runner A is ahead."
+      ],
+      "wrong": [
+        {
+          "answer": "They tie at 20 seconds; Runner B is ahead at 12 seconds.",
+          "feedback": "Check t = 12: Runner A is at 6(12) + 40 = 112 meters, while Runner B is at 8(12) = 96 meters."
+        },
+        {
+          "answer": "They tie at 5 seconds; Runner B is ahead at 12 seconds.",
+          "feedback": "To find the tie time, divide the 40-meter head start by the difference in speeds (8 − 6 = 2), not by 8 alone."
+        },
+        {
+          "answer": "They tie at 10 seconds; Runner A is ahead at 12 seconds.",
+          "feedback": "Check t = 10: Runner A = 100 m and Runner B = 80 m, so Runner B hasn't caught up yet."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Plan X is c = 4n + 30 and Plan Y is c = 10n. Without plugging in n = 20, how can you tell Plan X costs less when n = 20?",
+      "kind": "multiple_choice",
+      "choices": [
+        "They tie at n = 5; for every n past 5, Plan X adds only $4 per unit instead of $10, so it costs less.",
+        "Plan X always costs less for every number n because 4 is less than 10.",
+        "They tie at n = 3; for every n past 3, Plan X stays at $30 forever.",
+        "Plan Y costs less at n = 20 because it has no flat fee."
+      ],
+      "answer": "They tie at n = 5; for every n past 5, Plan X adds only $4 per unit instead of $10, so it costs less.",
+      "hints": [
+        "Find the break-even point: 30 ÷ (10 − 4).",
+        "Ask which plan grows slower after they tie at n = 5."
+      ],
+      "solution": [
+        "Break-even is 30 ÷ (10 − 4) = 5.",
+        "Since 20 is past the tie at 5, Plan X's smaller rate ($4 vs. $10) keeps Plan X cheaper."
+      ],
+      "wrong": [
+        {
+          "answer": "Plan X always costs less for every number n because 4 is less than 10.",
+          "feedback": "For small n like n = 1, Plan X costs $34 while Plan Y costs $10, so Plan X doesn't always cost less."
+        },
+        {
+          "answer": "They tie at n = 3; for every n past 3, Plan X stays at $30 forever.",
+          "feedback": "Check n = 3: Plan X = $42 and Plan Y = $30, and Plan X keeps adding $4 per unit."
+        },
+        {
+          "answer": "Plan Y costs less at n = 20 because it has no flat fee.",
+          "feedback": "Having no flat fee only helps BEFORE the break-even point at n = 5."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "To find when c = 5n + 24 and c = 9n cost the same, Sofia divided 24 ÷ 9 instead of 24 ÷ (9 − 5). What did she forget?",
+      "kind": "multiple_choice",
+      "choices": [
+        "While catching up, the $5-per-unit plan keeps adding $5 each unit, so the gap shrinks by only 9 − 5 = $4 per unit.",
+        "She should have multiplied 24 × 9 instead of dividing.",
+        "She forgot to add 5 + 9 = 14 before dividing 24.",
+        "Two plans with different rates can never cost the same."
+      ],
+      "answer": "While catching up, the $5-per-unit plan keeps adding $5 each unit, so the gap shrinks by only 9 − 5 = $4 per unit.",
+      "hints": [
+        "Watch how the gap changes from n = 0 to n = 1: at n = 0 the gap is $24; at n = 1 Plan A is $29 and Plan B is $9.",
+        "How much did the gap shrink from $24 to $20?"
+      ],
+      "solution": [
+        "At n = 0, the gap is 24 − 0 = $24. At n = 1, the gap is 29 − 9 = $20.",
+        "The gap shrinks by 9 − 5 = $4 per unit, so divide 24 ÷ 4 = 6."
+      ],
+      "wrong": [
+        {
+          "answer": "She should have multiplied 24 × 9 instead of dividing.",
+          "feedback": "Multiplying 24 × 9 gives 216, which isn't where the two plans tie."
+        },
+        {
+          "answer": "She forgot to add 5 + 9 = 14 before dividing 24.",
+          "feedback": "Adding the rates assumes the two plans move toward each other at 14 per unit, yet both go up in the same direction."
+        },
+        {
+          "answer": "Two plans with different rates can never cost the same.",
+          "feedback": "When the cheaper-rate plan starts with a higher flat fee, the steeper plan catches up at the break-even point."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A table shows (x, y) pairs: (3, 27), (5, 45), and (8, 72). Which equation matches the table?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = 9x",
+        "y = x + 24",
+        "y = 27x",
+        "y = x + 9"
+      ],
+      "answer": "y = 9x",
+      "hints": [
+        "Divide y ÷ x in two rows: 27 ÷ 3 and 45 ÷ 5.",
+        "Check if 8 × 9 equals 72."
+      ],
+      "solution": [
+        "27 ÷ 3 = 9, 45 ÷ 5 = 9, and 72 ÷ 8 = 9.",
+        "So the equation is y = 9x."
+      ],
+      "wrong": [
+        {
+          "answer": "y = x + 24",
+          "feedback": "3 + 24 = 27 works for row 1, yet 5 + 24 = 29, not 45."
+        },
+        {
+          "answer": "y = 27x",
+          "feedback": "Test (3, 27): 27 × 3 = 81, not 27."
+        },
+        {
+          "answer": "y = x + 9",
+          "feedback": "9 multiplies x rather than adding: 3 + 9 = 12, not 27."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Pack A has 12 markers for $9.00. Pack B has 15 markers for $10.50. Which pack is the better buy?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Pack B ($0.70 per marker)",
+        "Pack A ($0.75 per marker)",
+        "Pack B ($0.65 per marker)",
+        "Both packs have the same unit price"
+      ],
+      "answer": "Pack B ($0.70 per marker)",
+      "hints": [
+        "Find the unit price (dollars ÷ markers) for each pack.",
+        "Compute 9.00 ÷ 12 and 10.50 ÷ 15."
+      ],
+      "solution": [
+        "Pack A: $9.00 ÷ 12 = $0.75 per marker.",
+        "Pack B: $10.50 ÷ 15 = $0.70 per marker.",
+        "Pack B is cheaper per marker ($0.70 < $0.75)."
+      ],
+      "wrong": [
+        {
+          "answer": "Pack A ($0.75 per marker)",
+          "feedback": "$0.75 is higher than Pack B's unit price per marker."
+        },
+        {
+          "answer": "Pack B ($0.65 per marker)",
+          "feedback": "Check 10.50 ÷ 15 again: 15 × 0.7 = 10.5."
+        },
+        {
+          "answer": "Both packs have the same unit price",
+          "feedback": "Divide each total price by its marker count to compare 1 marker."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Car Rental A charges c = 35d + 60 dollars for d days. Car Rental B has a flat fee plus a daily rate shown in this table: 2 days = $120, 4 days = $210, 7 days = $345. At how many days d do both rentals cost the exact same amount?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "First find Rental B's daily rate from the table: (210 − 120) ÷ (4 − 2), then work back to d = 0 to find Rental B's flat fee.",
+        "Subtract the flat fees (60 − 30) and divide by the difference in daily rates (45 − 35)."
+      ],
+      "solution": [
+        "Rental B daily rate: (210 − 120) ÷ (4 − 2) = 90 ÷ 2 = $45 per day. (Check: (345 − 210) ÷ (7 − 4) = 135 ÷ 3 = 45. ✓)",
+        "Rental B flat fee at d = 0: 120 − 2(45) = 120 − 90 = $30, so Rental B is c = 45d + 30.",
+        "Fee difference = 60 − 30 = $30; rate difference = 45 − 35 = $10 per day.",
+        "Break-even: 30 ÷ 10 = 3 days. Check: A = 35(3) + 60 = $165; B = 45(3) + 30 = $165."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "60 ÷ 10 = 6 ignores Rental B's $30 flat fee! Subtract both flat fees first."
+        },
+        {
+          "answer": "4",
+          "feedback": "Check d = 4: Rental A costs $200 while Rental B costs $210."
+        }
+      ]
+    }
+  ]
+}

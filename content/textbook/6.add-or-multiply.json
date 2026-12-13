@@ -1,0 +1,766 @@
+{
+  "version": 2,
+  "skill_id": "6.add-or-multiply",
+  "title": "Adding Rule or Multiplying Rule?",
+  "hook": "Maya and Leo are both keeping tables for the school garden. Maya's table shows that 2 seed packets produce 10 plants, 5 packets produce 25 plants, and 8 packets produce 40 plants. Leo's table shows that on Day 2 a sunflower is 10 inches tall, on Day 5 it is 13 inches tall, and on Day 8 it is 16 inches tall. Both tables include the pair (2, 10)—so how can you tell which table uses an adding rule and which uses a multiplying rule?",
+  "goal": "I can decide whether an input-output table follows an adding rule (y = x + c) or a multiplying rule (y = kx), and write the matching equation.",
+  "vocabulary": [
+    {
+      "term": "adding rule",
+      "meaning": "a rule where you add or subtract the same constant number to every input x to get y, written y = x + c or y = x − c",
+      "example": "In (2, 10), (5, 13), (8, 16), every y is 8 more than x, so y = x + 8."
+    },
+    {
+      "term": "multiplying rule",
+      "meaning": "a rule where you multiply every input x by the same constant number k to get y, written y = kx",
+      "example": "In (2, 10), (5, 25), (8, 40), every y is 5 times x, so y = 5x."
+    },
+    {
+      "term": "input-output table",
+      "meaning": "a table that pairs each starting value x (input) with its matching result y (output)",
+      "example": "A table with pairs (3, 12), (6, 24), (9, 36) pairs inputs 3, 6, 9 with outputs 12, 24, 36."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A table has (x, y) pairs: (3, 18), (5, 30), and (7, 42). Which equation matches this table?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = 6x",
+        "y = x + 15",
+        "y = 3x",
+        "y = x + 6"
+      ],
+      "answer": "y = 6x",
+      "hints": [
+        "Check how x turns into y across more than one row: 3 to 18, and 5 to 30.",
+        "Divide y ÷ x in each row: 18 ÷ 3 and 30 ÷ 5."
+      ],
+      "solution": [
+        "Check y ÷ x: 18 ÷ 3 = 6, 30 ÷ 5 = 6, and 42 ÷ 7 = 6.",
+        "Every y is 6 times x, so the equation is y = 6x."
+      ],
+      "wrong": [
+        {
+          "answer": "y = x + 15",
+          "feedback": "Adding 15 works for (3, 18), because 3 + 15 = 18, yet 5 + 15 = 20, not 30. Test the second row too."
+        },
+        {
+          "answer": "y = 3x",
+          "feedback": "Multiply 3 by each x: 3 × 3 = 9, not 18. Check 18 ÷ 3."
+        },
+        {
+          "answer": "y = x + 6",
+          "feedback": "Notice 6 is the multiplier, not the number being added: 3 + 6 = 9, not 18."
+        }
+      ]
+    },
+    {
+      "question": "A table follows the rule y = x + 9. When x = 14, what is y?",
+      "kind": "numeric",
+      "answer": "23",
+      "hints": [
+        "Replace x with 14 in the equation y = x + 9.",
+        "Add 14 + 9."
+      ],
+      "solution": [
+        "Substitute x = 14 into y = x + 9.",
+        "y = 14 + 9 = 23."
+      ],
+      "wrong": [
+        {
+          "answer": "126",
+          "feedback": "The rule says x + 9, not 9x. Add 9 to 14 instead of multiplying."
+        },
+        {
+          "answer": "5",
+          "feedback": "The rule adds 9 to x rather than subtracting 9 from x."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Why one row isn't enough",
+      "read": [
+        "Look at the pair `(2, 10)` from Maya's and Leo's garden tables. By itself, `(2, 10)` could come from **multiplying** (`2 × 5 = 10`) OR from **adding** (`2 + 8 = 10`). One row never tells the whole story!",
+        "To decide between an **adding rule** and a **multiplying rule**, always test **at least two rows**. Check whether `y − x` stays the same across every row, or whether `y ÷ x` stays the same across every row.",
+        "Here is a bonus clue whenever `0` is in the table: in any multiplying rule `y = kx`, `x = 0` always gives `y = 0` (`k × 0 = 0`). In an adding rule `y = x + c`, `x = 0` gives `y = c`!"
+      ],
+      "model": {
+        "caption": "Both tables include (2, 10), yet their rules are different",
+        "rows": [
+          ["Table", "Pairs (x, y)", "Test y − x", "Test y ÷ x", "Rule"],
+          ["Maya's seeds", "(2, 10), (5, 25), (8, 40)", "8, 20, 32 (changes)", "5, 5, 5 (constant)", "y = 5x (multiplying)"],
+          ["Leo's sunflower", "(2, 10), (5, 13), (8, 16)", "8, 8, 8 (constant)", "5, 2.6, 2 (changes)", "y = x + 8 (adding)"]
+        ]
+      },
+      "example": {
+        "problem": "Does the table (4, 20), (6, 30), (9, 45) follow an adding rule or a multiplying rule? Write the equation.",
+        "steps": [
+          {
+            "say": "Test adding on two rows by subtracting y − x: 20 − 4 = 16, and 30 − 6 = 24.",
+            "why": "Since 16 and 24 are different, the rule does not add the same number each time."
+          },
+          {
+            "say": "Test multiplying by dividing y ÷ x: 20 ÷ 4 = 5 and 30 ÷ 6 = 5.",
+            "why": "Both rows give the exact same multiplier, 5."
+          },
+          {
+            "say": "Check the third row: 9 × 5 = 45. ✓",
+            "why": "Verifying the last row confirms the rule holds across the whole table."
+          },
+          {
+            "say": "Write the equation: y = 5x.",
+            "why": "Every output y equals 5 times the input x."
+          }
+        ],
+        "answer": "Multiplying rule: y = 5x"
+      },
+      "try_it": [
+        {
+          "question": "A table has pairs (3, 15), (5, 17), and (8, 20). Which rule matches the table?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Adding rule: y = x + 12",
+            "Multiplying rule: y = 5x",
+            "Adding rule: y = x + 2",
+            "Multiplying rule: y = 3x"
+          ],
+          "answer": "Adding rule: y = x + 12",
+          "hints": [
+            "Check y − x and y ÷ x on the first two rows: (3, 15) and (5, 17).",
+            "Does 5 × 5 equal 17? No! Now check 5 + 12 and 8 + 12."
+          ],
+          "solution": [
+            "Row 1: 15 − 3 = 12 (and 15 ÷ 3 = 5).",
+            "Row 2: 17 − 5 = 12 (while 5 × 5 = 25 ≠ 17).",
+            "Row 3: 20 − 8 = 12. The constant difference is 12, so y = x + 12."
+          ],
+          "wrong": [
+            {
+              "answer": "Multiplying rule: y = 5x",
+              "feedback": "y = 5x works for (3, 15), yet 5 × 5 = 25, not 17. Always test a second row."
+            },
+            {
+              "answer": "Adding rule: y = x + 2",
+              "feedback": "You looked down the x column (3 to 5 is +2) instead of across from x to y (3 to 15 is +12)."
+            },
+            {
+              "answer": "Multiplying rule: y = 3x",
+              "feedback": "Test (3, 15): 3 × 3 = 9, not 15."
+            }
+          ]
+        },
+        {
+          "question": "A table includes (0, 0), (4, 28), and (7, 49). Using its rule, what is y when x = 11?",
+          "kind": "numeric",
+          "answer": "77",
+          "hints": [
+            "Notice (0, 0) is in the table, and check 28 ÷ 4 and 49 ÷ 7.",
+            "Every y is 7 times x. Multiply 11 by 7."
+          ],
+          "solution": [
+            "Test multiplying: 28 ÷ 4 = 7 and 49 ÷ 7 = 7, and 7 × 0 = 0.",
+            "The rule is y = 7x.",
+            "When x = 11, y = 7 × 11 = 77."
+          ],
+          "wrong": [
+            {
+              "answer": "35",
+              "feedback": "You added 24 (from 4 + 24 = 28) to 11, yet 7 + 24 = 31, not 49. This table uses a multiplying rule."
+            },
+            {
+              "answer": "53",
+              "feedback": "Check across each row from x to y instead of adding down the y column."
+            }
+          ]
+        }
+      ],
+      "mentor": "Think of row 1 as a suspect and row 2 as the proof. Never pick a rule until at least two rows agree!"
+    },
+    {
+      "heading": "Writing an adding or subtracting rule",
+      "read": [
+        "Sometimes `y` is always a fixed number **greater** than `x`, and sometimes `y` is always a fixed number **less** than `x`. Both are adding-type rules because you shift every input by the same amount.",
+        "When `y` is larger than `x`, subtract `y − x` in two rows. If you get the same positive number `c`, write `y = x + c`.",
+        "When `y` is smaller than `x` (like a coupon taking $7 off a price), subtract `x − y` in two rows. If you get the same number `c`, write `y = x − c`."
+      ],
+      "model": {
+        "caption": "Comparing y = x + c and y = x − c",
+        "rows": [
+          ["Pairs (x, y)", "Compare x and y", "Constant shift", "Rule"],
+          ["(5, 14), (8, 17), (12, 21)", "y is larger than x", "y − x = 9 in every row", "y = x + 9"],
+          ["(10, 4), (15, 9), (22, 16)", "y is smaller than x", "x − y = 6 in every row", "y = x − 6"]
+        ]
+      },
+      "example": {
+        "problem": "A school craft store gives a club discount on every kit. The table shows regular price x and club price y: (12, 5), (20, 13), (25, 18). Write the rule for the table.",
+        "steps": [
+          {
+            "say": "Compare x and y: y is smaller than x in every row.",
+            "why": "This tells you the rule either subtracts a constant or multiplies by a number less than 1."
+          },
+          {
+            "say": "Check the difference x − y in two rows: 12 − 5 = 7 and 20 − 13 = 7.",
+            "why": "Both rows show a constant difference of 7."
+          },
+          {
+            "say": "Check the third row: 25 − 7 = 18. ✓",
+            "why": "All three rows follow the same subtraction."
+          },
+          {
+            "say": "Write the equation: y = x − 7.",
+            "why": "Every club price y is $7 less than the regular price x."
+          }
+        ],
+        "answer": "y = x − 7"
+      },
+      "try_it": [
+        {
+          "question": "Which equation describes the table (6, 19), (10, 23), (15, 28)?",
+          "kind": "multiple_choice",
+          "choices": [
+            "y = x + 13",
+            "y = x − 13",
+            "y = 3x + 1",
+            "y = 13x"
+          ],
+          "answer": "y = x + 13",
+          "hints": [
+            "Compare x and y: is y larger or smaller than x?",
+            "Find y − x for (6, 19) and (10, 23)."
+          ],
+          "solution": [
+            "In each row, y is larger than x.",
+            "19 − 6 = 13, 23 − 10 = 13, and 28 − 15 = 13.",
+            "So the rule is y = x + 13."
+          ],
+          "wrong": [
+            {
+              "answer": "y = x − 13",
+              "feedback": "Notice y is larger than x (19 is larger than 6), so you add 13 rather than subtract 13."
+            },
+            {
+              "answer": "y = 13x",
+              "feedback": "Test 13x on the first row: 13 × 6 = 78, not 19."
+            },
+            {
+              "answer": "y = 3x + 1",
+              "feedback": "Test (10, 23): 3(10) + 1 = 31, not 23."
+            }
+          ]
+        },
+        {
+          "question": "A table follows one rule: (15, 8), (22, 15), (30, 23). What is x when y = 41?",
+          "kind": "numeric",
+          "answer": "48",
+          "hints": [
+            "First find the rule by checking x − y in two rows.",
+            "Every y is 7 less than x (y = x − 7). To work backward from y = 41, add 7."
+          ],
+          "solution": [
+            "Check x − y: 15 − 8 = 7, 22 − 15 = 7, 30 − 23 = 7, so y = x − 7.",
+            "When y = 41, 41 = x − 7.",
+            "Add 7 to both sides: x = 41 + 7 = 48."
+          ],
+          "wrong": [
+            {
+              "answer": "34",
+              "feedback": "You subtracted 7 from 41! Here 41 is the smaller output y, so x must be 7 larger than 41."
+            },
+            {
+              "answer": "49",
+              "feedback": "Check the difference 15 − 8 again carefully—it's 7, not 8."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how subtracting works backward when you already know y: if y = x − 7, add 7 to y to get x back."
+    },
+    {
+      "heading": "Writing a multiplying rule (even with decimals or fractions)",
+      "read": [
+        "In a multiplying rule `y = kx`, the constant multiplier `k` doesn't have to be a whole number! Sometimes `y` grows by a decimal like `2.5` times `x`, or shrinks to a fraction of `x` like `1/4` of `x`.",
+        "The test works the exact same way: divide **`y ÷ x`** in at least two rows (skipping `x = 0`). If `y ÷ x` gives the same decimal or fraction every time, that number is `k`.",
+        "Tip: if `y` is smaller than `x` and `x ÷ y` is a whole number like `4` (for instance `8` and `2`), then `y` is `1/4` of `x`, so `y = 0.25x` (or `y = (1/4)x`)."
+      ],
+      "model": {
+        "caption": "Multiplying rules when k is a decimal or fraction",
+        "rows": [
+          ["Pairs (x, y)", "Divide y ÷ x", "Rule"],
+          ["(4, 10), (6, 15), (8, 20)", "10 ÷ 4 = 2.5; 15 ÷ 6 = 2.5; 20 ÷ 8 = 2.5", "y = 2.5x"],
+          ["(8, 2), (12, 3), (20, 5)", "2 ÷ 8 = 0.25; 3 ÷ 12 = 0.25; 5 ÷ 20 = 0.25", "y = 0.25x (or y = 1/4 x)"]
+        ]
+      },
+      "example": {
+        "problem": "A 3D printer makes mini keychains. The table shows printing time in minutes (x) and total layers printed (y): (4, 10), (6, 15), (10, 25). Write the rule for the table.",
+        "steps": [
+          {
+            "say": "Check for an adding rule first: 10 − 4 = 6, while 15 − 6 = 9.",
+            "why": "Since 6 and 9 are different, it is not an adding rule."
+          },
+          {
+            "say": "Divide y ÷ x on two rows: 10 ÷ 4 = 2.5 and 15 ÷ 6 = 2.5.",
+            "why": "Both rows give the same decimal multiplier, 2.5."
+          },
+          {
+            "say": "Check the third row: 10 × 2.5 = 25. ✓",
+            "why": "All three pairs fit the same constant multiplier."
+          },
+          {
+            "say": "Write the equation: y = 2.5x.",
+            "why": "Each minute prints 2.5 layers."
+          }
+        ],
+        "answer": "y = 2.5x"
+      },
+      "try_it": [
+        {
+          "question": "Which rule matches the table (4, 14), (6, 21), (10, 35)?",
+          "kind": "multiple_choice",
+          "choices": [
+            "y = 3.5x",
+            "y = x + 10",
+            "y = 4x",
+            "y = x + 15"
+          ],
+          "answer": "y = 3.5x",
+          "hints": [
+            "Test adding first: 14 − 4 = 10, while 21 − 6 = 15. Not constant!",
+            "Divide 14 ÷ 4 and 21 ÷ 6."
+          ],
+          "solution": [
+            "Adding doesn't match because 14 − 4 = 10 and 21 − 6 = 15.",
+            "Divide y ÷ x: 14 ÷ 4 = 3.5, 21 ÷ 6 = 3.5, and 35 ÷ 10 = 3.5.",
+            "So the rule is y = 3.5x."
+          ],
+          "wrong": [
+            {
+              "answer": "y = x + 10",
+              "feedback": "Adding 10 works for (4, 14), yet 6 + 10 = 16, not 21."
+            },
+            {
+              "answer": "y = 4x",
+              "feedback": "Test 4x on (4, 14): 4 × 4 = 16, not 14."
+            },
+            {
+              "answer": "y = x + 15",
+              "feedback": "Adding 15 works for (6, 21), yet 4 + 15 = 19, not 14."
+            }
+          ]
+        },
+        {
+          "question": "The table (12, 3), (20, 5), (36, 9) follows a multiplying rule. What is y when x = 52?",
+          "kind": "numeric",
+          "answer": "13",
+          "hints": [
+            "Notice y is smaller than x. Divide y ÷ x: 3 ÷ 12 = 1/4 (or 0.25).",
+            "Multiply 52 by 1/4 (which is the same as 52 ÷ 4)."
+          ],
+          "solution": [
+            "Divide y ÷ x: 3 ÷ 12 = 1/4, 5 ÷ 20 = 1/4, and 9 ÷ 36 = 1/4.",
+            "The rule is y = 0.25x (or y = x ÷ 4).",
+            "When x = 52, y = 52 ÷ 4 = 13."
+          ],
+          "wrong": [
+            {
+              "answer": "208",
+              "feedback": "You multiplied 52 × 4 instead of 52 × 1/4! In every row, y is smaller than x."
+            },
+            {
+              "answer": "43",
+              "feedback": "You subtracted 9 (from 12 − 9 = 3), yet 20 − 9 = 11, not 5. This table uses a multiplying rule."
+            }
+          ]
+        }
+      ],
+      "mentor": "Don't panic when y ÷ x isn't a whole number—decimals like 2.5 and fractions like 1/4 work as constant multipliers too!"
+    }
+  ],
+  "mistake": {
+    "problem": "Nora wrote the equation for the table (2, 8), (5, 11), (9, 15).",
+    "work": [
+      "Look at the first row: (2, 8).",
+      "2 × 4 = 8, so k = 4.",
+      "Equation: y = 4x."
+    ],
+    "what_went_wrong": "Nora decided after checking only the first row! Even though 2 × 4 = 8 works for (2, 8), testing the second row gives 5 × 4 = 20, not 11.",
+    "fix": "Test at least two rows with both rules: 8 − 2 = 6, 11 − 5 = 6, and 15 − 9 = 6. The constant difference is 6, so the true equation is y = x + 6."
+  },
+  "summary": [
+    "Never decide from one row—test at least two rows to tell an adding rule apart from a multiplying rule.",
+    "If y − x (or x − y) is the same in every row, the rule is adding or subtracting (y = x + c or y = x − c); at x = 0, y equals that constant.",
+    "If y ÷ x is the same in every row (including decimals or fractions), the rule is multiplying (y = kx); at x = 0, y is always 0."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Which equation matches the table (2, 11), (6, 15), (10, 19)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = x + 9",
+        "y = 5.5x",
+        "y = x + 4",
+        "y = 2x + 7"
+      ],
+      "answer": "y = x + 9",
+      "hints": [
+        "Test y − x on at least two rows: 11 − 2 and 15 − 6.",
+        "Also check if y ÷ x stays the same: 11 ÷ 2 = 5.5, while 15 ÷ 6 = 2.5."
+      ],
+      "solution": [
+        "Check y − x: 11 − 2 = 9, 15 − 6 = 9, and 19 − 10 = 9.",
+        "Because y is always 9 more than x, the equation is y = x + 9."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 5.5x",
+          "feedback": "5.5 × 2 = 11 works for row 1, yet 5.5 × 6 = 33, not 15."
+        },
+        {
+          "answer": "y = x + 4",
+          "feedback": "4 is how much x increased from 2 to 6, not the rule turning x into y."
+        },
+        {
+          "answer": "y = 2x + 7",
+          "feedback": "Test (6, 15): 2(6) + 7 = 19, not 15."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which equation matches the table (3, 21), (5, 35), (8, 56)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = 7x",
+        "y = x + 18",
+        "y = 8x",
+        "y = x + 7"
+      ],
+      "answer": "y = 7x",
+      "hints": [
+        "Check y − x first: 21 − 3 = 18, while 35 − 5 = 30.",
+        "Now divide y ÷ x: 21 ÷ 3 and 35 ÷ 5."
+      ],
+      "solution": [
+        "Check y ÷ x: 21 ÷ 3 = 7, 35 ÷ 5 = 7, and 56 ÷ 8 = 7.",
+        "So the rule is y = 7x."
+      ],
+      "wrong": [
+        {
+          "answer": "y = x + 18",
+          "feedback": "Adding 18 works for (3, 21), yet 5 + 18 = 23, not 35."
+        },
+        {
+          "answer": "y = 8x",
+          "feedback": "Test (3, 21): 8 × 3 = 24, not 21."
+        },
+        {
+          "answer": "y = x + 7",
+          "feedback": "7 is the constant multiplier, not an amount added: 3 + 7 = 10, not 21."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A table follows one rule: (14, 6), (21, 13), (30, 22). What is y when x = 45?",
+      "kind": "numeric",
+      "answer": "37",
+      "hints": [
+        "Notice y is smaller than x in every row. Check x − y on two rows.",
+        "Every y is 8 less than x. Subtract 8 from 45."
+      ],
+      "solution": [
+        "Check x − y: 14 − 6 = 8, 21 − 13 = 8, and 30 − 22 = 8.",
+        "The rule is y = x − 8.",
+        "When x = 45, y = 45 − 8 = 37."
+      ],
+      "wrong": [
+        {
+          "answer": "53",
+          "feedback": "In every row, y is smaller than x, so subtract 8 from 45 rather than adding 8."
+        },
+        {
+          "answer": "38",
+          "feedback": "Check 14 − 6 carefully: the constant difference is 8, not 7."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which equation matches the table (4, 1), (12, 3), (28, 7)?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = 0.25x",
+        "y = 4x",
+        "y = x − 3",
+        "y = 0.5x"
+      ],
+      "answer": "y = 0.25x",
+      "hints": [
+        "Check subtracting first: 4 − 1 = 3, while 12 − 3 = 9. Not an adding rule!",
+        "Divide y ÷ x: what is 1 ÷ 4 as a decimal?"
+      ],
+      "solution": [
+        "1 ÷ 4 = 0.25, 3 ÷ 12 = 0.25, and 7 ÷ 28 = 0.25.",
+        "Because every y is 0.25 (or 1/4) times x, the equation is y = 0.25x."
+      ],
+      "wrong": [
+        {
+          "answer": "y = 4x",
+          "feedback": "Test (4, 1): 4 × 4 = 16, not 1. Notice y is smaller than x, not 4 times larger."
+        },
+        {
+          "answer": "y = x − 3",
+          "feedback": "Subtracting 3 works for (4, 1), yet 12 − 3 = 9, not 3."
+        },
+        {
+          "answer": "y = 0.5x",
+          "feedback": "0.5 × 4 = 2, not 1. Check 1 ÷ 4 again."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "At a pet shop, 3 cat toys cost $12, 5 cat toys cost $20, and 8 cat toys cost $32. Following the same rule, how much do 11 cat toys cost, in dollars?",
+      "kind": "numeric",
+      "answer": "44",
+      "hints": [
+        "Test whether the table uses adding or multiplying: compare 12 ÷ 3 and 20 ÷ 5.",
+        "Each toy costs $4 (y = 4x). Multiply 4 by 11."
+      ],
+      "solution": [
+        "Check y ÷ x: 12 ÷ 3 = 4, 20 ÷ 5 = 4, and 32 ÷ 8 = 4.",
+        "The rule is y = 4x, where x is toys and y is cost in dollars.",
+        "For 11 toys: 4 × 11 = $44."
+      ],
+      "wrong": [
+        {
+          "answer": "20",
+          "feedback": "You added 9 (from 3 + 9 = 12) to 11, yet 5 + 9 = 14, not 20. Each toy costs $4."
+        },
+        {
+          "answer": "35",
+          "feedback": "Check how many toys you jumped from 8 to 11: that's 3 more toys, and each toy costs $4."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Ava's savings balance is always a fixed amount more than Jonah's. When Jonah has $18, Ava has $32; when Jonah has $25, Ava has $39. If Jonah saves $42 and then spends $9, how many dollars does Ava have at Jonah's new balance?",
+      "kind": "numeric",
+      "answer": "47",
+      "hints": [
+        "First find the adding rule linking Jonah's money x and Ava's money y: 32 − 18 and 39 − 25.",
+        "Find Jonah's new balance (42 − 9 = 33), then add Ava's constant difference."
+      ],
+      "solution": [
+        "Check the difference: 32 − 18 = 14 and 39 − 25 = 14, so Ava always has $14 more (y = x + 14).",
+        "Jonah's new balance: 42 − 9 = $33.",
+        "Ava's balance: 33 + 14 = $47."
+      ],
+      "wrong": [
+        {
+          "answer": "56",
+          "feedback": "56 is what Ava would have when Jonah has $42, before Jonah spends $9."
+        },
+        {
+          "answer": "33",
+          "feedback": "33 is Jonah's new balance after spending $9. Now apply the rule to find Ava's balance."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A video game tracks total points p earned for g rounds: (2, 16), (4, 32), and (7, 56). Which description and equation match this table?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Multiplying rule: p = 8g",
+        "Adding rule: p = g + 14",
+        "Multiplying rule: p = 16g",
+        "Adding rule: p = g + 28"
+      ],
+      "answer": "Multiplying rule: p = 8g",
+      "hints": [
+        "Test p − g on two rows: 16 − 2 = 14, while 32 − 4 = 28.",
+        "Now divide p ÷ g in each row."
+      ],
+      "solution": [
+        "p − g changes across rows (14, 28, 49), so it is not an adding rule.",
+        "p ÷ g is constant: 16 ÷ 2 = 8, 32 ÷ 4 = 8, and 56 ÷ 7 = 8.",
+        "So it is a multiplying rule: p = 8g."
+      ],
+      "wrong": [
+        {
+          "answer": "Adding rule: p = g + 14",
+          "feedback": "Adding 14 works for (2, 16), yet 4 + 14 = 18, not 32."
+        },
+        {
+          "answer": "Multiplying rule: p = 16g",
+          "feedback": "Test (2, 16): 16 × 2 = 32, not 16."
+        },
+        {
+          "answer": "Adding rule: p = g + 28",
+          "feedback": "Adding 28 works for (4, 32), yet 2 + 28 = 30, not 16."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A table contains the pair (0, 6). Could this table follow a multiplying rule of the form y = kx?",
+      "kind": "multiple_choice",
+      "choices": [
+        "No, because in y = kx, multiplying k by 0 always gives 0, never 6.",
+        "Yes, if k = 6, because 6 × 0 = 6.",
+        "Yes, if k = 1, because 1 + 5 = 6.",
+        "No, because multiplying rules cannot include even numbers."
+      ],
+      "answer": "No, because in y = kx, multiplying k by 0 always gives 0, never 6.",
+      "hints": [
+        "Plug x = 0 into the equation y = kx.",
+        "What is ANY number k multiplied by 0?"
+      ],
+      "solution": [
+        "In y = kx, when x = 0, y = k × 0 = 0 for every possible value of k.",
+        "Since (0, 6) has y = 6 instead of 0, it cannot follow y = kx (though it fits an adding rule like y = x + 6)."
+      ],
+      "wrong": [
+        {
+          "answer": "Yes, if k = 6, because 6 × 0 = 6.",
+          "feedback": "Careful! 6 × 0 = 0, not 6. Adding 6 gives 6 (0 + 6 = 6)."
+        },
+        {
+          "answer": "Yes, if k = 1, because 1 + 5 = 6.",
+          "feedback": "y = kx multiplies by k; it does not add 5."
+        },
+        {
+          "answer": "No, because multiplying rules cannot include even numbers.",
+          "feedback": "Multiplying rules can use any number—the issue here is specifically the pair (0, 6)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Carlos looked only at the row (5, 15) in a table and said, 'The rule must be y = 3x.' What is the best advice to give Carlos?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Check at least one more row, because (5, 15) also fits an adding rule like y = x + 10.",
+        "You don't need another row; 5 × 3 = 15 proves it is y = 3x.",
+        "Switch to y = x + 3, because tables always use adding rules.",
+        "Check whether 5 + 15 = 20, because that proves multiplying."
+      ],
+      "answer": "Check at least one more row, because (5, 15) also fits an adding rule like y = x + 10.",
+      "hints": [
+        "Can more than one rule produce (5, 15)?",
+        "Try plugging x = 5 into y = 3x and into y = x + 10."
+      ],
+      "solution": [
+        "A single row (5, 15) fits both y = 3x (3 × 5 = 15) and y = x + 10 (5 + 10 = 15).",
+        "Testing a second row breaks the tie."
+      ],
+      "wrong": [
+        {
+          "answer": "You don't need another row; 5 × 3 = 15 proves it is y = 3x.",
+          "feedback": "One row can match both an adding rule and a multiplying rule, so one row never proves which rule the table uses."
+        },
+        {
+          "answer": "Switch to y = x + 3, because tables always use adding rules.",
+          "feedback": "Tables can use multiplying or adding rules, and 5 + 3 = 8, not 15."
+        },
+        {
+          "answer": "Check whether 5 + 15 = 20, because that proves multiplying.",
+          "feedback": "Adding x + y doesn't test whether a table multiplies or adds."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A table has (x, y) pairs: (4, 36), (6, 54), and (9, 81). Which equation matches this table?",
+      "kind": "multiple_choice",
+      "choices": [
+        "y = 9x",
+        "y = x + 32",
+        "y = 6x",
+        "y = x + 9"
+      ],
+      "answer": "y = 9x",
+      "hints": [
+        "Divide y ÷ x in at least two rows: 36 ÷ 4 and 54 ÷ 6.",
+        "Check if the third row (9, 81) gives the same multiplier."
+      ],
+      "solution": [
+        "36 ÷ 4 = 9, 54 ÷ 6 = 9, and 81 ÷ 9 = 9.",
+        "Every y is 9 times x, so y = 9x."
+      ],
+      "wrong": [
+        {
+          "answer": "y = x + 32",
+          "feedback": "4 + 32 = 36 works for row 1, yet 6 + 32 = 38, not 54."
+        },
+        {
+          "answer": "y = 6x",
+          "feedback": "6 × 4 = 24, not 36. Divide 36 ÷ 4."
+        },
+        {
+          "answer": "y = x + 9",
+          "feedback": "9 multiplies x here rather than being added: 4 + 9 = 13, not 36."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A table follows the rule y = x + 17. What is x when y = 52?",
+      "kind": "numeric",
+      "answer": "35",
+      "hints": [
+        "Substitute 52 for y: 52 = x + 17.",
+        "Subtract 17 from 52."
+      ],
+      "solution": [
+        "52 = x + 17",
+        "x = 52 − 17 = 35."
+      ],
+      "wrong": [
+        {
+          "answer": "69",
+          "feedback": "You added 52 + 17, treating 52 as x instead of y. Here y = 52, so work backward by subtracting 17."
+        },
+        {
+          "answer": "36",
+          "feedback": "Check 52 − 17 carefully."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Two tables both include the pair (6, 24). Table A follows a multiplying rule, and Table B follows an adding rule. When x = 15, how much larger is y in Table A than y in Table B?",
+      "kind": "numeric",
+      "answer": "27",
+      "hints": [
+        "Use (6, 24) to write both rules: y = kx for Table A, and y = x + c for Table B.",
+        "Find y when x = 15 in Table A (y = 4x) and in Table B (y = x + 18), then subtract."
+      ],
+      "solution": [
+        "Table A (multiplying): 24 ÷ 6 = 4, so y = 4x. At x = 15, y = 4 × 15 = 60.",
+        "Table B (adding): 24 − 6 = 18, so y = x + 18. At x = 15, y = 15 + 18 = 33.",
+        "Difference: 60 − 33 = 27."
+      ],
+      "wrong": [
+        {
+          "answer": "60",
+          "feedback": "60 is the value of y in Table A when x = 15. Remember to also find y in Table B and subtract."
+        },
+        {
+          "answer": "33",
+          "feedback": "33 is the value of y in Table B when x = 15. Subtract it from Table A's y value."
+        },
+        {
+          "answer": "14",
+          "feedback": "Check Table B's constant difference: 24 − 6 = 18, not 4."
+        }
+      ]
+    }
+  ]
+}

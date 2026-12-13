@@ -1,0 +1,717 @@
+{
+  "version": 2,
+  "skill_id": "6.sequences",
+  "title": "Number Sequences",
+  "hook": "In a video game, you earn 5 gold coins on Level 1, 9 coins on Level 2, 13 coins on Level 3, and 17 coins on Level 4. Meanwhile, a magic lily pad doubles in size every day: 3 square inches on Day 1, 6 on Day 2, and 12 on Day 3. How can you jump straight to Level 20 without writing out all twenty levels—and how can you tell a doubling or tripling sequence from an adding one?",
+  "goal": "I can extend arithmetic sequences and doubling or tripling sequences, describe the rule, and find a term far along like the 20th term.",
+  "vocabulary": [
+    {
+      "term": "sequence",
+      "meaning": "an ordered list of numbers that follows a steady pattern rule",
+      "example": "4, 9, 14, 19, … is a sequence where each number is 5 more than the one before it."
+    },
+    {
+      "term": "term",
+      "meaning": "each individual number in a sequence, named by its position (1st term, 2nd term, 3rd term, …)",
+      "example": "In 5, 9, 13, 17, …, the 1st term is 5 and the 3rd term is 13."
+    },
+    {
+      "term": "arithmetic sequence",
+      "meaning": "a sequence made by adding (or subtracting) the same constant number to go from one term to the next",
+      "example": "5, 9, 13, 17, … is arithmetic because you add 4 each step."
+    },
+    {
+      "term": "multiplying sequence",
+      "meaning": "a sequence made by multiplying by the same constant factor (such as 2 or 3) to go from one term to the next",
+      "example": "3, 6, 12, 24, … is a doubling sequence because you multiply by 2 each step."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Pattern A starts at 0 (1st term = 0) and adds 4 each time: 0, 4, 8, … Pattern B starts at 0 (1st term = 0) and adds 12 each time: 0, 12, 24, … What is the 4th term of Pattern B?",
+      "kind": "numeric",
+      "answer": "36",
+      "hints": [
+        "Continue Pattern B from 24 by adding 12 one more time.",
+        "Check: 1st term = 0, 2nd term = 12, 3rd term = 24, 4th term = 24 + 12."
+      ],
+      "solution": [
+        "Pattern B adds 12 each step: 0, 12, 24, 36.",
+        "The 4th term is 36 (which is 3 times Pattern A's 4th term, 12)."
+      ],
+      "wrong": [
+        {
+          "answer": "48",
+          "feedback": "48 is the 5th term! Remember the 1st term is 0, so count: 1st = 0, 2nd = 12, 3rd = 24, 4th = ?"
+        },
+        {
+          "answer": "12",
+          "feedback": "12 is the 4th term of Pattern A (0, 4, 8, 12). The question asks for Pattern B."
+        }
+      ]
+    },
+    {
+      "question": "A bike rental shop charges $12 per hour, modeled by c = 12h. Which is the independent variable?",
+      "kind": "multiple_choice",
+      "choices": [
+        "h (number of hours)",
+        "c (total cost)",
+        "12 (dollars per hour)",
+        "Both c and h"
+      ],
+      "answer": "h (number of hours)",
+      "hints": [
+        "Ask: which quantity depends on the other?",
+        "Your total cost depends on how many hours you rent the bike."
+      ],
+      "solution": [
+        "Total cost c depends on the number of hours h.",
+        "So h (number of hours) is the independent variable."
+      ],
+      "wrong": [
+        {
+          "answer": "c (total cost)",
+          "feedback": "Total cost c is the dependent variable (output)—it depends on the hours."
+        },
+        {
+          "answer": "12 (dollars per hour)",
+          "feedback": "12 is a fixed rate, not a variable."
+        },
+        {
+          "answer": "Both c and h",
+          "feedback": "Only one variable is independent (the input); the other is dependent (the output)."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Adding and subtracting sequences (arithmetic)",
+      "read": [
+        "When you look at a list of numbers, start by checking **how much changes from one term to the next**: subtract **next term − previous term** across at least two pairs.",
+        "If the change is the exact same number every step, you have an **arithmetic sequence**. When terms go up, you **add** a constant; when terms go down, you **subtract** a constant.",
+        "To describe the rule clearly so anyone could build your exact sequence, always state **two things**: **where it starts** and **what happens each step** (for example, \"Start at 7, add 5\")."
+      ],
+      "model": {
+        "caption": "Increasing and decreasing arithmetic sequences",
+        "rows": [
+          ["Sequence", "Check next − previous", "Rule"],
+          ["7, 12, 17, 22, 27, …", "12 − 7 = 5; 17 − 12 = 5", "Start at 7, add 5"],
+          ["50, 44, 38, 32, 26, …", "44 − 50 = -6; 38 − 44 = -6", "Start at 50, subtract 6"]
+        ]
+      },
+      "example": {
+        "problem": "Describe the rule and find the next two terms of 42, 35, 28, 21, …",
+        "steps": [
+          {
+            "say": "Check the change between the first two terms: 42 down to 35 is a drop of 7 (35 − 42 = -7).",
+            "why": "Finding next − previous shows whether the sequence increases or decreases."
+          },
+          {
+            "say": "Check the next pairs: 35 − 7 = 28, and 28 − 7 = 21. ✓",
+            "why": "Checking at least two pairs confirms the step stays constant."
+          },
+          {
+            "say": "Describe the rule: Start at 42, subtract 7.",
+            "why": "A complete rule names both the 1st term and the constant step."
+          },
+          {
+            "say": "Find the next two terms: 21 − 7 = 14, and 14 − 7 = 7.",
+            "why": "Apply the same −7 step twice past 21."
+          }
+        ],
+        "answer": "Start at 42, subtract 7; next two terms: 14, 7"
+      },
+      "try_it": [
+        {
+          "question": "Which rule describes the sequence 8, 15, 22, 29, …?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Start at 8, add 7",
+            "Start at 7, add 8",
+            "Start at 8, multiply by 2",
+            "Start at 8, add 6"
+          ],
+          "answer": "Start at 8, add 7",
+          "hints": [
+            "Look at the 1st term to see where the sequence starts.",
+            "Subtract 15 − 8 and 22 − 15 to find the constant step."
+          ],
+          "solution": [
+            "The 1st term is 8.",
+            "15 − 8 = 7, 22 − 15 = 7, and 29 − 22 = 7.",
+            "So the rule is: Start at 8, add 7."
+          ],
+          "wrong": [
+            {
+              "answer": "Start at 7, add 8",
+              "feedback": "The starting number and step are swapped! The 1st term in the list is 8, not 7."
+            },
+            {
+              "answer": "Start at 8, multiply by 2",
+              "feedback": "8 × 2 = 16, not 15—and 15 × 2 = 30, not 22. Check subtracting next − previous."
+            },
+            {
+              "answer": "Start at 8, add 6",
+              "feedback": "Check 8 + 6 = 14, while the 2nd term is 15. Subtract 15 − 8 again."
+            }
+          ]
+        },
+        {
+          "question": "What is the 6th term of the sequence 64, 57, 50, 43, …?",
+          "kind": "numeric",
+          "answer": "29",
+          "hints": [
+            "Find how much decreases each step: 64 to 57, 57 to 50.",
+            "43 is the 4th term. Subtract 7 twice to reach the 5th and 6th terms."
+          ],
+          "solution": [
+            "Each step subtracts 7 (64 − 57 = 7, 57 − 50 = 7).",
+            "5th term: 43 − 7 = 36.",
+            "6th term: 36 − 7 = 29."
+          ],
+          "wrong": [
+            {
+              "answer": "36",
+              "feedback": "36 is the 5th term. Subtract 7 one more time to get the 6th term."
+            },
+            {
+              "answer": "22",
+              "feedback": "22 is the 7th term—you subtracted 7 three times after 43 instead of twice."
+            }
+          ]
+        }
+      ],
+      "mentor": "Remember: a rule always needs two pieces—where you start and how you move. Without the starting number, 'add 7' could give dozens of different lists!"
+    },
+    {
+      "heading": "Doubling and tripling sequences",
+      "read": [
+        "What if subtracting next − previous gives **different** numbers each time? Look at `4, 8, 16, 32, …`: the gaps are `+4`, `+8`, `+16`, so it is NOT an arithmetic sequence.",
+        "When adding fails, divide **next term ÷ previous term** across at least two pairs: `8 ÷ 4 = 2`, `16 ÷ 8 = 2`, `32 ÷ 16 = 2`. Multiplying by `2` every step makes a **doubling sequence**; multiplying by `3` every step makes a **tripling sequence**.",
+        "Watch out! Two sequences can share their first two numbers—like `4, 8, 12, 16, …` (add 4) and `4, 8, 16, 32, …` (multiply by 2)—so always check **at least three terms** before naming the rule!"
+      ],
+      "model": {
+        "caption": "Same first two terms, completely different rules",
+        "rows": [
+          ["Sequence", "Check gaps (next − prev)", "Check ratios (next ÷ prev)", "Rule"],
+          ["4, 8, 12, 16, …", "4, 4, 4 (constant)", "2, 1.5, 1.33… (changes)", "Start at 4, add 4"],
+          ["4, 8, 16, 32, …", "4, 8, 16 (changes)", "2, 2, 2 (constant)", "Start at 4, multiply by 2 (doubling)"]
+        ]
+      },
+      "example": {
+        "problem": "Decide whether 2, 6, 18, 54, … is an adding or multiplying sequence, describe the rule, and find the 6th term.",
+        "steps": [
+          {
+            "say": "Check differences first: 6 − 2 = 4, while 18 − 6 = 12.",
+            "why": "Since 4 and 12 are unequal, it is not an adding sequence."
+          },
+          {
+            "say": "Check ratios (next ÷ previous): 6 ÷ 2 = 3, 18 ÷ 6 = 3, and 54 ÷ 18 = 3.",
+            "why": "Every term is 3 times the previous term—a tripling sequence."
+          },
+          {
+            "say": "Describe the rule: Start at 2, multiply by 3.",
+            "why": "State both the 1st term (2) and the constant multiplier (3)."
+          },
+          {
+            "say": "Extend from the 4th term (54) to the 6th term: 5th term = 54 × 3 = 162; 6th term = 162 × 3 = 486.",
+            "why": "Multiply by 3 twice to move two steps past the 4th term."
+          }
+        ],
+        "answer": "Multiplying sequence (Start at 2, multiply by 3); 6th term is 486"
+      },
+      "try_it": [
+        {
+          "question": "Which rule describes the sequence 5, 10, 20, 40, …?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Start at 5, multiply by 2",
+            "Start at 5, add 5",
+            "Start at 2, multiply by 5",
+            "Start at 5, multiply by 3"
+          ],
+          "answer": "Start at 5, multiply by 2",
+          "hints": [
+            "Check differences: 10 − 5 = 5, while 20 − 10 = 10 (not constant).",
+            "Divide 10 ÷ 5 and 20 ÷ 10."
+          ],
+          "solution": [
+            "10 ÷ 5 = 2, 20 ÷ 10 = 2, and 40 ÷ 20 = 2.",
+            "The 1st term is 5, and each step multiplies by 2: Start at 5, multiply by 2."
+          ],
+          "wrong": [
+            {
+              "answer": "Start at 5, add 5",
+              "feedback": "Adding 5 gives 5, 10, 15, 20—yet the 3rd term here is 20, not 15."
+            },
+            {
+              "answer": "Start at 2, multiply by 5",
+              "feedback": "Check the 1st term of the list: it starts at 5, not 2."
+            },
+            {
+              "answer": "Start at 5, multiply by 3",
+              "feedback": "5 × 3 = 15, not 10."
+            }
+          ]
+        },
+        {
+          "question": "In the tripling sequence 4, 12, 36, 108, …, what is the 6th term?",
+          "kind": "numeric",
+          "answer": "972",
+          "hints": [
+            "108 is the 4th term. Multiply by 3 to find the 5th term.",
+            "Multiply the 5th term (324) by 3 to reach the 6th term."
+          ],
+          "solution": [
+            "Each step multiplies by 3 (12 ÷ 4 = 3, 36 ÷ 12 = 3).",
+            "5th term: 108 × 3 = 324.",
+            "6th term: 324 × 3 = 972."
+          ],
+          "wrong": [
+            {
+              "answer": "324",
+              "feedback": "324 is the 5th term. Multiply by 3 one more time to get the 6th term."
+            },
+            {
+              "answer": "648",
+              "feedback": "Check carefully: you doubled 324 instead of tripling 324."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how fast doubling and tripling sequences grow! Always test at least three terms so 4, 8, … doesn't trick you."
+    },
+    {
+      "heading": "Jumping straight to the 20th term",
+      "read": [
+        "How do you find the **20th term** of `5, 9, 13, 17, …` without writing out twenty numbers? Count **how many jumps** happen between the 1st term and the term you want!",
+        "To reach the **2nd** term takes **1** jump from the 1st term. To reach the **3rd** term takes **2** jumps. To reach the **nth** term takes **`n − 1` jumps**! So for an arithmetic sequence: **`nth term = 1st term + (n − 1) × step`** (subtracting when the sequence goes down).",
+        "The same `n − 1` jump count works for doubling or tripling sequences too! To reach the 8th term from the 1st term takes `8 − 1 = 7` multiplications: `1st term × 2^7`."
+      ],
+      "model": {
+        "caption": "Counting jumps from the 1st term in 5, 9, 13, 17, … (step = +4)",
+        "rows": [
+          ["Position (n)", "Jumps from 1st term (n − 1)", "Calculation", "Term value"],
+          ["1st", "0 jumps", "5 + 0 × 4", "5"],
+          ["2nd", "1 jump", "5 + 1 × 4", "9"],
+          ["4th", "3 jumps", "5 + 3 × 4", "17"],
+          ["20th", "19 jumps", "5 + 19 × 4 = 5 + 76", "81"]
+        ]
+      },
+      "example": {
+        "problem": "A theater club arranges chairs in rows: Row 1 has 14 chairs, Row 2 has 20 chairs, Row 3 has 26 chairs, and Row 4 has 32 chairs. How many chairs are in Row 25?",
+        "steps": [
+          {
+            "say": "Find the 1st term and the constant step: 1st term = 14, step = 20 − 14 = 6.",
+            "why": "Check Row 3 and Row 4 too: 26 − 20 = 6 and 32 − 26 = 6. ✓"
+          },
+          {
+            "say": "Count the jumps from Row 1 to Row 25: 25 − 1 = 24 jumps.",
+            "why": "Row 1 already exists, so it takes 24 steps of +6 to reach Row 25."
+          },
+          {
+            "say": "Multiply jumps by the step: 24 × 6 = 144.",
+            "why": "Row 25 has 144 more chairs than Row 1."
+          },
+          {
+            "say": "Add to the 1st term: 14 + 144 = 158 chairs.",
+            "why": "Start at Row 1's 14 chairs and add all 24 jumps."
+          }
+        ],
+        "answer": "158 chairs"
+      },
+      "try_it": [
+        {
+          "question": "What is the 20th term of the arithmetic sequence 7, 12, 17, 22, …?",
+          "kind": "numeric",
+          "answer": "102",
+          "hints": [
+            "The 1st term is 7, and each step adds 5.",
+            "To go from the 1st term to the 20th term takes 19 jumps (not 20): compute 7 + 19 × 5."
+          ],
+          "solution": [
+            "1st term = 7, constant step = +5.",
+            "Number of jumps to the 20th term: 20 − 1 = 19.",
+            "20th term = 7 + 19 × 5 = 7 + 95 = 102."
+          ],
+          "wrong": [
+            {
+              "answer": "107",
+              "feedback": "107 is the 21st term (7 + 20 × 5). From the 1st term to the 20th term is 19 jumps, not 20."
+            },
+            {
+              "answer": "95",
+              "feedback": "95 is only the 19 jumps (19 × 5). Remember to add the 1st term (7)!"
+            }
+          ]
+        },
+        {
+          "question": "A science lab starts with 3 bacteria on Hour 1, 6 on Hour 2, 12 on Hour 3, and keeps doubling each hour. How many bacteria are there on Hour 8?",
+          "kind": "numeric",
+          "answer": "384",
+          "hints": [
+            "From Hour 1 to Hour 8 is 7 doublings (8 − 1 = 7).",
+            "Multiply 3 by 2 seven times (note 2^7 = 128)."
+          ],
+          "solution": [
+            "Hour 1 = 3, and the number doubles each hour.",
+            "From Hour 1 to Hour 8 takes 8 − 1 = 7 doublings.",
+            "2^7 = 128, so Hour 8 = 3 × 128 = 384 bacteria."
+          ],
+          "wrong": [
+            {
+              "answer": "768",
+              "feedback": "768 is Hour 9 (8 doublings). From Hour 1 to Hour 8 is 7 doublings."
+            },
+            {
+              "answer": "192",
+              "feedback": "192 is Hour 7 (6 doublings). Double one more time for Hour 8."
+            }
+          ]
+        }
+      ],
+      "mentor": "The biggest pitfall in sequence shortcuts is doing n jumps instead of n − 1 jumps. Test your shortcut on the 2nd or 3rd term first to be 100% sure!"
+    }
+  ],
+  "mistake": {
+    "problem": "Tyler found the 20th term of the sequence 6, 10, 14, 18, …",
+    "work": [
+      "The 1st term is 6, and each step adds 4.",
+      "For the 20th term, add 4 twenty times: 6 + 20 × 4.",
+      "6 + 80 = 86."
+    ],
+    "what_went_wrong": "Tyler took 20 jumps starting from the 1st term, which lands on the 21st term instead of the 20th term! Remember: the 1st term takes 0 jumps, the 2nd takes 1 jump, and the 20th takes 19 jumps.",
+    "fix": "Use n − 1 = 19 jumps: 6 + 19 × 4 = 6 + 76 = 82. (You can double-check on the 4th term: 6 + 3 × 4 = 18. ✓)"
+  },
+  "summary": [
+    "Check differences first (next − previous): if the change is constant, it is an arithmetic sequence; if the ratio (next ÷ previous) is constant, it is a multiplying sequence (like doubling or tripling).",
+    "Always include both the 1st term and the step in your rule (for example, 'Start at 5, multiply by 3').",
+    "To jump to the nth term of an arithmetic sequence, take n − 1 jumps from the 1st term: 1st term + (n − 1) × step."
+  ],
+  "faith": "From sunflower spirals to snowflakes, creation is filled with reliable patterns you can describe with math. God is a God of order, not confusion (1 Corinthians 14:33).",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "What is the 7th term of the arithmetic sequence 11, 18, 25, 32, …?",
+      "kind": "numeric",
+      "answer": "53",
+      "hints": [
+        "Find the constant step: 18 − 11 = 7.",
+        "From the 1st term (11) to the 7th term is 6 jumps: 11 + 6 × 7."
+      ],
+      "solution": [
+        "Each step adds 7.",
+        "6 jumps from the 1st term: 11 + 6 × 7 = 11 + 42 = 53."
+      ],
+      "wrong": [
+        {
+          "answer": "60",
+          "feedback": "60 is the 8th term (7 jumps). To reach the 7th term from the 1st takes 6 jumps."
+        },
+        {
+          "answer": "46",
+          "feedback": "46 is the 6th term. Add one more 7 to reach the 7th term."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Which rule describes the sequence 7, 21, 63, 189, …?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Start at 7, multiply by 3",
+        "Start at 7, add 14",
+        "Start at 3, multiply by 7",
+        "Start at 7, multiply by 2"
+      ],
+      "answer": "Start at 7, multiply by 3",
+      "hints": [
+        "Check differences: 21 − 7 = 14, while 63 − 21 = 42 (not constant).",
+        "Divide 21 ÷ 7 and 63 ÷ 21."
+      ],
+      "solution": [
+        "21 ÷ 7 = 3, 63 ÷ 21 = 3, and 189 ÷ 63 = 3.",
+        "The 1st term is 7, so the rule is: Start at 7, multiply by 3."
+      ],
+      "wrong": [
+        {
+          "answer": "Start at 7, add 14",
+          "feedback": "Adding 14 works from 7 to 21, yet 21 + 14 = 35, not 63."
+        },
+        {
+          "answer": "Start at 3, multiply by 7",
+          "feedback": "Look at the 1st term: the list begins with 7, not 3."
+        },
+        {
+          "answer": "Start at 7, multiply by 2",
+          "feedback": "7 × 2 = 14, not 21."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "What is the 20th term of the arithmetic sequence 9, 15, 21, 27, …?",
+      "kind": "numeric",
+      "answer": "123",
+      "hints": [
+        "The 1st term is 9, and each step adds 6.",
+        "Take 19 jumps from the 1st term: 9 + 19 × 6."
+      ],
+      "solution": [
+        "1st term = 9, constant step = +6.",
+        "Jumps to the 20th term: 20 − 1 = 19.",
+        "20th term = 9 + 19 × 6 = 9 + 114 = 123."
+      ],
+      "wrong": [
+        {
+          "answer": "129",
+          "feedback": "129 is the 21st term (20 jumps). From the 1st term to the 20th term takes 19 jumps."
+        },
+        {
+          "answer": "114",
+          "feedback": "114 is 19 × 6—don't forget to add the 1st term (9)!"
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "What is the 15th term of the decreasing sequence 100, 94, 88, 82, …?",
+      "kind": "numeric",
+      "answer": "16",
+      "hints": [
+        "Find how much decreases each step: 100 − 94 = 6.",
+        "From the 1st term to the 15th term is 14 jumps down: 100 − 14 × 6."
+      ],
+      "solution": [
+        "1st term = 100, and each step subtracts 6.",
+        "Jumps to the 15th term: 15 − 1 = 14.",
+        "15th term = 100 − 14 × 6 = 100 − 84 = 16."
+      ],
+      "wrong": [
+        {
+          "answer": "10",
+          "feedback": "That uses 15 jumps down, which goes one step past the 15th term. Use 14 jumps from 100 instead."
+        },
+        {
+          "answer": "22",
+          "feedback": "22 is the 14th term (13 jumps down). Subtract one more 6."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A bookstore builds book stacks for a display: Stack 1 has 8 books, Stack 2 has 11 books, Stack 3 has 14 books, and Stack 4 has 17 books. If the pattern continues, how many books are in Stack 25?",
+      "kind": "numeric",
+      "answer": "80",
+      "hints": [
+        "Each stack has 3 more books than the stack before it.",
+        "From Stack 1 to Stack 25 is 24 jumps of +3: 8 + 24 × 3."
+      ],
+      "solution": [
+        "1st stack = 8 books, step = +3 books.",
+        "Jumps from Stack 1 to Stack 25: 25 − 1 = 24.",
+        "Stack 25 = 8 + 24 × 3 = 8 + 72 = 80 books."
+      ],
+      "wrong": [
+        {
+          "answer": "83",
+          "feedback": "83 uses 25 jumps from Stack 1 (that's Stack 26). Use 24 jumps."
+        },
+        {
+          "answer": "72",
+          "feedback": "72 is 24 × 3—remember to add the 8 books in Stack 1."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A school club puts $5 in a fundraiser jar on Day 1, and the amount doubles each day: $5 on Day 1, $10 on Day 2, $20 on Day 3, and so on. On Day 6, the club uses $45 of that day's jar amount for posters. How many dollars from Day 6's jar are left?",
+      "kind": "numeric",
+      "answer": "115",
+      "hints": [
+        "First find the amount in the jar on Day 6 (5 doublings from Day 1).",
+        "Double step by step: Day 4 = 40, Day 5 = 80, Day 6 = 160. Now subtract the $45 spent."
+      ],
+      "solution": [
+        "Jar amounts: Day 1 = $5, Day 2 = $10, Day 3 = $20, Day 4 = $40, Day 5 = $80, Day 6 = $160.",
+        "Subtract $45 spent on posters: 160 − 45 = $115 left."
+      ],
+      "wrong": [
+        {
+          "answer": "160",
+          "feedback": "160 is the total in the jar on Day 6 before spending $45 on posters."
+        },
+        {
+          "answer": "35",
+          "feedback": "35 comes from Day 5 ($80 − $45). Check Day 6 by doubling $80 first."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A hiker walks back toward a trailhead, passing mile markers 12, 9.5, 7, 4.5, … What is the 5th number in this sequence?",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "Find how many miles decrease between each marker: 12 − 9.5 = 2.5.",
+        "Subtract 2.5 from the 4th marker (4.5)."
+      ],
+      "solution": [
+        "Each step subtracts 2.5 (12 − 2.5 = 9.5, 9.5 − 2.5 = 7, 7 − 2.5 = 4.5).",
+        "5th number: 4.5 − 2.5 = 2."
+      ],
+      "wrong": [
+        {
+          "answer": "2.5",
+          "feedback": "2.5 is the step size subtracted each time, not the 5th term itself."
+        },
+        {
+          "answer": "1.5",
+          "feedback": "Check 4.5 − 2.5 carefully: subtract both the ones digits and the tenths digits."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Sequence A (2, 6, 10, 14, …) and Sequence B (2, 6, 18, 54, …) start with the exact same first two numbers. Why do their 4th terms turn out so different?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Sequence A adds 4 each step, while Sequence B multiplies by 3 each step.",
+        "Sequence A multiplies by 3 each step, while Sequence B adds 4 each step.",
+        "Sequence B forgot to include the number 10.",
+        "Sequence A decreases after the 2nd term."
+      ],
+      "answer": "Sequence A adds 4 each step, while Sequence B multiplies by 3 each step.",
+      "hints": [
+        "Compare 6 to 10 in Sequence A, and 6 to 18 in Sequence B.",
+        "Which sequence uses a constant difference (+4) and which uses a constant multiplier (×3)?"
+      ],
+      "solution": [
+        "In Sequence A, 6 − 2 = 4, 10 − 6 = 4, 14 − 10 = 4 (adds 4 each step).",
+        "In Sequence B, 6 ÷ 2 = 3, 18 ÷ 6 = 3, 54 ÷ 18 = 3 (multiplies by 3 each step)."
+      ],
+      "wrong": [
+        {
+          "answer": "Sequence A multiplies by 3 each step, while Sequence B adds 4 each step.",
+          "feedback": "Look closely at the 3rd terms: Sequence A goes to 10 (6 + 4), while Sequence B goes to 18 (6 × 3)."
+        },
+        {
+          "answer": "Sequence B forgot to include the number 10.",
+          "feedback": "Sequence B follows a multiplying rule (× 3), so 10 isn't part of its pattern."
+        },
+        {
+          "answer": "Sequence A decreases after the 2nd term.",
+          "feedback": "2, 6, 10, 14 keeps increasing by 4 each step."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "To find the 30th term of 4, 9, 14, 19, …, Mia computed 4 + 30 × 5 = 154. What mistake did Mia make?",
+      "kind": "multiple_choice",
+      "choices": [
+        "She took 30 jumps instead of 29 jumps from the 1st term, finding the 31st term instead.",
+        "She used 5 as the step, even though the sequence adds 4 each time.",
+        "She forgot to add the 1st term (4).",
+        "She should have multiplied 4 × 30 instead of adding."
+      ],
+      "answer": "She took 30 jumps instead of 29 jumps from the 1st term, finding the 31st term instead.",
+      "hints": [
+        "Count how many jumps are needed to go from the 1st term to the 30th term.",
+        "Test Mia's formula on the 2nd term: does 4 + 2 × 5 give 9?"
+      ],
+      "solution": [
+        "Going from the 1st term to the nth term takes n − 1 jumps.",
+        "For the 30th term, Mia needed 30 − 1 = 29 jumps (4 + 29 × 5 = 149), not 30 jumps."
+      ],
+      "wrong": [
+        {
+          "answer": "She used 5 as the step, even though the sequence adds 4 each time.",
+          "feedback": "Check 9 − 4 = 5 and 14 − 9 = 5: the step IS 5 (4 is the 1st term)."
+        },
+        {
+          "answer": "She forgot to add the 1st term (4).",
+          "feedback": "She did include 4 + ... in her expression; look at how many times she multiplied by 5."
+        },
+        {
+          "answer": "She should have multiplied 4 × 30 instead of adding.",
+          "feedback": "This sequence is arithmetic (+5 each step), not a multiplying sequence."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Pattern X starts at 0 (1st term = 0) and adds 5 each time. Pattern Y starts at 0 (1st term = 0) and adds 15 each time. What is the 6th term of Pattern Y?",
+      "kind": "numeric",
+      "answer": "75",
+      "hints": [
+        "List Pattern Y starting at 0 (1st term): 0, 15, 30, …",
+        "From the 1st term (0) to the 6th term is 5 jumps of +15."
+      ],
+      "solution": [
+        "Pattern Y: 0 (1st), 15 (2nd), 30 (3rd), 45 (4th), 60 (5th), 75 (6th).",
+        "The 6th term is 75 (3 times Pattern X's 6th term, 25)."
+      ],
+      "wrong": [
+        {
+          "answer": "90",
+          "feedback": "90 is the 7th term! Remember the 1st term is 0, so the 6th term takes 5 additions of 15."
+        },
+        {
+          "answer": "25",
+          "feedback": "25 is the 6th term of Pattern X. Pattern Y adds 15 each time (3 times as much)."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A kayak rental follows the equation c = 14h + 8, where h is hours and c is total cost in dollars. What is the total cost c when h = 5 hours?",
+      "kind": "numeric",
+      "answer": "78",
+      "hints": [
+        "Replace h with 5 in c = 14h + 8.",
+        "Multiply 14 × 5 first, then add 8."
+      ],
+      "solution": [
+        "c = 14(5) + 8",
+        "14 × 5 = 70, and 70 + 8 = 78."
+      ],
+      "wrong": [
+        {
+          "answer": "70",
+          "feedback": "70 is 14 × 5, before adding the extra $8."
+        },
+        {
+          "answer": "27",
+          "feedback": "14h means 14 × h, not 14 + h. Multiply 14 by 5 before adding 8."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "In an arithmetic sequence, the 1st term is 6 and the 5th term is 34. What is the 20th term of this sequence?",
+      "kind": "numeric",
+      "answer": "139",
+      "hints": [
+        "How many jumps separate the 1st term from the 5th term? 5 − 1 = 4 equal jumps.",
+        "Divide the total jump (34 − 6 = 28) by 4 to find each step, then use 19 jumps from 6 to reach the 20th term."
+      ],
+      "solution": [
+        "From the 1st term to the 5th term is 5 − 1 = 4 equal jumps.",
+        "Total change: 34 − 6 = 28, so each step adds 28 ÷ 4 = 7.",
+        "20th term = 6 + (20 − 1) × 7 = 6 + 19 × 7 = 6 + 133 = 139."
+      ],
+      "wrong": [
+        {
+          "answer": "146",
+          "feedback": "146 is the 21st term (20 jumps). From the 1st term to the 20th term takes 19 jumps."
+        },
+        {
+          "answer": "106",
+          "feedback": "Check the step size: from the 1st term to the 5th term is 4 jumps (not 5), so divide 28 by 4."
+        }
+      ]
+    }
+  ]
+}
