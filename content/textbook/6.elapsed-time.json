@@ -1,0 +1,721 @@
+{
+  "version": 2,
+  "skill_id": "6.elapsed-time",
+  "title": "Elapsed time",
+  "hook": "Your Saturday band rehearsal starts at 10:45 a.m. and ends at 1:20 p.m., and later your family drives from 9:40 p.m. to 1:05 a.m. Subtracting clock times like regular numbers gives strange results because an hour has 60 minutes, not 100. How do you find elapsed time—or work forward and backward to a start or end time—across hours, noon, and midnight?",
+  "goal": "I can find elapsed time in minutes or hours and minutes across hours, noon, and midnight, and find a missing start or end time.",
+  "vocabulary": [
+    {
+      "term": "elapsed time",
+      "meaning": "the amount of time that passes between a start time and an end time",
+      "example": "From 2:15 p.m. to 3:05 p.m., the elapsed time is 50 minutes."
+    },
+    {
+      "term": "a.m.",
+      "meaning": "times from midnight (12:00 a.m.) up to, but not including, noon (12:00 p.m.)",
+      "example": "Morning homeroom starts at 8:10 a.m."
+    },
+    {
+      "term": "p.m.",
+      "meaning": "times from noon (12:00 p.m.) up to, but not including, midnight (12:00 a.m.)",
+      "example": "After-school soccer practice ends at 5:30 p.m."
+    },
+    {
+      "term": "noon and midnight",
+      "meaning": "the two 12:00 clock marks where a.m. and p.m. switch; noon is 12:00 p.m. and midnight is 12:00 a.m.",
+      "example": "Counting from 11:40 a.m. to 12:15 p.m. crosses noon (12:00 p.m.)."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Convert 3 hours to minutes. (1 hour = 60 minutes)",
+      "kind": "numeric",
+      "answer": "180",
+      "hints": [
+        "Each whole hour has 60 minutes, so multiply 3 by 60.",
+        "Count by 60s three times: 60, 120, …"
+      ],
+      "solution": [
+        "1 hour = 60 minutes",
+        "3 × 60 = 180 minutes"
+      ],
+      "wrong": [
+        {
+          "answer": "300",
+          "feedback": "There are 60 minutes in 1 hour, not 100. Multiply 3 by 60."
+        },
+        {
+          "answer": "63",
+          "feedback": "Multiply the number of hours by 60 instead of adding 3 + 60."
+        }
+      ]
+    },
+    {
+      "question": "A water bottle holds 1.5 liters. How many milliliters does it hold? (1 liter = 1,000 milliliters)",
+      "kind": "numeric",
+      "answer": "1500",
+      "hints": [
+        "Liters are larger than milliliters, so multiply 1.5 by 1,000.",
+        "1 liter is 1,000 milliliters, and 0.5 liter is half of 1,000."
+      ],
+      "solution": [
+        "1.5 × 1,000 = 1,500 milliliters."
+      ],
+      "wrong": [
+        {
+          "answer": "150",
+          "feedback": "There are 1,000 milliliters in 1 liter, not 100. Multiply 1.5 by 1,000."
+        },
+        {
+          "answer": "15",
+          "feedback": "Multiplying by 1,000 moves the decimal point three places to the right, not one."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Jump to the next whole hour",
+      "read": [
+        "Because 1 hour equals **60 minutes**, subtracting clock times like whole numbers (`510 − 345`) fails. Regular subtraction borrows 100 at a time, while clocks trade at 60.",
+        "Instead, **bridge to the next whole hour** along a mental time line. First jump from the start time to the next `:00` hour. Next jump by whole hours to the end hour. Then jump the leftover minutes.",
+        "Finally, add all your jumps together. If a question asks for the elapsed time **in minutes**, multiply each whole hour by `60` and add the minutes."
+      ],
+      "model": {
+        "caption": "Bridging from 2:35 p.m. to 5:10 p.m.",
+        "rows": [
+          ["Step", "From → To", "Time added"],
+          ["1. Reach the next hour", "2:35 p.m. → 3:00 p.m.", "25 minutes (60 − 35)"],
+          ["2. Jump whole hours", "3:00 p.m. → 5:00 p.m.", "2 hours (120 minutes)"],
+          ["3. Add leftover minutes", "5:00 p.m. → 5:10 p.m.", "10 minutes"],
+          ["Total", "2:35 p.m. → 5:10 p.m.", "2 hours 35 minutes = 155 minutes"]
+        ]
+      },
+      "example": {
+        "problem": "A science fair setup runs from 1:42 p.m. to 4:15 p.m. How many minutes is that?",
+        "steps": [
+          {
+            "say": "Jump from 1:42 p.m. to 2:00 p.m.: 60 − 42 = 18 minutes.",
+            "why": "Reaching the next whole hour gives you a clean starting point for counting hours."
+          },
+          {
+            "say": "Jump from 2:00 p.m. to 4:00 p.m.: 2 hours = 2 × 60 = 120 minutes.",
+            "why": "Converting whole hours to minutes lets you add all parts in the same unit."
+          },
+          {
+            "say": "Jump from 4:00 p.m. to 4:15 p.m.: 15 minutes.",
+            "why": "Include the remaining minutes past 4:00 p.m."
+          },
+          {
+            "say": "Add the three chunks: 18 + 120 + 15 = 153 minutes.",
+            "why": "Putting all jumps together gives the total elapsed time in minutes."
+          }
+        ],
+        "answer": "153 minutes (2 hours 33 minutes)"
+      },
+      "try_it": [
+        {
+          "question": "A robotics workshop starts at 3:45 p.m. and ends at 5:20 p.m. How many minutes long is the workshop?",
+          "kind": "numeric",
+          "answer": "95",
+          "hints": [
+            "Jump from 3:45 p.m. to 4:00 p.m. first, then count to 5:00 p.m., then to 5:20 p.m.",
+            "The three jumps are 15 minutes, 1 hour (60 minutes), and 20 minutes."
+          ],
+          "solution": [
+            "3:45 p.m. → 4:00 p.m. = 15 minutes",
+            "4:00 p.m. → 5:00 p.m. = 60 minutes",
+            "5:00 p.m. → 5:20 p.m. = 20 minutes",
+            "Total: 15 + 60 + 20 = 95 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "175",
+              "feedback": "Subtracting 520 − 345 uses 100 minutes per hour instead of 60. Try jumping to 4:00 p.m. first."
+            },
+            {
+              "answer": "145",
+              "feedback": "Wait: 3:45 to 5:20 is less than 2 hours because 20 is earlier in the hour than 45. Jump to 4:00 p.m., then 5:00 p.m., then 5:20 p.m."
+            }
+          ]
+        },
+        {
+          "question": "A piano recital starts at 6:28 p.m. and ends at 8:05 p.m. How many minutes does it last?",
+          "kind": "numeric",
+          "answer": "97",
+          "hints": [
+            "How many minutes are left in the 6 o'clock hour from 6:28 to 7:00?",
+            "Add 32 minutes (6:28 to 7:00), 60 minutes (7:00 to 8:00), and 5 minutes (8:00 to 8:05)."
+          ],
+          "solution": [
+            "6:28 p.m. → 7:00 p.m. = 60 − 28 = 32 minutes",
+            "7:00 p.m. → 8:00 p.m. = 60 minutes",
+            "8:00 p.m. → 8:05 p.m. = 5 minutes",
+            "Total: 32 + 60 + 5 = 97 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "177",
+              "feedback": "Subtracting 805 − 628 treats each hour as 100 minutes. An hour has 60 minutes."
+            },
+            {
+              "answer": "143",
+              "feedback": "Check the hours: 6:28 to 8:05 is less than 2 hours (8:28 would be 2 hours). Bridge through 7:00 p.m. and 8:00 p.m."
+            }
+          ]
+        }
+      ],
+      "mentor": "Making a stop at the next `:00` hour keeps you from ever having to borrow across 60 in your head."
+    },
+    {
+      "heading": "Crossing noon and midnight",
+      "read": [
+        "When time passes **12:00**, the clock resets from `12:59` back to `1:00`, and **a.m. and p.m. switch**.",
+        "Remember which 12:00 is which: **12:00 p.m. is noon** (when morning switches to afternoon), and **12:00 a.m. is midnight** (when night switches to early morning).",
+        "Make **12:00** one of your anchor stops on the time line! Jump to the next whole hour, jump to 12:00, jump from 12:00 to the end hour, and add the leftover minutes."
+      ],
+      "model": {
+        "caption": "Bridging across noon: 10:35 a.m. to 2:20 p.m.",
+        "rows": [
+          ["Step", "From → To", "Time added"],
+          ["1. Next whole hour", "10:35 a.m. → 11:00 a.m.", "25 minutes"],
+          ["2. Reach noon", "11:00 a.m. → 12:00 p.m.", "1 hour (60 minutes)"],
+          ["3. Past noon to end hour", "12:00 p.m. → 2:00 p.m.", "2 hours (120 minutes)"],
+          ["4. Leftover minutes", "2:00 p.m. → 2:20 p.m.", "20 minutes"],
+          ["Total", "10:35 a.m. → 2:20 p.m.", "3 hours 45 minutes = 225 minutes"]
+        ]
+      },
+      "example": {
+        "problem": "An overnight train leaves at 10:50 p.m. and arrives at 2:15 a.m. How many minutes is the trip?",
+        "steps": [
+          {
+            "say": "Jump from 10:50 p.m. to 11:00 p.m.: 60 − 50 = 10 minutes.",
+            "why": "First reach the next whole hour."
+          },
+          {
+            "say": "Jump from 11:00 p.m. to midnight (12:00 a.m.): 1 hour = 60 minutes.",
+            "why": "Use midnight as an anchor so the switch from 12 back to 1 doesn't trip you up."
+          },
+          {
+            "say": "Jump from 12:00 a.m. to 2:00 a.m.: 2 hours = 120 minutes.",
+            "why": "From 12:00 to 1:00 is 1 hour, and 1:00 to 2:00 is 1 more hour."
+          },
+          {
+            "say": "Jump from 2:00 a.m. to 2:15 a.m.: 15 minutes. Add everything: 10 + 60 + 120 + 15 = 205 minutes.",
+            "why": "Adding all four chunks gives the full trip length in minutes."
+          }
+        ],
+        "answer": "205 minutes (3 hours 25 minutes)"
+      },
+      "try_it": [
+        {
+          "question": "Morning classes run from 11:25 a.m. until lunch ends at 1:10 p.m. How many minutes is that?",
+          "kind": "numeric",
+          "answer": "105",
+          "hints": [
+            "Stop at noon (12:00 p.m.) first: how many minutes is it from 11:25 a.m. to 12:00 p.m.?",
+            "Add 35 minutes (11:25 to 12:00), 60 minutes (12:00 to 1:00), and 10 minutes (1:00 to 1:10)."
+          ],
+          "solution": [
+            "11:25 a.m. → 12:00 p.m. = 35 minutes",
+            "12:00 p.m. → 1:00 p.m. = 60 minutes",
+            "1:00 p.m. → 1:10 p.m. = 10 minutes",
+            "Total: 35 + 60 + 10 = 105 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "45",
+              "feedback": "Don't skip the hour from 12:00 p.m. to 1:00 p.m.! That adds 60 minutes."
+            },
+            {
+              "answer": "145",
+              "feedback": "Check 11:25 a.m. to 12:00 p.m.: 60 − 25 = 35 minutes, not 75."
+            }
+          ]
+        },
+        {
+          "question": "An astronomy club watches a meteor shower from 9:40 p.m. to 1:05 a.m. How many minutes did they watch?",
+          "kind": "numeric",
+          "answer": "205",
+          "hints": [
+            "Bridge from 9:40 p.m. to 10:00 p.m., then to midnight (12:00 a.m.), then to 1:05 a.m.",
+            "Count the whole hours from 10:00 p.m. to 1:00 a.m.: 10→11, 11→12, 12→1 (3 hours)."
+          ],
+          "solution": [
+            "9:40 p.m. → 10:00 p.m. = 20 minutes",
+            "10:00 p.m. → 12:00 a.m. = 2 hours = 120 minutes",
+            "12:00 a.m. → 1:05 a.m. = 1 hour 5 minutes = 65 minutes",
+            "Total: 20 + 120 + 65 = 205 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "145",
+              "feedback": "Check the whole hours from 10:00 p.m. to 1:00 a.m.: there are 3 hours (10→11→12→1), not 2."
+            },
+            {
+              "answer": "275",
+              "feedback": "9:40 p.m. to 1:05 a.m. is under 3 hours 30 minutes because 05 is earlier in the hour than 40."
+            }
+          ]
+        }
+      ],
+      "mentor": "Any time a problem crosses 12:00, write 12:00 p.m. or 12:00 a.m. right on your time line so you never lose an hour."
+    },
+    {
+      "heading": "Finding a start time or an end time",
+      "read": [
+        "What if you know how long something lasts and need the **end time** or the **start time**? First split the duration into whole hours and minutes (for example, `140 minutes = 2 hours 20 minutes`).",
+        "To find an **end time**, jump **forward** from the start time: add the whole hours first, then add the minutes. If the minutes reach `60` or more, trade `60 minutes` for `1 hour`. Switch between a.m. and p.m. whenever you pass `12:00`.",
+        "To find a **start time**, jump **backward** from the end time: count back the whole hours first, then count back the minutes—stopping at `:00` if you need to cross into the hour before."
+      ],
+      "model": {
+        "caption": "Working forward vs. working backward",
+        "rows": [
+          ["What is missing?", "Direction", "How to step"],
+          ["End time", "Forward (+)", "Start time → add hours → add minutes (trade 60 min = 1 h; flip a.m./p.m. at 12:00)"],
+          ["Start time", "Backward (−)", "End time → go back hours → go back to :00 → go back remaining minutes"]
+        ]
+      },
+      "example": {
+        "problem": "A roast needs 2 hours 35 minutes in the oven and must be ready at 1:10 p.m. When should you put it in the oven?",
+        "steps": [
+          {
+            "say": "Count back 2 hours from 1:10 p.m.: 1:10 p.m. → 12:10 p.m. → 11:10 a.m.",
+            "why": "Crossing noon (12:00) going backward switches p.m. to a.m."
+          },
+          {
+            "say": "Now count back 35 minutes from 11:10 a.m. First go back 10 minutes to reach 11:00 a.m.",
+            "why": "Stopping at 11:00 a.m. breaks the 35-minute jump into 10 minutes + 25 minutes."
+          },
+          {
+            "say": "Go back the remaining 25 minutes from 11:00 a.m.: 60 − 25 = 35, so the clock reads 10:35 a.m.",
+            "why": "Stepping back 25 minutes from an exact hour moves into the 10 o'clock hour."
+          },
+          {
+            "say": "Check forward: 10:35 a.m. + 2 hours = 12:35 p.m.; + 25 minutes = 1:00 p.m.; + 10 minutes = 1:10 p.m. ✓",
+            "why": "Counting forward from your answer confirms both the minutes and a.m./p.m."
+          }
+        ],
+        "answer": "10:35 a.m."
+      },
+      "try_it": [
+        {
+          "question": "A movie starts at 11:25 a.m. and lasts 1 hour 50 minutes. At what time does it end?",
+          "kind": "multiple_choice",
+          "choices": ["1:15 p.m.", "1:15 a.m.", "12:15 p.m.", "1:25 p.m."],
+          "answer": "1:15 p.m.",
+          "hints": [
+            "First add 1 hour to 11:25 a.m. Remember that passing 12:00 switches a.m. to p.m.",
+            "From 12:25 p.m., add 35 minutes to reach 1:00 p.m., then add the remaining 15 minutes."
+          ],
+          "solution": [
+            "11:25 a.m. + 1 hour = 12:25 p.m.",
+            "12:25 p.m. + 35 minutes = 1:00 p.m.",
+            "50 − 35 = 15 minutes left: 1:00 p.m. + 15 minutes = 1:15 p.m."
+          ],
+          "wrong": [
+            {
+              "answer": "1:15 a.m.",
+              "feedback": "Crossing noon (12:00) changes morning (a.m.) into afternoon (p.m.)."
+            },
+            {
+              "answer": "12:15 p.m.",
+              "feedback": "Adding 50 minutes to 12:25 carries into the next hour because 25 + 50 = 75 minutes, which is 1 hour 15 minutes."
+            },
+            {
+              "answer": "1:25 p.m.",
+              "feedback": "Adding 1 hour 50 minutes isn't the same as adding 2 hours. Check 25 + 50 = 75 minutes."
+            }
+          ]
+        },
+        {
+          "question": "A flight lands at 12:20 a.m. after flying for 3 hours 45 minutes. What time did the flight take off?",
+          "kind": "multiple_choice",
+          "choices": ["8:35 p.m.", "8:35 a.m.", "9:35 p.m.", "8:25 p.m."],
+          "answer": "8:35 p.m.",
+          "hints": [
+            "Count back 3 hours from 12:20 a.m.: passing midnight switches a.m. back to p.m.",
+            "From 9:20 p.m., go back 20 minutes to 9:00 p.m., then go back 25 more minutes."
+          ],
+          "solution": [
+            "12:20 a.m. − 3 hours = 9:20 p.m. (crossing midnight switches a.m. to p.m.).",
+            "9:20 p.m. − 20 minutes = 9:00 p.m.",
+            "45 − 20 = 25 minutes left: 9:00 p.m. − 25 minutes = 8:35 p.m."
+          ],
+          "wrong": [
+            {
+              "answer": "8:35 a.m.",
+              "feedback": "When you count backward past midnight (12:00 a.m.), the clock moves back into the night before (p.m.)."
+            },
+            {
+              "answer": "9:35 p.m.",
+              "feedback": "Going back 45 minutes from 9:20 p.m. crosses 9:00 p.m. into the 8 o'clock hour."
+            },
+            {
+              "answer": "8:25 p.m.",
+              "feedback": "25 minutes before 9:00 p.m. is 60 − 25 = 35 minutes past 8:00, not 25 minutes past 8:00."
+            }
+          ]
+        }
+      ],
+      "mentor": "Always check a start or end time by counting in the opposite direction—if your check lands back on the given time, you nailed it!"
+    }
+  ],
+  "mistake": {
+    "problem": "Jordan found the elapsed time from 11:45 a.m. to 2:10 p.m.",
+    "work": [
+      "11:45 a.m. to 12:00 p.m. = 100 − 45 = 55 minutes",
+      "12:00 p.m. to 2:10 p.m. = 2 hours 10 minutes",
+      "Total = 3 hours 5 minutes"
+    ],
+    "what_went_wrong": "Jordan subtracted 45 from 100 to reach 12:00 p.m., forgetting that an hour has 60 minutes, not 100.",
+    "fix": "Subtract 45 from 60: 11:45 a.m. to 12:00 p.m. is 15 minutes. Add 2 hours 10 minutes to get 2 hours 25 minutes (or 145 minutes)."
+  },
+  "summary": [
+    "Bridge to the next whole hour (`:00`) instead of subtracting clock times like base-100 numbers.",
+    "Use `12:00 p.m.` (noon) and `12:00 a.m.` (midnight) as stops on your time line, and switch a.m./p.m. whenever you cross 12:00.",
+    "To find an end time, jump forward (hours then minutes); to find a start time, jump backward and check by counting forward."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "A soccer game kicks off at 4:35 p.m. and ends at 6:15 p.m. How many minutes long is the game?",
+      "kind": "numeric",
+      "answer": "100",
+      "hints": [
+        "Jump from 4:35 p.m. to 5:00 p.m., then to 6:00 p.m., then to 6:15 p.m.",
+        "Add 25 minutes, 60 minutes, and 15 minutes."
+      ],
+      "solution": [
+        "4:35 p.m. → 5:00 p.m. = 25 minutes",
+        "5:00 p.m. → 6:00 p.m. = 60 minutes",
+        "6:00 p.m. → 6:15 p.m. = 15 minutes",
+        "Total: 25 + 60 + 15 = 100 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "180",
+          "feedback": "Subtracting 615 − 435 uses base-ten borrowing instead of 60 minutes per hour. Bridge through 5:00 p.m. and 6:00 p.m."
+        },
+        {
+          "answer": "140",
+          "feedback": "4:35 to 6:15 is less than 2 hours because 15 is before 35 in the hour. Bridge through 5:00 p.m."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A library study session runs from 10:40 a.m. to 1:25 p.m. How many minutes is the session?",
+      "kind": "numeric",
+      "answer": "165",
+      "hints": [
+        "Jump to 11:00 a.m., then to noon (12:00 p.m.), then to 1:25 p.m.",
+        "Add 20 minutes, 2 hours (120 minutes), and 25 minutes."
+      ],
+      "solution": [
+        "10:40 a.m. → 11:00 a.m. = 20 minutes",
+        "11:00 a.m. → 1:00 p.m. = 2 hours = 120 minutes",
+        "1:00 p.m. → 1:25 p.m. = 25 minutes",
+        "Total: 20 + 120 + 25 = 165 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "105",
+          "feedback": "Check the whole hours from 11:00 a.m. to 1:00 p.m.: 11→12 and 12→1 is 2 hours (120 minutes), not 1 hour."
+        },
+        {
+          "answer": "225",
+          "feedback": "10:40 to 1:25 is under 3 hours because 25 is earlier in the hour than 40."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Choir rehearsal starts at 11:35 a.m. and lasts 1 hour 50 minutes. At what time does rehearsal end?",
+      "kind": "multiple_choice",
+      "choices": ["1:25 p.m.", "1:25 a.m.", "12:25 p.m.", "1:15 p.m."],
+      "answer": "1:25 p.m.",
+      "hints": [
+        "Add 1 hour to 11:35 a.m. first, remembering to switch from a.m. to p.m. at noon.",
+        "From 12:35 p.m., add 25 minutes to reach 1:00 p.m., then add the remaining 25 minutes."
+      ],
+      "solution": [
+        "11:35 a.m. + 1 hour = 12:35 p.m.",
+        "12:35 p.m. + 25 minutes = 1:00 p.m.",
+        "50 − 25 = 25 minutes left: 1:00 p.m. + 25 minutes = 1:25 p.m."
+      ],
+      "wrong": [
+        {
+          "answer": "1:25 a.m.",
+          "feedback": "Crossing noon (12:00) switches morning (a.m.) to afternoon (p.m.)."
+        },
+        {
+          "answer": "12:25 p.m.",
+          "feedback": "35 + 50 = 85 minutes, which pushes the clock past 1:00 p.m., not back into the 12 o'clock hour."
+        },
+        {
+          "answer": "1:15 p.m.",
+          "feedback": "Check 35 + 50 = 85 minutes = 1 hour 25 minutes, added to 12:00 p.m."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A baker pulls bread out of the oven at 12:15 p.m. after baking it for 1 hour 40 minutes. At what time did the bread go into the oven?",
+      "kind": "multiple_choice",
+      "choices": ["10:35 a.m.", "10:35 p.m.", "11:35 a.m.", "10:25 a.m."],
+      "answer": "10:35 a.m.",
+      "hints": [
+        "Count back 1 hour from 12:15 p.m. Crossing noon backward switches p.m. to a.m.",
+        "From 11:15 a.m., go back 15 minutes to 11:00 a.m., then go back 25 more minutes."
+      ],
+      "solution": [
+        "12:15 p.m. − 1 hour = 11:15 a.m.",
+        "11:15 a.m. − 15 minutes = 11:00 a.m.",
+        "40 − 15 = 25 minutes left: 11:00 a.m. − 25 minutes = 10:35 a.m."
+      ],
+      "wrong": [
+        {
+          "answer": "10:35 p.m.",
+          "feedback": "Going back before noon (12:00 p.m.) puts you in the morning (a.m.), not the night (p.m.)."
+        },
+        {
+          "answer": "11:35 a.m.",
+          "feedback": "Going back 40 minutes from 11:15 a.m. crosses 11:00 a.m. into the 10 o'clock hour."
+        },
+        {
+          "answer": "10:25 a.m.",
+          "feedback": "25 minutes before 11:00 a.m. is 60 − 25 = 35 minutes past 10:00, not 25 minutes past."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A science experiment runs in two stages with a break in between. Stage 1 lasts from 11:50 a.m. to 12:35 p.m., and Stage 2 lasts from 1:10 p.m. to 2:05 p.m. How many minutes of active experiment time is that in all?",
+      "kind": "numeric",
+      "answer": "100",
+      "hints": [
+        "Find the length of Stage 1 (bridging across noon) and Stage 2 separately.",
+        "Stage 1 is 10 + 35 minutes, and Stage 2 is 50 + 5 minutes."
+      ],
+      "solution": [
+        "Stage 1: 11:50 a.m. → 12:00 p.m. = 10 min; 12:00 p.m. → 12:35 p.m. = 35 min → 45 minutes.",
+        "Stage 2: 1:10 p.m. → 2:00 p.m. = 50 min; 2:00 p.m. → 2:05 p.m. = 5 min → 55 minutes.",
+        "Total active time: 45 + 55 = 100 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "135",
+          "feedback": "It looks like you included the break from 12:35 p.m. to 1:10 p.m. Find each stage separately and add them."
+        },
+        {
+          "answer": "90",
+          "feedback": "Check Stage 2 carefully: 1:10 p.m. to 2:00 p.m. is 50 minutes, plus 5 minutes to 2:05 p.m."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A youth-group lock-in event begins at 9:45 p.m. and lasts 4 hours 35 minutes. At what time does the lock-in end?",
+      "kind": "multiple_choice",
+      "choices": ["2:20 a.m.", "2:20 p.m.", "1:20 a.m.", "2:10 a.m."],
+      "answer": "2:20 a.m.",
+      "hints": [
+        "Add 4 hours to 9:45 p.m. first, noting when you pass midnight (12:00 a.m.).",
+        "From 1:45 a.m., add 15 minutes to reach 2:00 a.m., then add the remaining 20 minutes."
+      ],
+      "solution": [
+        "9:45 p.m. + 4 hours: 10:45 p.m., 11:45 p.m., 12:45 a.m., 1:45 a.m.",
+        "1:45 a.m. + 15 minutes = 2:00 a.m.",
+        "35 − 15 = 20 minutes left: 2:00 a.m. + 20 minutes = 2:20 a.m."
+      ],
+      "wrong": [
+        {
+          "answer": "2:20 p.m.",
+          "feedback": "Passing midnight (12:00 a.m.) switches p.m. to early morning a.m."
+        },
+        {
+          "answer": "1:20 a.m.",
+          "feedback": "Adding 35 minutes to 1:45 a.m. pushes past 2:00 a.m. (45 + 35 = 80 minutes = 1 hour 20 minutes)."
+        },
+        {
+          "answer": "2:10 a.m.",
+          "feedback": "Check 45 + 35 = 80 minutes, which is 1 hour 20 minutes, not 1 hour 10 minutes."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Maya leaves home at 7:48 a.m. and reaches school at 8:32 a.m. She walked for 15 minutes and rode the bus the rest of the way. How many minutes was her bus ride?",
+      "kind": "numeric",
+      "answer": "29",
+      "hints": [
+        "First find the total elapsed time from 7:48 a.m. to 8:32 a.m. by bridging through 8:00 a.m.",
+        "Total time is 12 + 32 = 44 minutes. Now subtract the 15-minute walk."
+      ],
+      "solution": [
+        "7:48 a.m. → 8:00 a.m. = 12 minutes",
+        "8:00 a.m. → 8:32 a.m. = 32 minutes",
+        "Total trip: 12 + 32 = 44 minutes.",
+        "Bus ride: 44 − 15 = 29 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "44",
+          "feedback": "44 minutes is the whole trip from home to school. Subtract the 15 minutes she walked."
+        },
+        {
+          "answer": "69",
+          "feedback": "832 − 748 = 84 uses 100 minutes per hour instead of 60. Bridge through 8:00 a.m. first."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does subtracting `510 − 345 = 165` give the wrong number of minutes from 3:45 p.m. to 5:10 p.m.?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Standard subtraction borrows 100 for each hour, but 1 hour is 60 minutes.",
+        "You have to add 345 and 510 instead of subtracting.",
+        "3:45 p.m. and 5:10 p.m. are in different 12-hour periods.",
+        "You can only subtract clock times if both end in `:00` or `:30`."
+      ],
+      "answer": "Standard subtraction borrows 100 for each hour, but 1 hour is 60 minutes.",
+      "hints": [
+        "Think about what borrowing 1 from the 5 in 510 actually represents.",
+        "In 510 − 345, borrowing 1 from the hundreds place adds 100 to 10, not 60."
+      ],
+      "solution": [
+        "In base-ten subtraction, borrowing 1 hour (the hundreds digit) adds 100 minutes instead of 60 minutes, inflating the result by 40 minutes.",
+        "Using 60 minutes per hour gives 15 + 60 + 10 = 85 minutes (1 hour 25 minutes)."
+      ],
+      "wrong": [
+        {
+          "answer": "You have to add 345 and 510 instead of subtracting.",
+          "feedback": "Elapsed time is the difference between end and start, not the sum."
+        },
+        {
+          "answer": "3:45 p.m. and 5:10 p.m. are in different 12-hour periods.",
+          "feedback": "Both 3:45 p.m. and 5:10 p.m. are in the afternoon (p.m.)."
+        },
+        {
+          "answer": "You can only subtract clock times if both end in `:00` or `:30`.",
+          "feedback": "You can find elapsed time between any two times by bridging through whole hours."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A 2-hour-25-minute movie starts at 10:50 a.m. Which plan finds the end time accurately?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Add 2 hours to get 12:50 p.m., add 10 minutes to reach 1:00 p.m., then add 15 more minutes to get 1:15 p.m.",
+        "Add 2 hours to get 12:50 a.m., then add 25 minutes to get 1:15 a.m.",
+        "Add 2 hours to get 12:50 p.m., then write 12:75 p.m. because 50 + 25 = 75.",
+        "Add 2 hours to get 12:50 p.m., then subtract 25 minutes to get 12:25 p.m."
+      ],
+      "answer": "Add 2 hours to get 12:50 p.m., add 10 minutes to reach 1:00 p.m., then add 15 more minutes to get 1:15 p.m.",
+      "hints": [
+        "Check two things in each choice: when a.m. switches to p.m., and how minutes past 60 carry into the next hour.",
+        "Crossing noon switches a.m. to p.m., and 50 + 25 = 75 minutes crosses 1:00 p.m."
+      ],
+      "solution": [
+        "Adding 2 hours to 10:50 a.m. crosses noon, so it becomes 12:50 p.m.",
+        "Adding 10 minutes reaches 1:00 p.m., and the remaining 15 minutes reach 1:15 p.m."
+      ],
+      "wrong": [
+        {
+          "answer": "Add 2 hours to get 12:50 a.m., then add 25 minutes to get 1:15 a.m.",
+          "feedback": "Passing 12:00 noon changes morning (a.m.) to afternoon (p.m.), not a.m."
+        },
+        {
+          "answer": "Add 2 hours to get 12:50 p.m., then write 12:75 p.m. because 50 + 25 = 75.",
+          "feedback": "Minutes reset at 60, so 75 minutes trades 60 minutes for 1 hour to reach 1:15 p.m."
+        },
+        {
+          "answer": "Add 2 hours to get 12:50 p.m., then subtract 25 minutes to get 12:25 p.m.",
+          "feedback": "To find an end time, add all of the elapsed time—both hours and minutes."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A pitcher holds 2.4 liters of lemonade. How many milliliters of lemonade are in the pitcher? (1 liter = 1,000 milliliters)",
+      "kind": "numeric",
+      "answer": "2400",
+      "hints": [
+        "Multiply liters by 1,000 to convert to milliliters.",
+        "2 liters = 2,000 milliliters, and 0.4 liters = 400 milliliters."
+      ],
+      "solution": [
+        "2.4 × 1,000 = 2,400 milliliters."
+      ],
+      "wrong": [
+        {
+          "answer": "240",
+          "feedback": "There are 1,000 milliliters in a liter, not 100. Multiply 2.4 by 1,000."
+        },
+        {
+          "answer": "24",
+          "feedback": "Move the decimal point three places to the right when multiplying by 1,000."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A baker uses 3/4 pound of butter for cookies and 1 1/2 pounds of butter for cake. How many ounces of butter does she use in all? (1 pound = 16 ounces)",
+      "kind": "numeric",
+      "answer": "36",
+      "hints": [
+        "First add the pounds together: 3/4 + 1 1/2 = 2 1/4 pounds (or convert each amount to ounces first).",
+        "3/4 of 16 is 12 ounces, and 1 1/2 × 16 is 24 ounces."
+      ],
+      "solution": [
+        "Cookies: (3/4) × 16 = 12 ounces.",
+        "Cake: 1 1/2 × 16 = 16 + 8 = 24 ounces.",
+        "Total: 12 + 24 = 36 ounces."
+      ],
+      "wrong": [
+        {
+          "answer": "24",
+          "feedback": "24 ounces is only the 1 1/2 pounds for the cake. Don't forget the 3/4 pound for cookies."
+        },
+        {
+          "answer": "32",
+          "feedback": "Check 3/4 of 16: one-fourth of 16 is 4, so three-fourths is 12, not 8."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A delivery van must arrive at 1:10 a.m. Driving takes 3 hours 45 minutes, and the driver takes a 40-minute meal break on the way. What is the latest time the van can leave?",
+      "kind": "multiple_choice",
+      "choices": ["8:45 p.m.", "8:45 a.m.", "9:45 p.m.", "9:15 p.m."],
+      "answer": "8:45 p.m.",
+      "hints": [
+        "First combine the driving time and the break: 3 hours 45 minutes + 40 minutes = 4 hours 25 minutes.",
+        "Count back 4 hours from 1:10 a.m. (crossing midnight to 9:10 p.m.), then count back 25 minutes."
+      ],
+      "solution": [
+        "Total travel time: 3 h 45 min + 40 min = 3 h 85 min = 4 h 25 min.",
+        "Count back 4 hours from 1:10 a.m.: 12:10 a.m. → 11:10 p.m. → 10:10 p.m. → 9:10 p.m.",
+        "Count back 25 minutes from 9:10 p.m.: 10 min back reaches 9:00 p.m., and 15 min back reaches 8:45 p.m."
+      ],
+      "wrong": [
+        {
+          "answer": "8:45 a.m.",
+          "feedback": "Counting backward past midnight (12:00 a.m.) moves into the evening before (p.m.)."
+        },
+        {
+          "answer": "9:45 p.m.",
+          "feedback": "Check the total time: 3 h 45 min + 40 min is 4 hours 25 minutes, not 3 hours 25 minutes."
+        },
+        {
+          "answer": "9:15 p.m.",
+          "feedback": "You subtracted the driving time (3 h 45 min) and forgot the 40-minute meal break, or misadded the break."
+        }
+      ]
+    }
+  ]
+}

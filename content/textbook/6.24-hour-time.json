@@ -1,0 +1,721 @@
+{
+  "version": 2,
+  "skill_id": "6.24-hour-time",
+  "title": "12-hour and 24-hour time",
+  "hook": "At an international train station—and on airline boarding passes, hospital charts, and digital stopwatches—clocks say `14:35` or `00:20` with no `a.m.` or `p.m.` at all. A 24-hour clock counts straight from `00:00` to `23:59` so morning and evening never get confused. How do you convert between 12-hour (`a.m.`/`p.m.`) and 24-hour time, and find elapsed time across noon or midnight?",
+  "goal": "I can convert between 12-hour (a.m./p.m.) and 24-hour time, and find elapsed time across noon or midnight.",
+  "vocabulary": [
+    {
+      "term": "12-hour clock",
+      "meaning": "a clock that repeats hours 12 through 11 twice a day, using `a.m.` for morning and `p.m.` for afternoon and night",
+      "example": "3:25 p.m. is in the afternoon."
+    },
+    {
+      "term": "24-hour clock",
+      "meaning": "a clock that numbers the hours of a day from `00` to `23` without needing `a.m.` or `p.m.`",
+      "example": "15:25 is 3:25 p.m. on a 24-hour clock."
+    },
+    {
+      "term": "midnight (`00:00`)",
+      "meaning": "the start of a new day on the 24-hour clock, equal to `12:00 a.m.`",
+      "example": "12:15 a.m. is written as 00:15 in 24-hour time."
+    },
+    {
+      "term": "noon (`12:00`)",
+      "meaning": "midday, equal to `12:00 p.m.`; after `12:59`, 24-hour hours continue to `13`, `14`, and up to `23`",
+      "example": "12:40 p.m. is 12:40, and 1:40 p.m. is 13:40."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "How many minutes are in 2 hours 45 minutes?",
+      "kind": "numeric",
+      "answer": "165",
+      "hints": [
+        "Convert 2 hours to minutes first (2 × 60).",
+        "Add the extra 45 minutes to 120 minutes."
+      ],
+      "solution": [
+        "2 hours = 2 × 60 = 120 minutes",
+        "120 + 45 = 165 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "245",
+          "feedback": "1 hour is 60 minutes, not 100. Multiply 2 × 60 before adding 45."
+        },
+        {
+          "answer": "107",
+          "feedback": "Multiply 2 by 60 instead of adding 2 + 60."
+        }
+      ]
+    },
+    {
+      "question": "A rocket test lasts 540 seconds. How many minutes long is it?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "There are 60 seconds in 1 minute. Divide 540 by 60.",
+        "Think 54 ÷ 6."
+      ],
+      "solution": [
+        "540 ÷ 60 = 9 minutes. (Check: 9 × 60 = 540.)"
+      ],
+      "wrong": [
+        {
+          "answer": "54",
+          "feedback": "1 minute has 60 seconds, not 10. Divide 540 by 60."
+        },
+        {
+          "answer": "32400",
+          "feedback": "Divide to convert from seconds to minutes rather than multiplying by 60."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Converting 12-hour time to 24-hour time",
+      "read": [
+        "In **24-hour time**, times are written with a two-digit hour and two-digit minute (`HH:MM`, like `07:15` or `19:40`), and you drop `a.m.` and `p.m.`.",
+        "The **minutes never change**! Only the **hour** changes, depending on where you are in the day:",
+        "For **12:00–12:59 a.m.** (the midnight hour), change `12` to `00` (`12:35 a.m. → 00:35`). For **1:00 a.m.–12:59 p.m.** (morning through the noon hour), keep the hour the same (with a leading `0` if under `10`). For **1:00–11:59 p.m.**, **add 12** to the hour (`3:45 p.m. → 15:45`)."
+      ],
+      "model": {
+        "caption": "12-hour → 24-hour conversion rules",
+        "rows": [
+          ["12-hour range", "What to do to the hour", "Example"],
+          ["12:00 a.m. – 12:59 a.m.", "Change 12 to 00", "12:15 a.m. → 00:15"],
+          ["1:00 a.m. – 11:59 a.m.", "Keep hour (add leading 0 if 1–9)", "8:05 a.m. → 08:05"],
+          ["12:00 p.m. – 12:59 p.m.", "Keep 12 as 12", "12:40 p.m. → 12:40"],
+          ["1:00 p.m. – 11:59 p.m.", "Add 12 to the hour", "6:25 p.m. → 18:25"]
+        ]
+      },
+      "example": {
+        "problem": "Convert 12:18 a.m. and 7:50 p.m. to 24-hour time.",
+        "steps": [
+          {
+            "say": "Look at 12:18 a.m.: it is in the midnight hour (12:00 a.m. – 12:59 a.m.), so change 12 to 00.",
+            "why": "On a 24-hour clock, a new day starts at 00:00."
+          },
+          {
+            "say": "Keep the minutes and drop a.m.: 12:18 a.m. becomes 00:18.",
+            "why": "Minutes stay identical in both clock systems."
+          },
+          {
+            "say": "Look at 7:50 p.m.: it is after 12:59 p.m., so add 12 to the hour: 7 + 12 = 19.",
+            "why": "Afternoon and evening hours continue past 12 (13, 14, …, 23)."
+          },
+          {
+            "say": "Keep the minutes and drop p.m.: 7:50 p.m. becomes 19:50.",
+            "why": "Both parts of the day now have unique hours."
+          }
+        ],
+        "answer": "12:18 a.m. = 00:18, and 7:50 p.m. = 19:50."
+      },
+      "try_it": [
+        {
+          "question": "Convert 4:35 p.m. to 24-hour time.",
+          "kind": "multiple_choice",
+          "choices": ["16:35", "04:35", "14:35", "18:35"],
+          "answer": "16:35",
+          "hints": [
+            "4:35 p.m. is in the afternoon (between 1:00 p.m. and 11:59 p.m.).",
+            "Add 12 to the hour: 4 + 12 = 16, and keep the minutes."
+          ],
+          "solution": [
+            "For p.m. times after 12:59 p.m., add 12 to the hour.",
+            "4 + 12 = 16, so 4:35 p.m. = 16:35."
+          ],
+          "wrong": [
+            {
+              "answer": "04:35",
+              "feedback": "04:35 is 4:35 a.m. (early morning). For p.m. hours from 1 to 11, add 12."
+            },
+            {
+              "answer": "14:35",
+              "feedback": "Add 12 to 4, not 10! 14:35 is 2:35 p.m."
+            },
+            {
+              "answer": "18:35",
+              "feedback": "Check 4 + 12 again: 18:35 is 6:35 p.m."
+            }
+          ]
+        },
+        {
+          "question": "An observatory takes a telescope photo at 12:25 a.m. Write this time in 24-hour time.",
+          "kind": "multiple_choice",
+          "choices": ["00:25", "12:25", "24:25", "13:25"],
+          "answer": "00:25",
+          "hints": [
+            "12:25 a.m. is 25 minutes after midnight.",
+            "Midnight starts at 00:00 in 24-hour time, so replace 12 with 00."
+          ],
+          "solution": [
+            "12:00 a.m. is 00:00 on a 24-hour clock.",
+            "So 12:25 a.m. becomes 00:25."
+          ],
+          "wrong": [
+            {
+              "answer": "12:25",
+              "feedback": "12:25 on a 24-hour clock is 12:25 p.m. (right after noon), not a.m."
+            },
+            {
+              "answer": "24:25",
+              "feedback": "24-hour clocks reset to 00:00 at midnight—hours only go from 00 to 23."
+            },
+            {
+              "answer": "13:25",
+              "feedback": "13:25 is 1:25 p.m., in the afternoon. Replace 12 a.m. with 00."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice the two 12s: `12:xx a.m.` becomes `00:xx`, while `12:xx p.m.` stays `12:xx`."
+    },
+    {
+      "heading": "Converting 24-hour time to 12-hour time",
+      "read": [
+        "Going back from **24-hour time to 12-hour time** checks the same four buckets in reverse—still keeping the minutes unchanged!",
+        "If the hour is **00**, change `00` to `12` and write **a.m.** (`00:42 → 12:42 a.m.`). If the hour is **01 to 11**, drop the leading zero if there is one and write **a.m.** (`09:15 → 9:15 a.m.`).",
+        "If the hour is **12**, keep `12` and write **p.m.** (`12:30 → 12:30 p.m.`). If the hour is **13 to 23**, **subtract 12** from the hour and write **p.m.** (`17:08 → 5:08 p.m.`)."
+      ],
+      "model": {
+        "caption": "24-hour → 12-hour conversion rules",
+        "rows": [
+          ["24-hour hour", "What to do", "Example"],
+          ["00", "Change 00 to 12, write a.m.", "00:42 → 12:42 a.m."],
+          ["01 – 11", "Drop leading 0, write a.m.", "09:15 → 9:15 a.m."],
+          ["12", "Keep 12, write p.m.", "12:30 → 12:30 p.m."],
+          ["13 – 23", "Subtract 12, write p.m.", "17:08 → 5:08 p.m."]
+        ]
+      },
+      "example": {
+        "problem": "A train departure board reads 21:15, and an arrival board reads 00:08. Write both times in 12-hour time.",
+        "steps": [
+          {
+            "say": "For 21:15, the hour 21 is between 13 and 23, so subtract 12: 21 − 12 = 9.",
+            "why": "Hours 13 through 23 are afternoon and evening (p.m.)."
+          },
+          {
+            "say": "Keep the minutes and add p.m.: 21:15 = 9:15 p.m.",
+            "why": "Check back: 9 + 12 = 21. ✓"
+          },
+          {
+            "say": "For 00:08, the hour is 00, so change 00 to 12 and add a.m.: 00:08 = 12:08 a.m.",
+            "why": "00:00 is midnight, so 00:08 is 8 minutes past midnight."
+          }
+        ],
+        "answer": "21:15 = 9:15 p.m., and 00:08 = 12:08 a.m."
+      },
+      "try_it": [
+        {
+          "question": "A ferry schedule lists a departure at 17:40. What is 17:40 in 12-hour time?",
+          "kind": "multiple_choice",
+          "choices": ["5:40 p.m.", "5:40 a.m.", "7:40 p.m.", "6:40 p.m."],
+          "answer": "5:40 p.m.",
+          "hints": [
+            "17 is 13 or greater, so this time is in the p.m. period.",
+            "Subtract 12 from 17 and keep the 40 minutes."
+          ],
+          "solution": [
+            "17 − 12 = 5, and hours 13–23 are p.m.",
+            "So 17:40 = 5:40 p.m."
+          ],
+          "wrong": [
+            {
+              "answer": "5:40 a.m.",
+              "feedback": "5:40 a.m. is 05:40. Hours 13 through 23 are always p.m."
+            },
+            {
+              "answer": "7:40 p.m.",
+              "feedback": "Subtract 12 from 17, not 10! 7:40 p.m. would be 19:40."
+            },
+            {
+              "answer": "6:40 p.m.",
+              "feedback": "Check 17 − 12 again: 17 − 12 = 5, not 6."
+            }
+          ]
+        },
+        {
+          "question": "A nurse logs a midnight checkup at 00:50. What is 00:50 in 12-hour time?",
+          "kind": "multiple_choice",
+          "choices": ["12:50 a.m.", "12:50 p.m.", "1:50 a.m.", "10:50 p.m."],
+          "answer": "12:50 a.m.",
+          "hints": [
+            "Hour 00 is the hour right after midnight.",
+            "Change 00 to 12 and use a.m."
+          ],
+          "solution": [
+            "00:00 is midnight (12:00 a.m.).",
+            "Changing 00 to 12 gives 12:50 a.m."
+          ],
+          "wrong": [
+            {
+              "answer": "12:50 p.m.",
+              "feedback": "12:50 p.m. is right after noon, which is written 12:50 in 24-hour time."
+            },
+            {
+              "answer": "1:50 a.m.",
+              "feedback": "1:50 a.m. is 01:50. Hour 00 corresponds to 12 a.m."
+            },
+            {
+              "answer": "10:50 p.m.",
+              "feedback": "10:50 p.m. is 22:50. Hour 00 is the midnight hour (12 a.m.)."
+            }
+          ]
+        }
+      ],
+      "mentor": "A quick mental trick: subtracting 12 is the same as subtracting 2 and then 10—so `17 → 15 → 5 p.m.`!"
+    },
+    {
+      "heading": "Elapsed time across noon or midnight",
+      "read": [
+        "One huge advantage of 24-hour time is **crossing noon**: the hours keep counting (`11 → 12 → 13 → 14`) instead of resetting at 1:00. You bridge through whole hours directly, with no a.m./p.m. switch to track.",
+        "When a trip crosses **midnight**, split the time at **24:00** (the end of the first day, which is `00:00` of the next day): find how long it takes from the start time up to `24:00`, then add the time from `00:00` to the end time.",
+        "Remember: still bridge by `:00` hours (60 minutes per hour), never by base-100 subtraction!"
+      ],
+      "model": {
+        "caption": "Finding elapsed time in 24-hour time",
+        "rows": [
+          ["Crossing", "Example", "Bridging steps", "Total"],
+          ["Across noon", "10:40 → 14:15", "10:40→11:00 (20 min) + 11:00→14:00 (3 h = 180 min) + 14:00→14:15 (15 min)", "215 minutes (3 h 35 min)"],
+          ["Across midnight", "22:35 → 01:20", "22:35→23:00 (25 min) + 23:00→24:00 (1 h = 60 min) + 00:00→01:20 (80 min)", "165 minutes (2 h 45 min)"]
+        ]
+      },
+      "example": {
+        "problem": "A cargo flight departs at 21:45 and lands at 01:10 the next morning. How many minutes is the flight?",
+        "steps": [
+          {
+            "say": "Bridge from 21:45 to 22:00: 60 − 45 = 15 minutes.",
+            "why": "Reach the next whole hour first."
+          },
+          {
+            "say": "Bridge from 22:00 to midnight (24:00): 24 − 22 = 2 hours = 120 minutes.",
+            "why": "Stopping at 24:00 finishes the first day cleanly."
+          },
+          {
+            "say": "Bridge from midnight (00:00) to 01:10: 1 hour 10 minutes = 60 + 10 = 70 minutes.",
+            "why": "From 00:00, the 24-hour clock directly tells you 1 hour and 10 minutes have passed."
+          },
+          {
+            "say": "Add all three chunks: 15 + 120 + 70 = 205 minutes.",
+            "why": "Combining the time before midnight and after midnight gives the full flight length."
+          }
+        ],
+        "answer": "205 minutes (3 hours 25 minutes)"
+      },
+      "try_it": [
+        {
+          "question": "A science museum opens at 09:35 and a school group finishes its tour at 14:10. How many minutes long is the visit?",
+          "kind": "numeric",
+          "answer": "275",
+          "hints": [
+            "Bridge from 09:35 to 10:00, then count whole hours from 10:00 to 14:00, then add 10 minutes.",
+            "14 − 10 = 4 whole hours (240 minutes). Add 25 minutes and 10 minutes."
+          ],
+          "solution": [
+            "09:35 → 10:00 = 25 minutes",
+            "10:00 → 14:00 = 4 hours = 240 minutes",
+            "14:00 → 14:10 = 10 minutes",
+            "Total: 25 + 240 + 10 = 275 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "475",
+              "feedback": "Subtracting 1410 − 935 treats each hour as 100 minutes instead of 60."
+            },
+            {
+              "answer": "215",
+              "feedback": "Check the hours from 10:00 to 14:00: 14 − 10 = 4 hours (240 minutes), not 3 hours."
+            }
+          ]
+        },
+        {
+          "question": "A night train leaves at 22:50 and arrives at 02:15 the next morning. How many minutes long is the ride?",
+          "kind": "numeric",
+          "answer": "205",
+          "hints": [
+            "Split at midnight (24:00): first go from 22:50 to 23:00, then 23:00 to 24:00.",
+            "Then add the time from 00:00 to 02:15 (2 hours 15 minutes = 135 minutes)."
+          ],
+          "solution": [
+            "22:50 → 23:00 = 10 minutes",
+            "23:00 → 24:00 = 1 hour = 60 minutes",
+            "00:00 → 02:15 = 2 hours 15 minutes = 135 minutes",
+            "Total: 10 + 60 + 135 = 205 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "145",
+              "feedback": "Don't skip the hour from 23:00 to 24:00 (midnight)! That adds 60 minutes."
+            },
+            {
+              "answer": "275",
+              "feedback": "22:50 to 02:15 is less than 3 hours 30 minutes because 15 is earlier in the hour than 50."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how 24-hour time makes midnight math super clear: `24:00` on one day IS `00:00` on the next!"
+    }
+  ],
+  "mistake": {
+    "problem": "Tariq converted 15:30 to 12-hour time.",
+    "work": [
+      "15 is past noon, so it is p.m.",
+      "15 − 10 = 5",
+      "15:30 = 5:30 p.m."
+    ],
+    "what_went_wrong": "Tariq subtracted 10 from the hour instead of subtracting 12.",
+    "fix": "Subtract 12 from 15: 15 − 12 = 3. So 15:30 is 3:30 p.m."
+  },
+  "summary": [
+    "To convert 12-hour to 24-hour time: change `12 a.m.` to `00`, keep `1 a.m.–12 p.m.` as is (with a leading `0` for `1–9`), and add `12` to `1–11 p.m.`.",
+    "To convert 24-hour to 12-hour time: `00` becomes `12 a.m.`, `01–11` stays `a.m.`, `12` stays `12 p.m.`, and `13–23` subtracts `12` and becomes `p.m.`.",
+    "To find elapsed time across noon in 24-hour time, bridge straight through whole hours; across midnight, split at `24:00` (`00:00`) and add both parts."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Convert 8:05 p.m. to 24-hour time.",
+      "kind": "multiple_choice",
+      "choices": ["20:05", "08:05", "18:05", "22:05"],
+      "answer": "20:05",
+      "hints": [
+        "8:05 p.m. is in the evening (between 1:00 p.m. and 11:59 p.m.).",
+        "Add 12 to 8 and keep the minutes."
+      ],
+      "solution": [
+        "8 + 12 = 20, so 8:05 p.m. = 20:05."
+      ],
+      "wrong": [
+        {
+          "answer": "08:05",
+          "feedback": "08:05 is 8:05 a.m. For p.m. hours from 1 to 11, add 12."
+        },
+        {
+          "answer": "18:05",
+          "feedback": "Add 12 to 8, not 10! 18:05 is 6:05 p.m."
+        },
+        {
+          "answer": "22:05",
+          "feedback": "Check 8 + 12 again: 22:05 is 10:05 p.m."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Convert 12:42 a.m. to 24-hour time.",
+      "kind": "multiple_choice",
+      "choices": ["00:42", "12:42", "24:42", "13:42"],
+      "answer": "00:42",
+      "hints": [
+        "12:42 a.m. is in the hour right after midnight.",
+        "In 24-hour time, midnight starts at 00:00."
+      ],
+      "solution": [
+        "For 12:00–12:59 a.m., replace 12 with 00.",
+        "So 12:42 a.m. = 00:42."
+      ],
+      "wrong": [
+        {
+          "answer": "12:42",
+          "feedback": "12:42 in 24-hour time is 12:42 p.m. (afternoon), not a.m."
+        },
+        {
+          "answer": "24:42",
+          "feedback": "Hours on a 24-hour clock run from 00 to 23, so midnight is 00, not 24."
+        },
+        {
+          "answer": "13:42",
+          "feedback": "13:42 is 1:42 p.m. For the midnight hour (12 a.m.), use 00."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "An international flight board shows departure at 19:20. What is 19:20 in 12-hour time?",
+      "kind": "multiple_choice",
+      "choices": ["7:20 p.m.", "9:20 p.m.", "7:20 a.m.", "8:20 p.m."],
+      "answer": "7:20 p.m.",
+      "hints": [
+        "19 is 13 or greater, so it is a p.m. time.",
+        "Subtract 12 from 19 and keep the 20 minutes."
+      ],
+      "solution": [
+        "19 − 12 = 7, and hours 13–23 are p.m.",
+        "So 19:20 = 7:20 p.m."
+      ],
+      "wrong": [
+        {
+          "answer": "9:20 p.m.",
+          "feedback": "Subtract 12 from 19, not 10! 9:20 p.m. is 21:20."
+        },
+        {
+          "answer": "7:20 a.m.",
+          "feedback": "7:20 a.m. is 07:20. Hours 13–23 are always p.m."
+        },
+        {
+          "answer": "8:20 p.m.",
+          "feedback": "Check 19 − 12 again: 19 − 12 = 7, not 8."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A train runs from 11:25 to 15:10 in 24-hour time. How many minutes long is the trip?",
+      "kind": "numeric",
+      "answer": "225",
+      "hints": [
+        "Bridge from 11:25 to 12:00, then count whole hours from 12:00 to 15:00, then add 10 minutes.",
+        "Add 35 minutes + 180 minutes (3 hours) + 10 minutes."
+      ],
+      "solution": [
+        "11:25 → 12:00 = 35 minutes",
+        "12:00 → 15:00 = 3 hours = 180 minutes",
+        "15:00 → 15:10 = 10 minutes",
+        "Total: 35 + 180 + 10 = 225 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "385",
+          "feedback": "Subtracting 1510 − 1125 treats 1 hour as 100 minutes instead of 60."
+        },
+        {
+          "answer": "165",
+          "feedback": "Check the whole hours from 12:00 to 15:00: 15 − 12 = 3 hours (180 minutes), not 2 hours."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "An overnight weather balloon rises from 23:15 until 01:40 the next morning. How many minutes is the flight?",
+      "kind": "numeric",
+      "answer": "145",
+      "hints": [
+        "Split at midnight (24:00): find the minutes from 23:15 to 24:00 first.",
+        "Add 45 minutes (23:15 to 24:00) and 100 minutes (00:00 to 01:40)."
+      ],
+      "solution": [
+        "23:15 → 24:00 = 60 − 15 = 45 minutes",
+        "00:00 → 01:40 = 1 hour 40 minutes = 60 + 40 = 100 minutes",
+        "Total: 45 + 100 = 145 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "105",
+          "feedback": "Check 23:15 to 24:00: 60 − 15 = 45 minutes, and 00:00 to 01:40 is 100 minutes (not 60)."
+        },
+        {
+          "answer": "85",
+          "feedback": "Don't forget the whole hour from 00:00 to 01:00 (60 minutes)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A soccer broadcast starts at 13:45 and lasts 110 minutes. At what time does the broadcast end in 24-hour time?",
+      "kind": "multiple_choice",
+      "choices": ["15:35", "14:55", "15:25", "16:35"],
+      "answer": "15:35",
+      "hints": [
+        "First rewrite 110 minutes in hours and minutes: 110 = 60 + 50, which is 1 hour 50 minutes.",
+        "Add 1 hour to 13:45 to get 14:45, then add 15 minutes to reach 15:00 and 35 more minutes."
+      ],
+      "solution": [
+        "110 minutes = 1 hour 50 minutes.",
+        "13:45 + 1 hour = 14:45.",
+        "14:45 + 15 minutes = 15:00.",
+        "50 − 15 = 35 minutes left: 15:00 + 35 minutes = 15:35."
+      ],
+      "wrong": [
+        {
+          "answer": "14:55",
+          "feedback": "110 minutes is 1 hour 50 minutes, not 1 hour 10 minutes! Divide 110 by 60, not 100."
+        },
+        {
+          "answer": "15:25",
+          "feedback": "Check 45 + 50 = 95 minutes = 1 hour 35 minutes, added to 14:00."
+        },
+        {
+          "answer": "16:35",
+          "feedback": "110 minutes is under 2 hours, so 13:45 + 1 hour 50 minutes stays in the 15 o'clock hour."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A baker starts mixing dough at 10:45 a.m. and pulls the loaves out of the oven at 13:20 (in 24-hour time). How many minutes pass from start to finish?",
+      "kind": "numeric",
+      "answer": "155",
+      "hints": [
+        "Convert 10:45 a.m. to 24-hour time (`10:45`), or convert 13:20 to 12-hour time (`1:20 p.m.`), so both times match.",
+        "Bridge from 10:45 to 11:00 (15 min), 11:00 to 13:00 (120 min), and 13:00 to 13:20 (20 min)."
+      ],
+      "solution": [
+        "10:45 a.m. = 10:45 in 24-hour time.",
+        "10:45 → 11:00 = 15 minutes",
+        "11:00 → 13:00 = 2 hours = 120 minutes",
+        "13:00 → 13:20 = 20 minutes",
+        "Total: 15 + 120 + 20 = 155 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "275",
+          "feedback": "Subtracting 1320 − 1045 uses 100 minutes per hour instead of 60."
+        },
+        {
+          "answer": "95",
+          "feedback": "Check the hours from 11:00 to 13:00: 13 − 11 = 2 hours (120 minutes), not 1 hour."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why does 12:15 p.m. stay 12:15 in 24-hour time, while 12:15 a.m. becomes 00:15?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because a 24-hour day begins at 00:00 (midnight = 12:00 a.m.), and 12 hours later is 12:00 (noon = 12:00 p.m.).",
+        "Because p.m. times never change when converting to 24-hour time.",
+        "Because 00:15 means 15 minutes before midnight.",
+        "Because you always subtract 12 from any a.m. time."
+      ],
+      "answer": "Because a 24-hour day begins at 00:00 (midnight = 12:00 a.m.), and 12 hours later is 12:00 (noon = 12:00 p.m.).",
+      "hints": [
+        "Think about which hour is hour 0 of the day and which hour is hour 12 of the day.",
+        "Midnight starts the 24-hour clock at 00:00; 12 hours later at noon it reaches 12:00."
+      ],
+      "solution": [
+        "The 24-hour clock starts at 00:00 at midnight (12:00 a.m.) and counts up to 12:00 at noon (12:00 p.m.), then continues 13, 14, …, 23."
+      ],
+      "wrong": [
+        {
+          "answer": "Because p.m. times never change when converting to 24-hour time.",
+          "feedback": "Only the noon hour (12:00–12:59 p.m.) stays 12; from 1:00 p.m. onward you add 12."
+        },
+        {
+          "answer": "Because 00:15 means 15 minutes before midnight.",
+          "feedback": "00:15 is 15 minutes *after* midnight (12:15 a.m.); 15 minutes before midnight is 23:45."
+        },
+        {
+          "answer": "Because you always subtract 12 from any a.m. time.",
+          "feedback": "Only the 12 a.m. hour becomes 00; hours 1 a.m. through 11 a.m. keep their numbers (01 through 11)."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why should you split at 24:00 when finding the elapsed time from 22:40 to 01:15 the next morning?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because 01:15 is on the next day after midnight, so counting up to 24:00 and then from 00:00 to 01:15 keeps the two days separate.",
+        "Because 24-hour clocks stop working between 22:40 and 01:15.",
+        "Because 01:15 is earlier in the same day than 22:40.",
+        "Because you must always convert 24-hour times to seconds before adding."
+      ],
+      "answer": "Because 01:15 is on the next day after midnight, so counting up to 24:00 and then from 00:00 to 01:15 keeps the two days separate.",
+      "hints": [
+        "What happens to the 24-hour clock when it passes 23:59?",
+        "At midnight the clock resets from 24:00 back to 00:00 for the new day."
+      ],
+      "solution": [
+        "At midnight the 24-hour clock resets to 00:00 for the new day, so splitting at 24:00 lets you add the remaining time in day 1 to the time elapsed in day 2."
+      ],
+      "wrong": [
+        {
+          "answer": "Because 24-hour clocks stop working between 22:40 and 01:15.",
+          "feedback": "24-hour clocks run continuously—they reset from 23:59 to 00:00 at midnight."
+        },
+        {
+          "answer": "Because 01:15 is earlier in the same day than 22:40.",
+          "feedback": "The problem says 01:15 is the next morning, after 22:40."
+        },
+        {
+          "answer": "Because you must always convert 24-hour times to seconds before adding.",
+          "feedback": "Hours and minutes are all you need—no seconds are required."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "How many minutes are in 4 hours 25 minutes?",
+      "kind": "numeric",
+      "answer": "265",
+      "hints": [
+        "Multiply 4 hours by 60 minutes per hour.",
+        "Add 25 minutes to 240 minutes."
+      ],
+      "solution": [
+        "4 hours = 4 × 60 = 240 minutes",
+        "240 + 25 = 265 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "425",
+          "feedback": "1 hour is 60 minutes, not 100. Multiply 4 × 60 first."
+        },
+        {
+          "answer": "240",
+          "feedback": "240 minutes is 4 hours. Don't forget to add the extra 25 minutes."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A science clip is 3 minutes 45 seconds long, and an intro chime is 55 seconds long. How many seconds long are both together?",
+      "kind": "numeric",
+      "answer": "280",
+      "hints": [
+        "Convert 3 minutes 45 seconds into seconds first (3 × 60 + 45).",
+        "Add 55 seconds to 225 seconds."
+      ],
+      "solution": [
+        "3 minutes 45 seconds = 3 × 60 + 45 = 180 + 45 = 225 seconds.",
+        "225 + 55 = 280 seconds."
+      ],
+      "wrong": [
+        {
+          "answer": "400",
+          "feedback": "3 minutes 45 seconds is 225 seconds, not 345 seconds (1 minute = 60 seconds)."
+        },
+        {
+          "answer": "225",
+          "feedback": "225 seconds is the science clip alone. Add the 55-second intro chime."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A sleeper train leaves at 22:35 on Friday night and arrives 4 hours 50 minutes later on Saturday morning. What is its arrival time in 12-hour time?",
+      "kind": "multiple_choice",
+      "choices": ["3:25 a.m.", "3:25 p.m.", "2:25 a.m.", "3:15 a.m."],
+      "answer": "3:25 a.m.",
+      "hints": [
+        "Add 4 hours to 22:35, remembering that after 23:35 comes 00:35 on Saturday.",
+        "From 02:35, add 50 minutes (25 minutes to 03:00, then 25 more minutes), and convert that 24-hour time to 12-hour time."
+      ],
+      "solution": [
+        "22:35 + 4 hours: 23:35 → 00:35 → 01:35 → 02:35.",
+        "02:35 + 25 minutes = 03:00.",
+        "50 − 25 = 25 minutes left: 03:00 + 25 minutes = 03:25.",
+        "In 12-hour time, 03:25 is 3:25 a.m."
+      ],
+      "wrong": [
+        {
+          "answer": "3:25 p.m.",
+          "feedback": "03:25 is early Saturday morning (a.m.), not afternoon (p.m.)."
+        },
+        {
+          "answer": "2:25 a.m.",
+          "feedback": "Adding 50 minutes to 02:35 crosses 03:00 because 35 + 50 = 85 minutes = 1 hour 25 minutes."
+        },
+        {
+          "answer": "3:15 a.m.",
+          "feedback": "Check 35 + 50 = 85 minutes, which is 1 hour 25 minutes past 02:00, not 1 hour 15 minutes."
+        }
+      ]
+    }
+  ]
+}

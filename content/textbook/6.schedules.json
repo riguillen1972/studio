@@ -1,0 +1,724 @@
+{
+  "version": 2,
+  "skill_id": "6.schedules",
+  "title": "Schedules and timetables",
+  "hook": "On field-day morning, shuttle buses leave every 25 minutes, and your school schedule packs classes and breaks back-to-back. If you need to be at the science museum by 1:20 p.m. and still walk 10 minutes from the bus stop, which bus is the latest one you can catch? Today you'll learn how to read a schedule list to find durations, gaps, and the latest time to leave.",
+  "goal": "I can use a schedule or timetable list to find how long events last, find gaps between events, and choose the latest departure time to arrive on time.",
+  "vocabulary": [
+    {
+      "term": "timetable (schedule)",
+      "meaning": "a list showing the start and end times of buses, trains, classes, or events",
+      "example": "A bus timetable lists when each bus departs and arrives."
+    },
+    {
+      "term": "duration",
+      "meaning": "the total time an event or trip lasts from start to finish",
+      "example": "A class from 8:20 a.m. to 9:05 a.m. has a duration of 45 minutes."
+    },
+    {
+      "term": "gap (passing time)",
+      "meaning": "the break between the end of one event and the start of the next event",
+      "example": "If Period 1 ends at 9:05 a.m. and Period 2 starts at 9:12 a.m., the gap is 7 minutes."
+    },
+    {
+      "term": "buffer time",
+      "meaning": "extra minutes needed before or after a scheduled trip, such as walking to or from a stop",
+      "example": "A 10-minute walk from the bus stop means the bus must arrive 10 minutes before your deadline."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "A chorus practice starts at 11:35 a.m. and ends at 1:10 p.m. How many minutes long is the practice?",
+      "kind": "numeric",
+      "answer": "95",
+      "hints": [
+        "Bridge to noon (12:00 p.m.) first, then to 1:00 p.m., then to 1:10 p.m.",
+        "Add 25 minutes + 60 minutes + 10 minutes."
+      ],
+      "solution": [
+        "11:35 a.m. → 12:00 p.m. = 25 minutes",
+        "12:00 p.m. → 1:00 p.m. = 60 minutes",
+        "1:00 p.m. → 1:10 p.m. = 10 minutes",
+        "Total: 25 + 60 + 10 = 95 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "175",
+          "feedback": "Subtracting 1310 − 1135 uses 100 minutes per hour instead of 60. Bridge through noon instead."
+        },
+        {
+          "answer": "35",
+          "feedback": "Don't skip the full hour from 12:00 p.m. to 1:00 p.m. (60 minutes)."
+        }
+      ]
+    },
+    {
+      "question": "A movie lasts 1 hour 45 minutes and ends at 4:20 p.m. At what time did the movie start?",
+      "kind": "multiple_choice",
+      "choices": ["2:35 p.m.", "3:35 p.m.", "2:25 p.m.", "2:45 p.m."],
+      "answer": "2:35 p.m.",
+      "hints": [
+        "Count back 1 hour from 4:20 p.m. to get 3:20 p.m.",
+        "From 3:20 p.m., count back 20 minutes to 3:00 p.m., then 25 more minutes."
+      ],
+      "solution": [
+        "4:20 p.m. − 1 hour = 3:20 p.m.",
+        "3:20 p.m. − 20 minutes = 3:00 p.m.",
+        "45 − 20 = 25 minutes left: 3:00 p.m. − 25 minutes = 2:35 p.m."
+      ],
+      "wrong": [
+        {
+          "answer": "3:35 p.m.",
+          "feedback": "Counting back 45 minutes from 3:20 p.m. crosses 3:00 p.m. into the 2 o'clock hour."
+        },
+        {
+          "answer": "2:25 p.m.",
+          "feedback": "25 minutes before 3:00 p.m. is 60 − 25 = 35 minutes past 2:00, not 25 minutes past."
+        },
+        {
+          "answer": "2:45 p.m.",
+          "feedback": "Check 2:45 p.m. + 1 hour 45 minutes: that ends at 4:30 p.m., not 4:20 p.m."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Finding durations from a schedule",
+      "read": [
+        "A **schedule** or **timetable** lists start and end times (or departure and arrival times) for several events in order.",
+        "To find the **duration** of one item, first read the exact row or entry you need—check the label carefully so you don't grab the start time of the next event by mistake.",
+        "Then find the elapsed time from that item's **start** to its **end** by bridging through whole `:00` hours (and `12:00` if it crosses noon or midnight)."
+      ],
+      "model": {
+        "caption": "Morning School Schedule",
+        "rows": [
+          ["Class", "Starts", "Ends"],
+          ["Homeroom", "8:05 a.m.", "8:20 a.m."],
+          ["Math", "8:25 a.m.", "9:15 a.m."],
+          ["Science Lab", "9:22 a.m.", "10:10 a.m."],
+          ["Band", "10:15 a.m.", "11:05 a.m."]
+        ]
+      },
+      "example": {
+        "problem": "Using the Morning School Schedule (Homeroom 8:05–8:20 a.m.; Math 8:25–9:15 a.m.; Science Lab 9:22–10:10 a.m.; Band 10:15–11:05 a.m.), how many minutes long is Science Lab?",
+        "steps": [
+          {
+            "say": "Locate Science Lab in the list: it starts at 9:22 a.m. and ends at 10:10 a.m.",
+            "why": "Verify you are reading the Science Lab entry, not Math or Band."
+          },
+          {
+            "say": "Bridge from 9:22 a.m. to 10:00 a.m.: 60 − 22 = 38 minutes.",
+            "why": "Reaching the next whole hour avoids subtracting across 60."
+          },
+          {
+            "say": "Bridge from 10:00 a.m. to 10:10 a.m.: 10 minutes.",
+            "why": "Add the remaining minutes after 10:00 a.m."
+          },
+          {
+            "say": "Add the chunks: 38 + 10 = 48 minutes.",
+            "why": "This gives the full duration of Science Lab."
+          }
+        ],
+        "answer": "48 minutes"
+      },
+      "try_it": [
+        {
+          "question": "Bus Timetable (Oak Park → Library): Bus 1 leaves 8:15 a.m., arrives 8:42 a.m.; Bus 2 leaves 9:20 a.m., arrives 9:58 a.m.; Bus 3 leaves 10:45 a.m., arrives 11:22 a.m. How many minutes does Bus 3's trip take?",
+          "kind": "numeric",
+          "answer": "37",
+          "hints": [
+            "Read Bus 3's departure (10:45 a.m.) and arrival (11:22 a.m.).",
+            "Bridge from 10:45 a.m. to 11:00 a.m. (15 minutes), then to 11:22 a.m."
+          ],
+          "solution": [
+            "Bus 3 leaves at 10:45 a.m. and arrives at 11:22 a.m.",
+            "10:45 a.m. → 11:00 a.m. = 15 minutes",
+            "11:00 a.m. → 11:22 a.m. = 22 minutes",
+            "Total: 15 + 22 = 37 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "77",
+              "feedback": "Subtracting 1122 − 1045 uses 100 minutes per hour instead of 60. Bridge through 11:00 a.m."
+            },
+            {
+              "answer": "38",
+              "feedback": "38 minutes is Bus 2's trip (9:20 to 9:58). Check Bus 3: 10:45 a.m. to 11:22 a.m."
+            }
+          ]
+        },
+        {
+          "question": "Camp Activity List: Canoeing 10:50 a.m. – 12:15 p.m.; Lunch 12:20 p.m. – 1:05 p.m.; Archery 1:15 p.m. – 2:10 p.m. How many minutes long is Canoeing?",
+          "kind": "numeric",
+          "answer": "85",
+          "hints": [
+            "Canoeing starts at 10:50 a.m. and ends at 12:15 p.m. Use 12:00 p.m. as a stop on your time line.",
+            "Add 10 minutes (10:50 to 11:00), 60 minutes (11:00 to 12:00), and 15 minutes (12:00 to 12:15)."
+          ],
+          "solution": [
+            "10:50 a.m. → 11:00 a.m. = 10 minutes",
+            "11:00 a.m. → 12:00 p.m. = 60 minutes",
+            "12:00 p.m. → 12:15 p.m. = 15 minutes",
+            "Total: 10 + 60 + 15 = 85 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "165",
+              "feedback": "Subtracting 1215 − 1050 treats hours as 100 minutes instead of 60."
+            },
+            {
+              "answer": "90",
+              "feedback": "90 minutes goes to 12:20 p.m., which is when Lunch starts. Canoeing ends at 12:15 p.m."
+            }
+          ]
+        }
+      ],
+      "mentor": "Before calculating, point right at the two times for the event the question names—that one habit prevents half of all timetable mistakes."
+    },
+    {
+      "heading": "Finding gaps and wait times",
+      "read": [
+        "Schedules aren't only about how long an event lasts—they also show **gaps** between events and **wait times** at a station.",
+        "To find the **gap** between Event A and Event B, measure from the **end of Event A** to the **start of Event B** (never from start to start!).",
+        "To find a **wait time** for a bus or train, compare **your arrival time at the stop** with the **first departure at or after your arrival**."
+      ],
+      "model": {
+        "caption": "Which two times do you connect?",
+        "rows": [
+          ["Question type", "First time", "Second time"],
+          ["Duration of an event", "Start of that event", "End of that same event"],
+          ["Gap between two events", "End of earlier event", "Start of next event"],
+          ["Wait at a station", "Your arrival at the stop", "Next departure time"]
+        ]
+      },
+      "example": {
+        "problem": "A basketball tournament schedule lists: Game 1 (11:10 a.m. – 11:55 a.m.), Game 2 (12:18 p.m. – 1:05 p.m.), Game 3 (1:25 p.m. – 2:10 p.m.). How many minutes is the gap between Game 1 and Game 2?",
+        "steps": [
+          {
+            "say": "Pick the two boundary times: Game 1 ends at 11:55 a.m., and Game 2 starts at 12:18 p.m.",
+            "why": "A gap begins when the first event ends and finishes when the next event starts."
+          },
+          {
+            "say": "Bridge from 11:55 a.m. to noon (12:00 p.m.): 5 minutes.",
+            "why": "Use 12:00 p.m. as your stop across noon."
+          },
+          {
+            "say": "Bridge from 12:00 p.m. to 12:18 p.m.: 18 minutes.",
+            "why": "Count the minutes past noon."
+          },
+          {
+            "say": "Add them: 5 + 18 = 23 minutes.",
+            "why": "There is a 23-minute gap between the two games."
+          }
+        ],
+        "answer": "23 minutes"
+      },
+      "try_it": [
+        {
+          "question": "Class Schedule: History 9:10 a.m. – 9:58 a.m.; Art 10:07 a.m. – 10:55 a.m.; Choir 11:05 a.m. – 11:50 a.m. How many minutes is the gap between History and Art?",
+          "kind": "numeric",
+          "answer": "9",
+          "hints": [
+            "Look at when History ends (9:58 a.m.) and when Art starts (10:07 a.m.).",
+            "Bridge from 9:58 a.m. to 10:00 a.m. (2 minutes), then to 10:07 a.m."
+          ],
+          "solution": [
+            "History ends at 9:58 a.m.; Art starts at 10:07 a.m.",
+            "9:58 a.m. → 10:00 a.m. = 2 minutes",
+            "10:00 a.m. → 10:07 a.m. = 7 minutes",
+            "Gap: 2 + 7 = 9 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "57",
+              "feedback": "57 minutes is from the start of History (9:10 a.m.) to the start of Art. Measure from when History ends (9:58 a.m.)."
+            },
+            {
+              "answer": "49",
+              "feedback": "Subtracting 1007 − 958 uses 100 minutes per hour instead of 60."
+            }
+          ]
+        },
+        {
+          "question": "Shuttle departures from Central Station are: 2:10 p.m., 2:35 p.m., 3:00 p.m., 3:25 p.m. Sam reaches Central Station at 2:42 p.m. How many minutes must he wait for the next shuttle?",
+          "kind": "numeric",
+          "answer": "18",
+          "hints": [
+            "Which shuttle is the first one leaving after 2:42 p.m.?",
+            "The 2:35 p.m. shuttle already left, so Sam catches the 3:00 p.m. shuttle."
+          ],
+          "solution": [
+            "At 2:42 p.m., the next departure is 3:00 p.m.",
+            "2:42 p.m. → 3:00 p.m. = 60 − 42 = 18 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "7",
+              "feedback": "The 2:35 p.m. shuttle left 7 minutes before Sam arrived. Look forward to the 3:00 p.m. shuttle."
+            },
+            {
+              "answer": "58",
+              "feedback": "Subtracting 300 − 242 uses 100 minutes per hour. Subtract 42 from 60 minutes."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how a gap always uses end-to-start, while a wait at a stop looks forward from when you get there."
+    },
+    {
+      "heading": "Choosing the latest bus or time to leave",
+      "read": [
+        "When you have a **deadline** (like arriving at school by `8:30 a.m.` or a museum by `1:20 p.m.`), start from the deadline and work **backward**.",
+        "First, subtract any **after-arrival buffer** (like walking from the bus stop to the building). That gives the **latest time the bus can arrive** at the stop.",
+        "Next, scan the timetable for the **latest trip** whose arrival is **at or before** that limit. Finally, subtract any **before-boarding buffer** (like walking from home to the stop) from that trip's departure time to find the **latest time to leave**."
+      ],
+      "model": {
+        "caption": "Four steps to find the latest departure",
+        "rows": [
+          ["Step", "What to do", "Example (1:20 p.m. deadline, 10-min walk after)"],
+          ["1. Find arrival limit", "Deadline − walk after bus", "1:20 p.m. − 10 min = 1:10 p.m."],
+          ["2. Check schedule", "Find trips arriving at or before limit", "12:42 p.m. ✓, 1:07 p.m. ✓, 1:32 p.m. ✗"],
+          ["3. Pick the latest", "Choose the latest trip that works", "Bus arriving at 1:07 p.m."],
+          ["4. Leave home time", "Bus departure − walk to stop", "Subtract your walk to the bus stop"]
+        ]
+      },
+      "example": {
+        "problem": "Bus Schedule (Hilltop → Museum): Bus A leaves 12:15 p.m., arrives 12:42 p.m.; Bus B leaves 12:40 p.m., arrives 1:07 p.m.; Bus C leaves 1:05 p.m., arrives 1:32 p.m. Elena must be inside the museum by 1:20 p.m., and the walk from the bus stop to the museum takes 10 minutes. Which bus is the latest one she can take?",
+        "steps": [
+          {
+            "say": "Subtract the 10-minute walk from 1:20 p.m.: 1:20 p.m. − 10 minutes = 1:10 p.m.",
+            "why": "Her bus must reach the stop by 1:10 p.m. so she still has 10 minutes to walk."
+          },
+          {
+            "say": "Compare each bus arrival with 1:10 p.m.: Bus A (12:42 p.m.) arrives in time, Bus B (1:07 p.m.) arrives in time, and Bus C (1:32 p.m.) is too late.",
+            "why": "Test every option against the 1:10 p.m. arrival limit."
+          },
+          {
+            "say": "Choose the latest bus that arrives by 1:10 p.m.: Bus B (leaves 12:40 p.m., arrives 1:07 p.m.).",
+            "why": "Bus B gets her to the stop at 1:07 p.m., leaving 13 minutes to walk and arrive by 1:20 p.m."
+          }
+        ],
+        "answer": "Bus B (leaves 12:40 p.m., arrives 1:07 p.m.)"
+      },
+      "try_it": [
+        {
+          "question": "Train Schedule (Westside → Harbor): Train 1 leaves 9:15 a.m., arrives 9:48 a.m.; Train 2 leaves 9:45 a.m., arrives 10:18 a.m.; Train 3 leaves 10:15 a.m., arrives 10:48 a.m. You must reach Harbor Station by 10:25 a.m. Which is the latest train you can take?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Train 1 (leaves 9:15 a.m., arrives 9:48 a.m.)",
+            "Train 2 (leaves 9:45 a.m., arrives 10:18 a.m.)",
+            "Train 3 (leaves 10:15 a.m., arrives 10:48 a.m.)"
+          ],
+          "answer": "Train 2 (leaves 9:45 a.m., arrives 10:18 a.m.)",
+          "hints": [
+            "Compare each train's arrival time with 10:25 a.m.",
+            "Train 1 and Train 2 arrive by 10:25 a.m., while Train 3 arrives after 10:25 a.m. Pick the latest one that works."
+          ],
+          "solution": [
+            "Train 1 arrives at 9:48 a.m. (in time).",
+            "Train 2 arrives at 10:18 a.m. (in time).",
+            "Train 3 arrives at 10:48 a.m. (23 minutes too late).",
+            "The latest train that arrives by 10:25 a.m. is Train 2."
+          ],
+          "wrong": [
+            {
+              "answer": "Train 1 (leaves 9:15 a.m., arrives 9:48 a.m.)",
+              "feedback": "Train 1 arrives in time, but Train 2 leaves later and still arrives at 10:18 a.m. (before 10:25 a.m.)."
+            },
+            {
+              "answer": "Train 3 (leaves 10:15 a.m., arrives 10:48 a.m.)",
+              "feedback": "Train 3 leaves before 10:25 a.m., yet it doesn't arrive at Harbor Station until 10:48 a.m. Check arrival times."
+            }
+          ]
+        },
+        {
+          "question": "Using the same Train Schedule (Train 1: 9:15–9:48 a.m.; Train 2: 9:45–10:18 a.m.; Train 3: 10:15–10:48 a.m.), a meeting starts at 10:30 a.m. and is a 15-minute walk from Harbor Station. It also takes 12 minutes to walk from home to Westside Station. What is the latest time you can leave home?",
+          "kind": "multiple_choice",
+          "choices": ["9:03 a.m.", "9:33 a.m.", "9:15 a.m.", "9:27 a.m."],
+          "answer": "9:03 a.m.",
+          "hints": [
+            "First subtract the 15-minute walk from 10:30 a.m. to see when the train must arrive at Harbor Station.",
+            "The train must arrive by 10:15 a.m., so Train 2 (10:18 a.m.) is too late. Subtract 12 minutes from Train 1's departure."
+          ],
+          "solution": [
+            "Latest arrival at Harbor Station: 10:30 a.m. − 15 minutes = 10:15 a.m.",
+            "Train 2 arrives at 10:18 a.m. (3 minutes too late), so you must take Train 1 (leaves 9:15 a.m., arrives 9:48 a.m.).",
+            "Latest time to leave home: 9:15 a.m. − 12 minutes = 9:03 a.m."
+          ],
+          "wrong": [
+            {
+              "answer": "9:33 a.m.",
+              "feedback": "9:33 a.m. puts you on Train 2, which arrives at 10:18 a.m.—after adding a 15-minute walk, you'd reach the meeting at 10:33 a.m."
+            },
+            {
+              "answer": "9:15 a.m.",
+              "feedback": "9:15 a.m. is when Train 1 leaves Westside Station. Subtract the 12-minute walk from home to the station."
+            },
+            {
+              "answer": "9:27 a.m.",
+              "feedback": "Leave *before* the train departs, not after! Subtract 12 minutes from Train 1's departure time."
+            }
+          ]
+        }
+      ],
+      "mentor": "Working backward from the final deadline keeps you from picking a train that leaves on time but arrives too late after walking."
+    }
+  ],
+  "mistake": {
+    "problem": "Liam checked an after-school list (Coding Club: 3:10 p.m. – 3:45 p.m.; Robotics Lab: 4:05 p.m. – 4:50 p.m.) to find the gap between Coding Club and Robotics Lab.",
+    "work": [
+      "Coding Club starts at 3:10 p.m.",
+      "Robotics Lab starts at 4:05 p.m.",
+      "3:10 p.m. to 4:05 p.m. = 55 minutes"
+    ],
+    "what_went_wrong": "Liam measured from the start of Coding Club to the start of Robotics Lab, which counts the whole Coding Club meeting as part of the break.",
+    "fix": "Use the end of Coding Club (3:45 p.m.) and the start of Robotics Lab (4:05 p.m.): 3:45 p.m. to 4:00 p.m. is 15 minutes, plus 5 minutes to 4:05 p.m., which is 20 minutes."
+  },
+  "summary": [
+    "To find an event's **duration**, match the exact label in the list and bridge from its start time to its end time.",
+    "To find a **gap**, measure from the end of the first event to the start of the next; to find a **wait**, measure from your arrival to the next departure.",
+    "To find the **latest time to leave**, subtract any post-arrival walk from your deadline, pick the latest trip arriving by that limit, and subtract your walk to the stop."
+  ],
+  "faith": "Planning our days wisely helps us make good use of the time God gives us (Ephesians 5:15–16).",
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Music Festival Schedule: Jazz Band 1:15 p.m. – 1:50 p.m.; String Trio 2:05 p.m. – 2:42 p.m.; Concert Choir 2:55 p.m. – 3:40 p.m. How many minutes long is the String Trio's set?",
+      "kind": "numeric",
+      "answer": "37",
+      "hints": [
+        "Find String Trio's start time (2:05 p.m.) and end time (2:42 p.m.).",
+        "Subtract 5 from 42."
+      ],
+      "solution": [
+        "String Trio plays from 2:05 p.m. to 2:42 p.m.",
+        "42 − 5 = 37 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "50",
+          "feedback": "50 minutes goes until 2:55 p.m., which is when Concert Choir begins. String Trio ends at 2:42 p.m."
+        },
+        {
+          "answer": "35",
+          "feedback": "35 minutes is Jazz Band's set (1:15 to 1:50). Check String Trio: 2:05 p.m. to 2:42 p.m."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Using the same Music Festival Schedule (Jazz Band 1:15–1:50 p.m.; String Trio 2:05–2:42 p.m.; Concert Choir 2:55–3:40 p.m.), how many minutes is the gap between Jazz Band and String Trio?",
+      "kind": "numeric",
+      "answer": "15",
+      "hints": [
+        "Use the end time of Jazz Band (1:50 p.m.) and the start time of String Trio (2:05 p.m.).",
+        "Bridge through 2:00 p.m.: 10 minutes + 5 minutes."
+      ],
+      "solution": [
+        "Jazz Band ends at 1:50 p.m.; String Trio starts at 2:05 p.m.",
+        "1:50 p.m. → 2:00 p.m. = 10 minutes; 2:00 p.m. → 2:05 p.m. = 5 minutes.",
+        "Gap: 10 + 5 = 15 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "50",
+          "feedback": "50 minutes measures from Jazz Band's start (1:15) to String Trio's start (2:05). Measure from Jazz Band's end (1:50)."
+        },
+        {
+          "answer": "55",
+          "feedback": "Subtracting 205 − 150 uses 100 minutes per hour instead of 60."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Shuttle Bus List (North Gate → Stadium): Shuttle 1 leaves 11:40 a.m., arrives 12:12 p.m.; Shuttle 2 leaves 12:05 p.m., arrives 12:38 p.m.; Shuttle 3 leaves 12:30 p.m., arrives 1:04 p.m. How many minutes is Shuttle 1's trip?",
+      "kind": "numeric",
+      "answer": "32",
+      "hints": [
+        "Shuttle 1 crosses noon: from 11:40 a.m. to 12:12 p.m.",
+        "Bridge from 11:40 a.m. to 12:00 p.m., then to 12:12 p.m."
+      ],
+      "solution": [
+        "11:40 a.m. → 12:00 p.m. = 20 minutes",
+        "12:00 p.m. → 12:12 p.m. = 12 minutes",
+        "Total: 20 + 12 = 32 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "72",
+          "feedback": "Subtracting 1212 − 1140 uses 100 minutes per hour instead of 60."
+        },
+        {
+          "answer": "33",
+          "feedback": "33 minutes is Shuttle 2's trip (12:05 to 12:38). Check Shuttle 1: 11:40 a.m. to 12:12 p.m."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Using the same Shuttle Bus List (Shuttle 1: 11:40 a.m.–12:12 p.m.; Shuttle 2: 12:05–12:38 p.m.; Shuttle 3: 12:30–1:04 p.m.), a fan must arrive at the Stadium by 12:45 p.m. Which is the latest shuttle she can ride?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Shuttle 1 (leaves 11:40 a.m., arrives 12:12 p.m.)",
+        "Shuttle 2 (leaves 12:05 p.m., arrives 12:38 p.m.)",
+        "Shuttle 3 (leaves 12:30 p.m., arrives 1:04 p.m.)"
+      ],
+      "answer": "Shuttle 2 (leaves 12:05 p.m., arrives 12:38 p.m.)",
+      "hints": [
+        "Compare each shuttle's arrival time with 12:45 p.m.",
+        "Shuttle 3 leaves before 12:45 p.m., yet arrives after 12:45 p.m."
+      ],
+      "solution": [
+        "Shuttle 1 arrives at 12:12 p.m. (on time).",
+        "Shuttle 2 arrives at 12:38 p.m. (on time).",
+        "Shuttle 3 arrives at 1:04 p.m. (19 minutes late).",
+        "The latest shuttle that arrives by 12:45 p.m. is Shuttle 2."
+      ],
+      "wrong": [
+        {
+          "answer": "Shuttle 1 (leaves 11:40 a.m., arrives 12:12 p.m.)",
+          "feedback": "Shuttle 1 gets there on time, but Shuttle 2 leaves later and still arrives by 12:38 p.m."
+        },
+        {
+          "answer": "Shuttle 3 (leaves 12:30 p.m., arrives 1:04 p.m.)",
+          "feedback": "Shuttle 3 doesn't arrive at the Stadium until 1:04 p.m., which is after 12:45 p.m."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Morning School Timetable: Period 1: 8:20 a.m. – 9:05 a.m.; Period 2: 9:12 a.m. – 9:57 a.m.; Recess: 9:57 a.m. – 10:15 a.m.; Period 3: 10:15 a.m. – 11:00 a.m. How many total minutes of passing and recess break time are there between 8:20 a.m. and 11:00 a.m.?",
+      "kind": "numeric",
+      "answer": "25",
+      "hints": [
+        "Check every transition between periods: 9:05 to 9:12, 9:57 to 10:15 (recess), and check if there is any gap at 10:15.",
+        "Add the gap after Period 1 (7 minutes) and Recess (18 minutes)."
+      ],
+      "solution": [
+        "Gap between Period 1 and Period 2: 9:05 a.m. → 9:12 a.m. = 7 minutes.",
+        "Recess (between Period 2 and Period 3): 9:57 a.m. → 10:15 a.m. = 3 + 15 = 18 minutes.",
+        "Total break time: 7 + 18 = 25 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "18 minutes is Recess alone. Don't forget the 7-minute passing gap between Period 1 and Period 2."
+        },
+        {
+          "answer": "7",
+          "feedback": "7 minutes is only the passing time after Period 1. Include the 18-minute Recess too."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Ferry Schedule (Island → Pier): Ferry A leaves 2:15 p.m., arrives 2:48 p.m.; Ferry B leaves 2:50 p.m., arrives 3:23 p.m.; Ferry C leaves 3:25 p.m., arrives 3:58 p.m. Mia arrives at the Island dock at 2:22 p.m. and rides the next ferry to the Pier. How many minutes in all pass from when Mia reaches the dock until she steps off at the Pier?",
+      "kind": "numeric",
+      "answer": "61",
+      "hints": [
+        "First find which ferry Mia catches: Ferry A left at 2:15 p.m., so she catches Ferry B at 2:50 p.m.",
+        "Find her wait time (2:22 p.m. to 2:50 p.m.) plus the ferry ride (2:50 p.m. to 3:23 p.m.), or bridge straight from 2:22 p.m. to 3:23 p.m."
+      ],
+      "solution": [
+        "Wait time: 2:22 p.m. → 2:50 p.m. = 28 minutes.",
+        "Ferry B ride: 2:50 p.m. → 3:23 p.m. = 10 + 23 = 33 minutes.",
+        "Total time: 28 + 33 = 61 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "33",
+          "feedback": "33 minutes is the ferry ride alone. Include the 28 minutes Mia waited at the dock."
+        },
+        {
+          "answer": "28",
+          "feedback": "28 minutes is only her wait time before boarding Ferry B. Add the 33-minute ride."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Train List (Maple Ave → City Center): Train A leaves 4:10 p.m., arrives 4:42 p.m.; Train B leaves 4:35 p.m., arrives 5:07 p.m.; Train C leaves 5:00 p.m., arrives 5:32 p.m. David has a dentist appointment at 5:20 p.m., a 10-minute walk from City Center. Walking from home to Maple Ave Station takes 12 minutes. What is the latest time David can leave home?",
+      "kind": "multiple_choice",
+      "choices": ["4:23 p.m.", "4:48 p.m.", "3:58 p.m.", "4:35 p.m."],
+      "answer": "4:23 p.m.",
+      "hints": [
+        "Subtract the 10-minute walk from 5:20 p.m. to find the latest arrival time at City Center.",
+        "The train must arrive by 5:10 p.m., so pick Train B (leaves 4:35 p.m., arrives 5:07 p.m.) and subtract the 12-minute walk from home."
+      ],
+      "solution": [
+        "Latest train arrival: 5:20 p.m. − 10 minutes = 5:10 p.m.",
+        "Train C (5:32 p.m.) is too late, so David must take Train B (leaves 4:35 p.m., arrives 5:07 p.m.).",
+        "Latest time to leave home: 4:35 p.m. − 12 minutes = 4:23 p.m."
+      ],
+      "wrong": [
+        {
+          "answer": "4:48 p.m.",
+          "feedback": "4:48 p.m. puts David on Train C, which arrives at 5:32 p.m.—already past his 5:20 p.m. appointment."
+        },
+        {
+          "answer": "3:58 p.m.",
+          "feedback": "3:58 p.m. is for Train A, yet Train B leaves later and arrives at 5:07 p.m. (in time for a 10-minute walk)."
+        },
+        {
+          "answer": "4:35 p.m.",
+          "feedback": "4:35 p.m. is Train B's departure time. Remember to subtract the 12-minute walk from home to the station."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A schedule lists Science from 10:25 a.m. to 11:15 a.m. and Lunch from 11:22 a.m. to 11:55 a.m. How do you find the gap between Science and Lunch?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Find the elapsed time from 11:15 a.m. (when Science ends) to 11:22 a.m. (when Lunch starts).",
+        "Find the elapsed time from 10:25 a.m. (when Science starts) to 11:22 a.m. (when Lunch starts).",
+        "Find the elapsed time from 11:15 a.m. (when Science ends) to 11:55 a.m. (when Lunch ends).",
+        "Add the lengths of Science and Lunch together."
+      ],
+      "answer": "Find the elapsed time from 11:15 a.m. (when Science ends) to 11:22 a.m. (when Lunch starts).",
+      "hints": [
+        "When does the free time between Science and Lunch begin, and when does it end?",
+        "A gap sits between the end of the first event and the start of the second."
+      ],
+      "solution": [
+        "The gap begins when Science ends (11:15 a.m.) and ends when Lunch starts (11:22 a.m.), giving 7 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "Find the elapsed time from 10:25 a.m. (when Science starts) to 11:22 a.m. (when Lunch starts).",
+          "feedback": "That includes all of Science class inside the gap."
+        },
+        {
+          "answer": "Find the elapsed time from 11:15 a.m. (when Science ends) to 11:55 a.m. (when Lunch ends).",
+          "feedback": "That includes all of Lunch inside the gap."
+        },
+        {
+          "answer": "Add the lengths of Science and Lunch together.",
+          "feedback": "Adding the two durations gives total time in class and lunch, not the break between them."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why should you subtract walking time after the bus ride from your final deadline *before* picking a bus on a timetable?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Because it tells you the latest time the bus itself can arrive at the stop and still let you finish the walk on time.",
+        "Because bus timetables only list walking times instead of arrival times.",
+        "Because adding walking time after the ride makes the bus drive faster.",
+        "Because every bus takes the exact same number of minutes to reach every stop."
+      ],
+      "answer": "Because it tells you the latest time the bus itself can arrive at the stop and still let you finish the walk on time.",
+      "hints": [
+        "Think about what happens if a bus arrives 2 minutes before your deadline, and you still have a 10-minute walk.",
+        "Working backward from the deadline gives you a cutoff for the bus's arrival column."
+      ],
+      "solution": [
+        "Subtracting the post-bus walk from your deadline gives the latest bus arrival time you can accept, so you can reject buses that arrive too late."
+      ],
+      "wrong": [
+        {
+          "answer": "Because bus timetables only list walking times instead of arrival times.",
+          "feedback": "Timetables list departure and arrival times, not your personal walking time."
+        },
+        {
+          "answer": "Because adding walking time after the ride makes the bus drive faster.",
+          "feedback": "Your walk doesn't change the bus speed—it determines how early the bus must arrive."
+        },
+        {
+          "answer": "Because every bus takes the exact same number of minutes to reach every stop.",
+          "feedback": "Different buses (like local and express) can take different durations."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A bike ride starts at 11:42 a.m. and ends at 1:18 p.m. How many minutes long is the ride?",
+      "kind": "numeric",
+      "answer": "96",
+      "hints": [
+        "Bridge through 12:00 p.m. (noon) and 1:00 p.m.",
+        "Add 18 minutes + 60 minutes + 18 minutes."
+      ],
+      "solution": [
+        "11:42 a.m. → 12:00 p.m. = 18 minutes",
+        "12:00 p.m. → 1:00 p.m. = 60 minutes",
+        "1:00 p.m. → 1:18 p.m. = 18 minutes",
+        "Total: 18 + 60 + 18 = 96 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "36",
+          "feedback": "Don't skip the full hour from 12:00 p.m. to 1:00 p.m. (60 minutes)."
+        },
+        {
+          "answer": "176",
+          "feedback": "Subtracting 1318 − 1142 uses 100 minutes per hour instead of 60."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A baker's overnight shift ends at 12:10 a.m. after lasting 3 hours 35 minutes. At what time did the shift start?",
+      "kind": "multiple_choice",
+      "choices": ["8:35 p.m.", "8:35 a.m.", "9:35 p.m.", "8:25 p.m."],
+      "answer": "8:35 p.m.",
+      "hints": [
+        "Count back 3 hours from 12:10 a.m., switching from a.m. to p.m. as you pass midnight.",
+        "From 9:10 p.m., count back 10 minutes to 9:00 p.m., then 25 more minutes."
+      ],
+      "solution": [
+        "12:10 a.m. − 3 hours = 9:10 p.m. (crossing midnight switches a.m. to p.m.).",
+        "9:10 p.m. − 10 minutes = 9:00 p.m.",
+        "35 − 10 = 25 minutes left: 9:00 p.m. − 25 minutes = 8:35 p.m."
+      ],
+      "wrong": [
+        {
+          "answer": "8:35 a.m.",
+          "feedback": "Counting backward past midnight (12:00 a.m.) moves back into the evening before (p.m.)."
+        },
+        {
+          "answer": "9:35 p.m.",
+          "feedback": "Going back 35 minutes from 9:10 p.m. crosses 9:00 p.m. into the 8 o'clock hour."
+        },
+        {
+          "answer": "8:25 p.m.",
+          "feedback": "25 minutes before 9:00 p.m. is 60 − 25 = 35 minutes past 8:00, not 25 minutes past."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Express & Local Bus Timetable (Oakridge → Tech Museum): Local 1 leaves 7:50 a.m., arrives 8:38 a.m.; Express 1 leaves 8:15 a.m., arrives 8:49 a.m.; Local 2 leaves 8:25 a.m., arrives 9:13 a.m.; Express 2 leaves 8:45 a.m., arrives 9:19 a.m. Your museum tour starts at 9:30 a.m. (a 10-minute walk from the museum bus stop). Before boarding at Oakridge, you also want 6 minutes for a snack, and walking from home to Oakridge takes 9 minutes. What is the latest time you can leave home?",
+      "kind": "multiple_choice",
+      "choices": ["8:30 a.m.", "8:10 a.m.", "8:36 a.m.", "8:45 a.m."],
+      "answer": "8:30 a.m.",
+      "hints": [
+        "Subtract the 10-minute walk from 9:30 a.m. to find the latest time the bus can arrive at the museum stop.",
+        "Express 2 arrives at 9:19 a.m., which is at or before 9:20 a.m.! Subtract your 6-minute snack and 9-minute walk from Express 2's departure time."
+      ],
+      "solution": [
+        "Latest arrival at museum stop: 9:30 a.m. − 10 minutes = 9:20 a.m.",
+        "Express 2 arrives at 9:19 a.m. (on time!) and leaves Oakridge at 8:45 a.m.—later than Local 2 (8:25 a.m.).",
+        "Before boarding: 9 minutes walk + 6 minutes snack = 15 minutes.",
+        "Latest time to leave home: 8:45 a.m. − 15 minutes = 8:30 a.m."
+      ],
+      "wrong": [
+        {
+          "answer": "8:10 a.m.",
+          "feedback": "8:10 a.m. catches Local 2 at 8:25 a.m., but Express 2 leaves later (8:45 a.m.) and still reaches the stop by 9:19 a.m."
+        },
+        {
+          "answer": "8:36 a.m.",
+          "feedback": "8:36 a.m. leaves enough time for the 9-minute walk, yet skips the 6-minute snack before boarding."
+        },
+        {
+          "answer": "8:45 a.m.",
+          "feedback": "8:45 a.m. is when Express 2 departs. Subtract both the 9-minute walk from home and the 6-minute snack."
+        }
+      ]
+    }
+  ]
+}

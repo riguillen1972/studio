@@ -1,0 +1,664 @@
+{
+  "version": 2,
+  "skill_id": "6.time-units",
+  "title": "Convert units of time",
+  "hook": "A rocket launch countdown lasts `450 seconds`, a flight takes `2 hours 45 minutes`, and a summer camp session runs `2 weeks 4 days`. Time units don't trade by 10s like metric units—they trade by 60s, 24s, and 7s. How do you convert smoothly between seconds, minutes, hours, days, and weeks, including mixed units?",
+  "goal": "I can convert between seconds, minutes, hours, days, and weeks, and rewrite mixed units of time as a single unit or back again.",
+  "vocabulary": [
+    {
+      "term": "conversion factor",
+      "meaning": "the number of smaller units that equal 1 larger unit",
+      "example": "60 seconds = 1 minute, and 24 hours = 1 day."
+    },
+    {
+      "term": "mixed unit",
+      "meaning": "a single measurement written with two or more units together",
+      "example": "2 hours 45 minutes combines hours and minutes."
+    },
+    {
+      "term": "remainder",
+      "meaning": "what is left over in the smaller unit when you divide into whole larger units",
+      "example": "150 minutes ÷ 60 = 2 R 30, which means 2 hours 30 minutes."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Convert 4 feet 7 inches into inches. (1 foot = 12 inches)",
+      "kind": "numeric",
+      "answer": "55",
+      "hints": [
+        "First convert 4 feet to inches by multiplying 4 by 12.",
+        "Add the extra 7 inches to 48 inches."
+      ],
+      "solution": [
+        "4 feet = 4 × 12 = 48 inches",
+        "48 + 7 = 55 inches"
+      ],
+      "wrong": [
+        {
+          "answer": "47",
+          "feedback": "There are 12 inches in a foot, not 10. Multiply 4 by 12, then add 7."
+        },
+        {
+          "answer": "23",
+          "feedback": "Multiply 4 × 12 for the feet rather than adding 4 + 12."
+        }
+      ]
+    },
+    {
+      "question": "How many centimeters are in 3.6 meters? (1 meter = 100 centimeters)",
+      "kind": "numeric",
+      "answer": "360",
+      "hints": [
+        "Meters are larger than centimeters, so multiply 3.6 by 100.",
+        "3 meters = 300 cm, and 0.6 meters = 60 cm."
+      ],
+      "solution": [
+        "3.6 × 100 = 360 centimeters."
+      ],
+      "wrong": [
+        {
+          "answer": "36",
+          "feedback": "1 meter is 100 centimeters, not 10. Multiply 3.6 by 100."
+        },
+        {
+          "answer": "3600",
+          "feedback": "Multiplying by 100 shifts the digits two places, not three."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Multiply from larger units to smaller units",
+      "read": [
+        "When you convert from a **larger unit to a smaller unit**, each big piece breaks into many small pieces—so you **multiply**.",
+        "Unlike meters or grams, time units use different conversion numbers: **60 seconds = 1 minute**, **60 minutes = 1 hour**, **24 hours = 1 day**, and **7 days = 1 week**.",
+        "If two units aren't next to each other in the chain (like `days` and `minutes`), take **one hop at a time**: convert `days → hours`, then `hours → minutes`."
+      ],
+      "model": {
+        "caption": "Time conversion ladder (multiply going down, divide going up)",
+        "rows": [
+          ["Conversion", "Fact", "Rule"],
+          ["Weeks ↔ Days", "1 week = 7 days", "× 7 or ÷ 7"],
+          ["Days ↔ Hours", "1 day = 24 hours", "× 24 or ÷ 24"],
+          ["Hours ↔ Minutes", "1 hour = 60 minutes", "× 60 or ÷ 60"],
+          ["Minutes ↔ Seconds", "1 minute = 60 seconds", "× 60 or ÷ 60"]
+        ]
+      },
+      "example": {
+        "problem": "How many minutes are in 2 days?",
+        "steps": [
+          {
+            "say": "First hop from days to hours: 2 days × 24 = 48 hours.",
+            "why": "Each day has 24 hours, and going from a larger unit to a smaller unit uses multiplication."
+          },
+          {
+            "say": "Next hop from hours to minutes: 48 hours × 60.",
+            "why": "Each hour has 60 minutes."
+          },
+          {
+            "say": "Compute 48 × 60: 48 × 6 = 288, so 48 × 60 = 2,880 minutes.",
+            "why": "Multiplying by 60 is multiplying by 6 and then by 10."
+          }
+        ],
+        "answer": "2,880 minutes"
+      },
+      "try_it": [
+        {
+          "question": "How many hours are in 4 weeks?",
+          "kind": "numeric",
+          "answer": "672",
+          "hints": [
+            "Take two hops: convert 4 weeks to days first, then convert days to hours.",
+            "4 × 7 = 28 days. Now multiply 28 by 24."
+          ],
+          "solution": [
+            "Weeks → days: 4 × 7 = 28 days",
+            "Days → hours: 28 × 24 = (28 × 20) + (28 × 4) = 560 + 112 = 672 hours."
+          ],
+          "wrong": [
+            {
+              "answer": "168",
+              "feedback": "168 hours is 1 week (7 × 24). Multiply by 4 for 4 weeks."
+            },
+            {
+              "answer": "96",
+              "feedback": "96 is 4 × 24 (4 days). First multiply 4 weeks by 7 to get 28 days."
+            }
+          ]
+        },
+        {
+          "question": "How many seconds are in 3 hours?",
+          "kind": "numeric",
+          "answer": "10800",
+          "hints": [
+            "Hop from hours to minutes first (× 60), then from minutes to seconds (× 60).",
+            "3 hours = 180 minutes. Now multiply 180 × 60."
+          ],
+          "solution": [
+            "Hours → minutes: 3 × 60 = 180 minutes",
+            "Minutes → seconds: 180 × 60 = 10,800 seconds."
+          ],
+          "wrong": [
+            {
+              "answer": "180",
+              "feedback": "180 is the number of minutes in 3 hours. Multiply by 60 one more time to get seconds."
+            },
+            {
+              "answer": "3600",
+              "feedback": "3,600 seconds is 1 hour (60 × 60). Multiply by 3 for 3 hours."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how stepping down the ladder one hop at a time makes multi-step conversions calm and reliable."
+    },
+    {
+      "heading": "Divide from smaller units to larger units",
+      "read": [
+        "When you convert from a **smaller unit to a larger unit**, you are grouping small pieces into fewer big units—so you **divide**.",
+        "When the division doesn't come out even, don't throw away the leftover! The **quotient** tells how many whole larger units you made, and the **remainder** stays in the smaller unit.",
+        "For example, `450 seconds ÷ 60 = 7 R 30`, because `60 × 7 = 420` and `450 − 420 = 30`. That means `450 seconds = 7 minutes 30 seconds`."
+      ],
+      "model": {
+        "caption": "Dividing into larger units with remainders",
+        "rows": [
+          ["Starting time", "Divide by", "Quotient and remainder", "Converted time"],
+          ["450 seconds", "60", "450 ÷ 60 = 7 R 30", "7 minutes 30 seconds"],
+          ["58 hours", "24", "58 ÷ 24 = 2 R 10", "2 days 10 hours"],
+          ["32 days", "7", "32 ÷ 7 = 4 R 4", "4 weeks 4 days"]
+        ]
+      },
+      "example": {
+        "problem": "A robotics team spends 50 hours building their robot. Write 50 hours in days and hours.",
+        "steps": [
+          {
+            "say": "Since 1 day = 24 hours, divide 50 by 24.",
+            "why": "Hours are smaller than days, so divide to group hours into whole days."
+          },
+          {
+            "say": "24 × 2 = 48 fits into 50 (24 × 3 = 72 is too big). So there are 2 whole days.",
+            "why": "The quotient gives the number of whole larger units."
+          },
+          {
+            "say": "Subtract to find the remainder: 50 − 48 = 2 hours.",
+            "why": "The leftover 2 hours is less than 1 full day, so it stays in hours."
+          },
+          {
+            "say": "Check: 2 × 24 + 2 = 48 + 2 = 50 hours. ✓",
+            "why": "Multiplying back confirms both numbers."
+          }
+        ],
+        "answer": "2 days 2 hours"
+      },
+      "try_it": [
+        {
+          "question": "A science podcast episode is 420 seconds long. How many minutes long is it?",
+          "kind": "numeric",
+          "answer": "7",
+          "hints": [
+            "Seconds are smaller than minutes, so divide by 60.",
+            "Think 42 ÷ 6."
+          ],
+          "solution": [
+            "420 ÷ 60 = 7 minutes. (Check: 7 × 60 = 420.)"
+          ],
+          "wrong": [
+            {
+              "answer": "42",
+              "feedback": "There are 60 seconds in a minute, not 10. Divide 420 by 60."
+            },
+            {
+              "answer": "25200",
+              "feedback": "You multiplied by 60, which turns minutes into seconds. Divide to go from seconds to minutes."
+            }
+          ]
+        },
+        {
+          "question": "A space probe orbited a moon for 200 minutes. Write 200 minutes in hours and minutes.",
+          "kind": "multiple_choice",
+          "choices": ["3 hours 20 minutes", "3 hours 33 minutes", "2 hours 0 minutes", "3 hours 2 minutes"],
+          "answer": "3 hours 20 minutes",
+          "hints": [
+            "Divide 200 by 60. How many whole 60s fit inside 200?",
+            "60 × 3 = 180. Subtract 180 from 200 to find the leftover minutes."
+          ],
+          "solution": [
+            "200 ÷ 60 = 3 R 20, because 60 × 3 = 180 and 200 − 180 = 20.",
+            "So 200 minutes = 3 hours 20 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "3 hours 33 minutes",
+              "feedback": "0.33 of an hour is not 33 minutes—an hour has 60 minutes, so find the remainder of 200 − 180."
+            },
+            {
+              "answer": "2 hours 0 minutes",
+              "feedback": "There are 60 minutes in an hour, not 100. Check how many 60s fit into 200."
+            },
+            {
+              "answer": "3 hours 2 minutes",
+              "feedback": "Check 200 − 180 carefully: the remainder is 20 minutes, not 2 minutes."
+            }
+          ]
+        }
+      ],
+      "mentor": "Watch out for the 100-minutes trap! Dividing by 60 (not 100) keeps every remainder honest."
+    },
+    {
+      "heading": "Mixed units and comparing times",
+      "read": [
+        "To rewrite a **mixed unit** like `2 hours 45 minutes` as a single smaller unit, convert the larger unit first by multiplying, then **add** the smaller unit (`2 × 60 + 45 = 165 minutes`).",
+        "This works for any pair of time units: `3 weeks 5 days = 3 × 7 + 5 = 26 days`, and `4 minutes 18 seconds = 4 × 60 + 18 = 258 seconds`.",
+        "When a problem compares or combines times written in **different units**, convert both measurements to the **same smaller unit** first, then add, subtract, or compare."
+      ],
+      "model": {
+        "caption": "Turning mixed units into a single smaller unit",
+        "rows": [
+          ["Mixed unit", "Convert larger unit", "Add smaller unit", "Total"],
+          ["2 hours 45 minutes", "2 × 60 = 120 min", "120 + 45", "165 minutes"],
+          ["3 minutes 25 seconds", "3 × 60 = 180 s", "180 + 25", "205 seconds"],
+          ["2 weeks 5 days", "2 × 7 = 14 days", "14 + 5", "19 days"],
+          ["1 day 9 hours", "1 × 24 = 24 h", "24 + 9", "33 hours"]
+        ]
+      },
+      "example": {
+        "problem": "A nature documentary lasts 2 hours 45 minutes, and a music playlist lasts 10,000 seconds. How many seconds longer is the playlist than the documentary?",
+        "steps": [
+          {
+            "say": "Convert 2 hours 45 minutes into minutes: 2 × 60 + 45 = 120 + 45 = 165 minutes.",
+            "why": "Turn the mixed unit into a single unit (minutes) before converting to seconds."
+          },
+          {
+            "say": "Convert 165 minutes into seconds: 165 × 60 = 9,900 seconds.",
+            "why": "Now both times are in seconds, so they can be compared directly."
+          },
+          {
+            "say": "Subtract to find the difference: 10,000 − 9,900 = 100 seconds.",
+            "why": "10,000 seconds is greater than 9,900 seconds by 100 seconds."
+          }
+        ],
+        "answer": "100 seconds"
+      },
+      "try_it": [
+        {
+          "question": "How many minutes are in 3 hours 35 minutes?",
+          "kind": "numeric",
+          "answer": "215",
+          "hints": [
+            "Convert 3 hours to minutes first (3 × 60).",
+            "Add the extra 35 minutes to 180 minutes."
+          ],
+          "solution": [
+            "3 hours = 3 × 60 = 180 minutes",
+            "180 + 35 = 215 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "335",
+              "feedback": "1 hour is 60 minutes, not 100. Multiply 3 × 60 before adding 35."
+            },
+            {
+              "answer": "98",
+              "feedback": "Multiply 3 by 60 to convert hours to minutes rather than adding 3 + 60."
+            }
+          ]
+        },
+        {
+          "question": "An audio track is 4 minutes 15 seconds long, and a video clip is 190 seconds long. How many seconds longer is the audio track than the video clip?",
+          "kind": "numeric",
+          "answer": "65",
+          "hints": [
+            "Convert 4 minutes 15 seconds into seconds first.",
+            "4 × 60 + 15 = 255 seconds. Now subtract 190 seconds."
+          ],
+          "solution": [
+            "Audio track: 4 × 60 + 15 = 240 + 15 = 255 seconds.",
+            "Difference: 255 − 190 = 65 seconds."
+          ],
+          "wrong": [
+            {
+              "answer": "225",
+              "feedback": "4 minutes 15 seconds is not 415 seconds—1 minute is 60 seconds, not 100."
+            },
+            {
+              "answer": "255",
+              "feedback": "255 seconds is the total length of the audio track. Subtract the 190-second video clip."
+            }
+          ]
+        }
+      ],
+      "mentor": "Converting both measurements to the smallest unit in the problem puts everything on the same ruler."
+    }
+  ],
+  "mistake": {
+    "problem": "Elena converted 150 minutes into hours and minutes.",
+    "work": [
+      "150 = 100 + 50",
+      "150 minutes = 1 hour 50 minutes"
+    ],
+    "what_went_wrong": "Elena split 150 at 100, treating 1 hour as 100 minutes instead of 60 minutes.",
+    "fix": "Divide 150 by 60: 60 × 2 = 120, with 150 − 120 = 30 minutes left over. So 150 minutes = 2 hours 30 minutes."
+  },
+  "summary": [
+    "Multiply when converting from a larger time unit to a smaller one, and take one hop at a time (`weeks × 7 → days × 24 → hours × 60 → minutes × 60 → seconds`).",
+    "Divide when converting from a smaller unit to a larger one; the quotient is the whole larger unit and the remainder stays in the smaller unit.",
+    "To convert a mixed unit (like `2 hours 45 minutes`), multiply the larger part and add the smaller part—and convert values to the same unit before comparing."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "How many minutes are in 7 hours?",
+      "kind": "numeric",
+      "answer": "420",
+      "hints": [
+        "1 hour = 60 minutes. Multiply 7 by 60.",
+        "7 × 6 = 42, then multiply by 10."
+      ],
+      "solution": [
+        "7 × 60 = 420 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "700",
+          "feedback": "There are 60 minutes in an hour, not 100. Multiply 7 by 60."
+        },
+        {
+          "answer": "168",
+          "feedback": "7 × 24 gives hours in 7 days. For minutes in 7 hours, multiply 7 × 60."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "How many seconds are in 6 minutes 25 seconds?",
+      "kind": "numeric",
+      "answer": "385",
+      "hints": [
+        "Convert 6 minutes to seconds first (6 × 60).",
+        "Add the remaining 25 seconds to 360 seconds."
+      ],
+      "solution": [
+        "6 minutes = 6 × 60 = 360 seconds",
+        "360 + 25 = 385 seconds."
+      ],
+      "wrong": [
+        {
+          "answer": "625",
+          "feedback": "1 minute is 60 seconds, not 100. Multiply 6 × 60 before adding 25."
+        },
+        {
+          "answer": "360",
+          "feedback": "360 seconds is 6 minutes. Don't forget to add the extra 25 seconds."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A cargo ship sails for 144 hours. How many days is that?",
+      "kind": "numeric",
+      "answer": "6",
+      "hints": [
+        "There are 24 hours in 1 day. Divide 144 by 24.",
+        "Check 24 × 5 = 120, then try one more day."
+      ],
+      "solution": [
+        "144 ÷ 24 = 6 days. (Check: 6 × 24 = 144.)"
+      ],
+      "wrong": [
+        {
+          "answer": "12",
+          "feedback": "There are 24 hours in a day, not 12. Divide 144 by 24."
+        },
+        {
+          "answer": "3456",
+          "feedback": "Hours are smaller than days, so divide by 24 instead of multiplying."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A marathon runner finishes a race in 195 minutes. Write 195 minutes in hours and minutes.",
+      "kind": "multiple_choice",
+      "choices": ["3 hours 15 minutes", "3 hours 25 minutes", "2 hours 15 minutes", "1 hour 35 minutes"],
+      "answer": "3 hours 15 minutes",
+      "hints": [
+        "Divide 195 by 60 to find the whole hours.",
+        "60 × 3 = 180. How many minutes are left to reach 195?"
+      ],
+      "solution": [
+        "195 ÷ 60 = 3 R 15, because 60 × 3 = 180 and 195 − 180 = 15.",
+        "So 195 minutes = 3 hours 15 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "3 hours 25 minutes",
+          "feedback": "195 ÷ 60 = 3.25 hours, and 0.25 of an hour is 15 minutes (one quarter of 60), not 25 minutes."
+        },
+        {
+          "answer": "2 hours 15 minutes",
+          "feedback": "Check 2 hours: 2 × 60 + 15 = 135 minutes, which is short of 195. Three 60s fit into 195."
+        },
+        {
+          "answer": "1 hour 35 minutes",
+          "feedback": "1 hour is 60 minutes, so 1 hour 35 minutes is only 95 minutes."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A baker sets a bread timer for 2 hours 15 minutes, and right after it rings she sets a cooling timer for 45 minutes. How many total minutes do both timers run together?",
+      "kind": "numeric",
+      "answer": "180",
+      "hints": [
+        "Convert 2 hours 15 minutes to minutes first.",
+        "135 minutes + 45 minutes = ?"
+      ],
+      "solution": [
+        "2 hours 15 minutes = 2 × 60 + 15 = 135 minutes.",
+        "135 + 45 = 180 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "260",
+          "feedback": "2 hours 15 minutes is 135 minutes, not 215 minutes. Multiply 2 × 60 first."
+        },
+        {
+          "answer": "135",
+          "feedback": "135 minutes is only the bread timer. Add the 45-minute cooling timer."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A summer outdoor camp lasts 2 weeks 4 days. How many hours long is the camp?",
+      "kind": "numeric",
+      "answer": "432",
+      "hints": [
+        "First find the total number of days in 2 weeks 4 days (1 week = 7 days).",
+        "18 days × 24 hours per day = ?"
+      ],
+      "solution": [
+        "Days: 2 × 7 + 4 = 14 + 4 = 18 days.",
+        "Hours: 18 × 24 = (18 × 20) + (18 × 4) = 360 + 72 = 432 hours."
+      ],
+      "wrong": [
+        {
+          "answer": "336",
+          "feedback": "336 hours is 2 weeks (14 days). Don't forget to include the extra 4 days."
+        },
+        {
+          "answer": "264",
+          "feedback": "Check the weeks-to-days step: 1 week has 7 days, so 2 weeks 4 days is 18 days, not 11 days."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "In a track relay, Maya runs her leg in 1 minute 48 seconds and Noah runs his leg in 96 seconds. What is their combined time in seconds?",
+      "kind": "numeric",
+      "answer": "204",
+      "hints": [
+        "Convert Maya's time (1 minute 48 seconds) into seconds first.",
+        "108 seconds + 96 seconds = ?"
+      ],
+      "solution": [
+        "Maya's time: 1 × 60 + 48 = 60 + 48 = 108 seconds.",
+        "Combined time: 108 + 96 = 204 seconds."
+      ],
+      "wrong": [
+        {
+          "answer": "244",
+          "feedback": "1 minute 48 seconds is 108 seconds, not 148 seconds (1 minute = 60 seconds)."
+        },
+        {
+          "answer": "108",
+          "feedback": "108 seconds is Maya's time alone. Add Noah's 96 seconds."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Why is 2.5 hours equal to 2 hours 30 minutes instead of 2 hours 50 minutes?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Half of 60 minutes is 30 minutes, because 1 hour has 60 minutes, not 100.",
+        "Because 0.5 always rounds down to 30 when telling time.",
+        "Because you divide 60 by 0.5 to get 30 minutes.",
+        "Because 2.5 hours means 2 hours plus 5 minutes."
+      ],
+      "answer": "Half of 60 minutes is 30 minutes, because 1 hour has 60 minutes, not 100.",
+      "hints": [
+        "What does 0.5 of an hour mean in minutes?",
+        "Multiply 0.5 by the number of minutes in 1 hour."
+      ],
+      "solution": [
+        "0.5 means one half. Since 1 hour = 60 minutes, 0.5 hour = 0.5 × 60 = 30 minutes.",
+        "So 2.5 hours = 2 hours 30 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "Because 0.5 always rounds down to 30 when telling time.",
+          "feedback": "It isn't rounding—0.5 × 60 is exact."
+        },
+        {
+          "answer": "Because you divide 60 by 0.5 to get 30 minutes.",
+          "feedback": "60 ÷ 0.5 = 120, not 30. Multiply 0.5 × 60."
+        },
+        {
+          "answer": "Because 2.5 hours means 2 hours plus 5 minutes.",
+          "feedback": "0.5 is five tenths of an hour (half an hour), not 5 minutes."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Which sequence of steps converts 5 days into seconds?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Multiply 5 by 24 to get hours, then by 60 to get minutes, then by 60 to get seconds.",
+        "Divide 5 by 24, then divide by 60, then divide by 60.",
+        "Multiply 5 by 7 to get weeks, then multiply by 60 to get seconds.",
+        "Multiply 5 by 24 to get hours, then multiply by 60 to get seconds."
+      ],
+      "answer": "Multiply 5 by 24 to get hours, then by 60 to get minutes, then by 60 to get seconds.",
+      "hints": [
+        "Days are much larger than seconds, so should you multiply or divide?",
+        "Walk down the time ladder: days → hours → minutes → seconds."
+      ],
+      "solution": [
+        "Going from larger units (days) to smaller units (seconds) uses multiplication at every hop:",
+        "5 days × 24 = hours; hours × 60 = minutes; minutes × 60 = seconds."
+      ],
+      "wrong": [
+        {
+          "answer": "Divide 5 by 24, then divide by 60, then divide by 60.",
+          "feedback": "Dividing goes from smaller units to larger units. Days → seconds needs multiplication."
+        },
+        {
+          "answer": "Multiply 5 by 7 to get weeks, then multiply by 60 to get seconds.",
+          "feedback": "5 days is less than 1 week, and there are far more than 60 seconds in a week."
+        },
+        {
+          "answer": "Multiply 5 by 24 to get hours, then multiply by 60 to get seconds.",
+          "feedback": "Multiplying hours by 60 gives minutes, not seconds—you need one more × 60 for seconds."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A wooden shelf is 6 feet 9 inches long. How many inches long is the shelf? (1 foot = 12 inches)",
+      "kind": "numeric",
+      "answer": "81",
+      "hints": [
+        "Convert 6 feet to inches by multiplying 6 × 12.",
+        "Add the remaining 9 inches to 72 inches."
+      ],
+      "solution": [
+        "6 feet = 6 × 12 = 72 inches",
+        "72 + 9 = 81 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "69",
+          "feedback": "1 foot is 12 inches, not 10. Multiply 6 × 12 first."
+        },
+        {
+          "answer": "72",
+          "feedback": "72 inches is 6 feet. Don't forget to add the extra 9 inches."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "A bakery recipe needs 3 pounds of flour. You have a bag with 38 ounces of flour. How many more ounces of flour do you need? (1 pound = 16 ounces)",
+      "kind": "numeric",
+      "answer": "10",
+      "hints": [
+        "Convert 3 pounds to ounces first (3 × 16).",
+        "Subtract the 38 ounces you already have from 48 ounces."
+      ],
+      "solution": [
+        "3 pounds = 3 × 16 = 48 ounces.",
+        "48 − 38 = 10 more ounces needed."
+      ],
+      "wrong": [
+        {
+          "answer": "48",
+          "feedback": "48 ounces is the total amount needed. Subtract the 38 ounces you already have."
+        },
+        {
+          "answer": "8",
+          "feedback": "Check 3 × 16: it equals 48 ounces, not 46. Subtract 38 from 48."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "During a 1-hour-30-minute lab test, a weather sensor records a reading every 45 seconds (starting 45 seconds after the test begins, with the last reading at the exact end). How many readings does it record?",
+      "kind": "numeric",
+      "answer": "120",
+      "hints": [
+        "Convert 1 hour 30 minutes into seconds so it matches the 45-second interval.",
+        "1 hour 30 minutes = 90 minutes = 5,400 seconds. Divide 5,400 by 45."
+      ],
+      "solution": [
+        "1 hour 30 minutes = 60 + 30 = 90 minutes.",
+        "90 × 60 = 5,400 seconds.",
+        "5,400 ÷ 45 = 120 readings. (Check: 120 × 45 = 5,400.)"
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "90 ÷ 45 = 2 mixes minutes with seconds! Convert 90 minutes into seconds first."
+        },
+        {
+          "answer": "80",
+          "feedback": "Check 1 hour 30 minutes in seconds: 90 × 60 = 5,400 seconds, not 3,600."
+        }
+      ]
+    }
+  ]
+}
