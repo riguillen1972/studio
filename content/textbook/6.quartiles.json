@@ -1,0 +1,744 @@
+{
+  "version": 2,
+  "skill_id": "6.quartiles",
+  "title": "Find quartiles",
+  "hook": "Coach Diaz timed 8 track athletes in the 400-meter dash and wants to group them into four tiers: the fastest 25%, two middle groups, and the slowest 25%. The median splits the team in half, so how do you split each half in half again? Today you'll learn how to find the lower and upper quartiles of any data set, whether the count is odd or even.",
+  "goal": "I can find the lower quartile (Q1) and upper quartile (Q3) of a data set with an odd or even number of values.",
+  "vocabulary": [
+    {
+      "term": "quartiles",
+      "meaning": "three values (Q1, Q2, and Q3) that divide an ordered data set into four equal quarters",
+      "example": "In 10, 14, 18, 22, 26, 30, 34, 40, the quartiles are Q1 = 16, Q2 = 24, and Q3 = 32."
+    },
+    {
+      "term": "lower quartile (Q1)",
+      "meaning": "the median of the lower half of an ordered data set; about 25% of values are at or below Q1",
+      "example": "For the lower half 10, 14, 18, 22, Q1 = (14 + 18) ÷ 2 = 16."
+    },
+    {
+      "term": "upper quartile (Q3)",
+      "meaning": "the median of the upper half of an ordered data set; about 25% of values are at or above Q3",
+      "example": "For the upper half 26, 30, 34, 40, Q3 = (30 + 34) ÷ 2 = 32."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Find the median of these six piano practice times (in minutes): 18, 25, 14, 30, 22, 19.",
+      "kind": "numeric",
+      "answer": "20.5",
+      "hints": [
+        "First put the six numbers in order from least to greatest.",
+        "With 6 values, average the two middle numbers (3rd and 4th)."
+      ],
+      "solution": [
+        "Order from least to greatest: 14, 18, 19, 22, 25, 30.",
+        "The two middle values are 19 and 22.",
+        "Average them: (19 + 22) ÷ 2 = 41 ÷ 2 = 20.5."
+      ],
+      "wrong": [
+        {
+          "answer": "22",
+          "feedback": "Be sure to sort the list from least to greatest first, and average both middle values."
+        },
+        {
+          "answer": "19",
+          "feedback": "19 is the lower of the two middle values. Average 19 and 22 together."
+        },
+        {
+          "answer": "20",
+          "feedback": "Check (19 + 22) ÷ 2 carefully: 41 ÷ 2 has a .5 decimal."
+        }
+      ]
+    },
+    {
+      "question": "Find the mean of these five daily smoothie sales: 24, 31, 19, 28, 33.",
+      "kind": "numeric",
+      "answer": "27",
+      "hints": [
+        "Add all five numbers together first.",
+        "Divide the total sum by 5."
+      ],
+      "solution": [
+        "Sum: 24 + 31 + 19 + 28 + 33 = 135.",
+        "Divide by 5 values: 135 ÷ 5 = 27."
+      ],
+      "wrong": [
+        {
+          "answer": "28",
+          "feedback": "28 is the median (middle value after sorting). To find the mean, add all five values and divide by 5."
+        },
+        {
+          "answer": "135",
+          "feedback": "135 is the total sum. Divide 135 by 5 to get the mean."
+        },
+        {
+          "answer": "19",
+          "feedback": "19 is the middle number before sorting, not the mean. Add all five numbers and divide by 5."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Splitting an even data set into quartiles",
+      "read": [
+        "Think of folding a ribbon in half, then folding each half in half again. That gives four equal quarters. **Quartiles** do the same thing to an ordered data set: **Q1** (lower quartile), **Q2** (the overall median), and **Q3** (upper quartile).",
+        "First, **always sort the numbers from least to greatest**. When there is an **even** number of values, split the list straight down the center into two equal halves.",
+        "Next, find the median of the lower half to get **Q1**, and find the median of the upper half to get **Q3**."
+      ],
+      "model": {
+        "caption": "Splitting 8 sorted values into four quarters",
+        "rows": [
+          ["Lower half", "Q1 (median of lower half)", "Q2 (overall median)", "Upper half", "Q3 (median of upper half)"],
+          ["10, 14, 18, 22", "(14 + 18) ÷ 2 = 16", "(22 + 26) ÷ 2 = 24", "26, 30, 34, 40", "(30 + 34) ÷ 2 = 32"]
+        ]
+      },
+      "example": {
+        "problem": "Find the lower quartile (Q1) and upper quartile (Q3) of these 8 daily bike miles: 19, 12, 27, 15, 34, 22, 14, 30.",
+        "steps": [
+          {
+            "say": "Sort the 8 values from least to greatest: 12, 14, 15, 19, 22, 27, 30, 34.",
+            "why": "Quartiles measure position in an ordered list, so sorting always comes first."
+          },
+          {
+            "say": "Split the 8 values straight down the center into two halves of 4: (12, 14, 15, 19) and (22, 27, 30, 34).",
+            "why": "With an even count, half go to the lower side and half go to the upper side."
+          },
+          {
+            "say": "Find Q1 from the lower half (12, 14, 15, 19): Q1 = (14 + 15) ÷ 2 = 14.5.",
+            "why": "The lower half has 4 values, so average its two middle numbers."
+          },
+          {
+            "say": "Find Q3 from the upper half (22, 27, 30, 34): Q3 = (27 + 30) ÷ 2 = 28.5.",
+            "why": "The upper half also has 4 values, so average its two middle numbers."
+          }
+        ],
+        "answer": "Q1 = 14.5 miles and Q3 = 28.5 miles."
+      },
+      "try_it": [
+        {
+          "question": "Find the lower quartile (Q1) of these six science quiz scores: 85, 70, 92, 74, 88, 79.",
+          "kind": "numeric",
+          "answer": "74",
+          "hints": [
+            "Sort the six scores from least to greatest first.",
+            "Split into 3 lower scores and 3 upper scores, then find the middle score of the lower half."
+          ],
+          "solution": [
+            "Sorted: 70, 74, 79 | 85, 88, 92.",
+            "Lower half: 70, 74, 79.",
+            "The middle score of the lower half is Q1 = 74."
+          ],
+          "wrong": [
+            {
+              "answer": "88",
+              "feedback": "88 is the upper quartile (Q3). Q1 is the median of the lower half."
+            },
+            {
+              "answer": "82",
+              "feedback": "82 is the overall median (Q2). Find the middle of the 3 lowest scores for Q1."
+            },
+            {
+              "answer": "70",
+              "feedback": "Remember to sort the scores from least to greatest before splitting into halves."
+            }
+          ]
+        },
+        {
+          "question": "Find the upper quartile (Q3) of these eight daily step counts (in thousands): 9, 4, 13, 6, 11, 8, 15, 10.",
+          "kind": "numeric",
+          "answer": "12",
+          "hints": [
+            "Sort all 8 values and take the 4 highest values for the upper half.",
+            "Average the two middle numbers of the upper half."
+          ],
+          "solution": [
+            "Sorted: 4, 6, 8, 9 | 10, 11, 13, 15.",
+            "Upper half: 10, 11, 13, 15.",
+            "Q3 = (11 + 13) ÷ 2 = 24 ÷ 2 = 12."
+          ],
+          "wrong": [
+            {
+              "answer": "7",
+              "feedback": "7 is Q1 (the lower quartile). Use the upper half for Q3."
+            },
+            {
+              "answer": "9.5",
+              "feedback": "9.5 is the overall median. For Q3, find the median of the four largest numbers."
+            },
+            {
+              "answer": "11",
+              "feedback": "11 is only one of the two middle numbers in the upper half. Average 11 and 13."
+            }
+          ]
+        }
+      ],
+      "mentor": "Sorting first and drawing a line straight down the middle keeps both halves neat. Let's check what changes when there is an odd number of values."
+    },
+    {
+      "heading": "Quartiles with an odd number of values",
+      "read": [
+        "What if your data set has an **odd** number of values, like 7 or 9? One single number sits right in the middle as the overall median.",
+        "Here is the rule: **find the overall median first, and leave it out of both halves**. The median is the boundary between the bottom 50% and the top 50%, so it does not belong to either side.",
+        "Once you leave that middle number out, an odd list of 7 splits cleanly into 3 below and 3 above, and a list of 9 splits into 4 below and 4 above."
+      ],
+      "model": {
+        "caption": "Leaving out the overall median [in brackets] for odd data sets",
+        "rows": [
+          ["Count", "Sorted list", "Lower half → Q1", "Upper half → Q3"],
+          ["7 values", "5, 8, 11, [14], 18, 21, 26", "5, 8, 11 → Q1 = 8", "18, 21, 26 → Q3 = 21"],
+          ["9 values", "3, 6, 8, 12, [15], 18, 22, 24, 30", "3, 6, 8, 12 → Q1 = (6 + 8) ÷ 2 = 7", "18, 22, 24, 30 → Q3 = (22 + 24) ÷ 2 = 23"]
+        ]
+      },
+      "example": {
+        "problem": "Maya sold these numbers of lemonade cups over 9 days: 31, 18, 24, 14, 29, 20, 35, 16, 26. Find Q1 and Q3.",
+        "steps": [
+          {
+            "say": "Sort the 9 values from least to greatest: 14, 16, 18, 20, 24, 26, 29, 31, 35.",
+            "why": "Always order the data before finding any quartiles."
+          },
+          {
+            "say": "Find the overall median (the 5th value): 24. Cross it out so it is not in either half.",
+            "why": "Leaving out the median splits the remaining 8 values into two equal halves of 4."
+          },
+          {
+            "say": "Find Q1 from the lower half (14, 16, 18, 20): Q1 = (16 + 18) ÷ 2 = 17.",
+            "why": "The lower half has 4 values, so average the two middle numbers."
+          },
+          {
+            "say": "Find Q3 from the upper half (26, 29, 31, 35): Q3 = (29 + 31) ÷ 2 = 30.",
+            "why": "The upper half also has 4 values, so average 29 and 31."
+          }
+        ],
+        "answer": "Q1 = 17 cups and Q3 = 30 cups."
+      },
+      "try_it": [
+        {
+          "question": "Find the lower quartile (Q1) of these seven jump-rope counts: 42, 28, 55, 34, 48, 30, 51.",
+          "kind": "numeric",
+          "answer": "30",
+          "hints": [
+            "Sort the 7 numbers first and locate the 4th number (the overall median).",
+            "Leave out the overall median, then find the middle number of the 3 lowest counts."
+          ],
+          "solution": [
+            "Sorted: 28, 30, 34, [42], 48, 51, 55.",
+            "Leave out 42. The lower half is 28, 30, 34.",
+            "The middle value is Q1 = 30."
+          ],
+          "wrong": [
+            {
+              "answer": "32",
+              "feedback": "It looks like you kept the overall median (42) inside the lower half. With an odd count, leave the overall median out."
+            },
+            {
+              "answer": "51",
+              "feedback": "51 is Q3 (the upper quartile). Find the median of the lower half for Q1."
+            },
+            {
+              "answer": "42",
+              "feedback": "42 is the overall median (Q2), not Q1."
+            }
+          ]
+        },
+        {
+          "question": "Find the upper quartile (Q3) of these nine cookie-baking times (in minutes): 22, 14, 30, 18, 25, 16, 28, 20, 34.",
+          "kind": "numeric",
+          "answer": "29",
+          "hints": [
+            "Sort all 9 times, find the 5th value (the overall median), and leave it out.",
+            "Find the median of the 4 highest times."
+          ],
+          "solution": [
+            "Sorted: 14, 16, 18, 20, [22], 25, 28, 30, 34.",
+            "Leave out 22. The upper half is 25, 28, 30, 34.",
+            "Q3 = (28 + 30) ÷ 2 = 29."
+          ],
+          "wrong": [
+            {
+              "answer": "28",
+              "feedback": "28 comes from keeping the overall median (22) in the upper half. Leave 22 out before finding Q3."
+            },
+            {
+              "answer": "17",
+              "feedback": "17 is Q1 (the lower quartile). Use the upper half for Q3."
+            },
+            {
+              "answer": "22",
+              "feedback": "22 is the overall median, not Q3."
+            }
+          ]
+        }
+      ],
+      "mentor": "Circling the middle number and drawing a light X through it is a great habit—you won't accidentally pull it into Q1 or Q3."
+    },
+    {
+      "heading": "Repeated numbers and what quartiles tell you",
+      "read": [
+        "Real data sets often repeat the same number. **Keep every duplicate** when you sort and split the list into halves—if 15 appears three times, all three 15s keep their spots in line.",
+        "Once you have Q1, Q2, and Q3, they tell a story about your data. About **25%** of values fall at or below **Q1**, about **50%** fall between **Q1 and Q3** (the middle half), and about **25%** fall at or above **Q3**.",
+        "So if a test has Q3 = 88, then about 75% of the class scored 88 or lower, and the top quarter scored 88 or higher."
+      ],
+      "model": {
+        "caption": "How quartiles split 10 daily library checkouts: 4, 6, 6, 8, 9, 10, 11, 11, 14, 18",
+        "rows": [
+          ["Quarter", "Section of sorted data", "Meaning"],
+          ["Bottom 25%", "Up to Q1 = 6", "Fewest checkouts (4 to 6)"],
+          ["Second 25%", "From Q1 = 6 to Q2 = 9.5", "Lower-middle days"],
+          ["Third 25%", "From Q2 = 9.5 to Q3 = 11", "Upper-middle days"],
+          ["Top 25%", "From Q3 = 11 and up", "Busiest days (11 to 18)"]
+        ]
+      },
+      "example": {
+        "problem": "Find Q1 and Q3 for these 11 sprint times (in seconds): 15, 13, 16, 14, 15, 18, 13, 17, 15, 19, 14. Then describe the fastest 25% of times.",
+        "steps": [
+          {
+            "say": "Sort all 11 values, keeping every repeat: 13, 13, 14, 14, 15, 15, 15, 16, 17, 18, 19.",
+            "why": "Every runner's time counts, even when runners tie."
+          },
+          {
+            "say": "Leave out the 6th value (overall median = 15). Lower half: 13, 13, 14, 14, 15. Upper half: 15, 16, 17, 18, 19.",
+            "why": "Leaving out the one middle 15 gives 5 values below and 5 values above."
+          },
+          {
+            "say": "Find Q1 (middle of 13, 13, 14, 14, 15) = 14, and Q3 (middle of 15, 16, 17, 18, 19) = 17.",
+            "why": "Each half has 5 values, so its 3rd value is its median."
+          },
+          {
+            "say": "In a race, smaller times are faster, so the fastest 25% of times are 14 seconds or less (at or below Q1).",
+            "why": "Q1 marks the cutoff for the lowest quarter of the sorted numbers."
+          }
+        ],
+        "answer": "Q1 = 14 seconds, Q3 = 17 seconds; the fastest 25% of times are 14 seconds or less."
+      },
+      "try_it": [
+        {
+          "question": "Find the upper quartile (Q3) of these ten video-game level scores: 25, 18, 30, 22, 25, 18, 28, 30, 20, 32.",
+          "kind": "numeric",
+          "answer": "30",
+          "hints": [
+            "Sort all 10 scores and keep every repeated score in the list.",
+            "Split into 5 lower scores and 5 upper scores, then pick the middle score of the upper half."
+          ],
+          "solution": [
+            "Sorted: 18, 18, 20, 22, 25 | 25, 28, 30, 30, 32.",
+            "Upper half (5 scores): 25, 28, 30, 30, 32.",
+            "The middle score of the upper half is Q3 = 30."
+          ],
+          "wrong": [
+            {
+              "answer": "20",
+              "feedback": "20 is Q1 (the lower quartile). Use the upper half for Q3."
+            },
+            {
+              "answer": "25",
+              "feedback": "25 is the overall median (Q2), not Q3."
+            },
+            {
+              "answer": "29",
+              "feedback": "Be sure to keep all repeated scores in the list when you sort and split."
+            }
+          ]
+        },
+        {
+          "question": "A garden club measured 12 tomato plants. The lower quartile (Q1) is 18 inches and the upper quartile (Q3) is 26 inches. What does Q3 = 26 inches tell you?",
+          "kind": "multiple_choice",
+          "choices": [
+            "About 75% of the plants are 26 inches tall or shorter, and about 25% are 26 inches or taller.",
+            "Every plant in the garden is between 18 inches and 26 inches tall.",
+            "Half of the plants are taller than 26 inches.",
+            "The tallest plant in the garden is 26 inches tall."
+          ],
+          "answer": "About 75% of the plants are 26 inches tall or shorter, and about 25% are 26 inches or taller.",
+          "hints": [
+            "Think about how many quarters sit below Q3 and how many sit above Q3.",
+            "Three quarters (75%) lie below Q3, and one quarter (25%) lies above Q3."
+          ],
+          "solution": [
+            "Q1, Q2, and Q3 split data into four 25% quarters.",
+            "Three quarters (75%) sit at or below Q3, and the top quarter (25%) sits at or above Q3."
+          ],
+          "wrong": [
+            {
+              "answer": "Every plant in the garden is between 18 inches and 26 inches tall.",
+              "feedback": "About 50% of plants are between Q1 and Q3; 25% can be shorter than Q1 and 25% can be taller than Q3."
+            },
+            {
+              "answer": "Half of the plants are taller than 26 inches.",
+              "feedback": "Half (50%) are above the overall median (Q2), while Q3 marks the top 25%."
+            },
+            {
+              "answer": "The tallest plant in the garden is 26 inches tall.",
+              "feedback": "Q3 is the upper quartile, not the maximum—25% of plants can be taller than Q3."
+            }
+          ]
+        }
+      ],
+      "mentor": "Never throw away matching numbers! Every measurement in a data set earns its own place when you split into quarters."
+    }
+  ],
+  "mistake": {
+    "problem": "Elena found the lower quartile (Q1) of these 7 test scores: 68, 72, 76, 80, 84, 88, 92.",
+    "work": [
+      "The list is already sorted from least to greatest.",
+      "The overall median is 80.",
+      "Include 80 in the lower half: 68, 72, 76, 80.",
+      "Average the two middle numbers: (72 + 76) ÷ 2 = 74. So Q1 = 74."
+    ],
+    "what_went_wrong": "When a data set has an odd number of values, the overall median sits right between the two halves and does not belong to either one. Including 80 gave the lower half 4 numbers instead of 3.",
+    "fix": "Leave 80 out of both halves. The lower half is 68, 72, 76, and its middle value is 72, so Q1 = 72."
+  },
+  "summary": [
+    "Always sort the data from least to greatest and keep every repeated value before finding quartiles.",
+    "Even count: split straight down the center into two equal halves. Odd count: find the overall median and leave it out of both halves.",
+    "Q1 is the median of the lower half (bottom 25% cutoff), and Q3 is the median of the upper half (top 25% cutoff)."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Find the lower quartile (Q1) of these seven values: 35, 19, 44, 23, 39, 27, 48.",
+      "kind": "numeric",
+      "answer": "23",
+      "hints": [
+        "Put the 7 numbers in order from least to greatest first.",
+        "Leave out the overall median (4th value), then find the middle of the 3 lowest values."
+      ],
+      "solution": [
+        "Sorted: 19, 23, 27, [35], 39, 44, 48.",
+        "Leave out 35. Lower half: 19, 23, 27.",
+        "Q1 = 23."
+      ],
+      "wrong": [
+        {
+          "answer": "25",
+          "feedback": "25 comes from including the overall median (35) in the lower half. Leave 35 out when the count is odd."
+        },
+        {
+          "answer": "44",
+          "feedback": "44 is Q3 (the upper quartile). Q1 uses the lower half."
+        },
+        {
+          "answer": "35",
+          "feedback": "35 is the overall median (Q2), not Q1."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the upper quartile (Q3) of these eight values: 16, 4, 24, 10, 20, 8, 28, 12.",
+      "kind": "numeric",
+      "answer": "22",
+      "hints": [
+        "Sort the 8 values and split them into 4 lower values and 4 upper values.",
+        "Average the two middle numbers of the upper half."
+      ],
+      "solution": [
+        "Sorted: 4, 8, 10, 12 | 16, 20, 24, 28.",
+        "Upper half: 16, 20, 24, 28.",
+        "Q3 = (20 + 24) ÷ 2 = 22."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "9 is Q1 (the lower quartile). Find the median of the upper half for Q3."
+        },
+        {
+          "answer": "14",
+          "feedback": "14 is the overall median ((12 + 16) ÷ 2), not Q3."
+        },
+        {
+          "answer": "20",
+          "feedback": "With 4 values in the upper half, average both middle numbers (20 and 24)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the lower quartile (Q1) of these nine values: 52, 34, 61, 40, 48, 38, 57, 44, 65.",
+      "kind": "numeric",
+      "answer": "39",
+      "hints": [
+        "Sort the 9 values, find the 5th value (the overall median), and leave it out.",
+        "Find the median of the 4 lowest values."
+      ],
+      "solution": [
+        "Sorted: 34, 38, 40, 44, [48], 52, 57, 61, 65.",
+        "Lower half: 34, 38, 40, 44.",
+        "Q1 = (38 + 40) ÷ 2 = 39."
+      ],
+      "wrong": [
+        {
+          "answer": "40",
+          "feedback": "40 comes from keeping the overall median (48) in the lower half. Leave 48 out."
+        },
+        {
+          "answer": "59",
+          "feedback": "59 is Q3 (the upper quartile), not Q1."
+        },
+        {
+          "answer": "48",
+          "feedback": "48 is the overall median (Q2), not Q1."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the upper quartile (Q3) of these ten values: 12, 7, 18, 9, 14, 18, 9, 15, 8, 10.",
+      "kind": "numeric",
+      "answer": "15",
+      "hints": [
+        "Sort all 10 values, keeping every repeated number.",
+        "Split into two halves of 5 values, then take the middle value of the upper half."
+      ],
+      "solution": [
+        "Sorted: 7, 8, 9, 9, 10 | 12, 14, 15, 18, 18.",
+        "Upper half (5 values): 12, 14, 15, 18, 18.",
+        "The middle value is Q3 = 15."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "9 is Q1 (the lower quartile). Use the upper half for Q3."
+        },
+        {
+          "answer": "14.5",
+          "feedback": "Keep every repeated number (both 9s and both 18s) when you sort and split the list."
+        },
+        {
+          "answer": "11",
+          "feedback": "11 is the overall median ((10 + 12) ÷ 2), not Q3."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A dog-walking club tracked how many minutes each walk lasted over 8 days: 25, 40, 20, 35, 30, 50, 28, 44. What is the lower quartile (Q1), in minutes?",
+      "kind": "numeric",
+      "answer": "26.5",
+      "hints": [
+        "Sort the 8 walk times and split them into 4 lower times and 4 upper times.",
+        "Average the two middle times of the lower half."
+      ],
+      "solution": [
+        "Sorted: 20, 25, 28, 30 | 35, 40, 44, 50.",
+        "Lower half: 20, 25, 28, 30.",
+        "Q1 = (25 + 28) ÷ 2 = 26.5 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "42",
+          "feedback": "42 is Q3 (the upper quartile). Q1 uses the lower half."
+        },
+        {
+          "answer": "32.5",
+          "feedback": "32.5 is the overall median ((30 + 35) ÷ 2), not Q1."
+        },
+        {
+          "answer": "25",
+          "feedback": "With 4 numbers in the lower half, average the two middle values (25 and 28)."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Nine students tracked how many ounces of water they drank before lunch: 16, 10, 22, 12, 18, 28, 14, 24, 20. Find Q1 and Q3. How many ounces greater is Q3 than Q1?",
+      "kind": "numeric",
+      "answer": "10",
+      "hints": [
+        "Sort the 9 values and leave out the overall median (5th value).",
+        "Find Q1 from the 4 lowest values and Q3 from the 4 highest values, then subtract Q3 − Q1."
+      ],
+      "solution": [
+        "Sorted: 10, 12, 14, 16, [18], 20, 22, 24, 28.",
+        "Q1 = (12 + 14) ÷ 2 = 13; Q3 = (22 + 24) ÷ 2 = 23.",
+        "Difference: 23 − 13 = 10 ounces."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "18 is the full range (28 − 10) and also the overall median. Find Q3 − Q1 instead."
+        },
+        {
+          "answer": "8",
+          "feedback": "It looks like you included 18 in both halves. Leave the overall median out when the count is odd."
+        },
+        {
+          "answer": "13",
+          "feedback": "13 is Q1. Find Q3 as well and subtract Q3 − Q1."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A swim coach recorded 7 freestyle times (in seconds): 34, 28, 39, 30, 36, 32, 44. Swimmers at or below Q1 qualify for the championship heat, and swimmers at or above Q3 get extra practice. What is the difference, in seconds, between Q3 and Q1?",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "Sort the 7 times and leave out the overall median (4th time).",
+        "Find Q1 and Q3, then subtract Q3 − Q1."
+      ],
+      "solution": [
+        "Sorted: 28, 30, 32, [34], 36, 39, 44.",
+        "Q1 = 30 and Q3 = 39.",
+        "Difference: 39 − 30 = 9 seconds."
+      ],
+      "wrong": [
+        {
+          "answer": "16",
+          "feedback": "16 is the difference between the slowest and fastest times (44 − 28). Subtract Q3 − Q1 instead."
+        },
+        {
+          "answer": "6.5",
+          "feedback": "Leave the overall median (34) out of both halves when the count is odd."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Noah tried to find the lower quartile (Q1) of 15, 25, 40, 10, 35, 20, 30. He crossed off the 4th number (10) and found the middle of 15, 25, 40, writing Q1 = 25. What mistake did Noah make?",
+      "kind": "multiple_choice",
+      "choices": [
+        "He forgot to sort the numbers from least to greatest before splitting into halves.",
+        "He should have included the 4th number in the lower half.",
+        "He found Q3 instead of Q1.",
+        "He averaged the numbers instead of finding the middle."
+      ],
+      "answer": "He forgot to sort the numbers from least to greatest before splitting into halves.",
+      "hints": [
+        "Look at the order of the numbers Noah started with: 15, 25, 40, 10, 35, 20, 30.",
+        "What is always the very first step before finding any median or quartile?"
+      ],
+      "solution": [
+        "Noah worked directly on the unsorted list, so 10 wasn't the true median and 15, 25, 40 wasn't the lower half.",
+        "Sorted: 10, 15, 20, [25], 30, 35, 40, which gives Q1 = 15."
+      ],
+      "wrong": [
+        {
+          "answer": "He should have included the 4th number in the lower half.",
+          "feedback": "With 7 values, leaving out the overall median is right—his mistake happened before splitting."
+        },
+        {
+          "answer": "He found Q3 instead of Q1.",
+          "feedback": "He looked at the first three values in the list, not the upper half—the problem was that the list wasn't sorted."
+        },
+        {
+          "answer": "He averaged the numbers instead of finding the middle.",
+          "feedback": "25 is the middle value of 15, 25, 40, not the average."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A data set has 12 different numbers. Which statement is guaranteed to be true about its quartiles?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Exactly 6 numbers lie between Q1 and Q3 (the middle 50% of the data).",
+        "Q1 and Q3 are both numbers from the original 12-number list.",
+        "Q1 is always equal to the smallest number in the list.",
+        "More than half of the numbers are greater than Q3."
+      ],
+      "answer": "Exactly 6 numbers lie between Q1 and Q3 (the middle 50% of the data).",
+      "hints": [
+        "With 12 different numbers, the lower half has 6 values and the upper half has 6 values.",
+        "Where do Q1 and Q3 fall inside each 6-number half?"
+      ],
+      "solution": [
+        "In a sorted list of 12 distinct values, Q1 sits between the 3rd and 4th values, and Q3 sits between the 9th and 10th values.",
+        "Positions 4 through 9 (6 numbers, or 50% of the data) sit strictly between Q1 and Q3."
+      ],
+      "wrong": [
+        {
+          "answer": "Q1 and Q3 are both numbers from the original 12-number list.",
+          "feedback": "Since each half has 6 (even) numbers, Q1 and Q3 average two middle values and usually aren't in the list."
+        },
+        {
+          "answer": "Q1 is always equal to the smallest number in the list.",
+          "feedback": "25% of the values sit below Q1, so Q1 is larger than the minimum when numbers are distinct."
+        },
+        {
+          "answer": "More than half of the numbers are greater than Q3.",
+          "feedback": "Only 25% of the values (3 out of 12) sit above Q3."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the range of these six daily high temperatures (in °F): 64, 71, 58, 79, 66, 73.",
+      "kind": "numeric",
+      "answer": "21",
+      "hints": [
+        "Range = greatest value − least value.",
+        "Identify the highest and lowest temperatures in the list, then subtract."
+      ],
+      "solution": [
+        "Greatest temperature = 79°F; least temperature = 58°F.",
+        "Range: 79 − 58 = 21°F."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "9 is the difference between the first and last numbers listed (73 − 64). Use the overall greatest and least values."
+        },
+        {
+          "answer": "68.5",
+          "feedback": "68.5 is the median, not the range. Subtract least from greatest."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the mean of these five quiz scores: 78, 84, 90, 72, 86.",
+      "kind": "numeric",
+      "answer": "82",
+      "hints": [
+        "Add all five quiz scores together.",
+        "Divide the sum by 5."
+      ],
+      "solution": [
+        "Sum: 78 + 84 + 90 + 72 + 86 = 410.",
+        "Mean: 410 ÷ 5 = 82."
+      ],
+      "wrong": [
+        {
+          "answer": "84",
+          "feedback": "84 is the median (middle score after sorting). Add all five scores and divide by 5 for the mean."
+        },
+        {
+          "answer": "410",
+          "feedback": "410 is the total sum. Divide 410 by 5."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "This ordered list of 8 values is written from least to greatest: 6, 10, x, 16, 20, y, 28, 34. If Q1 = 12 and Q3 = 25, what is x + y?",
+      "kind": "numeric",
+      "answer": "36",
+      "hints": [
+        "Split the 8 ordered values into the lower half (6, 10, x, 16) and upper half (20, y, 28, 34).",
+        "Use Q1 = (10 + x) ÷ 2 = 12 to find x, and Q3 = (y + 28) ÷ 2 = 25 to find y. Then add x + y."
+      ],
+      "solution": [
+        "Lower half: 6, 10, x, 16. Since Q1 = 12, (10 + x) ÷ 2 = 12, so 10 + x = 24 and x = 14.",
+        "Upper half: 20, y, 28, 34. Since Q3 = 25, (y + 28) ÷ 2 = 25, so y + 28 = 50 and y = 22.",
+        "Check order: 6, 10, 14, 16, 20, 22, 28, 34 is in order. ✓",
+        "Sum: x + y = 14 + 22 = 36."
+      ],
+      "wrong": [
+        {
+          "answer": "37",
+          "feedback": "37 is Q1 + Q3 (12 + 25). Solve for x and y first, then add x + y."
+        },
+        {
+          "answer": "14",
+          "feedback": "14 is the value of x. Also find y from Q3 = 25, then add x + y."
+        },
+        {
+          "answer": "22",
+          "feedback": "22 is the value of y. Also find x from Q1 = 12, then add x + y."
+        }
+      ]
+    }
+  ]
+}

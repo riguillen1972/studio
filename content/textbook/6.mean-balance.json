@@ -1,0 +1,705 @@
+{
+  "version": 2,
+  "skill_id": "6.mean-balance",
+  "title": "Mean as a balance point",
+  "hook": "Four friends earned $12, $15, $19, and $22 at a neighborhood car wash. If they pool all their cash and share it equally, each friend gets $17. On a number line, $17 also sits at the exact balance point where the distances below ($5 and $2) match the distances above ($2 and $5)! Today you'll use fair share and balance to find missing values and predict how the mean changes when a value joins or leaves.",
+  "goal": "I can reason about the mean as a fair share and balance point, find a missing value for a given mean, and find the new mean when a value is added or removed.",
+  "vocabulary": [
+    {
+      "term": "fair share",
+      "meaning": "evening out all values into equal groups so every item has the mean value; total sum = mean × count",
+      "example": "If 4 friends have a mean of $17, their fair-share total is 17 × 4 = $68."
+    },
+    {
+      "term": "balance point",
+      "meaning": "the point on a number line where the total distance of values below the mean equals the total distance of values above it",
+      "example": "Around 17, the values 12 (−5) and 15 (−2) balance 19 (+2) and 22 (+5) because −5 − 2 + 2 + 5 = 0."
+    },
+    {
+      "term": "total sum",
+      "meaning": "the sum of every value in a data set, equal to mean × count",
+      "example": "Five tests with a mean of 82 have a total sum of 82 × 5 = 410 points."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Find the mean of these five jump-rope counts: 16, 22, 18, 29, 25.",
+      "kind": "numeric",
+      "answer": "22",
+      "hints": [
+        "Add all five jump-rope counts together first.",
+        "Divide the total sum by 5."
+      ],
+      "solution": [
+        "Sum: 16 + 22 + 18 + 29 + 25 = 110.",
+        "Mean: 110 ÷ 5 = 22."
+      ],
+      "wrong": [
+        {
+          "answer": "18",
+          "feedback": "18 is the middle number in the unsorted list, not the mean. Add all five numbers and divide by 5."
+        },
+        {
+          "answer": "110",
+          "feedback": "110 is the total sum. Divide 110 by 5 to find the mean."
+        },
+        {
+          "answer": "27.5",
+          "feedback": "Count carefully: there are 5 values in the list, not 4."
+        }
+      ]
+    },
+    {
+      "question": "Find the range of these six daily library visits: 34, 19, 42, 27, 15, 38.",
+      "kind": "numeric",
+      "answer": "27",
+      "hints": [
+        "Range = greatest value − least value.",
+        "Find the largest and smallest numbers in the list and subtract."
+      ],
+      "solution": [
+        "Greatest = 42; least = 15.",
+        "Range: 42 − 15 = 27."
+      ],
+      "wrong": [
+        {
+          "answer": "30.5",
+          "feedback": "30.5 is the median, not the range. Subtract the least value from the greatest value."
+        },
+        {
+          "answer": "4",
+          "feedback": "4 is the difference between the first and last numbers listed (38 − 34). Use the greatest and least values overall."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Fair share, balance point, and missing values",
+      "read": [
+        "There are two helpful ways to picture the **mean**. First, as a **fair share**: if everyone puts their items into one pile and splits them equally, the total in the pile is always **mean × count**.",
+        "Second, as a **balance point** on a number line: imagine the mean is the pivot of a seesaw. Values below the mean pull left (`−`), and values above pull right (`+`). For the seesaw to balance level, all those `−` and `+` distances must add to **0**.",
+        "Both pictures solve missing-value puzzles! You can multiply **mean × count** and subtract the known values, or balance the left and right pulls around the mean."
+      ],
+      "model": {
+        "caption": "Why 17 is the balance point of 12, 15, 19, 22",
+        "rows": [
+          ["Value", "Compare to mean (17)", "Distance from 17"],
+          ["12", "5 below 17", "−5"],
+          ["15", "2 below 17", "−2"],
+          ["19", "2 above 17", "+2"],
+          ["22", "5 above 17", "+5"],
+          ["Balance check", "Total below = 7; total above = 7", "−5 − 2 + 2 + 5 = 0 ✓"]
+        ]
+      },
+      "example": {
+        "problem": "Five bags of trail mix have a mean weight of 16 ounces. Four of the bags weigh 12, 15, 18, and 21 ounces. How many ounces does the fifth bag weigh?",
+        "steps": [
+          {
+            "say": "Find the fair-share total for all 5 bags: 16 × 5 = 80 ounces.",
+            "why": "Every one of the 5 bags (including the missing bag) counts in total sum = mean × count."
+          },
+          {
+            "say": "Add the four known bags: 12 + 15 + 18 + 21 = 66 ounces.",
+            "why": "See how much of the 80-ounce total is already in those four bags."
+          },
+          {
+            "say": "Subtract: 80 − 66 = 14 ounces.",
+            "why": "The remaining weight needed to reach 80 ounces is the fifth bag."
+          },
+          {
+            "say": "Balance check around 16: (−4) + (−1) + (+2) + (+5) = +2, so the fifth bag needs −2: 16 − 2 = 14 ounces. ✓",
+            "why": "Checking with the seesaw balance confirms the answer."
+          }
+        ],
+        "answer": "The fifth bag weighs 14 ounces."
+      },
+      "try_it": [
+        {
+          "question": "Four puzzle solve times have a mean of 25 minutes. Three of the times are 21, 24, and 29 minutes. What is the fourth time, in minutes?",
+          "kind": "numeric",
+          "answer": "26",
+          "hints": [
+            "Multiply the mean (25) by all 4 puzzle times to find the total sum.",
+            "Subtract 21 + 24 + 29 from that total sum."
+          ],
+          "solution": [
+            "Total sum for 4 times: 25 × 4 = 100 minutes.",
+            "Known sum: 21 + 24 + 29 = 74 minutes.",
+            "Fourth time: 100 − 74 = 26 minutes. (Balance check around 25: −4 − 1 + 4 = −1, so need +1 → 26.)"
+          ],
+          "wrong": [
+            {
+              "answer": "25",
+              "feedback": "25 is the mean, not the missing value. Find the total sum (25 × 4) and subtract the three known times."
+            },
+            {
+              "answer": "74",
+              "feedback": "74 is the sum of the three known times. Subtract 74 from the 4-time total (100)."
+            },
+            {
+              "answer": "1",
+              "feedback": "Be sure to multiply the mean by 4 (all four puzzle times), not 3."
+            }
+          ]
+        },
+        {
+          "question": "On a number line, five points balance at a mean of 14. Four of the points sit at 9, 12, 16, and 18. Where does the fifth point sit?",
+          "kind": "numeric",
+          "answer": "15",
+          "hints": [
+            "Find how far each known point is from 14: 9 is −5, 12 is −2, 16 is +2, and 18 is +4.",
+            "Combine those differences (−5 − 2 + 2 + 4 = −1). What must the fifth point contribute to balance at 0?"
+          ],
+          "solution": [
+            "Distances from 14: −5, −2, +2, +4, which combine to −1.",
+            "To balance at 0, the fifth point needs +1 above 14: 14 + 1 = 15.",
+            "Check with total sum: 14 × 5 = 70, and 70 − (9 + 12 + 16 + 18) = 70 − 55 = 15."
+          ],
+          "wrong": [
+            {
+              "answer": "13",
+              "feedback": "The known points combine to −1 (one unit below balance), so the fifth point must sit 1 unit ABOVE 14, not below."
+            },
+            {
+              "answer": "55",
+              "feedback": "55 is the sum of the four known points. Subtract 55 from 14 × 5 = 70."
+            },
+            {
+              "answer": "1",
+              "feedback": "1 is how far above 14 the fifth point sits, not its position on the number line."
+            }
+          ]
+        }
+      ],
+      "mentor": "Thinking of the mean as a seesaw gives you a built-in double-check: if the minus distances and plus distances don't cancel to zero, look again!"
+    },
+    {
+      "heading": "When a new value joins the group",
+      "read": [
+        "Suppose 4 quizzes have a mean of 80, and you score 95 on quiz 5. A common trap is averaging `(80 + 95) ÷ 2 = 87.5`. Why doesn't that work? Because 80 represents **four** quizzes, while 95 is only **one** quiz!",
+        "Instead, go back to the **total sum**: multiply `old mean × old count` to find the old pile, add the new value, and divide by the **new count (`old count + 1`)**.",
+        "Notice the balance direction too: a new value **above** the old mean pulls the mean **up**, a value **below** pulls it **down**, and a value **equal** to the old mean leaves it unchanged."
+      ],
+      "model": {
+        "caption": "Adding a 5th quiz to 4 quizzes with a mean of 80 (old sum = 80 × 4 = 320)",
+        "rows": [
+          ["5th quiz score", "New total sum", "New mean (÷ 5)", "Effect on mean"],
+          ["95 (above 80)", "320 + 95 = 415", "415 ÷ 5 = 83", "Pulled up by 3"],
+          ["80 (at 80)", "320 + 80 = 400", "400 ÷ 5 = 80", "Stayed the same"],
+          ["65 (below 80)", "320 + 65 = 385", "385 ÷ 5 = 77", "Pulled down by 3"]
+        ]
+      },
+      "example": {
+        "problem": "Five swimmers have a mean 50-meter time of 34 seconds. A sixth swimmer finishes in 40 seconds. What is the new mean time of all 6 swimmers?",
+        "steps": [
+          {
+            "say": "Find the old total time of the 5 swimmers: 34 × 5 = 170 seconds.",
+            "why": "You need the combined total before adding the sixth swimmer."
+          },
+          {
+            "say": "Add the sixth swimmer's time: 170 + 40 = 210 seconds.",
+            "why": "Now you have the total time for all 6 swimmers."
+          },
+          {
+            "say": "Divide by the new count (5 + 1 = 6 swimmers): 210 ÷ 6 = 35 seconds.",
+            "why": "Share the new total equally across all 6 swimmers."
+          }
+        ],
+        "answer": "The new mean time is 35 seconds."
+      },
+      "try_it": [
+        {
+          "question": "Four crates of apples have a mean weight of 32 pounds. A fifth crate weighing 42 pounds is added. What is the new mean weight of all 5 crates, in pounds?",
+          "kind": "numeric",
+          "answer": "34",
+          "hints": [
+            "Find the total weight of the first 4 crates: 32 × 4.",
+            "Add 42 pounds to that total, then divide by 5 crates."
+          ],
+          "solution": [
+            "Old total (4 crates): 32 × 4 = 128 pounds.",
+            "New total (5 crates): 128 + 42 = 170 pounds.",
+            "New mean: 170 ÷ 5 = 34 pounds."
+          ],
+          "wrong": [
+            {
+              "answer": "37",
+              "feedback": "37 comes from averaging (32 + 42) ÷ 2. Remember that 32 is the mean of 4 crates, not 1."
+            },
+            {
+              "answer": "42.5",
+              "feedback": "Be sure to divide the new total (170) by 5 crates, not 4."
+            },
+            {
+              "answer": "32",
+              "feedback": "Adding a 42-pound crate (heavier than 32) pulls the mean up."
+            }
+          ]
+        },
+        {
+          "question": "Six basketball games had a mean score of 52 points. After the seventh game, the 7-game mean rises to 54 points. How many points did the team score in the seventh game?",
+          "kind": "numeric",
+          "answer": "66",
+          "hints": [
+            "Find the total points from the first 6 games (52 × 6) and the total points from all 7 games (54 × 7).",
+            "Subtract the 6-game total from the 7-game total."
+          ],
+          "solution": [
+            "First 6 games total: 52 × 6 = 312 points.",
+            "All 7 games total: 54 × 7 = 378 points.",
+            "Seventh game score: 378 − 312 = 66 points."
+          ],
+          "wrong": [
+            {
+              "answer": "56",
+              "feedback": "Raising the mean by 2 points across 7 games requires adding 2 points for EACH of the 6 earlier games too, not only 54 + 2."
+            },
+            {
+              "answer": "12",
+              "feedback": "Multiply the new mean (54) by 7 games, not 6 games, before subtracting 312."
+            }
+          ]
+        }
+      ],
+      "mentor": "Never average an old mean directly with a new number! Always multiply out to the total sum first so every item gets its true weight."
+    },
+    {
+      "heading": "When a value is removed from the group",
+      "read": [
+        "What if someone leaves the group, or one measurement is removed? Use the exact same total-sum method in reverse: find **old mean × old count**, **subtract** the removed value, and divide by **old count − 1**.",
+        "Think about the seesaw balance again! If you lift off a heavy weight on the high (`+`) side, the seesaw tips down—so removing a value **greater** than the mean makes the new mean **drop**.",
+        "If you lift off a weight on the low (`−`) side, the seesaw rises—so removing a value **smaller** than the mean makes the new mean **increase**!"
+      ],
+      "model": {
+        "caption": "Removing 1 bag from 6 bags with a mean weight of 20 lb (old sum = 20 × 6 = 120)",
+        "rows": [
+          ["Removed bag", "Remaining sum", "New mean (÷ 5)", "Effect on mean"],
+          ["30 lb (above 20)", "120 − 30 = 90", "90 ÷ 5 = 18", "Drops by 2"],
+          ["20 lb (at 20)", "120 − 20 = 100", "100 ÷ 5 = 20", "Stays the same"],
+          ["10 lb (below 20)", "120 − 10 = 110", "110 ÷ 5 = 22", "Rises by 2"]
+        ]
+      },
+      "example": {
+        "problem": "Six baskets of strawberries have a mean weight of 22 ounces. One basket weighing 32 ounces is sold. What is the mean weight of the remaining 5 baskets?",
+        "steps": [
+          {
+            "say": "Find the total weight of all 6 baskets: 22 × 6 = 132 ounces.",
+            "why": "Start by turning the old mean into the old total sum."
+          },
+          {
+            "say": "Subtract the 32-ounce basket that was sold: 132 − 32 = 100 ounces.",
+            "why": "This is the combined weight of the 5 baskets left."
+          },
+          {
+            "say": "Divide by the remaining 5 baskets: 100 ÷ 5 = 20 ounces.",
+            "why": "Since a heavy basket (above 22) was removed, the mean dropped from 22 to 20."
+          }
+        ],
+        "answer": "The mean weight of the remaining 5 baskets is 20 ounces."
+      },
+      "try_it": [
+        {
+          "question": "Seven science projects earned a mean score of 84. One project with a score of 96 is moved to another display. What is the mean score of the remaining 6 projects?",
+          "kind": "numeric",
+          "answer": "82",
+          "hints": [
+            "Find the total points of all 7 projects: 84 × 7.",
+            "Subtract 96 from that total, then divide by the 6 remaining projects."
+          ],
+          "solution": [
+            "Old total (7 projects): 84 × 7 = 588.",
+            "Remaining total (6 projects): 588 − 96 = 492.",
+            "New mean: 492 ÷ 6 = 82."
+          ],
+          "wrong": [
+            {
+              "answer": "72",
+              "feedback": "Don't subtract 96 − 84 = 12 directly from 84. Find the total sum (84 × 7) first, subtract 96, and divide by 6."
+            },
+            {
+              "answer": "84",
+              "feedback": "Removing a score of 96 (above 84) lowers the mean of the remaining projects."
+            }
+          ]
+        },
+        {
+          "question": "Five hikers had a mean backpack weight of 18 pounds. After one hiker leaves the group, the mean backpack weight of the remaining 4 hikers is 16 pounds. How many pounds did the leaving hiker's backpack weigh?",
+          "kind": "numeric",
+          "answer": "26",
+          "hints": [
+            "Find the total weight of all 5 backpacks (18 × 5) and the total weight of the remaining 4 backpacks (16 × 4).",
+            "Subtract the 4-hiker total from the 5-hiker total."
+          ],
+          "solution": [
+            "All 5 backpacks: 18 × 5 = 90 pounds.",
+            "Remaining 4 backpacks: 16 × 4 = 64 pounds.",
+            "Leaving hiker's backpack: 90 − 64 = 26 pounds."
+          ],
+          "wrong": [
+            {
+              "answer": "20",
+              "feedback": "Dropping the mean by 2 pounds across 4 remaining hikers means the leaving backpack carried 4 × 2 = 8 extra pounds above 18, not 2."
+            },
+            {
+              "answer": "64",
+              "feedback": "64 is the combined weight of the 4 remaining backpacks. Subtract 64 from 90."
+            },
+            {
+              "answer": "2",
+              "feedback": "2 is the drop in the mean, not the weight of the removed backpack. Compare the 5-hiker total and the 4-hiker total."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how every problem in this lesson uses one reliable key: turn the mean into the total sum (mean × count), then add or subtract!"
+    }
+  ],
+  "mistake": {
+    "problem": "Tariq has a mean score of 78 across 5 spelling tests. He scores 90 on his 6th test and wants to find his new mean.",
+    "work": [
+      "Old mean = 78",
+      "New score = 90",
+      "Average the two: (78 + 90) ÷ 2 = 168 ÷ 2 = 84."
+    ],
+    "what_went_wrong": "Averaging 78 and 90 treats the old mean as if it came from only 1 test instead of 5 tests. Five tests at 78 have five times as much pull on the balance as one new test at 90.",
+    "fix": "Multiply the old mean by 5 first: 78 × 5 = 390 total points. Add the 6th test: 390 + 90 = 480. Divide by all 6 tests: 480 ÷ 6 = 80."
+  },
+  "summary": [
+    "The mean is both a fair share (total sum = mean × count) and a balance point where distances below (−) and above (+) add to 0.",
+    "To find a missing value, multiply mean × count (including the missing value) and subtract the known values.",
+    "When a value joins or leaves, convert the old mean to the old total sum first, add or subtract that value, and divide by the new count."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Five numbers have a mean of 19. Four of the numbers are 14, 17, 21, and 25. What is the fifth number?",
+      "kind": "numeric",
+      "answer": "18",
+      "hints": [
+        "Find the total sum of all 5 numbers: 19 × 5.",
+        "Subtract 14 + 17 + 21 + 25 from 95."
+      ],
+      "solution": [
+        "Total sum (5 numbers): 19 × 5 = 95.",
+        "Known sum: 14 + 17 + 21 + 25 = 77.",
+        "Fifth number: 95 − 77 = 18."
+      ],
+      "wrong": [
+        {
+          "answer": "77",
+          "feedback": "77 is the sum of the four known numbers. Subtract 77 from 95."
+        },
+        {
+          "answer": "19",
+          "feedback": "19 is the mean, not the missing number. Check 19 × 5 − 77."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Four values balance on a number line at a mean of 28. Three of the values are 22, 26, and 35. What is the fourth value?",
+      "kind": "numeric",
+      "answer": "29",
+      "hints": [
+        "Compare each known value to 28: 22 is −6, 26 is −2, and 35 is +7.",
+        "Combine −6 − 2 + 7 = −1. What does the fourth value need to balance at 0?"
+      ],
+      "solution": [
+        "Distances from 28: −6, −2, +7, which combine to −1.",
+        "To balance at 0, the fourth value needs +1 above 28: 28 + 1 = 29.",
+        "Check: (22 + 26 + 35 + 29) ÷ 4 = 112 ÷ 4 = 28."
+      ],
+      "wrong": [
+        {
+          "answer": "27",
+          "feedback": "The known values combine to −1 (one below balance), so the fourth value must sit 1 ABOVE 28."
+        },
+        {
+          "answer": "83",
+          "feedback": "83 is the sum of the three known values. Subtract 83 from 28 × 4 = 112."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Eight bowling scores have a mean of 115. A ninth score of 142 is added. What is the new mean of all 9 scores?",
+      "kind": "numeric",
+      "answer": "118",
+      "hints": [
+        "Find the total of the first 8 scores: 115 × 8.",
+        "Add 142 to that total, then divide by 9."
+      ],
+      "solution": [
+        "Old total (8 scores): 115 × 8 = 920.",
+        "New total (9 scores): 920 + 142 = 1,062.",
+        "New mean: 1,062 ÷ 9 = 118."
+      ],
+      "wrong": [
+        {
+          "answer": "128.5",
+          "feedback": "Don't average (115 + 142) ÷ 2. Multiply 115 × 8 first, add 142, and divide by 9."
+        },
+        {
+          "answer": "132.75",
+          "feedback": "Divide the new total (1,062) by 9 games, not 8."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Six packages have a mean weight of 24 ounces. One 34-ounce package is removed. What is the mean weight of the remaining 5 packages, in ounces?",
+      "kind": "numeric",
+      "answer": "22",
+      "hints": [
+        "Find the combined weight of all 6 packages: 24 × 6.",
+        "Subtract 34, then divide by the 5 remaining packages."
+      ],
+      "solution": [
+        "Old total (6 packages): 24 × 6 = 144 ounces.",
+        "Remaining total (5 packages): 144 − 34 = 110 ounces.",
+        "New mean: 110 ÷ 5 = 22 ounces."
+      ],
+      "wrong": [
+        {
+          "answer": "14",
+          "feedback": "Don't subtract 34 − 24 = 10 directly from 24. Find the total weight (24 × 6) first, subtract 34, and divide by 5."
+        },
+        {
+          "answer": "110",
+          "feedback": "110 is the total weight of the 5 remaining packages. Divide 110 by 5."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Six choir members sold a mean of 18 raffle tickets each. After one member transfers to another school, the remaining 5 members have a mean of 16 tickets each. How many raffle tickets had the departing member sold?",
+      "kind": "numeric",
+      "answer": "28",
+      "hints": [
+        "Find the total tickets sold by all 6 members (18 × 6) and by the 5 remaining members (16 × 5).",
+        "Subtract the 5-member total from the 6-member total."
+      ],
+      "solution": [
+        "All 6 members total: 18 × 6 = 108 tickets.",
+        "Remaining 5 members total: 16 × 5 = 80 tickets.",
+        "Departing member sold: 108 − 80 = 28 tickets."
+      ],
+      "wrong": [
+        {
+          "answer": "20",
+          "feedback": "Compare the two totals (18 × 6 and 16 × 5) instead of adding 2 to 18."
+        },
+        {
+          "answer": "80",
+          "feedback": "80 is the total for the 5 remaining members. Subtract 80 from 108."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Priya has a mean score of 84 across 5 math quizzes. On her 6th quiz, she scores 96. By how many points does her mean score increase?",
+      "kind": "numeric",
+      "answer": "2",
+      "hints": [
+        "Find her new 6-quiz mean first: (84 × 5 + 96) ÷ 6.",
+        "Subtract the old mean (84) from the new mean."
+      ],
+      "solution": [
+        "First 5 quizzes total: 84 × 5 = 420.",
+        "All 6 quizzes total: 420 + 96 = 516.",
+        "New mean: 516 ÷ 6 = 86.",
+        "Increase: 86 − 84 = 2 points."
+      ],
+      "wrong": [
+        {
+          "answer": "86",
+          "feedback": "86 is Priya's new mean. The question asks by how many points her mean increased."
+        },
+        {
+          "answer": "6",
+          "feedback": "Multiply 84 × 5 before adding 96, because 84 represents five quizzes, not one."
+        },
+        {
+          "answer": "12",
+          "feedback": "12 is how much higher the 6th quiz was than 84. Split that 12-point boost across all 6 quizzes: 12 ÷ 6."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "An animal shelter has 8 dogs with a mean weight of 25 pounds. Two more dogs arrive, weighing 30 pounds and 40 pounds. What is the new mean weight of all 10 dogs, in pounds?",
+      "kind": "numeric",
+      "answer": "27",
+      "hints": [
+        "Find the total weight of the first 8 dogs: 25 × 8.",
+        "Add both new dogs (30 + 40), then divide the new total by 10 dogs."
+      ],
+      "solution": [
+        "First 8 dogs total: 25 × 8 = 200 pounds.",
+        "New total (10 dogs): 200 + 30 + 40 = 270 pounds.",
+        "New mean: 270 ÷ 10 = 27 pounds."
+      ],
+      "wrong": [
+        {
+          "answer": "30",
+          "feedback": "Don't average 25 and 35. Weight the 25-pound mean by 8 dogs first: 25 × 8 = 200."
+        },
+        {
+          "answer": "33.75",
+          "feedback": "Divide the new total (270) by all 10 dogs, not 8."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "The four numbers 10, 12, 16, and 18 have a mean of 14. Why does checking their distances from 14 show that 14 is the balance point?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The total distance below 14 (4 + 2 = 6) equals the total distance above 14 (2 + 4 = 6).",
+        "There are two numbers below 14 and two numbers above 14, which guarantees 14 is the mean for any four numbers.",
+        "Adding 10 + 12 + 16 + 18 gives 14.",
+        "14 is the largest number minus the smallest number."
+      ],
+      "answer": "The total distance below 14 (4 + 2 = 6) equals the total distance above 14 (2 + 4 = 6).",
+      "hints": [
+        "Think about what makes a seesaw balance level at 14.",
+        "Compare the sum of the negative distances (−4 and −2) with the sum of the positive distances (+2 and +4)."
+      ],
+      "solution": [
+        "10 is 4 below 14 (−4) and 12 is 2 below 14 (−2), for a total pull of 6 to the left.",
+        "16 is 2 above 14 (+2) and 18 is 4 above 14 (+4), for a total pull of 6 to the right.",
+        "Because −6 + 6 = 0, 14 is the exact balance point."
+      ],
+      "wrong": [
+        {
+          "answer": "There are two numbers below 14 and two numbers above 14, which guarantees 14 is the mean for any four numbers.",
+          "feedback": "Equal counts on each side isn't enough—for example, 1, 2, 16, 18 has two below 14 and two above, yet its mean is 9.25. The DISTANCES must balance."
+        },
+        {
+          "answer": "Adding 10 + 12 + 16 + 18 gives 14.",
+          "feedback": "10 + 12 + 16 + 18 = 56, and 56 ÷ 4 = 14."
+        },
+        {
+          "answer": "14 is the largest number minus the smallest number.",
+          "feedback": "18 − 10 = 8 is the range, not the mean."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Seven puzzle times have a mean of 36 minutes. If an eighth puzzle takes exactly 36 minutes, what happens to the mean?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The mean stays 36 minutes because the new value sits right at the balance point.",
+        "The mean decreases because you now divide by 8 instead of 7.",
+        "The mean increases because adding another time makes the total sum bigger.",
+        "You cannot tell without knowing the seven original times."
+      ],
+      "answer": "The mean stays 36 minutes because the new value sits right at the balance point.",
+      "hints": [
+        "Compute the old sum (36 × 7), add 36, and divide by 8.",
+        "Notice that 36 × 7 + 36 is the same as 36 × 8."
+      ],
+      "solution": [
+        "Old total = 36 × 7 = 252. New total = 252 + 36 = 288.",
+        "New mean = 288 ÷ 8 = 36 minutes.",
+        "Adding a value equal to the mean contributes 0 pull on either side of the balance point."
+      ],
+      "wrong": [
+        {
+          "answer": "The mean decreases because you now divide by 8 instead of 7.",
+          "feedback": "Both the numerator (total sum) and the denominator (count) grow by one share of 36, so the quotient stays 36."
+        },
+        {
+          "answer": "The mean increases because adding another time makes the total sum bigger.",
+          "feedback": "The total sum grows by 36, and the count also grows by 1, keeping the fair share at 36."
+        },
+        {
+          "answer": "You cannot tell without knowing the seven original times.",
+          "feedback": "All you need is the old total (36 × 7 = 252), which doesn't depend on the individual times."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the median of these six race times (in seconds): 48, 39, 52, 41, 45, 50.",
+      "kind": "numeric",
+      "answer": "46.5",
+      "hints": [
+        "Put the six times in order from least to greatest first.",
+        "With 6 times, average the two middle times (3rd and 4th)."
+      ],
+      "solution": [
+        "Sorted: 39, 41, 45, 48, 50, 52.",
+        "Two middle times: 45 and 48.",
+        "Median: (45 + 48) ÷ 2 = 93 ÷ 2 = 46.5."
+      ],
+      "wrong": [
+        {
+          "answer": "45",
+          "feedback": "45 is the lower of the two middle values. Average 45 and 48 together."
+        },
+        {
+          "answer": "48",
+          "feedback": "48 is the higher of the two middle values. Find the halfway number between 45 and 48."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the mode of these eight shoe sizes sold today: 7, 9, 8, 9, 10, 7, 9, 8.",
+      "kind": "numeric",
+      "answer": "9",
+      "hints": [
+        "Count how many times each shoe size appears in the list.",
+        "The mode is the value that appears most often."
+      ],
+      "solution": [
+        "Counts: 7 appears twice, 8 appears twice, 9 appears three times, and 10 appears once.",
+        "The mode is 9."
+      ],
+      "wrong": [
+        {
+          "answer": "8.5",
+          "feedback": "8.5 is the median, not the mode. The mode is the value that occurs most frequently."
+        },
+        {
+          "answer": "8",
+          "feedback": "8 appears twice, while another size appears three times."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Five boxes on a shelf have a mean weight of 18 kilograms. One box is removed and replaced by a 26-kilogram box, and the mean weight of the 5 boxes becomes 20 kilograms. How many kilograms did the removed box weigh?",
+      "kind": "numeric",
+      "answer": "16",
+      "hints": [
+        "Find the original total weight of the 5 boxes (18 × 5) and the new total weight (20 × 5).",
+        "The total weight increased by 10 kg after swapping in the 26-kg box. What weight was taken away?"
+      ],
+      "solution": [
+        "Original total (5 boxes): 18 × 5 = 90 kg.",
+        "New total (5 boxes): 20 × 5 = 100 kg.",
+        "Replacing the old box with 26 kg increased the total by 100 − 90 = 10 kg.",
+        "So 26 − removed = 10, which gives removed = 16 kg. (Check: 90 − 16 + 26 = 100; 100 ÷ 5 = 20.)"
+      ],
+      "wrong": [
+        {
+          "answer": "10",
+          "feedback": "10 kg is how much the total weight increased, not the weight of the removed box."
+        },
+        {
+          "answer": "24",
+          "feedback": "Check which way the weight changed: the mean went UP, so the removed box must be lighter than the 26-kg box."
+        },
+        {
+          "answer": "14",
+          "feedback": "Check the difference between the two totals (100 − 90 = 10), then subtract that gain from 26."
+        }
+      ]
+    }
+  ]
+}

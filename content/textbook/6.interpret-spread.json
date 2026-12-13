@@ -1,0 +1,782 @@
+{
+  "version": 2,
+  "skill_id": "6.interpret-spread",
+  "title": "Interpret MAD and IQR",
+  "hook": "Two bus lines, the Green Line and the Blue Line, both take a mean of 22 minutes and a median of 22 minutes to reach school. Yet Green Line riders almost always arrive within 1 or 2 minutes of 22 minutes, while Blue Line riders wait anywhere from 10 minutes to 36 minutes! Center alone hides that difference. Today you'll learn how to use the MAD and IQR to compare consistency and explain what spread means in real situations.",
+  "goal": "I can use the MAD or IQR to decide which data set is more consistent and explain what spread tells us in context.",
+  "vocabulary": [
+    {
+      "term": "consistency",
+      "meaning": "how closely values cluster near one another; smaller spread (smaller MAD or IQR) means more consistent data",
+      "example": "Bus A (MAD = 1.2 min) is more consistent than Bus B (MAD = 6.4 min)."
+    },
+    {
+      "term": "mean absolute deviation (MAD)",
+      "meaning": "the average distance between each data value and the mean; shows typical distance from the mean",
+      "example": "A mean of 78°F and MAD of 3°F means daily highs typically sit about 3°F away from 78°F."
+    },
+    {
+      "term": "interquartile range (IQR)",
+      "meaning": "the width of the middle 50% of an ordered data set (Q3 − Q1), which ignores extreme high or low outliers",
+      "example": "If Q1 = 22 min and Q3 = 30 min, the middle half of times spans IQR = 8 minutes."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Find the interquartile range (IQR) of these seven quiz scores: 76, 84, 70, 92, 80, 88, 74.",
+      "kind": "numeric",
+      "answer": "14",
+      "hints": [
+        "Sort the 7 scores from least to greatest, then leave out the overall median (4th score).",
+        "Find Q1 from the 3 lowest scores and Q3 from the 3 highest scores, then subtract Q3 − Q1."
+      ],
+      "solution": [
+        "Sorted: 70, 74, 76, [80], 84, 88, 92.",
+        "Q1 = 74 and Q3 = 88.",
+        "IQR = 88 − 74 = 14."
+      ],
+      "wrong": [
+        {
+          "answer": "22",
+          "feedback": "22 is the full range (92 − 70). IQR is Q3 − Q1."
+        },
+        {
+          "answer": "11",
+          "feedback": "Leave the overall median (80) out of both halves when the count is odd."
+        },
+        {
+          "answer": "80",
+          "feedback": "80 is the overall median. Find Q1 and Q3 and subtract Q3 − Q1."
+        }
+      ]
+    },
+    {
+      "question": "Find the mean absolute deviation (MAD) of these five temperatures (in °F): 64, 67, 70, 73, 76.",
+      "kind": "numeric",
+      "answer": "3.6",
+      "hints": [
+        "First find the mean of the 5 temperatures.",
+        "Find each distance |value − mean|, add all 5 distances (including 0), and divide by 5."
+      ],
+      "solution": [
+        "Mean: (64 + 67 + 70 + 73 + 76) ÷ 5 = 350 ÷ 5 = 70°F.",
+        "Distances from 70: 6, 3, 0, 3, 6.",
+        "MAD = (6 + 3 + 0 + 3 + 6) ÷ 5 = 18 ÷ 5 = 3.6°F."
+      ],
+      "wrong": [
+        {
+          "answer": "4.5",
+          "feedback": "Count all 5 values when dividing the sum of distances (18 ÷ 5), including the value whose distance is 0."
+        },
+        {
+          "answer": "18",
+          "feedback": "18 is the sum of the distances. Divide 18 by 5 to get the MAD."
+        },
+        {
+          "answer": "12",
+          "feedback": "12 is the range (76 − 64), not the MAD."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Smaller spread means more consistent",
+      "read": [
+        "Two data sets can have the exact same mean and median while acting completely differently. To see how predictable a group is, we compare their **spread** using the **MAD** or **IQR**.",
+        "Here is the big idea: **a smaller MAD or smaller IQR means the values stay closer together, so the data set is more consistent**.",
+        "A **larger MAD or larger IQR** means the values scatter farther apart, so the data set is **less consistent** and harder to predict."
+      ],
+      "model": {
+        "caption": "Comparing two bus lines that have the same 22-minute center",
+        "rows": [
+          ["Bus line", "Mean & Median", "MAD", "IQR", "What it means"],
+          ["Green Line", "22 min", "1.2 min", "2 min", "More consistent (arrival times stay tight around 22 min)"],
+          ["Blue Line", "22 min", "6.4 min", "12 min", "Less consistent (arrival times swing widely)"]
+        ]
+      },
+      "example": {
+        "problem": "Archer A scored 42, 44, 45, 46, and 48 across 5 rounds. Archer B scored 37, 41, 45, 49, and 53. Both have a mean of 45. Compare their MADs to decide who is more consistent.",
+        "steps": [
+          {
+            "say": "Find Archer A's distances from 45: 3, 1, 0, 1, 3. Sum = 8, so MAD = 8 ÷ 5 = 1.6.",
+            "why": "Every value's distance from 45 goes into the average distance."
+          },
+          {
+            "say": "Find Archer B's distances from 45: 8, 4, 0, 4, 8. Sum = 24, so MAD = 24 ÷ 5 = 4.8.",
+            "why": "Archer B's scores sit much farther away from 45."
+          },
+          {
+            "say": "Compare: 1.6 < 4.8, so Archer A's scores stay tighter around 45 and are more consistent.",
+            "why": "Smaller spread means less variation from round to round."
+          }
+        ],
+        "answer": "Archer A is more consistent because Archer A's MAD (1.6) is smaller than Archer B's MAD (4.8)."
+      },
+      "try_it": [
+        {
+          "question": "Two pizza shops both have a mean delivery time of 28 minutes. Shop North has a MAD of 2.1 minutes, and Shop South has a MAD of 6.8 minutes. Which shop delivers more consistently, and why?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Shop North, because a smaller MAD means delivery times cluster closer to 28 minutes.",
+            "Shop South, because a larger MAD means more consistent delivery times.",
+            "Shop South, because a larger MAD means faster deliveries.",
+            "Both shops are equally consistent because both have a 28-minute mean."
+          ],
+          "answer": "Shop North, because a smaller MAD means delivery times cluster closer to 28 minutes.",
+          "hints": [
+            "MAD measures how far values typically spread away from the mean.",
+            "Does more consistency match a smaller spread or a larger spread?"
+          ],
+          "solution": [
+            "Shop North's MAD (2.1 min) is much smaller than Shop South's MAD (6.8 min).",
+            "A smaller MAD means times stay closer to the 28-minute mean, making Shop North more consistent."
+          ],
+          "wrong": [
+            {
+              "answer": "Shop South, because a larger MAD means more consistent delivery times.",
+              "feedback": "A larger MAD means MORE variation from the mean, which is less consistent."
+            },
+            {
+              "answer": "Shop South, because a larger MAD means faster deliveries.",
+              "feedback": "MAD measures spread, not speed—a 6.8-minute MAD means deliveries can run much earlier OR much later."
+            },
+            {
+              "answer": "Both shops are equally consistent because both have a 28-minute mean.",
+              "feedback": "The mean tells the center, not the spread. Look at the MAD values to judge consistency."
+            }
+          ]
+        },
+        {
+          "question": "Team Hawks has a MAD of 3.2 points across 5 basketball games. Team Eagles scored 48, 52, 55, 58, and 62 points in 5 games. How many points larger is Team Eagles' MAD than Team Hawks' MAD?",
+          "kind": "numeric",
+          "answer": "0.8",
+          "hints": [
+            "Find Team Eagles' mean first, then find Team Eagles' MAD.",
+            "Subtract Team Hawks' MAD (3.2) from Team Eagles' MAD."
+          ],
+          "solution": [
+            "Team Eagles mean: (48 + 52 + 55 + 58 + 62) ÷ 5 = 275 ÷ 5 = 55.",
+            "Distances from 55: 7, 3, 0, 3, 7. Sum = 20, so Eagles MAD = 20 ÷ 5 = 4.",
+            "Difference: 4 − 3.2 = 0.8 points."
+          ],
+          "wrong": [
+            {
+              "answer": "4",
+              "feedback": "4 is Team Eagles' MAD. The question asks how many points larger it is than Team Hawks' MAD (3.2)."
+            },
+            {
+              "answer": "1.8",
+              "feedback": "Include the game with distance 0 when dividing Team Eagles' distances (20 ÷ 5, not 20 ÷ 4)."
+            },
+            {
+              "answer": "10.8",
+              "feedback": "14 is Team Eagles' range (62 − 48), not its MAD. Compute the average distance from 55 first."
+            }
+          ]
+        }
+      ],
+      "mentor": "When you hear 'more consistent,' train yourself to look for the SMALLER spread—whether you're comparing MADs or IQRs!"
+    },
+    {
+      "heading": "What MAD tells you in context",
+      "read": [
+        "Once you compute a MAD, put it into a sentence about the real situation: **'On average, values sit about [MAD] units away from the mean.'**",
+        "That gives you a **typical zone** from **mean − MAD** to **mean + MAD**. Most ordinary items fall near or inside that band.",
+        "Also watch for the special case **`MAD = 0`**. Because distances can never be negative, an average distance of `0` happens only when **every single value equals the mean**—there is zero variation!"
+      ],
+      "model": {
+        "caption": "Reading Mean and MAD in real-world sentences",
+        "rows": [
+          ["Situation", "Mean & MAD", "What it tells you in context"],
+          ["Basketball scores", "Mean 18 pts, MAD 2.5 pts", "On average, scores sit 2.5 pts from 18 (typical zone: 15.5 to 20.5 pts)"],
+          ["Packaged cookies", "Mean 30 g, MAD 0.4 g", "Weights vary by only 0.4 g on average—very uniform boxes"],
+          ["Puzzle times", "Mean 12 min, MAD 0 min", "Zero variation: every single player finished in 12 minutes"]
+        ]
+      },
+      "example": {
+        "problem": "In June, a weather station records a mean daily high temperature of 78°F with a MAD of 3°F. Explain what the MAD tells you and find the typical temperature zone.",
+        "steps": [
+          {
+            "say": "Translate the MAD into words: on average, June daily highs differ from the 78°F mean by 3°F.",
+            "why": "MAD measures the average distance of each day's temperature from the mean."
+          },
+          {
+            "say": "Find the lower end of the typical zone: 78 − 3 = 75°F.",
+            "why": "Subtract the MAD from the mean to see a typical cooler day."
+          },
+          {
+            "say": "Find the upper end of the typical zone: 78 + 3 = 81°F.",
+            "why": "Add the MAD to the mean to see a typical warmer day."
+          }
+        ],
+        "answer": "Daily highs typically vary by about 3°F from 78°F, putting typical temperatures around 75°F to 81°F."
+      },
+      "try_it": [
+        {
+          "question": "A school track team's mile times have a mean of 8.4 minutes and a MAD of 0.6 minutes. What does the MAD of 0.6 minutes tell you?",
+          "kind": "multiple_choice",
+          "choices": [
+            "On average, a runner's mile time is about 0.6 minutes away from the mean of 8.4 minutes.",
+            "The fastest runner finished 0.6 minutes ahead of the slowest runner.",
+            "Every runner took either 7.8 minutes or 9.0 minutes.",
+            "0.6 minutes is the fastest mile time on the team."
+          ],
+          "answer": "On average, a runner's mile time is about 0.6 minutes away from the mean of 8.4 minutes.",
+          "hints": [
+            "Think about the exact words in 'Mean Absolute Deviation': average distance from the mean.",
+            "Does MAD compare max minus min, or average distance from the mean?"
+          ],
+          "solution": [
+            "MAD stands for mean absolute deviation—the average distance from the mean.",
+            "So a MAD of 0.6 minutes means runners' times are typically about 0.6 minutes above or below 8.4 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "The fastest runner finished 0.6 minutes ahead of the slowest runner.",
+              "feedback": "Fastest minus slowest is the range, not the MAD."
+            },
+            {
+              "answer": "Every runner took either 7.8 minutes or 9.0 minutes.",
+              "feedback": "0.6 is the AVERAGE distance from 8.4; individual runners can be closer or farther than 0.6 minutes."
+            },
+            {
+              "answer": "0.6 minutes is the fastest mile time on the team.",
+              "feedback": "MAD measures spread around the mean, not an individual runner's time."
+            }
+          ]
+        },
+        {
+          "question": "A bakery's loaves of sourdough have a mean weight of 24 ounces and a MAD of 1.5 ounces. What is the upper end (mean + MAD) of the typical loaf weight zone, in ounces?",
+          "kind": "numeric",
+          "answer": "25.5",
+          "hints": [
+            "The typical zone runs from (mean − MAD) to (mean + MAD).",
+            "Add the mean (24) and the MAD (1.5)."
+          ],
+          "solution": [
+            "Typical zone runs from 24 − 1.5 = 22.5 oz to 24 + 1.5 = 25.5 oz.",
+            "The upper end is 25.5 ounces."
+          ],
+          "wrong": [
+            {
+              "answer": "22.5",
+              "feedback": "22.5 is the lower end (mean − MAD). The question asks for the upper end (mean + MAD)."
+            },
+            {
+              "answer": "1.5",
+              "feedback": "1.5 is the MAD by itself. Add 1.5 to the mean (24)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Reading MAD out loud as 'on average, values are ___ away from the mean' keeps you from mixing it up with the range or the mean itself."
+    },
+    {
+      "heading": "What IQR tells you, and when to prefer it over MAD",
+      "read": [
+        "In real life, **IQR = Q3 − Q1** tells you **how spread out the middle 50% of the data is**, from Q1 to Q3.",
+        "Why have both MAD and IQR? Suppose one extreme **outlier** shows up—like one student leaving a homework timer running for 140 minutes!",
+        "The **range** and **MAD** include that extreme outlier, so both get stretched much larger. The **IQR** ignores the outer 25% on both ends, so **median and IQR** give the truest picture of typical center and spread when outliers are present."
+      ],
+      "model": {
+        "caption": "How one outlier (60) changes Range and MAD, while IQR stays steady",
+        "rows": [
+          ["Data set", "Median", "IQR (Q3 − Q1)", "Range", "MAD"],
+          ["10, 12, 13, 14, 15, 16, 18", "14", "16 − 12 = 4", "8", "2.0"],
+          ["10, 12, 13, 14, 15, 16, 60 (outlier!)", "14", "16 − 12 = 4", "50", "11.4"]
+        ]
+      },
+      "example": {
+        "problem": "Class 1 homework times (in minutes) have Q1 = 22 and Q3 = 30. Class 2 homework times have Q1 = 18, Q3 = 38, and one 140-minute outlier. Compare the middle 50% of both classes, and say why IQR works better than range for Class 2.",
+        "steps": [
+          {
+            "say": "Find each IQR: Class 1 IQR = 30 − 22 = 8 minutes; Class 2 IQR = 38 − 18 = 20 minutes.",
+            "why": "IQR measures the width of the middle half of each class."
+          },
+          {
+            "say": "Interpret both: Class 1's middle 50% of students are packed into an 8-minute window, while Class 2's middle 50% spans 20 minutes.",
+            "why": "A smaller IQR shows that Class 1's homework times are much more consistent."
+          },
+          {
+            "say": "For Class 2, IQR ignores the extreme 140-minute value, whereas range (and MAD) would be pulled way up by that single outlier.",
+            "why": "Use median and IQR whenever a strong outlier distorts the ends of the data."
+          }
+        ],
+        "answer": "Class 1 (IQR = 8 min) is more consistent than Class 2 (IQR = 20 min); IQR describes Class 2 best because it resists the 140-minute outlier."
+      },
+      "try_it": [
+        {
+          "question": "A library tracked the ages of 20 summer-reading participants: Q1 = 9 years, median = 11 years, and Q3 = 13 years. What does the IQR of 4 years tell you?",
+          "kind": "multiple_choice",
+          "choices": [
+            "The middle 50% of readers are between 9 and 13 years old, spanning 4 years.",
+            "The youngest reader is 9 and the oldest reader is 13.",
+            "Every reader in the program is 4 years older than the next.",
+            "Half of the readers are 4 years old or younger."
+          ],
+          "answer": "The middle 50% of readers are between 9 and 13 years old, spanning 4 years.",
+          "hints": [
+            "Remember what Q1 and Q3 mark in a sorted list.",
+            "IQR = Q3 − Q1 measures the span of the middle half of the data."
+          ],
+          "solution": [
+            "Q1 (9) marks the 25% point and Q3 (13) marks the 75% point.",
+            "So the middle 50% of readers sit between 9 and 13 years old, a span (IQR) of 4 years."
+          ],
+          "wrong": [
+            {
+              "answer": "The youngest reader is 9 and the oldest reader is 13.",
+              "feedback": "9 and 13 are Q1 and Q3 (the 25% and 75% marks), not the minimum and maximum."
+            },
+            {
+              "answer": "Every reader in the program is 4 years older than the next.",
+              "feedback": "IQR tells the width of the middle 50%, not the step between every reader."
+            },
+            {
+              "answer": "Half of the readers are 4 years old or younger.",
+              "feedback": "4 is the difference Q3 − Q1, not an age cutoff; the median age is 11."
+            }
+          ]
+        },
+        {
+          "question": "Seven students timed their bike rides to school (in minutes): 8, 10, 11, 12, 13, 14, 48 (one student got a flat tire). Which measure of spread best describes the typical variation, and why?",
+          "kind": "multiple_choice",
+          "choices": [
+            "The IQR, because it focuses on the middle 50% and is not stretched by the 48-minute outlier.",
+            "The range, because subtracting 48 − 8 includes every single student.",
+            "The MAD, because the 48-minute ride makes the average distance bigger and more accurate.",
+            "The mode, because no number repeats."
+          ],
+          "answer": "The IQR, because it focuses on the middle 50% and is not stretched by the 48-minute outlier.",
+          "hints": [
+            "Look at 48 compared to the other six times (8 through 14).",
+            "Which measure of spread ignores an extreme outlier at one end?"
+          ],
+          "solution": [
+            "48 is an extreme outlier caused by a flat tire, stretching the range to 40 and pulling up the MAD.",
+            "The IQR uses Q1 = 10 and Q3 = 14 (IQR = 4 min), accurately showing how close the typical bike times are."
+          ],
+          "wrong": [
+            {
+              "answer": "The range, because subtracting 48 − 8 includes every single student.",
+              "feedback": "Because range uses the maximum (48), one flat tire blows up the spread from 6 to 40."
+            },
+            {
+              "answer": "The MAD, because the 48-minute ride makes the average distance bigger and more accurate.",
+              "feedback": "An unusual outlier makes the MAD larger, which exaggerates how much a typical ride varies."
+            },
+            {
+              "answer": "The mode, because no number repeats.",
+              "feedback": "Mode is a measure of center (not spread), and this list has no mode."
+            }
+          ]
+        }
+      ],
+      "mentor": "Notice how MAD and IQR team up with different centers: pair Mean with MAD when there are no big outliers, and pair Median with IQR when outliers show up!"
+    }
+  ],
+  "mistake": {
+    "problem": "Jordan compared coffee-shop wait times. Morning rush had a mean of 4 minutes and MAD of 0.5 minutes. Afternoon had a mean of 4 minutes and MAD of 2.8 minutes. Jordan wrote: 'Afternoon has more consistent wait times because 2.8 is bigger than 0.5.'",
+    "work": [
+      "Morning rush: mean = 4 min, MAD = 0.5 min",
+      "Afternoon: mean = 4 min, MAD = 2.8 min",
+      "2.8 > 0.5, so Afternoon is more consistent."
+    ],
+    "what_went_wrong": "Jordan mixed up 'bigger number' with 'more consistent.' Because MAD measures spread away from the mean, a bigger MAD means wait times bounce around more and are LESS consistent.",
+    "fix": "Look for the smaller spread: 0.5 < 2.8, so Morning rush wait times stay much closer to 4 minutes and are more consistent."
+  },
+  "summary": [
+    "Smaller spread (smaller MAD or smaller IQR) means data values cluster closer together and are more consistent.",
+    "MAD tells the average distance from the mean (typical zone: mean − MAD to mean + MAD); MAD = 0 means every value is identical.",
+    "IQR tells the span of the middle 50% (Q3 − Q1) and is the best spread measure when an extreme outlier is present."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Runner A has a mean 100-meter time of 14.2 seconds and a MAD of 0.3 seconds. Runner B has a mean of 14.2 seconds and a MAD of 1.1 seconds. Who runs more consistently?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Runner A, because 0.3 < 1.1 shows smaller spread around the mean.",
+        "Runner B, because 1.1 > 0.3 shows greater spread around the mean.",
+        "Runner B, because a bigger MAD means faster top speed.",
+        "Both runners are equally consistent because their means are equal."
+      ],
+      "answer": "Runner A, because 0.3 < 1.1 shows smaller spread around the mean.",
+      "hints": [
+        "Compare the two MAD values: 0.3 seconds vs. 1.1 seconds.",
+        "More consistent means smaller variation from race to race."
+      ],
+      "solution": [
+        "Runner A's MAD (0.3 s) is smaller than Runner B's MAD (1.1 s).",
+        "Runner A's times stay tighter around 14.2 seconds, so Runner A is more consistent."
+      ],
+      "wrong": [
+        {
+          "answer": "Runner B, because 1.1 > 0.3 shows greater spread around the mean.",
+          "feedback": "Greater spread means less consistent, not more consistent."
+        },
+        {
+          "answer": "Runner B, because a bigger MAD means faster top speed.",
+          "feedback": "MAD measures variation from the mean, not speed."
+        },
+        {
+          "answer": "Both runners are equally consistent because their means are equal.",
+          "feedback": "Equal means tell us the average time is the same, not how steady each runner is."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A class's weekly reading times have a mean of 180 minutes and a MAD of 25 minutes. What does the MAD of 25 minutes tell you?",
+      "kind": "multiple_choice",
+      "choices": [
+        "On average, a student's reading time differs from 180 minutes by about 25 minutes.",
+        "The student who read the most read 25 minutes more than the student who read the least.",
+        "Half of the class read for 25 minutes or less.",
+        "Every student read between 25 and 180 minutes."
+      ],
+      "answer": "On average, a student's reading time differs from 180 minutes by about 25 minutes.",
+      "hints": [
+        "Recall what MAD stands for: mean absolute deviation (average distance from the mean).",
+        "Match 25 minutes to 'typical distance from 180 minutes.'"
+      ],
+      "solution": [
+        "MAD is the average distance of all values from the mean.",
+        "So a MAD of 25 minutes means reading times typically sit about 25 minutes above or below 180 minutes."
+      ],
+      "wrong": [
+        {
+          "answer": "The student who read the most read 25 minutes more than the student who read the least.",
+          "feedback": "Most minus least is the range, not the MAD."
+        },
+        {
+          "answer": "Half of the class read for 25 minutes or less.",
+          "feedback": "Half of the class sits at or below the median, while MAD measures spread around the mean."
+        },
+        {
+          "answer": "Every student read between 25 and 180 minutes.",
+          "feedback": "25 minutes is the average distance from 180, not the minimum reading time."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Dogs at a grooming shop have weights with Q1 = 18 pounds, median = 28 pounds, Q3 = 40 pounds, and IQR = 22 pounds. What does the IQR of 22 pounds tell you?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The middle 50% of dogs weigh between 18 and 40 pounds, a spread of 22 pounds.",
+        "The heaviest dog weighs 22 pounds more than the lightest dog.",
+        "The typical dog at the shop weighs 22 pounds.",
+        "75% of the dogs weigh 22 pounds or less."
+      ],
+      "answer": "The middle 50% of dogs weigh between 18 and 40 pounds, a spread of 22 pounds.",
+      "hints": [
+        "IQR = Q3 − Q1 measures the spread between the 25% mark and the 75% mark.",
+        "Which portion of the data lies between Q1 and Q3?"
+      ],
+      "solution": [
+        "Q1 = 18 lb and Q3 = 40 lb bound the middle 50% of the dogs.",
+        "Their difference, IQR = 40 − 18 = 22 lb, is the weight spread of that middle half."
+      ],
+      "wrong": [
+        {
+          "answer": "The heaviest dog weighs 22 pounds more than the lightest dog.",
+          "feedback": "Heaviest minus lightest is the full range; IQR covers only the middle 50%."
+        },
+        {
+          "answer": "The typical dog at the shop weighs 22 pounds.",
+          "feedback": "22 pounds is a spread (Q3 − Q1), while the median weight is 28 pounds."
+        },
+        {
+          "answer": "75% of the dogs weigh 22 pounds or less.",
+          "feedback": "75% of the dogs weigh Q3 (40 pounds) or less, not 22 pounds."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Find the MAD of these five miniature-golf scores: 36, 38, 40, 42, 44, to see how many strokes a typical score differs from the mean.",
+      "kind": "numeric",
+      "answer": "2.4",
+      "hints": [
+        "Find the mean of the 5 scores first.",
+        "Compute each distance |score − mean|, add all 5 distances, and divide by 5."
+      ],
+      "solution": [
+        "Mean: (36 + 38 + 40 + 42 + 44) ÷ 5 = 200 ÷ 5 = 40.",
+        "Distances from 40: 4, 2, 0, 2, 4.",
+        "MAD = (4 + 2 + 0 + 2 + 4) ÷ 5 = 12 ÷ 5 = 2.4 strokes."
+      ],
+      "wrong": [
+        {
+          "answer": "3",
+          "feedback": "Include all 5 scores when dividing the sum of distances (12 ÷ 5), including the score equal to 40."
+        },
+        {
+          "answer": "8",
+          "feedback": "8 is the range (44 − 36), not the MAD."
+        },
+        {
+          "answer": "12",
+          "feedback": "12 is the sum of the distances. Divide 12 by 5."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Two snack-pack machines fill bags labeled 50 grams. Machine A fills with a mean of 50 grams and a MAD of 0.7 grams. Machine B fills with a mean of 50 grams and a MAD of 3.2 grams. Which machine should the factory use, and why?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Machine A, because its smaller MAD means bag weights stay much closer to 50 grams.",
+        "Machine B, because its larger MAD means bags have more variety.",
+        "Machine B, because 3.2 is greater than 0.7.",
+        "Either machine works equally well because both average 50 grams."
+      ],
+      "answer": "Machine A, because its smaller MAD means bag weights stay much closer to 50 grams.",
+      "hints": [
+        "A snack factory wants every bag to weigh close to the 50-gram label.",
+        "Which MAD keeps weights tightly clustered near 50 grams?"
+      ],
+      "solution": [
+        "Both machines hit the 50 g target on average, yet Machine A's bags typically vary by only 0.7 g while Machine B's vary by 3.2 g.",
+        "Machine A is far more consistent and prevents underweight or overstuffed bags."
+      ],
+      "wrong": [
+        {
+          "answer": "Machine B, because its larger MAD means bags have more variety.",
+          "feedback": "In packaging, larger spread means inconsistent bags—some too light and some too heavy."
+        },
+        {
+          "answer": "Machine B, because 3.2 is greater than 0.7.",
+          "feedback": "For MAD, a smaller number—not a bigger number—means better consistency."
+        },
+        {
+          "answer": "Either machine works equally well because both average 50 grams.",
+          "feedback": "Matching the mean isn't enough when one machine's weights swing 4.5 times wider than the other's."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Bakery A sold a mean of 40 muffins per day with a MAD of 2 muffins. Bakery B's daily muffin sales over 5 days were 30, 36, 40, 44, and 50. How many muffins larger is Bakery B's MAD than Bakery A's MAD?",
+      "kind": "numeric",
+      "answer": "3.6",
+      "hints": [
+        "First find Bakery B's mean, then compute Bakery B's MAD.",
+        "Subtract Bakery A's MAD (2) from Bakery B's MAD."
+      ],
+      "solution": [
+        "Bakery B mean: (30 + 36 + 40 + 44 + 50) ÷ 5 = 200 ÷ 5 = 40.",
+        "Distances from 40: 10, 4, 0, 4, 10. Sum = 28, so Bakery B MAD = 28 ÷ 5 = 5.6.",
+        "Difference: 5.6 − 2 = 3.6 muffins."
+      ],
+      "wrong": [
+        {
+          "answer": "5.6",
+          "feedback": "5.6 is Bakery B's MAD. Subtract Bakery A's MAD (2) to find how much larger it is."
+        },
+        {
+          "answer": "5",
+          "feedback": "Include all 5 days when dividing Bakery B's distance sum (28 ÷ 5, not 28 ÷ 4)."
+        },
+        {
+          "answer": "18",
+          "feedback": "20 is Bakery B's range (50 − 30), not its MAD. Find the mean absolute deviation first."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "At a swim meet, Team Dolphins has Q1 = 28 seconds and Q3 = 34 seconds in the 50-meter freestyle, while Team Sharks has Q1 = 26 seconds and Q3 = 38 seconds. Compare their IQRs to tell which team's middle 50% of swimmers finished closer together.",
+      "kind": "multiple_choice",
+      "choices": [
+        "Team Dolphins, because its IQR is 6 seconds compared to 12 seconds for Team Sharks.",
+        "Team Sharks, because its IQR is 12 seconds compared to 6 seconds for Team Dolphins.",
+        "Team Sharks, because its Q1 (26 seconds) is faster than Team Dolphins' Q1 (28 seconds).",
+        "Team Dolphins, because its Q3 (34 seconds) is smaller than 38 seconds."
+      ],
+      "answer": "Team Dolphins, because its IQR is 6 seconds compared to 12 seconds for Team Sharks.",
+      "hints": [
+        "Compute IQR = Q3 − Q1 for both teams.",
+        "Smaller IQR means the middle 50% of swimmers finished closer together."
+      ],
+      "solution": [
+        "Team Dolphins IQR: 34 − 28 = 6 seconds.",
+        "Team Sharks IQR: 38 − 26 = 12 seconds.",
+        "Because 6 < 12, Team Dolphins' middle 50% of swimmers are twice as close together."
+      ],
+      "wrong": [
+        {
+          "answer": "Team Sharks, because its IQR is 12 seconds compared to 6 seconds for Team Dolphins.",
+          "feedback": "A larger IQR means the middle 50% is MORE spread out, not closer together."
+        },
+        {
+          "answer": "Team Sharks, because its Q1 (26 seconds) is faster than Team Dolphins' Q1 (28 seconds).",
+          "feedback": "Q1 compares only the fastest quarter cutoff, not how closely the middle 50% are grouped."
+        },
+        {
+          "answer": "Team Dolphins, because its Q3 (34 seconds) is smaller than 38 seconds.",
+          "feedback": "To measure how close the middle 50% are, compare the full width Q3 − Q1 (the IQR), not Q3 alone."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "A data set of 6 test scores has a mean of 85 and a MAD of 0. What must be true about the 6 test scores?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Every single score is 85.",
+        "Half the scores are 80 and half are 90.",
+        "The sum of the scores is 0.",
+        "At least one score in the list is 0."
+      ],
+      "answer": "Every single score is 85.",
+      "hints": [
+        "Each absolute deviation |score − 85| is 0 or positive.",
+        "How can the average of 6 non-negative distances equal 0?"
+      ],
+      "solution": [
+        "Because absolute distances are never negative, their average can equal 0 only if every single distance |score − 85| is 0.",
+        "That means every one of the 6 scores equals 85."
+      ],
+      "wrong": [
+        {
+          "answer": "Half the scores are 80 and half are 90.",
+          "feedback": "Scores of 80 and 90 each sit 5 away from 85, giving MAD = 5, not 0."
+        },
+        {
+          "answer": "The sum of the scores is 0.",
+          "feedback": "With a mean of 85 across 6 tests, the sum is 85 × 6 = 510."
+        },
+        {
+          "answer": "At least one score in the list is 0.",
+          "feedback": "MAD = 0 means zero distance from the mean, not a score of 0."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Seven students timed their walks to school: 12, 14, 15, 16, 17, 19, and 62 minutes (one student stopped at a store). Why is IQR a better measure of typical spread than range or MAD here?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The 62-minute outlier stretches the range and MAD, while the IQR focuses on the middle 50% and resists the outlier.",
+        "The IQR is always less than 1 for every data set.",
+        "The MAD cannot be computed when a data set has an odd number of values.",
+        "The range only uses the middle two numbers."
+      ],
+      "answer": "The 62-minute outlier stretches the range and MAD, while the IQR focuses on the middle 50% and resists the outlier.",
+      "hints": [
+        "Notice how 62 sits far away from 12 through 19.",
+        "Compare which spread measures include 62 in their calculation."
+      ],
+      "solution": [
+        "62 is an extreme outlier, which pushes the range to 50 and pulls up the MAD.",
+        "The IQR uses Q1 = 14 and Q3 = 19 (IQR = 5 min), ignoring the extreme ends to describe typical variation."
+      ],
+      "wrong": [
+        {
+          "answer": "The IQR is always less than 1 for every data set.",
+          "feedback": "IQR can be any non-negative number depending on the units and spread of the middle 50%."
+        },
+        {
+          "answer": "The MAD cannot be computed when a data set has an odd number of values.",
+          "feedback": "MAD works for both odd and even counts—the issue here is the extreme outlier."
+        },
+        {
+          "answer": "The range only uses the middle two numbers.",
+          "feedback": "The range uses the greatest and least numbers (62 − 12), which is why the outlier affects it so strongly."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the interquartile range (IQR) of these eight daily temperatures (in °F): 62, 54, 70, 58, 66, 74, 60, 68.",
+      "kind": "numeric",
+      "answer": "10",
+      "hints": [
+        "Sort the 8 temperatures from least to greatest and split into 4 lower and 4 upper values.",
+        "Find Q1 and Q3, then compute Q3 − Q1."
+      ],
+      "solution": [
+        "Sorted: 54, 58, 60, 62 | 66, 68, 70, 74.",
+        "Q1 = (58 + 60) ÷ 2 = 59; Q3 = (68 + 70) ÷ 2 = 69.",
+        "IQR = 69 − 59 = 10°F."
+      ],
+      "wrong": [
+        {
+          "answer": "20",
+          "feedback": "20 is the full range (74 − 54). Subtract Q3 − Q1 instead."
+        },
+        {
+          "answer": "64",
+          "feedback": "64 is the overall median ((62 + 66) ÷ 2), not the IQR."
+        },
+        {
+          "answer": "59",
+          "feedback": "59 is Q1. Find Q3 as well and compute Q3 − Q1."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the mean absolute deviation (MAD) of these four quiz scores: 78, 82, 86, 94.",
+      "kind": "numeric",
+      "answer": "5",
+      "hints": [
+        "Find the mean of the 4 scores first.",
+        "Find each positive distance |score − mean|, add them, and divide by 4."
+      ],
+      "solution": [
+        "Mean: (78 + 82 + 86 + 94) ÷ 4 = 340 ÷ 4 = 85.",
+        "Distances from 85: 7, 3, 1, 9.",
+        "MAD = (7 + 3 + 1 + 9) ÷ 4 = 20 ÷ 4 = 5."
+      ],
+      "wrong": [
+        {
+          "answer": "16",
+          "feedback": "16 is the range (94 − 78), not the MAD."
+        },
+        {
+          "answer": "20",
+          "feedback": "20 is the sum of the distances. Divide 20 by 4."
+        },
+        {
+          "answer": "85",
+          "feedback": "85 is the mean. Find the average distance of the four scores from 85."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "Group A has 5 values: 12, 15, 18, 21, 24. Group B has 5 values: 16, 17, 18, 19, 20. How many times as large is Group A's MAD as Group B's MAD?",
+      "kind": "numeric",
+      "answer": "3",
+      "hints": [
+        "Find the mean and MAD for Group A and for Group B separately (notice both have the same mean).",
+        "Divide Group A's MAD by Group B's MAD."
+      ],
+      "solution": [
+        "Both groups have a mean of 18.",
+        "Group A distances from 18: 6, 3, 0, 3, 6 → sum = 18 → MAD = 18 ÷ 5 = 3.6.",
+        "Group B distances from 18: 2, 1, 0, 1, 2 → sum = 6 → MAD = 6 ÷ 5 = 1.2.",
+        "Ratio: 3.6 ÷ 1.2 = 3 (Group A's MAD is 3 times as large as Group B's)."
+      ],
+      "wrong": [
+        {
+          "answer": "2.4",
+          "feedback": "2.4 is the difference between the two MADs. The question asks how many TIMES as large—divide Group A's MAD by Group B's MAD."
+        },
+        {
+          "answer": "3.6",
+          "feedback": "That is Group A's MAD alone. Also find Group B's MAD and divide."
+        },
+        {
+          "answer": "1.2",
+          "feedback": "1.2 is Group B's MAD alone. Divide Group A's MAD by Group B's MAD."
+        }
+      ]
+    }
+  ]
+}

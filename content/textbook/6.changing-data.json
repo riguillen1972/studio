@@ -1,0 +1,709 @@
+{
+  "version": 2,
+  "skill_id": "6.changing-data",
+  "title": "How changes to data affect statistics",
+  "hook": "Suppose every player on a basketball team scores 4 extra bonus points in a tournament, or a baker doubles every recipe batch for a school fair, or one brand-new score joins the list. Do you have to recompute the mean, median, range, and MAD from scratch every time? Today you'll learn how shifting every number, multiplying every number, or adding one new value changes each statistic.",
+  "goal": "I can predict how adding a constant to every value, multiplying every value, or adding a new value changes the mean, median, range, and MAD.",
+  "vocabulary": [
+    {
+      "term": "shift (adding a constant)",
+      "meaning": "adding or subtracting the same number for every value in a data set; centers shift by that amount while spreads stay unchanged",
+      "example": "Adding 5 to 6, 8, 10, 12, 14 shifts the mean from 10 to 15, while the range stays 8."
+    },
+    {
+      "term": "scale (multiplying by a factor)",
+      "meaning": "multiplying every value in a data set by the same positive factor; both centers and spreads multiply by that factor",
+      "example": "Doubling 6, 8, 10, 12, 14 doubles the mean from 10 to 20 and doubles the range from 8 to 16."
+    },
+    {
+      "term": "measure of spread",
+      "meaning": "a number describing how far apart the values are, such as the range, IQR, or MAD",
+      "example": "For 6, 8, 10, 12, 14, the range is 8 and the MAD is 2.4."
+    }
+  ],
+  "warm_up": [
+    {
+      "question": "Find the range of these six weekly allowance amounts (in dollars): 14, 22, 10, 18, 25, 16.",
+      "kind": "numeric",
+      "answer": "15",
+      "hints": [
+        "Range = greatest value − least value.",
+        "Find the largest and smallest amounts in the list and subtract."
+      ],
+      "solution": [
+        "Greatest = 25; least = 10.",
+        "Range: 25 − 10 = 15 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "2",
+          "feedback": "2 is the difference between the first and last numbers listed (16 − 14). Use the overall greatest and least values."
+        },
+        {
+          "answer": "17",
+          "feedback": "17 is the median ((16 + 18) ÷ 2), not the range."
+        },
+        {
+          "answer": "17.5",
+          "feedback": "17.5 is the mean, not the range. Subtract least from greatest."
+        }
+      ]
+    },
+    {
+      "question": "Find the mean absolute deviation (MAD) of these five daily puzzle scores: 12, 16, 20, 24, 28.",
+      "kind": "numeric",
+      "answer": "4.8",
+      "hints": [
+        "First find the mean of the 5 scores.",
+        "Find each distance |score − mean|, add all 5 distances (including 0), and divide by 5."
+      ],
+      "solution": [
+        "Mean: (12 + 16 + 20 + 24 + 28) ÷ 5 = 100 ÷ 5 = 20.",
+        "Distances from 20: 8, 4, 0, 4, 8.",
+        "MAD = (8 + 4 + 0 + 4 + 8) ÷ 5 = 24 ÷ 5 = 4.8."
+      ],
+      "wrong": [
+        {
+          "answer": "6",
+          "feedback": "Include all 5 scores when dividing the sum of distances (24 ÷ 5, not 24 ÷ 4)."
+        },
+        {
+          "answer": "24",
+          "feedback": "24 is the sum of the distances. Divide 24 by 5."
+        },
+        {
+          "answer": "16",
+          "feedback": "16 is the range (28 − 12), not the MAD."
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "heading": "Adding or subtracting the same amount for every value",
+      "read": [
+        "Imagine sliding a whole row of numbers 5 steps to the right on a number line—like adding 5 bonus points to every student's test. Both measures of **center** (**mean** and **median**) move right by **+5** too.",
+        "What happens to **spread** (**range** and **MAD**)? Every number slid by the exact same amount, so the gaps between numbers did not stretch or shrink at all! Look at why: `(max + 5) − (min + 5) = max − min`, and `|(value + 5) − (mean + 5)| = |value − mean|`.",
+        "The same rule works for subtracting the same amount from every value: **centers shift by that amount, while range, IQR, and MAD stay unchanged**."
+      ],
+      "model": {
+        "caption": "Adding 5 to every value in 6, 8, 10, 12, 14",
+        "rows": [
+          ["Statistic", "Original (6, 8, 10, 12, 14)", "After +5 (11, 13, 15, 17, 19)", "Rule"],
+          ["Mean", "10", "15", "Adds 5"],
+          ["Median", "10", "15", "Adds 5"],
+          ["Range", "14 − 6 = 8", "19 − 11 = 8", "Stays the same"],
+          ["MAD", "2.4", "2.4", "Stays the same"]
+        ]
+      },
+      "example": {
+        "problem": "Five daily cookie-jar sales have a mean of 32, a median of 30, a range of 14, and a MAD of 4. During a weekend festival, the bakery sells 6 more cookies every single day (+6 to each value). Find the new mean, median, range, and MAD.",
+        "steps": [
+          {
+            "say": "Shift both centers by +6: new mean = 32 + 6 = 38, and new median = 30 + 6 = 36.",
+            "why": "Every daily total increased by 6, so both the balance point and the middle value move up by 6."
+          },
+          {
+            "say": "Keep the range unchanged: new range = 14.",
+            "why": "Both the greatest and least daily sales went up by 6, so the gap between them did not change."
+          },
+          {
+            "say": "Keep the MAD unchanged: new MAD = 4.",
+            "why": "Since every value and the mean both increased by 6, every value's distance from the mean stayed identical."
+          }
+        ],
+        "answer": "New mean = 38, new median = 36, new range = 14, and new MAD = 4."
+      },
+      "try_it": [
+        {
+          "question": "Five runners have a mean 400-meter time of 68 seconds and a MAD of 3.5 seconds. Because of a strong headwind, 4 seconds are added to every runner's time. What is the new MAD, in seconds?",
+          "kind": "numeric",
+          "answer": "3.5",
+          "hints": [
+            "Does adding 4 seconds to every runner's time change how far apart the runners' times are from each other?",
+            "MAD measures distances from the mean, and both every time and the mean shifted by +4."
+          ],
+          "solution": [
+            "Adding 4 to every value increases the mean from 68 to 72 seconds.",
+            "Every distance |time − mean| stays identical, so the MAD stays 3.5 seconds."
+          ],
+          "wrong": [
+            {
+              "answer": "7.5",
+              "feedback": "Adding 4 to every value shifts the mean and median by +4, while spread (MAD and range) stays unchanged."
+            },
+            {
+              "answer": "72",
+              "feedback": "72 is the new mean (68 + 4). The question asks for the new MAD."
+            }
+          ]
+        },
+        {
+          "question": "Six items in a museum shop have a median price of $18 and a range of $12. During a sale, every item's price is lowered by $3. What is the new median price, in dollars?",
+          "kind": "numeric",
+          "answer": "15",
+          "hints": [
+            "Lowering every price by $3 shifts the middle value down by $3.",
+            "Subtract 3 from the old median (18)."
+          ],
+          "solution": [
+            "Subtracting 3 from every price shifts the median by −3.",
+            "New median: 18 − 3 = 15 dollars. (The range stays $12.)"
+          ],
+          "wrong": [
+            {
+              "answer": "9",
+              "feedback": "9 comes from subtracting 3 from the range (12 − 3). Subtract 3 from the median (18)."
+            },
+            {
+              "answer": "21",
+              "feedback": "The prices were lowered by $3, so subtract 3 instead of adding 3."
+            },
+            {
+              "answer": "18",
+              "feedback": "Spread stays the same when subtracting 3, yet centers (mean and median) shift down by 3."
+            }
+          ]
+        }
+      ],
+      "mentor": "Think of a ruler sliding across a table: its numbers all go up, yet the length between the 1-inch mark and the 6-inch mark never changes!"
+    },
+    {
+      "heading": "Doubling or multiplying every value by the same factor",
+      "read": [
+        "Now compare adding with **multiplying** every value by a positive number—like doubling (`× 2`) every amount in a recipe, or multiplying every yard measurement by `3` to convert to feet.",
+        "Multiplying stretches the entire number line! Not only do the numbers get twice as big, the **gaps** between them get twice as wide too.",
+        "So when you multiply every value by a positive factor `c`: **BOTH center (mean, median) AND spread (range, IQR, MAD) multiply by `c`**!"
+      ],
+      "model": {
+        "caption": "Doubling (× 2) every value in 6, 8, 10, 12, 14",
+        "rows": [
+          ["Statistic", "Original (6, 8, 10, 12, 14)", "After × 2 (12, 16, 20, 24, 28)", "Rule"],
+          ["Mean", "10", "20", "Multiplies by 2"],
+          ["Median", "10", "20", "Multiplies by 2"],
+          ["Range", "14 − 6 = 8", "28 − 12 = 16", "Multiplies by 2"],
+          ["MAD", "2.4", "4.8", "Multiplies by 2"]
+        ]
+      },
+      "example": {
+        "problem": "Four shipping boxes have weights with a mean of 5 pounds, a median of 4.5 pounds, a range of 6 pounds, and a MAD of 1.5 pounds. Each box is replaced by a crate that weighs 3 times as much (× 3). Find the new mean, median, range, and MAD.",
+        "steps": [
+          {
+            "say": "Multiply both centers by 3: new mean = 5 × 3 = 15 pounds, and new median = 4.5 × 3 = 13.5 pounds.",
+            "why": "Scaling every value by 3 scales the balance point and the middle value by 3."
+          },
+          {
+            "say": "Multiply the range by 3: new range = 6 × 3 = 18 pounds.",
+            "why": "3 × max − 3 × min = 3 × (max − min), so the gap triples."
+          },
+          {
+            "say": "Multiply the MAD by 3: new MAD = 1.5 × 3 = 4.5 pounds.",
+            "why": "Every distance from the mean also triples when all values are multiplied by 3."
+          }
+        ],
+        "answer": "New mean = 15 lb, new median = 13.5 lb, new range = 18 lb, and new MAD = 4.5 lb."
+      },
+      "try_it": [
+        {
+          "question": "A school band's 6 practice sessions have a mean of 40 minutes and a MAD of 6.5 minutes. Next month, the director doubles the length of every practice session (× 2). What is the new MAD, in minutes?",
+          "kind": "numeric",
+          "answer": "13",
+          "hints": [
+            "Doubling every value stretches the gaps between values as well as the values themselves.",
+            "Multiply the old MAD (6.5) by 2."
+          ],
+          "solution": [
+            "When every value is multiplied by 2, both center and spread multiply by 2.",
+            "New MAD: 6.5 × 2 = 13 minutes."
+          ],
+          "wrong": [
+            {
+              "answer": "6.5",
+              "feedback": "Spread stays the same when ADDING a constant, yet DOUBLING every value multiplies the MAD by 2."
+            },
+            {
+              "answer": "80",
+              "feedback": "80 is the new mean (40 × 2). The question asks for the new MAD."
+            },
+            {
+              "answer": "8.5",
+              "feedback": "Doubling means multiplying by 2, not adding 2."
+            }
+          ]
+        },
+        {
+          "question": "A data set has a range of 10 and a MAD of 2.8. Which change keeps the MAD equal to 2.8?",
+          "kind": "multiple_choice",
+          "choices": [
+            "Adding 5 to every value in the data set",
+            "Doubling every value in the data set",
+            "Multiplying every value by 3",
+            "Adding one large outlier far above the maximum"
+          ],
+          "answer": "Adding 5 to every value in the data set",
+          "hints": [
+            "Ask which change moves every number by the same amount without stretching the distances between them.",
+            "Shifting by +5 keeps all gaps identical."
+          ],
+          "solution": [
+            "Adding 5 to every value slides the whole data set together, leaving all distances from the mean unchanged (MAD stays 2.8).",
+            "Multiplying by 2 or 3 multiplies the MAD, and adding an outlier increases the MAD."
+          ],
+          "wrong": [
+            {
+              "answer": "Doubling every value in the data set",
+              "feedback": "Doubling every value doubles the MAD from 2.8 to 5.6."
+            },
+            {
+              "answer": "Multiplying every value by 3",
+              "feedback": "Multiplying every value by 3 triples the MAD from 2.8 to 8.4."
+            },
+            {
+              "answer": "Adding one large outlier far above the maximum",
+              "feedback": "A single large outlier pulls the mean up and stretches the average distance from the mean (increasing MAD)."
+            }
+          ]
+        }
+      ],
+      "mentor": "Here is the contrast to remember: adding shifts ONLY centers; multiplying scales BOTH centers and spreads!"
+    },
+    {
+      "heading": "Adding a single new value to the data set",
+      "read": [
+        "What happens when you don't change existing numbers, and instead **add one brand-new value** to the list? Everything depends on **where** that new value sits.",
+        "For **center**: a new value greater than the old mean pulls the **mean** up; a value less than the old mean pulls it down; a value equal to the old mean leaves the mean unchanged. The **median** either stays the same or shifts slightly toward the new value.",
+        "For **spread**: the **range** increases **only** if the new value is higher than the old max or lower than the old min (if it lands inside, range stays the same). And the **MAD** **decreases** if the new value sits at or very near the mean (because its near-0 distance pulls the average distance down), while a far-away value makes the MAD **increase**."
+      ],
+      "model": {
+        "caption": "Adding 1 new value to 10, 12, 14, 16, 18 (Mean = 14, Median = 14, Range = 8, MAD = 2.4)",
+        "rows": [
+          ["New value added", "New Mean", "New Median", "New Range", "New MAD"],
+          ["Add 14 (at the mean)", "14 (stays same)", "14 (stays same)", "8 (stays same)", "12 ÷ 6 = 2.0 (decreases!)"],
+          ["Add 26 (above max 18)", "96 ÷ 6 = 16 (up)", "15 (up)", "26 − 10 = 16 (up)", "24 ÷ 6 = 4.0 (increases!)"]
+        ]
+      },
+      "example": {
+        "problem": "Five bean plants measure 10, 12, 14, 16, and 18 cm (mean = 14, median = 14, range = 8, MAD = 2.4). A sixth plant measuring 26 cm is added. Find the new mean, median, range, and MAD.",
+        "steps": [
+          {
+            "say": "Find the new mean: (10 + 12 + 14 + 16 + 18 + 26) ÷ 6 = 96 ÷ 6 = 16 cm.",
+            "why": "Adding 26 (above 14) pulled the mean up from 14 to 16."
+          },
+          {
+            "say": "Find the new median of 10, 12, 14, 16, 18, 26: (14 + 16) ÷ 2 = 15 cm.",
+            "why": "With 6 values, average the two middle numbers (14 and 16)."
+          },
+          {
+            "say": "Find the new range: 26 − 10 = 16 cm.",
+            "why": "Because 26 is greater than the old maximum (18), the range grew from 8 to 16."
+          },
+          {
+            "say": "Find the new MAD using distances from the new mean (16): 6, 4, 2, 0, 2, 10 → sum = 24 → 24 ÷ 6 = 4 cm.",
+            "why": "Because 26 sits far from the rest of the plants, the MAD increased from 2.4 to 4."
+          }
+        ],
+        "answer": "New mean = 16 cm, new median = 15 cm, new range = 16 cm, and new MAD = 4 cm."
+      },
+      "try_it": [
+        {
+          "question": "Five test scores have a mean of 82 and a MAD of 4. A sixth score of 82 (equal to the mean) is added to the list. What happens to the mean and the MAD?",
+          "kind": "multiple_choice",
+          "choices": [
+            "The mean stays 82, and the MAD decreases.",
+            "Both the mean and the MAD stay the same.",
+            "The mean stays 82, and the MAD increases.",
+            "The mean increases, and the MAD decreases."
+          ],
+          "answer": "The mean stays 82, and the MAD decreases.",
+          "hints": [
+            "What is the distance |82 − 82| of the new score from the mean?",
+            "Think about what happens to an average of distances when you include one more distance equal to 0."
+          ],
+          "solution": [
+            "Adding 82 (equal to the mean) keeps the mean at 82.",
+            "Its distance from 82 is 0. Including a 0 in the 6 distances pulls the average distance down (from 20 ÷ 5 = 4 to 20 ÷ 6 ≈ 3.33), so the MAD decreases."
+          ],
+          "wrong": [
+            {
+              "answer": "Both the mean and the MAD stay the same.",
+              "feedback": "The mean stays 82, yet you now divide the same sum of distances by 6 scores instead of 5, so the MAD gets smaller."
+            },
+            {
+              "answer": "The mean stays 82, and the MAD increases.",
+              "feedback": "Adding a value right at the mean contributes 0 extra distance, which pulls the MAD down, not up."
+            },
+            {
+              "answer": "The mean increases, and the MAD decreases.",
+              "feedback": "A new value equal to 82 sits right at the balance point, so the mean does not increase."
+            }
+          ]
+        },
+        {
+          "question": "Five daily temperatures (in °F) are 62, 66, 70, 74, and 78, giving a range of 16°F. A sixth temperature of 72°F is added. What is the new range, in °F?",
+          "kind": "numeric",
+          "answer": "16",
+          "hints": [
+            "Check whether 72°F is smaller than the minimum (62) or larger than the maximum (78).",
+            "Range = greatest value − least value."
+          ],
+          "solution": [
+            "Because 72 sits between 62 and 78, the least value is still 62 and the greatest value is still 78.",
+            "New range: 78 − 62 = 16°F (unchanged)."
+          ],
+          "wrong": [
+            {
+              "answer": "10",
+              "feedback": "72 is not the greatest value in the list—78 is still the maximum."
+            },
+            {
+              "answer": "6",
+              "feedback": "62 is still the minimum in the list, not 72."
+            }
+          ]
+        }
+      ],
+      "mentor": "Before guessing how one new value changes a statistic, ask: is it inside or outside the old min–max, and is it close to or far from the old mean?"
+    }
+  ],
+  "mistake": {
+    "problem": "Every ticket price at a school carnival increases by $3. Leo knew the old mean was $12 and the old range was $8, and he wrote: 'Since every price went up by $3, the new mean is $15 and the new range is $11.'",
+    "work": [
+      "Old mean = $12 → add $3 → New mean = $15",
+      "Old range = $8 → add $3 → New range = $11"
+    ],
+    "what_went_wrong": "Adding $3 to every ticket moves the mean up by $3, yet it moves BOTH the highest price AND the lowest price up by $3. Because both ends slide together, the gap between them (the range) does not grow.",
+    "fix": "Keep the range at $8: (max + 3) − (min + 3) = max − min = $8. Only the centers (mean and median) increase by $3."
+  },
+  "summary": [
+    "Adding or subtracting the same constant for every value shifts the mean and median by that constant, while range, IQR, and MAD stay unchanged.",
+    "Multiplying every value by a positive factor multiplies BOTH centers (mean, median) AND spreads (range, IQR, MAD) by that factor.",
+    "Adding one new value keeps range unchanged if it falls between min and max, and lowers MAD if it sits right at or very close to the mean."
+  ],
+  "faith": null,
+  "worksheet": [
+    {
+      "level": "practice",
+      "question": "Five daily sales totals have a mean of 42 dollars. Each day's sales increase by 7 dollars. What is the new mean, in dollars?",
+      "kind": "numeric",
+      "answer": "49",
+      "hints": [
+        "When every value increases by the same constant, the mean shifts by that exact constant.",
+        "Add 7 to the old mean (42)."
+      ],
+      "solution": [
+        "Adding 7 to every value shifts the mean up by 7.",
+        "New mean: 42 + 7 = 49 dollars."
+      ],
+      "wrong": [
+        {
+          "answer": "42",
+          "feedback": "Spread stays unchanged when adding a constant, yet centers like the mean shift by +7."
+        },
+        {
+          "answer": "43.4",
+          "feedback": "The problem says EVERY day's sales increased by 7 dollars (not 7 dollars total across 5 days)."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Six race times have a mean of 52 seconds and a MAD of 4.2 seconds. Every runner's time decreases by 3 seconds. What is the new MAD, in seconds?",
+      "kind": "numeric",
+      "answer": "4.2",
+      "hints": [
+        "Subtracting 3 seconds from every time moves the mean down by 3 seconds too.",
+        "Does sliding every time down by 3 seconds change how far apart the times are from the mean?"
+      ],
+      "solution": [
+        "Subtracting 3 from every time shifts the mean from 52 to 49 seconds.",
+        "Every distance |time − mean| stays the same, so the MAD stays 4.2 seconds."
+      ],
+      "wrong": [
+        {
+          "answer": "1.2",
+          "feedback": "Subtracting the same constant from every value shifts the mean and median by −3, while spread (MAD and range) stays unchanged."
+        },
+        {
+          "answer": "49",
+          "feedback": "49 is the new mean (52 − 3). The question asks for the new MAD."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "A data set has a median of 19 and a range of 11. Every value in the data set is doubled (× 2). What is the new range?",
+      "kind": "numeric",
+      "answer": "22",
+      "hints": [
+        "Doubling every value stretches both the minimum and maximum by a factor of 2.",
+        "Multiply the old range (11) by 2."
+      ],
+      "solution": [
+        "Multiplying every value by 2 multiplies both centers and spreads by 2.",
+        "New range: 11 × 2 = 22."
+      ],
+      "wrong": [
+        {
+          "answer": "11",
+          "feedback": "Spread stays the same when ADDING a constant, yet DOUBLING every value doubles the range."
+        },
+        {
+          "answer": "38",
+          "feedback": "38 is the new median (19 × 2). The question asks for the new range."
+        },
+        {
+          "answer": "13",
+          "feedback": "Doubling means multiplying by 2, not adding 2."
+        }
+      ]
+    },
+    {
+      "level": "practice",
+      "question": "Five jump lengths (in inches) are 44, 48, 50, 53, and 58. A sixth jump of 51 inches is added. What is the new range, in inches?",
+      "kind": "numeric",
+      "answer": "14",
+      "hints": [
+        "Find the greatest and least values among all 6 jumps.",
+        "Subtract the least value from the greatest value."
+      ],
+      "solution": [
+        "Because 51 sits between 44 and 58, the least jump is still 44 and the greatest is still 58.",
+        "New range: 58 − 44 = 14 inches."
+      ],
+      "wrong": [
+        {
+          "answer": "7",
+          "feedback": "51 is not the greatest jump—58 is still the maximum."
+        },
+        {
+          "answer": "10",
+          "feedback": "44 is still the minimum jump, not 48."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Six students earned weekly allowances with a median of $16 and an IQR of $6. Over the summer, every student's allowance goes up by $5. What is the new median, in dollars?",
+      "kind": "numeric",
+      "answer": "21",
+      "hints": [
+        "When every student's allowance increases by $5, the middle value (median) increases by $5 too.",
+        "Add 5 to the old median (16)."
+      ],
+      "solution": [
+        "Adding 5 to every value shifts the median by +5.",
+        "New median: 16 + 5 = 21 dollars. (The IQR remains $6.)"
+      ],
+      "wrong": [
+        {
+          "answer": "11",
+          "feedback": "11 comes from adding 5 to the IQR (6 + 5). Add 5 to the old median (16)."
+        },
+        {
+          "answer": "16",
+          "feedback": "Spread (IQR) stays unchanged when adding $5, yet the median shifts up by $5."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "A chef has 6 batches of soup with a mean of 16 cups and a range of 6 cups. She triples the size of every batch (× 3). What is the sum of the new mean and the new range, in cups?",
+      "kind": "numeric",
+      "answer": "66",
+      "hints": [
+        "Tripling every batch multiplies BOTH the mean AND the range by 3.",
+        "Find the new mean (16 × 3) and the new range (6 × 3), then add them together."
+      ],
+      "solution": [
+        "New mean: 16 × 3 = 48 cups.",
+        "New range: 6 × 3 = 18 cups.",
+        "Sum: 48 + 18 = 66 cups."
+      ],
+      "wrong": [
+        {
+          "answer": "54",
+          "feedback": "When every value is tripled, the range ALSO triples (6 × 3 = 18), instead of staying 6."
+        },
+        {
+          "answer": "48",
+          "feedback": "48 is the new mean alone. Also find the new range and add them."
+        },
+        {
+          "answer": "28",
+          "feedback": "Tripling means multiplying by 3, not adding 3."
+        }
+      ]
+    },
+    {
+      "level": "apply",
+      "question": "Six quiz scores have a mean of 80. A seventh score of 94 is added to the data set. What is the new mean of all 7 quiz scores?",
+      "kind": "numeric",
+      "answer": "82",
+      "hints": [
+        "Find the total points of the first 6 quizzes: 80 × 6.",
+        "Add 94 to that total, then divide by 7 quizzes."
+      ],
+      "solution": [
+        "First 6 quizzes total: 80 × 6 = 480.",
+        "All 7 quizzes total: 480 + 94 = 574.",
+        "New mean: 574 ÷ 7 = 82."
+      ],
+      "wrong": [
+        {
+          "answer": "87",
+          "feedback": "Don't average (80 + 94) ÷ 2. Multiply 80 × 6 first, add 94, and divide by 7."
+        },
+        {
+          "answer": "94",
+          "feedback": "94 is the 7th quiz score, not the new mean of all 7 scores."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Every book price at a school book fair increases by $2. Maya says the MAD of the book prices will also increase by $2. Which explanation shows why Maya is wrong?",
+      "kind": "multiple_choice",
+      "choices": [
+        "Adding $2 raises both every book price and the mean by $2, so every distance |price − mean| stays unchanged.",
+        "Adding $2 cuts every distance from the mean in half.",
+        "The MAD stays unchanged only when you multiply every price by 2.",
+        "Adding $2 makes the median increase by $2, which forces the MAD to become 0."
+      ],
+      "answer": "Adding $2 raises both every book price and the mean by $2, so every distance |price − mean| stays unchanged.",
+      "hints": [
+        "Remember how MAD is built: average of |value − mean|.",
+        "If both value and mean go up by 2, what happens to value − mean?"
+      ],
+      "solution": [
+        "(value + 2) − (mean + 2) = value − mean.",
+        "Because every distance from the mean stays identical, the MAD does not change at all."
+      ],
+      "wrong": [
+        {
+          "answer": "Adding $2 cuts every distance from the mean in half.",
+          "feedback": "Adding $2 slides all prices equally; it doesn't halve the distances between them."
+        },
+        {
+          "answer": "The MAD stays unchanged only when you multiply every price by 2.",
+          "feedback": "Multiplying by 2 doubles the MAD; adding a constant leaves the MAD unchanged."
+        },
+        {
+          "answer": "Adding $2 makes the median increase by $2, which forces the MAD to become 0.",
+          "feedback": "MAD becomes 0 only when all values are equal, not when prices shift up by $2."
+        }
+      ]
+    },
+    {
+      "level": "think",
+      "question": "Five values have a mean of 20 and a MAD of 4. A sixth value of 20 is added to the set. Why does the MAD decrease?",
+      "kind": "multiple_choice",
+      "choices": [
+        "The new value sits 0 units from the mean, so adding 0 to the distance sum and dividing by 6 instead of 5 lowers the average distance.",
+        "Adding any sixth value always lowers the MAD for every data set.",
+        "The mean increases to 24, which makes all distances smaller.",
+        "The new value replaces the farthest value in the set."
+      ],
+      "answer": "The new value sits 0 units from the mean, so adding 0 to the distance sum and dividing by 6 instead of 5 lowers the average distance.",
+      "hints": [
+        "How far is the new value (20) from the mean (20)?",
+        "The old sum of 5 distances was 4 × 5 = 20. What happens when you add 0 and divide by 6?"
+      ],
+      "solution": [
+        "Because the new value equals 20, the mean stays 20 and the new value's distance is |20 − 20| = 0.",
+        "The sum of distances stays 20 while the count rises from 5 to 6, so the new MAD is 20 ÷ 6 ≈ 3.33, which is less than 4."
+      ],
+      "wrong": [
+        {
+          "answer": "Adding any sixth value always lowers the MAD for every data set.",
+          "feedback": "Adding a far-away value (like 100) pulls the MAD up, not down."
+        },
+        {
+          "answer": "The mean increases to 24, which makes all distances smaller.",
+          "feedback": "Adding 20 to a set whose mean is 20 keeps the mean at 20."
+        },
+        {
+          "answer": "The new value replaces the farthest value in the set.",
+          "feedback": "The sixth value is added to the set (making 6 values), not swapped in."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the median of these seven science lab scores: 88, 74, 95, 81, 79, 90, 84.",
+      "kind": "numeric",
+      "answer": "84",
+      "hints": [
+        "Sort the 7 scores from least to greatest first.",
+        "Pick the middle (4th) score."
+      ],
+      "solution": [
+        "Sorted: 74, 79, 81, 84, 88, 90, 95.",
+        "The middle (4th) score is 84."
+      ],
+      "wrong": [
+        {
+          "answer": "81",
+          "feedback": "Remember to sort the scores from least to greatest before picking the 4th score."
+        },
+        {
+          "answer": "21",
+          "feedback": "21 is the range (95 − 74), not the median."
+        }
+      ]
+    },
+    {
+      "level": "review",
+      "question": "Find the interquartile range (IQR) of these seven daily step counts (in thousands): 8, 12, 6, 15, 10, 14, 7.",
+      "kind": "numeric",
+      "answer": "7",
+      "hints": [
+        "Sort the 7 counts and leave out the overall median (4th count).",
+        "Find Q1 and Q3, then subtract Q3 − Q1."
+      ],
+      "solution": [
+        "Sorted: 6, 7, 8, [10], 12, 14, 15.",
+        "Q1 = 7 and Q3 = 14.",
+        "IQR = 14 − 7 = 7."
+      ],
+      "wrong": [
+        {
+          "answer": "9",
+          "feedback": "9 is the full range (15 − 6). IQR is Q3 − Q1."
+        },
+        {
+          "answer": "5",
+          "feedback": "Leave the overall median (10) out of both halves when the count is odd."
+        }
+      ]
+    },
+    {
+      "level": "challenge",
+      "question": "A set of 5 numbers has a mean of 14 and a MAD of 3.2. First, every number in the set is doubled (× 2). Next, 5 is added to every number. What is the sum of the final mean and the final MAD?",
+      "kind": "numeric",
+      "answer": "39.4",
+      "hints": [
+        "Track the mean and MAD step by step: first apply × 2 to both, then apply + 5.",
+        "Remember that + 5 shifts the mean, while the MAD stays unchanged after + 5."
+      ],
+      "solution": [
+        "Step 1 (double every number, × 2): mean becomes 14 × 2 = 28, and MAD becomes 3.2 × 2 = 6.4.",
+        "Step 2 (add 5 to every number, + 5): mean becomes 28 + 5 = 33, while MAD stays 6.4.",
+        "Sum of final mean and final MAD: 33 + 6.4 = 39.4."
+      ],
+      "wrong": [
+        {
+          "answer": "44.4",
+          "feedback": "Adding 5 in Step 2 shifts the mean by +5, while the MAD stays unchanged at 6.4."
+        },
+        {
+          "answer": "36.2",
+          "feedback": "In Step 1, doubling every number doubles the MAD too (3.2 × 2 = 6.4)."
+        },
+        {
+          "answer": "33",
+          "feedback": "33 is the final mean alone. Add the final MAD to 33."
+        }
+      ]
+    }
+  ]
+}
