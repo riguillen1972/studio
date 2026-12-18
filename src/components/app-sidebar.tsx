@@ -1,9 +1,11 @@
 "use client";
 
 import { TEXTBOOK_FOR_STUDENTS } from "@/lib/textbook";
+import { ELA_FOR_STUDENTS } from "@/lib/ela/access";
 
 import {
   BookOpen,
+  BookText,
   Bot,
   Globe,
   Library,
@@ -110,6 +112,13 @@ export function AppSidebar() {
       label: "Math Textbook",
       visibleTo: ['quest'],
     }] : []),
+    // Students see the ELA lessons only once they're opened to them (ELA_FOR_STUDENTS)
+    ...(ELA_FOR_STUDENTS ? [{
+      href: "/ela",
+      icon: BookText,
+      label: "ELA Lessons",
+      visibleTo: ['quest'],
+    }] : []),
     {
       href: "/assignments",
       icon: BookDashed,
@@ -183,6 +192,7 @@ export function AppSidebar() {
   // Teachers: the Math Textbook, where they assign lessons to their class
   const teacherItems: typeof baseMenuItems = [
     { href: "/textbook", icon: Library, label: "Math Textbook", visibleTo: ['teacher'] },
+    { href: "/ela", icon: BookText, label: "ELA Lessons", visibleTo: ['teacher'] },
   ];
 
   const menuItems = baseMenuItems.filter(item => {
