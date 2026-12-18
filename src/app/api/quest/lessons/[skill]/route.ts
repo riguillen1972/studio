@@ -35,7 +35,8 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ skil
   if (row?.status === "hidden" && !who.teacher) return NextResponse.json({ lesson: null, book: null, status: "hidden", missing: false });
   if (!row && !book) return NextResponse.json({ lesson: null, book: null, status: null, missing: true });
 
-  if (!who.teacher) {
+  // ?peek=1: a quick look (a Challenge ⭐ problem from it), not a lesson visit for the teacher's report
+  if (!who.teacher && req.nextUrl.searchParams.get("peek") !== "1") {
     const supabase = getAdminClient();
     const { data: seen } = await supabase.from("quest_lesson_views").select("views").eq("student_id", who.userId).eq("skill_id", skill.id).maybeSingle();
     const now = new Date().toISOString();

@@ -2,8 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAdminClient } from "@/lib/usage";
 import { unauthorized, userIdFrom } from "@/lib/quest/api";
 import { getSkill } from "@/lib/quest/skills";
-import { gradeLesson } from "@/lib/textbook-grade";
+import { gradeLesson, gradedProblems } from "@/lib/textbook-grade";
 import { lessonForStudent } from "@/lib/textbook-load";
+import { applyTextbookResults } from "@/lib/quest/engine";
 
 // The signed-in student's finished textbook lessons: [{ skill_id, score, best_score, attempts, completed_at }]
 export async function GET(req: NextRequest) {
@@ -55,6 +56,13 @@ export async function POST(req: NextRequest) {
   if (error) {
     console.error("Saving textbook result failed:", error);
     return NextResponse.json({ error: "Couldn't save your grade. Please try again." }, { status: 500 });
+  }
+  // The first time a lesson is finished, it counts toward the skill in Math Quest (and its spaced review)
+  if (!before) {
+    const problems = gradedProblems(lesson);
+    await applyTextbookResults(userId, skill.id, grade.problems.map((g, i) => ({
+      right: g.right, firstTry: g.tried.length === 1, kind: problems[i].kind,
+    })));
   }
   return NextResponse.json({ result: { skill_id: skill.id, score: grade.score, best_score: row.best_score, attempts: row.attempts, completed_at: row.completed_at, points: grade.points, total: grade.total } });
 }

@@ -15,24 +15,34 @@ export interface QuestQuestion {
   choices: string[] | null;
 }
 
-/** One question: choice buttons or a number box. Calls onSubmit with the answer and seconds spent. */
-export function QuestionCard({ question, onSubmit, disabled, submitLabel = "Check" }: {
+/** "How sure are you?" for grades 6–12 (learning engine spec 5): 1–5. */
+export const CONFIDENCE_LABELS = ["Guessing", "Not very", "Kind of", "Pretty sure", "Totally sure"] as const;
+
+/**
+ * One question: choice buttons or a number box. Calls onSubmit with the answer, seconds spent and,
+ * with `askConfidence`, how sure the student is (1–5), asked before the answer is revealed.
+ */
+export function QuestionCard({ question, onSubmit, disabled, submitLabel = "Check", askConfidence = false }: {
   question: QuestQuestion;
-  onSubmit: (response: string, seconds: number) => void;
+  onSubmit: (response: string, seconds: number, confidence: number | null) => void;
   disabled?: boolean;
   submitLabel?: string;
+  askConfidence?: boolean;
 }) {
   const [response, setResponse] = useState("");
+  const [confidence, setConfidence] = useState<number | null>(null);
   const shownAt = useRef(Date.now());
 
   useEffect(() => {
     setResponse("");
+    setConfidence(null);
     shownAt.current = Date.now();
   }, [question.id]);
 
+  const ready = !!response.trim() && (!askConfidence || confidence !== null);
   const submit = () => {
-    if (!response.trim() || disabled) return;
-    onSubmit(response.trim(), Math.round((Date.now() - shownAt.current) / 1000));
+    if (!ready || disabled) return;
+    onSubmit(response.trim(), Math.round((Date.now() - shownAt.current) / 1000), confidence);
   };
 
   return (
@@ -74,7 +84,22 @@ export function QuestionCard({ question, onSubmit, disabled, submitLabel = "Chec
           <p className="text-xs text-muted-foreground">Fractions, decimals and negative numbers all work.</p>
         </div>
       )}
-      <Button onClick={submit} disabled={!response.trim() || disabled} size="lg">
+      {askConfidence && response.trim() && (
+        <div className="space-y-1.5" role="radiogroup" aria-label="How sure are you?">
+          <p className="text-sm font-medium">How sure are you?</p>
+          <div className="flex flex-wrap gap-1.5">
+            {CONFIDENCE_LABELS.map((label, i) => (
+              <button key={label} type="button" role="radio" aria-checked={confidence === i + 1} disabled={disabled}
+                onClick={() => setConfidence(i + 1)}
+                className={`rounded-full border px-3 py-1 text-sm transition-colors ${
+                  confidence === i + 1 ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary/50"}`}>
+                <span className="tabular-nums">{i + 1}</span> · {label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      <Button onClick={submit} disabled={!ready || disabled} size="lg">
         {disabled ? <Loader2 className="h-4 w-4 animate-spin" /> : submitLabel}
       </Button>
     </div>

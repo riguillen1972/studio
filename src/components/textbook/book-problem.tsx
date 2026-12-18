@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,6 +8,7 @@ import { Markdown } from "@/components/markdown";
 import { CheckCircle2, Lightbulb, MessageCircle, XCircle } from "lucide-react";
 import { feedbackFor, isRight, type BookProblem } from "@/lib/textbook-lesson";
 import { MAX_TRIES } from "@/lib/textbook-grade";
+import { hintButtonBeforeMiss, hintsUpFront, type SupportLevel } from "@/lib/learning-engine";
 
 /** What happened when the student checked an answer, so the mentor can react. */
 export interface ProblemEvent {
@@ -28,8 +29,13 @@ export interface ProblemEvent {
  * know it, otherwise the next hint; after 3 tries, the worked solution. Research on feedback:
  * explaining why helps far more than just marking it wrong.
  */
-export function BookProblemCard({ problem, label, onResult, onAskMentor, mentorName, answerKey }: {
+export function BookProblemCard({ problem, label, onResult, onAskMentor, mentorName, answerKey, support = 1 }: {
   problem: BookProblem;
+  /**
+   * How much help shows before the student asks (learning engine spec 5): 3 all hints, 2 the first
+   * hint, 1 hints when asked, 0 no Hint button until a wrong answer. Fixed once they first answer.
+   */
+  support?: SupportLevel;
   /** Teacher preview: show the answer, solution and common wrong answers instead of an answer box. */
   answerKey?: boolean;
   label?: string;
@@ -42,11 +48,17 @@ export function BookProblemCard({ problem, label, onResult, onAskMentor, mentorN
   const [tries, setTries] = useState(0);
   const [right, setRight] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
-  const [hintsShown, setHintsShown] = useState(0);
+  const [askedHints, setAskedHints] = useState(0);
+  // The support level when the student first answered; until then it follows the reader's level
+  const supportAtFirstTry = useRef<SupportLevel | null>(null);
+  const level = supportAtFirstTry.current ?? support;
+  const hintsShown = Math.max(askedHints, hintsUpFront(level, problem.hints.length));
+  const setHintsShown = (f: (h: number) => number) => setAskedHints((a) => f(Math.max(a, hintsUpFront(level, problem.hints.length))));
   const done = right || tries >= MAX_TRIES;
 
   const check = (value: string) => {
     if (!value.trim() || done) return;
+    if (supportAtFirstTry.current === null) supportAtFirstTry.current = support;
     const t = tries + 1;
     setTries(t);
     if (isRight(problem, value)) {
@@ -116,7 +128,7 @@ export function BookProblemCard({ problem, label, onResult, onAskMentor, mentorN
 
       {!done && (
         <div className="flex flex-wrap gap-2">
-          {hintsShown < problem.hints.length && (
+          {hintsShown < problem.hints.length && (hintButtonBeforeMiss(level) || tries > 0) && (
             <Button size="sm" variant="ghost" onClick={() => setHintsShown((h) => h + 1)}><Lightbulb className="mr-1.5 h-4 w-4" /> Hint</Button>
           )}
           {onAskMentor && (

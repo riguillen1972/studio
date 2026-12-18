@@ -12,6 +12,7 @@ import {
   type DiagnosticResult, type Placement, type StrandSearch,
 } from "./placement";
 import { checkAnswer, type QuestChoice, type QuestItem } from "./answers";
+import { CHALLENGE_INTRO, challengeEligible, challengeShare, nextGradeSkills, offerChallenge } from "@/lib/learning-engine";
 import {
   DIAGNOSTIC_KNOWN_RIGHT_ANSWERS, MASTERED_AT, MIN_ATTEMPTS_FOR_MASTERY, diagnosticPrior, nextReviewDate, scoreOf, statusOf, updatePKnown, type SkillStatus,
 } from "./mastery";
@@ -20,6 +21,10 @@ export const DIAGNOSTIC_MAX_QUESTIONS = 30;
 export const POST_MAX_SKILLS = 8;
 export const POST_ITEMS_PER_SKILL = 2;
 export const DAILY_GOAL = 15;
+/** Phases that count as questions answered (daily goal, streaks, badges). */
+const COUNTED_PHASES = ["practice", "review", "challenge"];
+/** A practice session: answers within this many minutes of now. */
+const SESSION_MINUTES = 60;
 
 // ---------- Shared helpers ----------
 
@@ -86,11 +91,13 @@ async function getItem(supabase: SupabaseClient, itemId: string): Promise<QuestI
 async function recordAttempt(supabase: SupabaseClient, row: {
   student_id: string; class_id: string | null; item: QuestItem; phase: string;
   assessment_id?: string | null; correct: boolean; response: string; misconception: string | null; seconds: number | null;
+  confidence?: number | null;
 }) {
   const { error } = await supabase.from("quest_attempts").insert({
     student_id: row.student_id, class_id: row.class_id, item_id: row.item.id, skill_id: row.item.skill_id,
     phase: row.phase, assessment_id: row.assessment_id ?? null, correct: row.correct,
     response: row.response.slice(0, 200), misconception: row.misconception, seconds: row.seconds,
+    ...(row.confidence ? { confidence: row.confidence } : {}),
   });
   if (error) console.error("Failed to record attempt:", error);
 }
@@ -408,10 +415,66 @@ interface MasteryRow {
   review_step: number; next_review: string | null; mastered_at: string | null;
 }
 
+export type PracticePhase = "practice" | "review" | "challenge";
+
 export interface PracticeQuestion {
   question: PublicItem;
-  phase: "practice" | "review";
+  phase: PracticePhase;
   reason: string;
+  /** A grade-ahead Challenge ⭐ bonus question (spec 5A): misses never count against the student. */
+  challenge?: boolean;
+}
+
+/**
+ * Grade-ahead Challenge ⭐ question (spec 5A), or null. After a missed Challenge item the student
+ * gets one similar item. Otherwise about 10% of mixed practice (5–20%, adjusted weekly by how the
+ * student does on them), only while the session is going well, never two in a row, and only from
+ * next-grade skills that build on skills the student is solid on.
+ */
+async function pickChallenge(
+  supabase: SupabaseClient, studentId: string, grade: number,
+  history: { skill_id: string; item_id: string | null; phase: string; correct: boolean; created_at: string }[],
+  mastery: Map<string, MasteryRow>,
+): Promise<PracticeQuestion | null> {
+  if (grade >= 8) return null; // Math Quest covers grades 6–8, so 8th graders have no next grade here
+  const [last, beforeLast] = history;
+  if (last?.phase === "challenge" && !last.correct && beforeLast?.phase !== "challenge") {
+    const similar = await pickItem(supabase, studentId, last.skill_id, { difficulty: 1, exclude: new Set(last.item_id ? [last.item_id] : []) });
+    if (similar) return { question: toPublic(similar), phase: "challenge", challenge: true, reason: "Challenge ⭐ Try one more like it." };
+  }
+
+  const sessionStart = Date.now() - SESSION_MINUTES * 60_000;
+  const session = history.filter((h) => h.phase !== "challenge" && Date.parse(h.created_at) >= sessionStart).map((h) => h.correct);
+  const { data: past } = await supabase.from("quest_attempts").select("correct, created_at").eq("student_id", studentId)
+    .eq("phase", "challenge").gte("created_at", new Date(Date.now() - 84 * 86_400_000).toISOString());
+  const thisWeek = weekStart(0);
+  const weeks = new Map<string, { right: number; total: number }>();
+  for (const a of past ?? []) {
+    const w = weekStart(0, new Date(a.created_at));
+    if (w >= thisWeek) continue;
+    const row = weeks.get(w) ?? { right: 0, total: 0 };
+    row.total += 1; if (a.correct) row.right += 1;
+    weeks.set(w, row);
+  }
+  const share = challengeShare([...weeks.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([, v]) => v));
+  if (!offerChallenge({ share, lastWasChallenge: last?.phase === "challenge", sessionResults: session, roll: Math.random() })) return null;
+
+  // On-grade skills the student is solid on: 85%+ over their last 10 answers, and passed a spaced review
+  const results = new Map<string, boolean[]>();
+  for (const h of history) {
+    if (h.phase !== "practice" && h.phase !== "review") continue;
+    results.set(h.skill_id, [...(results.get(h.skill_id) ?? []), h.correct]);
+  }
+  const solid = SKILLS.filter((s) => s.grade === grade).map((s) => s.id).filter((id) => {
+    const m = mastery.get(id);
+    return challengeEligible(results.get(id) ?? [], !!m?.mastered_at && (m?.review_step ?? 0) >= 1);
+  });
+  const candidates = shuffle([...new Set(solid.flatMap((id) => nextGradeSkills(id, grade)))]);
+  for (const skillId of candidates.slice(0, 5)) {
+    const item = await pickItem(supabase, studentId, skillId, { difficulty: 1 });
+    if (item) return { question: toPublic(item), phase: "challenge", challenge: true, reason: `Challenge ⭐ ${CHALLENGE_INTRO}` };
+  }
+  return null;
 }
 
 /** Chooses the next practice question: about 60% this week's topic, 25% weak spots, 15% review. */
@@ -424,14 +487,20 @@ export async function nextPractice(studentId: string): Promise<PracticeQuestion 
   const [{ data: rows }, { data: focusRow }, { data: recent }] = await Promise.all([
     supabase.from("quest_mastery").select("skill_id, p_known, attempts, correct, streak, review_step, next_review, mastered_at").eq("student_id", studentId),
     classId ? supabase.from("quest_class_focus").select("skill_ids").eq("class_id", classId).maybeSingle() : Promise.resolve({ data: null }),
-    supabase.from("quest_attempts").select("skill_id").eq("student_id", studentId).order("created_at", { ascending: false }).limit(3),
+    supabase.from("quest_attempts").select("skill_id, item_id, phase, correct, created_at").eq("student_id", studentId)
+      .in("phase", COUNTED_PHASES).order("created_at", { ascending: false }).limit(400),
   ]);
   const mastery = new Map(((rows ?? []) as MasteryRow[]).map((r) => [r.skill_id, r]));
   const p = (id: string) => mastery.get(id)?.p_known ?? 0.3;
   const isMastered = (id: string) => !!mastery.get(id)?.mastered_at;
-  // Don't ask the same skill more than 3 times in a row
-  const recentSkills = (recent ?? []).map((r) => r.skill_id);
-  const overused = recentSkills.length === 3 && recentSkills.every((s) => s === recentSkills[0]) ? recentSkills[0] : null;
+  const history = (recent ?? []) as { skill_id: string; item_id: string | null; phase: string; correct: boolean; created_at: string }[];
+
+  const challenge = await pickChallenge(supabase, studentId, grade, history, mastery);
+  if (challenge) return challenge;
+
+  // Mix topics: avoid the skill just practiced when there's anything else to ask (spec 4)
+  const overused = history.find((h) => h.phase !== "challenge")?.skill_id ?? null;
+  let avoid: string | null = overused;
 
   /** If a skill's foundations are shaky, practice the weakest foundation first. */
   const goBack = (id: string): { id: string; via?: string } => {
@@ -447,27 +516,32 @@ export async function nextPractice(studentId: string): Promise<PracticeQuestion 
   const now = Date.now();
   const buckets: { weight: number; phase: "practice" | "review"; pick: () => { id: string; via?: string; reason: string } | null }[] = [
     { weight: 0.6, phase: "practice", pick: () => {
-      const id = focusIds.filter((f) => !isMastered(f) && f !== overused).sort((a, b) => p(a) - p(b))[0];
+      const id = focusIds.filter((f) => !isMastered(f) && f !== avoid).sort((a, b) => p(a) - p(b))[0];
       if (!id) return null;
       const target = goBack(id);
       return { ...target, reason: target.via ? `Building a foundation for ${SKILLS_BY_ID[target.via]?.name}` : "This week's topic" };
     } },
     { weight: 0.25, phase: "practice", pick: () => {
-      const id = [...mastery.values()].filter((r) => !r.mastered_at && r.p_known < 0.6 && r.skill_id !== overused)
+      const id = [...mastery.values()].filter((r) => !r.mastered_at && r.p_known < 0.6 && r.skill_id !== avoid)
         .sort((a, b) => a.p_known - b.p_known)[0]?.skill_id;
       if (!id) return null;
       const target = goBack(id);
       return { ...target, reason: target.via ? `Building a foundation for ${SKILLS_BY_ID[target.via]?.name}` : "Strengthening a weak spot" };
     } },
     { weight: 0.15, phase: "review", pick: () => {
-      const due = [...mastery.values()].filter((r) => r.mastered_at && r.next_review && Date.parse(r.next_review) <= now && r.skill_id !== overused)
+      const due = [...mastery.values()].filter((r) => r.mastered_at && r.next_review && Date.parse(r.next_review) <= now && r.skill_id !== avoid)
         .sort((a, b) => Date.parse(a.next_review!) - Date.parse(b.next_review!))[0];
       return due ? { id: due.skill_id, reason: "Quick review to keep it fresh" } : null;
     } },
   ];
 
   // Weighted random over buckets that have something to offer
-  const options = buckets.map((b) => ({ ...b, choice: b.pick() })).filter((b) => b.choice);
+  let options = buckets.map((b) => ({ ...b, choice: b.pick() })).filter((b) => b.choice);
+  if (options.length === 0 && overused) {
+    // Only the skill just practiced is left: allow it again
+    avoid = null;
+    options = buckets.map((b) => ({ ...b, choice: b.pick() })).filter((b) => b.choice);
+  }
   if (options.length === 0) return { error: "You've mastered everything available right now. Great work!" };
   let r = Math.random() * options.reduce((s, o) => s + o.weight, 0);
   const chosen = options.find((o) => (r -= o.weight) <= 0) ?? options[options.length - 1];
@@ -518,25 +592,48 @@ export interface PracticeFeedback {
   /** Badges this answer earned, to celebrate. */
   new_badges: Badge[];
   streak: number;
+  /** Set for a Challenge ⭐ item: the student's total Challenge stars. */
+  challenge?: { stars: number };
 }
 
 /** Checks a practice answer, updates mastery and review schedule, and returns feedback. */
 export async function answerPractice(
-  studentId: string, itemId: string, response: string, phase: "practice" | "review", seconds: unknown, tzOffset = 0,
+  studentId: string, itemId: string, response: string, requestedPhase: PracticePhase, seconds: unknown, tzOffset = 0, confidence: number | null = null,
 ): Promise<PracticeFeedback | { error: string }> {
   const supabase = getAdminClient();
-  if (!(await questGradeFor(supabase, studentId))) return { error: "Math Quest is for students in grades 6–8." };
+  const grade = await questGradeFor(supabase, studentId);
+  if (!grade) return { error: "Math Quest is for students in grades 6–8." };
   const item = await getItem(supabase, itemId);
   if (!item) return { error: "Question not found" };
   const classId = await currentClassId(supabase, studentId);
+  // Only a question from a higher grade can be a Challenge item
+  const isChallenge = requestedPhase === "challenge" && (SKILLS_BY_ID[item.skill_id]?.grade ?? 0) > grade;
+  const phase: PracticePhase = isChallenge ? "challenge" : requestedPhase === "review" ? "review" : "practice";
 
   const { correct, misconception } = checkAnswer(item, response);
   await recordAttempt(supabase, {
-    student_id: studentId, class_id: classId, item, phase, correct, response, misconception, seconds: clampSeconds(seconds),
+    student_id: studentId, class_id: classId, item, phase, correct, response, misconception, seconds: clampSeconds(seconds), confidence,
   });
 
   const { data: row } = await supabase.from("quest_mastery").select("*").eq("student_id", studentId).eq("skill_id", item.skill_id).maybeSingle();
   const before = (row as MasteryRow | null) ?? { skill_id: item.skill_id, p_known: 0.3, attempts: 0, correct: 0, streak: 0, review_step: 0, next_review: null, mastered_at: null };
+  const correctText = item.kind === "multiple_choice" ? (item.choices as QuestChoice[]).find((c) => c.correct)?.text ?? item.answer : item.answer;
+
+  if (isChallenge) {
+    // Bonus question: no change to the skill's score, mastery, review schedule or streak (spec 5A)
+    const [{ stats }, { count: stars }] = await Promise.all([
+      progressStats(supabase, studentId, tzOffset),
+      supabase.from("quest_attempts").select("id", { count: "exact", head: true }).eq("student_id", studentId).eq("phase", "challenge").eq("correct", true),
+    ]);
+    const score = row ? scoreOf(before.p_known, before.attempts, before.mastered_at, before.correct) : 0;
+    return {
+      correct, correct_answer: correctText, explanation: item.explanation, mini_lesson: null,
+      status: row ? statusOf(before.p_known, before.attempts) : "not_started",
+      p_before: before.p_known, p_after: before.p_known, score_before: score, score_after: score,
+      just_mastered: false, new_badges: [], streak: stats.streak,
+      challenge: { stars: stars ?? 0 },
+    };
+  }
   const pAfter = updatePKnown(before.p_known, correct, item.kind);
   const attempts = before.attempts + 1;
   const now = new Date();
@@ -571,7 +668,6 @@ export async function answerPractice(
   if (justMastered) mastered.delete(item.skill_id);
   const statsBefore: ProgressStats = { ...stats, answered: stats.answered - 1, streak: streakFrom(times.slice(1), tzOffset), mastered };
 
-  const correctText = item.kind === "multiple_choice" ? (item.choices as QuestChoice[]).find((c) => c.correct)?.text ?? item.answer : item.answer;
   const m = misconception ? MISCONCEPTIONS_BY_ID[misconception] : null;
   return {
     correct,
@@ -589,6 +685,40 @@ export async function answerPractice(
   };
 }
 
+/**
+ * A finished textbook lesson feeds the same skill's mastery in Math Quest, so the topic gets spaced
+ * review there (learning engine spec 3, review stage). Only the first try at each graded problem
+ * counts, and only the first time the lesson is finished. Records no Quest attempts.
+ */
+export async function applyTextbookResults(studentId: string, skillId: string, problems: { right: boolean; firstTry: boolean; kind: "multiple_choice" | "numeric" }[]) {
+  const supabase = getAdminClient();
+  if (!(await questGradeFor(supabase, studentId)) || !SKILLS_BY_ID[skillId] || problems.length === 0) return;
+  const { data: row } = await supabase.from("quest_mastery").select("*").eq("student_id", studentId).eq("skill_id", skillId).maybeSingle();
+  const before = (row as MasteryRow | null) ?? { skill_id: skillId, p_known: 0.3, attempts: 0, correct: 0, streak: 0, review_step: 0, next_review: null, mastered_at: null };
+  let p = before.p_known;
+  let streak = before.streak;
+  let right = 0;
+  for (const pr of problems) {
+    const ok = pr.right && pr.firstTry;
+    p = updatePKnown(p, ok, pr.kind);
+    streak = ok ? streak + 1 : 0;
+    if (ok) right += 1;
+  }
+  const attempts = before.attempts + problems.length;
+  const now = new Date();
+  let { mastered_at, review_step, next_review } = before;
+  if (!mastered_at && p >= MASTERED_AT && attempts >= MIN_ATTEMPTS_FOR_MASTERY) {
+    mastered_at = now.toISOString();
+    review_step = 0;
+    next_review = nextReviewDate(0, now).toISOString();
+  }
+  const { error } = await supabase.from("quest_mastery").upsert({
+    student_id: studentId, skill_id: skillId, p_known: p, attempts, correct: before.correct + right,
+    streak, review_step, next_review, mastered_at, last_practiced: now.toISOString(), updated_at: now.toISOString(),
+  }, { onConflict: "student_id,skill_id" });
+  if (error) console.error("Updating mastery from the textbook failed:", error);
+}
+
 // ---------- Student overview ----------
 
 export async function studentOverview(studentId: string, tzOffset = 0) {
@@ -602,7 +732,7 @@ export async function studentOverview(studentId: string, tzOffset = 0) {
   const [{ data: assessments }, { data: mastery }, { data: today }, { data: focus }, { data: approved }, progress, classDone] = await Promise.all([
     supabase.from("quest_assessments").select("id, kind, status, results, completed_at").eq("student_id", studentId).order("started_at", { ascending: false }),
     supabase.from("quest_mastery").select("skill_id, p_known, attempts, correct, mastered_at").eq("student_id", studentId),
-    supabase.from("quest_attempts").select("correct, seconds").eq("student_id", studentId).in("phase", ["practice", "review"]).gte("created_at", startOfDay.toISOString()),
+    supabase.from("quest_attempts").select("correct, seconds").eq("student_id", studentId).in("phase", COUNTED_PHASES).gte("created_at", startOfDay.toISOString()),
     classId ? supabase.from("quest_class_focus").select("skill_ids, post_check_open, weekly_goal, checkin_opened_at").eq("class_id", classId).maybeSingle() : Promise.resolve({ data: null }),
     supabase.from("quest_items").select("skill_id").eq("status", "approved"),
     progressStats(supabase, studentId, tzOffset),
@@ -666,8 +796,8 @@ export async function studentOverview(studentId: string, tzOffset = 0) {
 async function progressStats(supabase: SupabaseClient, studentId: string, tzOffset: number): Promise<{ stats: ProgressStats; times: string[] }> {
   const since = new Date(Date.now() - 120 * 86_400_000).toISOString();
   const [{ count }, { data: recent }, { data: mastered }, { data: diagnostic }] = await Promise.all([
-    supabase.from("quest_attempts").select("id", { count: "exact", head: true }).eq("student_id", studentId).in("phase", ["practice", "review"]),
-    supabase.from("quest_attempts").select("created_at").eq("student_id", studentId).in("phase", ["practice", "review"])
+    supabase.from("quest_attempts").select("id", { count: "exact", head: true }).eq("student_id", studentId).in("phase", COUNTED_PHASES),
+    supabase.from("quest_attempts").select("created_at").eq("student_id", studentId).in("phase", COUNTED_PHASES)
       .gte("created_at", since).order("created_at", { ascending: false }).limit(1000),
     supabase.from("quest_mastery").select("skill_id").eq("student_id", studentId).not("mastered_at", "is", null),
     supabase.from("quest_assessments").select("results").eq("student_id", studentId).eq("kind", "diagnostic").eq("status", "completed")
@@ -688,7 +818,7 @@ async function progressStats(supabase: SupabaseClient, studentId: string, tzOffs
 /** Practice questions the whole class has answered since a time (for the weekly class goal). */
 export async function classQuestionsSince(supabase: SupabaseClient, classId: string, since: string): Promise<number> {
   const { count } = await supabase.from("quest_attempts").select("id", { count: "exact", head: true })
-    .eq("class_id", classId).in("phase", ["practice", "review"]).gte("created_at", since);
+    .eq("class_id", classId).in("phase", COUNTED_PHASES).gte("created_at", since);
   return count ?? 0;
 }
 

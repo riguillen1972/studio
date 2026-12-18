@@ -19,6 +19,8 @@ import type { LessonContent } from "@/lib/quest/lesson-types";
 import { fromShortLesson, WORKSHEET_LEVELS, type BookPart, type BookProblem, type TextbookLesson } from "@/lib/textbook-lesson";
 import { MENTORS_BY_ID } from "@/lib/mentors";
 import { gradesWorksheet } from "@/lib/textbook-grade";
+import { nextSupport, startSupport, type SupportLevel } from "@/lib/learning-engine";
+import { ChallengeProblems } from "./challenge-problems";
 import type { TextbookResult } from "@/components/app-state-provider";
 
 interface PageContext {
@@ -32,6 +34,11 @@ interface PageContext {
   /** Teacher preview: answer keys instead of answer boxes. */
   answerKey: boolean;
   worksheetScore: { right: number; done: number };
+  /** Hint support for problems not yet answered; fades as the student gets them right. */
+  support: SupportLevel;
+  /** Worksheet problems right on the first try, for unlocking the Challenge ⭐ problems. */
+  firstTryRight: number;
+  skillId: string;
 }
 
 interface Page {
@@ -161,7 +168,7 @@ function pagesFor(l: TextbookLesson): Page[] {
         <div className="space-y-4">
           <p className="text-lg">Two quick questions from earlier lessons to get your brain ready.</p>
           {l.warm_up.map((p, i) => (
-            <BookProblemCard key={i} problem={p} label={`Warm-up ${i + 1}`} mentorName={ctx.mentorName} answerKey={ctx.answerKey}
+            <BookProblemCard key={i} problem={p} label={`Warm-up ${i + 1}`} mentorName={ctx.mentorName} answerKey={ctx.answerKey} support={ctx.support}
               onResult={(e) => ctx.onProblem(e, `warm-${i}`)} />
           ))}
         </div>
@@ -195,7 +202,7 @@ function pagesFor(l: TextbookLesson): Page[] {
           <div className="space-y-4">
             <p className="text-sm font-bold uppercase tracking-wide text-primary">Try it</p>
             {part.try_it.map((p, j) => (
-              <BookProblemCard key={j} problem={p} label={part.try_it.length > 1 ? `Try it ${n}.${j + 1}` : undefined} mentorName={ctx.mentorName} answerKey={ctx.answerKey}
+              <BookProblemCard key={j} problem={p} label={part.try_it.length > 1 ? `Try it ${n}.${j + 1}` : undefined} mentorName={ctx.mentorName} answerKey={ctx.answerKey} support={ctx.support}
                 onResult={(e) => ctx.onProblem(e, `try-${i}-${j}`)} />
             ))}
           </div>
@@ -251,7 +258,7 @@ function pagesFor(l: TextbookLesson): Page[] {
             {!ctx.answerKey && <p className="text-sm tabular-nums text-muted-foreground">{ctx.worksheetScore.done} of {l.worksheet.length} done · {ctx.worksheetScore.right} right</p>}
           </div>
           {l.worksheet.map((p, i) => (
-            <BookProblemCard key={i} problem={p} label={`${i + 1} · ${WORKSHEET_LEVELS[p.level]}`} mentorName={ctx.mentorName} answerKey={ctx.answerKey}
+            <BookProblemCard key={i} problem={p} label={`${i + 1} · ${WORKSHEET_LEVELS[p.level]}`} mentorName={ctx.mentorName} answerKey={ctx.answerKey} support={ctx.support}
               onResult={(e) => ctx.onProblem(e, `ws-${i}`)}
               onAskMentor={ctx.askMentor ? (r) => ctx.askMentor!(p, `worksheet problem ${i + 1}`, r) : undefined} />
           ))}
@@ -260,6 +267,9 @@ function pagesFor(l: TextbookLesson): Page[] {
               className="rounded-xl bg-green-500/10 p-4 text-center text-lg font-semibold text-green-800 dark:text-green-300">
               Worksheet finished: {ctx.worksheetScore.right} of {l.worksheet.length} right. Great work sticking with it!
             </motion.p>
+          )}
+          {(ctx.answerKey || (ctx.worksheetScore.done === l.worksheet.length && ctx.firstTryRight / l.worksheet.length >= 0.85)) && (
+            <ChallengeProblems skillId={ctx.skillId} preview={ctx.answerKey} />
           )}
         </div>
       ),
@@ -299,6 +309,8 @@ export function BookReader({ skillId, skillName, chapterLabel, lessonLabel, next
   const [tries, setTries] = useState<Record<string, string[]>>({});
   const [grade, setGrade] = useState<{ status: "saving" | "saved" | "error"; result?: TextbookResult & { points: number; total: number }; error?: string } | null>(null);
   const [request, setRequest] = useState<{ id: number; text: string; pageText: string } | null>(null);
+  // Hint fading (learning engine spec 5): starts at "first hint showing" for grades 6–8
+  const [support, setSupport] = useState(startSupport);
   const requestId = useRef(0);
   const voice = useReadAloud();
   const { stop } = voice;
@@ -330,7 +342,7 @@ export function BookReader({ skillId, skillName, chapterLabel, lessonLabel, next
     }
   }, [skillId, preloaded]);
 
-  useEffect(() => { load(); setPage(0); setResults({}); setTries({}); setGrade(null); setShownSteps({}); return () => stop(); }, [load, stop]);
+  useEffect(() => { load(); setPage(0); setResults({}); setTries({}); setGrade(null); setShownSteps({}); setSupport(startSupport()); return () => stop(); }, [load, stop]);
   // First visit: choose a mentor
   useEffect(() => { if (loaded && !mentorId && showMentor && status === "ready") setPickerOpen(true); }, [loaded, mentorId, showMentor, status]);
 
@@ -361,6 +373,10 @@ export function BookReader({ skillId, skillName, chapterLabel, lessonLabel, next
     const ws = Object.entries(results).filter(([k, r]) => k.startsWith("ws-") && r.done);
     return { done: ws.length, right: ws.filter(([, r]) => r.right).length };
   }, [results]);
+  // Right on the first try, so Challenge ⭐ problems follow solid work (spec 5A: 85%+)
+  const firstTryRight = useMemo(
+    () => Object.keys(tries).filter((k) => k.startsWith("ws-") && results[k]?.right && tries[k]?.length === 1).length,
+    [tries, results]);
 
   // Remember the worksheet score on this device
   useEffect(() => {
@@ -404,6 +420,7 @@ export function BookReader({ skillId, skillName, chapterLabel, lessonLabel, next
     showStep: (i, all) => setShownSteps((s) => ({ ...s, [i]: all ? lesson!.parts[i].example.steps.length : (s[i] ?? 1) + 1 })),
     // Growth-mindset feedback: praise the strategy, and treat a mistake as "not yet"
     onProblem: (e, key) => {
+      if (e.tries === 1) setSupport((st) => nextSupport(st, e.right));
       setResults((r) => ({ ...r, [key]: e }));
       setTries((t) => ({ ...t, [key]: [...(t[key] ?? []), e.response] }));
       setMood(e.right ? "cheering" : "encouraging");
@@ -424,6 +441,9 @@ export function BookReader({ skillId, skillName, chapterLabel, lessonLabel, next
     mentorName: mentor?.name,
     answerKey: isTeacher,
     worksheetScore,
+    support: support.level,
+    firstTryRight,
+    skillId,
   };
 
   if (status === "loading") return <div className="flex h-64 items-center justify-center"><Loader2 className="h-6 w-6 animate-spin" /></div>;

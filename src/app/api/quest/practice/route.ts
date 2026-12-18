@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
   return respond(await nextPractice(userId), 404);
 }
 
-// Answer a practice question: { item_id, response, phase: "practice" | "review", seconds, tz }
+// Answer a practice question: { item_id, response, phase: "practice" | "review" | "challenge", seconds, tz, confidence?: 1–5 }
 export async function POST(req: NextRequest) {
   const userId = await userIdFrom(req);
   if (!userId) return unauthorized();
@@ -21,6 +21,7 @@ export async function POST(req: NextRequest) {
   if (typeof body.item_id !== "string" || typeof body.response !== "string" || !body.response.trim()) {
     return NextResponse.json({ error: "Missing answer" }, { status: 400 });
   }
-  const phase = body.phase === "review" ? "review" : "practice";
-  return respond(await answerPractice(userId, body.item_id, body.response, phase, body.seconds, parseTzOffset(body.tz)));
+  const phase = body.phase === "review" || body.phase === "challenge" ? body.phase : "practice";
+  const confidence = Number.isInteger(body.confidence) && body.confidence >= 1 && body.confidence <= 5 ? body.confidence : null;
+  return respond(await answerPractice(userId, body.item_id, body.response, phase, body.seconds, parseTzOffset(body.tz), confidence));
 }

@@ -6,7 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Markdown } from "@/components/markdown";
-import { BookOpen, CheckCircle2, Flag, Lightbulb, Loader2, Trophy, XCircle } from "lucide-react";
+import { BookOpen, CheckCircle2, Flag, Lightbulb, Loader2, Shuffle, Star, Trophy, X, XCircle } from "lucide-react";
+import { CHALLENGE_MISS } from "@/lib/learning-engine";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { LessonView } from "./lesson-view";
 import { motion } from "framer-motion";
@@ -16,7 +17,7 @@ import { questFetch } from "./quest-api";
 import type { SkillSummary } from "./skill-list";
 import { BadgeIcon, type QuestBadge } from "./progress-card";
 
-interface Next { question: QuestQuestion; phase: "practice" | "review"; reason: string }
+interface Next { question: QuestQuestion; phase: "practice" | "review" | "challenge"; reason: string; challenge?: boolean }
 interface Feedback {
   correct: boolean;
   correct_answer: string;
@@ -30,7 +31,10 @@ interface Feedback {
   just_mastered: boolean;
   new_badges: QuestBadge[];
   streak: number;
+  challenge?: { stars: number };
 }
+
+const MIXING_NOTE_KEY = "studybuddy.quest.mixingNote";
 
 type RunnerProps =
   | { skill?: undefined; answeredToday: number; goal: number; onExit: () => void }
@@ -50,6 +54,16 @@ export function PracticeRunner({ skill, answeredToday = 0, goal = 0, onExit }: R
   // A skill the student hasn't practiced yet opens with its lesson
   const [showLesson, setShowLesson] = useState(!!skill && !skill.practiced);
   const lastItem = useRef<string | null>(null);
+  // One-time note on why the daily mix jumps between topics (students tend to doubt it works)
+  const [mixingNote, setMixingNote] = useState(false);
+  useEffect(() => {
+    if (skill) return;
+    try { setMixingNote(!localStorage.getItem(MIXING_NOTE_KEY)); } catch { /* storage unavailable */ }
+  }, [skill]);
+  const closeMixingNote = () => {
+    setMixingNote(false);
+    try { localStorage.setItem(MIXING_NOTE_KEY, "1"); } catch { /* storage unavailable */ }
+  };
 
   const loadNext = useCallback(async () => {
     setFeedback(null);
@@ -67,17 +81,17 @@ export function PracticeRunner({ skill, answeredToday = 0, goal = 0, onExit }: R
 
   useEffect(() => { loadNext(); }, [loadNext]);
 
-  const answer = async (response: string, seconds: number) => {
+  const answer = async (response: string, seconds: number, confidence: number | null) => {
     if (!current) return;
     setIsSending(true);
     try {
       const fb = await questFetch<Feedback>("/api/quest/practice", {
         method: "POST",
-        body: JSON.stringify({ item_id: current.question.id, response, phase: current.phase, seconds, tz: new Date().getTimezoneOffset() }),
+        body: JSON.stringify({ item_id: current.question.id, response, phase: current.phase, seconds, confidence, tz: new Date().getTimezoneOffset() }),
       });
       setFeedback(fb);
       setCount((c) => c + 1);
-      setScore(fb.score_after);
+      if (!fb.challenge) setScore(fb.score_after);
       lastItem.current = current.question.id;
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");
@@ -117,6 +131,18 @@ export function PracticeRunner({ skill, answeredToday = 0, goal = 0, onExit }: R
         </div>
       )}
 
+      {mixingNote && (
+        <div className="flex items-start gap-3 rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm">
+          <Shuffle className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+          <p className="flex-1">
+            <b>Why the questions mix topics:</b> switching between kinds of problems feels harder than doing ten of the same,
+            but it&apos;s how math sticks. In one study, classes that practiced mixed problems scored 61% on a test a month later,
+            compared with 38% for classes that practiced one kind at a time.
+          </p>
+          <button type="button" onClick={closeMixingNote} aria-label="Close" className="text-muted-foreground hover:text-foreground"><X className="h-4 w-4" /></button>
+        </div>
+      )}
+
       {skill && showLesson && (
         <Card><CardContent className="pt-6"><LessonView skillId={skill.id} onPractice={() => setShowLesson(false)} /></CardContent></Card>
       )}
@@ -135,15 +161,20 @@ export function PracticeRunner({ skill, answeredToday = 0, goal = 0, onExit }: R
           <CardHeader className="space-y-2">
             {!skill && (
               <div className="flex flex-wrap items-center gap-2">
+                {current.challenge && (
+                  <Badge className="gap-1 border-amber-400/60 bg-amber-400/15 text-amber-800 hover:bg-amber-400/15 dark:text-amber-300">
+                    <Star className="h-3 w-3 fill-current" /> Challenge
+                  </Badge>
+                )}
                 <Badge variant="secondary">{current.question.skill_name}</Badge>
-                <span className="text-xs text-muted-foreground">{current.reason}</span>
+                <span className="text-xs text-muted-foreground">{current.challenge ? current.reason.replace(/^Challenge ⭐\s*/, "") : current.reason}</span>
               </div>
             )}
             <CardTitle className="sr-only">Practice question</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             {!feedback ? (
-              <SlideIn key={current.question.id}><QuestionCard question={current.question} onSubmit={answer} disabled={isSending} /></SlideIn>
+              <SlideIn key={current.question.id}><QuestionCard question={current.question} onSubmit={answer} disabled={isSending} askConfidence /></SlideIn>
             ) : (
               <FeedbackPanel question={current.question} feedback={feedback} onNext={loadNext} onExit={skill && feedback.just_mastered ? onExit : undefined}
                 onLesson={skill ? () => setShowLesson(true) : undefined} />
@@ -175,7 +206,12 @@ function FeedbackPanel({ question, feedback, onNext, onExit, onLesson }: {
             {feedback.correct ? <CheckCircle2 className="h-5 w-5 text-green-600" /> : <XCircle className="h-5 w-5 text-amber-600" />}
           </motion.span>
           <div className="space-y-1 text-sm">
-            <p className="font-semibold">{feedback.correct ? "Correct!" : `Not quite. The answer is ${feedback.correct_answer}.`}</p>
+            <p className="font-semibold">
+              {feedback.challenge
+                ? feedback.correct ? "You solved next year's math! You earned a star." : `The answer is ${feedback.correct_answer}.`
+                : feedback.correct ? "Correct!" : `Not quite. The answer is ${feedback.correct_answer}.`}
+            </p>
+            {feedback.challenge && !feedback.correct && <p>{CHALLENGE_MISS}</p>}
             <Markdown>{feedback.explanation}</Markdown>
           </div>
         </div>
@@ -188,7 +224,15 @@ function FeedbackPanel({ question, feedback, onNext, onExit, onLesson }: {
         </div>
       )}
 
-      {feedback.just_mastered ? (
+      {feedback.challenge ? (
+        <div className="flex items-center gap-2 rounded-lg border border-amber-400/50 bg-amber-400/10 p-3 text-sm">
+          <Star className="h-4 w-4 fill-amber-400 text-amber-500" />
+          <span>
+            {feedback.challenge.stars} challenge {feedback.challenge.stars === 1 ? "star" : "stars"} so far.
+            Challenge questions are a bonus: they never lower your scores.
+          </span>
+        </div>
+      ) : feedback.just_mastered ? (
         <Pop delay={0.25}>
           <div className="flex items-center gap-3 rounded-lg bg-primary/10 p-4">
             <ConfettiBurst big />
@@ -230,7 +274,7 @@ function FeedbackPanel({ question, feedback, onNext, onExit, onLesson }: {
         </Pop>
       ))}
 
-      {!feedback.correct && (
+      {!feedback.correct && !feedback.challenge && (
         <Button variant="outline" size="sm" onClick={() => (onLesson ? onLesson() : setLessonOpen(true))}>
           <BookOpen className="mr-1.5 h-4 w-4" /> Review the lesson on {question.skill_name}
         </Button>
