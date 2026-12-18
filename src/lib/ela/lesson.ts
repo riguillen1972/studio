@@ -78,7 +78,7 @@ export interface Morpheme {
 
 export interface WordWorkLesson extends LessonBase {
   kind: "word_work";
-  /** 3–5 new morphemes (spec: 3–5 per week, interleaved with earlier ones). */
+  /** 3–5 new morphemes (spec: 3–5 per week), or 6 when two share a meaning (uni-/mono-). */
   morphemes: Morpheme[];
   /** Two contrasting words to start: "What's different?" (learning loop: prepare). */
   prepare: { words: [string, string]; question: string; answer: string };
@@ -203,7 +203,8 @@ export function elaLessonIssues(l: ElaLesson): string[] {
   }
 
   if (l.kind === "word_work") {
-    need(l.morphemes.length >= 3 && l.morphemes.length <= 5, "word work teaches 3–5 morphemes");
+    const meanings = new Set(l.morphemes.map((m) => m.meaning.toLowerCase()));
+    need(l.morphemes.length >= 3 && meanings.size <= 5 && l.morphemes.length <= 6, "word work teaches 3–5 morphemes (6 only when two share a meaning)");
     for (const m of l.morphemes) need(m.examples.length >= 3, `morpheme ${m.part}: needs 3+ example words`);
     need(l.model.steps.length >= 2, "model needs 2+ steps");
     need(l.practice.length >= 4, "word work needs 4+ practice questions");
