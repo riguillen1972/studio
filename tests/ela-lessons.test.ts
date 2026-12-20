@@ -24,6 +24,12 @@ for (const f of files) {
       assert.equal(l.topic_set.order, skill.set!.order);
       assert.equal(l.passage.structure, skill.set!.structure);
     }
+    if (l.kind === "literature") {
+      assert.equal(l.unit.id, skill.unit!.id);
+      assert.equal(l.unit.order, skill.unit!.order);
+      assert.equal(l.text.form, skill.unit!.form);
+      assert.equal(l.focus, skill.unit!.focus);
+    }
     assert.deepEqual(elaLessonIssues(l), []);
   });
 }
@@ -61,8 +67,13 @@ test("the checker catches a broken lesson", () => {
 
 // ---------- Lesson map ----------
 
-test("the ELA map has 32 lessons per grade with valid links", () => {
-  for (const g of [6, 7, 8]) assert.equal(ELA_SKILLS.filter((s) => s.grade === g).length, 32);
+test("the ELA map has 52 lessons per grade with valid links", () => {
+  for (const g of [6, 7, 8]) {
+    const grade = ELA_SKILLS.filter((s) => s.grade === g);
+    assert.equal(grade.length, 52);
+    assert.equal(grade.filter((s) => s.kind === "writing").length, 10);
+    assert.equal(grade.filter((s) => s.kind === "literature").length, 10);
+  }
   assert.equal(new Set(ELA_SKILLS.map((s) => s.id)).size, ELA_SKILLS.length, "ids are unique");
   for (const s of ELA_SKILLS) {
     for (const p of s.prereqs) assert.ok(ELA_SKILLS_BY_ID[p], `${s.id}: unknown prereq ${p}`);
@@ -72,5 +83,8 @@ test("the ELA map has 32 lessons per grade with valid links", () => {
   const sets = new Map<string, number[]>();
   for (const s of ELA_SKILLS) if (s.set) sets.set(s.set.id, [...(sets.get(s.set.id) ?? []), s.set.order]);
   for (const [id, orders] of sets) assert.deepEqual(orders, [1, 2, 3, 4, 5], `${id} passages in order`);
+  const units = new Map<string, number[]>();
+  for (const s of ELA_SKILLS) if (s.unit) units.set(s.unit.id, [...(units.get(s.unit.id) ?? []), s.unit.order]);
+  for (const [id, orders] of units) assert.deepEqual(orders, [1, 2, 3, 4, 5], `${id} texts in order`);
   assert.ok(elaNextGrade("e6.roots-see-say-write").includes("e7.roots-hear-call-turn"));
 });

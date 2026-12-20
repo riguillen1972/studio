@@ -6,14 +6,14 @@
 // combining is a procedure. `prereqs` and `next` link lessons into progressions, so the engine can
 // add just-in-time mini-lessons and grade-ahead Challenge items.
 
-export type ElaStrand = "word" | "reading" | "sentence";
+export type ElaStrand = "word" | "reading" | "sentence" | "writing" | "literature";
 export type ElaType = "procedure" | "fact" | "concept" | "judgment";
 
 export interface ElaSkill {
   id: string;
   grade: 6 | 7 | 8;
   strand: ElaStrand;
-  kind: "word_work" | "reading" | "sentence";
+  kind: "word_work" | "reading" | "sentence" | "writing" | "literature";
   type: ElaType;
   name: string;
   /** Common Core codes. */
@@ -23,6 +23,8 @@ export interface ElaSkill {
   prereqs: string[];
   /** Reading only: the topic set and the passage's place in it. */
   set?: { id: string; title: string; subject: "science" | "history" | "arts"; order: number; structure: string };
+  /** Literature only: the unit, the text's form and its literary focus. */
+  unit?: { id: string; title: string; order: number; form: "story" | "poem" | "drama" | "myth" | "fable"; focus: string };
 }
 
 const word = (grade: 6 | 7 | 8, slug: string, name: string, brief: string, prereqs: string[] = []): ElaSkill => ({
@@ -41,7 +43,7 @@ const set = (grade: 6 | 7 | 8, setSlug: string, title: string, subject: "science
     set: { id: `e${grade}.${setSlug}`, title, subject, order: i + 1, structure },
   }));
 
-export const ELA_SKILLS: ElaSkill[] = [
+const CORE: ElaSkill[] = [
   // ---------- Grade 6 ----------
   word(6, "roots-carry-throw-pull", "Roots: port, ject, tract, rupt", "Latin roots port (carry), ject (throw), tract (pull), rupt (break): transport, eject, tractor, erupt, interrupt."),
   word(6, "roots-see-say-write", "Roots: spect, vis, dict, scrib", "Latin roots spect (look), vis/vid (see), dict (say), scrib/script (write): inspect, visible, predict, describe, manuscript."),
@@ -174,6 +176,102 @@ export const ELA_SKILLS: ElaSkill[] = [
   sentence(8, "appositives-absolutes", "Appositives and absolute phrases", "L.8.3a", "Rename a noun with an appositive; add a detail with an absolute phrase (Her hands shaking, she…).", ["e8.parallel"]),
   sentence(8, "varied-sentences", "Varying sentence beginnings and length", "L.8.3a, W.8.3d", "Revise a paragraph by combining and varying openings for style.", ["e8.appositives-absolutes"]),
 ];
+
+/** Writing lessons (SRSD strategy instruction, spec 7.2), building from paragraphs to full essays. */
+const write = (grade: 6 | 7 | 8, slug: string, name: string, standard: string, brief: string, prereqs: string[] = []): ElaSkill => ({
+  id: `e${grade}.${slug}`, grade, strand: "writing", kind: "writing", type: "judgment", name, standard, brief, prereqs,
+});
+/** A literature unit: five linked original texts, each with one literary focus. */
+const unit = (grade: 6 | 7 | 8, unitSlug: string, title: string, standard: string,
+  texts: [slug: string, name: string, form: "story" | "poem" | "drama" | "myth" | "fable", focus: string, brief: string][]): ElaSkill[] =>
+  texts.map(([slug, name, form, focus, brief], i) => ({
+    id: `e${grade}.${unitSlug}-${slug}`, grade, strand: "literature", kind: "literature", type: "judgment", name,
+    standard, brief, prereqs: i === 0 ? [] : [`e${grade}.${unitSlug}-${texts[i - 1][0]}`],
+    unit: { id: `e${grade}.${unitSlug}`, title, order: i + 1, form, focus },
+  }));
+
+const WRITING: ElaSkill[] = [
+  // Grade 6
+  write(6, "write-plan", "Plan before you write", "W.6.4, W.6.5", "POW: Pick my idea, Organize my notes, Write and say more. Brainstorm, sort notes into a simple organizer, then draft from the notes."),
+  write(6, "write-opinion-paragraph", "An opinion paragraph with TREE", "W.6.1a, W.6.1b", "TREE: Topic sentence (claim), Reasons (2–3), Explain each reason, Ending. Prompt: should our school have a longer recess?", ["e6.write-plan"]),
+  write(6, "write-evidence", "Choosing strong evidence", "W.6.1b, W.6.9", "Pick relevant, specific evidence (facts, examples, numbers) for a reason; reject evidence that is off topic or only opinion.", ["e6.write-opinion-paragraph"]),
+  write(6, "write-argument-essay", "A five-paragraph argument", "W.6.1, W.6.4", "Introduction with claim, two body paragraphs each with a reason and evidence, a conclusion; transitions between paragraphs.", ["e6.write-evidence"]),
+  write(6, "write-info-paragraph", "An informational paragraph with TIDE", "W.6.2a, W.6.2b", "TIDE: Topic, Important ideas, Details, Ending. Explain a topic from the volcano or ocean passages using facts and definitions.", ["e6.write-plan"]),
+  write(6, "write-info-essay", "An informational essay", "W.6.2, W.6.4", "Organize facts into sections with a clear introduction, body paragraphs grouped by idea, precise vocabulary and a conclusion.", ["e6.write-info-paragraph"]),
+  write(6, "write-summary", "Writing a summary", "RI.6.2, W.6.9", "Summarization rules: delete small details, group similar ideas, find or write the main-idea sentence, keep it short and in your own words.", ["e6.write-info-paragraph"]),
+  write(6, "write-narrative-scene", "A narrative scene with dialogue", "W.6.3b, W.6.3d", "Show a moment with action, dialogue (punctuated correctly) and sensory details instead of telling.", ["e6.write-plan"]),
+  write(6, "write-narrative-story", "A short story from beginning to end", "W.6.3, W.6.3c", "Story map: character, setting, problem, events in order with transitions, solution; an ending that wraps up the problem.", ["e6.write-narrative-scene"]),
+  write(6, "write-revise", "Revising with ARMS", "W.6.5", "ARMS: Add, Remove, Move, Substitute. Revise a draft for clarity and detail before editing for mistakes.", ["e6.write-opinion-paragraph"]),
+  // Grade 7
+  write(7, "write-counterclaim", "Answering the other side", "W.7.1a, W.7.1b", "Acknowledge an opposing claim fairly, then answer it with a reason and evidence (a rebuttal).", ["e6.write-argument-essay"]),
+  write(7, "write-cite-sources", "Quoting and paraphrasing sources", "W.7.8, W.7.1b", "Introduce a quotation, quote exactly, explain it; paraphrase in your own words; name the source.", ["e7.write-counterclaim"]),
+  write(7, "write-argument-essay", "A multi-paragraph argument with a counterclaim", "W.7.1, W.7.4", "Claim, reasons with cited evidence, a counterclaim paragraph with rebuttal, a conclusion that follows from the argument.", ["e7.write-cite-sources"]),
+  write(7, "write-compare-essay", "A compare-and-contrast essay", "W.7.2a, W.7.2c", "Point-by-point or block organization, comparison transitions, a thesis that says what the comparison shows.", ["e6.write-info-essay"]),
+  write(7, "write-cause-effect", "A cause-and-effect explanation", "W.7.2, W.7.2c", "Explain a chain of causes and effects with clear transitions (as a result, therefore) using a science or history topic.", ["e7.write-compare-essay"]),
+  write(7, "write-introductions", "Hooks and introductions", "W.7.2a, W.7.1a", "Hook (question, surprising fact, short scene), background, and a clear thesis; avoid announcing (“In this essay I will…”).", ["e6.write-argument-essay"]),
+  write(7, "write-conclusions", "Strong conclusions", "W.7.1e, W.7.2f", "Restate the thesis in new words, sum up the key points, and leave the reader with a so-what.", ["e7.write-introductions"]),
+  write(7, "write-research-notes", "Research notes in your own words", "W.7.7, W.7.8", "Take notes from a source as phrases, sort them by subtopic, track sources, avoid copying.", ["e7.write-cite-sources"]),
+  write(7, "write-narrative-pacing", "Pacing a narrative", "W.7.3b, W.7.3c", "Slow down the important moment with detail and dialogue; speed through travel and waiting with summary and transitions.", ["e6.write-narrative-story"]),
+  write(7, "write-formal-style", "Formal style for essays", "W.7.1d, W.7.2e", "Formal vs. informal language: no slang, precise words, third person where it fits, consistent tone.", ["e7.write-argument-essay"]),
+  // Grade 8
+  write(8, "write-evaluate-evidence", "Judging evidence and sources", "W.8.8, RI.8.8", "Decide whether evidence is relevant, sufficient and from a credible source; spot weak or irrelevant support.", ["e7.write-argument-essay"]),
+  write(8, "write-argument-essay", "An argument essay with rebuttal", "W.8.1, W.8.4", "Claim distinguished from alternate claims, logically ordered reasons, credible evidence, counterclaim and rebuttal, formal conclusion.", ["e8.write-evaluate-evidence"]),
+  write(8, "write-literary-analysis", "A literary analysis paragraph", "W.8.9a, RL.8.1", "Claim about a character or theme, a quotation as evidence, explanation of how the quotation supports the claim (CEI: claim, evidence, interpretation).", ["e7.write-cite-sources"]),
+  write(8, "write-explanatory-sources", "An explanatory essay from sources", "W.8.2, W.8.8", "Synthesize information from two short sources into one organized explanation with citations and domain vocabulary.", ["e7.write-research-notes"]),
+  write(8, "write-narrative-pov", "Point of view and flashback in narrative", "W.8.3a, W.8.3c", "Choose a narrator and keep the point of view steady; use a flashback signaled by transitions and verb tense.", ["e7.write-narrative-pacing"]),
+  write(8, "write-synthesis", "Combining ideas from several sources", "W.8.7, W.8.8", "Find where sources agree and differ, organize by idea not by source, cite each one.", ["e8.write-explanatory-sources"]),
+  write(8, "write-word-choice", "Precise words and tone", "W.8.2d, L.8.3", "Replace vague words with precise ones; match connotation and tone to purpose and audience.", ["e7.write-formal-style"]),
+  write(8, "write-data", "Writing about data", "W.8.2b, RI.8.7", "Explain what a chart or table shows: name the trend, cite specific numbers, explain why it matters.", ["e8.write-explanatory-sources"]),
+  write(8, "write-timed-essay", "Planning a timed essay", "W.8.4, W.8.10", "Read the prompt, underline the task, plan in five minutes, draft, and save time to reread; a full on-demand argument.", ["e8.write-argument-essay"]),
+  write(8, "write-revise-edit", "Revising and editing for clarity", "W.8.5, L.8.3", "Revise for organization and concision, then edit for grammar, punctuation and spelling with a checklist.", ["e8.write-word-choice"]),
+];
+
+const LITERATURE: ElaSkill[] = [
+  ...unit(6, "myths-fables", "Myths, Fables and Folktales", "RL.6.1, RL.6.2, RL.6.3", [
+    ["fox-crow", "The Fox and the Crow, retold", "fable", "theme", "An original retelling of a fable about flattery; finding the lesson (theme) from what characters do and what happens."],
+    ["why-tides", "Why the Sea Rises and Falls", "myth", "plot", "An original pourquoi tale explaining tides; plot: conflict, rising action, climax, resolution."],
+    ["clever-weaver", "The Clever Weaver", "story", "character", "An original folktale where a poor weaver outwits a greedy king; character traits shown through actions and words."],
+    ["star-river", "The Girl Who Crossed the Star River", "myth", "setting", "An original myth set in the night sky; how setting shapes what happens."],
+    ["two-builders", "The Two Builders", "fable", "theme", "Two friends build houses, one hurried and one careful; comparing how two stories share a theme."],
+  ]),
+  ...unit(6, "poems-senses", "Poems of the Senses", "RL.6.4, RL.6.5, L.6.5a", [
+    ["morning-market", "Morning Market", "poem", "figurative_language", "An original free-verse poem full of sensory images; imagery and similes."],
+    ["thunder-drum", "Thunder Drum", "poem", "figurative_language", "An original poem using personification and onomatopoeia about a storm."],
+    ["grandmother-hands", "My Grandmother's Hands", "poem", "mood_tone", "An original poem about a grandmother; how word choice creates a warm mood."],
+    ["four-seasons-haiku", "Four Seasons in Haiku", "poem", "poetic_form", "Four original haiku; syllable pattern, a single image, a seasonal word."],
+    ["lighthouse-keeper", "The Lighthouse Keeper's Night", "poem", "poetic_form", "An original rhyming narrative poem in stanzas; rhyme scheme, rhythm and how stanzas move the story."],
+  ]),
+  ...unit(7, "turning-points", "Turning Points", "RL.7.1, RL.7.2, RL.7.3", [
+    ["tryouts", "Tryouts", "story", "character", "An original story: a student who freezes at basketball tryouts and how she changes; dynamic characters."],
+    ["the-letter", "The Letter in the Attic", "story", "plot", "An original mystery-style story about a family letter; how events build suspense to a climax."],
+    ["new-town", "New Town, Old Bike", "story", "point_of_view", "An original story told in first person by a boy who moves; what the narrator knows and doesn't."],
+    ["science-fair", "The Science Fair Mix-Up", "drama", "dialogue", "An original one-scene play; how dialogue and stage directions reveal character and move the plot."],
+    ["the-orchard", "The Orchard After the Storm", "story", "theme", "An original story about neighbors rebuilding; developing a theme over the course of a text."],
+  ]),
+  ...unit(7, "poems-voices", "Poems in Many Voices", "RL.7.4, RL.7.5, L.7.5a", [
+    ["city-song", "City Song", "poem", "figurative_language", "An original poem with metaphors for a busy city."],
+    ["the-runner", "The Runner", "poem", "poetic_form", "An original poem whose line breaks and repetition create rhythm and speed."],
+    ["old-dog", "Ode to an Old Dog", "poem", "poetic_form", "An original ode; the ode form and its tone of praise."],
+    ["two-voices", "Mountain and River: A Poem for Two Voices", "poem", "point_of_view", "An original poem for two voices; how two speakers' viewpoints contrast."],
+    ["the-bridge", "The Bridge", "poem", "mood_tone", "An original poem that shifts mood from fear to hope; how word choice and imagery change tone."],
+  ]),
+  ...unit(8, "courage", "Stories of Courage", "RL.8.1, RL.8.2, RL.8.3", [
+    ["the-flood", "The Night of the Flood", "story", "plot", "An original story of a family during a river flood; how dialogue and incidents propel action and reveal decisions."],
+    ["the-debate", "The Debate", "story", "character", "An original story: a shy student argues for something she believes; how characters change through conflict."],
+    ["dramatic-irony", "The Surprise Party", "drama", "point_of_view", "An original short play where the audience knows something the characters don't; dramatic irony."],
+    ["the-mentor", "The Mentor", "story", "theme", "An original story about an old woodworker and a teen apprentice; theme developed through characters and setting."],
+    ["frontier-diary", "A Frontier Diary", "story", "point_of_view", "Original diary entries of a fictional pioneer girl in 1850s Oregon; first-person point of view and historical setting (facts must be accurate)."],
+  ]),
+  ...unit(8, "poems-craft", "The Poet's Craft", "RL.8.4, RL.8.5, L.8.5a", [
+    ["sonnet-sea", "Sonnet for the Sea", "poem", "poetic_form", "An original 14-line sonnet; rhyme scheme, iambic rhythm and the turn."],
+    ["free-verse-city", "Night Shift", "poem", "figurative_language", "An original free-verse poem with extended metaphor."],
+    ["ballad", "The Ballad of the Lost Lantern", "poem", "poetic_form", "An original ballad in quatrains that tells a story; refrain and rhyme."],
+    ["allusion", "Goliath's Shadow", "poem", "figurative_language", "An original poem built on an allusion to David and Goliath; how allusion adds meaning."],
+    ["compare-poems", "Two Poems About Home", "poem", "theme", "Two short original poems about home with different tones; comparing how form and word choice shape meaning."],
+  ]),
+];
+
+export const ELA_SKILLS: ElaSkill[] = [...CORE, ...WRITING, ...LITERATURE];
 
 export const ELA_SKILLS_BY_ID: Record<string, ElaSkill> = Object.fromEntries(ELA_SKILLS.map((s) => [s.id, s]));
 

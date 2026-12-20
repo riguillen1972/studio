@@ -8,7 +8,7 @@ import { CheckSquare, PenLine, Square } from "lucide-react";
 import { wordCount, type WrittenTask } from "@/lib/ela/lesson";
 
 const KIND_LABEL: Record<WrittenTask["kind"], string> = {
-  gist: "Gist", summary: "Summary", notes: "Notes", response: "Response", answer: "Written answer", combine: "Combine", paragraph: "Paragraph",
+  gist: "Gist", summary: "Summary", notes: "Notes", response: "Response", answer: "Written answer", combine: "Combine", paragraph: "Paragraph", essay: "Essay",
 };
 
 /**
@@ -31,7 +31,7 @@ export function WrittenTaskCard({ task, answerKey, onDone }: { task: WrittenTask
       <p className="text-lg font-medium">{task.prompt}</p>
       {!answerKey && (
         <>
-          <Textarea value={text} onChange={(e) => setText(e.target.value)} disabled={compared} rows={task.max_words <= 12 ? 2 : 5}
+          <Textarea value={text} onChange={(e) => setText(e.target.value)} disabled={compared} rows={task.max_words <= 12 ? 2 : task.max_words > 200 ? 14 : 5}
             placeholder="Type your writing here" aria-label="Your writing" className="bg-background text-base" />
           <p className={`text-xs tabular-nums ${tooLong ? "font-semibold text-destructive" : "text-muted-foreground"}`}>
             {n} {n === 1 ? "word" : "words"} · aim for {task.min_words === task.max_words ? task.min_words : `${task.min_words}–${task.max_words}`}

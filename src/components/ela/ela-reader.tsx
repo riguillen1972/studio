@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ElaQuestionCard, type ElaAnswerEvent } from "./ela-question";
 import { WrittenTaskCard } from "./written-task";
-import { TEXT_STRUCTURES, type ElaLesson, type ElaQuestion, type ReadingLesson, type SentenceLesson, type WordWorkLesson } from "@/lib/ela/lesson";
+import { TEXT_STRUCTURES, type ElaLesson, type ElaQuestion, type LiteratureLesson, type ReadingLesson, type SentenceLesson, type WordWorkLesson, type WritingLesson } from "@/lib/ela/lesson";
 import { nextSupport, startSupport, type SupportLevel } from "@/lib/learning-engine";
 
 interface Ctx {
@@ -240,7 +240,129 @@ function sentencePages(l: SentenceLesson): Page[] {
   ];
 }
 
-const KIND_LABEL: Record<ElaLesson["kind"], string> = { word_work: "Word work", reading: "Reading", sentence: "Sentence combining" };
+function writingPages(l: WritingLesson): Page[] {
+  return [
+    { id: "strategy", section: "The strategy", render: () => (
+      <div className="space-y-4">
+        <H>{l.strategy.name}</H>
+        <p className="text-lg leading-relaxed">{l.strategy.why}</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {l.strategy.steps.map((st) => (
+            <div key={st.letter + st.meaning} className="rounded-xl border-2 border-primary/20 bg-primary/5 p-4">
+              <p className="text-3xl font-bold text-primary">{st.letter}</p>
+              <p className="text-lg font-semibold">{st.meaning}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{st.tip}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    ) },
+    { id: "goals", section: "Goals", render: () => (
+      <div className="space-y-4">
+        <H>What a strong piece has</H>
+        <ul className="space-y-2">{l.goals.map((g) => <li key={g} className="rounded-lg bg-primary/5 p-3 text-base">✓ {g}</li>)}</ul>
+      </div>
+    ) },
+    { id: "model", section: "Watch how", render: (ctx) => (
+      <div className="space-y-4">
+        <H>A model, with the writer&apos;s thinking</H>
+        <p className="rounded-lg bg-muted p-3 text-sm"><b>Prompt:</b> {l.model.prompt}</p>
+        {l.model.paragraphs.map((para, i) => (
+          <div key={i} className="space-y-2">
+            <p className="text-lg leading-relaxed">{para}</p>
+            <Reveal label="What was the writer thinking?" open={ctx.answerKey}>
+              <p className="flex gap-2 rounded-lg bg-amber-400/10 p-3 text-sm"><Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" /> {l.model.notes[i]}</p>
+            </Reveal>
+          </div>
+        ))}
+      </div>
+    ) },
+    { id: "practice", section: "Spot the parts", render: (ctx) => <div className="space-y-4"><H>Spot the parts</H><Questions qs={l.practice} ctx={ctx} label="Practice" /></div> },
+    { id: "plan", section: "Plan", render: (ctx) => (
+      <div className="space-y-4">
+        <H>Plan your own</H>
+        <p className="text-lg">{l.plan.prompt}</p>
+        {l.plan.boxes.map((b) => (
+          <label key={b.label} className="block space-y-1">
+            <span className="text-sm font-semibold">{b.label}</span>
+            {ctx.answerKey
+              ? <span className="block text-sm text-muted-foreground">{b.hint}</span>
+              : <textarea rows={2} placeholder={b.hint} className="w-full rounded-xl border border-input bg-background p-3 text-base" />}
+          </label>
+        ))}
+        {!ctx.answerKey && <p className="text-sm text-muted-foreground">Short notes are fine. You&apos;ll write the full piece on the next page.</p>}
+      </div>
+    ) },
+    { id: "draft", section: "Write", render: (ctx) => <WrittenTaskCard task={l.draft} answerKey={ctx.answerKey} /> },
+    { id: "revise", section: "Revise", render: () => (
+      <div className="space-y-4">
+        <H>Reread and revise</H>
+        <p className="text-muted-foreground">Go back to your draft and ask yourself:</p>
+        <ul className="space-y-2">{l.revise.map((r) => <li key={r} className="rounded-lg border border-border p-3 text-base">{r}</li>)}</ul>
+      </div>
+    ) },
+  ];
+}
+
+const FOCUS_LABEL: Record<LiteratureLesson["focus"], string> = {
+  character: "Character", theme: "Theme", figurative_language: "Figurative language", point_of_view: "Point of view", plot: "Plot",
+  setting: "Setting", mood_tone: "Mood and tone", poetic_form: "Poetic form", dialogue: "Dialogue",
+};
+
+function literaturePages(l: LiteratureLesson): Page[] {
+  const verse = l.text.form === "poem" || l.text.form === "drama";
+  return [
+    { id: "focus", section: FOCUS_LABEL[l.focus], render: () => (
+      <div className="space-y-4">
+        <H>{l.focus_lesson.name}</H>
+        <div className="space-y-3 text-lg leading-relaxed">{l.focus_lesson.explain.map((p, i) => <p key={i}>{p}</p>)}</div>
+        <p className="rounded-lg bg-primary/5 p-3 text-base italic">{l.focus_lesson.example}</p>
+      </div>
+    ) },
+    { id: "words", section: "Words first", render: (ctx) => (
+      <div className="space-y-4">
+        <H>Words you&apos;ll meet</H>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {l.vocabulary.map((v) => (
+            <div key={v.word} className="rounded-xl border-2 border-primary/20 bg-primary/5 p-4">
+              <p className="text-xl font-bold">{v.word}</p>
+              <p className="text-base">{v.meaning}</p>
+              <p className="mt-1 text-sm italic text-muted-foreground">{v.example}</p>
+            </div>
+          ))}
+        </div>
+        <Questions qs={l.vocab_check} ctx={ctx} label="Word check" />
+      </div>
+    ) },
+    { id: "read", section: "Read", render: () => (
+      <article className="space-y-4">
+        <Badge variant="secondary">{l.unit.title} · {l.unit.order} of {l.unit.of}</Badge>
+        <h2 className="text-2xl font-bold font-headline">{l.text.title}</h2>
+        {verse ? (
+          <div className="space-y-1 font-serif text-lg leading-relaxed">
+            {l.text.lines.map((line, i) => (line.trim() ? <p key={i}>{highlight(line, l.vocabulary.map((v) => v.word))}</p> : <div key={i} className="h-4" />))}
+          </div>
+        ) : (
+          <div className="space-y-4 text-lg leading-relaxed">{l.text.lines.map((p, i) => <p key={i}>{highlight(p, l.vocabulary.map((v) => v.word))}</p>)}</div>
+        )}
+      </article>
+    ) },
+    { id: "gist", section: "Gist", render: (ctx) => <WrittenTaskCard task={l.gist} answerKey={ctx.answerKey} /> },
+    { id: "questions", section: "Questions", render: (ctx) => (
+      <div className="space-y-4">
+        <H>Think about the text</H>
+        <details className="rounded-lg border border-black/10 p-3 text-sm dark:border-white/10">
+          <summary className="cursor-pointer font-semibold"><BookOpen className="mr-1 inline h-4 w-4" /> Look back at the text</summary>
+          <div className={`mt-2 ${verse ? "space-y-0.5" : "space-y-2"}`}>{l.text.lines.map((p, i) => (p.trim() ? <p key={i}>{p}</p> : <div key={i} className="h-3" />))}</div>
+        </details>
+        <Questions qs={l.questions} ctx={ctx} label="Question" />
+      </div>
+    ) },
+    { id: "write", section: "Respond", render: (ctx) => <WrittenTaskCard task={l.written} answerKey={ctx.answerKey} /> },
+  ];
+}
+
+const KIND_LABEL: Record<ElaLesson["kind"], string> = { word_work: "Word work", reading: "Reading", sentence: "Sentence combining", writing: "Writing", literature: "Literature" };
 
 /** An ELA lesson, one page at a time. Teachers can switch between the student view and the answer key. */
 export function ElaReader({ lesson, isTeacher, grade }: { lesson: ElaLesson; isTeacher: boolean; grade: number }) {
@@ -257,7 +379,11 @@ export function ElaReader({ lesson, isTeacher, grade }: { lesson: ElaLesson; isT
         <p className="rounded-lg bg-primary/5 p-3 text-base"><b>Goal:</b> {lesson.goal}</p>
       </div>
     ) };
-    const body = lesson.kind === "word_work" ? wordWorkPages(lesson) : lesson.kind === "reading" ? readingPages(lesson) : sentencePages(lesson);
+    const body = lesson.kind === "word_work" ? wordWorkPages(lesson)
+      : lesson.kind === "reading" ? readingPages(lesson)
+      : lesson.kind === "writing" ? writingPages(lesson)
+      : lesson.kind === "literature" ? literaturePages(lesson)
+      : sentencePages(lesson);
     const end: Page[] = lesson.faith ? [{ id: "faith", section: "Think about it", render: () => <p className="rounded-xl bg-amber-400/10 p-4 text-lg">{lesson.faith}</p> }] : [];
     return [start, ...body, ...end];
   }, [lesson, grade]);

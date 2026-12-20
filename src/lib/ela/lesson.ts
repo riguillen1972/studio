@@ -1,7 +1,7 @@
 // The shape of a pre-written ELA lesson (grades 6–8), built to LEARNING_ENGINE_SPEC.md section 7.2.
 // Shared by the browser (the reader), the server (grading) and the writing pipeline.
 //
-// Three kinds of lesson, each taught the way the spec's content router says:
+// Five kinds of lesson, each taught the way the spec's content router says (writing and literature below):
 //   word_work  Latin/Greek roots and affixes: morphemes are facts for spaced review, and
 //              "break the word into parts and guess the meaning" is a procedure checked by
 //              confirming the meaning in a context sentence.
@@ -34,7 +34,7 @@ export interface ElaQuestion {
  * it against the product goals, sees a model answer, and the teacher can review it.
  */
 export interface WrittenTask {
-  kind: "gist" | "summary" | "notes" | "response" | "answer" | "combine" | "paragraph";
+  kind: "gist" | "summary" | "notes" | "response" | "answer" | "combine" | "paragraph" | "essay";
   prompt: string;
   /** Specific product goals the student checks off ("Name the cause and the effect"). */
   goals: string[];
@@ -134,7 +134,56 @@ export interface SentenceLesson extends LessonBase {
   written: WrittenTask;
 }
 
-export type ElaLesson = WordWorkLesson | ReadingLesson | SentenceLesson;
+/**
+ * Writing, taught the SRSD way (spec 7.2): a strategy with a memory aid, specific product goals,
+ * a modeled essay with think-aloud notes, practice spotting the parts, a planning organizer, then
+ * the student's own draft checked against the goals. Drafts are compared, not scored (spec 11).
+ */
+export interface WritingLesson extends LessonBase {
+  kind: "writing";
+  genre: "argument" | "informational" | "narrative" | "summary" | "literary_analysis" | "revision";
+  /** The strategy and its memory aid, e.g. TREE: Topic sentence, Reasons, Explain, Ending. */
+  strategy: { name: string; why: string; steps: { letter: string; meaning: string; tip: string }[] };
+  /** Specific product goals ("A claim, 2 reasons each with evidence, and an ending"). */
+  goals: string[];
+  /** A model piece and the writer's think-aloud note for each paragraph (learning loop: model). */
+  model: { prompt: string; paragraphs: string[]; notes: string[] };
+  /** Spot the parts, pick the strongest evidence, choose a transition… */
+  practice: ElaQuestion[];
+  /** A planning organizer: one box per strategy step. */
+  plan: { prompt: string; boxes: { label: string; hint: string }[] };
+  /** The student's own piece, from the plan. */
+  draft: WrittenTask;
+  /** Revision questions the student asks about their draft. */
+  revise: string[];
+}
+
+/**
+ * A story, poem, play scene, myth or fable (original writing), with one literary focus taught
+ * first (character, theme, figurative language…). Five linked texts make a unit.
+ */
+export interface LiteratureLesson extends LessonBase {
+  kind: "literature";
+  unit: { id: string; title: string; order: number; of: number };
+  focus: "character" | "theme" | "figurative_language" | "point_of_view" | "plot" | "setting" | "mood_tone" | "poetic_form" | "dialogue";
+  /** A short lesson on the focus before reading, with a small example. */
+  focus_lesson: { name: string; explain: string[]; example: string };
+  vocabulary: { word: string; meaning: string; example: string; from_passage: string }[];
+  vocab_check: ElaQuestion[];
+  text: {
+    title: string;
+    form: "story" | "poem" | "drama" | "myth" | "fable";
+    /** Paragraphs for prose; for poems and drama, one line per entry with "" between stanzas or scenes. */
+    lines: string[];
+  };
+  gist: WrittenTask;
+  /** Text-dependent questions: inference, the focus, word choice, theme. */
+  questions: ElaQuestion[];
+  /** A short written response that makes a claim about the text and backs it with a quotation. */
+  written: WrittenTask;
+}
+
+export type ElaLesson = WordWorkLesson | ReadingLesson | SentenceLesson | WritingLesson | LiteratureLesson;
 
 // ---------- Checking answers ----------
 
@@ -160,13 +209,15 @@ export function elaQuestions(l: ElaLesson): { label: string; q: ElaQuestion }[] 
   const tag = (name: string, qs: ElaQuestion[]) => qs.map((q, i) => ({ label: `${name} ${i + 1}`, q }));
   if (l.kind === "word_work") return [...tag("practice", l.practice), ...tag("in context", l.in_context), ...tag("review", l.review)];
   if (l.kind === "reading") return [...tag("vocab", l.vocab_check), { label: "structure", q: l.structure_check }, ...tag("question", l.questions)];
+  if (l.kind === "literature") return [...tag("vocab", l.vocab_check), ...tag("question", l.questions)];
   return tag("practice", l.practice);
 }
 
 /** The written tasks in a lesson. */
 export function elaWrittenTasks(l: ElaLesson): { label: string; task: WrittenTask }[] {
   if (l.kind === "word_work") return [{ label: "explain", task: l.explain }];
-  if (l.kind === "reading") return [{ label: "gist", task: l.gist }, { label: "written", task: l.written }];
+  if (l.kind === "reading" || l.kind === "literature") return [{ label: "gist", task: l.gist }, { label: "written", task: l.written }];
+  if (l.kind === "writing") return [{ label: "draft", task: l.draft }];
   return [{ label: "written", task: l.written }];
 }
 
@@ -234,6 +285,34 @@ export function elaLessonIssues(l: ElaLesson): string[] {
     need(l.practice.length >= 4, "sentence combining needs 4+ practice questions");
     need(l.combine.length >= 3, "sentence combining needs 3+ combine tasks");
     for (const c of l.combine) need(c.sentences.length >= 2 && c.strong.length >= 1, "each combine task needs 2+ sentences and a strong answer");
+  }
+  if (l.kind === "writing") {
+    need(l.strategy.steps.length >= 3 && l.strategy.steps.length <= 6, "a writing strategy has 3–6 steps");
+    need(l.goals.length >= 3, "a writing lesson has 3+ product goals");
+    need(l.model.paragraphs.length >= 1 && l.model.notes.length === l.model.paragraphs.length, "the model needs one think-aloud note per paragraph");
+    need(l.practice.length >= 4, "a writing lesson needs 4+ practice questions");
+    need(l.plan.boxes.length >= 3, "the planning organizer needs 3+ boxes");
+    need(l.draft.kind === "paragraph" || l.draft.kind === "essay" || l.draft.kind === "summary", "the draft is a paragraph, essay or summary");
+    need(l.revise.length >= 3, "a writing lesson has 3+ revision questions");
+    const modelWords = wordCount(l.model.paragraphs.join(" "));
+    need(modelWords >= l.draft.min_words && modelWords <= l.draft.max_words * 1.2, `model piece has ${modelWords} words; keep it near the draft length (${l.draft.min_words}–${l.draft.max_words})`);
+  }
+  if (l.kind === "literature") {
+    const text = l.text.lines.join(" ");
+    need(l.vocabulary.length >= 2 && l.vocabulary.length <= 4, "a text pre-teaches 2–4 words");
+    for (const v of l.vocabulary) {
+      need(text.toLowerCase().includes(v.word.toLowerCase()), `vocabulary "${v.word}" isn't in the text`);
+      need(text.includes(v.from_passage), `vocabulary "${v.word}": from_passage isn't quoted exactly from the text`);
+    }
+    need(l.vocab_check.length >= l.vocabulary.length, "every vocabulary word needs a check");
+    const n = wordCount(text);
+    const [lo, hi] = l.text.form === "poem" ? [60, 400] : [300, 1100];
+    need(n >= lo && n <= hi, `${l.text.form} has ${n} words; expected ${lo}–${hi}`);
+    need(l.gist.kind === "gist" && l.gist.max_words <= 12, "gist is 12 words or fewer");
+    need(l.questions.length >= 5, "a literature lesson needs 5+ questions");
+    need(l.focus_lesson.explain.length >= 1 && !!l.focus_lesson.example, "the focus lesson needs an explanation and an example");
+    need(l.written.kind === "response" || l.written.kind === "answer", "the written task is a response or answer");
+    need(l.unit.order >= 1 && l.unit.order <= l.unit.of && l.unit.of >= 5, "literature units have 5+ texts");
   }
   return issues;
 }
