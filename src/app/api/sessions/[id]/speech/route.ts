@@ -4,6 +4,7 @@ import { getAdminClient } from "@/lib/usage";
 import { emptyCost, toDisplay, type SessionCost, type StoredHistory } from "@/lib/live-session";
 import { isVoiceConfigured, synthesizeSpeech } from "@/lib/elevenlabs";
 import { toSpeakableText } from "@/lib/speech-text";
+import { browserVoiceHint } from "@/lib/browser-voice";
 
 export const maxDuration = 30;
 
@@ -14,10 +15,6 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
     const auth = await requireTeacher(req, { requireMax: true });
     if (auth.error) return auth.error;
     const { id } = await params;
-
-    if (!isVoiceConfigured()) {
-      return NextResponse.json({ error: "Voice isn't set up", code: "voice_unavailable" }, { status: 503 });
-    }
 
     const turn = Number(req.nextUrl.searchParams.get("turn"));
     if (!Number.isInteger(turn) || turn < 0) {
@@ -36,8 +33,14 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
 
     const avatar = (Array.isArray(session.avatar_configs) ? session.avatar_configs[0] : session.avatar_configs) as
       { voice_id: string | null; voice_speed: number | null } | null;
-    if (!avatar?.voice_id) {
-      return NextResponse.json({ error: "Choose a voice for your AI Teacher first", code: "no_voice" }, { status: 400 });
+    // Whenever the browser's built-in voice speaks instead, it still follows the teacher's settings
+    const speed = avatar?.voice_speed ?? 1;
+    const hint = browserVoiceHint(avatar?.voice_id);
+    if (!avatar?.voice_id || hint) {
+      return NextResponse.json({ error: "This AI Teacher uses the browser's voice", code: "no_voice", speed, hint }, { status: 400 });
+    }
+    if (!isVoiceConfigured()) {
+      return NextResponse.json({ error: "Voice isn't set up", code: "voice_unavailable", speed, hint }, { status: 503 });
     }
 
     const replies = toDisplay(session.session_history as StoredHistory).filter((m) => m.role === "avatar");
@@ -47,10 +50,10 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
     }
 
     const text = toSpeakableText(reply.text);
-    const audio = await synthesizeSpeech(avatar.voice_id, text, avatar.voice_speed ?? 1);
+    const audio = await synthesizeSpeech(avatar.voice_id, text, speed);
     if (!audio.ok || !audio.body) {
       console.error("ElevenLabs TTS failed:", audio.status, await audio.text().catch(() => ""));
-      return NextResponse.json({ error: "Couldn't create the voice audio", code: "voice_failed" }, { status: 502 });
+      return NextResponse.json({ error: "Couldn't create the voice audio", code: "voice_failed", speed, hint }, { status: 502 });
     }
 
     // Track characters spoken for cost monitoring (the client caches audio, so replays aren't re-billed)

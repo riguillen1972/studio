@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,6 +12,7 @@ import { Bot, Lock, Volume2, Save, Loader2, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useToast } from "@/hooks/use-toast";
 import { createClient } from "@/lib/supabase/client";
+import { BROWSER_VOICES, DEFAULT_BROWSER_VOICE, browserUtterance, browserVoiceHint } from "@/lib/browser-voice";
 
 interface AITeacherBuilderProps {
   tier: string;
@@ -21,10 +22,12 @@ export function AITeacherBuilder({ tier }: AITeacherBuilderProps) {
   const { toast } = useToast();
   const [isSaving, setIsSaving] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  const [voiceId, setVoiceId] = useState("");
+  const [voiceId, setVoiceId] = useState(DEFAULT_BROWSER_VOICE);
   const [voiceSpeed, setVoiceSpeed] = useState([1]);
   const [voices, setVoices] = useState<{ voice_id: string; name: string; labels: Record<string, string>; preview_url: string | null }[]>([]);
-  const [voiceConfigured, setVoiceConfigured] = useState(true);
+  // Why the premium (ElevenLabs) voices aren't in the list, if they aren't
+  const [voiceProblem, setVoiceProblem] = useState<string | null>(null);
+  const previewAudio = useRef<HTMLAudioElement | null>(null);
   const [guardrails, setGuardrails] = useState({ neverDo: "", special: "" });
   
   const [identity, setIdentity] = useState({
@@ -57,14 +60,17 @@ export function AITeacherBuilder({ tier }: AITeacherBuilderProps) {
         const { data: { session } } = await createClient().auth.getSession();
         if (!session) return;
         const headers = { Authorization: `Bearer ${session.access_token}` };
-        const [res, voicesRes] = await Promise.all([
+        const [res, voiceData] = await Promise.all([
           fetch("/api/avatar", { headers }),
-          fetch("/api/avatar/voices", { headers }),
+          // A problem with the voice list shouldn't stop the rest of the settings from loading
+          fetch("/api/avatar/voices", { headers }).then((r) => r.json())
+            .catch(() => ({ configured: true, voices: [], error: "Couldn't load voices right now" })),
         ]);
-        const voiceData = await voicesRes.json().catch(() => ({ configured: false, voices: [] }));
-        setVoiceConfigured(!!voiceData.configured);
         setVoices(voiceData.voices ?? []);
-        const { data } = await res.json();
+        setVoiceProblem(voiceData.voices?.length ? null
+          : voiceData.error ?? (voiceData.configured ? "No premium voices were found" : "Premium voices aren't set up"));
+        const { data, error } = await res.json();
+        if (!res.ok) throw new Error(error);
         if (data) {
           setIdentity({
             name: data.name ?? "",
@@ -84,17 +90,49 @@ export function AITeacherBuilder({ tier }: AITeacherBuilderProps) {
             method: data.teaching_method ?? prev.method,
             adaptation: data.adaptation_style ?? prev.adaptation,
           }));
-          setVoiceId(data.voice_id ?? "");
+          setVoiceId(data.voice_id || DEFAULT_BROWSER_VOICE);
           setVoiceSpeed([data.voice_speed ?? 1]);
           setGuardrails({ neverDo: data.never_do ?? "", special: data.special_instructions ?? "" });
         }
       } catch (e) {
         console.error("Failed to load AI Teacher:", e);
+        toast({ title: "Couldn't load your saved AI Teacher", description: "Refresh the page before saving, so your settings aren't replaced.", variant: "destructive" });
       } finally {
         setIsLoading(false);
       }
     })();
-  }, [tier]);
+  }, [tier, toast]);
+
+  // Stop a preview when leaving; Chrome loads its built-in voice list on the first ask
+  useEffect(() => {
+    window.speechSynthesis?.getVoices();
+    return () => {
+      previewAudio.current?.pause();
+      window.speechSynthesis?.cancel();
+    };
+  }, []);
+
+  /** Plays the chosen voice at the chosen speed. */
+  const previewVoice = async () => {
+    previewAudio.current?.pause();
+    window.speechSynthesis?.cancel();
+    const url = voices.find((v) => v.voice_id === voiceId)?.preview_url;
+    if (url) {
+      const audio = new Audio(url);
+      audio.playbackRate = voiceSpeed[0];
+      previewAudio.current = audio;
+      try {
+        await audio.play();
+      } catch (e) {
+        if (e instanceof DOMException && e.name === "AbortError") return; // another preview started
+        toast({ title: "Couldn't play the preview", description: "Please try again, or pick another voice.", variant: "destructive" });
+      }
+    } else if (browserVoiceHint(voiceId) && window.speechSynthesis) {
+      window.speechSynthesis.speak(browserUtterance(identity.greeting || "Welcome back! Are we ready to learn?", browserVoiceHint(voiceId), voiceSpeed[0]));
+    } else {
+      toast({ title: "No preview for this voice", description: "It will still be used in live lessons if it's available." });
+    }
+  };
 
   if (tier !== "max") {
     return (
@@ -220,11 +258,15 @@ export function AITeacherBuilder({ tier }: AITeacherBuilderProps) {
             <div className="space-y-2">
               <Label>Voice</Label>
               <div className="flex gap-2">
-                <Select value={voiceId} onValueChange={setVoiceId} disabled={!voices.length}>
+                <Select value={voiceId} onValueChange={setVoiceId}>
                   <SelectTrigger>
-                    <SelectValue placeholder={voices.length ? "Choose a voice" : "Voices aren't available yet"} />
+                    <SelectValue placeholder="Choose a voice" />
                   </SelectTrigger>
                   <SelectContent>
+                    {BROWSER_VOICES.map(v => <SelectItem key={v.id} value={v.id}>{v.label}</SelectItem>)}
+                    {!browserVoiceHint(voiceId) && !voices.some(v => v.voice_id === voiceId) && (
+                      <SelectItem value={voiceId}>Your saved voice (not available right now)</SelectItem>
+                    )}
                     {voices.map(v => {
                       const details = [v.labels.gender, v.labels.accent, v.labels.description ?? v.labels.descriptive].filter(Boolean).join(", ");
                       return (
@@ -239,19 +281,16 @@ export function AITeacherBuilder({ tier }: AITeacherBuilderProps) {
                   variant="outline"
                   size="icon"
                   title="Preview voice"
-                  disabled={!voices.find(v => v.voice_id === voiceId)?.preview_url}
-                  onClick={() => {
-                    const url = voices.find(v => v.voice_id === voiceId)?.preview_url;
-                    if (url) new Audio(url).play().catch(() => {});
-                  }}
+                  aria-label="Preview voice"
+                  onClick={previewVoice}
                 >
                   <Volume2 className="w-4 h-4" />
                 </Button>
               </div>
               <p className="text-xs text-muted-foreground mt-1">
-                {voiceConfigured
-                  ? "Your AI Teacher speaks its replies aloud in live lessons."
-                  : "Voice isn't available yet. Live lessons use your browser's built-in voice until it is."}
+                {voiceProblem
+                  ? `${voiceProblem}. You can still use a built-in voice, and live lessons will use one until this is fixed.`
+                  : "Your AI Teacher speaks its replies aloud in live lessons. Save to keep your changes."}
               </p>
             </div>
 

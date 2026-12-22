@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { pickVoice } from "@/lib/browser-voice";
 import { toSpokenMath } from "@/lib/speech-text";
 
 /** Sentences short enough that Chrome doesn't cut off long utterances. */
@@ -9,19 +10,6 @@ function sentences(text: string): string[] {
     if (s.length <= 220) return [s];
     return s.split(/(?<=[,;])\s+/);
   }).filter((s) => s.trim());
-}
-
-// Natural-sounding English voices by kind, best first (names differ by device and browser)
-const VOICES_BY_HINT = {
-  female: ["Samantha", "Google US English", "Microsoft Aria", "Microsoft Jenny", "Karen", "Moira", "Google UK English Female"],
-  male: ["Daniel", "Alex", "Microsoft Guy", "Microsoft Davis", "Google UK English Male", "Fred"],
-} as const;
-
-function pickVoice(hint?: "female" | "male"): SpeechSynthesisVoice | null {
-  const voices = window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith("en"));
-  const preferred = hint ? [...VOICES_BY_HINT[hint], ...VOICES_BY_HINT[hint === "male" ? "female" : "male"]] : VOICES_BY_HINT.female;
-  return preferred.map((n) => voices.find((v) => v.name.includes(n))).find(Boolean)
-    ?? voices.find((v) => v.lang === "en-US") ?? voices[0] ?? null;
 }
 
 /**

@@ -3,13 +3,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { toSpeakableText } from "@/lib/speech-text";
+import { browserUtterance, type VoiceHint } from "@/lib/browser-voice";
 
 type Mode = "elevenlabs" | "browser";
 
 /**
  * Speaks the AI Teacher's replies. Uses the avatar's ElevenLabs voice through
  * /api/sessions/[id]/speech, and falls back to the browser's built-in voice (free)
- * when ElevenLabs isn't set up or no voice is chosen. Audio is cached per reply,
+ * when ElevenLabs isn't set up or a built-in voice is chosen, at the teacher's speaking speed. Audio is cached per reply,
  * so replaying a reply doesn't pay for it again.
  */
 export function useAvatarVoice(sessionId: string | null) {
@@ -18,6 +19,8 @@ export function useAvatarVoice(sessionId: string | null) {
   const [loadingTurn, setLoadingTurn] = useState<number | null>(null);
   const [blockedTurn, setBlockedTurn] = useState<number | null>(null);
   const modeRef = useRef<Mode>("elevenlabs");
+  // The teacher's settings for the built-in voice, sent back by the speech route
+  const browserVoiceRef = useRef<{ speed: number; hint: VoiceHint | null }>({ speed: 1, hint: null });
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const cacheRef = useRef(new Map<number, string>());
 
@@ -31,6 +34,8 @@ export function useAvatarVoice(sessionId: string | null) {
   useEffect(() => {
     const cache = cacheRef.current;
     modeRef.current = "elevenlabs";
+    browserVoiceRef.current = { speed: 1, hint: null };
+    window.speechSynthesis?.getVoices(); // Chrome loads its voice list on the first ask
     return () => {
       stop();
       cache.forEach((url) => URL.revokeObjectURL(url));
@@ -40,7 +45,8 @@ export function useAvatarVoice(sessionId: string | null) {
 
   const speakWithBrowser = useCallback((turn: number, text: string) => {
     if (typeof window === "undefined" || !window.speechSynthesis) return;
-    const utterance = new SpeechSynthesisUtterance(toSpeakableText(text));
+    const { speed, hint } = browserVoiceRef.current;
+    const utterance = browserUtterance(toSpeakableText(text), hint, speed);
     utterance.onend = () => setSpeakingTurn((t) => (t === turn ? null : t));
     utterance.onerror = () => setSpeakingTurn((t) => (t === turn ? null : t));
     setSpeakingTurn(turn);
@@ -88,6 +94,7 @@ export function useAvatarVoice(sessionId: string | null) {
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
+        if (typeof data.speed === "number") browserVoiceRef.current = { speed: data.speed, hint: data.hint ?? null };
         if (data.code === "voice_unavailable" || data.code === "no_voice") modeRef.current = "browser";
         speakWithBrowser(turn, text);
         return;
