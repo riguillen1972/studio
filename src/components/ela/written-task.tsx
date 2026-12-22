@@ -28,7 +28,7 @@ export function WrittenTaskCard({ task, answerKey, onDone }: { task: WrittenTask
   return (
     <div className="space-y-3 rounded-xl border-2 border-sky-500/30 bg-sky-500/5 p-4">
       <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-sky-800 dark:text-sky-300"><PenLine className="h-3.5 w-3.5" /> {KIND_LABEL[task.kind]}</p>
-      <p className="text-lg font-medium">{task.prompt}</p>
+      <p className="whitespace-pre-line text-lg font-medium">{task.prompt}</p>
       {!answerKey && (
         <>
           <Textarea value={text} onChange={(e) => setText(e.target.value)} disabled={compared} rows={task.max_words <= 12 ? 2 : task.max_words > 200 ? 14 : 5}
@@ -59,7 +59,7 @@ export function WrittenTaskCard({ task, answerKey, onDone }: { task: WrittenTask
       {(compared || answerKey) && (
         <motion.div initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className="rounded-lg bg-white/70 p-3 text-sm dark:bg-white/5">
           <p className="font-semibold">{answerKey ? "Model answer" : "One strong answer"}</p>
-          <p className="mt-1">{task.model}</p>
+          <p className="mt-1 whitespace-pre-line">{task.model}</p>
           {!answerKey && <p className="mt-2 text-muted-foreground">Yours doesn&apos;t have to match. Does it do everything on the checklist?</p>}
         </motion.div>
       )}

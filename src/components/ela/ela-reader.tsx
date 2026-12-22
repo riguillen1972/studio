@@ -338,7 +338,7 @@ function writingPages(l: WritingLesson): Page[] {
     { id: "model", section: "Watch how", render: (ctx) => (
       <div className="space-y-4">
         <H>A model, with the writer&apos;s thinking</H>
-        <p className="rounded-lg bg-muted p-3 text-sm"><b>Prompt:</b> {l.model.prompt}</p>
+        <p className="whitespace-pre-line rounded-lg bg-muted p-3 text-sm"><b>Prompt:</b> {l.model.prompt}</p>
         {l.model.paragraphs.map((para, i) => (
           <div key={i} className="space-y-2">
             <p className="text-lg leading-relaxed">{para}</p>
@@ -353,7 +353,7 @@ function writingPages(l: WritingLesson): Page[] {
     { id: "plan", section: "Plan", render: (ctx) => (
       <div className="space-y-4">
         <H>Plan your own</H>
-        <p className="text-lg">{l.plan.prompt}</p>
+        <p className="whitespace-pre-line text-lg">{l.plan.prompt}</p>
         {l.plan.boxes.map((b) => (
           <label key={b.label} className="block space-y-1">
             <span className="text-sm font-semibold">{b.label}</span>
