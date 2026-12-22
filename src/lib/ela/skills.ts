@@ -6,14 +6,14 @@
 // combining is a procedure. `prereqs` and `next` link lessons into progressions, so the engine can
 // add just-in-time mini-lessons and grade-ahead Challenge items.
 
-export type ElaStrand = "word" | "reading" | "sentence" | "writing" | "literature";
+export type ElaStrand = "word" | "reading" | "sentence" | "writing" | "literature" | "language";
 export type ElaType = "procedure" | "fact" | "concept" | "judgment";
 
 export interface ElaSkill {
   id: string;
   grade: 6 | 7 | 8;
   strand: ElaStrand;
-  kind: "word_work" | "reading" | "sentence" | "writing" | "literature";
+  kind: "word_work" | "reading" | "sentence" | "writing" | "literature" | "language";
   type: ElaType;
   name: string;
   /** Common Core codes. */
@@ -271,7 +271,115 @@ const LITERATURE: ElaSkill[] = [
   ]),
 ];
 
-export const ELA_SKILLS: ElaSkill[] = [...CORE, ...WRITING, ...LITERATURE];
+/** Grammar, usage, punctuation and vocabulary skills, taught in use rather than by drills. */
+const language = (grade: 6 | 7 | 8, slug: string, name: string, standard: string, brief: string, prereqs: string[] = []): ElaSkill => ({
+  id: `e${grade}.lang-${slug}`, grade, strand: "language", kind: "language", type: "procedure", name, standard, brief,
+  prereqs: prereqs.map((p) => `e${grade}.lang-${p}`),
+});
+
+const LANGUAGE: ElaSkill[] = [
+  // Sentences
+  language(6, "subjects-predicates", "Subjects and predicates", "L.6.1", "Every sentence has a who or what (subject) and what it does or is (predicate); find the main noun and verb."),
+  language(6, "four-kinds", "Four kinds of sentences", "L.6.1, L.6.2", "Statements, questions, commands (understood you) and exclamations; choosing one for effect and ending it correctly.", ["subjects-predicates"]),
+  language(6, "compound-parts", "Compound subjects and predicates", "L.6.1", "Two subjects or two verbs sharing one sentence; no comma between two verbs.", ["subjects-predicates"]),
+  language(6, "fragments", "Fixing sentence fragments", "L.6.1", "Spot a missing subject, missing verb or a stranded dependent clause, and fix it.", ["subjects-predicates"]),
+  language(6, "run-ons", "Fixing run-on sentences", "L.6.1, L.6.2", "Run-ons and comma splices, and three fixes: a period, a semicolon, or a comma plus a joining word.", ["fragments"]),
+  language(6, "clauses", "Independent and dependent clauses", "L.6.1", "Which clause can stand alone; simple, compound and complex sentences.", ["run-ons"]),
+  // Nouns
+  language(6, "nouns", "Common, proper and collective nouns", "L.6.1, L.6.2", "Specific nouns make writing clearer; when nouns are capitalized; team, flock, class."),
+  language(6, "plurals", "Forming plural nouns", "L.6.2b", "-s, -es, y to ies, f to ves, irregular plurals and nouns that don't change.", ["nouns"]),
+  language(6, "possessive-nouns", "Possessive nouns", "L.6.2", "Singular and plural possessives (the dog's, the dogs', the children's); plural or possessive?", ["plurals"]),
+  // Verbs
+  language(6, "action-linking", "Action, linking and helping verbs", "L.6.1", "Strong action verbs, linking verbs that connect the subject to a description, helping verbs in verb phrases.", ["subjects-predicates"]),
+  language(6, "objects-complements", "Direct objects, indirect objects and complements", "L.6.1", "Who or what receives the action; nouns and adjectives after linking verbs.", ["action-linking"]),
+  language(6, "tenses", "Past, present and future", "L.6.1", "Choosing a tense and keeping it steady through a paragraph.", ["action-linking"]),
+  language(6, "irregular-verbs", "Irregular verbs", "L.6.1", "Went/gone, saw/seen, brought, broke/broken: past forms and the forms used with have.", ["tenses"]),
+  language(6, "perfect-tenses", "Perfect tenses", "L.6.1", "Have, has and had plus a past participle to show which event came first.", ["irregular-verbs"]),
+  language(6, "agreement", "Subject-verb agreement", "L.6.1", "Singular and plural subjects and verbs; ignoring words that come between them.", ["tenses"]),
+  language(6, "tricky-agreement", "Tricky agreement", "L.6.1", "Compound subjects with and/or, there is/there are, each and everyone, collective nouns.", ["agreement"]),
+  language(6, "confusing-verbs", "Confusing verb pairs", "L.6.1", "Lie/lay, sit/set, rise/raise, let/leave, teach/learn, can/may.", ["irregular-verbs"]),
+  // Pronouns
+  language(6, "pronoun-case", "Subject and object pronouns", "L.6.1a", "I/me, he/him, they/them, who/whom; compound subjects and objects (Sam and I, Sam and me).", ["subjects-predicates"]),
+  language(6, "possessive-pronouns", "Possessive pronouns", "L.6.1a", "Its/it's, their/they're/there, your/you're, whose/who's.", ["pronoun-case"]),
+  language(6, "intensive-reflexive", "Myself, yourself, themselves", "L.6.1b", "Reflexive and intensive pronouns, and when myself is wrong.", ["pronoun-case"]),
+  language(6, "antecedents", "Pronouns that match", "L.6.1", "Pronoun-antecedent agreement in number, including everyone and each, and singular they.", ["pronoun-case"]),
+  language(6, "pronoun-shifts", "Pronoun shifts", "L.6.1c", "Fixing jumps from I to you or from a student to they in one piece.", ["antecedents"]),
+  language(6, "vague-pronouns", "Vague pronouns", "L.6.1d", "Fixing it, they, this and she when a reader can't tell who or what is meant.", ["antecedents"]),
+  // Modifiers and connectors
+  language(6, "adjectives", "Adjectives and articles", "L.6.1", "Precise adjectives, a/an/the, proper adjectives, and the natural order of adjectives.", ["nouns"]),
+  language(6, "adverbs", "Adverbs", "L.6.1", "How, when, where and how much; adverb or adjective; good/well and bad/badly.", ["adjectives"]),
+  language(6, "comparing", "Comparing with adjectives and adverbs", "L.6.1", "-er/-est, more/most, better/best, worse/worst; no double comparisons.", ["adverbs"]),
+  language(6, "negatives", "Double negatives", "L.6.1", "One negative word is enough: no, not, never, hardly, nothing.", ["adverbs"]),
+  language(6, "prepositional-phrases", "Prepositional phrases", "L.6.1", "Phrases that show place, time and direction, and putting them next to what they describe.", ["adjectives"]),
+  language(6, "misplaced-modifiers", "Misplaced modifiers", "L.6.1", "Moving a phrase or a word like only so the sentence says what you mean.", ["prepositional-phrases"]),
+  language(6, "conjunctions-interjections", "Conjunctions and interjections", "L.6.1, L.6.2", "Joining words, pairs (either/or, both/and) and punctuating interjections.", ["compound-parts"]),
+  // Capitalization, punctuation and spelling
+  language(6, "capitalization", "Capital letters", "L.6.2", "Names, places, titles of people, nationalities, languages, first words and quotations; what not to capitalize.", ["nouns"]),
+  language(6, "commas-series", "Commas in lists, dates and addresses", "L.6.2", "Commas in a series, between equal adjectives, in dates, addresses and letters."),
+  language(6, "commas-introductory", "Commas after openers", "L.6.2", "Commas after introductory words, phrases and clauses, and around names of people being spoken to.", ["commas-series"]),
+  language(6, "extra-information", "Commas, parentheses and dashes", "L.6.2a", "Setting off extra information with commas, parentheses or dashes, and how each feels to a reader.", ["commas-introductory"]),
+  language(6, "semicolons-colons", "Semicolons and colons", "L.6.2", "A semicolon between two related sentences; a colon before a list or explanation after a complete sentence.", ["run-ons"]),
+  language(6, "dialogue", "Punctuating dialogue", "L.6.2", "Quotation marks, commas, end marks and new paragraphs for each speaker; direct and indirect quotations.", ["capitalization"]),
+  language(6, "titles", "Writing titles", "L.6.2", "Italics or underlining for books and movies, quotation marks for short stories, poems and songs; capitals in titles.", ["capitalization"]),
+  language(6, "apostrophes", "Contractions and apostrophes", "L.6.2", "Where the apostrophe goes in contractions, possessives, and never in ordinary plurals.", ["possessive-nouns"]),
+  language(6, "homophones", "Words that sound alike", "L.6.2b", "To/too/two, then/than, affect/effect, accept/except, hear/here, passed/past."),
+  language(6, "spelling", "Spelling rules that work", "L.6.2b", "Doubling the final consonant, dropping silent e, changing y to i, and ie or ei.", ["plurals"]),
+  // Vocabulary and style
+  language(6, "similes-idioms", "Figurative language in your writing", "L.6.5a", "Similes, metaphors, personification and idioms: what they mean and writing fresh ones."),
+  language(6, "word-relationships", "Synonyms, antonyms and analogies", "L.6.5b", "Using relationships between words (cause/effect, part/whole, item/category) to understand each word."),
+  language(6, "connotation", "Shades of meaning", "L.6.5c", "Stingy, thrifty, economical: words with similar meanings and different feelings.", ["word-relationships"]),
+  language(6, "dictionary", "Using a dictionary and thesaurus", "L.6.4c, L.6.4d", "Finding pronunciation, part of speech and the right meaning; choosing a synonym that fits."),
+  language(6, "formal-informal", "Formal and informal English", "L.6.1e, L.6.3b", "Matching word choice to the reader: a text to a friend, an email to a teacher, an essay.", ["connotation"]),
+  language(6, "sentence-variety", "Varying your sentences", "L.6.3a", "Changing sentence lengths and openings so a paragraph sounds smooth.", ["clauses", "prepositional-phrases"]),
+];
+
+/** More Grade 6 topic sets and literature units. */
+const MORE_READING: ElaSkill[] = [
+  ...set(6, "solar-system", "Exploring the Solar System", "science", "RI.6.1, RI.6.2, RI.6.4, RI.6.5", [
+    ["neighborhood", "Our cosmic neighborhood", "description", "The Sun, the eight planets, dwarf planets, asteroids and comets, and how far apart they are."],
+    ["rocky-gas", "Rocky worlds and giants", "compare_contrast", "The four rocky planets vs. the gas and ice giants: size, surface, moons, rings."],
+    ["seasons", "Why Earth has seasons", "cause_effect", "Earth's tilt, direct and slanted sunlight, day length; seasons aren't caused by distance from the Sun."],
+    ["moon-landing", "The Eagle lands", "narrative", "Apollo 11, July 1969: the landing, Armstrong, Aldrin and Collins."],
+    ["rover", "Landing a rover on Mars", "sequence", "How Curiosity landed in August 2012: heat shield, parachute, rockets, sky crane."],
+  ]),
+  ...set(6, "ancient-greece", "Life in Ancient Greece", "history", "RI.6.1, RI.6.2, RI.6.3, RI.6.5", [
+    ["mountains-sea", "Mountains, islands and the sea", "cause_effect", "How Greece's geography led to separate city-states, sailing and trade."],
+    ["athens-sparta", "Athens and Sparta", "compare_contrast", "Government, education, daily life, and the roles of women and enslaved people."],
+    ["democracy", "A day at the Assembly", "sequence", "How citizens of Athens met, debated and voted, and who was left out."],
+    ["olympics", "The first Olympic Games", "description", "Olympia, the events, the athletes, the truce, and olive wreaths."],
+    ["marathon", "The run from Marathon", "narrative", "The battle of 490 BCE and the legend of the runner; what is history and what is legend."],
+  ]),
+  ...set(6, "animal-survival", "How Animals Survive", "science", "RI.6.1, RI.6.2, RI.6.4, RI.6.5", [
+    ["adaptations", "Built to survive", "description", "Physical and behavioral adaptations: camouflage, beaks, blubber, playing dead."],
+    ["migration", "The monarch's long journey", "sequence", "The yearly migration of eastern monarch butterflies across several generations."],
+    ["hibernate-migrate", "Sleep or travel?", "compare_contrast", "Hibernation and migration as two answers to winter."],
+    ["wolves", "When wolves returned to Yellowstone", "cause_effect", "The 1995 reintroduction and its effects on elk and plants; scientists still debate how large the effects were."],
+    ["condor", "Saving the California condor", "problem_solution", "Down to 27 birds in 1987; captive breeding, release and the danger of lead."],
+  ]),
+  ...set(6, "instruments", "The Science and Story of Music", "arts", "RI.6.1, RI.6.2, RI.6.3, RI.6.5", [
+    ["families", "Families of the orchestra", "description", "Strings, woodwinds, brass and percussion, and how each makes sound."],
+    ["pitch", "Why some notes are high", "cause_effect", "Length, tightness and thickness change how fast something vibrates."],
+    ["piano-harpsichord", "The harpsichord and the piano", "compare_contrast", "Plucked strings vs. hammers; Bartolomeo Cristofori's invention around 1700."],
+    ["violin", "How a violin is made", "sequence", "Choosing wood, carving, bending ribs, gluing, varnishing, adding strings."],
+    ["beethoven", "Beethoven keeps composing", "narrative", "Beethoven loses his hearing and still writes the Ninth Symphony, first performed in Vienna in 1824."],
+  ]),
+  ...unit(6, "growing-up", "Stories of Growing Up", "RL.6.1, RL.6.2, RL.6.3, RL.6.6", [
+    ["the-promise", "The Promise", "story", "character", "An original story: a boy promises to care for a neighbor's garden and nearly forgets; how a character responds and changes."],
+    ["lost-map", "The Lost Trail Map", "story", "plot", "An original adventure on a class hike; problem, rising action, climax and resolution."],
+    ["both-sides", "Both Sides of the Fence", "story", "point_of_view", "One argument told first by one friend, then the other; how the narrator shapes what we know."],
+    ["snow-day", "The Longest Snow Day", "story", "setting", "An original story in which a snowed-in apartment building brings neighbors together."],
+    ["second-violin", "Second Violin", "story", "theme", "An original story about a girl who wants the solo; theme grows from her choices."],
+  ]),
+  ...unit(6, "on-stage", "On Stage: Reading Plays", "RL.6.1, RL.6.3, RL.6.5", [
+    ["bake-sale", "The Great Bake Sale", "drama", "dialogue", "An original comic scene; cast list, stage directions, and what dialogue reveals."],
+    ["lost-dog", "Lost Dog", "drama", "character", "An original scene; learning about characters from what they say and do."],
+    ["time-capsule", "The Time Capsule", "drama", "plot", "An original short play in two scenes; how each scene moves the plot."],
+    ["lighthouse", "The Light Goes Out", "drama", "mood_tone", "An original scene in a lighthouse during a storm; how sound, light and words build mood."],
+    ["town-meeting", "The Town Meeting", "drama", "theme", "An original scene in which a town decides what to do with an empty lot; finding the theme."],
+  ]),
+];
+
+export const ELA_SKILLS: ElaSkill[] = [...CORE, ...WRITING, ...LITERATURE, ...LANGUAGE, ...MORE_READING];
 
 export const ELA_SKILLS_BY_ID: Record<string, ElaSkill> = Object.fromEntries(ELA_SKILLS.map((s) => [s.id, s]));
 

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { elaLessonIssues, feedbackForEla, isRightEla, type ElaLesson, type ElaQuestion } from "../src/lib/ela/lesson";
+import { editCorrected, editFixes, elaLessonIssues, feedbackForEla, isRightEla, type ElaLesson, type ElaQuestion, type LanguageLesson } from "../src/lib/ela/lesson";
 import { ELA_SKILLS, ELA_SKILLS_BY_ID, elaNextGrade } from "../src/lib/ela/skills";
 
 const DIR = path.join(process.cwd(), "content/ela");
@@ -67,13 +67,12 @@ test("the checker catches a broken lesson", () => {
 
 // ---------- Lesson map ----------
 
-test("the ELA map has 52 lessons per grade with valid links", () => {
-  for (const g of [6, 7, 8]) {
-    const grade = ELA_SKILLS.filter((s) => s.grade === g);
-    assert.equal(grade.length, 52);
-    assert.equal(grade.filter((s) => s.kind === "writing").length, 10);
-    assert.equal(grade.filter((s) => s.kind === "literature").length, 10);
-  }
+test("the ELA map covers every kind of lesson in each grade, with valid links", () => {
+  const count = (grade: number, kind?: string) => ELA_SKILLS.filter((s) => s.grade === grade && (!kind || s.kind === kind)).length;
+  assert.equal(count(6), 128);
+  assert.equal(count(6, "language"), 46);
+  for (const g of [7, 8]) assert.equal(count(g), 52);
+  for (const g of [6, 7, 8]) for (const kind of ["word_work", "reading", "sentence", "writing", "literature"]) assert.ok(count(g, kind) > 0, `grade ${g} ${kind}`);
   assert.equal(new Set(ELA_SKILLS.map((s) => s.id)).size, ELA_SKILLS.length, "ids are unique");
   for (const s of ELA_SKILLS) {
     for (const p of s.prereqs) assert.ok(ELA_SKILLS_BY_ID[p], `${s.id}: unknown prereq ${p}`);
@@ -87,4 +86,20 @@ test("the ELA map has 52 lessons per grade with valid links", () => {
   for (const s of ELA_SKILLS) if (s.unit) units.set(s.unit.id, [...(units.get(s.unit.id) ?? []), s.unit.order]);
   for (const [id, orders] of units) assert.deepEqual(orders, [1, 2, 3, 4, 5], `${id} texts in order`);
   assert.ok(elaNextGrade("e6.roots-see-say-write").includes("e7.roots-hear-call-turn"));
+});
+
+// ---------- Editing a paragraph ----------
+
+test("editing: each fix counts on its own, other correct fixes count, curly quotes don't matter", () => {
+  const edit: LanguageLesson["edit"] = {
+    intro: "Fix it.", paragraph: "It rained we ran. The dogs bowl isnt here.",
+    errors: [
+      { wrong: "rained we", right: "rained, so we", also: ["rained. We"], why: "x" },
+      { wrong: "dogs bowl", right: "dog's bowl", why: "x" },
+      { wrong: "isnt here", right: "isn't here", why: "x" },
+    ],
+  };
+  assert.deepEqual(editFixes(edit, edit.paragraph), [false, false, false]);
+  assert.deepEqual(editFixes(edit, "It rained. We ran. The dog’s bowl isnt here."), [true, true, false]);
+  assert.deepEqual(editFixes(edit, editCorrected(edit)), [true, true, true]);
 });

@@ -1,7 +1,7 @@
 // The shape of a pre-written ELA lesson (grades 6–8), built to LEARNING_ENGINE_SPEC.md section 7.2.
 // Shared by the browser (the reader), the server (grading) and the writing pipeline.
 //
-// Five kinds of lesson, each taught the way the spec's content router says (writing and literature below):
+// Six kinds of lesson, each taught the way the spec's content router says (writing, literature and language below):
 //   word_work  Latin/Greek roots and affixes: morphemes are facts for spaced review, and
 //              "break the word into parts and guess the meaning" is a procedure checked by
 //              confirming the meaning in a context sentence.
@@ -183,7 +183,26 @@ export interface LiteratureLesson extends LessonBase {
   written: WrittenTask;
 }
 
-export type ElaLesson = WordWorkLesson | ReadingLesson | SentenceLesson | WritingLesson | LiteratureLesson;
+/**
+ * Grammar, usage, punctuation and vocabulary skills. The spec rules out isolated drills (7.2), so
+ * each rule is taught for a reason a reader would notice, then used right away: students fix a real
+ * paragraph, build their own sentences and use the rule in a short piece of writing.
+ */
+export interface LanguageLesson extends LessonBase {
+  kind: "language";
+  /** The rule, and what goes wrong for a reader when it's broken. */
+  rule: { name: string; explain: string[]; why_it_matters: string };
+  /** Contrasting pairs: a weak or wrong version, a better one, and why. */
+  examples: { before: string; after: string; why: string }[];
+  practice: ElaQuestion[];
+  /** A paragraph with mistakes to fix. Each `wrong` appears once in the paragraph; `right` replaces it. */
+  edit: { intro: string; paragraph: string; errors: { wrong: string; right: string; also?: string[]; why: string }[] };
+  /** Build a sentence that uses the skill; the student compares with strong versions. */
+  build: { prompt: string; strong: string[]; hint: string }[];
+  written: WrittenTask;
+}
+
+export type ElaLesson = WordWorkLesson | ReadingLesson | SentenceLesson | WritingLesson | LiteratureLesson | LanguageLesson;
 
 // ---------- Checking answers ----------
 
@@ -203,6 +222,17 @@ export function feedbackForEla(q: ElaQuestion, response: string): string | null 
 }
 
 export const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
+
+const plain = (s: string) => s.replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
+
+/** For each mistake in an edit paragraph, whether the student's version fixes it. */
+export function editFixes(edit: LanguageLesson["edit"], text: string): boolean[] {
+  const t = plain(text);
+  return edit.errors.map((e) => [e.right, ...(e.also ?? [])].some((r) => t.includes(plain(r))));
+}
+
+/** The edit paragraph with every mistake fixed. */
+export const editCorrected = (edit: LanguageLesson["edit"]): string => edit.errors.reduce((p, e) => p.replace(e.wrong, () => e.right), edit.paragraph);
 
 /** Every auto-checked question in a lesson, labeled. */
 export function elaQuestions(l: ElaLesson): { label: string; q: ElaQuestion }[] {
@@ -285,6 +315,21 @@ export function elaLessonIssues(l: ElaLesson): string[] {
     need(l.practice.length >= 4, "sentence combining needs 4+ practice questions");
     need(l.combine.length >= 3, "sentence combining needs 3+ combine tasks");
     for (const c of l.combine) need(c.sentences.length >= 2 && c.strong.length >= 1, "each combine task needs 2+ sentences and a strong answer");
+  }
+  if (l.kind === "language") {
+    need(l.rule.explain.length >= 2 && !!l.rule.why_it_matters, "the rule needs 2+ explanation paragraphs and why it matters");
+    need(l.examples.length >= 3, "a language lesson needs 3+ before-and-after examples");
+    need(l.practice.length >= 6, "a language lesson needs 6+ practice questions");
+    need(l.edit.errors.length >= 3, "the edit paragraph needs 3+ mistakes");
+    need(!editFixes(l.edit, l.edit.paragraph).some(Boolean), "a mistake in the edit paragraph already counts as fixed (make right and also longer phrases)");
+    let p = l.edit.paragraph;
+    for (const e of l.edit.errors) {
+      need(l.edit.paragraph.split(e.wrong).length === 2, `edit: "${e.wrong}" must appear exactly once in the paragraph`);
+      need(p.includes(e.wrong), `edit: "${e.wrong}" overlaps another mistake`);
+      p = p.replace(e.wrong, () => e.right);
+    }
+    need(editFixes(l.edit, p).every(Boolean), "fixing every mistake must give a fully corrected paragraph");
+    need(l.build.length >= 2 && l.build.every((b) => b.strong.length >= 1), "a language lesson needs 2+ build tasks with strong answers");
   }
   if (l.kind === "writing") {
     need(l.strategy.steps.length >= 3 && l.strategy.steps.length <= 6, "a writing strategy has 3–6 steps");

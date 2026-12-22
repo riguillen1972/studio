@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ElaQuestionCard, type ElaAnswerEvent } from "./ela-question";
 import { WrittenTaskCard } from "./written-task";
-import { TEXT_STRUCTURES, type ElaLesson, type ElaQuestion, type LiteratureLesson, type ReadingLesson, type SentenceLesson, type WordWorkLesson, type WritingLesson } from "@/lib/ela/lesson";
+import { TEXT_STRUCTURES, editCorrected, editFixes, type ElaLesson, type ElaQuestion, type LanguageLesson, type LiteratureLesson, type ReadingLesson, type SentenceLesson, type WordWorkLesson, type WritingLesson } from "@/lib/ela/lesson";
 import { nextSupport, startSupport, type SupportLevel } from "@/lib/learning-engine";
 
 interface Ctx {
@@ -183,23 +183,24 @@ function highlight(text: string, words: string[]): React.ReactNode {
   return text.split(re).map((part, i) => (i % 2 ? <b key={i} className="text-primary">{part}</b> : part));
 }
 
-function CombineTask({ c, answerKey }: { c: SentenceLesson["combine"][number]; answerKey: boolean }) {
+/** Write one sentence, then compare with strong versions. `own` = the student makes it up rather than combining. */
+function CombineTask({ c, answerKey, own = false }: { c: SentenceLesson["combine"][number]; answerKey: boolean; own?: boolean }) {
   const [text, setText] = useState("");
   const [shown, setShown] = useState(answerKey);
   return (
     <div className="space-y-2 rounded-xl border-2 border-black/10 bg-white/60 p-4 dark:border-white/10 dark:bg-white/5">
-      <ul className="space-y-1 text-lg">{c.sentences.map((s) => <li key={s}>• {s}</li>)}</ul>
+      <ul className="space-y-1 text-lg">{c.sentences.map((s) => <li key={s}>{own ? s : `• ${s}`}</li>)}</ul>
       {!answerKey && (
-        <textarea value={text} onChange={(e) => setText(e.target.value)} rows={2} placeholder="Write one combined sentence"
-          className="w-full rounded-xl border border-input bg-background p-3 text-base" aria-label="Your combined sentence" />
+        <textarea value={text} onChange={(e) => setText(e.target.value)} rows={2} placeholder={own ? "Write your sentence" : "Write one combined sentence"}
+          className="w-full rounded-xl border border-input bg-background p-3 text-base" aria-label={own ? "Your sentence" : "Your combined sentence"} />
       )}
       {!shown && <p className="flex gap-2 text-sm text-muted-foreground"><Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" /> {c.hint}</p>}
       {!shown && <Button size="sm" disabled={text.trim().split(/\s+/).length < 4} onClick={() => setShown(true)}>Compare</Button>}
       {shown && (
         <div className="rounded-lg bg-green-500/10 p-3 text-sm">
-          <p className="font-semibold">{c.strong.length > 1 ? "Strong ways to combine them" : "A strong way to combine them"}</p>
+          <p className="font-semibold">{own ? "For example" : c.strong.length > 1 ? "Strong ways to combine them" : "A strong way to combine them"}</p>
           <ul className="mt-1 space-y-0.5">{c.strong.map((s) => <li key={s}>{s}</li>)}</ul>
-          {!answerKey && <p className="mt-1 text-muted-foreground">Other combinations can work too. Check: is it one complete sentence, and does it show how the ideas connect?</p>}
+          {!answerKey && <p className="mt-1 text-muted-foreground">{own ? "Yours will be different. Does it follow the rule from this lesson?" : "Other combinations can work too. Check: is it one complete sentence, and does it show how the ideas connect?"}</p>}
         </div>
       )}
     </div>
@@ -234,6 +235,77 @@ function sentencePages(l: SentenceLesson): Page[] {
       <div className="space-y-4">
         <H>Combine them yourself</H>
         {l.combine.map((c, i) => <CombineTask key={i} c={c} answerKey={ctx.answerKey} />)}
+      </div>
+    ) },
+    { id: "write", section: "Write", render: (ctx) => <WrittenTaskCard task={l.written} answerKey={ctx.answerKey} /> },
+  ];
+}
+
+/** Fix the mistakes in a paragraph; the app says how many are fixed and explains each one. */
+function EditTask({ edit, answerKey }: { edit: LanguageLesson["edit"]; answerKey: boolean }) {
+  const [text, setText] = useState(edit.paragraph);
+  const [checked, setChecked] = useState<boolean[] | null>(null);
+  const [shown, setShown] = useState(answerKey);
+  const fixed = checked?.filter(Boolean).length ?? 0;
+  const allFixed = fixed === edit.errors.length;
+  return (
+    <div className="space-y-3">
+      <p className="text-lg">{edit.intro}</p>
+      {answerKey ? <p className="rounded-xl border border-border p-3 text-lg leading-relaxed">{edit.paragraph}</p> : (
+        <textarea value={text} onChange={(e) => { setText(e.target.value); setChecked(null); }} rows={8} aria-label="Edit this paragraph"
+          className="w-full rounded-xl border border-input bg-background p-3 text-lg leading-relaxed" />
+      )}
+      {!answerKey && (
+        <div className="flex flex-wrap items-center gap-2">
+          <Button size="sm" onClick={() => setChecked(editFixes(edit, text))}>Check my edits</Button>
+          <Button size="sm" variant="ghost" onClick={() => { setText(edit.paragraph); setChecked(null); }}>Start over</Button>
+          {checked && !shown && <Button size="sm" variant="outline" onClick={() => setShown(true)}>Show the fixes</Button>}
+        </div>
+      )}
+      {checked && (
+        <p role="status" className={`rounded-lg p-3 text-sm ${allFixed ? "bg-green-500/10" : "bg-amber-500/10"}`}>
+          {allFixed ? `You fixed all ${edit.errors.length} mistakes!` : `You've fixed ${fixed} of ${edit.errors.length} mistakes. Reread the paragraph slowly and look for the rest.`}
+        </p>
+      )}
+      {(shown || allFixed) && (
+        <div className="space-y-2 rounded-lg bg-black/[0.03] p-3 text-sm dark:bg-white/5">
+          <p className="text-base">{editCorrected(edit)}</p>
+          <ul className="space-y-1">{edit.errors.map((e) => <li key={e.wrong}><s>{e.wrong}</s> → <b>{e.right}</b>. {e.why}</li>)}</ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function languagePages(l: LanguageLesson): Page[] {
+  return [
+    { id: "rule", section: "The rule", render: () => (
+      <div className="space-y-4">
+        <H>{l.rule.name}</H>
+        <div className="space-y-3 text-lg leading-relaxed">{l.rule.explain.map((p, i) => <p key={i}>{p}</p>)}</div>
+        <p className="rounded-lg bg-primary/5 p-3 text-base"><b>Why it matters:</b> {l.rule.why_it_matters}</p>
+      </div>
+    ) },
+    { id: "examples", section: "Watch how", render: (ctx) => (
+      <div className="space-y-4">
+        <H>Before and after</H>
+        {l.examples.map((e, i) => (
+          <div key={i} className="space-y-2 rounded-xl border border-border p-4">
+            <p className="text-base text-muted-foreground">{e.before}</p>
+            <Reveal label="How would you change it?" open={ctx.answerKey || i === 0}>
+              <p className="text-lg font-medium">{e.after}</p>
+              <p className="mt-1 text-sm text-muted-foreground">Why: {e.why}</p>
+            </Reveal>
+          </div>
+        ))}
+      </div>
+    ) },
+    { id: "practice", section: "Your turn", render: (ctx) => <div className="space-y-4"><H>Try it</H><Questions qs={l.practice} ctx={ctx} label="Practice" /></div> },
+    { id: "edit", section: "Fix it", render: (ctx) => <div className="space-y-4"><H>Be the editor</H><EditTask edit={l.edit} answerKey={ctx.answerKey} /></div> },
+    { id: "build", section: "Build it", render: (ctx) => (
+      <div className="space-y-4">
+        <H>Write your own sentences</H>
+        {l.build.map((b, i) => <CombineTask key={i} c={{ sentences: [b.prompt], strong: b.strong, hint: b.hint }} answerKey={ctx.answerKey} own />)}
       </div>
     ) },
     { id: "write", section: "Write", render: (ctx) => <WrittenTaskCard task={l.written} answerKey={ctx.answerKey} /> },
@@ -362,7 +434,7 @@ function literaturePages(l: LiteratureLesson): Page[] {
   ];
 }
 
-const KIND_LABEL: Record<ElaLesson["kind"], string> = { word_work: "Word work", reading: "Reading", sentence: "Sentence combining", writing: "Writing", literature: "Literature" };
+const KIND_LABEL: Record<ElaLesson["kind"], string> = { word_work: "Word work", reading: "Reading", sentence: "Sentence combining", writing: "Writing", literature: "Literature", language: "Grammar and usage" };
 
 /** An ELA lesson, one page at a time. Teachers can switch between the student view and the answer key. */
 export function ElaReader({ lesson, isTeacher, grade }: { lesson: ElaLesson; isTeacher: boolean; grade: number }) {
@@ -383,6 +455,7 @@ export function ElaReader({ lesson, isTeacher, grade }: { lesson: ElaLesson; isT
       : lesson.kind === "reading" ? readingPages(lesson)
       : lesson.kind === "writing" ? writingPages(lesson)
       : lesson.kind === "literature" ? literaturePages(lesson)
+      : lesson.kind === "language" ? languagePages(lesson)
       : sentencePages(lesson);
     const end: Page[] = lesson.faith ? [{ id: "faith", section: "Think about it", render: () => <p className="rounded-xl bg-amber-400/10 p-4 text-lg">{lesson.faith}</p> }] : [];
     return [start, ...body, ...end];

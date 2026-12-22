@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { BookText, Feather, Loader2, NotebookPen, PenLine, Puzzle } from "lucide-react";
+import { BookText, SpellCheck, Feather, Loader2, NotebookPen, PenLine, Puzzle } from "lucide-react";
 import { useAppState } from "@/components/app-state-provider";
 import { questFetch } from "@/components/quest/quest-api";
 import { ELA_FOR_STUDENTS } from "@/lib/ela/access";
@@ -48,7 +48,7 @@ export default function ElaPage() {
       <div>
         <h1 className="text-3xl font-semibold font-headline tracking-[-0.025em] sm:text-[2.5rem] sm:leading-[1.1]">ELA Lessons</h1>
         <p className="mt-2 text-muted-foreground">
-          Reading in topic sets, literature, writing, word work and sentence combining for grades 6–8.
+          Reading in topic sets, literature, writing, grammar, word work and sentence combining for grades 6–8.
           {role === "teacher" && " Students can't see these yet; you're previewing them."}
         </p>
       </div>
@@ -94,6 +94,12 @@ export default function ElaPage() {
           <section className="space-y-3">
             <h2 className="flex items-center gap-2 text-xl font-semibold"><PenLine className="h-5 w-5 text-primary" /> Writing</h2>
             <div className="grid gap-1.5 sm:grid-cols-2">{inGrade.filter((s) => s.kind === "writing").map((s) => <LessonLink key={s.id} s={s} written={written.has(s.id)} />)}</div>
+          </section>
+          <section className="space-y-3">
+            <h2 className="flex items-center gap-2 text-xl font-semibold"><SpellCheck className="h-5 w-5 text-primary" /> Grammar and usage</h2>
+            {inGrade.some((s) => s.kind === "language")
+              ? <div className="grid gap-1.5 sm:grid-cols-2">{inGrade.filter((s) => s.kind === "language").map((s) => <LessonLink key={s.id} s={s} written={written.has(s.id)} />)}</div>
+              : <p className="text-sm text-muted-foreground">Coming soon for grade {grade}.</p>}
           </section>
           <section className="space-y-3">
             <h2 className="flex items-center gap-2 text-xl font-semibold"><Puzzle className="h-5 w-5 text-primary" /> Word work</h2>
