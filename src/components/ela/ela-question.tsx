@@ -6,11 +6,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CheckCircle2, Lightbulb, XCircle } from "lucide-react";
 import { feedbackForEla, isRightEla, type ElaQuestion } from "@/lib/ela/lesson";
+import { ELA_MAX_TRIES, questionKey } from "@/lib/ela/results";
+import { useElaWork } from "./work-context";
 import { hintButtonBeforeMiss, hintsUpFront, type SupportLevel } from "@/lib/learning-engine";
 
-export const ELA_MAX_TRIES = 3;
-
-export interface ElaAnswerEvent { right: boolean; tries: number; done: boolean }
+export interface ElaAnswerEvent { right: boolean; tries: number; done: boolean; response: string }
 
 /**
  * One auto-checked ELA question. A wrong answer gets feedback that names the mistake when we know
@@ -24,10 +24,12 @@ export function ElaQuestionCard({ q, label, support = 1, answerKey, onResult }: 
   answerKey?: boolean;
   onResult?: (e: ElaAnswerEvent) => void;
 }) {
-  const [response, setResponse] = useState("");
-  const [tries, setTries] = useState(0);
-  const [right, setRight] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
+  const work = useElaWork();
+  const [tried, setTried] = useState<string[]>(() => work.saved.answers[questionKey(q)] ?? []);
+  const [response, setResponse] = useState(tried.at(-1) ?? "");
+  const tries = tried.length;
+  const right = tries > 0 && isRightEla(q, tried[tries - 1]);
+  const [message, setMessage] = useState<string | null>(tries === 0 ? null : right ? "You got this one." : tries >= ELA_MAX_TRIES ? "Not yet, and that's okay. Here's the answer and why." : "Not yet. Try again.");
   const [askedHints, setAskedHints] = useState(0);
   const supportAtFirstTry = useRef<SupportLevel | null>(null);
   const level = supportAtFirstTry.current ?? support;
@@ -38,18 +40,19 @@ export function ElaQuestionCard({ q, label, support = 1, answerKey, onResult }: 
     if (!value.trim() || done) return;
     if (supportAtFirstTry.current === null) supportAtFirstTry.current = support;
     const t = tries + 1;
-    setTries(t);
+    const all = [...tried, value];
+    setTried(all);
+    work.setAnswer(questionKey(q), all);
     if (isRightEla(q, value)) {
-      setRight(true);
       setMessage(t === 1 ? "That's right!" : "You stuck with it and got it!");
-      onResult?.({ right: true, tries: t, done: true });
+      onResult?.({ right: true, tries: t, done: true, response: value });
       return;
     }
     const known = feedbackForEla(q, value);
     const hint = q.hints[Math.min(t - 1, q.hints.length - 1)];
     if (!known) setAskedHints((h) => Math.max(h, hintsShown, Math.min(t, q.hints.length)));
     setMessage(t >= ELA_MAX_TRIES ? "Not yet, and that's okay. Here's the answer and why." : `Not yet. ${known ?? `Hint: ${hint}`}`);
-    onResult?.({ right: false, tries: t, done: t >= ELA_MAX_TRIES });
+    onResult?.({ right: false, tries: t, done: t >= ELA_MAX_TRIES, response: value });
   };
 
   const box = "space-y-3 rounded-xl border-2 border-black/10 bg-white/60 p-4 dark:border-white/10 dark:bg-white/5";

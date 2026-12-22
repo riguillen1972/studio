@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import Link from "next/link";
-import { BookText, SpellCheck, Feather, Loader2, NotebookPen, PenLine, Puzzle } from "lucide-react";
+import { ArrowRight, BookText, Brain, CheckCircle2, SpellCheck, Users, Feather, Loader2, NotebookPen, PenLine, Puzzle } from "lucide-react";
 import { useAppState } from "@/components/app-state-provider";
 import { questFetch } from "@/components/quest/quest-api";
 import { ELA_FOR_STUDENTS } from "@/lib/ela/access";
@@ -10,12 +10,19 @@ import { ELA_SKILLS, type ElaSkill } from "@/lib/ela/skills";
 
 const GRADES = [6, 7, 8] as const;
 
+interface MyResult { skill_id: string; answered: number; total: number; best_score: number | null }
+const MyResults = createContext<Map<string, MyResult>>(new Map());
+
 function LessonLink({ s, written }: { s: ElaSkill; written: boolean }) {
+  const mine = useContext(MyResults).get(s.id);
   const inner = (
     <span className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm transition-colors ${
       written ? "border-border bg-card hover:border-primary" : "border-dashed border-border text-muted-foreground"}`}>
       <span>{s.set ? `${s.set.order}. ` : s.unit ? `${s.unit.order}. ` : ""}{s.name}</span>
       {!written && <span className="shrink-0 text-xs">Coming soon</span>}
+      {written && mine && (mine.best_score !== null
+        ? <span className="flex shrink-0 items-center gap-1 text-xs font-medium"><CheckCircle2 className="h-3.5 w-3.5 text-green-600" /> {mine.best_score}%</span>
+        : <span className="shrink-0 text-xs text-muted-foreground">Started</span>)}
     </span>
   );
   return written ? <Link href={`/ela/${s.id}`}>{inner}</Link> : inner;
@@ -26,6 +33,7 @@ export default function ElaPage() {
   const { role } = useAppState();
   const [grade, setGrade] = useState<6 | 7 | 8>(6);
   const [written, setWritten] = useState<Set<string> | null>(null);
+  const [results, setResults] = useState<Map<string, MyResult>>(new Map());
   const [error, setError] = useState<string | null>(null);
   const allowed = role === "teacher" || (ELA_FOR_STUDENTS && role === "k12");
 
@@ -34,7 +42,12 @@ export default function ElaPage() {
     questFetch<{ ids: string[] }>("/api/ela/lessons")
       .then((r) => setWritten(new Set(r.ids)))
       .catch((e) => setError(e instanceof Error ? e.message : "Couldn't load the lessons."));
-  }, [allowed]);
+    if (role !== "teacher") {
+      questFetch<{ results: MyResult[] }>("/api/ela/results")
+        .then((r) => setResults(new Map(r.results.map((x) => [x.skill_id, x]))))
+        .catch(() => {});
+    }
+  }, [allowed, role]);
 
   if (role && !allowed) return <p className="text-muted-foreground">The ELA lessons aren&apos;t open to students yet.</p>;
 
@@ -44,6 +57,7 @@ export default function ElaPage() {
   const done = written ? inGrade.filter((s) => written.has(s.id)).length : 0;
 
   return (
+    <MyResults.Provider value={results}>
     <div className="mx-auto max-w-5xl space-y-6">
       <div>
         <h1 className="text-3xl font-semibold font-headline tracking-[-0.025em] sm:text-[2.5rem] sm:leading-[1.1]">ELA Lessons</h1>
@@ -51,6 +65,21 @@ export default function ElaPage() {
           Reading in topic sets, literature, writing, grammar, word work and sentence combining for grades 6–8.
           {role === "teacher" && " Students can't see these yet; you're previewing them."}
         </p>
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Link href="/ela/words" className="flex items-center gap-3 rounded-[1.125rem] border border-border bg-card p-4 transition-colors hover:border-primary">
+          <Brain className="h-6 w-6 shrink-0 text-primary" />
+          <span className="flex-1"><b className="block">Word Trainer</b><span className="text-sm text-muted-foreground">Practice words from the lessons until they stick.</span></span>
+          <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+        </Link>
+        {role === "teacher" && (
+          <Link href="/ela/class" className="flex items-center gap-3 rounded-[1.125rem] border border-border bg-card p-4 transition-colors hover:border-primary">
+            <Users className="h-6 w-6 shrink-0 text-primary" />
+            <span className="flex-1"><b className="block">Student work</b><span className="text-sm text-muted-foreground">Scores, writing and words for each class.</span></span>
+            <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+          </Link>
+        )}
       </div>
 
       <div className="inline-flex rounded-full bg-muted p-1" role="tablist">
@@ -112,5 +141,6 @@ export default function ElaPage() {
         </>
       )}
     </div>
+    </MyResults.Provider>
   );
 }

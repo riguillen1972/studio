@@ -1,13 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, BookOpen, Eye, Lightbulb } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Eye, Lightbulb } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ElaQuestionCard, type ElaAnswerEvent } from "./ela-question";
 import { WrittenTaskCard } from "./written-task";
 import { TEXT_STRUCTURES, editCorrected, editFixes, type ElaLesson, type ElaQuestion, type LanguageLesson, type LiteratureLesson, type ReadingLesson, type SentenceLesson, type WordWorkLesson, type WritingLesson } from "@/lib/ela/lesson";
+import { emptyWork, gradeElaWork, type ElaWork } from "@/lib/ela/results";
+import { ElaWorkContext, useElaWork, type ElaWorkApi } from "./work-context";
 import { nextSupport, startSupport, type SupportLevel } from "@/lib/learning-engine";
 
 interface Ctx {
@@ -84,7 +86,7 @@ function wordWorkPages(l: WordWorkLesson): Page[] {
     ) },
     { id: "practice", section: "Your turn", render: (ctx) => <div className="space-y-4"><H>Figure out the meaning</H><Questions qs={l.practice} ctx={ctx} label="Practice" /></div> },
     { id: "context", section: "In a sentence", render: (ctx) => <div className="space-y-4"><H>Use the words</H><Questions qs={l.in_context} ctx={ctx} label="Sentence" /></div> },
-    { id: "explain", section: "Explain", render: (ctx) => <WrittenTaskCard task={l.explain} answerKey={ctx.answerKey} /> },
+    { id: "explain", section: "Explain", render: (ctx) => <WrittenTaskCard task={l.explain} saveKey="explain" answerKey={ctx.answerKey} /> },
     { id: "review", section: "Remember", render: (ctx) => (
       <div className="space-y-4">
         <H>From memory</H>
@@ -151,7 +153,7 @@ function readingPages(l: ReadingLesson): Page[] {
         </div>
       </article>
     ) },
-    { id: "gist", section: "Gist", render: (ctx) => <WrittenTaskCard task={l.gist} answerKey={ctx.answerKey} /> },
+    { id: "gist", section: "Gist", render: (ctx) => <WrittenTaskCard task={l.gist} saveKey="gist" answerKey={ctx.answerKey} /> },
     { id: "monitor", section: "Does it make sense?", render: (ctx) => <MonitoringCheck l={l} answerKey={ctx.answerKey} /> },
     { id: "structure", section: "Structure", render: (ctx) => (
       <div className="space-y-4">
@@ -172,7 +174,7 @@ function readingPages(l: ReadingLesson): Page[] {
         <Questions qs={l.questions} ctx={ctx} label="Question" />
       </div>
     ) },
-    { id: "write", section: "Write", render: (ctx) => <WrittenTaskCard task={l.written} answerKey={ctx.answerKey} /> },
+    { id: "write", section: "Write", render: (ctx) => <WrittenTaskCard task={l.written} saveKey="written" answerKey={ctx.answerKey} /> },
   ];
 }
 
@@ -184,18 +186,19 @@ function highlight(text: string, words: string[]): React.ReactNode {
 }
 
 /** Write one sentence, then compare with strong versions. `own` = the student makes it up rather than combining. */
-function CombineTask({ c, answerKey, own = false }: { c: SentenceLesson["combine"][number]; answerKey: boolean; own?: boolean }) {
-  const [text, setText] = useState("");
-  const [shown, setShown] = useState(answerKey);
+function CombineTask({ c, saveKey, answerKey, own = false }: { c: SentenceLesson["combine"][number]; saveKey: string; answerKey: boolean; own?: boolean }) {
+  const work = useElaWork();
+  const [text, setText] = useState(work.saved.texts[saveKey]?.text ?? "");
+  const [shown, setShown] = useState(answerKey || (work.saved.texts[saveKey]?.done ?? false));
   return (
     <div className="space-y-2 rounded-xl border-2 border-black/10 bg-white/60 p-4 dark:border-white/10 dark:bg-white/5">
       <ul className="space-y-1 text-lg">{c.sentences.map((s) => <li key={s}>{own ? s : `• ${s}`}</li>)}</ul>
       {!answerKey && (
-        <textarea value={text} onChange={(e) => setText(e.target.value)} rows={2} placeholder={own ? "Write your sentence" : "Write one combined sentence"}
+        <textarea value={text} onChange={(e) => { setText(e.target.value); work.setText(saveKey, e.target.value, shown); }} rows={2} placeholder={own ? "Write your sentence" : "Write one combined sentence"}
           className="w-full rounded-xl border border-input bg-background p-3 text-base" aria-label={own ? "Your sentence" : "Your combined sentence"} />
       )}
       {!shown && <p className="flex gap-2 text-sm text-muted-foreground"><Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" /> {c.hint}</p>}
-      {!shown && <Button size="sm" disabled={text.trim().split(/\s+/).length < 4} onClick={() => setShown(true)}>Compare</Button>}
+      {!shown && <Button size="sm" disabled={text.trim().split(/\s+/).length < 4} onClick={() => { setShown(true); work.setText(saveKey, text, true); }}>Compare</Button>}
       {shown && (
         <div className="rounded-lg bg-green-500/10 p-3 text-sm">
           <p className="font-semibold">{own ? "For example" : c.strong.length > 1 ? "Strong ways to combine them" : "A strong way to combine them"}</p>
@@ -234,17 +237,19 @@ function sentencePages(l: SentenceLesson): Page[] {
     { id: "combine", section: "Combine", render: (ctx) => (
       <div className="space-y-4">
         <H>Combine them yourself</H>
-        {l.combine.map((c, i) => <CombineTask key={i} c={c} answerKey={ctx.answerKey} />)}
+        {l.combine.map((c, i) => <CombineTask key={i} c={c} saveKey={`combine-${i}`} answerKey={ctx.answerKey} />)}
       </div>
     ) },
-    { id: "write", section: "Write", render: (ctx) => <WrittenTaskCard task={l.written} answerKey={ctx.answerKey} /> },
+    { id: "write", section: "Write", render: (ctx) => <WrittenTaskCard task={l.written} saveKey="written" answerKey={ctx.answerKey} /> },
   ];
 }
 
 /** Fix the mistakes in a paragraph; the app says how many are fixed and explains each one. */
 function EditTask({ edit, answerKey }: { edit: LanguageLesson["edit"]; answerKey: boolean }) {
-  const [text, setText] = useState(edit.paragraph);
-  const [checked, setChecked] = useState<boolean[] | null>(null);
+  const work = useElaWork();
+  const before = work.saved.texts.edit;
+  const [text, setText] = useState(before?.text || edit.paragraph);
+  const [checked, setChecked] = useState<boolean[] | null>(before?.done ? editFixes(edit, before.text) : null);
   const [shown, setShown] = useState(answerKey);
   const fixed = checked?.filter(Boolean).length ?? 0;
   const allFixed = fixed === edit.errors.length;
@@ -252,13 +257,13 @@ function EditTask({ edit, answerKey }: { edit: LanguageLesson["edit"]; answerKey
     <div className="space-y-3">
       <p className="text-lg">{edit.intro}</p>
       {answerKey ? <p className="rounded-xl border border-border p-3 text-lg leading-relaxed">{edit.paragraph}</p> : (
-        <textarea value={text} onChange={(e) => { setText(e.target.value); setChecked(null); }} rows={8} aria-label="Edit this paragraph"
+        <textarea value={text} onChange={(e) => { setText(e.target.value); setChecked(null); work.setText("edit", e.target.value, false); }} rows={8} aria-label="Edit this paragraph"
           className="w-full rounded-xl border border-input bg-background p-3 text-lg leading-relaxed" />
       )}
       {!answerKey && (
         <div className="flex flex-wrap items-center gap-2">
-          <Button size="sm" onClick={() => setChecked(editFixes(edit, text))}>Check my edits</Button>
-          <Button size="sm" variant="ghost" onClick={() => { setText(edit.paragraph); setChecked(null); }}>Start over</Button>
+          <Button size="sm" onClick={() => { setChecked(editFixes(edit, text)); work.setText("edit", text, true); }}>Check my edits</Button>
+          <Button size="sm" variant="ghost" onClick={() => { setText(edit.paragraph); setChecked(null); work.setText("edit", edit.paragraph, false); }}>Start over</Button>
           {checked && !shown && <Button size="sm" variant="outline" onClick={() => setShown(true)}>Show the fixes</Button>}
         </div>
       )}
@@ -305,11 +310,17 @@ function languagePages(l: LanguageLesson): Page[] {
     { id: "build", section: "Build it", render: (ctx) => (
       <div className="space-y-4">
         <H>Write your own sentences</H>
-        {l.build.map((b, i) => <CombineTask key={i} c={{ sentences: [b.prompt], strong: b.strong, hint: b.hint }} answerKey={ctx.answerKey} own />)}
+        {l.build.map((b, i) => <CombineTask key={i} c={{ sentences: [b.prompt], strong: b.strong, hint: b.hint }} saveKey={`build-${i}`} answerKey={ctx.answerKey} own />)}
       </div>
     ) },
-    { id: "write", section: "Write", render: (ctx) => <WrittenTaskCard task={l.written} answerKey={ctx.answerKey} /> },
+    { id: "write", section: "Write", render: (ctx) => <WrittenTaskCard task={l.written} saveKey="written" answerKey={ctx.answerKey} /> },
   ];
+}
+
+function PlanBox({ saveKey, hint }: { saveKey: string; hint: string }) {
+  const work = useElaWork();
+  return <textarea rows={2} placeholder={hint} defaultValue={work.saved.texts[saveKey]?.text} onChange={(e) => work.setText(saveKey, e.target.value, false)}
+    className="w-full rounded-xl border border-input bg-background p-3 text-base" />;
 }
 
 function writingPages(l: WritingLesson): Page[] {
@@ -354,18 +365,18 @@ function writingPages(l: WritingLesson): Page[] {
       <div className="space-y-4">
         <H>Plan your own</H>
         <p className="whitespace-pre-line text-lg">{l.plan.prompt}</p>
-        {l.plan.boxes.map((b) => (
+        {l.plan.boxes.map((b, i) => (
           <label key={b.label} className="block space-y-1">
             <span className="text-sm font-semibold">{b.label}</span>
             {ctx.answerKey
               ? <span className="block text-sm text-muted-foreground">{b.hint}</span>
-              : <textarea rows={2} placeholder={b.hint} className="w-full rounded-xl border border-input bg-background p-3 text-base" />}
+              : <PlanBox saveKey={`plan-${i}`} hint={b.hint} />}
           </label>
         ))}
         {!ctx.answerKey && <p className="text-sm text-muted-foreground">Short notes are fine. You&apos;ll write the full piece on the next page.</p>}
       </div>
     ) },
-    { id: "draft", section: "Write", render: (ctx) => <WrittenTaskCard task={l.draft} answerKey={ctx.answerKey} /> },
+    { id: "draft", section: "Write", render: (ctx) => <WrittenTaskCard task={l.draft} saveKey="draft" answerKey={ctx.answerKey} /> },
     { id: "revise", section: "Revise", render: () => (
       <div className="space-y-4">
         <H>Reread and revise</H>
@@ -419,7 +430,7 @@ function literaturePages(l: LiteratureLesson): Page[] {
         )}
       </article>
     ) },
-    { id: "gist", section: "Gist", render: (ctx) => <WrittenTaskCard task={l.gist} answerKey={ctx.answerKey} /> },
+    { id: "gist", section: "Gist", render: (ctx) => <WrittenTaskCard task={l.gist} saveKey="gist" answerKey={ctx.answerKey} /> },
     { id: "questions", section: "Questions", render: (ctx) => (
       <div className="space-y-4">
         <H>Think about the text</H>
@@ -430,17 +441,91 @@ function literaturePages(l: LiteratureLesson): Page[] {
         <Questions qs={l.questions} ctx={ctx} label="Question" />
       </div>
     ) },
-    { id: "write", section: "Respond", render: (ctx) => <WrittenTaskCard task={l.written} answerKey={ctx.answerKey} /> },
+    { id: "write", section: "Respond", render: (ctx) => <WrittenTaskCard task={l.written} saveKey="written" answerKey={ctx.answerKey} /> },
   ];
 }
 
 const KIND_LABEL: Record<ElaLesson["kind"], string> = { word_work: "Word work", reading: "Reading", sentence: "Sentence combining", writing: "Writing", literature: "Literature", language: "Grammar and usage" };
 
-/** An ELA lesson, one page at a time. Teachers can switch between the student view and the answer key. */
-export function ElaReader({ lesson, isTeacher, grade }: { lesson: ElaLesson; isTeacher: boolean; grade: number }) {
+export interface ElaResult { score: number | null; best_score: number | null; attempts: number; completed_at: string | null }
+
+/** Wait this long after the last change before saving. */
+const SAVE_AFTER_MS = 1200;
+
+/**
+ * An ELA lesson, one page at a time. Teachers can switch between the student view and the answer key.
+ * With `onSave`, the student's answers and writing are saved as they go, and again if a save fails.
+ */
+export function ElaReader({ lesson, isTeacher, grade, saved, result: startResult, onSave, onRestart }: {
+  lesson: ElaLesson;
+  isTeacher: boolean;
+  grade: number;
+  saved?: ElaWork;
+  result?: ElaResult | null;
+  onSave?: (work: ElaWork) => Promise<ElaResult>;
+  onRestart?: () => Promise<void>;
+}) {
   const [page, setPage] = useState(0);
   const [answerKey, setAnswerKey] = useState(isTeacher);
   const [support, setSupport] = useState(startSupport);
+  const [work, setWork] = useState<ElaWork>(() => saved ?? emptyWork());
+  const [result, setResult] = useState<ElaResult | null>(startResult ?? null);
+  const [saving, setSaving] = useState<"idle" | "saving" | "saved" | "failed">("idle");
+
+  // The newest work and save function, for the timer and for saving when the page closes
+  const latest = useRef({ work, onSave });
+  latest.current = { work, onSave };
+  const sentWork = useRef(work);
+  const busy = useRef(false);
+  const closing = useRef(false);
+  const [restarting, setRestarting] = useState(false);
+  const save = useRef(async () => {
+    const { work: now, onSave: send } = latest.current;
+    if (!send || busy.current || now === sentWork.current) return;
+    busy.current = true;
+    setSaving("saving");
+    try {
+      setResult(await send(now));
+      sentWork.current = now;
+      setSaving(latest.current.work === now ? "saved" : "saving");
+    } catch {
+      setSaving("failed");
+    } finally {
+      busy.current = false;
+      // Changes made during the last save, when the page is already gone
+      if (closing.current && latest.current.work !== now) void save.current();
+    }
+  });
+  useEffect(() => {
+    if (!onSave || work === sentWork.current) return;
+    const run = () => { void save.current(); };
+    const first = setTimeout(run, saving === "failed" ? 5000 : SAVE_AFTER_MS);
+    // Try again until it's saved (a lost connection, or changes made during a save)
+    const again = setInterval(run, 5000);
+    return () => { clearTimeout(first); clearInterval(again); };
+  }, [work, onSave, saving]);
+  useEffect(() => {
+    const run = () => { if (document.visibilityState === "hidden") void save.current(); };
+    const saveNow = save.current;
+    document.addEventListener("visibilitychange", run);
+    closing.current = false;
+    return () => { closing.current = true; document.removeEventListener("visibilitychange", run); void saveNow(); };
+  }, []);
+
+  // Save first, so nothing from this round is sent after the new one starts
+  const restart = async () => {
+    setRestarting(true);
+    await save.current();
+    if (latest.current.work === sentWork.current) await onRestart?.();
+    setRestarting(false);
+  };
+
+  const api = useMemo<ElaWorkApi>(() => ({
+    saved: work,
+    setAnswer: (key, tried) => setWork((w) => ({ ...w, answers: { ...w.answers, [key]: tried } })),
+    setText: (key, text, done) => setWork((w) => ({ ...w, texts: { ...w.texts, [key]: { text, done } } })),
+  }), [work]);
+  const progress = onSave ? gradeElaWork(lesson, work) : null;
 
   const pages = useMemo(() => {
     const start: Page = { id: "start", section: "Start", render: () => (
@@ -465,7 +550,23 @@ export function ElaReader({ lesson, isTeacher, grade }: { lesson: ElaLesson; isT
   const go = (to: number) => { if (to >= 0 && to < pages.length) { setPage(to); window.scrollTo({ top: 0, behavior: "smooth" }); } };
 
   return (
+    <ElaWorkContext.Provider value={api}>
     <div className="mx-auto max-w-3xl space-y-6">
+      {progress && (
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
+          <span>{progress.answered} of {progress.total} questions answered</span>
+          <span role="status" className={saving === "failed" ? "font-medium text-destructive" : ""}>
+            {saving === "failed" ? "Not saved yet. Keep this page open; we'll keep trying." : saving === "saving" ? "Saving…" : saving === "saved" ? "Saved" : ""}
+          </span>
+        </div>
+      )}
+      {result?.completed_at && result.score !== null && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-green-500/10 p-4">
+          <p className="flex items-center gap-2"><CheckCircle2 className="h-5 w-5 shrink-0 text-green-600" />
+            <span><b>Lesson finished: {result.score}%</b>{result.best_score !== null && result.best_score > result.score ? ` (your best is ${result.best_score}%)` : ""}</span></p>
+          {onRestart && <Button size="sm" variant="outline" disabled={restarting} onClick={restart}>Try the questions again</Button>}
+        </div>
+      )}
       {isTeacher && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-primary/20 bg-primary/5 p-3 text-sm">
           <span><b>Teacher preview.</b> {answerKey ? "Showing answer keys and model answers." : "Showing what students see."}</span>
@@ -493,5 +594,6 @@ export function ElaReader({ lesson, isTeacher, grade }: { lesson: ElaLesson; isT
         <Button onClick={() => go(page + 1)} disabled={page === pages.length - 1}>Next <ArrowRight className="ml-1.5 h-4 w-4" /></Button>
       </div>
     </div>
+    </ElaWorkContext.Provider>
   );
 }
