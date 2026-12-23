@@ -77,6 +77,12 @@ test("every word makes a fair question of each kind", () => {
   }
 });
 
+test("words that share a meaning never show the same choice twice", () => {
+  const make = (word: string, meaning: string) => ({ word, meaning, sentences: [`We saw the ${word}.`], grade: 6, lesson: null });
+  const pool = [make("alpha", "a tall tree"), make("bravo", "a loud noise"), make("carol", "A loud noise"), make("delta", "a warm coat"), make("ember", "a deep hole")];
+  for (let i = 0; i < 200; i++) assert.equal(new Set(wordQuestion(pool[0], "meaning", pool).q.choices!.map((c) => c.toLowerCase())).size, 4);
+});
+
 test("academic words all fit their sentences", () => {
   assert.equal(academic.length, 40);
   assert.equal(new Set(academic.map((w) => w.word)).size, 40);

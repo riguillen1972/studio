@@ -274,7 +274,8 @@ const LITERATURE: ElaSkill[] = [
 /** Grammar, usage, punctuation and vocabulary skills, taught in use rather than by drills. */
 const language = (grade: 6 | 7 | 8, slug: string, name: string, standard: string, brief: string, prereqs: string[] = []): ElaSkill => ({
   id: `e${grade}.lang-${slug}`, grade, strand: "language", kind: "language", type: "procedure", name, standard, brief,
-  prereqs: prereqs.map((p) => `e${grade}.lang-${p}`),
+  // A bare name is a lesson in the same grade; a full id ("e6.lang-clauses") links to another grade
+  prereqs: prereqs.map((p) => (/^e[678]\./.test(p) ? p : `e${grade}.lang-${p}`)),
 });
 
 const LANGUAGE: ElaSkill[] = [
@@ -331,9 +332,92 @@ const LANGUAGE: ElaSkill[] = [
   language(6, "dictionary", "Using a dictionary and thesaurus", "L.6.4c, L.6.4d", "Finding pronunciation, part of speech and the right meaning; choosing a synonym that fits."),
   language(6, "formal-informal", "Formal and informal English", "L.6.1e, L.6.3b", "Matching word choice to the reader: a text to a friend, an email to a teacher, an essay.", ["connotation"]),
   language(6, "sentence-variety", "Varying your sentences", "L.6.3a", "Changing sentence lengths and openings so a paragraph sounds smooth.", ["clauses", "prepositional-phrases"]),
+  // Grade 7: phrases and clauses
+  language(7, "phrases-clauses", "Phrase or clause?", "L.7.1a", "A clause has a subject and a verb; a phrase doesn't. What each one adds to a sentence.", ["e6.lang-clauses"]),
+  language(7, "prepositional-jobs", "Prepositional phrases at work", "L.7.1a", "The same kind of phrase can describe a noun (the book on the shelf) or a verb (ran across the field); stacking phrases without confusing the reader.", ["phrases-clauses", "e6.lang-prepositional-phrases"]),
+  language(7, "appositives", "Appositives", "L.7.1a, L.7.2", "Renaming a noun right beside it; commas when the name is extra, none when it is needed to know which one.", ["phrases-clauses"]),
+  language(7, "adjective-clauses", "Clauses that describe nouns", "L.7.1a", "Who, whom, whose, which and that clauses, placed right after the noun they describe.", ["phrases-clauses"]),
+  language(7, "adverb-clauses", "Clauses that tell when, why and how", "L.7.1a", "After, because, unless, although, if: the relationship each one shows, and the comma when the clause comes first.", ["phrases-clauses"]),
+  language(7, "noun-clauses", "Clauses that act as nouns", "L.7.1a", "What she said, that he won, why it broke: clauses used as subjects and objects.", ["adjective-clauses"]),
+  language(7, "essential-clauses", "That or which?", "L.7.1a, L.7.2", "Needed and extra clauses: no commas around information that tells which one, commas around information that could be lifted out.", ["adjective-clauses"]),
+  language(7, "sentence-structures", "Simple, compound, complex, compound-complex", "L.7.1b", "Naming the four sentence structures by counting clauses, and choosing one that fits the idea.", ["adverb-clauses", "adjective-clauses"]),
+  language(7, "dangling-modifiers", "Dangling modifiers", "L.7.1c", "Opening phrases that describe the wrong thing (Walking home, the rain started) and two ways to fix them.", ["phrases-clauses", "e6.lang-misplaced-modifiers"]),
+  language(7, "two-way-modifiers", "Modifiers that point two ways", "L.7.1c", "A modifier between two things it could describe (Students who practice often improve); moving it so there is one meaning.", ["dangling-modifiers"]),
+  // Grade 7: joining sentences
+  language(7, "conjunctive-adverbs", "However, therefore, meanwhile", "L.7.1, L.7.2", "Joining two sentences with a semicolon and a word such as however; why a comma alone makes a comma splice; however in the middle of a sentence.", ["sentence-structures", "e6.lang-semicolons-colons"]),
+  language(7, "long-run-ons", "Run-ons in longer sentences", "L.7.1", "Finding where one complete thought ends in a long sentence, and choosing the best of several fixes.", ["conjunctive-adverbs", "e6.lang-run-ons"]),
+  language(7, "paired-conjunctions", "Not only… but also", "L.7.1", "Either/or, neither/nor, both/and, not only/but also: matching forms on both sides and the verb that follows.", ["e6.lang-conjunctions-interjections"]),
+  // Grade 7: verbs and agreement
+  language(7, "progressive-tenses", "Actions in progress", "L.7.1", "Is running, was running, will be running: when an ongoing form is clearer than a plain tense.", ["e6.lang-perfect-tenses"]),
+  language(7, "tense-shifts", "When to shift tenses", "L.7.1", "Fixing accidental tense shifts, and shifting on purpose to show an earlier or later time.", ["progressive-tenses"]),
+  language(7, "literary-present", "Writing about books in the present tense", "L.7.1, W.7.9a", "Events in a story are discussed in present tense (Maya decides); real history stays in past tense.", ["tense-shifts"]),
+  language(7, "agreement-interrupters", "Agreement in long sentences", "L.7.1", "Matching the verb to its subject when phrases and clauses come between them, or when the subject comes after the verb.", ["phrases-clauses", "e6.lang-tricky-agreement"]),
+  language(7, "agreement-indefinite", "All, some, none, each, few", "L.7.1", "Indefinite pronouns that are always singular, always plural, or depend on the noun that follows of.", ["agreement-interrupters"]),
+  language(7, "strong-verbs", "Verbs that carry the sentence", "L.7.3a", "Replacing weak verbs and hidden verbs (made a decision, gave an explanation) with one exact verb.", ["e6.lang-action-linking"]),
+  // Grade 7: pronouns
+  language(7, "who-whom", "Who or whom?", "L.7.1", "Who does the action, whom receives it; the he/him test, in questions and clauses.", ["adjective-clauses", "e6.lang-pronoun-case"]),
+  language(7, "pronouns-comparisons", "Pronouns after than and as", "L.7.1", "Taller than I (am), and pronouns beside a noun (we students, us students); finish the missing words to choose.", ["e6.lang-pronoun-case"]),
+  // Grade 7: punctuation and spelling
+  language(7, "coordinate-adjectives", "Commas between adjectives", "L.7.2a", "A comma between equal adjectives (a long, tiring day) but not in a big red barn: the and test and the swap test.", ["e6.lang-commas-series"]),
+  language(7, "too-many-commas", "Commas that don't belong", "L.7.2", "No comma between a subject and its verb, between two verbs, or before a needed clause.", ["essential-clauses"]),
+  language(7, "quoting-sources", "Punctuating quotations from a text", "L.7.2, W.7.8", "Fitting a quotation into your own sentence with a comma, a colon or no mark at all; where periods and commas go.", ["e6.lang-dialogue"]),
+  language(7, "hyphens", "Hyphens", "L.7.2", "Compound adjectives before a noun (a well-known singer), numbers and fractions, and none after -ly words.", ["coordinate-adjectives"]),
+  language(7, "capitals-tricky", "Tricky capital letters", "L.7.2", "Seasons, school subjects, directions and regions, family names, and titles before and after a name.", ["e6.lang-capitalization"]),
+  language(7, "spelling-tricky", "Words people often misspell", "L.7.2b", "Definitely, separate, necessary, occurred, rhythm, government: seeing the word parts and making a memory hook.", ["e6.lang-spelling"]),
+  language(7, "mixed-up-words", "More mixed-up words", "L.7.2b", "Lose/loose, principal/principle, complement/compliment, stationary/stationery, farther/further, fewer/less.", ["e6.lang-homophones"]),
+  // Grade 7: vocabulary and style
+  language(7, "context-clues", "Four kinds of context clues", "L.7.4a, L.7.4d", "Definition, example, contrast and cause-and-effect clues; checking a guess in the sentence and a dictionary."),
+  language(7, "multiple-meanings", "Words with many meanings", "L.7.4a, L.7.4c", "Charge, draft, current, issue: using the sentence and a dictionary entry to pick the right meaning.", ["context-clues"]),
+  language(7, "allusions", "Allusions", "L.7.5a", "References to myths, the Bible and well-known stories (an Achilles heel, a good Samaritan) and what each one adds.", ["e6.lang-similes-idioms"]),
+  language(7, "analogies", "Analogies", "L.7.5b", "Synonym, antonym, part/whole, function and degree relationships; building a bridge sentence to solve one.", ["e6.lang-word-relationships"]),
+  language(7, "connotation", "Words that lean positive or negative", "L.7.5c", "Refined, polite, diplomatic, condescending: choosing by feeling and strength, and spotting loaded words.", ["e6.lang-connotation"]),
+  language(7, "precise-words", "Precise and concise wording", "L.7.3a", "One exact word in place of several vague ones; cutting very, really, there is and repeated ideas.", ["strong-verbs"]),
+  language(7, "academic-words", "Words for discussing texts", "L.7.6, W.7.2d", "Claim, evidence, imply, convey, perspective, contrast: using academic words correctly in sentences.", ["context-clues"]),
+  language(7, "sentence-rhythm", "Long and short sentences", "L.7.3a", "Mixing the four sentence structures so a paragraph has rhythm and one idea stands out.", ["sentence-structures", "e6.lang-sentence-variety"]),
+  // Grade 8: verbals
+  language(8, "participles", "Participles as adjectives", "L.8.1a", "Verb forms that describe nouns (a cracked window, the barking dog) and the phrases built from them.", ["e7.lang-dangling-modifiers"]),
+  language(8, "gerunds", "Gerunds", "L.8.1a", "An -ing verb form used as a noun: subject, object, or after a preposition; gerund or participle?", ["participles"]),
+  language(8, "infinitives", "Infinitives", "L.8.1a", "To plus a verb used as a noun, adjective or adverb; to as a preposition is different.", ["gerunds"]),
+  language(8, "verbals-in-writing", "Choosing among verbals", "L.8.1a, L.8.3", "Telling the three verbals apart and using them to join ideas and vary openings.", ["infinitives"]),
+  // Grade 8: voice and mood
+  language(8, "active-voice", "Active voice for clear writing", "L.8.1b, L.8.3a", "Finding who does the action and making that the subject; what readers lose when the doer is missing.", ["e7.lang-strong-verbs"]),
+  language(8, "passive-purpose", "When passive voice works", "L.8.1b, L.8.3a", "Using passive voice when the doer is unknown or the receiver matters most, as in science reports.", ["active-voice"]),
+  language(8, "mood-basics", "Statements, commands and questions as moods", "L.8.1c", "Indicative, imperative and interrogative moods, and what each asks of a reader.", ["e6.lang-four-kinds"]),
+  language(8, "conditional", "If, would, could, might", "L.8.1c, L.8.3a", "The conditional mood: real and imagined possibilities, and no would in the if part.", ["mood-basics"]),
+  language(8, "subjunctive", "If I were you", "L.8.1c, L.8.3a", "The subjunctive for wishes, things that aren't true, and demands (I suggest that he arrive early).", ["conditional"]),
+  language(8, "voice-mood-shifts", "Shifts in voice and mood", "L.8.1d", "Fixing sentences that jump from active to passive or from a command to a statement.", ["subjunctive", "passive-purpose"]),
+  language(8, "tense-sequence", "Keeping time straight", "L.8.1", "Combining past, past perfect and future-in-the-past (said she would) in one passage.", ["e7.lang-tense-shifts"]),
+  // Grade 8: sentence craft
+  language(8, "parallel-lists", "Parallel lists and pairs", "L.8.1, L.8.3", "Same grammatical form in series, pairs and headings; hearing the item that doesn't match.", ["infinitives", "e7.lang-paired-conjunctions"]),
+  language(8, "faulty-comparisons", "Complete and logical comparisons", "L.8.1", "Comparing like things (Ohio's winters and Texas's, not Ohio's winters and Texas); any other, than and as.", ["parallel-lists"]),
+  language(8, "sentence-boundaries", "Fragments and run-ons in real drafts", "L.8.1", "Long fragments, comma splices and fused sentences in one draft, and when a fragment works on purpose in a story.", ["e7.lang-long-run-ons"]),
+  language(8, "subordination", "Main ideas and supporting ideas", "L.8.3, W.8.2c", "Putting the important idea in the independent clause and the background in a dependent one.", ["e7.lang-sentence-structures"]),
+  language(8, "emphasis", "Placing words for emphasis", "L.8.3", "Ending on the strongest word, using a short sentence after long ones, and repeating on purpose.", ["subordination"]),
+  language(8, "agreement-review", "Agreement that fools good writers", "L.8.1", "One of the students who…, the number of/a number of, titles, amounts and collective nouns.", ["e7.lang-agreement-indefinite"]),
+  language(8, "clear-pronouns", "Clear pronouns in complex sentences", "L.8.1", "Fixing unclear which, this and they in longer writing, and keeping person steady.", ["e7.lang-who-whom", "e6.lang-vague-pronouns"]),
+  // Grade 8: punctuation and spelling
+  language(8, "commas-pause", "Commas for a pause", "L.8.2a", "Commas for interrupters, contrast (not the red one), direct address and tag questions.", ["e7.lang-too-many-commas"]),
+  language(8, "dashes", "Dashes", "L.8.2a", "A dash for a sudden break or emphasis, a pair for an interruption, and how it differs from a hyphen, commas and parentheses.", ["commas-pause", "e6.lang-extra-information"]),
+  language(8, "ellipses", "Ellipses", "L.8.2a, L.8.2b", "Three dots for a pause or trailing thought, and to show words left out of a quotation.", ["dashes"]),
+  language(8, "fair-quoting", "Leaving words out fairly", "L.8.2b, W.8.8", "Shortening a quotation with an ellipsis and brackets without changing what the author meant.", ["ellipses", "e7.lang-quoting-sources"]),
+  language(8, "semicolon-lists", "Semicolons in complicated lists", "L.8.2", "Semicolons between items that already contain commas, and a review of semicolon or colon.", ["e7.lang-conjunctive-adverbs"]),
+  language(8, "spelling-families", "Spelling by word families", "L.8.2c", "Sign/signal, compete/competition, muscle/muscular: a related word reveals a silent or unclear letter.", ["e7.lang-spelling-tricky"]),
+  language(8, "usage-traps", "Usage traps", "L.8.1, L.8.2c", "Imply/infer, among/between, allusion/illusion, elicit/illicit, disinterested/uninterested, would have (not would of).", ["e7.lang-mixed-up-words"]),
+  // Grade 8: vocabulary and style
+  language(8, "verbal-irony", "Verbal irony", "L.8.5a", "Saying one thing and meaning another; how context signals irony, and irony versus a lie.", ["e7.lang-allusions"]),
+  language(8, "puns", "Puns and wordplay", "L.8.5a", "Jokes built on double meanings and sound-alikes, and explaining both meanings.", ["verbal-irony"]),
+  language(8, "extended-metaphors", "Metaphors that keep going", "L.8.5a", "Carrying one comparison through a paragraph and avoiding mixed metaphors.", ["e6.lang-similes-idioms"]),
+  language(8, "word-relationships", "How words shed light on each other", "L.8.5b", "Using contrasts, degrees and categories between words to sharpen the meaning of each.", ["e7.lang-analogies"]),
+  language(8, "connotation", "Denotation and connotation in arguments", "L.8.5c", "Bullheaded, willful, firm, persistent, resolute: how writers steer readers by choosing among near-synonyms.", ["e7.lang-connotation"]),
+  language(8, "loaded-language", "Loaded and fair language", "L.8.5c, RI.8.6", "Spotting exaggeration, name-calling and slanted words, and rewriting them fairly.", ["connotation"]),
+  language(8, "context-research", "Unknown words in hard texts", "L.8.4a, L.8.4c, L.8.4d", "Combining context, word parts and a dictionary, including the word's origin, to confirm a meaning.", ["e7.lang-context-clues"]),
+  language(8, "academic-verbs", "Verbs for explaining evidence", "L.8.6, W.8.2d", "Suggests, demonstrates, refutes, acknowledges, emphasizes: choosing a verb that says what the evidence does.", ["e7.lang-academic-words"]),
+  language(8, "wordy-nouns", "Turning nouns back into verbs", "L.8.3, W.8.2d", "The investigation of the cause was done by… becomes They investigated…: finding actions hidden in nouns.", ["active-voice"]),
+  language(8, "tone-audience", "Matching tone to audience", "L.8.3, W.8.1d", "Rewriting one message for a friend, a principal and a newspaper; keeping a formal tone from start to finish.", ["connotation", "e6.lang-formal-informal"]),
+  language(8, "editing-checklist", "Editing like a professional", "L.8.1, L.8.2, W.8.5", "Separate passes for sentences, verbs, pronouns, punctuation and spelling in one draft.", ["sentence-boundaries", "voice-mood-shifts"]),
 ];
 
-/** More Grade 6 topic sets and literature units. */
+/** More topic sets and literature units for each grade. */
 const MORE_READING: ElaSkill[] = [
   ...set(6, "solar-system", "Exploring the Solar System", "science", "RI.6.1, RI.6.2, RI.6.4, RI.6.5", [
     ["neighborhood", "Our cosmic neighborhood", "description", "The Sun, the eight planets, dwarf planets, asteroids and comets, and how far apart they are."],
@@ -376,6 +460,92 @@ const MORE_READING: ElaSkill[] = [
     ["time-capsule", "The Time Capsule", "drama", "plot", "An original short play in two scenes; how each scene moves the plot."],
     ["lighthouse", "The Light Goes Out", "drama", "mood_tone", "An original scene in a lighthouse during a storm; how sound, light and words build mood."],
     ["town-meeting", "The Town Meeting", "drama", "theme", "An original scene in which a town decides what to do with an empty lot; finding the theme."],
+  ]),
+  // ---------- Grade 7 ----------
+  ...set(7, "restless-earth", "The Restless Earth", "science", "RI.7.1, RI.7.2, RI.7.4, RI.7.5", [
+    ["wegener", "The man who moved continents", "narrative", "Alfred Wegener proposes continental drift in 1912; matching fossils and coastlines; why most geologists rejected it during his lifetime."],
+    ["plates", "Earth's moving plates", "description", "Crust and upper mantle broken into plates, how slowly they move, and the three kinds of boundaries."],
+    ["earthquakes", "Why the ground shakes", "cause_effect", "Stress builds along a fault, rock slips, seismic waves spread; undersea quakes and tsunamis."],
+    ["mountains-trenches", "Mountains and trenches", "compare_contrast", "Two continents colliding (the Himalayas) vs. an ocean plate sinking (deep-sea trenches)."],
+    ["safe-buildings", "Buildings that ride out earthquakes", "problem_solution", "Why stiff, brittle buildings fail; base isolators, cross-bracing, dampers and early warnings."],
+  ]),
+  ...set(7, "silk-road", "Along the Silk Road", "history", "RI.7.1, RI.7.3, RI.7.5, RI.7.6", [
+    ["routes", "A web of roads", "description", "Not one road but many linked routes from China to the Mediterranean; oasis towns, and most traders covering one stretch."],
+    ["silk", "From silkworm to silk", "sequence", "Eggs, mulberry leaves, cocoons, unwinding the thread and weaving; how long China guarded the method."],
+    ["desert", "Crossing the Taklamakan", "problem_solution", "Heat, cold, sandstorms and thirst; Bactrian camels, caravans, oases and caravanserais."],
+    ["land-sea", "Camels or ships?", "compare_contrast", "Overland caravans vs. Indian Ocean ships using the monsoon winds: speed, cargo, danger and cost."],
+    ["ideas", "More than silk", "cause_effect", "How trade spread religions, papermaking, foods, inventions and also disease."],
+  ]),
+  ...set(7, "ecosystems", "Webs of Life", "science", "RI.7.1, RI.7.2, RI.7.4, RI.7.5", [
+    ["food-web", "Who eats whom", "description", "Producers, consumers and decomposers, and how energy shrinks from one level to the next."],
+    ["fallen-log", "The second life of a fallen log", "sequence", "How insects, fungi and bacteria break down a tree over many years and return nutrients to the soil."],
+    ["sea-otters", "Otters, urchins and kelp", "cause_effect", "How losing and regaining sea otters changes kelp forests; keystone species."],
+    ["two-forests", "Tropical and temperate rain forests", "compare_contrast", "Temperature, rainfall, plants, soil and layers, such as the Amazon and Washington's Hoh Rain Forest."],
+    ["invaders", "Stopping unwelcome species", "problem_solution", "Zebra mussels in the Great Lakes: how they arrived, the harm they cause, and boat cleaning and ballast water rules."],
+  ]),
+  ...set(7, "renaissance-art", "Art of the Renaissance", "arts", "RI.7.1, RI.7.3, RI.7.5, RI.7.6", [
+    ["patrons", "The families who paid for art", "cause_effect", "How wealth from trade and banking in Florence, patrons such as the Medici, and the Church led to a burst of art."],
+    ["perspective", "Making flat walls look deep", "problem_solution", "Brunelleschi's experiments and Alberti's book; the horizon line and vanishing point."],
+    ["fresco", "Painting on wet plaster", "sequence", "Preparing the wall, transferring the drawing, one day's patch of plaster at a time."],
+    ["sistine", "Four years on a scaffold", "narrative", "Michelangelo paints the Sistine Chapel ceiling, 1508–1512, standing rather than lying down."],
+    ["leonardo-michelangelo", "Leonardo and Michelangelo", "compare_contrast", "Their training, interests, working habits and famous works."],
+  ]),
+  ...unit(7, "myths-legends", "Myths and Legends Reimagined", "RL.7.1, RL.7.2, RL.7.3", [
+    ["bridge-spirit", "The Spirit of the Stone Bridge", "myth", "theme", "An original legend about a bridge that asks each traveler for a truth; theme built from repeated events."],
+    ["sun-seeds", "The Seeds of the Sun", "myth", "character", "An original myth about a patient sister and an impatient brother who bring light to a dark valley; motives and consequences."],
+    ["two-kings", "The Two Kings and the River", "fable", "point_of_view", "An original fable in which two rulers tell opposite versions of one quarrel; comparing viewpoints."],
+    ["winter-gate", "The Winter Gate", "myth", "setting", "An original legend in a frozen mountain pass; how setting creates the conflict and shapes the choices."],
+    ["last-dragon", "The Last Dragon of Hollow Hill", "story", "mood_tone", "An original legend about a village that fears an old dragon; how word choice shifts the mood from fear to tenderness."],
+  ]),
+  ...unit(7, "mysteries", "Clues and Mysteries", "RL.7.1, RL.7.3, RL.7.4, RL.7.6", [
+    ["missing-trophy", "The Missing Trophy", "story", "plot", "An original school mystery; clues, a red herring and the solution."],
+    ["night-at-museum", "Footsteps in Gallery Nine", "story", "setting", "An original story during a supervised class sleepover at a museum; how place and time of night build suspense."],
+    ["unreliable", "What I Definitely Did Not Do", "story", "point_of_view", "An original comic story whose narrator leaves things out; noticing what a narrator won't admit."],
+    ["the-interview", "The Interview", "drama", "dialogue", "An original one-scene play: a student reporter questions three witnesses about a ruined mural; what each line reveals or hides."],
+    ["riddle-poem", "The Clockmaker's Riddle", "poem", "figurative_language", "An original rhyming riddle poem whose metaphors are clues to an object."],
+  ]),
+  // ---------- Grade 8 ----------
+  ...set(8, "stars", "Reading the Stars", "science", "RI.8.1, RI.8.2, RI.8.4, RI.8.5", [
+    ["light-years", "Looking back in time", "description", "Light-years, how far the nearest stars and galaxies are, and why we see distant objects as they used to be."],
+    ["star-life", "The life of a star", "sequence", "Nebula, protostar, main sequence, red giant, and white dwarf or supernova, depending on mass."],
+    ["black-holes", "When gravity wins", "cause_effect", "How the collapse of a massive star makes a black hole, and its effects on nearby gas, light and time."],
+    ["hubble-fix", "Fixing Hubble's blurry vision", "problem_solution", "The flawed mirror found after the 1990 launch and the December 1993 astronaut repair mission."],
+    ["hubble-webb", "Hubble and Webb", "compare_contrast", "Orbit, mirror size, kinds of light each sees, and what each does best."],
+  ]),
+  ...set(8, "civil-rights", "The Struggle for Civil Rights", "history", "RI.8.1, RI.8.3, RI.8.6, RI.8.9", [
+    ["plessy-brown", "Two Supreme Court cases", "compare_contrast", "Plessy v. Ferguson (1896) and Brown v. Board of Education (1954): the facts, the reasoning and the results."],
+    ["bus-boycott", "381 days in Montgomery", "cause_effect", "Rosa Parks's arrest in December 1955, the boycott, carpools, Browder v. Gayle and the end of bus segregation in the city."],
+    ["little-rock", "Nine students and a school", "narrative", "Little Rock Central High School, September 1957: the nine students, the crowd, the governor and the federal troops. Told with respect and without slurs."],
+    ["sit-ins", "Planning a sit-in", "sequence", "How students in Greensboro and Nashville trained, sat, stayed peaceful and won change in 1960."],
+    ["voting", "The right to vote", "problem_solution", "Literacy tests and poll taxes, the Selma marches of 1965 and the Voting Rights Act."],
+  ]),
+  ...set(8, "energy", "Powering the Future", "science", "RI.8.1, RI.8.2, RI.8.4, RI.8.8", [
+    ["greenhouse", "How the greenhouse effect works", "cause_effect", "How certain gases trap heat, why Earth needs some, and what happens as burning fossil fuels adds more. Science only, no politics."],
+    ["wind-turbine", "Inside a wind turbine", "description", "Blades, rotor, gearbox, generator and tower, and where turbines work best."],
+    ["solar-cell", "From sunlight to electricity", "sequence", "How light frees electrons in a silicon cell, and the path from panel to inverter to home."],
+    ["renewable", "Renewable and nonrenewable energy", "compare_contrast", "Supply, cost, reliability, pollution and land use, with fair treatment of the advantages of each."],
+    ["storage", "Saving energy for later", "problem_solution", "The Sun sets and wind calms; batteries, pumped-storage hydropower and connected grids, and the limits of each."],
+  ]),
+  ...set(8, "photography", "How Photography Changed What We See", "arts", "RI.8.1, RI.8.3, RI.8.5, RI.8.7", [
+    ["camera-obscura", "The dark room", "description", "How a pinhole projects an upside-down image, and how artists and scientists used the camera obscura."],
+    ["darkroom", "Developing a photograph", "sequence", "Exposing black-and-white film, then developer, stop bath, fixer, washing and printing."],
+    ["film-digital", "Film and digital cameras", "compare_contrast", "Silver crystals vs. a sensor's pixels: cost, speed, editing, storage and trust."],
+    ["lange", "Dorothea Lange stops the car", "narrative", "How Lange took the photograph known as Migrant Mother in Nipomo, California, in 1936, and Florence Owens Thompson's own view of it."],
+    ["yellowstone", "Pictures that helped make a park", "cause_effect", "William Henry Jackson's 1871 photographs and Thomas Moran's paintings help persuade Congress to protect Yellowstone in 1872."],
+  ]),
+  ...unit(8, "looking-ahead", "Looking Ahead: Science Fiction", "RL.8.1, RL.8.2, RL.8.3, RL.8.4", [
+    ["garden-ship", "The Gardener of Deck Twelve", "story", "setting", "An original story on a generation ship where one garden is failing; how an invented setting creates the conflict."],
+    ["robot-tutor", "A Question for Unit Nine", "story", "character", "An original story about a girl and a household robot that starts asking questions; how dialogue reveals character."],
+    ["memory-shop", "The Memory Shop", "story", "theme", "An original story in which people can trade away memories; theme developed through a hard choice."],
+    ["first-signal", "First Signal", "drama", "plot", "An original two-scene play at a radio telescope when a pattern arrives; tension, turning point and resolution."],
+    ["letter-to-mars", "Letter to a Town on Mars", "poem", "mood_tone", "An original free-verse poem from someone on Earth to a friend on Mars; how details create longing and hope."],
+  ]),
+  ...unit(8, "old-stories-new", "Old Stories, New Voices", "RL.8.1, RL.8.5, RL.8.6, RL.8.9", [
+    ["icarus-sister", "The Sister of Icarus", "myth", "point_of_view", "An original retelling of the Icarus myth by an invented sister; what a new narrator changes."],
+    ["prodigal", "The Long Road Home", "story", "theme", "An original modern story that echoes the parable of the prodigal son (Luke 15:11–32); how a new story draws on an old one."],
+    ["tortoise-rematch", "The Rematch", "fable", "mood_tone", "An original sequel to The Tortoise and the Hare; how humor and irony create the tone."],
+    ["trial-of-wolf", "The Trial of the Wolf", "drama", "dialogue", "An original courtroom comedy with a fairy-tale wolf; how questions and answers reveal bias and dramatic irony."],
+    ["penelope", "Penelope at the Loom", "poem", "figurative_language", "An original poem in Penelope's voice as she weaves and unweaves; weaving as an extended metaphor."],
   ]),
 ];
 

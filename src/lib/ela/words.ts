@@ -73,7 +73,13 @@ function shuffle<T>(xs: T[], random: () => number): T[] {
 function distractors(w: TrainerWord, pool: TrainerWord[], random: () => number): TrainerWord[] {
   const fair = shuffle(pool.filter((p) => p.word !== w.word && !tooClose(w, p)), random);
   const same = fair.filter((p) => posOf(p.meaning) === posOf(w.meaning));
-  return [...same, ...fair.filter((p) => !same.includes(p))].slice(0, 3);
+  // Two words can share a meaning, and the same choice must never show twice
+  const picked: TrainerWord[] = [];
+  for (const p of [...same, ...fair.filter((p) => !same.includes(p))]) {
+    if (picked.length === 3) break;
+    if (!picked.some((x) => x.word === p.word || x.meaning.toLowerCase() === p.meaning.toLowerCase())) picked.push(p);
+  }
+  return picked;
 }
 
 /** How a word is asked at each stage. */

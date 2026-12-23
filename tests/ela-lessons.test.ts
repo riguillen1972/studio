@@ -71,8 +71,9 @@ test("the ELA map covers every kind of lesson in each grade, with valid links", 
   const count = (grade: number, kind?: string) => ELA_SKILLS.filter((s) => s.grade === grade && (!kind || s.kind === kind)).length;
   assert.equal(count(6), 128);
   assert.equal(count(6, "language"), 46);
-  for (const g of [7, 8]) assert.equal(count(g), 52);
-  for (const g of [6, 7, 8]) for (const kind of ["word_work", "reading", "sentence", "writing", "literature"]) assert.ok(count(g, kind) > 0, `grade ${g} ${kind}`);
+  assert.equal(count(7), 118);
+  assert.equal(count(8), 118);
+  for (const g of [6, 7, 8]) for (const kind of ["word_work", "reading", "sentence", "writing", "literature", "language"]) assert.ok(count(g, kind) > 0, `grade ${g} ${kind}`);
   assert.equal(new Set(ELA_SKILLS.map((s) => s.id)).size, ELA_SKILLS.length, "ids are unique");
   for (const s of ELA_SKILLS) {
     for (const p of s.prereqs) assert.ok(ELA_SKILLS_BY_ID[p], `${s.id}: unknown prereq ${p}`);
