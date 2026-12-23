@@ -17,6 +17,7 @@ import { BookProblemCard, type ProblemEvent } from "./book-problem";
 import type { MentorMood } from "@/components/mentor/mentor-avatar";
 import type { LessonContent } from "@/lib/quest/lesson-types";
 import { fromShortLesson, WORKSHEET_LEVELS, type BookPart, type BookProblem, type TextbookLesson } from "@/lib/textbook-lesson";
+import { mixChoices } from "@/lib/choice-order";
 import { MENTORS_BY_ID } from "@/lib/mentors";
 import { gradesWorksheet } from "@/lib/textbook-grade";
 import { nextSupport, startSupport, type SupportLevel } from "@/lib/learning-engine";
@@ -52,7 +53,7 @@ interface Page {
   render: (ctx: PageContext) => React.ReactNode;
 }
 
-const problemText = (p: BookProblem) => p.question + (p.choices ? ` Choices: ${p.choices.join(", ")}.` : "");
+const problemText = (p: BookProblem) => p.question + (p.choices ? ` Choices: ${mixChoices(p.question, p.choices).join(", ")}.` : "");
 
 function PartRead({ part }: { part: BookPart }) {
   return (

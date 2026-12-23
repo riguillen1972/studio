@@ -3,6 +3,7 @@
 // it always matches what students read. Used by the teacher guide page and by the AI Teacher in a
 // Live Session.
 
+import { mixChoices } from "./choice-order";
 import { SKILLS_BY_ID } from "./quest/skills";
 import { allProblems, type BookProblem, type TextbookLesson, type WorksheetProblem } from "./textbook-lesson";
 
@@ -49,7 +50,7 @@ const plain = (s: string) => s.replace(/\*\*(.+?)\*\*/g, "$1").replace(/\s+/g, "
 const firstSentence = (s: string) => plain(s).match(/^.*?[.!?](\s|$)/)?.[0].trim() ?? plain(s);
 const keyItem = (label: string, p: BookProblem): AnswerKeyItem => ({
   label,
-  question: plain(p.question) + (p.choices ? ` (Choices: ${p.choices.join(" | ")})` : ""),
+  question: plain(p.question) + (p.choices ? ` (Choices: ${mixChoices(p.question, p.choices).join(" | ")})` : ""),
   answer: p.answer,
   solution: p.solution.map(plain),
 });

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CheckCircle2, Lightbulb, XCircle } from "lucide-react";
 import { feedbackForEla, isRightEla, type ElaQuestion } from "@/lib/ela/lesson";
+import { mixChoices } from "@/lib/choice-order";
 import { ELA_MAX_TRIES, questionKey } from "@/lib/ela/results";
 import { useElaWork } from "./work-context";
 import { hintButtonBeforeMiss, hintsUpFront, type SupportLevel } from "@/lib/learning-engine";
@@ -25,6 +26,7 @@ export function ElaQuestionCard({ q, label, support = 1, answerKey, onResult }: 
   onResult?: (e: ElaAnswerEvent) => void;
 }) {
   const work = useElaWork();
+  const choices = q.choices ? mixChoices(q.prompt, q.choices) : undefined;
   const [tried, setTried] = useState<string[]>(() => work.saved.answers[questionKey(q)] ?? []);
   const [response, setResponse] = useState(tried.at(-1) ?? "");
   const tries = tried.length;
@@ -62,7 +64,7 @@ export function ElaQuestionCard({ q, label, support = 1, answerKey, onResult }: 
       <div className={box}>
         {label && <p className="text-xs font-bold uppercase tracking-wide text-primary">{label}</p>}
         <p className="text-lg font-medium whitespace-pre-wrap">{q.prompt}</p>
-        {q.choices && <ul className="grid gap-1 text-sm sm:grid-cols-2">{q.choices.map((c) => <li key={c} className={`rounded-md border px-2 py-1 ${c === q.answer ? "border-green-500 bg-green-500/10 font-medium" : "border-black/10 dark:border-white/15"}`}>{c}</li>)}</ul>}
+        {choices && <ul className="grid gap-1 text-sm sm:grid-cols-2">{choices.map((c) => <li key={c} className={`rounded-md border px-2 py-1 ${c === q.answer ? "border-green-500 bg-green-500/10 font-medium" : "border-black/10 dark:border-white/15"}`}>{c}</li>)}</ul>}
         <details className="rounded-lg bg-black/[0.03] p-3 text-sm dark:bg-white/5">
           <summary className="cursor-pointer font-semibold">Answer key: {q.answer}{q.accept?.length ? ` (also accepted: ${q.accept.join(", ")})` : ""}</summary>
           <p className="mt-2">{q.explanation}</p>
@@ -84,7 +86,7 @@ export function ElaQuestionCard({ q, label, support = 1, answerKey, onResult }: 
 
       {q.kind === "multiple_choice" ? (
         <div className="grid gap-2 sm:grid-cols-2">
-          {q.choices?.map((c) => {
+          {choices?.map((c) => {
             const picked = response === c;
             const state = done && c === q.answer ? "right" : picked && message && !right ? "wrong" : "";
             return (
