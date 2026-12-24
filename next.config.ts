@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   // Hide the "N" badge Next.js shows in the corner while developing
   devIndicators: false,
+  // "preview" or "production" on Vercel, empty elsewhere; opens ELA to students on preview only (lib/ela/access.ts)
+  env: { NEXT_PUBLIC_DEPLOY_ENV: process.env.VERCEL_ENV ?? '' },
   // This project's own folder is the root (a stray package-lock.json in the home folder confused Next.js)
   turbopack: { root: __dirname },
   typescript: {

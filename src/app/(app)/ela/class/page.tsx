@@ -6,7 +6,7 @@ import { ArrowLeft, Loader2 } from "lucide-react";
 import { useAppState } from "@/components/app-state-provider";
 import { questFetch } from "@/components/quest/quest-api";
 import { ClassElaWork, type StudentEla, type WritingPiece } from "@/components/ela/class-work";
-import { ELA_FOR_STUDENTS } from "@/lib/ela/access";
+import { ELA_OPEN_TO_STUDENTS } from "@/lib/ela/access";
 
 /** For teachers: each class's ELA scores, writing and words. */
 export default function ElaClassPage() {
@@ -38,7 +38,7 @@ export default function ElaClassPage() {
     <div className="mx-auto max-w-4xl space-y-6">
       <Link href="/ela" className="inline-flex items-center gap-1 text-sm text-primary hover:underline"><ArrowLeft className="h-4 w-4" /> All ELA lessons</Link>
       <h1 className="text-3xl font-semibold font-headline tracking-[-0.025em] sm:text-[2.5rem] sm:leading-[1.1]">Student work</h1>
-      {!ELA_FOR_STUDENTS && <p className="rounded-xl border border-primary/20 bg-primary/5 p-3 text-sm">ELA isn&apos;t open to students yet, so there&apos;s no work to show. Scores and writing will appear here once it is.</p>}
+      {!ELA_OPEN_TO_STUDENTS && <p className="rounded-xl border border-primary/20 bg-primary/5 p-3 text-sm">ELA isn&apos;t open to students yet, so there&apos;s no work to show. Scores and writing will appear here once it is.</p>}
       {classes && classes.length > 1 && (
         <select value={classId ?? ""} onChange={(e) => setClassId(e.target.value)} aria-label="Class" className="rounded-xl border border-input bg-background px-3 py-2">
           {classes.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}

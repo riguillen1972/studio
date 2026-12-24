@@ -6,7 +6,7 @@ import { ArrowLeft, Loader2 } from "lucide-react";
 import { useAppState } from "@/components/app-state-provider";
 import { questFetch } from "@/components/quest/quest-api";
 import { ElaReader, type ElaResult } from "@/components/ela/ela-reader";
-import { ELA_FOR_STUDENTS } from "@/lib/ela/access";
+import { ELA_OPEN_TO_STUDENTS } from "@/lib/ela/access";
 import { ELA_SKILLS_BY_ID } from "@/lib/ela/skills";
 import type { ElaLesson } from "@/lib/ela/lesson";
 import type { ElaWork } from "@/lib/ela/results";
@@ -16,7 +16,7 @@ export default function ElaLessonPage({ params }: { params: Promise<{ skill: str
   const { skill: skillId } = use(params);
   const { role } = useAppState();
   const skill = ELA_SKILLS_BY_ID[skillId];
-  const allowed = role === "teacher" || (ELA_FOR_STUDENTS && role === "k12");
+  const allowed = role === "teacher" || (ELA_OPEN_TO_STUDENTS && role === "k12");
   const [lesson, setLesson] = useState<ElaLesson | null>(null);
   const [mine, setMine] = useState<{ work: ElaWork; result: ElaResult | null } | null>(null);
   const [round, setRound] = useState(0);

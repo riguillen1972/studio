@@ -6,7 +6,7 @@ import { ArrowLeft, Loader2 } from "lucide-react";
 import { useAppState } from "@/components/app-state-provider";
 import { questFetch } from "@/components/quest/quest-api";
 import { WordTrainer, type WordStats } from "@/components/ela/word-trainer";
-import { ELA_FOR_STUDENTS } from "@/lib/ela/access";
+import { ELA_OPEN_TO_STUDENTS } from "@/lib/ela/access";
 import type { WordQuestion } from "@/lib/ela/words";
 
 interface Session { grade: number; session: WordQuestion[]; stats: WordStats }
@@ -15,7 +15,7 @@ interface Session { grade: number; session: WordQuestion[]; stats: WordStats }
 export default function WordTrainerPage() {
   const { role } = useAppState();
   const isTeacher = role === "teacher";
-  const allowed = isTeacher || (ELA_FOR_STUDENTS && role === "k12");
+  const allowed = isTeacher || (ELA_OPEN_TO_STUDENTS && role === "k12");
   const [grade, setGrade] = useState(6);
   const [data, setData] = useState<Session | null>(null);
   const [round, setRound] = useState(0);

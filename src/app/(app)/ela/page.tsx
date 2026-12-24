@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, BookText, Brain, CheckCircle2, SpellCheck, Users, Feather, Loader2, NotebookPen, PenLine, Puzzle } from "lucide-react";
 import { useAppState } from "@/components/app-state-provider";
 import { questFetch } from "@/components/quest/quest-api";
-import { ELA_FOR_STUDENTS } from "@/lib/ela/access";
+import { ELA_OPEN_TO_STUDENTS } from "@/lib/ela/access";
 import { ELA_SKILLS, type ElaSkill } from "@/lib/ela/skills";
 
 const GRADES = [6, 7, 8] as const;
@@ -35,7 +35,7 @@ export default function ElaPage() {
   const [written, setWritten] = useState<Set<string> | null>(null);
   const [results, setResults] = useState<Map<string, MyResult>>(new Map());
   const [error, setError] = useState<string | null>(null);
-  const allowed = role === "teacher" || (ELA_FOR_STUDENTS && role === "k12");
+  const allowed = role === "teacher" || (ELA_OPEN_TO_STUDENTS && role === "k12");
 
   useEffect(() => {
     if (!allowed) return;
@@ -63,7 +63,7 @@ export default function ElaPage() {
         <h1 className="text-3xl font-semibold font-headline tracking-[-0.025em] sm:text-[2.5rem] sm:leading-[1.1]">ELA Lessons</h1>
         <p className="mt-2 text-muted-foreground">
           Reading in topic sets, literature, writing, grammar, word work and sentence combining for grades 6–8.
-          {role === "teacher" && " Students can't see these yet; you're previewing them."}
+          {role === "teacher" && (ELA_OPEN_TO_STUDENTS ? " Students can open these on this site." : " Students can't see these yet; you're previewing them.")}
         </p>
       </div>
 

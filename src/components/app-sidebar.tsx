@@ -1,7 +1,7 @@
 "use client";
 
 import { TEXTBOOK_FOR_STUDENTS } from "@/lib/textbook";
-import { ELA_FOR_STUDENTS } from "@/lib/ela/access";
+import { ELA_OPEN_TO_STUDENTS } from "@/lib/ela/access";
 
 import {
   BookOpen,
@@ -112,8 +112,8 @@ export function AppSidebar() {
       label: "Math Textbook",
       visibleTo: ['quest'],
     }] : []),
-    // Students see the ELA lessons only once they're opened to them (ELA_FOR_STUDENTS)
-    ...(ELA_FOR_STUDENTS ? [{
+    // Students see the ELA lessons only once they're opened to them (ELA_OPEN_TO_STUDENTS)
+    ...(ELA_OPEN_TO_STUDENTS ? [{
       href: "/ela",
       icon: BookText,
       label: "ELA Lessons",
