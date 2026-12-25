@@ -19,6 +19,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { SupportedModel } from "@/ai/genkit";
+import { SlidingPill, TypingDots } from "@/components/apple-motion";
 import { Markdown } from "@/components/markdown";
 import { MODEL_LABELS, toUsageModel } from "@/lib/plans";
 
@@ -173,8 +174,8 @@ export default function AITutor({ careerField }: { careerField?: string }) {
                         </AvatarFallback>
                     </Avatar>
                 )}
-                 <div className={`rounded-xl px-4 py-2.5 max-w-[80%] ${
-                    turn.role === 'ai' ? 'bg-muted rounded-bl-md' : 'bg-primary text-primary-foreground rounded-br-md'
+                 <div className={`bubble-in rounded-xl px-4 py-2.5 max-w-[80%] ${
+                    turn.role === 'ai' ? 'origin-bottom-left bg-muted rounded-bl-sm' : 'origin-bottom-right bg-primary text-primary-foreground rounded-br-sm'
                 }`}>
                     {turn.role === 'ai'
                       ? <Markdown className="text-[15px]">{turn.content}</Markdown>
@@ -196,8 +197,8 @@ export default function AITutor({ careerField }: { careerField?: string }) {
                             <Bot className="w-5 h-5"/>
                         </AvatarFallback>
                     </Avatar>
-                    <div className="rounded-xl rounded-bl-sm px-4 py-2.5 bg-muted">
-                        <Loader2 className="h-5 w-5 animate-spin" />
+                    <div className="bubble-in origin-bottom-left rounded-xl rounded-bl-sm px-4 py-2.5 bg-muted">
+                        <TypingDots />
                     </div>
                 </div>
             )}
@@ -212,23 +213,25 @@ export default function AITutor({ careerField }: { careerField?: string }) {
                 <div className="flex gap-1 rounded-full bg-muted p-1">
                     <Button
                         type="button"
-                        variant={mode === 'help' ? 'default' : 'ghost'}
+                        variant="ghost"
+                        aria-pressed={mode === 'help'}
                         onClick={() => setMode('help')}
                         size="sm"
-                        className="flex-1 rounded-full"
+                        className={`relative flex-1 rounded-full hover:bg-transparent ${mode === 'help' ? 'text-primary-foreground hover:text-primary-foreground' : ''}`}
                     >
-                        Help Mode
+                        {mode === 'help' && <SlidingPill id="tutor-mode" className="bg-primary" />}<span className="relative">Help Mode</span>
                     </Button>
                     <Button
                         type="button"
-                        variant={mode === 'research' ? 'default' : 'ghost'}
+                        variant="ghost"
+                        aria-pressed={mode === 'research'}
                         onClick={() => setMode('research')}
                         size="sm"
-                        className="flex-1 rounded-full"
+                        className={`relative flex-1 rounded-full hover:bg-transparent ${mode === 'research' ? 'text-primary-foreground hover:text-primary-foreground' : ''}`}
                         disabled={!researchModeAllowed}
                         title={researchModeAllowed ? undefined : "Research Mode is off for your class"}
                     >
-                        Research Mode
+                        {mode === 'research' && <SlidingPill id="tutor-mode" className="bg-primary" />}<span className="relative">Research Mode</span>
                     </Button>
                 </div>
                 {!researchModeAllowed && (

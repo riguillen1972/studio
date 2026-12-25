@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SKILLS_BY_ID, SKILL_CODES, TOPICS_BY_SECTION } from "@/lib/quest/skills";
+import { TypingDots } from "@/components/apple-motion";
 import { Markdown } from "@/components/markdown";
 import { useToast } from "@/hooks/use-toast";
 import { Bot, Loader2, Lock, Mic, MicOff, Play, Send, Square, Users, Volume2, VolumeX } from "lucide-react";
@@ -256,7 +257,7 @@ export function LiveSession({ tier, classes, contextPacks }: LiveSessionProps) {
               if (m.role === "class") {
                 return (
                   <div key={i} className="flex justify-end">
-                    <div className="rounded-lg p-3 max-w-[85%] bg-primary text-primary-foreground text-sm">
+                    <div className="bubble-in origin-bottom-right rounded-xl rounded-br-sm px-4 py-2.5 max-w-[85%] bg-primary text-primary-foreground text-sm">
                       <p className="whitespace-pre-wrap break-words">{m.text}</p>
                     </div>
                   </div>
@@ -266,7 +267,7 @@ export function LiveSession({ tier, classes, contextPacks }: LiveSessionProps) {
               const isSpeaking = voice.speakingTurn === turn;
               return (
                 <div key={i} className="flex items-start gap-2">
-                  <div className="rounded-xl rounded-bl-sm px-4 py-2.5 max-w-[85%] bg-muted text-base">
+                  <div className="bubble-in origin-bottom-left rounded-xl rounded-bl-sm px-4 py-2.5 max-w-[85%] bg-muted text-base">
                     <Markdown>{m.text}</Markdown>
                   </div>
                   <Button
@@ -285,7 +286,7 @@ export function LiveSession({ tier, classes, contextPacks }: LiveSessionProps) {
           })()}
           {isSending && (
             <div className="flex">
-              <div className="rounded-xl rounded-bl-sm px-4 py-2.5 bg-muted"><Loader2 className="h-5 w-5 animate-spin" /></div>
+              <div className="bubble-in origin-bottom-left rounded-xl rounded-bl-sm px-4 py-2.5 bg-muted"><TypingDots /></div>
             </div>
           )}
           <div ref={bottomRef} />

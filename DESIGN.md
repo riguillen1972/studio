@@ -286,6 +286,15 @@ Where Study Buddy AI differs, these rules win:
 - **The one product shadow** (`shadow-product`) is only for the sample tutor chat on the home page.
 - **The math textbook's book page** keeps its own paper look.
 
+## Movement
+
+The guide below doesn't cover animation, so these are our own rules. The pieces are in `src/components/apple-motion.tsx`.
+
+- Movement has one curve: a quick start and a long, soft landing (`APPLE_EASE`). Nothing bounces around or loops for decoration.
+- Big scroll effects are for the home page only. Inside the app, movement is short and explains something: a page arriving, a message arriving, a switch sliding.
+- Never make a student wait for an animation before they can read or answer.
+- Always respect the device's "Reduce motion" setting.
+
 ## Overview
 
 Apple's web presence is a masterclass in **reverent product photography framed by near-invisible UI**. Every page is a stack of edge-to-edge product "tiles" — alternating light and dark canvases, each centered on a hero headline, a one-line tagline, two tiny blue pill CTAs, and an impossibly crisp product render. Nothing competes with the product. Typography is confident but quiet; color is either pure white, an off-white parchment, or a near-black tile; interactive elements are a single, quiet blue.

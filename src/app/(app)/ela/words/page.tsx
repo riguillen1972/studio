@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Loader2 } from "lucide-react";
+import { SlidingPill } from "@/components/apple-motion";
 import { useAppState } from "@/components/app-state-provider";
 import { questFetch } from "@/components/quest/quest-api";
 import { WordTrainer, type WordStats } from "@/components/ela/word-trainer";
@@ -48,7 +49,7 @@ export default function WordTrainerPage() {
           <div className="inline-flex rounded-full bg-muted p-1" role="tablist">
             {[6, 7, 8].map((g) => (
               <button key={g} type="button" role="tab" aria-selected={g === grade} onClick={() => setGrade(g)}
-                className={`rounded-full px-3 py-1 font-medium transition-colors ${g === grade ? "bg-card shadow-sm" : "text-muted-foreground"}`}>Grade {g}</button>
+                className={`relative rounded-full px-3 py-1 font-medium transition-colors ${g === grade ? "" : "text-muted-foreground"}`}>{g === grade && <SlidingPill id="words-grade" className="bg-card" />}<span className="relative">Grade {g}</span></button>
             ))}
           </div>
         </div>

@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BookText, Brain, CheckCircle2, SpellCheck, Users, Feather, Loader2, NotebookPen, PenLine, Puzzle } from "lucide-react";
+import { SlidingPill } from "@/components/apple-motion";
 import { useAppState } from "@/components/app-state-provider";
 import { questFetch } from "@/components/quest/quest-api";
 import { ELA_OPEN_TO_STUDENTS } from "@/lib/ela/access";
@@ -85,8 +86,8 @@ export default function ElaPage() {
       <div className="inline-flex rounded-full bg-muted p-1" role="tablist">
         {GRADES.map((g) => (
           <button key={g} type="button" role="tab" aria-selected={g === grade} onClick={() => setGrade(g)}
-            className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${g === grade ? "bg-card shadow-sm" : "text-muted-foreground"}`}>
-            Grade {g}
+            className={`relative rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${g === grade ? "" : "text-muted-foreground"}`}>
+            {g === grade && <SlidingPill id="ela-grade" className="bg-card" />}<span className="relative">Grade {g}</span>
           </button>
         ))}
       </div>

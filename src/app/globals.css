@@ -142,6 +142,23 @@ body {
   }
 }
 
+/* Movement (DESIGN.md) */
+@keyframes bubble-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.94); }
+}
+@keyframes typing-dot {
+  0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+.bubble-in { animation: bubble-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.typing-dot { animation: typing-dot 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bubble-in, .typing-dot, .blob-shape, .animate-bounce-subtle { animation: none; }
+}
+
 @keyframes blob-morph {
     0% { border-radius: 47% 53% 70% 30% / 30% 43% 57% 70%; }
     50% { border-radius: 30% 70% 40% 60% / 60% 30% 70% 40%; }

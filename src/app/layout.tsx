@@ -3,6 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 import { SupabaseAuthProvider } from "@/lib/supabase/auth-provider";
 import { ThemeProvider } from "@/components/theme-provider";
+import { MotionProvider } from "@/components/apple-motion";
 
 // Pinch-to-zoom stays enabled for students with low vision
 export const viewport: Viewport = {
@@ -24,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -36,7 +37,7 @@ export default function RootLayout({
       <body className="font-body antialiased">
         <SupabaseAuthProvider>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-            {children}
+            <MotionProvider>{children}</MotionProvider>
           </ThemeProvider>
         </SupabaseAuthProvider>
         <Toaster />

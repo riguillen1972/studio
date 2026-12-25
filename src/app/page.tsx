@@ -3,11 +3,12 @@
 import Link from 'next/link';
 import { Bot, Sparkles, BookOpen, Brain, Zap, GraduationCap, Shield, Check } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { APPLE_EASE, ChatDemo, RiseWords, ScrollGrow, ScrollLitText, ScrollOpen } from '@/components/apple-motion';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { useAuth } from '@/lib/supabase/auth-provider';
 import { PLANS, TEACHER_MAX, TEACHER_AVATAR_FEATURE, AI_TOOL_COUNT } from '@/lib/plans';
 
-const fadeUp = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.25, 0.1, 0.25, 1] as const } } };
+const fadeUp = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: APPLE_EASE } } };
 const stagger = { visible: { transition: { staggerChildren: 0.1 } } };
 
 const features = [
@@ -61,10 +62,10 @@ export default function LandingPage() {
       </div>
 
       {/* Hero */}
-      <motion.section className="bg-card px-6 pb-20 pt-16 text-center md:pt-20" initial="hidden" animate="visible" variants={stagger}>
-        <motion.h1 variants={fadeUp} className="mx-auto max-w-4xl text-[34px] font-semibold leading-[1.07] tracking-[-0.015em] sm:text-[40px] lg:text-[56px]">
-          <span className="inline-block">Learn smarter.</span> <span className="inline-block">Not harder.</span>
-        </motion.h1>
+      <motion.section className="bg-card px-6 pb-20 pt-16 text-center md:pt-20" initial="hidden" animate="visible" variants={{ visible: { transition: { delayChildren: 0.45, staggerChildren: 0.12 } } }}>
+        <h1 className="mx-auto max-w-4xl text-[34px] font-semibold leading-[1.07] tracking-[-0.015em] sm:text-[40px] lg:text-[56px]">
+          <span className="inline-block"><RiseWords text="Learn smarter." /></span> <span className="inline-block"><RiseWords text="Not harder." delay={0.25} /></span>
+        </h1>
         <motion.p variants={fadeUp} className={`mx-auto max-w-2xl ${TILE_LEAD}`}>
           An AI tutor, homework coach and study toolkit in one place. It gives hints, never just answers.
         </motion.p>
@@ -75,22 +76,22 @@ export default function LandingPage() {
 
         {/* Product preview: a tutor conversation */}
         <motion.div variants={fadeUp} className="mx-auto mt-14 max-w-3xl">
-          <div className="rounded-xl bg-background p-2 shadow-product">
+          <ScrollGrow className="rounded-xl bg-background p-2 shadow-product">
             <div className="rounded-lg bg-card p-6 text-left md:p-8">
               <div className="mb-6 flex items-center gap-1.5">
                 <span className="text-sm font-semibold text-muted-foreground">AI Tutor</span>
               </div>
-              <div className="space-y-4 text-[17px] leading-[1.47]">
-                <div className="ml-auto w-fit max-w-[80%] rounded-xl rounded-br-sm bg-[#0066cc] px-4 py-2.5 text-white">Why do plants need sunlight?</div>
-                <div className="w-fit max-w-[85%] rounded-xl rounded-bl-sm bg-muted px-4 py-2.5">
-                  Great question! Plants use sunlight to make their own food in a process called <b>photosynthesis</b>. What do you think the plant does with the food it makes?
-                </div>
-                <div className="ml-auto w-fit max-w-[80%] rounded-xl rounded-br-sm bg-[#0066cc] px-4 py-2.5 text-white">It uses it to grow?</div>
-              </div>
+              <ChatDemo />
             </div>
-          </div>
+          </ScrollGrow>
         </motion.div>
       </motion.section>
+
+      {/* One sentence that lights up with the scroll */}
+      <section className="bg-card px-6">
+        <ScrollLitText className="mx-auto max-w-[980px] text-balance text-center text-[34px] font-semibold leading-[1.15] tracking-[-0.015em] md:text-[56px] md:leading-[1.1]"
+          text="Stuck on a problem? Get a hint, not the answer. Then a question that gets you thinking. And the moment it clicks is all yours." />
+      </section>
 
       {/* Features */}
       <section id="features" className="scroll-mt-[52px] px-6 py-20">
@@ -109,12 +110,14 @@ export default function LandingPage() {
       </section>
 
       {/* Dark tile: teachers */}
-      <section id="teachers" className="scroll-mt-[52px] bg-[#272729] px-6 py-20 text-center text-white">
+      <section id="teachers" className="scroll-mt-[52px]">
+        <ScrollOpen className="bg-[#272729] px-6 py-24 text-center text-white">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
           <motion.h2 variants={fadeUp} className={TILE_TITLE}>Made for teachers, too.</motion.h2>
           <motion.p variants={fadeUp} className={`mx-auto max-w-2xl text-[#cccccc] ${TILE_LEAD}`}>See how your students are doing, set AI limits and manage class codes in one place.</motion.p>
           <motion.div variants={fadeUp} className="mt-7"><Link href="/login?action=signup" className={PILL_BLUE}>Get started</Link></motion.div>
         </motion.div>
+        </ScrollOpen>
       </section>
 
       {/* Pricing */}
