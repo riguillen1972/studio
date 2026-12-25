@@ -460,9 +460,9 @@ function ProfileContent() {
 
         <div className="space-y-8">
              <Card className="text-center overflow-hidden">
-                <div className="h-20 bg-gradient-to-r from-primary/20 via-accent/20 to-primary/20" />
+                <div className="h-20 bg-muted" />
                 <CardContent className="p-6 -mt-12">
-                    <Avatar className="h-24 w-24 mx-auto mb-4 border-4 border-background shadow-lg ring-2 ring-primary/30">
+                    <Avatar className="h-24 w-24 mx-auto mb-4 border-4 border-background ">
                         <AvatarFallback className="bg-primary/10 text-primary text-2xl font-bold">{displayName?.charAt(0)?.toUpperCase() || 'U'}</AvatarFallback>
                     </Avatar>
                     <h2 className="text-xl font-semibold font-headline">{displayName}</h2>
@@ -563,7 +563,7 @@ function ProfileContent() {
                 key={planKey}
                 className={cn(
                   "flex flex-col relative transition-all duration-200",
-                  plan.highlighted && "border-primary shadow-lg shadow-primary/10",
+                  plan.highlighted && "border-2 border-primary",
                   isCurrentPlan && "ring-2 ring-primary"
                 )}
               >

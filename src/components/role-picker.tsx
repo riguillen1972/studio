@@ -58,7 +58,7 @@ export function RolePicker() {
     <div className="min-h-screen bg-background text-foreground flex flex-col items-center py-12 px-4">
       <div className="w-full max-w-lg flex flex-col items-center space-y-8">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-[0.7rem] bg-foreground text-background"><GraduationCap size={20} /></span>
+          <span className="flex h-9 w-9 items-center justify-center rounded-md bg-foreground text-background"><GraduationCap size={20} /></span>
           <h1 className="text-xl font-semibold">Study Buddy AI</h1>
         </div>
 

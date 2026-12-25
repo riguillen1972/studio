@@ -202,7 +202,7 @@ export function LiveSession({ tier, classes, contextPacks }: LiveSessionProps) {
     return (
       <Card>
         <CardHeader className="text-center">
-          <div className="mx-auto w-12 h-12 rounded-[0.9rem] bg-primary/10 flex items-center justify-center mb-2">
+          <div className="mx-auto w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-2">
             <Lock className="w-6 h-6 text-primary" />
           </div>
           <CardTitle className="text-2xl">Live AI Teacher Sessions</CardTitle>
@@ -266,7 +266,7 @@ export function LiveSession({ tier, classes, contextPacks }: LiveSessionProps) {
               const isSpeaking = voice.speakingTurn === turn;
               return (
                 <div key={i} className="flex items-start gap-2">
-                  <div className="rounded-[1.25rem] rounded-bl-md px-4 py-2.5 max-w-[85%] bg-muted text-base">
+                  <div className="rounded-xl rounded-bl-sm px-4 py-2.5 max-w-[85%] bg-muted text-base">
                     <Markdown>{m.text}</Markdown>
                   </div>
                   <Button
@@ -285,7 +285,7 @@ export function LiveSession({ tier, classes, contextPacks }: LiveSessionProps) {
           })()}
           {isSending && (
             <div className="flex">
-              <div className="rounded-[1.25rem] rounded-bl-md px-4 py-2.5 bg-muted"><Loader2 className="h-5 w-5 animate-spin" /></div>
+              <div className="rounded-xl rounded-bl-sm px-4 py-2.5 bg-muted"><Loader2 className="h-5 w-5 animate-spin" /></div>
             </div>
           )}
           <div ref={bottomRef} />

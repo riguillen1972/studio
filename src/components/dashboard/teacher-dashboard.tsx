@@ -322,7 +322,7 @@ export function TeacherDashboard({ user, tier }: TeacherDashboardProps) {
 
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                     {classes.length === 0 ? (
-                        <div className="col-span-full py-12 text-center text-muted-foreground border rounded-[1.125rem] border-dashed">
+                        <div className="col-span-full py-12 text-center text-muted-foreground border rounded-xl border-dashed">
                             <Users className="mx-auto h-12 w-12 mb-4 opacity-50" />
                             <p>You haven't created any classes yet.</p>
                         </div>
@@ -509,7 +509,7 @@ export function TeacherDashboard({ user, tier }: TeacherDashboardProps) {
 
                         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                             {contextPacks.length === 0 ? (
-                                <div className="col-span-full py-12 text-center text-muted-foreground border rounded-[1.125rem] border-dashed">
+                                <div className="col-span-full py-12 text-center text-muted-foreground border rounded-xl border-dashed">
                                     <BookOpen className="mx-auto h-12 w-12 mb-4 opacity-50" />
                                     <p>No context packs uploaded yet.</p>
                                 </div>

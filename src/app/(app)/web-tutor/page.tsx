@@ -135,7 +135,7 @@ export default function WebTutorPage() {
         </header>
         <Card className="max-w-lg mx-auto text-center">
           <CardContent className="p-8 flex flex-col items-center gap-4">
-            <div className="h-16 w-16 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
+            <div className="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center">
               <Lock className="h-8 w-8 text-primary" />
             </div>
             <h2 className="text-xl font-semibold font-headline">Max Tier Feature</h2>
@@ -191,7 +191,7 @@ export default function WebTutorPage() {
             <Button 
               type="button" 
               onClick={() => setShowAskPanel(true)} 
-              className="h-10 shrink-0 gap-2 bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 animate-bounce-subtle shadow-md"
+              className="h-10 shrink-0 gap-2"
             >
               <MessageCircleQuestion className="h-4 w-4" />
               Ask AI

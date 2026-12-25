@@ -9,10 +9,9 @@ import { cn } from "@/lib/utils";
 export default function AdPlaceholder({ className }: { className?: string }) {
     return (
         <div className={cn(
-            "relative overflow-hidden rounded-lg border border-primary/20 bg-gradient-to-r from-primary/5 via-accent/5 to-primary/5 p-4",
+            "relative overflow-hidden rounded-lg border bg-card p-4",
             className
         )}>
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-transparent to-accent/10 opacity-50" />
             <div className="relative flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div className="text-center sm:text-left">
                     <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider">Sponsored</p>

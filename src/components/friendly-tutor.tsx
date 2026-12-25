@@ -89,9 +89,8 @@ export default function FriendlyTutor() {
     <Popover open={isOpen} onOpenChange={setIsOpen}>
         <PopoverTrigger asChild>
             <Button
-                className="fixed bottom-6 right-6 h-16 w-16 sm:h-20 sm:w-20 blob-shape shadow-lg z-50 flex items-center justify-center
-                           bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600
-                           hover:from-sky-500 hover:via-blue-600 hover:to-indigo-700
+                className="fixed bottom-6 right-6 h-16 w-16 sm:h-20 sm:w-20 blob-shape z-50 flex items-center justify-center
+                           bg-primary
                            border-2 border-white/30
                            text-white
                            transition-all duration-500"

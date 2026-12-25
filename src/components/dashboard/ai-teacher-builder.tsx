@@ -138,7 +138,7 @@ export function AITeacherBuilder({ tier }: AITeacherBuilderProps) {
     return (
       <Card>
         <CardHeader className="text-center pb-2">
-          <div className="mx-auto w-12 h-12 rounded-[0.9rem] bg-primary/10 flex items-center justify-center mb-2">
+          <div className="mx-auto w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-2">
             <Lock className="w-6 h-6 text-primary" />
           </div>
           <CardTitle className="text-2xl">AI Teacher Avatar</CardTitle>

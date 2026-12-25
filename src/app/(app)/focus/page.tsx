@@ -43,14 +43,14 @@ export default function FocusModePage() {
   return (
     <div className="flex flex-col gap-8 h-full items-center justify-center py-10 px-4">
       <div className="text-center space-y-2 mb-2">
-        <h1 className="text-3xl font-bold font-headline flex items-center justify-center gap-2">
+        <h1 className="text-3xl sm:text-[2.5rem] sm:leading-[1.1] font-semibold font-headline tracking-[-0.025em] flex items-center justify-center gap-2">
           <Headphones className="w-8 h-8 text-primary" />
           Focus Mode
         </h1>
         <p className="text-muted-foreground">Stay on task with Pomodoro timing and ambient study sounds. Keep using the app while it plays.</p>
       </div>
 
-      <Card className="w-full max-w-lg bg-card/50 backdrop-blur-sm border-primary/20 shadow-xl overflow-hidden">
+      <Card className="w-full max-w-lg overflow-hidden">
         <CardHeader className="text-center pb-2 bg-muted/30">
           <div className="flex justify-center gap-4">
             <Button 
@@ -78,7 +78,7 @@ export default function FocusModePage() {
           <div className="flex gap-4">
             <Button 
               size="lg" 
-              className="w-32 h-14 text-lg rounded-full shadow-lg shadow-primary/20" 
+              className="w-32 h-14 text-lg rounded-full " 
               onClick={toggleTimer}
             >
               {isActive ? <><Pause className="mr-2" /> Pause</> : <><Play className="mr-2" /> Start</>}
@@ -123,7 +123,7 @@ export default function FocusModePage() {
                     <div key={track.id} className="relative group">
                       <Button
                         variant={isSelected ? "default" : "outline"}
-                        className={`h-24 w-28 flex flex-col items-center justify-center gap-2 relative overflow-hidden transition-all duration-300 ${isSelected ? 'shadow-md shadow-primary/30 border-primary' : 'hover:border-primary/50'}`}
+                        className={`h-24 w-28 flex flex-col items-center justify-center gap-2 relative overflow-hidden rounded-xl ${isSelected ? 'border-primary' : 'hover:border-primary/50'}`}
                         onClick={() => handleTrackSelect(track)}
                       >
                         {getTrackIcon(track.id)}

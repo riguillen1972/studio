@@ -173,7 +173,7 @@ export default function AITutor({ careerField }: { careerField?: string }) {
                         </AvatarFallback>
                     </Avatar>
                 )}
-                 <div className={`rounded-[1.25rem] px-4 py-2.5 max-w-[80%] ${
+                 <div className={`rounded-xl px-4 py-2.5 max-w-[80%] ${
                     turn.role === 'ai' ? 'bg-muted rounded-bl-md' : 'bg-primary text-primary-foreground rounded-br-md'
                 }`}>
                     {turn.role === 'ai'
@@ -196,7 +196,7 @@ export default function AITutor({ careerField }: { careerField?: string }) {
                             <Bot className="w-5 h-5"/>
                         </AvatarFallback>
                     </Avatar>
-                    <div className="rounded-[1.25rem] rounded-bl-md px-4 py-2.5 bg-muted">
+                    <div className="rounded-xl rounded-bl-sm px-4 py-2.5 bg-muted">
                         <Loader2 className="h-5 w-5 animate-spin" />
                     </div>
                 </div>

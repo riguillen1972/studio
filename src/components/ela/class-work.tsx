@@ -57,7 +57,7 @@ export function ClassElaWork({ students, loadWriting }: { students: StudentEla[]
         const finished = s.lessons.filter((l) => l.best_score !== null);
         const average = finished.length ? Math.round(finished.reduce((t, l) => t + l.best_score!, 0) / finished.length) : null;
         return (
-          <details key={s.id} className="group rounded-[1.125rem] border border-border bg-card p-4">
+          <details key={s.id} className="group rounded-xl border border-border bg-card p-4">
             <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2">
               <span className="text-lg font-semibold">{s.name}</span>
               <span className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">

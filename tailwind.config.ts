@@ -66,11 +66,20 @@ export default {
           ring: 'hsl(var(--sidebar-ring))',
         },
       },
+      // DESIGN.md: 5 / 8 / 11 / 18px and the pill, nothing in between
       borderRadius: {
+        sm: '5px',
+        md: '8px',
         lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
+        xl: '1.125rem',
+        '2xl': '1.125rem',
+        '3xl': '1.125rem',
       },
+      // Reading text is 17px; weight 500 isn't used, so "medium" reads as 600
+      fontSize: { base: ['1.0625rem', { lineHeight: '1.47' }] },
+      fontWeight: { medium: '600', bold: '600' },
+      // Cards and buttons are flat. Menus and dialogs keep a soft shadow; "product" is for the home page picture only
+      boxShadow: { sm: 'none', DEFAULT: 'none', product: '3px 5px 30px rgba(0, 0, 0, 0.22)' },
       keyframes: {
         'accordion-down': {
           from: {

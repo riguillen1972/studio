@@ -33,7 +33,7 @@ const roleCards: RoleCardData[] = [
     subtitle: 'Manage & Monitor',
     icon: User,
     accentIcon: Shield,
-    accentColor: 'text-blue-600 dark:text-blue-400',
+    accentColor: 'text-primary',
     description: 'Set class codes, monitor student progress, and customize AI limits',
   },
   {
@@ -42,7 +42,7 @@ const roleCards: RoleCardData[] = [
     subtitle: 'Career-Optimized',
     icon: GraduationCap,
     accentIcon: Briefcase,
-    accentColor: 'text-emerald-600 dark:text-emerald-400',
+    accentColor: 'text-primary',
     description: 'AI optimized for your career path and field of study',
   },
   {
@@ -51,7 +51,7 @@ const roleCards: RoleCardData[] = [
     subtitle: 'Study Buddy AI',
     icon: Users,
     accentIcon: School,
-    accentColor: 'text-orange-600 dark:text-orange-400',
+    accentColor: 'text-primary',
     description: 'Your personal AI-powered study companion',
   },
 ];
@@ -272,16 +272,16 @@ function LoginContent() {
                       transition={{ type: 'spring', stiffness: 400, damping: 25 }}
                     >
                       <Card
-                        className="relative h-full cursor-pointer group overflow-hidden rounded-[1.75rem] transition-shadow duration-300 hover:shadow-[0_12px_40px_rgba(0,0,0,0.10)]"
+                        className="relative h-full cursor-pointer group overflow-hidden rounded-xl"
                         onClick={() => setSelectedRole(card.role)}
                       >
                         <CardContent className="relative p-8 flex flex-col items-center text-center space-y-5">
                           {/* Icon Circle */}
                           <div className="relative">
-                            <div className="w-24 h-24 rounded-[1.6rem] bg-muted flex items-center justify-center">
+                            <div className="w-24 h-24 rounded-xl bg-muted flex items-center justify-center">
                               <Icon className={`h-11 w-11 ${card.accentColor} transition-transform duration-300 group-hover:scale-110`} strokeWidth={1.75} />
                             </div>
-                            <div className={`absolute -bottom-1 -right-1 w-8 h-8 rounded-[0.6rem] bg-card shadow-md flex items-center justify-center`}>
+                            <div className={`absolute -bottom-1 -right-1 w-8 h-8 rounded-md bg-card flex items-center justify-center`}>
                               <AccentIcon className={`h-4 w-4 ${card.accentColor}`} />
                             </div>
                           </div>

@@ -33,7 +33,7 @@ export function WordTrainer({ session, stats, onAnswer, onAgain }: {
 
   if (!queue.length) {
     return (
-      <div className="space-y-2 rounded-[1.375rem] border border-border bg-card p-8 text-center">
+      <div className="space-y-2 rounded-xl border border-border bg-card p-8 text-center">
         <p className="text-xl font-semibold">You&apos;re all caught up!</p>
         <p className="text-muted-foreground">No words are ready for review today. Come back tomorrow.</p>
       </div>
@@ -50,7 +50,7 @@ export function WordTrainer({ session, stats, onAnswer, onAgain }: {
   if (!current) {
     const words = new Set(session.map((q) => q.word));
     return (
-      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-4 rounded-[1.375rem] border border-border bg-card p-8 text-center">
+      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-4 rounded-xl border border-border bg-card p-8 text-center">
         <h2 className="text-2xl font-semibold">Nice work!</h2>
         <p className="text-lg">{firstTry} of {session.length} right on the first try</p>
         {missed.size > 0 && <p className="text-muted-foreground">These come back tomorrow: <b>{[...missed].join(", ")}</b></p>}

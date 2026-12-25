@@ -68,13 +68,13 @@ export default function ElaPage() {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <Link href="/ela/words" className="flex items-center gap-3 rounded-[1.125rem] border border-border bg-card p-4 transition-colors hover:border-primary">
+        <Link href="/ela/words" className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary">
           <Brain className="h-6 w-6 shrink-0 text-primary" />
           <span className="flex-1"><b className="block">Word Trainer</b><span className="text-sm text-muted-foreground">Practice words from the lessons until they stick.</span></span>
           <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" />
         </Link>
         {role === "teacher" && (
-          <Link href="/ela/class" className="flex items-center gap-3 rounded-[1.125rem] border border-border bg-card p-4 transition-colors hover:border-primary">
+          <Link href="/ela/class" className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary">
             <Users className="h-6 w-6 shrink-0 text-primary" />
             <span className="flex-1"><b className="block">Student work</b><span className="text-sm text-muted-foreground">Scores, writing and words for each class.</span></span>
             <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" />
@@ -100,7 +100,7 @@ export default function ElaPage() {
             <h2 className="flex items-center gap-2 text-xl font-semibold"><BookText className="h-5 w-5 text-primary" /> Reading</h2>
             <div className="grid gap-4 md:grid-cols-2">
               {sets.map((set) => (
-                <div key={set.id} className="space-y-2 rounded-[1.125rem] border border-border bg-card/50 p-4">
+                <div key={set.id} className="space-y-2 rounded-xl border border-border bg-card/50 p-4">
                   <p className="font-semibold">{set.title}</p>
                   <p className="text-xs uppercase tracking-wide text-muted-foreground">{set.subject} · 5 linked passages</p>
                   <div className="space-y-1.5">{inGrade.filter((s) => s.set?.id === set.id).map((s) => <LessonLink key={s.id} s={s} written={written.has(s.id)} />)}</div>
@@ -112,7 +112,7 @@ export default function ElaPage() {
             <h2 className="flex items-center gap-2 text-xl font-semibold"><Feather className="h-5 w-5 text-primary" /> Literature</h2>
             <div className="grid gap-4 md:grid-cols-2">
               {units.map(([id, title]) => (
-                <div key={id} className="space-y-2 rounded-[1.125rem] border border-border bg-card/50 p-4">
+                <div key={id} className="space-y-2 rounded-xl border border-border bg-card/50 p-4">
                   <p className="font-semibold">{title}</p>
                   <p className="text-xs uppercase tracking-wide text-muted-foreground">5 original texts</p>
                   <div className="space-y-1.5">{inGrade.filter((s) => s.unit?.id === id).map((s) => <LessonLink key={s.id} s={s} written={written.has(s.id)} />)}</div>

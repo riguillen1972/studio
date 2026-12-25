@@ -39,7 +39,7 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <PageTransition className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-primary/5 p-4 relative">
+    <PageTransition className="min-h-screen flex items-center justify-center bg-background p-4 relative">
       <ThemeToggle />
       <div className="w-full max-w-md space-y-8">
         <div className="text-center">

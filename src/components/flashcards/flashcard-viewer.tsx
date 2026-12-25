@@ -22,12 +22,12 @@ type Mark = 'known' | 'learning';
 
 // Each card gets its own color, cycling through these
 const THEMES = [
-  'from-indigo-500 via-violet-500 to-purple-600',
-  'from-emerald-500 via-teal-500 to-cyan-600',
-  'from-amber-500 via-orange-500 to-rose-500',
-  'from-sky-500 via-blue-500 to-indigo-600',
-  'from-pink-500 via-rose-500 to-red-500',
-  'from-lime-500 via-green-500 to-emerald-600',
+  'bg-indigo-600',
+  'bg-emerald-700',
+  'bg-orange-700',
+  'bg-sky-700',
+  'bg-rose-700',
+  'bg-green-700',
 ];
 
 const FLIP_SECONDS = 0.5;
@@ -133,7 +133,7 @@ export default function FlashcardViewer({ flashcards, topic, onStartNew }: Flash
           </div>
           <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
             <motion.div
-              className="h-full w-full origin-left rounded-full bg-gradient-to-r from-primary to-violet-500"
+              className="h-full w-full origin-left rounded-full bg-primary"
               initial={false}
               animate={{ scaleX: (position + (flipped ? 0.5 : 0)) / deck.length }}
               transition={{ type: 'spring', stiffness: 120, damping: 20 }}
@@ -155,7 +155,7 @@ export default function FlashcardViewer({ flashcards, topic, onStartNew }: Flash
             animate={{ opacity: 1, scale: 1 }}
             className="mx-auto flex max-w-md flex-col items-center gap-4 py-8 text-center"
           >
-            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-lg">
+            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary text-primary-foreground">
               <Trophy className="h-10 w-10" />
             </div>
             <h3 className="text-2xl font-bold">{pct === 100 ? 'You knew them all!' : 'Nice work!'}</h3>
@@ -183,7 +183,7 @@ export default function FlashcardViewer({ flashcards, topic, onStartNew }: Flash
   // Faces are hidden by opacity halfway through the turn, as well as by backface-visibility,
   // so the right side shows even in browsers (like Safari) where the 3D backface is unreliable
   const faceSwitch = { duration: 0.01, delay: reduceMotion ? 0 : FLIP_SECONDS / 2 };
-  const face = 'absolute inset-0 flex flex-col overflow-hidden rounded-2xl p-6 shadow-xl';
+  const face = 'absolute inset-0 flex flex-col overflow-hidden rounded-2xl p-6';
 
   return (
     <Card>
@@ -222,7 +222,7 @@ export default function FlashcardViewer({ flashcards, topic, onStartNew }: Flash
               >
                 {/* Front: the question */}
                 <motion.div
-                  className={cn(face, 'bg-gradient-to-br text-white', theme)}
+                  className={cn(face, 'text-white', theme)}
                   style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(0deg) translateZ(1px)' }}
                   animate={{ opacity: flipped ? 0 : 1 }}
                   transition={faceSwitch}
@@ -249,9 +249,9 @@ export default function FlashcardViewer({ flashcards, topic, onStartNew }: Flash
                   animate={{ opacity: flipped ? 1 : 0 }}
                   transition={faceSwitch}
                 >
-                  <div className={cn('pointer-events-none absolute inset-x-0 top-0 h-2 bg-gradient-to-r', theme)} />
+                  <div className={cn('pointer-events-none absolute inset-x-0 top-0 h-2', theme)} />
                   <div className="relative flex items-center justify-between pt-1">
-                    <span className={cn('rounded-full bg-gradient-to-r px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white', theme)}>Answer</span>
+                    <span className={cn('rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white', theme)}>Answer</span>
                     <span className="text-sm font-medium text-muted-foreground">#{cardIndex + 1}</span>
                   </div>
                   <div className="relative flex flex-1 items-center justify-center overflow-y-auto text-center">

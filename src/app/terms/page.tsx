@@ -6,7 +6,7 @@ import { PageTransition } from "@/components/page-transition";
 
 export default function TermsPage() {
   return (
-    <PageTransition className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-background via-background to-primary/5 relative">
+    <PageTransition className="min-h-screen flex items-center justify-center p-4 bg-background relative">
       <ThemeToggle />
       <div className="w-full max-w-3xl space-y-6">
         <Link href="/login" className="text-sm text-muted-foreground hover:text-primary inline-flex items-center gap-1">

@@ -5,6 +5,8 @@
 /* Apple's system font (SF Pro) on Apple devices; Inter everywhere else */
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.47;
   letter-spacing: -0.011em;
 }
 
@@ -17,7 +19,7 @@ body {
     --card-foreground: 240 3% 12%;
     --popover: 0 0% 100%;
     --popover-foreground: 240 3% 12%;
-    --primary: 211 100% 45%;          /* #0071e3 */
+    --primary: 210 100% 40%;          /* #0066cc Action Blue, the only accent */
     --primary-foreground: 0 0% 100%;
     --secondary: 240 6% 92%;
     --secondary-foreground: 240 3% 12%;
@@ -27,43 +29,43 @@ body {
     --accent-foreground: 240 3% 12%;
     --destructive: 3 100% 45%;
     --destructive-foreground: 0 0% 100%;
-    --border: 240 6% 87%;
+    --border: 0 0% 88%;               /* #e0e0e0 hairline */
     --input: 240 6% 84%;              /* #d2d2d7 */
-    --ring: 211 100% 45%;
-    --chart-1: 211 100% 45%;
+    --ring: 210 100% 45%;             /* #0071e3 focus only */
+    --chart-1: 210 100% 40%;
     --chart-2: 174 72% 36%;
     --chart-3: 32 95% 50%;
     --chart-4: 266 60% 55%;
     --chart-5: 340 75% 52%;
-    --radius: 0.75rem;                /* 12px controls; cards use 18px */
+    --radius: 0.6875rem;              /* 11px controls; cards use 18px */
     --sidebar-background: 240 11% 98%;
     --sidebar-foreground: 240 3% 12%;
-    --sidebar-primary: 211 100% 45%;
+    --sidebar-primary: 210 100% 40%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 240 6% 91%;
     --sidebar-accent-foreground: 240 3% 12%;
     --sidebar-border: 240 6% 88%;
-    --sidebar-ring: 211 100% 45%;
+    --sidebar-ring: 210 100% 45%;
   }
   .dark {
     --background: 0 0% 0%;
     --foreground: 240 11% 96%;
-    --card: 240 3% 11%;               /* #1c1c1e */
+    --card: 240 3% 16%;               /* #272729 tile */
     --card-foreground: 240 11% 96%;
-    --popover: 240 3% 13%;
+    --popover: 240 2% 17%;            /* #2a2a2c */
     --popover-foreground: 240 11% 96%;
     --primary: 209 100% 58%;          /* #2997ff */
     --primary-foreground: 0 0% 100%;
-    --secondary: 240 3% 17%;
+    --secondary: 240 3% 23%;
     --secondary-foreground: 240 11% 96%;
-    --muted: 240 3% 17%;
-    --muted-foreground: 240 2% 58%;   /* #8e8e93 */
-    --accent: 240 3% 19%;
+    --muted: 240 3% 23%;
+    --muted-foreground: 240 3% 68%;
+    --accent: 240 3% 25%;
     --accent-foreground: 240 11% 96%;
     --destructive: 3 100% 61%;
     --destructive-foreground: 0 0% 100%;
-    --border: 240 3% 22%;
-    --input: 240 3% 26%;
+    --border: 240 3% 27%;
+    --input: 240 3% 32%;
     --ring: 209 100% 58%;
     --chart-1: 209 100% 58%;
     --chart-2: 174 60% 48%;
@@ -94,14 +96,19 @@ body {
   h1, h2, h3, .font-headline {
     letter-spacing: -0.022em;
   }
-  h1 { font-weight: 700; }
+  h1, h2, h3 { font-weight: 600; }
   ::selection { background: hsl(var(--primary) / 0.22); }
+}
+
+@layer utilities {
+  /* On dark surfaces links use the brighter --primary; filled buttons stay Action Blue so white text is readable */
+  .dark .bg-primary { background-color: hsl(210 100% 40%); }
 }
 
 @layer components {
   /* Frosted-glass bar, like a translucent nav */
   .glass {
-    background-color: hsl(var(--background) / 0.72);
+    background-color: hsl(var(--background) / 0.8);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
     backdrop-filter: saturate(180%) blur(20px);
   }

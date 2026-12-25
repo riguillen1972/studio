@@ -585,7 +585,7 @@ export function ElaReader({ lesson, isTeacher, grade, saved, result: startResult
       {pages.map((p, i) => (
         <motion.section key={`${p.id}-${answerKey}`} hidden={i !== page} aria-label={p.section}
           initial={false} animate={i === page ? { opacity: [0, 1], y: [8, 0] } : undefined}
-          className="rounded-[1.375rem] border border-border bg-card p-5 shadow-sm sm:p-8">
+          className="rounded-xl border border-border bg-card p-5 shadow-sm sm:p-8">
           {p.render(ctx)}
         </motion.section>
       ))}

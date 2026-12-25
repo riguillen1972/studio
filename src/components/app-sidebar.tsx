@@ -238,7 +238,7 @@ export function AppSidebar() {
             <Button
               variant="ghost"
               size="icon"
-              className="size-8 shrink-0 rounded-[0.6rem] bg-foreground text-background hover:bg-foreground/85 hover:text-background"
+              className="size-8 shrink-0 rounded-md bg-foreground text-background hover:bg-foreground/85 hover:text-background"
               asChild
             >
               <Link href="/dashboard">
