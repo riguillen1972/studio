@@ -5,6 +5,7 @@ import { getSkill } from "@/lib/quest/skills";
 import { gradeLesson, gradedProblems } from "@/lib/textbook-grade";
 import { lessonForStudent } from "@/lib/textbook-load";
 import { applyTextbookResults } from "@/lib/quest/engine";
+import { canOpenMathTextbook, maxRequired } from "@/lib/textbook-access";
 
 // The signed-in student's finished textbook lessons: [{ skill_id, score, best_score, attempts, completed_at }]
 export async function GET(req: NextRequest) {
@@ -29,6 +30,7 @@ export async function POST(req: NextRequest) {
   const supabase = getAdminClient();
   const { data: profile } = await supabase.from("profiles").select("role").eq("id", userId).maybeSingle();
   if (profile?.role === "teacher") return NextResponse.json({ error: "Teachers preview lessons; only students' work is graded" }, { status: 403 });
+  if (!(await canOpenMathTextbook(userId))) return maxRequired(false);
 
   const body = await req.json().catch(() => null);
   const skill = typeof body?.skill_id === "string" ? getSkill(body.skill_id) : undefined;

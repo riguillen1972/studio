@@ -5,6 +5,7 @@ import { generateLesson } from "@/lib/quest/lessons";
 import { QUEST_MODEL } from "@/lib/quest/generate";
 import { unauthorized, userIdFrom } from "@/lib/quest/api";
 import { prewrittenLesson } from "@/lib/textbook-content";
+import { canOpenMathTextbook } from "@/lib/textbook-access";
 
 // Up to 3 drafts, each checked by two calls
 export const maxDuration = 300;
@@ -21,8 +22,8 @@ async function lessonRow(skillId: string) {
   return data;
 }
 
-// A skill's lesson: the pre-written textbook lesson when there is one, otherwise the shorter
-// generated lesson. Students get it only when it isn't hidden (and the view is recorded for their
+// A skill's lesson: `lesson` is the shorter generated one Math Quest shows; `book` is the full
+// pre-written Math Textbook lesson, sent only to people whose plan includes the textbook. Students get it only when it isn't hidden (and the view is recorded for their
 // teacher); teachers also see hidden lessons. `missing` means none has been written yet.
 export async function GET(req: NextRequest, { params }: { params: Promise<{ skill: string }> }) {
   const who = await caller(req);
@@ -30,10 +31,12 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ skil
   const skill = getSkill((await params).skill);
   if (!skill) return NextResponse.json({ error: "Unknown skill" }, { status: 404 });
 
-  const [row, book] = await Promise.all([lessonRow(skill.id), prewrittenLesson(skill.id)]);
+  const [row, written, allowed] = await Promise.all([lessonRow(skill.id), prewrittenLesson(skill.id), canOpenMathTextbook(who.userId)]);
+  const book = allowed ? written : null;
   // A teacher can hide any lesson, including a pre-written one
   if (row?.status === "hidden" && !who.teacher) return NextResponse.json({ lesson: null, book: null, status: "hidden", missing: false });
-  if (!row && !book) return NextResponse.json({ lesson: null, book: null, status: null, missing: true });
+  // `missing` makes a student's page write a new lesson, so it's only for skills with no lesson of any kind
+  if (!row && !book) return NextResponse.json({ lesson: null, book: null, status: null, missing: !written || who.teacher });
 
   // ?peek=1: a quick look (a Challenge ⭐ problem from it), not a lesson visit for the teacher's report
   if (!who.teacher && req.nextUrl.searchParams.get("peek") !== "1") {
@@ -44,8 +47,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ skil
       ? supabase.from("quest_lesson_views").update({ views: seen.views + 1, last_viewed_at: now }).eq("student_id", who.userId).eq("skill_id", skill.id)
       : supabase.from("quest_lesson_views").insert({ student_id: who.userId, skill_id: skill.id }));
   }
-  // `book` is the full pre-written lesson; `lesson` is the shorter generated one
-  return NextResponse.json({ lesson: book ? null : row!.content, book, status: row?.status ?? "approved", missing: false, updated_at: row?.updated_at ?? null });
+  return NextResponse.json({ lesson: row?.content ?? null, book, status: row?.status ?? "approved", missing: false, updated_at: row?.updated_at ?? null });
 }
 
 // Writes the lesson: { force?: true } rewrites an existing one (teachers only). Anyone signed in

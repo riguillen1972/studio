@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useAppState } from "@/components/app-state-provider";
+import { TextbookLock, useTextbookPlan } from "@/components/textbook/textbook-lock";
 import { questFetch } from "@/components/quest/quest-api";
 import { MentorAvatar } from "@/components/mentor/mentor-avatar";
 import { useMentorChoice } from "@/hooks/use-mentor";
@@ -120,7 +121,8 @@ export default function TextbookPage() {
   const [due, setDue] = useState("");
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const eligible = isTeacher || (TEXTBOOK_FOR_STUDENTS && role === "k12" && GRADES.includes(studentGrade));
-  const teacher = useTeacherAssignments(isTeacher);
+  const hasPlan = useTextbookPlan();
+  const teacher = useTeacherAssignments(isTeacher && hasPlan);
 
   useEffect(() => { if (GRADES.includes(studentGrade)) setGrade(studentGrade); }, [studentGrade]);
   useEffect(() => {
@@ -141,6 +143,8 @@ export default function TextbookPage() {
   if (role && !eligible) {
     return <p className="text-muted-foreground">{TEXTBOOK_FOR_STUDENTS ? "The math textbook is for students in grades 6–8 and their teachers." : "The math textbook isn't open to students yet."}</p>;
   }
+
+  if (!hasPlan) return <TextbookLock book="Math Textbook" />;
 
   const openAssign = (ids: string[], title: string) => { setDue(""); setDialog({ ids, title }); };
   const className = teacher.classes?.find((c) => c.id === teacher.classId)?.name ?? "your class";

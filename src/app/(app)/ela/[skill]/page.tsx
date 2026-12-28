@@ -4,6 +4,7 @@ import { use, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import { useAppState } from "@/components/app-state-provider";
+import { TextbookLock, useTextbookPlan } from "@/components/textbook/textbook-lock";
 import { questFetch } from "@/components/quest/quest-api";
 import { ElaReader, type ElaResult } from "@/components/ela/ela-reader";
 import { ELA_OPEN_TO_STUDENTS } from "@/lib/ela/access";
@@ -16,7 +17,9 @@ export default function ElaLessonPage({ params }: { params: Promise<{ skill: str
   const { skill: skillId } = use(params);
   const { role } = useAppState();
   const skill = ELA_SKILLS_BY_ID[skillId];
-  const allowed = role === "teacher" || (ELA_OPEN_TO_STUDENTS && role === "k12");
+  const open = role === "teacher" || (ELA_OPEN_TO_STUDENTS && role === "k12");
+  const hasPlan = useTextbookPlan();
+  const allowed = open && hasPlan;
   const [lesson, setLesson] = useState<ElaLesson | null>(null);
   const [mine, setMine] = useState<{ work: ElaWork; result: ElaResult | null } | null>(null);
   const [round, setRound] = useState(0);
@@ -45,7 +48,8 @@ export default function ElaLessonPage({ params }: { params: Promise<{ skill: str
     }
   };
 
-  if (role && !allowed) return <p className="text-muted-foreground">The ELA lessons aren&apos;t open to students yet.</p>;
+  if (role && !open) return <p className="text-muted-foreground">The ELA lessons aren&apos;t open to students yet.</p>;
+  if (!hasPlan) return <TextbookLock book="ELA Lessons" />;
   const back = <Link href="/ela" className="inline-flex items-center gap-1 text-sm text-primary hover:underline"><ArrowLeft className="h-4 w-4" /> All ELA lessons</Link>;
   if (!skill) return <div className="space-y-2"><p className="text-muted-foreground">That lesson wasn&apos;t found.</p>{back}</div>;
 

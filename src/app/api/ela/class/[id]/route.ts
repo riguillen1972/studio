@@ -4,11 +4,14 @@ import { ownQuestClass, questStudentIds } from "@/lib/quest/teacher";
 import { elaLesson } from "@/lib/ela/content";
 import { cleanWork, elaTextFields } from "@/lib/ela/results";
 import { LEARNED_BOX } from "@/lib/ela/words";
+import { elaAccessError } from "../../access";
 
 // For the class's teacher.
 //   (none)              { students: [{ id, name, lessons: [...], words: { learned, learning }, week: { answered, right } }] }
 //   ?student=&skill=    { writing: [{ label, prompt, text, done }] }: what one student wrote in a lesson
 export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const denied = await elaAccessError(req);
+  if (denied) return denied;
   const { id } = await params;
   const owned = await ownQuestClass(req, id);
   if (owned.error) return owned.error;

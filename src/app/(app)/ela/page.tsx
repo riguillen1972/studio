@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, BookText, Brain, CheckCircle2, SpellCheck, Users, Feather, Loader2, NotebookPen, PenLine, Puzzle } from "lucide-react";
 import { SlidingPill } from "@/components/apple-motion";
 import { useAppState } from "@/components/app-state-provider";
+import { TextbookLock, useTextbookPlan } from "@/components/textbook/textbook-lock";
 import { questFetch } from "@/components/quest/quest-api";
 import { ELA_OPEN_TO_STUDENTS } from "@/lib/ela/access";
 import { ELA_SKILLS, type ElaSkill } from "@/lib/ela/skills";
@@ -36,7 +37,9 @@ export default function ElaPage() {
   const [written, setWritten] = useState<Set<string> | null>(null);
   const [results, setResults] = useState<Map<string, MyResult>>(new Map());
   const [error, setError] = useState<string | null>(null);
-  const allowed = role === "teacher" || (ELA_OPEN_TO_STUDENTS && role === "k12");
+  const open = role === "teacher" || (ELA_OPEN_TO_STUDENTS && role === "k12");
+  const hasPlan = useTextbookPlan();
+  const allowed = open && hasPlan;
 
   useEffect(() => {
     if (!allowed) return;
@@ -50,7 +53,8 @@ export default function ElaPage() {
     }
   }, [allowed, role]);
 
-  if (role && !allowed) return <p className="text-muted-foreground">The ELA lessons aren&apos;t open to students yet.</p>;
+  if (role && !open) return <p className="text-muted-foreground">The ELA lessons aren&apos;t open to students yet.</p>;
+  if (!hasPlan) return <TextbookLock book="ELA Lessons" />;
 
   const inGrade = ELA_SKILLS.filter((s) => s.grade === grade);
   const sets = [...new Map(inGrade.filter((s) => s.set).map((s) => [s.set!.id, s.set!])).values()];

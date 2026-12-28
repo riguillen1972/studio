@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import { useAppState } from "@/components/app-state-provider";
+import { TextbookLock, useTextbookPlan } from "@/components/textbook/textbook-lock";
 import { questFetch } from "@/components/quest/quest-api";
 import { ClassElaWork, type StudentEla, type WritingPiece } from "@/components/ela/class-work";
 import { ELA_OPEN_TO_STUDENTS } from "@/lib/ela/access";
@@ -11,17 +12,18 @@ import { ELA_OPEN_TO_STUDENTS } from "@/lib/ela/access";
 /** For teachers: each class's ELA scores, writing and words. */
 export default function ElaClassPage() {
   const { role } = useAppState();
+  const hasPlan = useTextbookPlan();
   const [classes, setClasses] = useState<{ id: string; name: string }[] | null>(null);
   const [classId, setClassId] = useState<string | null>(null);
   const [students, setStudents] = useState<StudentEla[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (role !== "teacher") return;
+    if (role !== "teacher" || !hasPlan) return;
     questFetch<{ data?: { id: string; name: string }[] }>("/api/classes")
       .then((r) => { setClasses(r.data ?? []); setClassId(r.data?.[0]?.id ?? null); })
       .catch((e) => setError(e instanceof Error ? e.message : "Couldn't load your classes."));
-  }, [role]);
+  }, [role, hasPlan]);
   useEffect(() => {
     if (!classId) return;
     let current = true;
@@ -34,6 +36,7 @@ export default function ElaClassPage() {
   }, [classId]);
 
   if (role && role !== "teacher") return <p className="text-muted-foreground">This page is for teachers.</p>;
+  if (!hasPlan) return <TextbookLock book="ELA Lessons" />;
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <Link href="/ela" className="inline-flex items-center gap-1 text-sm text-primary hover:underline"><ArrowLeft className="h-4 w-4" /> All ELA lessons</Link>

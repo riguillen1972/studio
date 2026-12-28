@@ -83,7 +83,6 @@ const teacherPlans: Record<'free' | 'max', Pick<TierPlan, 'description' | 'featu
         description: "Everything you need to run your class.",
         features: [
             "Create classes with a class code",
-            "Assign Math Textbook lessons with due dates",
             "See each student's Math Quest progress",
             "Share lesson materials, homework and quizzes",
         ],
@@ -93,6 +92,8 @@ const teacherPlans: Record<'free' | 'max', Pick<TierPlan, 'description' | 'featu
         features: [
             "Everything in Free, plus:",
             TEACHER_AVATAR_FEATURE,
+            "Math Textbook and ELA Lessons for grades 6–8, with answer keys",
+            "Assign Math Textbook lessons with due dates",
             "Build your own AI Teacher",
             "Worksheet Generator",
         ],

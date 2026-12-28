@@ -111,6 +111,7 @@ export function AppSidebar() {
       href: "/textbook",
       icon: Library,
       label: "Math Textbook",
+      tier: "max",
       visibleTo: ['quest'],
     }] : []),
     // Students see the ELA lessons only once they're opened to them (ELA_OPEN_TO_STUDENTS)
@@ -118,6 +119,7 @@ export function AppSidebar() {
       href: "/ela",
       icon: BookText,
       label: "ELA Lessons",
+      tier: "max",
       visibleTo: ['quest'],
     }] : []),
     {
@@ -192,8 +194,8 @@ export function AppSidebar() {
 
   // Teachers: the Math Textbook, where they assign lessons to their class
   const teacherItems: typeof baseMenuItems = [
-    { href: "/textbook", icon: Library, label: "Math Textbook", visibleTo: ['teacher'] },
-    { href: "/ela", icon: BookText, label: "ELA Lessons", visibleTo: ['teacher'] },
+    { href: "/textbook", icon: Library, label: "Math Textbook", tier: "max", visibleTo: ['teacher'] },
+    { href: "/ela", icon: BookText, label: "ELA Lessons", tier: "max", visibleTo: ['teacher'] },
   ];
 
   const menuItems = baseMenuItems.filter(item => {

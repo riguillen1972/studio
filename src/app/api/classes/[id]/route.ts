@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { MAX_CLASS_INSTRUCTIONS } from "@/lib/class-material";
 import { isTeachingMode } from "@/lib/mentors";
 import { cleanAssignments } from "@/lib/textbook-assign";
+import { canOpenMathTextbook, maxRequired } from "@/lib/textbook-access";
 
 // Teachers update a class's settings, e.g. { allow_research_mode: false }, { ai_instructions: "..." }
 // or { assigned_lessons: [{ skill_id, due }] } (the textbook lessons assigned to the class)
@@ -54,6 +55,8 @@ export async function PATCH(
     if (settings.assigned_lessons !== undefined) {
       const lessons = cleanAssignments(settings.assigned_lessons);
       if (!lessons) return NextResponse.json({ error: "assigned_lessons must be a list" }, { status: 400 });
+      // Assigning needs Teacher Max; clearing the list is always allowed
+      if (lessons.length && !(await canOpenMathTextbook(user.id))) return maxRequired(true);
       updates.assigned_lessons = lessons;
     }
     if (typeof settings.ai_instructions === "string") {

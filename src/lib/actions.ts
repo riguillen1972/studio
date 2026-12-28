@@ -30,6 +30,8 @@ import { classInstructionsFor, lessonMaterialFor } from "@/lib/class-material";
 import { requestContext } from "@/lib/request-context";
 import { prewrittenLesson } from "@/lib/textbook-content";
 import { bookAsText } from "@/lib/textbook-lesson";
+import { canOpenMathTextbook } from "@/lib/textbook-access";
+import { textbookPlanMessage } from "@/lib/textbook-plan";
 
 // Simple in-memory rate limiter (per-user, per-minute)
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
@@ -527,6 +529,7 @@ export async function askMentorAction(input: z.infer<typeof MentorChatActionSche
 
   const auth = await requireAuth();
   if ('error' in auth) return { success: false as const, error: auth.error };
+  if (!(await canOpenMathTextbook(auth.userId))) return { success: false as const, error: textbookPlanMessage(false) };
   const admin = getAdminClient();
   const [{ data: lesson }, { data: profile }] = await Promise.all([
     admin.from("quest_lessons").select("content, status").eq("skill_id", skill.id).maybeSingle(),

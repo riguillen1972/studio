@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useAppState } from "@/components/app-state-provider";
+import { TextbookLock, useTextbookPlan } from "@/components/textbook/textbook-lock";
 import { questFetch } from "@/components/quest/quest-api";
 import { SKILLS_BY_ID } from "@/lib/quest/skills";
 import type { LessonContent } from "@/lib/quest/lesson-types";
@@ -26,6 +27,7 @@ export default function TeacherGuidePage({ params }: { params: Promise<{ skill: 
   // load's dependencies would reload the lesson on every render (the guide flickered nonstop)
   const place = useMemo(() => lessonPlace(skillId), [skillId]);
   const isBlocked = Boolean(role && role !== "teacher");
+  const hasPlan = useTextbookPlan();
 
   const [lesson, setLesson] = useState<TextbookLesson | null>(null);
   const [status, setStatus] = useState<LoadStatus>("loading");
@@ -34,7 +36,7 @@ export default function TeacherGuidePage({ params }: { params: Promise<{ skill: 
   const wasOpenRef = useRef<boolean | null>(null);
 
   const load = useCallback(async () => {
-    if (!skill || !place || isBlocked) return;
+    if (!skill || !place || isBlocked || !hasPlan) return;
     setStatus("loading");
     setLoadError(null);
     try {
@@ -47,7 +49,7 @@ export default function TeacherGuidePage({ params }: { params: Promise<{ skill: 
       setLoadError("This teacher guide couldn't be loaded. Please check your connection and try again.");
       setStatus("error");
     }
-  }, [skillId, skill, place, isBlocked]);
+  }, [skillId, skill, place, isBlocked, hasPlan]);
 
   useEffect(() => {
     load();
@@ -86,6 +88,7 @@ export default function TeacherGuidePage({ params }: { params: Promise<{ skill: 
     );
   }
 
+  if (!isBlocked && !hasPlan) return <TextbookLock book="Math Textbook" />;
   if (isBlocked) {
     return (
       <div className="mx-auto max-w-4xl space-y-4 py-12">

@@ -4,6 +4,7 @@ import { use } from "react";
 import Link from "next/link";
 import { BookReader } from "@/components/textbook/book-reader";
 import { useAppState } from "@/components/app-state-provider";
+import { TextbookLock, useTextbookPlan } from "@/components/textbook/textbook-lock";
 import { SKILLS_BY_ID } from "@/lib/quest/skills";
 import { lessonPlace, TEXTBOOK_FOR_STUDENTS } from "@/lib/textbook";
 
@@ -11,11 +12,13 @@ import { lessonPlace, TEXTBOOK_FOR_STUDENTS } from "@/lib/textbook";
 export default function TextbookLessonPage({ params }: { params: Promise<{ skill: string }> }) {
   const { skill: skillId } = use(params);
   const { role } = useAppState();
+  const hasPlan = useTextbookPlan();
   const skill = SKILLS_BY_ID[skillId];
   const place = lessonPlace(skillId);
   if (role && role !== "teacher" && !TEXTBOOK_FOR_STUDENTS) {
     return <p className="text-muted-foreground">The math textbook isn't open to students yet.</p>;
   }
+  if (!hasPlan) return <TextbookLock book="Math Textbook" />;
   if (!skill || !place) {
     return <p className="text-muted-foreground">That lesson wasn't found. <Link className="text-primary hover:underline" href="/textbook">Back to the textbook</Link></p>;
   }

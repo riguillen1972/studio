@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import { SlidingPill } from "@/components/apple-motion";
 import { useAppState } from "@/components/app-state-provider";
+import { TextbookLock, useTextbookPlan } from "@/components/textbook/textbook-lock";
 import { questFetch } from "@/components/quest/quest-api";
 import { WordTrainer, type WordStats } from "@/components/ela/word-trainer";
 import { ELA_OPEN_TO_STUDENTS } from "@/lib/ela/access";
@@ -16,7 +17,9 @@ interface Session { grade: number; session: WordQuestion[]; stats: WordStats }
 export default function WordTrainerPage() {
   const { role } = useAppState();
   const isTeacher = role === "teacher";
-  const allowed = isTeacher || (ELA_OPEN_TO_STUDENTS && role === "k12");
+  const open = isTeacher || (ELA_OPEN_TO_STUDENTS && role === "k12");
+  const hasPlan = useTextbookPlan();
+  const allowed = open && hasPlan;
   const [grade, setGrade] = useState(6);
   const [data, setData] = useState<Session | null>(null);
   const [round, setRound] = useState(0);
@@ -38,7 +41,8 @@ export default function WordTrainerPage() {
     await questFetch("/api/ela/words", { method: "POST", body: JSON.stringify({ word: q.word, kind: q.kind, sentence: q.sentence, response }) });
   };
 
-  if (role && !allowed) return <p className="text-muted-foreground">The Word Trainer isn&apos;t open to students yet.</p>;
+  if (role && !open) return <p className="text-muted-foreground">The Word Trainer isn&apos;t open to students yet.</p>;
+  if (!hasPlan) return <TextbookLock book="ELA Lessons" />;
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <Link href="/ela" className="inline-flex items-center gap-1 text-sm text-primary hover:underline"><ArrowLeft className="h-4 w-4" /> All ELA lessons</Link>
