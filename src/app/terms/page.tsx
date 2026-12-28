@@ -18,7 +18,7 @@ export default function TermsPage() {
             <CardTitle className="font-headline text-2xl">Terms of Service</CardTitle>
           </CardHeader>
           <CardContent className="prose dark:prose-invert max-w-none space-y-4 text-sm">
-            <p><strong>Last updated:</strong> August 8, 2026</p>
+            <p><strong>Last updated:</strong> December 28, 2026</p>
 
             <h3 className="text-lg font-semibold">1. Acceptance of Terms</h3>
             <p>By accessing and using StudyChalk, you agree to be bound by these Terms of Service. If you are accepting these terms on behalf of a school or district, you represent that you have the authority to bind that institution.</p>
@@ -39,7 +39,7 @@ export default function TermsPage() {
             <p>Free-tier users have limited monthly token allocations. Pro and Max tier subscriptions provide increased limits and access to additional models. Educational institutions may contact us for bulk or district-wide licensing.</p>
 
             <h3 className="text-lg font-semibold">7. Termination & Data Deletion</h3>
-            <p>We reserve the right to suspend or terminate accounts that violate these terms. You may delete your account at any time from the Profile page. When an account is deleted, all associated educational records and data are permanently purged in compliance with FERPA.</p>
+            <p>We reserve the right to suspend or terminate accounts that violate these terms. You may delete your account at any time from the Profile page. When an account is deleted, its data is permanently removed from our database, as described in our Privacy Policy.</p>
 
             <h3 className="text-lg font-semibold">8. Changes to Terms</h3>
             <p>We may update these terms from time to time. Continued use of the service constitutes acceptance of the updated terms. Schools and districts will be notified in advance of material changes to our data handling practices.</p>

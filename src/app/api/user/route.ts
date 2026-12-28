@@ -38,6 +38,14 @@ export async function DELETE(request: NextRequest) {
       }
     }
 
+    // Notices to teachers ("Maria joined your class") keep the student's name even after the account
+    // is gone, so they're removed first
+    const { error: noticeError } = await supabaseAdmin.from('teacher_notifications').delete().eq('student_id', user.id);
+    if (noticeError) {
+      console.error('Removing notifications before account deletion failed:', noticeError);
+      return NextResponse.json({ error: 'Failed to delete account' }, { status: 500 });
+    }
+
     // Delete user using the admin client. This automatically triggers cascading deletes 
     // for all tables that have foreign keys referencing auth.users with ON DELETE CASCADE.
     const { error: deleteError } = await supabaseAdmin.auth.admin.deleteUser(user.id);

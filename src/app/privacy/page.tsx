@@ -26,19 +26,20 @@ export default function PrivacyPage() {
             <h3 className="text-lg font-semibold">2. How We Use Your Information</h3>
             <p>Your information is used to: provide and improve the service, track subscription usage, personalize your learning experience, and communicate important service updates.</p>
 
-            <h3 className="text-lg font-semibold">3. AI Processing & No Training Guarantee</h3>
-            <p>Your questions and inputs are sent to third-party AI providers (Google Gemini, Anthropic Claude) for processing. <strong>We do not use student data to train AI models.</strong> Our agreements with these providers ensure your data is used only for inference and is not retained for model training. We do not share your personal identity with AI providers.</p>
+            <h3 className="text-lg font-semibold">3. How AI Is Used</h3>
+            <p>The tutor and the other AI tools are computer programs, not people, and they can make mistakes. What you type or upload is sent to an outside AI company to create the answer: Google (Gemini) on the free plan, and Anthropic (Claude) on paid plans and for some features on every plan. <strong>We do not use student data to train AI models.</strong> Each company handles the data under its own terms, which also cover how long it keeps it.</p>
+            <p>We don&apos;t add your name or email address to what we send. If you type personal details into a question, or they appear in a photo or in work you turn in, they are sent along with it, so please leave them out. In live lessons, a teacher may type a student&apos;s first name.</p>
 
             <p><strong>What teachers can see:</strong> when a student joins a teacher&apos;s class, that teacher can see the questions the student asks the AI tools and the AI&apos;s answers while they are in the class, the apps the student saves in the App Generator, and the work the student turns in, including grades and feedback (which may be produced by AI and can be changed by the teacher). For college students, teachers only see work the student turns in; their AI questions and apps stay private and aren&apos;t recorded for teachers.</p>
 
-            <h3 className="text-lg font-semibold">4. Data Storage & FERPA Compliance</h3>
-            <p>Your data is stored securely using Supabase (powered by PostgreSQL) with Row Level Security policies. <strong>We are compliant with FERPA (Family Educational Rights and Privacy Act).</strong> Schools and parents retain full ownership and control over student educational records. Data can be exported or permanently deleted at any time.</p>
+            <h3 className="text-lg font-semibold">4. Data Storage & School Records</h3>
+            <p>Your data is stored securely using Supabase (powered by PostgreSQL) with Row Level Security policies. FERPA (the Family Educational Rights and Privacy Act) is the US law that protects student education records, and it applies to schools. When a school uses StudyChalk, the school stays in control of its students&apos; records. We use them only to provide the service to that school, and we don&apos;t sell them. Schools and parents can ask us to show, correct, copy, or delete a student&apos;s records by writing to the address below. Schools that need a signed student data privacy agreement can contact us before students start.</p>
 
             <h3 className="text-lg font-semibold">5. Data Retention</h3>
-            <p>We retain your data for as long as your account is active. You can request deletion of your data at any time by deleting your account from the Profile page. When a school or user requests deletion, all data is permanently purged.</p>
+            <p>We retain your data for as long as your account is active. You can request deletion of your data at any time by deleting your account from the Profile page. When an account is deleted, its data is permanently removed from our database. Stripe may keep payment records, and our service providers may keep backups or logs for a limited time under their own terms.</p>
 
             <h3 className="text-lg font-semibold">6. Third-Party Services</h3>
-            <p>We use the following secure, SOC2-compliant third-party services: Supabase (authentication & database), Google Cloud (Gemini AI), Anthropic, and Vercel (hosting).</p>
+            <p>We use these outside services to run StudyChalk: Supabase (sign-in and database), Vercel (hosting and visit statistics), Google (Gemini AI), and Anthropic (Claude AI).</p>
             <p>We also use these services for specific features:</p>
             <ul className="list-disc space-y-1 pl-6">
               <li><strong>Google sign-in:</strong> if you choose to sign in with Google, Google shares your name, email address, and profile picture with us. We never see your Google password.</li>
@@ -47,7 +48,7 @@ export default function PrivacyPage() {
             </ul>
 
             <h3 className="text-lg font-semibold">7. Children&apos;s Privacy (COPPA)</h3>
-            <p>StudyChalk is designed for students. For users under 13, parental or school consent is required in accordance with COPPA (Children's Online Privacy Protection Act). Schools acting as the agent of the parent may provide consent on behalf of the parent.</p>
+            <p>StudyChalk is designed for students. Under COPPA (the Children&apos;s Online Privacy Protection Act), children under 13 need permission from a parent or their school. Students in grade 7 and below can only sign up with a class code from their teacher. By giving students a class code, the teacher confirms that the school allows them to use StudyChalk for schoolwork. Parents can write to us at any time to see their child&apos;s information, have it deleted, or stop us from collecting more.</p>
 
             <h3 className="text-lg font-semibold">8. Contact</h3>
             <p>For privacy-related questions or data deletion requests, please contact us at <a href="mailto:studychalk@icloud.com" className="text-primary underline underline-offset-4">studychalk@icloud.com</a>.</p>
