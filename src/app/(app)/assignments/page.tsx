@@ -126,16 +126,21 @@ export default function AssignmentsPage() {
   }, [user, classCode]);
 
   const openTool = (assignment: Assignment, tool: "homework" | "quiz") => {
-    if (user) {
-      // Lets teachers see that the student started the assignment
-      createClient().from("study_tool_usage").insert({
-        user_id: user.id,
-        tool_id: tool,
-        class_id: assignment.class_id,
-        context_pack_id: assignment.id,
-        input_summary: "Started assignment",
-      }).then(({ error }) => { if (error) console.error("Failed to log assignment start:", error); });
-    }
+    // Records that the student started; opening the tool doesn't wait for it
+    void (async () => {
+      try {
+        const { data: { session } } = await createClient().auth.getSession();
+        if (!session) return;
+        const res = await fetch("/api/assignments", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.access_token}` },
+          body: JSON.stringify({ id: assignment.id, tool }),
+        });
+        if (!res.ok) throw new Error(`status ${res.status}`);
+      } catch (e) {
+        console.error("Failed to log assignment start:", e);
+      }
+    })();
     const topic = [assignment.title, assignment.subject].filter(Boolean).join(" – ");
     router.push(tool === "homework"
       ? `/homework?assignment=${assignment.id}`

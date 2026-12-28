@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminClient } from "@/lib/usage";
+import { unauthorized, userIdFrom } from "@/lib/quest/api";
 
 // Fields students may see. Never answer_key, and not content_raw (the teacher's unprocessed paste).
 const STUDENT_FIELDS = "id, class_id, type, title, subject, content_parsed, due_date, created_at";
@@ -71,6 +72,41 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ data: sorted });
   } catch (error) {
     console.error("Assignments API error:", error);
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+  }
+}
+
+// Records that a student opened an assignment. Body: { id, tool: "homework" | "quiz" }
+export async function POST(req: NextRequest) {
+  try {
+    const userId = await userIdFrom(req);
+    if (!userId) return unauthorized();
+
+    const body = await req.json().catch(() => null);
+    const id = body?.id;
+    const tool = body?.tool;
+    if (typeof id !== "string" || (tool !== "homework" && tool !== "quiz")) {
+      return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+    }
+
+    // The class comes from the assignment, not the browser, and the student must be in it
+    const supabase = getAdminClient();
+    const { data: pack } = await supabase.from("context_packs").select("id, class_id").eq("id", id).eq("status", "active").maybeSingle();
+    const { data: enrollment } = pack
+      ? await supabase.from("enrollments").select("class_id").eq("class_id", pack.class_id).eq("student_id", userId).limit(1).maybeSingle()
+      : { data: null };
+    if (!pack || !enrollment) return NextResponse.json({ error: "Assignment not found" }, { status: 404 });
+
+    const { error } = await supabase.from("study_tool_usage").insert({
+      user_id: userId, tool_id: tool, class_id: pack.class_id, context_pack_id: pack.id, input_summary: "Started assignment",
+    });
+    if (error) {
+      console.error("Assignment start insert failed:", error);
+      return NextResponse.json({ error: "Failed to record the start" }, { status: 500 });
+    }
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error("Assignments API POST error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }
