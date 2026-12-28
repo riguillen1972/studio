@@ -1,4 +1,4 @@
-// The Study Buddy mentors: four original cartoon professors a student picks to guide them through
+// The StudyChalk mentors: four original cartoon professors a student picks to guide them through
 // the textbook. Shared by the browser (drawing, picker, voice) and the server (the mentor's voice in
 // prompts).
 //

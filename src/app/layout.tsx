@@ -12,7 +12,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Study Buddy AI',
+  title: 'StudyChalk',
   description: 'Your personal AI-powered learning assistant.',
 };
 

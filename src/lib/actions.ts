@@ -386,7 +386,7 @@ async function fetchPageContent(url: string): Promise<string | null> {
     }
     try {
       response = await fetch(current, {
-        headers: { 'User-Agent': 'StudyBuddyAI/1.0 (Educational Bot)' },
+        headers: { 'User-Agent': 'StudyChalk/1.0 (Educational Bot)' },
         signal: AbortSignal.timeout(10000),
         redirect: 'manual',
       });

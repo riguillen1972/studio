@@ -1,4 +1,4 @@
-# **App Name**: Study Buddy AI
+# **App Name**: StudyChalk
 
 ## Core Features:
 

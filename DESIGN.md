@@ -273,11 +273,11 @@ components:
     padding: 64px
 ---
 
-# How Study Buddy AI uses this guide
+# How StudyChalk uses this guide
 
 This is the "Apple" guide from [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT License, Copyright (c) 2026 VoltAgent). It describes a look only: never use Apple's logos, product pictures or wording. The shared values live in `src/app/globals.css`, `tailwind.config.ts` and `src/components/ui/`.
 
-Where Study Buddy AI differs, these rules win:
+Where StudyChalk differs, these rules win:
 
 - **Colors that carry meaning stay:** green for correct, red for wrong, subject colors in Math Quest, flashcard colors.
 - **Secondary text is #6e6e73, not #7a7a7a,** which is too faint to read easily on the gray page.

@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { Bot, Sparkles, BookOpen, Brain, Zap, GraduationCap, Shield, Check } from 'lucide-react';
+import { Sparkles, BookOpen, Brain, Zap, GraduationCap, Shield, Check } from 'lucide-react';
+import { LogoMark } from '@/components/logo';
 import { motion } from 'framer-motion';
 import { APPLE_EASE, ChatDemo, RiseWords, ScrollGrow, ScrollLitText, ScrollOpen } from '@/components/apple-motion';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -55,7 +56,7 @@ export default function LandingPage() {
       <div className="glass sticky top-0 z-50 border-b border-black/[0.08] dark:border-white/10">
         <div className="mx-auto flex h-[52px] max-w-[980px] items-center justify-between px-5">
           <Link href="/" className="flex items-center gap-2 text-[19px] font-semibold sm:text-[21px]">
-            <Bot className="h-5 w-5" aria-hidden="true" /> Study Buddy AI
+            <LogoMark className="h-7 w-7" /> StudyChalk
           </Link>
           <Link href="/login?action=signup" className="rounded-full bg-[#0066cc] px-4 py-1.5 text-sm text-white transition-transform active:scale-95">Get started</Link>
         </div>
@@ -165,7 +166,7 @@ export default function LandingPage() {
       {/* Footer */}
       <footer className="px-6 py-12 text-xs text-muted-foreground">
         <div className="mx-auto flex max-w-[980px] flex-col items-center justify-between gap-4 md:flex-row">
-          <p>Copyright © {new Date().getFullYear()} Study Buddy AI. All rights reserved.</p>
+          <p>Copyright © {new Date().getFullYear()} StudyChalk. All rights reserved.</p>
           <div className="flex items-center gap-5">
             <Link href="/terms" className="hover:text-foreground">Terms of Use</Link>
             <span className="h-3 w-px bg-border" />

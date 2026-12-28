@@ -108,7 +108,7 @@ function Home({ overview, onStart, onPickSkill }: { overview: Overview; onStart:
           <CardHeader>
             <CardTitle className="flex items-center gap-2"><Target className="h-5 w-5 text-primary" /> Find your starting point</CardTitle>
             <CardDescription>
-              About 30 questions, around 25 minutes. It isn&apos;t graded. It helps Study Buddy find what you already know and
+              About 30 questions, around 25 minutes. It isn&apos;t graded. It helps StudyChalk find what you already know and
               what to practice. Have scratch paper ready.
             </CardDescription>
           </CardHeader>

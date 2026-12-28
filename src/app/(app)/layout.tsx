@@ -5,7 +5,7 @@ import { RolePickerWrapper } from "@/components/role-picker-wrapper";
 import { FocusProvider } from "@/components/focus-provider";
 import { FocusMiniPlayer } from "@/components/focus-mini-player";
 import { Separator } from "@/components/ui/separator";
-import { Bot } from "lucide-react";
+import { LogoMark } from "@/components/logo";
 import { Suspense } from "react";
 
 export const maxDuration = 60; // Extend Vercel function timeout to 60 seconds for AI tasks
@@ -28,8 +28,8 @@ export default function AppLayout({
               <SidebarTrigger className="-ml-1" />
               <Separator orientation="vertical" className="h-4" />
               <div className="flex items-center gap-2">
-                <Bot className="h-5 w-5 text-foreground" />
-                <span className="font-semibold font-headline text-sm">Study Buddy AI</span>
+                <LogoMark className="h-6 w-6" />
+                <span className="font-semibold font-headline text-sm">StudyChalk</span>
               </div>
             </header>
             <main className="min-h-svh p-4 sm:p-6 lg:p-10">{children}</main>

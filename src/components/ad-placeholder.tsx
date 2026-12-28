@@ -15,7 +15,7 @@ export default function AdPlaceholder({ className }: { className?: string }) {
             <div className="relative flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div className="text-center sm:text-left">
                     <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider">Sponsored</p>
-                    <p className="font-semibold text-sm mt-0.5">Enjoying Study Buddy? Go ad-free with Pro!</p>
+                    <p className="font-semibold text-sm mt-0.5">Enjoying StudyChalk? Go ad-free with Pro!</p>
                 </div>
                 <Button asChild size="sm" variant="outline" className="shrink-0 border-primary/30 hover:bg-primary/10">
                     <Link href="/profile">

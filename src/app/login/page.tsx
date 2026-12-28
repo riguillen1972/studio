@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Bot, Loader2, GraduationCap, ArrowLeft, User, Users, BookOpen, ChevronRight, Shield, Briefcase, School } from 'lucide-react';
+import { LogoMark } from '@/components/logo';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { PageTransition } from '@/components/page-transition';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -48,7 +49,7 @@ const roleCards: RoleCardData[] = [
   {
     role: 'k12',
     title: 'Elementary to High School',
-    subtitle: 'Study Buddy AI',
+    subtitle: 'StudyChalk',
     icon: Users,
     accentIcon: School,
     accentColor: 'text-primary',
@@ -230,11 +231,9 @@ function LoginContent() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-foreground text-background">
-              <GraduationCap className="h-5 w-5" />
-            </div>
+            <LogoMark className="h-10 w-10" />
             <div>
-              <h1 className="text-xl font-bold font-headline tracking-tight">Study Buddy AI</h1>
+              <h1 className="text-xl font-bold font-headline tracking-tight">StudyChalk</h1>
               <p className="text-xs text-muted-foreground">Powered by AI</p>
             </div>
           </div>
@@ -255,7 +254,7 @@ function LoginContent() {
                   Choose your role.
                 </h2>
                 <p className="text-lg text-muted-foreground mt-3">
-                  Select how you&apos;ll be using Study Buddy AI
+                  Select how you&apos;ll be using StudyChalk
                 </p>
               </div>
 

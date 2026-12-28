@@ -41,7 +41,7 @@ export default function PrivacyPage() {
             <p>We use the following secure, SOC2-compliant third-party services: Supabase (authentication & database), Google Cloud (Gemini AI), Anthropic, and Vercel (hosting).</p>
 
             <h3 className="text-lg font-semibold">7. Children&apos;s Privacy (COPPA)</h3>
-            <p>Study Buddy AI is designed for students. For users under 13, parental or school consent is required in accordance with COPPA (Children's Online Privacy Protection Act). Schools acting as the agent of the parent may provide consent on behalf of the parent.</p>
+            <p>StudyChalk is designed for students. For users under 13, parental or school consent is required in accordance with COPPA (Children's Online Privacy Protection Act). Schools acting as the agent of the parent may provide consent on behalf of the parent.</p>
 
             <h3 className="text-lg font-semibold">8. Contact</h3>
             <p>For privacy-related questions or data deletion requests, please contact us at privacy@studybuddy.ai.</p>

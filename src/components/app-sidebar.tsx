@@ -1,5 +1,6 @@
 "use client";
 
+import { LogoMark } from "@/components/logo";
 import { TEXTBOOK_FOR_STUDENTS } from "@/lib/textbook";
 import { ELA_OPEN_TO_STUDENTS } from "@/lib/ela/access";
 
@@ -235,18 +236,11 @@ export function AppSidebar() {
       >
         <SidebarHeader className="h-14">
           <div className="flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-8 shrink-0 rounded-md bg-foreground text-background hover:bg-foreground/85 hover:text-background"
-              asChild
-            >
-              <Link href="/dashboard">
-                <Bot />
-              </Link>
-            </Button>
+            <Link href="/dashboard" aria-label="StudyChalk home" className="shrink-0 rounded-md transition-transform active:scale-95">
+              <LogoMark className="size-8" />
+            </Link>
             <h1 className="text-[15px] font-semibold tracking-tight font-headline group-data-[collapsible=icon]:hidden">
-              Study Buddy AI
+              StudyChalk
             </h1>
           </div>
         </SidebarHeader>

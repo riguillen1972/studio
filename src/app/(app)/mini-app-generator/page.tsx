@@ -382,7 +382,7 @@ export default function MiniAppGeneratorPage() {
                       <Label htmlFor="allow-llm" className="cursor-pointer">Enable AI Tools in your App</Label>
                     </div>
                     <FormDescription className="pl-9">
-                      Allows your app to use other Study Buddy AI models to perform complex tasks like summarizing text.
+                      Allows your app to use other StudyChalk models to perform complex tasks like summarizing text.
                     </FormDescription>
                   </div>
                   <Button type="submit" className="w-full" disabled={isGenerationDisabled}>

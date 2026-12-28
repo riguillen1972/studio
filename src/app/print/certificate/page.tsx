@@ -69,7 +69,7 @@ function Certificates() {
           <section key={c.student_id} className="break-after-page bg-white p-3 shadow print:shadow-none">
             <div className="border-4 border-double border-amber-700 p-1">
               <div className="flex min-h-[6.2in] flex-col items-center justify-center gap-3 border border-amber-700/60 px-12 py-10 text-center">
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-amber-800">Study Buddy · Math Quest</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-amber-800">StudyChalk · Math Quest</p>
                 <h1 className="font-headline text-4xl font-bold">Certificate of Achievement</h1>
                 <p className="text-sm text-gray-600">This certifies that</p>
                 <p className="border-b-2 border-gray-400 px-8 pb-1 font-headline text-4xl font-semibold">{c.name}</p>

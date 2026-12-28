@@ -1,6 +1,6 @@
 "use client";
 
-// The four Study Buddy professors, drawn as simple SVGs (round, stylized shapes, adult features) so
+// The four StudyChalk professors, drawn as simple SVGs (round, stylized shapes, adult features) so
 // they're crisp at any size. Their moods follow the design notes in src/lib/mentors.ts:
 // - talking: looks toward the page and points at it (guides attention to the material)
 // - thinking: eyes up, hand on chin

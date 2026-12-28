@@ -1,4 +1,4 @@
-# How the Study Buddy Math Textbook Teaches
+# How the StudyChalk Math Textbook Teaches
 
 Research notes and the lesson blueprint every textbook lesson follows (grades 6–8, NAD
 Elementary Mathematics Standards, 2012). The pre-writing script (`scripts/prewrite-textbook.ts`)

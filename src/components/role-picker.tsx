@@ -1,5 +1,6 @@
 "use client";
 
+import { LogoMark } from "@/components/logo";
 import React, { useState } from "react";
 import { useAppState } from "./app-state-provider";
 import { GraduationCap, User, Users } from "lucide-react";
@@ -58,13 +59,13 @@ export function RolePicker() {
     <div className="min-h-screen bg-background text-foreground flex flex-col items-center py-12 px-4">
       <div className="w-full max-w-lg flex flex-col items-center space-y-8">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-md bg-foreground text-background"><GraduationCap size={20} /></span>
-          <h1 className="text-xl font-semibold">Study Buddy AI</h1>
+          <LogoMark className="h-9 w-9" />
+          <h1 className="text-xl font-semibold">StudyChalk</h1>
         </div>
 
         <div className="text-center">
           <h2 className="text-4xl font-semibold tracking-[-0.025em] mb-2">Choose your role.</h2>
-          <p className="text-lg text-muted-foreground">Select how you'll be using Study Buddy AI</p>
+          <p className="text-lg text-muted-foreground">Select how you'll be using StudyChalk</p>
         </div>
 
         <div className="w-full space-y-4">
@@ -115,7 +116,7 @@ export function RolePicker() {
             id="k12"
             icon={<Users size={32} />}
             title="Elementary to High School"
-            subtitle="Study Buddy AI"
+            subtitle="StudyChalk"
             description="Your personal AI-powered study companion"
             isSelected={selectedRole === "k12"}
             onClick={() => setSelectedRole("k12")}

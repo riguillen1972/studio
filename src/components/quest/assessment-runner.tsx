@@ -76,7 +76,7 @@ export function AssessmentRunner({ kind, grade, onDone }: { kind: "diagnostic" |
         <CardTitle>{title}</CardTitle>
         <CardDescription>
           {kind === "diagnostic"
-            ? "Do your best. It's not graded. It helps Study Buddy know what to practice with you. Skip nothing; if you're unsure, make your best guess."
+            ? "Do your best. It's not graded. It helps StudyChalk know what to practice with you. Skip nothing; if you're unsure, make your best guess."
             : "Show what you've learned this week. It's not graded."}
         </CardDescription>
         <div className="pt-2">

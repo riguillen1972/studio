@@ -86,7 +86,7 @@ export function SupabaseAuthProvider({ children }: { children: React.ReactNode }
   );
 }
 
-const CONNECTION_ERROR = "Couldn't reach Study Buddy AI. Check your internet connection and try again.";
+const CONNECTION_ERROR = "Couldn't reach StudyChalk. Check your internet connection and try again.";
 
 /** Network failures come back as "Failed to fetch"; show something a student understands. */
 function friendlyAuthError(message: string | null | undefined): string | null {
