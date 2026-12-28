@@ -18,7 +18,7 @@ export default function PrivacyPage() {
             <CardTitle className="font-headline text-2xl">Privacy Policy</CardTitle>
           </CardHeader>
           <CardContent className="prose dark:prose-invert max-w-none space-y-4 text-sm">
-            <p><strong>Last updated:</strong> August 8, 2026</p>
+            <p><strong>Last updated:</strong> December 28, 2026</p>
 
             <h3 className="text-lg font-semibold">1. Information We Collect</h3>
             <p>We collect information you provide directly: email address, display name, and grade level. We also collect usage data such as questions asked, quizzes taken, and token consumption for service improvement and billing.</p>
@@ -39,6 +39,12 @@ export default function PrivacyPage() {
 
             <h3 className="text-lg font-semibold">6. Third-Party Services</h3>
             <p>We use the following secure, SOC2-compliant third-party services: Supabase (authentication & database), Google Cloud (Gemini AI), Anthropic, and Vercel (hosting).</p>
+            <p>We also use these services for specific features:</p>
+            <ul className="list-disc space-y-1 pl-6">
+              <li><strong>Google sign-in:</strong> if you choose to sign in with Google, Google shares your name, email address, and profile picture with us. We never see your Google password.</li>
+              <li><strong>Stripe:</strong> handles payments for paid plans. We send Stripe your email address and an account ID. You enter your card details on Stripe&apos;s own page, and we don&apos;t store your card number.</li>
+              <li><strong>ElevenLabs:</strong> creates the AI Teacher&apos;s voice in live lessons. We send it the text of the AI Teacher&apos;s replies to turn into speech.</li>
+            </ul>
 
             <h3 className="text-lg font-semibold">7. Children&apos;s Privacy (COPPA)</h3>
             <p>StudyChalk is designed for students. For users under 13, parental or school consent is required in accordance with COPPA (Children's Online Privacy Protection Act). Schools acting as the agent of the parent may provide consent on behalf of the parent.</p>
