@@ -9,7 +9,7 @@
  * - SummarizeTextOutput - The return type for the summarizeText function.
  */
 
-import {ai, smartGenerate, getModel, safetySettings, SupportedModel} from '@/ai/genkit';
+import {ai, smartGenerate, getModel, SupportedModel} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const SummarizeTextInputSchema = z.object({
@@ -48,9 +48,6 @@ const summarizeTextFlow = ai.defineFlow(
         output: {
             schema: SummarySchema,
         },
-        config: {
-            safetySettings,
-        }
     });
 
     return {

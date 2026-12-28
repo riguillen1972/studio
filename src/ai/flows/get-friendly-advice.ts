@@ -8,7 +8,7 @@
  * - GetFriendlyAdviceOutput - The return type for the getFriendlyAdvice function.
  */
 
-import {ai, smartGenerate, getModel, safetySettings, SupportedModel} from '@/ai/genkit';
+import {ai, smartGenerate, getModel, SupportedModel} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const GetFriendlyAdviceInputSchema = z.object({
@@ -62,9 +62,6 @@ const getFriendlyAdviceFlow = ai.defineFlow(
         output: {
             schema: AdviceSchema
         },
-        config: {
-            safetySettings,
-        }
     });
 
     return {

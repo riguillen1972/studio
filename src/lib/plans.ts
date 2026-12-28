@@ -6,12 +6,12 @@
 import toolsData from '@/lib/tools.json';
 
 export type SubscriptionTier = 'free' | 'pro' | 'max';
-// 'gemma3' = the free plan's model, which is Gemini 2.5 Flash-Lite (the old name is kept so saved
+// 'gemma3' = the free plan's allowance, which runs on Claude Haiku 5.5 (the old name is kept so saved
 // usage and the mobile app keep working; see src/ai/genkit.ts).
 export type UsageModel = 'gemma3' | 'flash' | 'pro' | 'haiku';
 
 // Monthly token limits per tier and model. 0 means the model is not available on that tier.
-// Free runs on Gemini 2.5 Flash-Lite; Pro and Max run on Claude Haiku 5.5 only.
+// Every plan runs on Claude Haiku 5.5; the plans differ in how much they include.
 // ('flash' and 'pro' are kept as usage buckets for older records.)
 export const TOKEN_LIMITS: Record<SubscriptionTier, Record<UsageModel, number>> = {
   free: { gemma3: 50_000, flash: 0, pro: 0, haiku: 0 },
@@ -29,9 +29,9 @@ export const USAGE_COLUMNS: Record<UsageModel, 'flash_lite_used' | 'flash_used' 
 
 /** The name shown on screen for each model (the one place it's written). */
 export const MODEL_LABELS: Record<UsageModel, string> = {
-  gemma3: 'Gemini 2.5 Flash-Lite',
-  flash: 'Gemini 2.5 Flash',
-  pro: 'Gemini 2.5 Pro',
+  gemma3: 'Claude Haiku 5.5',
+  flash: 'Claude Haiku 5.5',
+  pro: 'Claude Haiku 5.5',
   haiku: 'Claude Haiku 5.5',
 };
 
@@ -52,7 +52,7 @@ export function resolveModel(tier: SubscriptionTier, requested: string | null | 
 /**
  * Maps any model identifier the app or the mobile client may send
  * ('gemma3', 'free', 'gemini-2.5-flash-lite', 'googleai/gemini-2.5-pro', ...)
- * to the model bucket used for usage tracking. Undefined means the flow default (Flash-Lite).
+ * to the model bucket used for usage tracking. Undefined means the free allowance.
  */
 export function toUsageModel(model: string | null | undefined): UsageModel | null {
   if (!model) return 'gemma3';
@@ -64,7 +64,7 @@ export function toUsageModel(model: string | null | undefined): UsageModel | nul
   return null;
 }
 
-// Paid plans are advertised by their Claude allowance (the Flash-Lite fallback isn't counted).
+// Paid plans are advertised by their Claude allowance (the 'gemma3' fallback isn't counted).
 const premiumTokens = (tier: SubscriptionTier) => TOKEN_LIMITS[tier].haiku;
 
 const formatTokens = (n: number) => (n >= 1_000_000 ? `${n / 1_000_000}M` : `${n / 1_000}k`);

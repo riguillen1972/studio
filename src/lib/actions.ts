@@ -88,7 +88,7 @@ async function handleAction<T_Input, T_Output>(
       return { success: false as const, error: "Rate limit exceeded. Please wait a moment and try again." };
     }
 
-    // The plan decides the model (Free: Flash-Lite, Pro/Max: Claude Haiku 5.5), then the monthly limit applies
+    // The plan decides the model and its allowance, then the monthly limit applies
     const model = resolveModel(await getUserTier(auth.userId), (input as { model?: string }).model);
     (input as { model?: string }).model = model;
     const usageError = await checkUsage(auth.userId, model);

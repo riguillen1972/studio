@@ -13,6 +13,7 @@ import { Form, FormControl, FormField, FormItem, FormMessage } from "@/component
 import { getExplanationAction } from "@/lib/actions";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useAppState } from "@/components/app-state-provider";
+import { AiNote } from "@/components/ai-note";
 import AdPlaceholder from "@/components/ad-placeholder";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -246,7 +247,7 @@ export default function AITutor({ careerField }: { careerField?: string }) {
                     </SelectTrigger>
                     <SelectContent>
                         {(tier !== 'free') && <SelectItem value="haiku">{MODEL_LABELS.haiku}</SelectItem>}
-                        {/* "gemma3" is the free plan's model id; it runs Gemini 2.5 Flash-Lite (see src/ai/genkit.ts) */}
+                        {/* "gemma3" is the free plan's id for the same model (see src/ai/genkit.ts) */}
                         {(tier === 'free') && <SelectItem value="gemma3">{MODEL_LABELS.gemma3}</SelectItem>}
                     </SelectContent>
                 </Select>
@@ -284,6 +285,7 @@ export default function AITutor({ careerField }: { careerField?: string }) {
             </Button>
           </form>
         </Form>
+        <AiNote className="mt-3" />
       </CardFooter>
     </Card>
   );

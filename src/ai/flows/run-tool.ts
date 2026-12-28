@@ -6,7 +6,7 @@
  * then generates a contextual AI response using the tool's persona.
  */
 
-import {ai, smartGenerate, getModel, safetySettings, SupportedModel} from '@/ai/genkit';
+import {ai, smartGenerate, getModel, SupportedModel} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const RunToolInputSchema = z.object({
@@ -61,9 +61,6 @@ ${input.userInput}
       prompt: prompt,
       output: {
         schema: ToolResponseSchema,
-      },
-      config: {
-        safetySettings,
       },
     });
 

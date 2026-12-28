@@ -1,5 +1,6 @@
 "use client";
 
+import { AiNote } from "@/components/ai-note";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -121,6 +122,7 @@ export function MentorPanel({ mentorId, skillId, line, pageText, mood: outsideMo
           <Send className="h-4 w-4" />
         </Button>
       </form>
+      <AiNote name={mentor.name} />
     </div>
   );
 }

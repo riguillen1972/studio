@@ -59,17 +59,15 @@ const generateQuizFromScanFlow = ai.defineFlow(
     outputSchema: GenerateQuizFromScanOutputSchema,
   },
   async (input) => {
-    const prompt = `You are an AI that generates educational quizzes for a student in grade ${input.gradeLevel}.
+    const promptText = `You are an AI that generates educational quizzes for a student in grade ${input.gradeLevel}.
 
     The student has provided an image of their study material for the subject of ${input.subject}.
     
     Analyze the content of the image and identify the main topic. Then, generate ${input.numQuestions} multiple-choice questions based *only* on the information present in the image. Each question should have exactly 4 options. One of the options must be the correct answer.
     
-    Here is the image:
-    {{media url=${input.photoDataUri}}}
-    
     Make sure the questions are appropriate for the specified grade level.
     `;
+    const prompt = [{ text: promptText }, { media: { url: input.photoDataUri } }];
 
     const response = await smartGenerate({
         model: getModel(input.model),

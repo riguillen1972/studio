@@ -1,6 +1,7 @@
 
 'use client';
 
+import { AiNote } from "@/components/ai-note";
 import { useState, useEffect } from "react";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -200,6 +201,7 @@ export default function FriendlyTutor() {
                         </Button>
                       </form>
                     </Form>
+                    <AiNote className="mt-2" />
                 </div>
               </CardContent>
             </Card>

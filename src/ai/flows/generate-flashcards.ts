@@ -11,7 +11,7 @@
  * @function generateFlashcards - The main function that orchestrates the flashcard generation flow.
  */
 
-import {ai, smartGenerate, getModel, safetySettings, SupportedModel} from '@/ai/genkit';
+import {ai, smartGenerate, getModel, SupportedModel} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const GenerateFlashcardsInputSchema = z.object({
@@ -67,9 +67,6 @@ const generateFlashcardsFlow = ai.defineFlow(
         output: {
             schema: FlashcardsSchema,
         },
-        config: {
-            safetySettings,
-        }
     });
 
     return {

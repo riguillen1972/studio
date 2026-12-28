@@ -8,7 +8,7 @@
  * - GenerateMiniAppOutput - The return type for the generateMiniApp function.
  */
 
-import {ai, smartGenerate, getModel, safetySettings, SupportedModel} from '@/ai/genkit';
+import {ai, smartGenerate, getModel, SupportedModel} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const GenerateMiniAppInputSchema = z.object({
@@ -64,9 +64,6 @@ ${input.allowLLM ? `
         output: {
             schema: MiniAppResponseSchema,
         },
-        config: {
-            safetySettings,
-        }
     });
 
     return {

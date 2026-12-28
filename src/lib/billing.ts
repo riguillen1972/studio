@@ -1,7 +1,6 @@
 // Server-only: checks for the Teacher Max plan (the $39.99 price that includes the AI Teacher).
 // Student Max gives the same 'max' tier, so the tier alone isn't enough.
 
-import { stripe, billingPlanForPriceId } from '@/lib/stripe';
 import { getAdminClient } from '@/lib/usage';
 
 export async function hasTeacherMax(userId: string): Promise<boolean> {
@@ -18,6 +17,8 @@ export async function hasTeacherMax(userId: string): Promise<boolean> {
 
   // Subscriptions from before billing_plan existed: look the price up once and remember it
   try {
+    // Loaded only here: lib/stripe stops everything that imports it when its key is missing
+    const { stripe, billingPlanForPriceId } = await import('@/lib/stripe');
     const sub = await stripe.subscriptions.retrieve(profile.stripe_subscription_id);
     const plan = billingPlanForPriceId(sub.items.data[0]?.price?.id);
     if (plan) await supabase.from('profiles').update({ billing_plan: plan }).eq('id', userId);

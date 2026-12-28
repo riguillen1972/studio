@@ -319,7 +319,7 @@ function LoginContent() {
 
               <p className="text-center text-xs text-muted-foreground mt-8">
                 <Bot className="inline h-3 w-3 mr-1" />
-                Powered by Google Gemini AI
+                Powered by Claude AI
               </p>
               <p className="text-center text-xs text-muted-foreground mt-1">
                 <a href="/terms" className="hover:underline">Terms of Service</a>
@@ -537,7 +537,7 @@ function LoginContent() {
 
                 <p className="text-center text-xs text-muted-foreground">
                   <Bot className="inline h-3 w-3 mr-1" />
-                  Powered by Google Gemini AI
+                  Powered by Claude AI
                 </p>
               </div>
             </motion.div>

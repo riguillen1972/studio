@@ -8,7 +8,7 @@
  * - GenerateExplanationOutput - The return type for the generateExplanation function.
  */
 
-import {ai, smartGenerate, getModel, isClaudeModel, aiPreamble, recentTurns, safetySettings, SupportedModel} from '@/ai/genkit';
+import {ai, smartGenerate, getModel, includesWebSearch, aiPreamble, recentTurns, SupportedModel} from '@/ai/genkit';
 import { answerWithSearch, withSourceList, SEARCH_INSTRUCTIONS } from '@/lib/fact-search';
 import {z} from 'genkit';
 import { lessonMaterialSection } from '@/lib/class-material';
@@ -36,10 +36,6 @@ const GenerateExplanationInputSchema = z.object({
   lessonMaterial: z.string().optional().describe('The teacher\'s lesson material, added by the server.'),
 });
 export type GenerateExplanationInput = z.infer<typeof GenerateExplanationInputSchema>;
-
-const ExplanationSchema = z.object({
-  explanation: z.string().describe('The AI-generated explanation of the concept or question.'),
-});
 
 const GenerateExplanationOutputSchema = z.object({
   explanation: z.string(),
@@ -97,9 +93,9 @@ ${ACCURACY_RULES}${lessonMaterialSection(input.lessonMaterial)}
     `;
     }
 
-    // Claude Haiku 5.5 (paid plans) can look facts up on the web before answering
     const modelStr = getModel(input.model);
-    if (isClaudeModel(modelStr)) {
+    // Paid plans can look facts up on the web before answering
+    if (includesWebSearch(input.model)) {
       const answer = await answerWithSearch({
         system: `${aiPreamble()}\n\n${SEARCH_INSTRUCTIONS}`,
         prompt,
@@ -114,16 +110,11 @@ ${ACCURACY_RULES}${lessonMaterialSection(input.lessonMaterial)}
         maxOutputTokens: 3000,
         effort: 'medium',
         prompt: prompt,
-        output: {
-            schema: ExplanationSchema
-        },
-        config: {
-            safetySettings,
-        }
     });
 
+    if (!response.text.trim()) throw new Error('The tutor returned an empty answer.');
     return {
-      explanation: response.output!.explanation,
+      explanation: response.text.trim(),
       totalTokens: response.usage.totalTokens ?? 0,
     };
   }

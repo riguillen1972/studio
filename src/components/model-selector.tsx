@@ -18,8 +18,7 @@ export default function ModelSelector({ value, onChange, disabled, className }: 
   const { tier } = useAppState();
 
   // Determine which models are available for the current subscription tier
-  // Free: Gemma 3 1B only
-  // Pro and Max: Claude Haiku 5.5
+  // (every plan runs on Claude Haiku 5.5; 'gemma3' is the free plan's allowance)
   const availableModels: { value: SupportedModel; label: string }[] = [];
 
   if (tier === "free") {

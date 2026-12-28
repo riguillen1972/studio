@@ -11,7 +11,7 @@
  * @function generateQuiz - The main function that orchestrates the quiz generation flow.
  */
 
-import {ai, smartGenerate, getModel, safetySettings, SupportedModel} from '@/ai/genkit';
+import {ai, smartGenerate, getModel, SupportedModel} from '@/ai/genkit';
 import {z} from 'genkit';
 import { lessonMaterialSection } from '@/lib/class-material';
 
@@ -71,9 +71,6 @@ const generateQuizFlow = ai.defineFlow(
         output: {
             schema: QuizSchema,
         },
-        config: {
-            safetySettings,
-        }
     });
     
     return {

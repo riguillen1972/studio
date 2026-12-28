@@ -37,7 +37,7 @@ const tierPlans: Record<SubscriptionTier, TierPlan> = {
         description: "Get started with essential AI study tools.",
         icon: Zap,
         features: [
-            "Gemini 2.5 Flash-Lite exclusively",
+            "Claude Haiku 5.5 AI",
             PLANS.free.tokenSummary,
             "AI Tutor, Homework Help, Summarizer",
             "Quiz & Flashcard Generator",
@@ -49,13 +49,13 @@ const tierPlans: Record<SubscriptionTier, TierPlan> = {
     pro: {
         name: PLANS.pro.name,
         priceLabel: PLANS.pro.priceLabel,
-        description: "Unlock full potential with premium models & tools.",
+        description: "More AI every month, and every tool.",
         icon: Sparkles,
         highlighted: true,
         badge: "POPULAR",
         features: [
             "Everything in Free, plus:",
-            "Claude Haiku 5.5 model unlocked",
+            "AI Tutor checks facts on the web and lists its sources",
             PLANS.pro.tokenSummary,
             `All ${AI_TOOL_COUNT} AI tools`,
             "Ad-free experience",
@@ -68,7 +68,6 @@ const tierPlans: Record<SubscriptionTier, TierPlan> = {
         icon: Crown,
         features: [
             "Everything in Pro, plus:",
-            "Claude Haiku 5.5",
             PLANS.max.tokenSummary,
             "AI Mini-App Generator",
             "Create & save custom learning apps",
@@ -497,9 +496,9 @@ function ProfileContent() {
                     </CardHeader>
                     <CardContent className="space-y-4">
                         {(() => {
-                            // Free: Gemini 2.5 Flash-Lite. Pro and Max: Claude Haiku 5.5.
+                            // Every plan uses Claude Haiku 5.5, each with its own allowance
                             const [label, remaining, limit] = tier === 'free'
-                                ? ["Gemini 2.5 Flash-Lite", gemma3TokensRemaining, gemma3TokenLimit]
+                                ? ["Claude Haiku 5.5", gemma3TokensRemaining, gemma3TokenLimit]
                                 : ["Claude Haiku 5.5", haikuTokensRemaining, haikuTokenLimit];
                             return (
                                 <div className="space-y-2">

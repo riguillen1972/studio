@@ -34,7 +34,7 @@ export default function BibleVersePage() {
     const [hasFetched, setHasFetched] = useState(false);
     const [showCrisis, setShowCrisis] = useState(false);
     
-    // Use the default model for the user's plan (free users only have Flash-Lite)
+    // Use the default model for the user's plan (each plan has its own allowance)
     const modelToUse = defaultModelForTier(tier);
 
     const fetchVerse = async () => {

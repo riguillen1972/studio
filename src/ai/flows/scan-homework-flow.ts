@@ -12,7 +12,7 @@
  * @function scanHomework - The main function that orchestrates the homework scanning flow.
  */
 
-import {ai, smartGenerate, getModel, safetySettings, SupportedModel} from '@/ai/genkit';
+import {ai, smartGenerate, getModel, SupportedModel} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const ScanHomeworkInputSchema = z.object({
@@ -81,9 +81,6 @@ If the photo has several problems, help with the one they asked about (or the fi
         output: {
             schema: HelpSchema,
         },
-        config: {
-            safetySettings,
-        }
     });
 
     const help = response.output!;

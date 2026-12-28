@@ -1,39 +1,26 @@
 import { genkit } from 'genkit';
-import { googleAI } from '@genkit-ai/google-genai';
 import { anthropic } from '@genkit-ai/anthropic';
 import type { z } from 'genkit';
 import { SAFETY_INSTRUCTIONS } from '@/lib/safety';
 import { requestContext } from '@/lib/request-context';
 
 // --- MODEL DEFINITIONS ---
-// Free plan: Gemini 2.5 Flash-Lite. Pro and Max: Claude Haiku 5.5 only (cheaper than
-// Gemini Flash, and newer Gemini models cost more still).
-export const geminiFlashLite    = 'googleai/gemini-2.5-flash-lite';
+// Every plan runs on Claude Haiku 5.5. Google's Gemini isn't used: its terms don't allow it in
+// apps for people under 18.
 export const claudeHaiku  = 'anthropic/claude-haiku-5-5';
 
-// 'gemma3' is the app's old name for the free model. The free plan really runs Gemini 2.5
-// Flash-Lite (geminiFlashLite above); the name stays because saved usage, the mobile app and
-// every tool's input use it. The screen shows the real model name.
+// 'gemma3' is the app's old name for the free plan's model and its monthly allowance. The name
+// stays because saved usage, the mobile app and every tool's input use it.
 export type SupportedModel = 'free' | 'pro' | 'max' | 'gemma3' | 'flash' | 'haiku';
 
-/**
- * Helper function to get the appropriate model string.
- * @param model The model identifier.
- * @returns The full model string for the Genkit API.
- */
-export function getModel(model: SupportedModel = 'free'): string {
-  switch (model) {
-    case 'haiku':
-    case 'pro':
-    case 'max':
-    case 'flash': // older clients may still send these; paid plans now use Haiku
-      return claudeHaiku;
-    case 'gemma3':
-    case 'free':
-    default:
-      return geminiFlashLite;
-  }
+/** The Genkit model a request runs on. Every plan uses the same one; the plan decides the allowance. */
+export function getModel(_model: SupportedModel = 'free'): string {
+  return claudeHaiku;
 }
+
+/** Free-plan requests don't get web search, which costs extra for every search. */
+export const includesWebSearch = (model: SupportedModel | undefined): boolean =>
+  model !== undefined && model !== 'gemma3' && model !== 'free';
 
 const DEFAULT_MAX_OUTPUT_TOKENS = 4096;
 
@@ -51,23 +38,10 @@ export function recentTurns<T>(turns: T[] | undefined, max = 10): T[] {
   return (turns ?? []).slice(-max);
 }
 
-/** Check if a model string refers to a Claude/Anthropic model */
-export function isClaudeModel(model: string): boolean {
-  return model.startsWith('anthropic/');
-}
-
-// --- SAFETY SETTINGS ---
-export const safetySettings: Array<{ category: string; threshold: string }> = [
-  { category: 'HARM_CATEGORY_HATE_SPEECH',        threshold: 'BLOCK_LOW_AND_ABOVE' },
-  { category: 'HARM_CATEGORY_HARASSMENT',          threshold: 'BLOCK_LOW_AND_ABOVE' },
-  { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',   threshold: 'BLOCK_LOW_AND_ABOVE' },
-  { category: 'HARM_CATEGORY_DANGEROUS_CONTENT',   threshold: 'BLOCK_LOW_AND_ABOVE' },
-];
-
 // --- CONFIGURATION ---
 export const ai = genkit({
-  plugins: [googleAI(), anthropic()],
-  model: geminiFlashLite,
+  plugins: [anthropic()],
+  model: claudeHaiku,
 });
 
 /**
@@ -82,16 +56,13 @@ export function aiPreamble(): string {
 }
 
 /**
- * Wrapper around ai.generate that handles Claude's lack of structured output.
- * For Gemini models: uses native `output: { schema }` as normal.
- * For Claude models: strips the schema, appends JSON instructions to the prompt,
- *                    and parses the JSON from the text response.
+ * Wrapper around ai.generate for Claude, which has no structured output here: with a schema, it
+ * adds JSON instructions to the prompt and reads the JSON from the text reply.
  */
 export async function smartGenerate<T>(opts: {
   model: string;
   prompt: string | any[];
   output?: { schema: z.ZodType<T> };
-  config?: Record<string, unknown>;
   /** Cap on the answer length (thinking counts toward it on Claude). */
   maxOutputTokens?: number;
   /** Claude only: how much it thinks first. 'low' is cheapest; use 'medium' where accuracy matters. */
@@ -105,14 +76,11 @@ export async function smartGenerate<T>(opts: {
     prompt: Array.isArray(opts.prompt) ? [{ text: preamble }, ...opts.prompt] : `${preamble}\n\n${opts.prompt}`,
   };
   const modelStr = opts.model;
-  const isClaude = isClaudeModel(modelStr);
   const maxOutputTokens = opts.maxOutputTokens ?? DEFAULT_MAX_OUTPUT_TOKENS;
-  // Claude ignores Gemini safety settings, and Haiku 5.5 rejects non-default sampling settings
+  // Haiku 5.5 rejects non-default sampling settings, so none are sent
   const claudeConfig = { maxOutputTokens, output_config: { effort: opts.effort ?? 'low' } };
-  const geminiConfig = { ...opts.config, maxOutputTokens };
 
-  if (isClaude && opts.output?.schema) {
-    // For Claude: request text output and parse JSON manually
+  if (opts.output?.schema) {
     const jsonShape = JSON.stringify(zodToJsonHint(opts.output.schema), null, 2);
     const jsonInstruction = `\n\n**IMPORTANT: You MUST respond with ONLY valid JSON matching this exact shape (no markdown fences, no extra text):**\n${jsonShape}`;
     
@@ -136,26 +104,9 @@ export async function smartGenerate<T>(opts: {
     };
   }
 
-  // Claude without a schema: plain text
-  if (isClaude) {
-    const response = await ai.generate({ model: modelStr, prompt: opts.prompt, config: claudeConfig });
-    return { output: null, text: response.text, usage: { totalTokens: countTokens(response.usage) } };
-  }
-
-  // For Gemini: use native structured output
-  const response = await ai.generate({
-    model: modelStr,
-    prompt: opts.prompt,
-    output: opts.output,
-    config: geminiConfig,
-  });
-
-  return {
-    // If the native structured output didn't come through, try reading JSON from the text
-    output: response.output ?? parseJsonReply<T>(response.text),
-    text: response.text,
-    usage: { totalTokens: countTokens(response.usage) },
-  };
+  // No schema: plain text
+  const response = await ai.generate({ model: modelStr, prompt: opts.prompt, config: claudeConfig });
+  return { output: null, text: response.text, usage: { totalTokens: countTokens(response.usage) } };
 }
 
 /**

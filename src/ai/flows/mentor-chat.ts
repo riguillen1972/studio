@@ -5,7 +5,7 @@
  * answers to Try Its, the worksheet or practice.
  */
 
-import { ai, smartGenerate, getModel, recentTurns, safetySettings, SupportedModel } from '@/ai/genkit';
+import { ai, smartGenerate, getModel, recentTurns, SupportedModel } from '@/ai/genkit';
 import { z } from 'genkit';
 
 const MentorChatInputSchema = z.object({
@@ -59,7 +59,6 @@ The student says: ${input.question}`;
       maxOutputTokens: 800,
       effort: 'low',
       prompt,
-      config: { safetySettings },
     });
     return { response: response.text.trim(), totalTokens: response.usage.totalTokens ?? 0 };
   }

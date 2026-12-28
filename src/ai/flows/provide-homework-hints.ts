@@ -11,7 +11,7 @@
  * @function provideHomeworkHints - The main function that orchestrates the homework hints flow.
  */
 
-import {ai, smartGenerate, getModel, safetySettings, SupportedModel} from '@/ai/genkit';
+import {ai, smartGenerate, getModel, SupportedModel} from '@/ai/genkit';
 import {z} from 'genkit';
 import { lessonMaterialSection } from '@/lib/class-material';
 
@@ -69,9 +69,6 @@ const provideHomeworkHintsFlow = ai.defineFlow(
         output: {
             schema: HintsSchema,
         },
-        config: {
-            safetySettings,
-        }
     });
 
     return {

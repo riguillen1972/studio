@@ -6,23 +6,8 @@
  * - interactWithMiniApp - A function that handles the ongoing conversation within a mini-app.
  */
 
-import {ai, getModel, isClaudeModel, recentTurns, countTokens, safetySettings, SupportedModel} from '@/ai/genkit';
+import {ai, smartGenerate, getModel, recentTurns, SupportedModel} from '@/ai/genkit';
 import {z} from 'genkit';
-import { summarizeText } from './summarize-text';
-
-const summarizeTextTool = ai.defineTool(
-  {
-    name: 'summarizeText',
-    description: 'Summarizes a given piece of text. Use this if the student provides a long text and asks for a summary.',
-    inputSchema: z.object({ text: z.string().describe('The text to summarize.') }),
-    outputSchema: z.string(),
-  },
-  async (input) => {
-    // This tool calls another flow.
-    const result = await summarizeText({ text: input.text, model: 'gemma3' }); // cheapest model
-    return result.summary;
-  }
-);
 
 const ConversationTurnSchema = z.object({
   role: z.enum(['user', 'app']),
@@ -70,7 +55,7 @@ const interactWithMiniAppFlow = ai.defineFlow(
     
     You are continuing a conversation within the mini-app. The original request for the app was: "${input.appDescription}"
     ${input.allowLLM ? `
-**AI Capabilities Enabled:** You have access to AI tools. If the student's request matches a tool's description (like asking for a summary), you should use the tool to fulfill their request.` : ''}
+If the student gives you a long text and asks for a summary, you may summarize it for them.` : ''}
 
     Your task is to generate the next response for the mini-app based on the conversation history and the student's latest input.
 
@@ -86,43 +71,18 @@ const interactWithMiniAppFlow = ai.defineFlow(
     ${input.userInput}
     `;
 
-    const modelStr = getModel(input.model);
-    const isClaude = isClaudeModel(modelStr);
-
-    // Claude doesn't support structured output, so handle differently
-    const generateOpts: Record<string, unknown> = {
-        model: modelStr,
-        prompt: isClaude ? prompt + '\n\nRespond with ONLY a JSON object like: {"appResponse": "your response here"}' : prompt,
-        config: isClaude ? { maxOutputTokens: 2048, output_config: { effort: 'low' } } : { safetySettings, maxOutputTokens: 2048 },
-    };
-    if (!isClaude) {
-        generateOpts.tools = input.allowLLM ? [summarizeTextTool] : [];
-        generateOpts.output = { schema: MiniAppResponseSchema };
-    }
-
-    const response = await ai.generate(generateOpts as Parameters<typeof ai.generate>[0]);
-
-    let appResponse: string;
-    if (isClaude) {
-        try {
-            let text = response.text.trim();
-            if (text.startsWith('```')) {
-                text = text.replace(/^```(?:json)?\n?/, '').replace(/\n?```$/, '').trim();
-            }
-            const parsed = JSON.parse(text);
-            appResponse = parsed.appResponse || text;
-        } catch {
-            appResponse = response.text;
-        }
-    } else if (!response.output?.appResponse) {
-        return { appResponse: "I had trouble processing that request. Please try again.", totalTokens: countTokens(response.usage) };
-    } else {
-        appResponse = response.output.appResponse;
-    }
+    // smartGenerate adds the shared student safety rules
+    const response = await smartGenerate({
+        model: getModel(input.model),
+        prompt,
+        maxOutputTokens: 2048,
+        output: { schema: MiniAppResponseSchema },
+    });
 
     return {
-      appResponse,
-      totalTokens: countTokens(response.usage),
+      // A reply that isn't in the expected format is still shown as plain text
+      appResponse: response.output?.appResponse || response.text.trim() || "I had trouble processing that request. Please try again.",
+      totalTokens: response.usage.totalTokens ?? 0,
     };
   }
 );

@@ -1,7 +1,7 @@
 
 'use server';
 
-import { ai, getModel, isClaudeModel, recentTurns, countTokens, safetySettings, SupportedModel } from '@/ai/genkit';
+import { ai, smartGenerate, getModel, recentTurns, SupportedModel } from '@/ai/genkit';
 import { z } from 'genkit';
 
 const WebTutorInputSchema = z.object({
@@ -62,16 +62,13 @@ Student's question: ${input.question}
 
 Provide a helpful, educational answer based on the webpage content. If the student's question isn't related to the page, gently redirect them. Use clear language appropriate for a student. Format your response with markdown when helpful (bullet points, bold text, etc).`;
 
-    const modelStr = getModel(input.model);
-    const response = await ai.generate({
-      model: modelStr,
-      prompt,
-      config: isClaudeModel(modelStr) ? { maxOutputTokens: 2048, output_config: { effort: 'low' } } : { safetySettings, maxOutputTokens: 2048 },
-    });
+    // smartGenerate adds the shared student safety rules
+    const response = await smartGenerate({ model: getModel(input.model), prompt, maxOutputTokens: 2048 });
+    if (!response.text.trim()) throw new Error('The web tutor returned an empty answer.');
 
     return {
       answer: response.text,
-      totalTokens: countTokens(response.usage),
+      totalTokens: response.usage.totalTokens ?? 0,
     };
   }
 );

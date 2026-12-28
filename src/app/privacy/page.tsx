@@ -27,7 +27,7 @@ export default function PrivacyPage() {
             <p>Your information is used to: provide and improve the service, track subscription usage, personalize your learning experience, and communicate important service updates.</p>
 
             <h3 className="text-lg font-semibold">3. How AI Is Used</h3>
-            <p>The tutor and the other AI tools are computer programs, not people, and they can make mistakes. What you type or upload is sent to an outside AI company to create the answer: Google (Gemini) on the free plan, and Anthropic (Claude) on paid plans and for some features on every plan. <strong>We do not use student data to train AI models.</strong> Each company handles the data under its own terms, which also cover how long it keeps it.</p>
+            <p>The tutor and the other AI tools are computer programs, not people, and they can make mistakes. What you type or upload is sent to Anthropic, the company that makes Claude, to create the answer. <strong>We do not use student data to train AI models,</strong> and Anthropic&apos;s terms for businesses say it may not train its models on it either. Anthropic normally deletes it within 30 days, but may keep it longer to look into misuse or when the law requires it.</p>
             <p>We don&apos;t add your name or email address to what we send. If you type personal details into a question, or they appear in a photo or in work you turn in, they are sent along with it, so please leave them out. In live lessons, a teacher may type a student&apos;s first name.</p>
 
             <p><strong>What teachers can see:</strong> when a student joins a teacher&apos;s class, that teacher can see the questions the student asks the AI tools and the AI&apos;s answers while they are in the class, the apps the student saves in the App Generator, and the work the student turns in, including grades and feedback (which may be produced by AI and can be changed by the teacher). For college students, teachers only see work the student turns in; their AI questions and apps stay private and aren&apos;t recorded for teachers.</p>
@@ -39,7 +39,7 @@ export default function PrivacyPage() {
             <p>We retain your data for as long as your account is active. You can request deletion of your data at any time by deleting your account from the Profile page. When an account is deleted, its data is permanently removed from our database. Stripe may keep payment records, and our service providers may keep backups or logs for a limited time under their own terms.</p>
 
             <h3 className="text-lg font-semibold">6. Third-Party Services</h3>
-            <p>We use these outside services to run StudyChalk: Supabase (sign-in and database), Vercel (hosting and visit statistics), Google (Gemini AI), and Anthropic (Claude AI).</p>
+            <p>We use these outside services to run StudyChalk: Supabase (sign-in and database), Vercel (hosting and visit statistics), and Anthropic (Claude AI).</p>
             <p>We also use these services for specific features:</p>
             <ul className="list-disc space-y-1 pl-6">
               <li><strong>Google sign-in:</strong> if you choose to sign in with Google, Google shares your name, email address, and profile picture with us. We never see your Google password.</li>

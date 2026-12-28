@@ -1,5 +1,6 @@
 "use client";
 
+import { AiNote } from "@/components/ai-note";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -353,7 +354,7 @@ export default function WebTutorPage() {
                 </ScrollArea>
               </CardContent>
 
-              <CardFooter className="pt-3 border-t shrink-0">
+              <CardFooter className="pt-3 border-t shrink-0 flex-col items-start gap-2">
                 <Form {...questionForm}>
                   <form
                     onSubmit={questionForm.handleSubmit(onAskQuestion)}
@@ -382,6 +383,7 @@ export default function WebTutorPage() {
                     </Button>
                   </form>
                 </Form>
+                <AiNote />
               </CardFooter>
             </Card>
           </div>

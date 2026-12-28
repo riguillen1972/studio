@@ -7,7 +7,7 @@
  * - GetBibleVerseOutput - The return type for the getBibleVerse function.
  */
 
-import {ai, smartGenerate, getModel, safetySettings, SupportedModel} from '@/ai/genkit';
+import {ai, smartGenerate, getModel, SupportedModel} from '@/ai/genkit';
 import {z} from 'genkit';
 import { UserFacingError } from '@/lib/user-facing-error';
 import { BIBLE_TRANSLATION } from '@/lib/bible';
@@ -71,7 +71,6 @@ Rules:
                     effort: 'low',
                     prompt,
                     output: { schema: VerseSchema },
-                    config: { safetySettings },
                 });
             } catch (e) {
                 // The real reason (a blocked reply, a timeout…) goes to the server log
