@@ -30,7 +30,7 @@ import {
   Package,
   FileText,
   Radio,
-  UserCheck,
+  Plug, UserCheck,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -260,6 +260,16 @@ export function AppSidebar() {
           <SidebarMenu>
             {menuItems.map(renderItem)}
             {isTeacher && teacherItems.map(renderItem)}
+            {approvals?.admin && (
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={isActive("/connect-claude")} tooltip={{ children: "Connect Claude" }}>
+                  <Link href="/connect-claude" onClick={closeOnPhone}>
+                    <Plug />
+                    <span>Connect Claude</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )}
             {approvals?.admin && (
               <SidebarMenuItem>
                 <SidebarMenuButton asChild isActive={isActive("/teacher-approvals")} tooltip={{ children: "Teacher Approvals" }}>

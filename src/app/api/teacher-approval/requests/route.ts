@@ -1,19 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { unauthorized, userIdFrom } from "@/lib/quest/api";
+import { requireAdmin } from "@/lib/admin-auth";
 import { getAdminClient } from "@/lib/usage";
-import { isAppAdmin } from "@/lib/teacher-approval";
 import { domainToTrust, provenEmail } from "@/lib/school-email";
 
 // For the app's owners only: see new teachers, approve or decline them, and choose trusted school domains
-
-async function requireAdmin(req: NextRequest): Promise<{ userId: string } | { error: NextResponse }> {
-  const userId = await userIdFrom(req);
-  if (!userId) return { error: unauthorized() };
-  if (!(await isAppAdmin(getAdminClient(), userId))) {
-    return { error: NextResponse.json({ error: "Only the app's owner can open this page." }, { status: 403 }) };
-  }
-  return { userId };
-}
 
 const couldntSave = () => NextResponse.json({ error: "Couldn't save that. Please try again." }, { status: 500 });
 
