@@ -112,3 +112,18 @@ test("a proven school email approves a teacher; everyone else waits for an owner
   assert.equal(await approveBySchoolEmail(pretendDb({ user: teacher, grade: "8" }), "t"), "none");
   assert.equal(await approveBySchoolEmail(pretendDb({ user: login("ana@oak.k12.tx.us", true, undefined, "k12") }), "t"), "none");
 });
+
+test("the official district list approves real districts only", async () => {
+  assert.equal(schoolDomainFor("ana.ruiz@houstonisd.org", []), "houstonisd.org");
+  assert.equal(await approveBySchoolEmail(pretendDb({ user: login("ana.ruiz@houstonisd.org", true) }), "t"), "approved");
+  assert.equal(await approveBySchoolEmail(pretendDb({ user: login("ana.ruiz@houstonisd.org", false) }), "t"), "none");
+  for (const e of ["ana@houstonisd.org.evil.com", "ana@evilhoustonisd.org", "ana.ruiz2031@houstonisd.org", "ana@students.houstonisd.org"])
+    assert.equal(schoolDomainFor(e, []), null, e);
+  const listed: string[] = JSON.parse(src("src/lib/school-domains.json"));
+  assert.ok(listed.length > 10_000);
+  for (const d of listed) assert.match(d, /^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/);
+  // Nothing anyone can get an address at
+  for (const d of listed) assert.doesNotMatch(d, /\.(edu|gov)$|^(gmail|hotmail|outlook|yahoo|icloud|aol|facebook|sites\.google|k12)\.com$/);
+  // The list stays on the server
+  assert.doesNotMatch(src("src/components/dashboard/teacher-approval-card.tsx") + src("src/app/(app)/teacher-approvals/page.tsx"), /school-(email|domains)/);
+});

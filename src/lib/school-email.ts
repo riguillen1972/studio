@@ -1,6 +1,7 @@
 // Which emails approve a teacher automatically. When in doubt the answer is no, and an owner decides.
 
 import type { User } from "@supabase/supabase-js";
+import { isListedSchoolDomain } from "@/lib/school-domains";
 
 /**
  * The account's email, only if the person proved it's theirs (signed in with Google, or opened the
@@ -27,7 +28,7 @@ function looksLikeStudent(email: string): boolean {
 export function schoolDomainFor(email: string, trusted: readonly string[]): string | null {
   const domain = domainOf(email);
   if (looksLikeStudent(email)) return null;
-  return /(^|\.)k12\.[a-z]{2}\.us$/.test(domain) || trusted.includes(domain) ? domain : null;
+  return /(^|\.)k12\.[a-z]{2}\.us$/.test(domain) || isListedSchoolDomain(domain) || trusted.includes(domain) ? domain : null;
 }
 
 const PUBLIC_MAIL = /^(gmail|googlemail|outlook|hotmail|live|msn|yahoo|ymail|aol|icloud|me|mac|proton|protonmail|gmx|mail|zoho|yandex|fastmail|hey|comcast|verizon|att|sbcglobal|bellsouth|cox|charter)\./;

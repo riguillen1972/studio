@@ -480,7 +480,7 @@ function LoginContent() {
 
                       {!isLogin && selectedRole === 'teacher' && (
                         <p className="text-xs text-muted-foreground">
-                          We check new teachers before they can make a class code for their students. If your school uses Google, choose Google below with your school account. You may be approved right away.
+                          Only confirmed teachers can make a class code. If your school uses Google, choose Google below with your school account. Most US public school addresses are approved right away.
                         </p>
                       )}
 

@@ -61,7 +61,7 @@ export async function isAppAdmin(db: SupabaseClient, userId: string): Promise<bo
 /** Why a teacher can't make a class yet, or null if they're approved. */
 export function approvalMessage(status: ApprovalStatus): string | null {
   if (status === "approved") return null;
-  if (status === "pending") return "We're still checking your teacher account. You can make a class once it's approved.";
+  if (status === "pending") return "Your teacher account isn't confirmed yet. Write to studychalk@icloud.com from your school email, or sign in with your school Google account.";
   if (status === "declined") return "We couldn't confirm your teacher account. Write to studychalk@icloud.com if this is a mistake.";
   return "Tell us where you teach first. You can make a class once your account is approved.";
 }

@@ -28,11 +28,11 @@ export function TeacherApprovalCard({ status, onStatus }: { status: TeacherStatu
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             {waiting && <Clock className="h-5 w-5 text-primary" />}
-            {waiting ? "We're checking your teacher account" : "We couldn't confirm your teacher account"}
+            {waiting ? "One more step to confirm you're a teacher" : "We couldn't confirm your teacher account"}
           </CardTitle>
           <CardDescription>
             {waiting
-              ? "Once it's approved, you can make a class and get your class code here. Until then, feel free to look around."
+              ? <>We have your details. Now write to <a className="text-primary hover:underline" href="mailto:studychalk@icloud.com">studychalk@icloud.com</a> from your school email so we can confirm it&apos;s you. Or sign out and sign in with your school Google account, which can approve you right away.</>
               : <>If this is a mistake, write to <a className="text-primary hover:underline" href="mailto:studychalk@icloud.com">studychalk@icloud.com</a> from your school email.</>}
           </CardDescription>
         </CardHeader>
@@ -60,10 +60,10 @@ export function TeacherApprovalCard({ status, onStatus }: { status: TeacherStatu
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2"><School className="h-5 w-5 text-primary" /> Tell us where you teach</CardTitle>
+        <CardTitle className="flex items-center gap-2"><School className="h-5 w-5 text-primary" /> Confirm you&apos;re a teacher</CardTitle>
         <CardDescription>
-          To keep students safe, we check every new teacher before they can make a class. You can look around while you wait.
-          If your school uses Google, signing in with your school Google account instead may get you approved right away.
+          To keep students safe, only confirmed teachers can make a class. The quickest way is to sign out, then sign in with Google
+          using your school account. Most US public school addresses are approved right away. If that doesn&apos;t work, tell us where you teach.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -73,7 +73,7 @@ export function TeacherApprovalCard({ status, onStatus }: { status: TeacherStatu
             <Input id="approval-school" value={school} onChange={(e) => setSchool(e.target.value)} maxLength={150} required />
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="approval-email">School email (optional, but it helps us check faster)</Label>
+            <Label htmlFor="approval-email">School email (optional)</Label>
             <Input id="approval-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={200} />
           </div>
           <div className="grid gap-2">
@@ -83,7 +83,7 @@ export function TeacherApprovalCard({ status, onStatus }: { status: TeacherStatu
           </div>
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
           <Button type="submit" disabled={sending || school.trim().length < 2}>
-            {sending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Ask for approval
+            {sending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Send my details
           </Button>
         </form>
       </CardContent>
