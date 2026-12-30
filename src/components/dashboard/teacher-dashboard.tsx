@@ -51,6 +51,7 @@ import { WorksheetGenerator } from "./worksheet-generator";
 import { StudentsPanel } from "./students-panel";
 import { QuestTeacher } from "./quest/quest-teacher";
 import { TeacherNotifications } from "./teacher-notifications";
+import { TeacherApprovalCard, type TeacherStatus } from "./teacher-approval-card";
 
 /** Dashboard sections, picked from the sidebar as /dashboard?tab=<name>. */
 const TABS = ["classes", "students", "quest", "packs", "worksheets", "avatar", "live"];
@@ -66,6 +67,9 @@ export function TeacherDashboard({ user, tier }: TeacherDashboardProps) {
     const [contextPacks, setContextPacks] = useState<ContextPackModel[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [loadError, setLoadError] = useState<string | null>(null);
+
+    // New teachers can't make a class until they're approved
+    const [approval, setApproval] = useState<TeacherStatus | null>(null);
 
     // Classes form state
     const [newClassName, setNewClassName] = useState("");
@@ -97,10 +101,17 @@ export function TeacherDashboard({ user, tier }: TeacherDashboardProps) {
 
             const headers = { 'Authorization': `Bearer ${session.access_token}` };
 
-            const [classesRes, packsRes] = await Promise.all([
+            const [classesRes, packsRes, approvalRes] = await Promise.all([
                 fetch('/api/classes', { headers }),
-                fetch('/api/context-packs', { headers })
+                fetch('/api/context-packs', { headers }),
+                fetch('/api/teacher-approval', { headers })
             ]);
+
+            if (approvalRes.ok) {
+                setApproval((await approvalRes.json()).status);
+            } else {
+                setLoadError("Couldn't check your teacher account.");
+            }
 
             if (classesRes.ok) {
                 const data = await classesRes.json();
@@ -276,6 +287,8 @@ export function TeacherDashboard({ user, tier }: TeacherDashboardProps) {
                     <p className="text-sm text-muted-foreground">
                         Each teacher has one class code. To start a new class, delete this one first.
                     </p>
+                ) : approval !== "approved" ? (
+                    approval && <TeacherApprovalCard status={approval} onStatus={setApproval} />
                 ) : (
                 <Card>
                     <CardHeader>

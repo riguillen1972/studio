@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { getAdminClient } from "@/lib/usage";
 import { requiresSchoolConsent } from "@/lib/plans";
+import { approvalStatus } from "@/lib/teacher-approval";
 
 // A student is in one class at a time. Joining a new class replaces the old one,
 // and the old class's teacher is notified when a student leaves or switches away.
@@ -77,10 +78,10 @@ export async function POST(req: NextRequest) {
 
     const { data: target } = await supabase
       .from("classes")
-      .select("id, name, join_code")
+      .select("id, name, join_code, teacher_id")
       .eq("join_code", code)
       .maybeSingle();
-    if (!target) {
+    if (!target || (await approvalStatus(supabase, target.teacher_id)) !== "approved") {
       return NextResponse.json({ error: "We couldn't find a class with that code. Check it with your teacher." }, { status: 404 });
     }
 

@@ -18,10 +18,10 @@ export default function PrivacyPage() {
             <CardTitle className="font-headline text-2xl">Privacy Policy</CardTitle>
           </CardHeader>
           <CardContent className="prose dark:prose-invert max-w-none space-y-4 text-sm">
-            <p><strong>Last updated:</strong> December 28, 2026</p>
+            <p><strong>Last updated:</strong> December 30, 2026</p>
 
             <h3 className="text-lg font-semibold">1. Information We Collect</h3>
-            <p>We collect information you provide directly: email address, display name, and grade level. We also collect usage data such as questions asked, quizzes taken, and token consumption for service improvement and billing.</p>
+            <p>We collect information you provide directly: email address, display name, and grade level. If you sign up as a teacher, we also ask for your school&apos;s name, and you can add your school email and what you teach, so we can check your account. We also collect usage data such as questions asked, quizzes taken, and token consumption for service improvement and billing.</p>
 
             <h3 className="text-lg font-semibold">2. How We Use Your Information</h3>
             <p>Your information is used to: provide and improve the service, track subscription usage, personalize your learning experience, and communicate important service updates.</p>
@@ -48,7 +48,7 @@ export default function PrivacyPage() {
             </ul>
 
             <h3 className="text-lg font-semibold">7. Children&apos;s Privacy (COPPA)</h3>
-            <p>StudyChalk is designed for students. Under COPPA (the Children&apos;s Online Privacy Protection Act), children under 13 need permission from a parent or their school. Students in grade 7 and below can only sign up with a class code from their teacher. By giving students a class code, the teacher confirms that the school allows them to use StudyChalk for schoolwork. Parents can write to us at any time to see their child&apos;s information, have it deleted, or stop us from collecting more.</p>
+            <p>StudyChalk is designed for students. Under COPPA (the Children&apos;s Online Privacy Protection Act), children under 13 need permission from a parent or their school. Students in grade 7 and below can only sign up with a class code from their teacher, and new teachers must be approved before they can create one: automatically if they show they have a school email address, or after we review their account. By giving students a class code, the teacher confirms that the school allows them to use StudyChalk for schoolwork. Parents can write to us at any time to see their child&apos;s information, have it deleted, or stop us from collecting more.</p>
 
             <h3 className="text-lg font-semibold">8. Contact</h3>
             <p>For privacy-related questions or data deletion requests, please contact us at <a href="mailto:studychalk@icloud.com" className="text-primary underline underline-offset-4">studychalk@icloud.com</a>.</p>

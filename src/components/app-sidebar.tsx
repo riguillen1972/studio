@@ -30,7 +30,9 @@ import {
   Package,
   FileText,
   Radio,
+  UserCheck,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 
@@ -53,6 +55,7 @@ import { useAppState } from "./app-state-provider";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/lib/supabase/auth-provider";
 import { useRouter } from "next/navigation";
+import { questFetch } from "@/components/quest/quest-api";
 
 export function AppSidebar() {
   const pathname = usePathname();
@@ -78,6 +81,13 @@ export function AppSidebar() {
 
   const userRole = role || 'student';
   const isTeacher = userRole === 'teacher';
+
+  // The app's owner also gets a page for approving new teachers, with how many are waiting
+  const [approvals, setApprovals] = useState<{ admin: boolean; waiting: number } | null>(null);
+  useEffect(() => {
+    if (!user) return;
+    questFetch<{ admin: boolean; waiting: number }>("/api/teacher-approval").then(setApprovals).catch(() => {});
+  }, [user]);
 
   const baseMenuItems = [
     {
@@ -250,6 +260,19 @@ export function AppSidebar() {
           <SidebarMenu>
             {menuItems.map(renderItem)}
             {isTeacher && teacherItems.map(renderItem)}
+            {approvals?.admin && (
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={isActive("/teacher-approvals")} tooltip={{ children: "Teacher Approvals" }}>
+                  <Link href="/teacher-approvals" onClick={closeOnPhone}>
+                    <UserCheck />
+                    <span>Teacher Approvals</span>
+                    {approvals.waiting > 0 && (
+                      <Badge className="ml-auto text-xs group-data-[collapsible=icon]:hidden">{approvals.waiting}</Badge>
+                    )}
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )}
           </SidebarMenu>
         </SidebarContent>
         <SidebarFooter className="p-2">

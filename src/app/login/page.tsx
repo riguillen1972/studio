@@ -480,7 +480,7 @@ function LoginContent() {
 
                       {!isLogin && selectedRole === 'teacher' && (
                         <p className="text-xs text-muted-foreground">
-                          After you sign up, create a class from your dashboard to get a class code to share with your students.
+                          We check new teachers before they can make a class code for their students. If your school uses Google, choose Google below with your school account. You may be approved right away.
                         </p>
                       )}
 
