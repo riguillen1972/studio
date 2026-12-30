@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomInt } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
-import { approvalMessage, approveBySchoolEmail } from "@/lib/teacher-approval";
 
 // No 0/O or 1/I/L, so codes are easy to read aloud and type
 const CODE_LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -46,12 +45,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Only teachers can create classes" }, { status: 403 });
     }
 
-    // New teachers need approval (a proven school email, or an owner) before they get a class code
-    const waitingFor = approvalMessage(await approveBySchoolEmail(supabase, user.id));
-    if (waitingFor) {
-      return NextResponse.json({ error: waitingFor, code: "teacher_not_approved" }, { status: 403 });
-    }
-
+    // Any teacher can set up a class. Its code only works for students once the teacher is confirmed,
+    // which is checked wherever students join (validate, enroll and the sign-up database function).
     // One class (one class code) per teacher. They can delete it to start a new one.
     const { count: existing } = await supabase
       .from("classes")

@@ -1,91 +1,156 @@
 "use client";
 
 import { useState } from "react";
-import { Clock, Loader2, School } from "lucide-react";
+import { Copy, Loader2, School, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { questFetch } from "@/components/quest/quest-api";
+import { createClient } from "@/lib/supabase/client";
 
 export type TeacherStatus = "none" | "pending" | "approved" | "declined";
 
-/** Shown to a new teacher in place of "Create New Class" until their account is approved. */
-export function TeacherApprovalCard({ status, onStatus }: { status: TeacherStatus; onStatus: (s: TeacherStatus) => void }) {
-  const [school, setSchool] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [sending, setSending] = useState(false);
+const Mail = () => <a className="text-primary hover:underline" href="mailto:studychalk@icloud.com">studychalk@icloud.com</a>;
+
+/** Shown to a teacher until they're confirmed. They can set up their class; only its code is locked. */
+export function TeacherApprovalCard({ status, linkFailed, onStatus }: {
+  status: TeacherStatus;
+  /** They just came back from Google without connecting an account. */
+  linkFailed?: boolean;
+  onStatus: (s: TeacherStatus) => void;
+}) {
+  const [code, setCode] = useState("");
+  const [busy, setBusy] = useState<"google" | "code" | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   if (status === "approved") return null;
-
-  if (status !== "none") {
-    const waiting = status === "pending";
+  if (status === "declined") {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            {waiting && <Clock className="h-5 w-5 text-primary" />}
-            {waiting ? "One more step to confirm you're a teacher" : "We couldn't confirm your teacher account"}
-          </CardTitle>
-          <CardDescription>
-            {waiting
-              ? <>We have your details. Now write to <a className="text-primary hover:underline" href="mailto:studychalk@icloud.com">studychalk@icloud.com</a> from your school email so we can confirm it&apos;s you. Or sign out and sign in with your school Google account, which can approve you right away.</>
-              : <>If this is a mistake, write to <a className="text-primary hover:underline" href="mailto:studychalk@icloud.com">studychalk@icloud.com</a> from your school email.</>}
-          </CardDescription>
+          <CardTitle>We couldn&apos;t confirm your teacher account</CardTitle>
+          <CardDescription>If this is a mistake, write to <Mail /> from your school email.</CardDescription>
         </CardHeader>
       </Card>
     );
   }
 
-  const send = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSending(true);
+  const connectGoogle = async () => {
+    setBusy("google");
     setError(null);
-    try {
-      const r = await questFetch<{ status: TeacherStatus }>("/api/teacher-approval", {
-        method: "POST",
-        body: JSON.stringify({ school_name: school, school_email: email, message }),
-      });
-      onStatus(r.status);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Couldn't send your request.");
-    } finally {
-      setSending(false);
+    const { error } = await createClient().auth.linkIdentity({
+      provider: "google",
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/dashboard?school=google")}`,
+        queryParams: { prompt: "select_account" },
+      },
+    });
+    // On success the browser is already on its way to Google
+    if (error) {
+      setError("Couldn't open Google. You can sign out instead, then sign in with your school Google account.");
+      setBusy(null);
     }
   };
+
+  const redeemCode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy("code");
+    setError(null);
+    try {
+      const r = await questFetch<{ status: TeacherStatus }>("/api/teacher-approval/invites", { method: "PUT", body: JSON.stringify({ code }) });
+      onStatus(r.status);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Couldn't check that code.");
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const message = error ?? (linkFailed
+    ? "That Google account didn't confirm your school. It may already have its own StudyChalk account, or your school may not be on our list. Try another way below."
+    : null);
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2"><School className="h-5 w-5 text-primary" /> Confirm you&apos;re a teacher</CardTitle>
+        <CardTitle className="flex items-center gap-2"><School className="h-5 w-5 text-primary" /> Unlock your class code</CardTitle>
         <CardDescription>
-          To keep students safe, only confirmed teachers can make a class. The quickest way is to sign out, then sign in with Google
-          using your school account. Most US public school addresses are approved right away. If that doesn&apos;t work, tell us where you teach.
+          You can set up your class now. To keep students safe, its code starts working once you confirm you&apos;re a teacher.
         </CardDescription>
       </CardHeader>
-      <CardContent>
-        <form onSubmit={send} className="space-y-4">
-          <div className="grid gap-2">
-            <Label htmlFor="approval-school">School name</Label>
-            <Input id="approval-school" value={school} onChange={(e) => setSchool(e.target.value)} maxLength={150} required />
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor="approval-email">School email (optional)</Label>
-            <Input id="approval-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={200} />
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor="approval-message">What do you teach? (optional)</Label>
-            <Textarea id="approval-message" value={message} onChange={(e) => setMessage(e.target.value)} maxLength={500}
-              placeholder="For example: 6th grade math. You can add a link to your school's staff page." />
-          </div>
-          {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-          <Button type="submit" disabled={sending || school.trim().length < 2}>
-            {sending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Send my details
+      <CardContent className="space-y-5">
+        {message && <p role="alert" className="rounded-xl bg-destructive/10 p-3 text-sm text-destructive">{message}</p>}
+        <div className="space-y-2">
+          <Button onClick={connectGoogle} disabled={busy !== null}>
+            {busy === "google" && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Confirm with school Google account
           </Button>
+          <p className="text-sm text-muted-foreground">
+            Works right away for most US public schools. After this, you can also sign in with that Google account.
+          </p>
+        </div>
+        <form onSubmit={redeemCode} className="space-y-2">
+          <Label htmlFor="teacher-invite">Or enter a teacher code from a coworker</Label>
+          <div className="flex max-w-sm gap-2">
+            <Input id="teacher-invite" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={12}
+              autoComplete="off" placeholder="ABCD-2345" className="font-mono" />
+            <Button type="submit" variant="outline" disabled={busy !== null || code.trim().length < 8}>
+              {busy === "code" && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Unlock
+            </Button>
+          </div>
         </form>
+        <p className="text-sm text-muted-foreground">Neither one works? Write to <Mail /> from your school email.</p>
+      </CardContent>
+    </Card>
+  );
+}
+
+/** A confirmed teacher makes a one-time code that confirms a coworker. */
+export function InviteTeacherCard() {
+  const [invite, setInvite] = useState<{ code: string; expires_at: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const make = async () => {
+    setBusy(true);
+    setError(null);
+    setCopied(false);
+    try {
+      setInvite(await questFetch<{ code: string; expires_at: string }>("/api/teacher-approval/invites", { method: "POST" }));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Couldn't make an invite.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const shown = invite && `${invite.code.slice(0, 4)}-${invite.code.slice(4)}`;
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 text-lg"><UserPlus className="h-5 w-5 text-primary" /> Invite another teacher</CardTitle>
+        <CardDescription>
+          Give a teacher you work with a code to unlock their class. Never share it with a student: whoever uses it can have students of their own.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-3">
+        {shown && (
+          <div className="space-y-1">
+            <div className="flex max-w-sm items-center justify-between rounded-xl bg-muted p-3">
+              <span className="font-mono font-medium">{shown}</span>
+              <Button variant="ghost" size="sm" title="Copy teacher code"
+                onClick={() => navigator.clipboard.writeText(shown).then(() => setCopied(true), () => setError("Couldn't copy. Select the code instead."))}>
+                <Copy className="mr-1 h-4 w-4" /> {copied ? "Copied" : "Copy"}
+              </Button>
+            </div>
+            <p className="text-xs text-muted-foreground">Works once, until {new Date(invite.expires_at).toLocaleDateString()}. They enter it on their dashboard.</p>
+          </div>
+        )}
+        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+        <Button variant="outline" onClick={make} disabled={busy}>
+          {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} {invite ? "Make another code" : "Make a teacher code"}
+        </Button>
       </CardContent>
     </Card>
   );

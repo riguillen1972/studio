@@ -11,7 +11,7 @@ import { questFetch } from "@/components/quest/quest-api";
 interface TeacherRequest {
   teacher_id: string;
   status: "pending" | "approved" | "declined";
-  method: "school_email" | "owner" | null;
+  method: "school_email" | "owner" | "coworker" | null;
   email_domain: string | null;
   school_name: string | null;
   school_email: string | null;
@@ -86,6 +86,9 @@ export default function TeacherApprovalsPage() {
           {r.message && <p className="whitespace-pre-wrap break-words pt-1">{r.message}</p>}
           {r.status === "approved" && r.method === "school_email" && (
             <p className="text-muted-foreground">Approved automatically by school email (@{r.email_domain})</p>
+          )}
+          {r.status === "approved" && r.method === "coworker" && (
+            <p className="text-muted-foreground">Confirmed by another teacher&apos;s invite</p>
           )}
           {r.status !== "approved" && r.can_trust && !domains.includes(r.can_trust) && (
             <label className="flex items-start gap-2 pt-1">

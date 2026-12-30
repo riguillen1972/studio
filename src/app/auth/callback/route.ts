@@ -27,5 +27,7 @@ export async function GET(request: Request) {
 
   // No code, or the link expired or was already used
   if (next === '/reset-password') return NextResponse.redirect(`${origin}/reset-password`);
+  // Connecting a school Google account didn't work, but they're still signed in
+  if (next === '/dashboard?school=google') return NextResponse.redirect(`${origin}/dashboard?school=failed`);
   return NextResponse.redirect(`${origin}/login?error=Could not verify email. Please try again.`);
 }

@@ -480,7 +480,7 @@ function LoginContent() {
 
                       {!isLogin && selectedRole === 'teacher' && (
                         <p className="text-xs text-muted-foreground">
-                          Only confirmed teachers can make a class code. If your school uses Google, choose Google below with your school account. Most US public school addresses are approved right away.
+                          You can set up your class right away. Its code starts working once you confirm you’re a teacher. The quickest way is to choose Google below and use your school account.
                         </p>
                       )}
 

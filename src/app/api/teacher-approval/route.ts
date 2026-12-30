@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireTeacher } from "@/lib/api-auth";
 import { unauthorized, userIdFrom } from "@/lib/quest/api";
 import { getAdminClient } from "@/lib/usage";
+import { mayInvite } from "@/lib/teacher-invites";
 import { approveBySchoolEmail, isAppAdmin, readApprovalRequest } from "@/lib/teacher-approval";
 
 const failed = () => NextResponse.json({ error: "Couldn't check your teacher account. Please try again." }, { status: 500 });
@@ -22,7 +23,7 @@ export async function GET(req: NextRequest) {
       const { count } = await db.from("teacher_approvals").select("teacher_id", { count: "exact", head: true }).eq("status", "pending");
       waiting = count ?? 0;
     }
-    return NextResponse.json({ status, admin, waiting });
+    return NextResponse.json({ status, admin, waiting, can_invite: status === "approved" && (await mayInvite(db, userId)) });
   } catch (e) {
     console.error("Teacher approval GET error:", e);
     return failed();

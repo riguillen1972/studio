@@ -15,6 +15,15 @@ export function provenEmail(user: Pick<User, "email" | "identities"> | null | un
   return proven ? email : null;
 }
 
+/** Every email this person proved is theirs: the one they sign in with, and any Google account they connected. */
+export function provenEmails(user: Pick<User, "email" | "identities"> | null | undefined): string[] {
+  const connected = (user?.identities ?? [])
+    .filter((i) => i.provider === "google" && i.identity_data?.email_verified === true && typeof i.identity_data.email === "string")
+    .map((i) => String(i.identity_data?.email).toLowerCase());
+  const own = provenEmail(user);
+  return [...new Set(own ? [own, ...connected] : connected)];
+}
+
 const domainOf = (email: string) => email.slice(email.lastIndexOf("@") + 1).toLowerCase();
 
 /** Students have school emails too: students.oakisd.org, or a graduation year or ID number in the name. */

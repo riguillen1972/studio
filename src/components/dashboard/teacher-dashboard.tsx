@@ -51,13 +51,14 @@ import { WorksheetGenerator } from "./worksheet-generator";
 import { StudentsPanel } from "./students-panel";
 import { QuestTeacher } from "./quest/quest-teacher";
 import { TeacherNotifications } from "./teacher-notifications";
-import { TeacherApprovalCard, type TeacherStatus } from "./teacher-approval-card";
+import { InviteTeacherCard, TeacherApprovalCard, type TeacherStatus } from "./teacher-approval-card";
 
 /** Dashboard sections, picked from the sidebar as /dashboard?tab=<name>. */
 const TABS = ["classes", "students", "quest", "packs", "worksheets", "avatar", "live"];
 
 export function TeacherDashboard({ user, tier }: TeacherDashboardProps) {
-    const requestedTab = useSearchParams().get("tab") ?? "";
+    const params = useSearchParams();
+    const requestedTab = params.get("tab") ?? "";
     const tab = TABS.includes(requestedTab) ? requestedTab : "classes";
     // The AI Teacher needs Teacher Max; student Max has the same tier but a cheaper price
     const { billingPlan } = useAppState();
@@ -68,8 +69,9 @@ export function TeacherDashboard({ user, tier }: TeacherDashboardProps) {
     const [isLoading, setIsLoading] = useState(true);
     const [loadError, setLoadError] = useState<string | null>(null);
 
-    // New teachers can't make a class until they're approved
+    // A class code only works once its teacher is confirmed
     const [approval, setApproval] = useState<TeacherStatus | null>(null);
+    const [canInvite, setCanInvite] = useState(false);
 
     // Classes form state
     const [newClassName, setNewClassName] = useState("");
@@ -108,7 +110,9 @@ export function TeacherDashboard({ user, tier }: TeacherDashboardProps) {
             ]);
 
             if (approvalRes.ok) {
-                setApproval((await approvalRes.json()).status);
+                const data = await approvalRes.json();
+                setApproval(data.status);
+                setCanInvite(data.can_invite === true);
             } else {
                 setLoadError("Couldn't check your teacher account.");
             }
@@ -283,12 +287,13 @@ export function TeacherDashboard({ user, tier }: TeacherDashboardProps) {
         <Tabs value={tab} className="w-full">
 
             <TabsContent value="classes" className="space-y-4">
+                {approval && approval !== "approved" && (
+                    <TeacherApprovalCard status={approval} linkFailed={!!params.get("school")} onStatus={setApproval} />
+                )}
                 {classes.length > 0 ? (
                     <p className="text-sm text-muted-foreground">
                         Each teacher has one class code. To start a new class, delete this one first.
                     </p>
-                ) : approval !== "approved" ? (
-                    approval && <TeacherApprovalCard status={approval} onStatus={setApproval} />
                 ) : (
                 <Card>
                     <CardHeader>
@@ -350,16 +355,18 @@ export function TeacherDashboard({ user, tier }: TeacherDashboardProps) {
                                     <div className="flex items-center justify-between p-3 bg-muted rounded-xl">
                                         <div className="flex items-center gap-2">
                                             <KeyRound className="h-4 w-4 text-muted-foreground" />
-                                            <span className="font-mono font-medium">{cls.join_code}</span>
+                                            {approval === "approved"
+                                                ? <span className="font-mono font-medium">{cls.join_code}</span>
+                                                : <span className="text-sm text-muted-foreground">Class code locked until you confirm you&apos;re a teacher</span>}
                                         </div>
-                                        <Button 
+                                        {approval === "approved" && <Button 
                                             variant="ghost" 
                                             size="sm" 
                                             onClick={() => navigator.clipboard.writeText(cls.join_code)}
                                             title="Copy Code"
                                         >
                                             <Copy className="h-4 w-4" />
-                                        </Button>
+                                        </Button>}
                                     </div>
                                     <TeachingModePicker
                                         value={cls.settings?.teaching_mode ?? "mentor"}
@@ -394,7 +401,7 @@ export function TeacherDashboard({ user, tier }: TeacherDashboardProps) {
                                             <AlertDialogHeader>
                                                 <AlertDialogTitle>Delete {cls.name}?</AlertDialogTitle>
                                                 <AlertDialogDescription>
-                                                    This deletes the class code {cls.join_code}, removes every student from the class, and permanently deletes its lesson materials, assignments, turned-in work and grades. It can&apos;t be undone.
+                                                    This deletes the class code, removes every student from the class, and permanently deletes its lesson materials, assignments, turned-in work and grades. It can&apos;t be undone.
                                                 </AlertDialogDescription>
                                             </AlertDialogHeader>
                                             <AlertDialogFooter>
@@ -410,6 +417,7 @@ export function TeacherDashboard({ user, tier }: TeacherDashboardProps) {
                         ))
                     )}
                 </div>
+                {canInvite && <InviteTeacherCard />}
             </TabsContent>
 
             <TabsContent value="quest" className="space-y-4">
