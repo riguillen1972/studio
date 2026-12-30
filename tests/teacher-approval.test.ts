@@ -122,6 +122,9 @@ test("the official district list approves real districts only", async () => {
   for (const d of listed) assert.match(d, /^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/);
   // Nothing anyone can get an address at
   for (const d of listed) assert.doesNotMatch(d, /\.(edu|gov)$|^(gmail|hotmail|outlook|yahoo|icloud|aol|facebook|sites\.google|k12)\.com$/);
+  // Schools with mascot addresses count; internet companies and county governments in the same directory don't
+  assert.equal(schoolDomainFor("ana@gblions.org", []), "gblions.org");
+  for (const d of ["users.ameritech.net", "myweb.cableone.net", "scottcounty.net", "applitrack.com", "cherokee.org"]) assert.ok(!listed.includes(d), d);
   // The list stays on the server
   assert.doesNotMatch(src("src/components/dashboard/teacher-approval-card.tsx") + src("src/app/(app)/teacher-approvals/page.tsx"), /school-(email|domains)/);
 });
