@@ -145,7 +145,7 @@ export default function TeacherApprovalsPage() {
             <h2 className="text-lg font-semibold">School emails approved automatically</h2>
             <p className="text-sm text-muted-foreground">
               US public school districts on the Department of Education&apos;s list, addresses ending in k12 and a state, like @oak.k12.tx.us,
-              and any schools you add when you approve a teacher. Addresses that look like a student&apos;s always wait for you.
+              any school Claude found in an independent school directory, and any you add when you approve a teacher. Addresses that look like a student&apos;s always wait for you.
             </p>
             {domains.map((d) => (
               <div key={d} className="flex items-center justify-between gap-3 rounded-xl border px-4 py-2 text-sm">

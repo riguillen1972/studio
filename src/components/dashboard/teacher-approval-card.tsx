@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Copy, Loader2, School, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -23,6 +23,21 @@ export function TeacherApprovalCard({ status, linkFailed, onStatus }: {
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState<"google" | "code" | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [checking, setChecking] = useState(false);
+  const [outcome, setOutcome] = useState<string | null>(null);
+
+  // Check their school automatically, once each time the card appears
+  const asked = useRef(false);
+  const open = status === "none" || status === "pending";
+  useEffect(() => {
+    if (!open || asked.current) return;
+    asked.current = true;
+    setChecking(true);
+    questFetch<{ status: TeacherStatus; outcome: string }>("/api/teacher-approval/review", { method: "POST" })
+      .then((r) => { setOutcome(r.outcome); onStatus(r.status); })
+      .catch(() => setOutcome("busy"))
+      .finally(() => setChecking(false));
+  }, [open, onStatus]);
 
   if (status === "approved") return null;
   if (status === "declined") {
@@ -67,8 +82,10 @@ export function TeacherApprovalCard({ status, linkFailed, onStatus }: {
     }
   };
 
-  const message = error ?? (linkFailed
-    ? "That Google account didn't confirm your school. It may already have its own StudyChalk account, or your school may not be on our list. Try another way below."
+  const message = error ?? (checking ? null
+    : outcome === "not_found" ? "We couldn't confirm that your email belongs to a K-12 school. Try another way below."
+    : linkFailed && outcome === "no_school_email" ? "That Google account didn't work. It may be a personal or student account, or already have its own StudyChalk account. Try another way below."
+    : linkFailed && outcome === "busy" ? "We couldn't finish checking your school just now. Come back to this page in a few minutes."
     : null);
 
   return (
@@ -80,13 +97,18 @@ export function TeacherApprovalCard({ status, linkFailed, onStatus }: {
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-5">
+        {checking && (
+          <p role="status" className="flex items-center gap-2 rounded-xl bg-muted p-3 text-sm">
+            <Loader2 className="h-4 w-4 animate-spin" /> Checking your school. This can take up to a minute.
+          </p>
+        )}
         {message && <p role="alert" className="rounded-xl bg-destructive/10 p-3 text-sm text-destructive">{message}</p>}
         <div className="space-y-2">
           <Button onClick={connectGoogle} disabled={busy !== null}>
             {busy === "google" && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Confirm with school Google account
           </Button>
           <p className="text-sm text-muted-foreground">
-            Works right away for most US public schools. After this, you can also sign in with that Google account.
+            We check your school automatically. Most teachers are confirmed right away. After this, you can also sign in with that Google account.
           </p>
         </div>
         <form onSubmit={redeemCode} className="space-y-2">
